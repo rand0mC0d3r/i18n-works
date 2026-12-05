@@ -1,3 +1,4 @@
+![i18n-works](images/sss5.png)
 # 🌍 i18n-works (AI-powered i18n plugin) & CLI tools
 
 **Build/Run-time localization for typical `t()` strings.** Wrap user-facing copy in `t("...")` imported from `virtual:i18n-works`. The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus: `tauto()` and `tpick()` helpers for context-aware and conditional translations.
@@ -7,6 +8,7 @@
 
 
 ![i18n-works](images/banner.png)
+
 
 
 ### TL;DR / Crash Course for impatient developers
@@ -59,10 +61,14 @@ tpick(
 
 ---
 
+## Documentation
+
+![i18n-works](images/documentation.png)
+
 Want to find out more? Check out the detailed documentation below to explore features, installation steps, configuration options, and examples of how to use i18n-works effectively in your project.
 
 
-https://rand0mc0d3r.github.io/i18n-works/
+[**📖 Explore the i18n-works Documentation**](https://rand0mc0d3r.github.io/i18n-works/)
 
 
 ## License
