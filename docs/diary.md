@@ -126,4 +126,13 @@ Astro compiles `.astro` files in its own `enforce: "pre"` transform. Our plugin 
 - Astro 7 depends on `@astrojs/compiler-rs`, not `@astrojs/compiler`. Users must install `@astrojs/compiler` themselves, which the installation docs now say.
 - Solid: `vite-plugin-solid@2.11.17` declares `solid-js ^1.7.2`, but `babel-preset-solid@1.9.19` needs `solid-js` 1.9.16. The minimal matrix row pins 1.9.16. Solid 2.x is untested.
 - Svelte's real floor is 5.46.4, because `@sveltejs/vite-plugin-svelte@7.0.0` peers `svelte ^5.46.4`. The package peer range is `>=5.46.4` to match.
-- Lint covers `examples/`. Examples cannot run top-level side effects (`bun/no-side-effects-on-import`, `bun/no-env-at-module-scope`), so they export `start()` and read env inside `defineConfig`. `import/no-unresolved` still fires on `virtual:i18n-works`, so the Solid example is not lint-clean yet.
+- Lint covers `examples/`. Examples cannot run top-level side effects (`bun/no-side-effects-on-import`, `bun/no-env-at-module-scope`), so they export `start()` and read env inside `defineConfig`. `examples/**` is in the lint `ignorePatterns` in [bunfig.toml](../bunfig.toml), because `import/no-unresolved` cannot resolve `virtual:i18n-works`.
+
+## 2026-12-05: Install snippets in the docs must be built from scratch
+
+The framework tabs in [installation.mdx](../documentation/verdant-velocity/src/content/docs/getting-started/installation.mdx) were checked by building each snippet in a fresh project. Two things broke that the matrix did not catch.
+
+**What to remember**
+
+- A plain `npm install solid-js` now resolves to `solid-js` 2.0.4, which fails with `ERESOLVE` against `vite-plugin-solid` 2.11.17 (peer `^1.7.2`). The Solid tab pins `solid-js@^1.9.16`.
+- Vite cannot load a `vite.config.ts` from a project without `"type": "module"`. The config is bundled as CJS, and `i18n-works` is ESM-only, so the load fails with "This package is ESM only but it was tried to load by `require`". Starter templates set it, but a bare `npm init` does not.

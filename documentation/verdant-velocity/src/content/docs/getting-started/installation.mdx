@@ -3,15 +3,42 @@ title: Installation
 description: Install i18n-works in a React, Solid, Svelte or Astro project with Vite, add your API key, configure Vite and commit the generated files.
 ---
 
+import { TabItem, Tabs } from "@astrojs/starlight/components";
+
 ## 1. Install the package
 
-In your Vite project (React, Solid, Svelte or Astro):
+In your Vite project (React, Solid, Svelte or Astro), run the command for your package manager:
+
+<Tabs>
+  <TabItem label="npm">
 
 ```sh
 npm install -D i18n-works
 ```
 
-Equivalent commands: `bun add -D`, `pnpm add -D`, or `yarn add -D`, with the same package name.
+  </TabItem>
+  <TabItem label="pnpm">
+
+```sh
+pnpm add -D i18n-works
+```
+
+  </TabItem>
+  <TabItem label="yarn">
+
+```sh
+yarn add -D i18n-works
+```
+
+  </TabItem>
+  <TabItem label="bun">
+
+```sh
+bun add -D i18n-works
+```
+
+  </TabItem>
+</Tabs>
 
 - Requires **Vite 8.0 or later** (peer dependency) and **Node.js 26** (tested on 26.7.0).
 - Keep your framework's Vite plugin in the config: `@vitejs/plugin-react` for React, `vite-plugin-solid` for Solid, `@sveltejs/vite-plugin-svelte` for Svelte. Astro takes Vite plugins through `astro.config`.
@@ -60,24 +87,175 @@ export default ({ mode }) => {
 };
 ```
 
-```ts
-// vite.config.ts
-import react from "@vitejs/plugin-react";
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks(), react()], // keep i18nWorks before the framework plugin
-});
-```
-
-For Svelte, use `svelte()` from `@sveltejs/vite-plugin-svelte` in the same array. For Solid, use `solid()` from `vite-plugin-solid`. For Astro, put the plugin in `astro.config.mjs` as `vite: { plugins: [i18nWorks()] }`.
+Step 4 shows where `i18nWorks()` goes in each framework's config.
 
 If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 
 See [Plugin options](../../configuration/plugin-options/) for every option.
 
-## 4. Commit the generated files
+## 4. Wire up your framework
+
+Add `i18nWorks()` to the Vite plugins before your framework's plugin, then import `t` from `virtual:i18n-works` in your components. The install commands use npm, so use your package manager's equivalent.
+
+<Tabs>
+  <TabItem label="React">
+
+Install the React Vite plugin. React 19.0.0 with `@vitejs/plugin-react` 6.0.0 is the minimum tested combination.
+
+```sh
+npm install -D @vitejs/plugin-react
+```
+
+```ts title="vite.config.ts"
+import react from "@vitejs/plugin-react";
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [i18nWorks(), react()],
+});
+```
+
+```html title="index.html"
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+```
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client";
+import { t } from "virtual:i18n-works";
+
+function App() {
+  return <h1>{t("Save")}</h1>;
+}
+
+createRoot(document.getElementById("root")!).render(<App />);
+```
+
+  </TabItem>
+  <TabItem label="Svelte">
+
+Install the Svelte compiler and its Vite plugin. Svelte 5.46.4 with `@sveltejs/vite-plugin-svelte` 7.0.0 is the minimum tested combination.
+
+```sh
+npm install -D svelte @sveltejs/vite-plugin-svelte
+```
+
+```ts title="vite.config.ts"
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [i18nWorks(), svelte()],
+});
+```
+
+```html title="index.html"
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+```
+
+```js title="src/main.js"
+import { mount } from "svelte";
+
+import App from "./App.svelte";
+
+mount(App, { target: document.getElementById("root") });
+```
+
+```svelte title="src/App.svelte"
+<script>
+  import { t } from "virtual:i18n-works";
+</script>
+
+<h1>{t("Save")}</h1>
+```
+
+  </TabItem>
+  <TabItem label="Solid">
+
+Install Solid and its Vite plugin. `solid-js` 1.9.16 with `vite-plugin-solid` 2.11.17 is the minimum tested combination. `solid-js` 1.7.2 does not work with `vite-plugin-solid` 2.11.17. Solid 2 is not tested with this plugin, and `vite-plugin-solid` 2.11.17 does not accept it, so keep `solid-js` on the 1.x line.
+
+```sh
+npm install solid-js@^1.9.16
+npm install -D vite-plugin-solid
+```
+
+```ts title="vite.config.ts"
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+import solid from "vite-plugin-solid";
+
+export default defineConfig({
+  plugins: [i18nWorks(), solid()],
+});
+```
+
+```html title="index.html"
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+```
+
+```tsx title="src/main.tsx"
+import { render } from "solid-js/web";
+import { t } from "virtual:i18n-works";
+
+function App() {
+  return <h1>{t("Save")}</h1>;
+}
+
+render(() => <App />, document.getElementById("root")!);
+```
+
+  </TabItem>
+  <TabItem label="Astro">
+
+Astro 7.0.0 is the minimum tested version. Astro 7 does not install the compiler that parses `.astro` files, so install `@astrojs/compiler` yourself (4.0.0 is tested).
+
+```sh
+npm install -D @astrojs/compiler
+```
+
+Astro takes Vite plugins through `astro.config`. You do not need a framework Vite plugin.
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import i18nWorks from "i18n-works";
+
+export default defineConfig({
+  vite: {
+    plugins: [i18nWorks()],
+  },
+});
+```
+
+```astro title="src/pages/index.astro"
+---
+import { t } from "virtual:i18n-works";
+---
+
+<html lang="en">
+  <body>
+    <h1>{t("Save")}</h1>
+  </body>
+</html>
+```
+
+Build with `astro build` (or run `astro dev`). Do not run `vite build` on an Astro project, because it cannot find the page entry.
+
+  </TabItem>
+</Tabs>
+
+If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/example/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+
+## 5. Commit the generated files
 
 The build writes `.i18n-works/` (registry and catalogues). Commit it so existing translations are reused instead of requested again. ✅
 
