@@ -1,4 +1,4 @@
-# 🌍 i18n-works (Vite AI i18n plugin) + CLI tools
+# 🌍 i18n-works (AI i18n plugin) + CLI tools
 
 **Build/Run-time localization for `t()` strings.** Wrap user-facing copy in `t("...")` imported from `virtual:i18n-works`. The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus: `tauto()` and `tpick()` helpers for context-aware and conditional translations.
 
