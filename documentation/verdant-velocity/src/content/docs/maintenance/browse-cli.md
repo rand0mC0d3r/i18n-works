@@ -8,7 +8,7 @@ The `browse` subcommand moves between the translation files in an interactive te
 `browse` is the default command. `npx vite-i18n` and `npx vite-i18n --source-locale de` both run it. Run it from the project with `npx vite-i18n browse` and the options below.
 
 ```sh
-cd example
+cd examples/react
 bun run browse                                                   # example app
 bun run browse -- --directory .i18n-works --source-locale en
 bun run browse -- --directory .i18n-works --list   # print languages, no terminal needed

@@ -6,9 +6,8 @@ description: Remove orphaned registry entries, stale catalogue keys and unconfig
 The `prune` subcommand removes orphans without running a build. Run it from the project with `npx vite-i18n prune` and the options below. The same behaviour is available from code as `prune()` in [i18n-works/cli](../cli/).
 
 ```sh
-cd example
-bun run prune                                  # example app, --retention-minutes 0
-bun run prune -- --retention-minutes 1440 --debug
+cd examples/react                                 # example app
+npx vite-i18n prune --retention-minutes 1440 --debug
 ```
 
 | Option                | Default           | Description                                                                              |
@@ -18,7 +17,7 @@ bun run prune -- --retention-minutes 1440 --debug
 | `--retention-minutes` | `43200` (30 days) | Same meaning as the plugin option.                                                       |
 | `--debug`             | off               | Prints each removed entry, locale file and key, with its source text and last-seen time. |
 
-- In `example/`, `bun run prune` runs the CLI on the example app's `.i18n-works/` with `--retention-minutes 0`, so every orphan is removed.
+- In `examples/react/`, `npx vite-i18n prune --retention-minutes 0` runs the CLI on the example app's `.i18n-works/`, so every orphan is removed.
 - The CLI also removes any key from the `messages` and `sources` maps of `locales/*.json` that is no longer an active registry entry, so the catalogues match the registry.
 - The CLI deletes every `locales/*.json` file whose locale is not in the configuration: the `sourceLocale` (default `en`) and the `locales` list in `vite-i18n.config.js`. For example, removing `"ro"` from `locales` deletes `locales/ro.json` on the next prune.
 - The configuration must load. If `vite-i18n.config.js` is missing or invalid, the CLI reports the error and changes nothing.

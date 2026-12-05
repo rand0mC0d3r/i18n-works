@@ -253,7 +253,7 @@ Build with `astro build` (or run `astro dev`). Do not run `vite build` on an Ast
   </TabItem>
 </Tabs>
 
-If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/example/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
 ## 5. Commit the generated files
 
@@ -278,15 +278,15 @@ Two files help an AI coding agent set the plugin up in your project:
 
 ## Try the bundled examples
 
-The [`example/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/example) folder contains a React document dashboard. It is a separate project with its own `package.json`, and it uses the published `i18n-works` package rather than this repository's source:
+The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), contains a React document dashboard. It is a separate project with its own `package.json`, and it uses the published `i18n-works` package rather than this repository's source:
 
 ```sh
-cd example
+cd examples/react
 bun install
 bun run dev      # dev server
-bun run build    # production build into example/dist
+bun run build    # production build into examples/react/dist
 ```
 
-The example reads provider keys from `example/.env.local`.
+The example reads provider keys from `examples/react/.env.local`.
 
 The repository also has Svelte, Solid and Astro examples in [`examples/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples). They use an offline fake provider, so they build without API keys. They install this repository's package with `file:../..`, so run `bun run build` in the repository root first, then `npm install` in the example folder. Each example has `build` and `build:de` scripts, and the Svelte and Solid examples also have `build:runtime`.

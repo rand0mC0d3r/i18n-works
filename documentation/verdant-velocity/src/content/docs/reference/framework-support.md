@@ -39,7 +39,7 @@ The repository contains one example per framework. Each one installs the local p
 
 | Framework | Example                                                                                                           |
 | --------- | ----------------------------------------------------------------------------------------------------------------- |
-| React     | [`example/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/example) (uses hosted providers)                 |
+| React     | [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react) (uses hosted providers)   |
 | Svelte    | [`examples/svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/svelte) (offline fake provider) |
 | Solid     | [`examples/solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/solid) (offline fake provider)   |
 | Astro     | [`examples/astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/astro) (offline fake provider)   |

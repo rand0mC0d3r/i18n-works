@@ -50,4 +50,4 @@ A `t()` call outside any function, for example `const title = t("Documents");` a
 - Do not call `setLocale(...)` at startup. It would overwrite the saved choice on every load. Let the plugin choose the starting locale, and call `setLocale()` only from a language switcher.
 - Top-level await must be supported by your build target. Apps without module-level calls keep the behaviour above.
 - Components wrapped in `memo` must subscribe themselves, or they keep the old text until their props change.
-- Add a type declaration for `virtual:i18n-works` (see [example/src/i18n-works-virtual.d.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/example/src/i18n-works-virtual.d.ts)). The example app uses this mode with a locale switcher.
+- Add a type declaration for `virtual:i18n-works` (see [examples/react/src/i18n-works-virtual.d.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/react/src/i18n-works-virtual.d.ts)). The example app uses this mode with a locale switcher.
