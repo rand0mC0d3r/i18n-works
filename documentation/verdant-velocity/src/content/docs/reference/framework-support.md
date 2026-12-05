@@ -34,15 +34,15 @@ Node.js 22.18.0 and 26.7.0 are the tested versions. Node 22.12 to 22.17 cannot l
 
 ## Versions and ranges
 
-- **Vite:** 8.0.0 is the lowest tested version, and the plugin declares `vite` `>=8.0.0`. Vite 7 and earlier are not supported.
-- **rolldown:** the plugin declares `rolldown` `>=1.4.0`. Vite 8.0.0 depends on an older rolldown release, so the minimal rows install `rolldown` 1.4.0 directly.
+- **Vite:** the plugin declares `vite` `>=4.4.0`. Vite 4.4.0 is the lowest version where both `vite build` and `vite` (dev server) work. Vite 4.0 to 4.3 build, but the dev server fails on start with `this.info is not a function`, and Vite 3 fails to build. Vite 4.4.0, 5, 6, 7 and 8 were tested for build and dev.
+- **rolldown:** the plugin declares `rolldown` `>=1.0.0-rc.4`, the first release that exports `parseSync` from `rolldown/utils`. Earlier releases fail with `parseSync` not found. Release rc.4 and rc.5 do not export the `ESTree` type, so the plugin's own `tsc` check needs `rolldown` rc.6 or later. Vite 8.0.0 depends on an older rolldown release, so install `rolldown` yourself if your package manager does not pick it up. npm 7 and later install it automatically; with `--legacy-peer-deps` you must add it.
 - **React:** only React 19 was tested. React 18 and earlier are not tested.
-- **Svelte:** the plugin declares `svelte` `>=5.46.4`, the tested floor, which is the version `@sveltejs/vite-plugin-svelte` 7.0.0 requires. Svelte 5.0 to 5.46.3 and Svelte 4 are not tested.
+- **Svelte:** the plugin declares `svelte` `>=5.0.0`. The plugin parses the modern Svelte 5 AST, which Svelte 5.0.0 provides. Svelte 4 returns the legacy AST, so its `.svelte` files are not read. Svelte 5.0.0 and 5.46.4 were tested.
 - **Solid:** `vite-plugin-solid` 2.11.17 declares `solid-js` `^1.7.2`, but its `babel-preset-solid` dependency needs `solid-js` 1.9.16 or later. Pinning `solid-js` 1.7.2 with it fails to install. Solid 1.8 and Solid 2.x are not tested.
 - **TanStack Start:** only the latest row was tested. The example lists `i18nWorks()` first in `plugins`, ahead of `nitro()`, `tanstackStart()` and `viteReact()`. Keep that order.
 - **React Router 7:** the default `include` (`src/**`) does not match the `app/` folder, so set `include: ["app/**/*.{ts,tsx,js,jsx}"]`. Without it the registry is empty.
 - **Web Components and plain TypeScript:** no framework Vite plugin is needed. Only `i18nWorks()` goes in `plugins`.
-- **Astro:** Astro 7.0.0 and 7.4.14 were tested. Astro 7 does not depend on `@astrojs/compiler`, so install it yourself (`npm install -D @astrojs/compiler`). Astro 6 and earlier are not tested.
+- **Astro:** Astro 7.0.0 and 7.4.14 were tested. Astro 7 does not depend on `@astrojs/compiler`, so install it yourself (`npm install -D @astrojs/compiler`). Astro 6 and earlier are not tested. The plugin declares `@astrojs/compiler` `>=2.4.0`. Versions 2.0.0 to 2.3.x load but fail to report template errors with the file name, and 1.x does not export `@astrojs/compiler/sync`. Versions 2.4.0, 2.13.0 and 3.0.0 were tested.
 
 ## Combinations that are not tested
 

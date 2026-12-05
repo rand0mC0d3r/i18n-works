@@ -91,10 +91,10 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@astrojs/compiler": "^4.0.0",
-    "rolldown": ">=1.4.0",
-    "svelte": ">=5.46.4",
-    "vite": ">=8.0.0"
+    "@astrojs/compiler": ">=2.4.0",
+    "rolldown": ">=1.0.0-rc.4",
+    "svelte": ">=5.0.0",
+    "vite": ">=4.4.0"
   },
   "peerDependenciesMeta": {
     "@astrojs/compiler": {

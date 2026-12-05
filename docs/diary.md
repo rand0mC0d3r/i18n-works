@@ -4,6 +4,20 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-07: Peer dependency floors lowered
+
+The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0` and `@astrojs/compiler` `>=2.4.0`. Each floor was found by packing the plugin and running the repo suite or the typescript example against the older version.
+
+**What to remember**
+
+- Vite 4.0 to 4.3 build, but the dev server fails on start with `this.info is not a function`. [plugin.ts](../src/plugin.ts) calls `this.info` inside `buildStart`. Rollup 3.30 provides `info` on the build context, but Vite 4.0 to 4.3 does not provide it on the dev-server plugin context. Vite 3 fails to build, because Rollup 2 has no `info`.
+- Vite 7 was rejected earlier only because of the old `>=8.0.0` peer. With the new range, a plain `npm install` of Vite 7.3.8 and Vite 4.4.0 installs and builds the typescript example. npm 7 and later install `rolldown` as a peer automatically. Under `--legacy-peer-deps` npm does not, so add it to the project.
+- rolldown rc.1 to rc.3 lack `parseSync` in `rolldown/utils`, which [ast.ts](../src/compiler/ast.ts) imports. rc.4 has it. rc.4 and rc.5 do not export the `ESTree` type, so `tsc` fails at those versions. rc.6 exports it. The runtime floor is rc.4, and the repo's own typecheck needs rc.6.
+- The typecheck of [plugin.ts](../src/plugin.ts) line 150 (the `transform` return type) fails on Vite 8.0.0 and 8.1.0, and passes from 8.2.0. Vite 7.3.8 also passes.
+- Svelte 4 returns the legacy AST from `parse(code, { modern: true })`, so its files are not read. Svelte 5.0.0 returns the modern AST, and the full suite passes on it. The old `>=5.46.4` floor came from the example's `@sveltejs/vite-plugin-svelte` 7.0.0, not from the plugin.
+- `@astrojs/compiler` 2.0.0 to 2.3.x report template errors without the file name, which fails two tests. 2.4.0 passes. 1.x does not export `@astrojs/compiler/sync`. The old `^4.0.0` range was too strict.
+- On Vite 7, esbuild prints `Expected identifier but found end of file` before the plugin's own config error. The test in [config-file.test.ts](../test/config-file.test.ts) still passes. This is cosmetic.
+
 ## 2026-12-06: Node engine floor lowered to 22.18
 
 `engines.node` is now `>=22.18.0`, down from 26. Verify each Node version with `volta run --node <version> bun run check`, which leaves the default Node alone.
