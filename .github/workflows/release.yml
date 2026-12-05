@@ -87,7 +87,7 @@ jobs:
           git add package.json bun.lock
           git commit -m "chore(release): $TAG [skip ci]"
           git tag "$TAG"
-          git push origin "HEAD:refs/heads/main" "refs/tags/$TAG"
+          git push --atomic origin "HEAD:refs/heads/main" "refs/tags/$TAG"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   publish:
