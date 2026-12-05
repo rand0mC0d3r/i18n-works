@@ -81,16 +81,6 @@ tpick(
 
 ---
 
-## Documentation - [**i18n-works Documentation**](https://rand0mc0d3r.github.io/i18n-works/)
-
-Want to find out more? Check out the detailed documentation below to explore features, installation steps, configuration options, and examples of how to use i18n-works effectively in your project.
-
-![i18n-works](images/documentation2.png)
-
-## License
-
-i18n-works is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
 ## Known Limitations
 
 - The plugin is currently in beta, so some configuration options and file formats may change.
