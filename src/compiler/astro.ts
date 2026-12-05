@@ -1,0 +1,123 @@
+import { basename, extname } from "node:path";
+
+import type * as AstroCompiler from "@astrojs/compiler/sync";
+
+import { parseScript, type SourceRegion } from "./ast.js";
+import { loadPeer } from "./peer.js";
+
+/** The subset of Astro's AST that extraction reads. Each field is only present on the node kinds that use it. */
+interface AstroNode {
+  type: string;
+  value: string;
+  name: string;
+  kind: string;
+  position: { start: { offset: number }; end: { offset: number } };
+  children?: AstroNode[];
+  attributes?: AstroNode[];
+}
+
+interface Span {
+  start: number;
+  end: number;
+}
+
+/** Astro's `DiagnosticSeverity.Error`. The enum is type-only in the compiler's declarations, so the value is inlined. */
+const ERROR_SEVERITY = 1;
+/** Length of the opening `---` fence of frontmatter. */
+const FENCE_LENGTH = 3;
+
+let compiler: typeof AstroCompiler | undefined;
+
+/**
+ * Splits an Astro component into its frontmatter script and its template. Each `{...}` expression in the template is
+ * parsed as its own region, and so is each expression attribute, such as `title={t("x")}`. Expressions are not
+ * descended into once collected, because the region already covers their nested markup.
+ *
+ * @throws SyntaxError if Astro reports an error, or a frontmatter or expression is not valid JavaScript.
+ */
+export function parseAstro(code: string, filename: string): SourceRegion[] {
+  compiler ??= loadPeer<typeof AstroCompiler>("@astrojs/compiler/sync", "@astrojs/compiler", "Astro");
+  const { ast, diagnostics } = compiler.parse(code, { position: true });
+  const error = diagnostics.find((diagnostic) => diagnostic.severity === ERROR_SEVERITY);
+  if (error) throw new SyntaxError(`${filename}: ${error.text}`);
+
+  const toIndex = byteIndexMap(code);
+  const component = basename(filename, extname(filename));
+  const regions: SourceRegion[] = [];
+
+  const addRegion = (start: number, end: number): void => {
+    const text = code.slice(start, end);
+    if (text.trim() === "") return;
+    // Brackets accept a comment-only expression, which parentheses reject. A line break before `]` keeps a trailing line
+    // comment from swallowing it. Both are one character, so the offset is the same.
+    regions.push({ root: parseScript(`[${text}\n]`, filename), offset: start - 1, component });
+  };
+
+  const spanOf = (node: AstroNode): Span | undefined => {
+    if (node.type === "comment") return undefined;
+    if (node.type === "expression") return spanOfChildren(node.children ?? []);
+    const start = toIndex(node.position.start.offset);
+    // Astro's text end positions are not reliable, but the value is the raw source text.
+    if (node.type === "text") return { start, end: start + node.value.length };
+    return { start, end: toIndex(node.position.end.offset) };
+  };
+
+  const spanOfChildren = (children: AstroNode[]): Span | undefined => {
+    const spans = children.map(spanOf).filter((span): span is Span => span !== undefined);
+    if (spans.length === 0) return undefined;
+    return { start: spans[0].start, end: spans[spans.length - 1].end };
+  };
+
+  const addAttribute = (attribute: AstroNode): void => {
+    // The position points at the attribute name, and the value is raw text after `={`.
+    const nameStart = toIndex(attribute.position.start.offset);
+    const valueStart = code.indexOf(attribute.value, nameStart + attribute.name.length);
+    addRegion(valueStart, valueStart + attribute.value.length);
+  };
+
+  const collect = (node: AstroNode): void => {
+    if (node.type === "frontmatter") {
+      const valueStart = toIndex(node.position.start.offset) + FENCE_LENGTH;
+      regions.push({ root: parseScript(node.value, filename), offset: valueStart, component });
+      return;
+    }
+    if (node.type === "expression") {
+      const span = spanOf(node);
+      if (span) addRegion(span.start, span.end);
+      return;
+    }
+    for (const attribute of node.attributes ?? []) {
+      if (attribute.kind === "expression") addAttribute(attribute);
+    }
+    for (const child of node.children ?? []) collect(child);
+  };
+
+  collect(ast as unknown as AstroNode);
+  return regions;
+}
+
+/**
+ * Where `import` statements go in an Astro file: just after the opening fence of the frontmatter. Imports are only
+ * injected for files that import `t()`, and those always have frontmatter.
+ */
+export const ASTRO_IMPORT_OFFSET = FENCE_LENGTH;
+
+/**
+ * Astro reports UTF-8 byte offsets, while the rest of the plugin uses string indices. This returns a converter from one
+ * to the other. ASCII-only source has the same offsets, so it skips the table.
+ */
+function byteIndexMap(code: string): (offset: number) => number {
+  const byteLength = Buffer.byteLength(code);
+  if (byteLength === code.length) return (offset) => offset;
+  const map = new Uint32Array(byteLength + 1);
+  let byte = 0;
+  for (let index = 0; index < code.length;) {
+    const codePoint = code.codePointAt(index) as number;
+    const width = Buffer.byteLength(String.fromCodePoint(codePoint));
+    map.fill(index, byte, byte + width);
+    byte += width;
+    index += codePoint > 0xffff ? 2 : 1;
+  }
+  map[byte] = code.length;
+  return (offset) => map[offset];
+}

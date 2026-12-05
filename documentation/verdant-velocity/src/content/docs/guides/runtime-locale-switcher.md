@@ -10,14 +10,14 @@ Use runtime delivery with a switcher component. Configure the plugin so every lo
 export default { locales: ["en", "de", "fr"], delivery: "runtime" }; // no provider: source text is shown until translations exist
 ```
 
-Keep `i18nWorks()` before the React plugin in `vite.config.ts`:
+Keep `i18nWorks()` before your framework's Vite plugin in `vite.config.ts`. React is shown here:
 
 ```ts
 // vite.config.ts
 import react from "@vitejs/plugin-react";
 import i18nWorks from "i18n-works";
 
-export default { plugins: [i18nWorks(), react()] }; // keep i18nWorks before the React plugin
+export default { plugins: [i18nWorks(), react()] }; // keep i18nWorks before the framework plugin
 ```
 
 Then render a select that calls `setLocale()`:
@@ -41,6 +41,50 @@ export function LocaleSwitcher() {
   );
 }
 ```
+
+Solid and Svelte use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
+
+```tsx
+// Solid: src/LocaleSwitcher.tsx
+import { createMemo, createSignal, onCleanup } from "solid-js";
+import { getLocale, getVersion, locales, setLocale, subscribe } from "virtual:i18n-works";
+
+export function LocaleSwitcher() {
+  const [version, setVersion] = createSignal(getVersion());
+  onCleanup(subscribe(() => setVersion(getVersion())));
+  // Reading the signal makes the memo, and the select, update when the locale or any catalogue changes
+  const current = createMemo(() => (version(), getLocale()));
+  return (
+    <select value={current()} onChange={(e) => setLocale(e.currentTarget.value)}>
+      {locales.map((code) => (
+        <option value={code} translate="no">
+          {code}
+        </option>
+      ))}
+    </select>
+  );
+}
+```
+
+```svelte
+<!-- src/LocaleSwitcher.svelte -->
+<script lang="ts">
+  import { derived, readable } from "svelte/store";
+  import { getLocale, getVersion, locales, setLocale, subscribe } from "virtual:i18n-works";
+
+  // Updates on any locale or catalogue change
+  const version = readable(getVersion(), (set) => subscribe(() => set(getVersion())));
+  const current = derived(version, () => getLocale());
+</script>
+
+<select value={$current} onchange={(e) => setLocale(e.currentTarget.value)}>
+  {#each locales as code (code)}
+    <option value={code} translate="no">{code}</option>
+  {/each}
+</select>
+```
+
+Astro components run on the server, so a switcher only works as a client-side island. Use build delivery for Astro until runtime delivery is verified there.
 
 :::note
 If the component's `t()` calls run at module level, read [Module-level translations](../../guides/delivery-modes/#module-level-translations) first.

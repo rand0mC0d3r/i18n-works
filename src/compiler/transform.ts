@@ -1,6 +1,10 @@
+import { extname } from "node:path";
+
 import MagicString, { type SourceMap } from "magic-string";
 
 import type { Catalog, ResolvedMessage } from "../types.js";
+import { ASTRO_IMPORT_OFFSET } from "./astro.js";
+import { svelteImportOffset } from "./svelte.js";
 
 /** Virtual module id that exposes the runtime `setLocale()` and catalogues. */
 export const RUNTIME_MODULE = "virtual:i18n-works";
@@ -32,6 +36,21 @@ function importInsertionOffset(code: string): number {
 }
 
 /**
+ * Returns where injected imports go, with the formatting that suits the file. Plain modules take them after an optional
+ * hashbang line and any directive prologue, which must stay first in the module. Svelte and Astro take them inside
+ * their script or frontmatter, where the markup cannot hold statements.
+ */
+function importSlot(code: string, filename: string): { offset: number; format: (imports: string) => string } {
+  switch (extname(filename)) {
+    case ".svelte":
+      return { offset: svelteImportOffset(code, filename), format: (imports) => `\n${imports}` };
+    case ".astro":
+      return { offset: ASTRO_IMPORT_OFFSET, format: (imports) => `\n${imports}` };
+    default:
+      return { offset: importInsertionOffset(code), format: (imports) => `${imports}\n` };
+  }
+}
+/**
  * Build mode bakes the catalogue for `locale` into the code. Runtime mode emits `lookup(id, source)` calls that resolve
  * against the catalogues loaded by RUNTIME_MODULE. Messages written in `sourceLocale` are emitted as-is, except hinted
  * ones, whose source-locale text is the provider's rewrite of the seed.
@@ -40,7 +59,8 @@ function importInsertionOffset(code: string): number {
  * translation with FORMAT_MODULE; runtime mode passes the values to `lookup`, which formats them.
  *
  * Each `t("...")` call is replaced in place with MagicString, so the returned source map points back to the original
- * file. The matching imports are inserted after any hashbang and directive prologue, such as `"use client"`.
+ * file. The matching imports are inserted after any hashbang and directive prologue, such as `"use client"`. In Svelte
+ * and Astro files they go inside the script or frontmatter instead.
  *
  * @param code Source text of the module to transform.
  * @param filename Used as the source name in the source map.
@@ -96,7 +116,10 @@ export function transformSource(
     imports.push(`import { formatMessage as ${FORMAT_FN} } from "${FORMAT_MODULE}";`);
   if (!runtime && messages.some((message) => message.autoPlural === true))
     imports.push(`import { formatAutoPluralMessage as ${FORMAT_AUTO_FN} } from "${FORMAT_MODULE}";`);
-  if (imports.length) s.appendLeft(importInsertionOffset(code), `${imports.join("\n")}\n`);
+  if (imports.length) {
+    const slot = importSlot(code, filename);
+    s.appendLeft(slot.offset, slot.format(imports.join("\n")));
+  }
 
   return {
     code: s.toString(),

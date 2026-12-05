@@ -1,11 +1,11 @@
 ---
 title: Installation
-description: Install i18n-works in a React and Vite project, add your API key, configure Vite and commit the generated files.
+description: Install i18n-works in a React, Solid, Svelte or Astro project with Vite, add your API key, configure Vite and commit the generated files.
 ---
 
 ## 1. Install the package
 
-In your React + Vite project:
+In your Vite project (React, Solid, Svelte or Astro):
 
 ```sh
 npm install -D i18n-works
@@ -14,7 +14,8 @@ npm install -D i18n-works
 Equivalent commands: `bun add -D`, `pnpm add -D`, or `yarn add -D`, with the same package name.
 
 - Requires **Vite 8+** (peer dependency) and **Node.js 26+**.
-- For React, also keep `@vitejs/plugin-react` in your Vite config.
+- Keep your framework's Vite plugin in the config: `@vitejs/plugin-react` for React, `vite-plugin-solid` for Solid, `@sveltejs/vite-plugin-svelte` for Svelte. Astro takes Vite plugins through `astro.config`.
+- Svelte and Astro files need their compiler to be installed too: `npm install -D svelte` or `npm install -D @astrojs/compiler`. These are optional peer dependencies, and the plugin reports which one is missing when it parses a file that needs it. Astro projects already have `@astrojs/compiler`.
 
 ## 2. Add your API key
 
@@ -64,9 +65,11 @@ import i18nWorks from "i18n-works";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [i18nWorks(), react()], // keep i18nWorks before the React plugin
+  plugins: [i18nWorks(), react()], // keep i18nWorks before the framework plugin
 });
 ```
+
+For Svelte, use `svelte()` from `@sveltejs/vite-plugin-svelte` in the same array. For Solid, use `solid()` from `vite-plugin-solid`. For Astro, put the plugin in `astro.config.mjs` as `vite: { plugins: [i18nWorks()] }`.
 
 If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 

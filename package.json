@@ -1,14 +1,17 @@
 {
   "name": "i18n-works",
   "version": "0.1.8",
-  "description": "Build-time AI localization for strings marked with t() in React applications",
+  "description": "Build-time AI localization for strings marked with t() in React, Solid, Svelte and Astro applications",
   "keywords": [
     "ai",
+    "astro",
     "i18n",
     "internationalization",
     "localization",
-    "react-i18n",
+    "react",
     "rolldown",
+    "solid",
+    "svelte",
     "translation",
     "vite",
     "vite-plugin"
@@ -74,20 +77,32 @@
     "magic-string": "^1.4.5"
   },
   "devDependencies": {
+    "@astrojs/compiler": "4.0.0",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "rolldown": "1.3.4",
     "rollup-plugin-visualizer": "7.3.0",
+    "svelte": "5.60.2",
     "tsdown": "0.23.8",
     "typescript": "^7.1.0-beta",
     "vite": "8.4.1",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@astrojs/compiler": "^4.0.0",
     "rolldown": ">=1.4.0",
+    "svelte": ">=5.0.0",
     "vite": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@astrojs/compiler": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=26.0.0"

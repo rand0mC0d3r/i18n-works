@@ -17,4 +17,3 @@ const { changedLocales, warnings } = await translate({ root: process.cwd() });
 ```
 
 `prune` returns the removed entries, the catalogue keys removed per file and the removed locale files. `stats` returns the `StatsReport` (or `undefined` when there is no registry), the same figures that `browse` shows in its language list. `translate` translates every missing or stale message in every locale, the same way a build does, and returns the locales whose text changed and any warnings. A locale whose provider call fails rejects after the locales that finished are written. `browse` needs an interactive terminal, so use `listLanguages`, `stats` or `translate` for scripts.
-

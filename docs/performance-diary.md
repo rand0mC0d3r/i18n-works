@@ -100,3 +100,7 @@ Replaced the `arktype` runtime dependency with [validator.ts](../src/validator.t
 - Earlier single-process numbers were also in this run: `reconcile` at 5,000 messages about 5 ms to 4 ms. The matrix shows no change, so the earlier number is within run-to-run noise.
 - The `transformSource` source-map-off win depends on the new `withMap` parameter, which `b5a689e` lacks, so only the current tree has that path. The plugin's `transform` hook turns the map off unless serving or `build.sourcemap` is set ([index.ts](../src/index.ts) lines 148–149).
 - About 3.7 KB of source-map JSON per 40-line module when the map is on.
+
+## 2026-12-05: Svelte files are parsed twice in transform
+
+[transform.ts](../src/compiler/transform.ts) `importSlot` re-parses a `.svelte` file to find the instance script's offset, after `extractMessages` has already parsed it. The cost applies only to Svelte files that have messages and need an import added. Astro and JS files use one parse. Before caching the parse, measure this on a large Svelte project. Do not optimize without numbers, because the extra parse is limited to files that have messages.

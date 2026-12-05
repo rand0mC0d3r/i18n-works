@@ -1,7 +1,8 @@
 import { argumentNames } from "../icu.js";
 import { createFingerprint, normalizeSource } from "../identity/fingerprint.js";
 import type { ExtractedMessage } from "../types.js";
-import { isStringLiteral, type Node, type ParsedSource, parseSource, walk } from "./ast.js";
+import { isStringLiteral, type Node, type ParsedSource, type SourceRegion, walk } from "./ast.js";
+import { parseSource } from "./parse.js";
 import { RUNTIME_MODULE } from "./transform.js";
 
 // `t("...")`, `tt("...", values)`, `tauto("...", values, hint)` and `tauto("...", hint)` imported from the runtime module mark strings for translation.
@@ -26,19 +27,22 @@ function checkIcu(source: string, filename: string): void {
 
 /**
  * Local names bound to `t` by imports from the runtime module. Only calls through these bindings are extracted, so an
- * unrelated `t()` from another library is left alone.
+ * unrelated `t()` from another library is left alone. Svelte and Astro files import in their script and call in their
+ * markup, so the bindings of every region are merged.
  */
-function translateBindings(program: Node): { t: Set<string>; tt: Set<string>; tauto: Set<string> } {
+function translateBindings(regions: SourceRegion[]): { t: Set<string>; tt: Set<string>; tauto: Set<string> } {
   const names = { t: new Set<string>(), tt: new Set<string>(), tauto: new Set<string>() };
-  if (program.type !== "Program") return names;
-  for (const statement of program.body) {
-    if (statement.type !== "ImportDeclaration" || statement.source.value !== RUNTIME_MODULE) continue;
-    for (const specifier of statement.specifiers) {
-      if (specifier.type !== "ImportSpecifier") continue;
-      const imported = specifier.imported.type === "Identifier" ? specifier.imported.name : specifier.imported.value;
-      if (imported === TRANSLATE_FN) names.t.add(specifier.local.name);
-      if (imported === AUTO_PLURAL_FN) names.tt.add(specifier.local.name);
-      if (imported === HINTED_FN) names.tauto.add(specifier.local.name);
+  for (const { root } of regions) {
+    if (root.type !== "Program") continue;
+    for (const statement of root.body) {
+      if (statement.type !== "ImportDeclaration" || statement.source.value !== RUNTIME_MODULE) continue;
+      for (const specifier of statement.specifiers) {
+        if (specifier.type !== "ImportSpecifier") continue;
+        const imported = specifier.imported.type === "Identifier" ? specifier.imported.name : specifier.imported.value;
+        if (imported === TRANSLATE_FN) names.t.add(specifier.local.name);
+        if (imported === AUTO_PLURAL_FN) names.tt.add(specifier.local.name);
+        if (imported === HINTED_FN) names.tauto.add(specifier.local.name);
+      }
     }
   }
   return names;
@@ -56,12 +60,12 @@ const isFunction = (node: Node, parent: Node | undefined): boolean => {
 
 /**
  * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
- * step back.
+ * step back. `fallback` names calls outside any function.
  */
-function componentName(ancestors: Node[]): string {
+function componentName(ancestors: Node[], fallback: string): string {
   let index = ancestors.length - 1;
   while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
-  if (index < 0) return MODULE_SCOPE;
+  if (index < 0) return fallback;
   const fn = ancestors[index];
   const parent = index > 0 ? ancestors[index - 1] : undefined;
   if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
@@ -86,37 +90,40 @@ function componentName(ancestors: Node[]): string {
  */
 export function extractMessages(code: string, filename: string, parsed?: ParsedSource): ExtractedMessage[] {
   if (parsed === undefined && !code.includes(RUNTIME_MODULE)) return [];
-  const { program } = parsed ?? parseSource(code, filename);
-  const translateNames = translateBindings(program);
+  const { regions } = parsed ?? parseSource(code, filename);
+  const translateNames = translateBindings(regions);
   const found: ExtractedMessage[] = [];
-  walk(program, (node, ancestors) => {
-    if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return;
-    const autoPlural = translateNames.tt.has(node.callee.name);
-    const hinted = autoPlural || translateNames.tauto.has(node.callee.name);
-    if (!hinted && !translateNames.t.has(node.callee.name)) return;
-    // `tauto("...", "hint")` overloads the values argument with a string hint, so the call has no values.
-    const hintOnly = translateNames.tauto.has(node.callee.name) && isStringLiteral(node.arguments.at(1));
-    if (node.arguments.length > (hinted && !hintOnly ? 3 : 2)) return;
-    const [argument] = node.arguments;
-    const values = hintOnly ? undefined : node.arguments.at(1);
-    const hintArgument = hinted ? node.arguments.at(hintOnly ? 1 : 2) : undefined;
-    if (!isStringLiteral(argument) || values?.type === "SpreadElement") return;
-    if (hintArgument !== undefined && !isStringLiteral(hintArgument)) return;
-    const source = normalizeSource(argument.value);
-    if (!source || !hasLetter(source)) return;
-    if (values) checkIcu(source, filename);
-    const hint = isStringLiteral(hintArgument) ? normalizeSource(hintArgument.value) : undefined;
-    found.push({
-      source,
-      file: filename,
-      start: node.start,
-      end: node.end,
-      valuesStart: values?.start,
-      autoPlural: autoPlural || undefined,
-      hint: hint !== undefined && hint.length > 0 ? hint : undefined,
-      component: componentName(ancestors),
-      fingerprint: createFingerprint({ source, autoPlural, hint }),
+  for (const region of regions) {
+    const { root, offset } = region;
+    walk(root, (node, ancestors) => {
+      if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return;
+      const autoPlural = translateNames.tt.has(node.callee.name);
+      const hinted = autoPlural || translateNames.tauto.has(node.callee.name);
+      if (!hinted && !translateNames.t.has(node.callee.name)) return;
+      // `tauto("...", "hint")` overloads the values argument with a string hint, so the call has no values.
+      const hintOnly = translateNames.tauto.has(node.callee.name) && isStringLiteral(node.arguments.at(1));
+      if (node.arguments.length > (hinted && !hintOnly ? 3 : 2)) return;
+      const [argument] = node.arguments;
+      const values = hintOnly ? undefined : node.arguments.at(1);
+      const hintArgument = hinted ? node.arguments.at(hintOnly ? 1 : 2) : undefined;
+      if (!isStringLiteral(argument) || values?.type === "SpreadElement") return;
+      if (hintArgument !== undefined && !isStringLiteral(hintArgument)) return;
+      const source = normalizeSource(argument.value);
+      if (!source || !hasLetter(source)) return;
+      if (values) checkIcu(source, filename);
+      const hint = isStringLiteral(hintArgument) ? normalizeSource(hintArgument.value) : undefined;
+      found.push({
+        source,
+        file: filename,
+        start: offset + node.start,
+        end: offset + node.end,
+        valuesStart: values === undefined ? undefined : offset + values.start,
+        autoPlural: autoPlural || undefined,
+        hint: hint !== undefined && hint.length > 0 ? hint : undefined,
+        component: componentName(ancestors, region.component ?? MODULE_SCOPE),
+        fingerprint: createFingerprint({ source, autoPlural, hint }),
+      });
     });
-  });
+  }
   return found.sort((a, b) => a.start - b.start);
 }

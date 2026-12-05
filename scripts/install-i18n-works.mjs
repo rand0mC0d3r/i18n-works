@@ -9,7 +9,7 @@
 //   1. Detects the package manager from the packageManager field or the lockfile.
 //   2. Adds the plugin as a dev dependency, unless it is already listed.
 //   3. Makes sure .gitignore ignores .env.local, and creates a template .env.local if missing.
-//   4. Prints the vite.config.ts snippet to apply. The config is not edited automatically.
+//   4. Detects the framework (Astro, Svelte, Solid or React) and prints the config snippet to apply. The config is not edited automatically.
 
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -38,8 +38,60 @@ const LOCKFILES = [
   ["yarn.lock", "yarn"],
   ["package-lock.json", "npm"],
 ];
+// Checked in order, so Astro wins when it sits next to another framework. `plugin` is the Vite plugin that goes
+// after i18n-works. Astro configures Vite through astro.config instead, so it has no plugin entry.
+const FRAMEWORKS = [
+  { dependency: "astro", name: "Astro" },
+  {
+    dependency: "svelte",
+    name: "Svelte",
+    plugin: { importLine: 'import { svelte } from "@sveltejs/vite-plugin-svelte";', call: "svelte()" },
+  },
+  {
+    dependency: "solid-js",
+    name: "Solid",
+    plugin: { importLine: 'import solid from "vite-plugin-solid";', call: "solid()" },
+  },
+  {
+    dependency: "react",
+    name: "React",
+    plugin: { importLine: 'import react from "@vitejs/plugin-react";', call: "react()" },
+  },
+];
 
-const NEXT_STEPS = `
+/** Returns the config snippet for step 2. Astro gets astro.config.mjs; other frameworks get vite.config.ts. */
+function configSnippet(framework) {
+  const plugins = ["i18nWorks()"];
+  const imports = [`import i18nWorks from "${PACKAGE_NAME}";`];
+  if (framework?.dependency === "astro") {
+    return [
+      "// astro.config.mjs",
+      'import { defineConfig } from "astro/config";',
+      ...imports,
+      "",
+      `export default defineConfig({ vite: { plugins: [${plugins.join(", ")}] } });`,
+    ].join("\n");
+  }
+  if (framework?.plugin !== undefined) {
+    imports.unshift(framework.plugin.importLine);
+    plugins.push(framework.plugin.call);
+  }
+  return [
+    "// vite.config.ts",
+    'import { defineConfig } from "vite";',
+    ...imports,
+    "",
+    `export default defineConfig({ plugins: [${plugins.join(", ")}] });`,
+  ].join("\n");
+}
+
+/** Returns the next steps for the user or their AI agent, with the config for the detected framework. */
+function nextSteps(framework) {
+  const snippet = configSnippet(framework)
+    .split("\n")
+    .map((line) => (line === "" ? "" : `       ${line}`))
+    .join("\n");
+  return `
 Next steps (for you or your AI agent):
   1. Create vite-i18n.config.js next to vite.config with the plugin options as the default export. Keys are read from .env.local:
 
@@ -55,17 +107,20 @@ Next steps (for you or your AI agent):
          };
        };
 
-  2. Add the plugin to vite.config.ts, before react(). It takes no arguments:
+  2. Add the plugin to your config. It takes no arguments and goes before the framework plugin:
 
-       import react from "@vitejs/plugin-react";
-       import i18nWorks from "${PACKAGE_NAME}";
-
-       export default defineConfig({ plugins: [i18nWorks(), react()] });
+${snippet}
 
   3. Fill in a key in .env.local, then run "vite build" to generate .i18n-works/.
   4. Commit .i18n-works/ so existing translations are reused.
   Full reference: node_modules/${PACKAGE_NAME}/llms.txt
 `;
+}
+
+/** Returns the first supported framework that the project lists as a dependency, or undefined. */
+export function detectFramework(pkg) {
+  return FRAMEWORKS.find(({ dependency }) => hasDependency(pkg, dependency));
+}
 
 /** Returns the package manager named by the packageManager field, else the one whose lockfile exists, else npm. */
 export function detectPackageManager(pkg, fileNames) {
@@ -114,9 +169,11 @@ export function main(argv, { log = console.log, error = console.error } = {}) {
   }
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
   const packageManager = detectPackageManager(pkg, readdirSync(root));
+  const framework = detectFramework(pkg);
   const install = INSTALL_COMMANDS[packageManager];
   log(`Project: ${root}`);
   log(`Package manager: ${packageManager}`);
+  log(`Framework: ${framework?.name ?? "none detected"}`);
   if (!hasDependency(pkg, "vite")) log("Warning: vite is not in package.json. The plugin needs Vite 7 or newer.");
 
   if (hasDependency(pkg, PACKAGE_NAME)) {
@@ -160,7 +217,7 @@ export function main(argv, { log = console.log, error = console.error } = {}) {
   }
 
   log(options.dryRun ? "Dry run: no changes were made." : "Done.");
-  log(NEXT_STEPS);
+  log(nextSteps(framework));
   return 0;
 }
 

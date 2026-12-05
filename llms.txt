@@ -63,20 +63,47 @@ export default defineConfig({
 
 ### Runtime API (`virtual:i18n-works`, runtime delivery only)
 
-```tsx
+```ts
 import { getLocale, getVersion, locales, resolveSupported, setLocale, subscribe } from "virtual:i18n-works";
 
 setLocale(resolveSupported(navigator.languages)); // call before the first render
-// In a component: re-render when the locale or any catalogue changes
+// React: re-render when the locale or any catalogue changes
 useSyncExternalStore(subscribe, getVersion, getVersion);
 ```
 
+- Solid: `const [version, setVersion] = createSignal(getVersion()); const off = subscribe(() => setVersion(getVersion())); onCleanup(off);` and read `version()` in the component.
+- Svelte: `export const version = readable(getVersion(), (set) => subscribe(() => set(getVersion())));` and read `$version` in markup.
+- Astro: runtime delivery is not verified. Use build delivery, which renders one locale per bundle.
 - `locales`: the codes this build ships. `getLocale()`: current code. `subscribe(fn)`: returns an unsubscribe function. `getVersion()`: changes on any locale or catalogue change.
 - `setLocale(code)` is async and loads the catalogue for that code.
 - If the build has module-level `t()` calls (outside any function), the locale is stored in `localStorage` (`i18n-works:locale`) and applied before any module runs (top-level await). `setLocale(code)` then saves the choice and reloads the page. Do not call `setLocale` at startup in that case, because it overwrites the saved choice. The build target must support top-level await.
-- Memoized components (`memo`) must subscribe themselves, or they keep old text until their props change.
+- React memoized components (`memo`) must subscribe themselves, or they keep old text until their props change.
 - Add a type declaration for `virtual:i18n-works` in a `.d.ts` file if TypeScript reports it missing. The example app has one at `example/src/i18n-works-virtual.d.ts`.
 - `tpick`, `createLocaleLoader` and `resolveLocale` are also exported from the `i18n-works/tools` subpath, which holds only the browser-safe runtime helpers, so plugin code stays out of client bundles. Import `tpick` from there in client code. `tpick(variable, options, fallback = "other")` returns the option whose key equals the value of a single variable, for example `tpick({ status }, { online: t("Online"), other: t("Unknown") })`.
+
+## Frameworks
+
+The plugin is not tied to React. It reads these source files:
+
+| Files                    | Framework | Parser                                                                                  |
+| ------------------------ | --------- | --------------------------------------------------------------------------------------- |
+| `.tsx`, `.jsx`, `.ts`, `.js` | React, Solid | Built in (Oxc).                                                                      |
+| `.svelte`                | Svelte    | `svelte` 5 compiler, an optional peer dependency. Its `<script>` and `<script module>` blocks and markup are scanned. |
+| `.astro`                 | Astro     | `@astrojs/compiler`, an optional peer dependency. Frontmatter, markup and `{}` expressions are scanned.              |
+
+- Install `svelte` or `@astrojs/compiler` only for the files you use. Astro projects already include `@astrojs/compiler`. A missing compiler fails the build with the package name.
+- Svelte: a `t()` call in the instance script is named after the component file, and one in `<script module>` is named `<module>`.
+- Astro: `t()` in frontmatter and in markup is supported. Expressions that contain nested HTML with void tags such as `<br>` cannot be parsed as JavaScript, so move that markup out of the expression.
+- Only files that import `t` from `virtual:i18n-works` are parsed, so Svelte and Astro files without the import are unchanged.
+
+```ts
+// vite.config.ts for Svelte
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [i18nWorks(), svelte()] });
+```
 
 ## What is extracted
 
@@ -99,7 +126,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 | `sourceLocale`           | `"en"`                                  | Language the `t()` strings are written in. Fallback when a translation is missing.                      |
 | `delivery`               | `"build"`                               | `"build"` or `"runtime"`.                                                                               |
 | `locale`                 | `sourceLocale`                          | Locale compiled in build delivery. `I18N_WORKS_LOCALE` is also read; this option wins.                    |
-| `include`                | `["src/**/*.{tsx,jsx,ts,js}"]`          | Globs of source files to scan, relative to the Vite root.                                               |
+| `include`                | `["src/**/*.{tsx,jsx,ts,js,svelte,astro}"]` | Globs of source files to scan, relative to the Vite root.                                           |
 | `exclude`                | `["**/*.test.*", "**/node_modules/**"]` | Globs of files to skip.                                                                                 |
 | `directory`              | `".i18n-works"`                           | Folder for `registry.json` and `locales/`.                                                              |
 | `provider`               | `undefined`                             | One provider, or a map `{ primary?, [name]: provider \| undefined }`. `undefined` entries are skipped.  |

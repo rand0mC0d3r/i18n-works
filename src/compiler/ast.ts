@@ -8,9 +8,21 @@ export type Ancestors = Node[];
 /** Callback invoked by {@link walk} for every node, with its ancestors. Returning `false` skips the node's children. */
 export type Visitor = (node: Node, ancestors: Ancestors) => void | boolean;
 
-/** A parsed module, ready for AST traversal. */
+/**
+ * A piece of a file that holds JavaScript, parsed on its own. Svelte and Astro files have several: the scripts and the
+ * markup, which contains expressions.
+ */
+export interface SourceRegion {
+  root: Node;
+  /** Added to every position in `root` to get the position in the file. */
+  offset: number;
+  /** Name reported for calls outside any function. Defaults to the module scope. */
+  component?: string;
+}
+
+/** A parsed file, ready for AST traversal. */
 export interface ParsedSource {
-  program: Node;
+  regions: SourceRegion[];
 }
 
 /**
@@ -18,10 +30,10 @@ export interface ParsedSource {
  *
  * @throws SyntaxError with the file name and the first parser error.
  */
-export function parseSource(code: string, filename: string): ParsedSource {
+export function parseScript(code: string, filename: string): Node {
   const result = parseSync(filename, code, { lang: "tsx", sourceType: "unambiguous" });
   if (result.errors.length) throw new SyntaxError(`${filename}: ${result.errors[0].message}`);
-  return { program: result.program };
+  return result.program;
 }
 
 /** Pre-order traversal that also hands the visitor the chain of ancestors, from the root down to the parent. */

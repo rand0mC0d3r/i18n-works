@@ -102,3 +102,16 @@ Each AI call's cost used to be logged only. `registry.json` now has a `costs` ob
 - Calls from providers that do not report token counts, such as Gemini, are logged but not stored. `translateLocale` does not know the provider or model at that point, so it cannot build a record. Fixing this needs the usage report to carry the provider and model through the whole path.
 - `costs` grows without bound. Nothing prunes it, unlike `orphanRetentionMinutes` for `entries`. Add a retention rule before this is enabled on large projects.
 - Test edits can leave duplicate or missing lines. After editing several fixtures or describe blocks, re-grep the file and check that each `describe` header is still present. A missing header caused a parse error during this change.
+
+## 2026-12-05: Svelte and Astro support through framework compilers
+
+Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files failed. [parse.ts](../src/compiler/parse.ts) now dispatches on the extension. `.svelte` uses the Svelte modern AST and `.astro` uses `@astrojs/compiler`. Both are optional peer dependencies, loaded by [peer.ts](../src/compiler/peer.ts), which throws a clear install hint when one is missing. Everything else still goes through Oxc.
+
+**What to remember**
+
+- Astro offsets are UTF-8 byte offsets, not string indexes. [astro.ts](../src/compiler/astro.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
+- An Astro expression that holds only a comment, such as `{/* c */}`, parses as a text child. Wrap the expression in `[...]` instead of parentheses, because parentheses fail on empty content.
+- Astro's text node `end` is unreliable. Compute it as `start + value.length`.
+- Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
+- The test edits again lost an anchor line when `edit` replaced a `describe` header with `new_str` that did not repeat it. Always include the anchor in `new_str` and re-grep the header afterwards.
+- Astro rejects a void tag inside a `{...}` expression, for example `<br>`. Write `<br />` or move the element out. This is a known limitation in the docs.

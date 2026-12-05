@@ -47,6 +47,39 @@ describe("install-i18n-works script", () => {
     expect(await readFile(path.join(dir, ".env.local"), "utf8")).toBe("OPENAI_API_KEY=keep-me\n");
   });
 
+  it("wires the Svelte Vite plugin after i18n-works when Svelte is a dependency", async () => {
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { svelte: "^5.0.0" } }));
+
+    const { status, output } = runInstaller(dir, "--skip-install");
+
+    expect(status).toBe(0);
+    expect(output).toContain("Framework: Svelte");
+    expect(output).toContain('import { svelte } from "@sveltejs/vite-plugin-svelte";');
+    expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), svelte()] });");
+  });
+
+  it("puts the plugin in astro.config.mjs under vite.plugins when Astro is a dependency", async () => {
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { astro: "^5.0.0", react: "^19.0.0" } }),
+    );
+
+    const { output } = runInstaller(dir, "--skip-install");
+
+    expect(output).toContain("Framework: Astro");
+    expect(output).toContain("// astro.config.mjs");
+    expect(output).toContain("export default defineConfig({ vite: { plugins: [i18nWorks()] } });");
+  });
+
+  it("uses the plain Vite config when no supported framework is listed", async () => {
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { vite: "^8.0.0" } }));
+
+    const { output } = runInstaller(dir, "--skip-install");
+
+    expect(output).toContain("Framework: none detected");
+    expect(output).toContain("export default defineConfig({ plugins: [i18nWorks()] });");
+  });
+
   it("uses the packageManager field over the lockfile, and reports the install command", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));
     await writeFile(path.join(dir, "bun.lock"), "");

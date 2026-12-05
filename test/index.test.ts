@@ -83,6 +83,37 @@ describe("transformSource", () => {
   });
 });
 
+describe("transformSource in Svelte and Astro files", () => {
+  const values = (code: string, filename: string) => {
+    const found = withIds(extractMessages(code, filename));
+    return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }).code;
+  };
+
+  it("injects the format import inside the Svelte instance script", () => {
+    const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n</script>\n<p>{t("{count} files", { count: 2 })}</p>\n`;
+    const out = values(code, "Files.svelte");
+    const injected = out.indexOf("import { formatMessage");
+    expect(injected).toBeGreaterThan(out.indexOf("<script"));
+    expect(injected).toBeLessThan(out.indexOf("</script>"));
+    expect(out).toContain('"{count} Dateien"');
+  });
+
+  it("injects the format import inside the Astro frontmatter", () => {
+    const code = `---\nimport { t } from "virtual:i18n-works";\n---\n<p>{t("{count} files", { count: 2 })}</p>\n`;
+    const out = values(code, "Files.astro");
+    expect(out.startsWith('---\nimport { formatMessage as __i18nWorksFormat } from "i18n-works/runtime";')).toBe(true);
+    expect(out).toContain('"{count} Dateien"');
+  });
+
+  it("injects runtime lookups into a Svelte script that uses the runtime", () => {
+    const code = `<script>\n  import { t } from "virtual:i18n-works";\n  const label = t("Save");\n</script>\n<p>{label}</p>\n`;
+    const found = withIds(extractMessages(code, "Save.svelte"));
+    const { code: out } = transformSource(code, "Save.svelte", found, "de", {}, true);
+    expect(out).toContain('import { lookup as __i18nWorksT } from "virtual:i18n-works";');
+    expect(out.indexOf("import { lookup")).toBeLessThan(out.indexOf("const label"));
+  });
+});
+
 describe("t() call sites", () => {
   const CODE = `import { t } from "virtual:i18n-works";\nconst items = [{ label: t("Shared with your team"), size: "12 KB" }, { label: "Private" }];\nexport const App = () => <p>{items.length}</p>;\n`;
   const messages = withIds(extractMessages(CODE, "Items.tsx"));
