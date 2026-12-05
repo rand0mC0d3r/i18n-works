@@ -108,4 +108,11 @@ describe("formatMessage", () => {
     expect(formatMessage("Use {", "en", { a: 1 })).toBe("Use {");
     expect(warn).toHaveBeenCalledOnce();
   });
+
+  it("logs a message that does not parse only once, however often it is rendered", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    expect(formatMessage("Repeat {again", "en", {})).toBe("Repeat {again");
+    expect(formatMessage("Repeat {again", "en", {})).toBe("Repeat {again");
+    expect(warn).toHaveBeenCalledOnce();
+  });
 });

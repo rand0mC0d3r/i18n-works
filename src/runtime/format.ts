@@ -34,7 +34,8 @@ class LruCache<V> {
 
 /** Upper bound on cached parsed messages and auto-plural templates. */
 const CACHE_LIMIT = 500;
-const formatters = new LruCache<IntlMessageFormat<MessageValues>>(CACHE_LIMIT);
+/** Parsed formatters. `null` marks a message that failed to parse, so the failure is logged once. */
+const formatters = new LruCache<IntlMessageFormat<MessageValues> | null>(CACHE_LIMIT);
 /** Plural ICU templates built by {@link formatAutoPluralMessage}. `null` marks a message that needs no template. */
 const autoPluralTemplates = new LruCache<string | null>(CACHE_LIMIT);
 
@@ -198,14 +199,21 @@ function buildAutoPluralTemplate(message: string, locale: string): string | null
  */
 export function formatMessage(message: string, locale: string, values: MessageValues): string {
   const key = `${locale}\u0000${message}`;
-  try {
-    let formatter = formatters.get(key);
-    if (!formatter) {
+  let formatter = formatters.get(key);
+  if (formatter === undefined) {
+    try {
       const numberFormatsByStyle = numberFormats(message, locale);
       const formats = Object.keys(numberFormatsByStyle).length ? { number: numberFormatsByStyle } : undefined;
       formatter = new IntlMessageFormat(message, locale, formats, ICU_PARSER_OPTIONS);
-      formatters.set(key, formatter);
+    } catch (error) {
+      formatters.set(key, null);
+      console.warn(pluginMessage(`could not format "${message}" for "${locale}".`), error);
+      return message;
     }
+    formatters.set(key, formatter);
+  }
+  if (formatter === null) return message;
+  try {
     // Without rich-text callbacks the result is a single string, but the type also allows an array of parts.
     return [formatter.format<string>(values)].flat().join("");
   } catch (error) {

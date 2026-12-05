@@ -104,3 +104,10 @@ Replaced the `arktype` runtime dependency with [validator.ts](../src/validator.t
 ## 2026-12-05: Svelte files are parsed twice in transform
 
 [transform.ts](../src/compiler/transform.ts) `importSlot` re-parses a `.svelte` file to find the instance script's offset, after `extractMessages` has already parsed it. The cost applies only to Svelte files that have messages and need an import added. Astro and JS files use one parse. Before caching the parse, measure this on a large Svelte project. Do not optimize without numbers, because the extra parse is limited to files that have messages.
+
+## 2026-12-06: Registry copy, pairing cursor and the Svelte parse, measured
+
+- `buildCatalogs` copied the registry with `structuredClone`. Measured on 5,000 entries and 2,000 cost records, a median of 10.6 ms against 0.6 ms for a per-record spread copy, so [engine.ts](../src/core/engine.ts) `copyRegistry` now does that. This is safe only because entries are flat and `CallCost` has one array field, `ids`, which is copied. Add any nested object to `copyRegistry` before adding it to these types.
+- `pairEntries` in [registry.ts](../src/identity/registry.ts) used `Array.shift()` on each component queue, which is O(n) per call. It now walks each queue with an index cursor. The output order is unchanged.
+- The Svelte double parse, which is the 2026-12-05 entry above, was measured on an 8 KB component with 40 markup blocks. `parseSvelteRoot` took about 1.5 to 1.7 ms, and `transformSource` with an import took about 1.2 to 1.7 ms, with run-to-run noise of about 0.5 ms. The second parse is real but small, about 1 ms per Svelte file that gets an import. Removing it means passing the parsed root through `transformSource`, which changes its signature. Not done.
+- The `engine.test.ts` "returns ambiguous sources and pruned orphans" test was run 25 times in a row and passed every time. Its flake was not reproduced.

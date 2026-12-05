@@ -172,3 +172,14 @@ The framework tabs in [installation.mdx](../documentation/verdant-velocity/src/c
 
 - A plain `npm install solid-js` now resolves to `solid-js` 2.0.4, which fails with `ERESOLVE` against `vite-plugin-solid` 2.11.17 (peer `^1.7.2`). The Solid tab pins `solid-js@^1.9.16`.
 - Vite cannot load a `vite.config.ts` from a project without `"type": "module"`. The config is bundled as CJS, and `i18n-works` is ESM-only, so the load fails with "This package is ESM only but it was tried to load by `require`". Starter templates set it, but a bare `npm init` does not.
+
+## 2026-12-06: Splitting browse-model into focused browse modules
+
+The browse screen lived in one 748-line file. It is now split by job. `browse-model.ts` keeps its public exports by re-export, so the importers and tests did not change.
+
+**What to remember**
+
+- Layout: [browse-layout.ts](../src/cli/browse-layout.ts) has segments, clipping, list rows, hints and the shared width constants. [browse-data.ts](../src/cli/browse-data.ts) has `Language`, comparison rows and message totals. [browse-reduce.ts](../src/cli/browse-reduce.ts) has `BrowseState`, `BrowseKey` and the keypress reducers. [browse-compare.ts](../src/cli/browse-compare.ts) renders the comparison view and details pane. Cost rendering is in [browse-costs.ts](../src/cli/browse-costs.ts).
+- Import direction: data and layout are the base. Reduce imports costs, data and layout. Compare imports reduce for types only. Model imports everything. Nothing imports back up, so there are no cycles.
+- `renderCosts` takes the row number, not `CostsState`. Taking the state would create a cycle between costs and reduce.
+- `browse-model.ts` still exports every name it exported before, including `renderScreen`, `reduceKey`, `formatLanguageList` and `comparisonRows`. Keep new browse code in the matching module and re-export from `browse-model.ts` only when an importer needs it.

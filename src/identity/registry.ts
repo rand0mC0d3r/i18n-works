@@ -71,14 +71,15 @@ function sortByKey<T>(items: T[], keyOf: (item: T) => string): void {
 function pairEntries(current: ExtractedMessage[], previous: RegistryEntry[]): (RegistryEntry | undefined)[] {
   const pairs = new Array<RegistryEntry | undefined>(current.length);
   const taken = new Set<RegistryEntry>();
-  const byComponent = new Map<string, RegistryEntry[]>();
+  const byComponent = new Map<string, { entries: RegistryEntry[]; next: number }>();
   for (const entry of previous) {
-    const queue = byComponent.get(entry.component) ?? [];
-    queue.push(entry);
+    const queue = byComponent.get(entry.component) ?? { entries: [], next: 0 };
+    queue.entries.push(entry);
     byComponent.set(entry.component, queue);
   }
   current.forEach((message, index) => {
-    const match = byComponent.get(message.component)?.shift();
+    const queue = byComponent.get(message.component);
+    const match = queue && queue.next < queue.entries.length ? queue.entries[queue.next++] : undefined;
     if (match) {
       pairs[index] = match;
       taken.add(match);

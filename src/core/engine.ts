@@ -11,6 +11,18 @@ import type {
 import { mapWithConcurrency } from "./concurrency.js";
 import { type LocaleTranslation, translateLocale } from "./translate.js";
 
+/**
+ * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
+ * shallow copy per record is enough.
+ */
+function copyRegistry(source: Registry): Registry {
+  const entries: Registry["entries"] = {};
+  for (const [id, entry] of Object.entries(source.entries)) entries[id] = { ...entry };
+  const costs: Registry["costs"] = {};
+  for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
+  return { version: source.version, entries, costs };
+}
+
 /** Inputs for {@link buildCatalogs}. */
 export interface CatalogBuildInput {
   /** Messages extracted from each source file, in the order the files were found. */
@@ -59,7 +71,7 @@ export interface CatalogBuildResult {
  * (apart from the IDs of newly seen messages, which are random).
  */
 export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBuildResult> {
-  const registry = structuredClone(input.registry);
+  const registry = copyRegistry(input.registry);
   const { ambiguous, messages } = reconcile(
     registry,
     input.files.flatMap((f) => f.messages),

@@ -242,18 +242,18 @@ export class Syncer {
       else report.warn(message);
     }
 
-    await state.writeLocale(localeFilePath(outDir, sourceLocale), result.sourceFile);
+    // The registry is written first: if a catalogue write is interrupted, the IDs it refers to are still stored.
+    await Promise.all([
+      state.writeLocale(localeFilePath(outDir, sourceLocale), result.sourceFile),
+      ...[...result.locales].map(([locale, translation]) =>
+        state.writeLocale(localeFilePath(outDir, locale), translation.file),
+      ),
+    ]);
     // Sidecars from pre-merge builds only need deleting once; later syncs cannot recreate them.
     if (!state.legacySidecarsRemoved) {
       await removeLegacySidecars(outDir, [sourceLocale, ...this.locales]);
       state.legacySidecarsRemoved = true;
     }
-
-    await Promise.all(
-      [...result.locales].map(([locale, translation]) =>
-        state.writeLocale(localeFilePath(outDir, locale), translation.file),
-      ),
-    );
     const nextCatalogs = new Map<string, Catalog>([[sourceLocale, result.sourceFile.messages]]);
     for (const [locale, translation] of result.locales) nextCatalogs.set(locale, translation.file.messages);
     // A failed locale keeps its previous file on disk, so the build keeps serving the previous text for it.

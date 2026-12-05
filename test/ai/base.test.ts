@@ -65,6 +65,19 @@ describe("BatchedProvider retries", () => {
     expect(result).toEqual({ a: "Speichern" });
   });
 
+  it("lets another batch send its request while a rate-limited batch waits to retry", async () => {
+    vi.useFakeTimers();
+    fetchMock
+      .mockResolvedValueOnce(rateLimited("60"))
+      .mockResolvedValueOnce(chat({ b: "Löschen" }))
+      .mockResolvedValueOnce(chat({ a: "Speichern" }));
+    const pending = provider({ concurrency: 1, batchSize: 1 }).translate(input([request("a"), request("b")]));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(60_000);
+    await expect(pending).resolves.toEqual({ a: "Speichern", b: "Löschen" });
+  });
+
   it("caps Retry-After at 60 seconds", async () => {
     vi.useFakeTimers();
     fetchMock.mockResolvedValueOnce(rateLimited("3600")).mockResolvedValueOnce(chat({ a: "Speichern" }));

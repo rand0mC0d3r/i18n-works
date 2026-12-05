@@ -113,7 +113,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
       batches.push(input.messages.slice(start, start + batchSize));
 
     const settled = await Promise.allSettled(
-      batches.map((batch) => this.slots.run(() => this.translateBatch({ ...input, messages: batch }))),
+      batches.map((batch) => this.translateBatch({ ...input, messages: batch })),
     );
     const result: Catalog = {};
     const errors: unknown[] = [];
@@ -146,7 +146,8 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
     const retryDelayMs = this.options.retryDelayMs ?? 500;
     for (let attempt = 0; ; attempt++) {
       try {
-        return await this.request(input);
+        // The slot is held only while a request is in flight, so a batch waiting out a backoff does not block others.
+        return await this.slots.run(() => this.request(input));
       } catch (error) {
         // Errors thrown by fetch itself (network failure, timeout) are transient and retried.
         const retryable = !(error instanceof ProviderError) || error.retryable;
