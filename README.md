@@ -3,7 +3,6 @@
 # 🌍 i18n-works (AI-powered i18n plugin) & CLI tools
 
 [![npm version](https://img.shields.io/npm/v/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
-[![npm downloads](https://img.shields.io/npm/dm/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
 [![Node.js version](https://img.shields.io/node/v/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
 [![Tests and build](https://github.com/rand0mC0d3r/i18n-works/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/rand0mC0d3r/i18n-works/actions/workflows/release.yml)
 [![GitHub release](https://img.shields.io/github/v/release/rand0mC0d3r/i18n-works.svg)](https://github.com/rand0mC0d3r/i18n-works/releases)
