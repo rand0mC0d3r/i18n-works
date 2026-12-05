@@ -12,4 +12,4 @@ Set `costs: true` to log each AI request that produced translations, prefixed `[
 
 The same request is also stored in the `costs` object of `registry.json`, keyed by a `call_` ID, with `at`, `sourceLocale`, `locale`, `provider`, `model`, `ids`, `inputTokens`, `outputTokens` and `cost` (omitted when the model has no price). Records are written only while `costs` is on. Nothing removes them, so the object grows with every call. Calls from custom providers that do not report usage are logged but not stored.
 
-To see these records in a table, use the costs view of the [browse command](../maintenance/cli/#browse-cli).
+To see these records in a table, use the costs view of the [browse command](../maintenance/browse-cli/).

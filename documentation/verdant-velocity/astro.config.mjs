@@ -61,6 +61,8 @@ export default defineConfig({
           items: [
             { label: "Orphans and retention", slug: "maintenance/orphans-and-retention" },
             { label: "Command-line tool", slug: "maintenance/cli" },
+            { label: "Prune command", slug: "maintenance/prune-cli" },
+            { label: "Browse command", slug: "maintenance/browse-cli" },
             { label: "Debugging", slug: "debugging" },
           ],
         },
