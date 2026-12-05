@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_04111fc12fce44db": {
+      "id": "msg_04111fc12fce44db",
+      "source": "Welcome to Web Components",
+      "component": "<module>",
+      "fingerprint": "43346221eca0ddf492679ad5",
+      "location": "/home/bogdan/git/i18n-works/examples/web-components/src/greeting-card.ts:200",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:16:21.291Z",
+      "lastSeen": "2026-12-05T22:26:51.973Z"
+    },
+    "msg_4a4a590b39244d4b": {
+      "id": "msg_4a4a590b39244d4b",
+      "source": "{count} files",
+      "component": "<module>",
+      "fingerprint": "7a6b6c152692bfd27bd3544f",
+      "location": "/home/bogdan/git/i18n-works/examples/web-components/src/greeting-card.ts:248",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:16:21.291Z",
+      "lastSeen": "2026-12-05T22:26:51.973Z"
+    }
+  },
+  "costs": {}
+}

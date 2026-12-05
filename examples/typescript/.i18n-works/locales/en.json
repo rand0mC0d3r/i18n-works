@@ -1,0 +1,7 @@
+{
+  "messages": {
+    "msg_db79bd0781194e67": "Hello {name}, welcome to plain TypeScript",
+    "msg_3ac6934dcfcf4ecd": "{count} files"
+  },
+  "sources": {}
+}

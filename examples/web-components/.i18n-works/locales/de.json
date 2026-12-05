@@ -1,0 +1,10 @@
+{
+  "messages": {
+    "msg_04111fc12fce44db": "Willkommen bei Web Components",
+    "msg_4a4a590b39244d4b": "{count} Dateien"
+  },
+  "sources": {
+    "msg_04111fc12fce44db": "Welcome to Web Components",
+    "msg_4a4a590b39244d4b": "{count} files"
+  }
+}
