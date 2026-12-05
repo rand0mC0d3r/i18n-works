@@ -5,7 +5,7 @@ template: splash
 hero:
   tagline: Build and run-time localization for t() strings, translated by AI providers. Wrap user-facing copy in t(), and let the plugin extract, identify and translate it.
   image:
-    file: ../../assets/i18n-works/logo.png
+    file: ../../assets/i18n-works/logoTransparent.png
   actions:
     - text: Get started
       link: ./getting-started/overview/
@@ -22,9 +22,30 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](./reference/known-limitations/) before shipping to production. Pin the version while in beta.
 :::
 
+## Plays nicely with
+
+```sh
+bun add -D i18n-works
+```
+
+<CardGrid>
+  <Card title="React" icon="seti:react">
+    React 19.0.0 or later
+  </Card>
+  <Card title="Svelte" icon="seti:svelte">
+   Svelte 5.46.4 or later
+  </Card>
+  <Card title="Astro" icon="astro">
+    Astro 7.0.0 or later
+  </Card>
+  <Card title="Solid" icon="solidjs">
+    Solid 2.0.0 or later
+  </Card>
+</CardGrid>
+
 ## Features
 
-<CardGrid stagger>
+<CardGrid>
   <Card title="Extraction" icon="pencil">
     String literals passed to `t("...")` imported from `virtual:i18n-works` are extracted. Nothing else is, so JSX text
     and attributes need `t()` too.
