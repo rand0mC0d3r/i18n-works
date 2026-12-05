@@ -115,3 +115,15 @@ Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files fail
 - Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
 - The test edits again lost an anchor line when `edit` replaced a `describe` header with `new_str` that did not repeat it. Always include the anchor in `new_str` and re-grep the header afterwards.
 - Astro rejects a void tag inside a `{...}` expression, for example `<br>`. Write `<br />` or move the element out. This is a known limitation in the docs.
+
+## 2026-12-07: Astro needs the transform to run before Astro's own compiler
+
+Astro compiles `.astro` files in its own `enforce: "pre"` transform. Our plugin used the default order, so it saw compiled JavaScript instead of the template. The output was untranslated (`<h1>Save</h1>`) and the build warned that the file "changed while it was being indexed". The transform hook in [plugin.ts](../src/plugin.ts) now sets `order: "pre"`.
+
+**What to remember**
+
+- Keep `order: "pre"` on the transform hook. Without it, Astro projects build without errors but show untranslated text.
+- Astro 7 depends on `@astrojs/compiler-rs`, not `@astrojs/compiler`. Users must install `@astrojs/compiler` themselves, which the installation docs now say.
+- Solid: `vite-plugin-solid@2.11.17` declares `solid-js ^1.7.2`, but `babel-preset-solid@1.9.19` needs `solid-js` 1.9.16. The minimal matrix row pins 1.9.16. Solid 2.x is untested.
+- Svelte's real floor is 5.46.4, because `@sveltejs/vite-plugin-svelte@7.0.0` peers `svelte ^5.46.4`. The package peer range is `>=5.46.4` to match.
+- Lint covers `examples/`. Examples cannot run top-level side effects (`bun/no-side-effects-on-import`, `bun/no-env-at-module-scope`), so they export `start()` and read env inside `defineConfig`. `import/no-unresolved` still fires on `virtual:i18n-works`, so the Solid example is not lint-clean yet.

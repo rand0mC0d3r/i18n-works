@@ -92,10 +92,13 @@ describe("i18nWorks plugin", () => {
   const localeFile = (locale: string) => path.join(root, ".i18n-works/locales", `${locale}.json`);
 
   function start(options: I18nWorksOptions, command: "build" | "serve" = "build", sourcemap = false): Hooks {
-    const plugin = i18nWorks(options) as unknown as Hooks;
+    // The transform hook is an object with an order and a handler; the tests call the handler directly.
+    const plugin = i18nWorks(options) as unknown as Omit<Hooks, "transform"> & {
+      transform: { handler: Hooks["transform"] };
+    };
     plugin.config({ root }, { command, mode: "test" });
     plugin.configResolved({ root, command, logger, build: { sourcemap } });
-    return plugin;
+    return { ...plugin, transform: plugin.transform.handler };
   }
 
   it("bakes the translated text into the source on transform in build mode", async () => {

@@ -144,39 +144,43 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
     async buildStart() {
       await syncer.sync({ info: (m) => this.info(m), warn: (m) => this.warn(m), error: (m) => this.error(m) });
     },
-    async transform(code, id) {
-      const file = id.split("?")[0];
-      if (!syncer.state.fileMessages.has(file)) return null;
-      // Hashed once: the same hash decides whether the index is stale and whether the messages still fit this code.
-      const codeHash = hashContent(code);
-      if (codeHash !== syncer.state.hashOf(file)) {
-        // The file changed after it was indexed, e.g. the watcher has not fired yet; re-index once.
-        await syncer.runSync(reporterFor(config.logger), file);
-      }
-      const messages = syncer.state.fileMessages.get(file);
-      if (!messages || codeHash !== syncer.state.hashOf(file)) {
-        if (!syncer.state.warnedFiles.has(file)) {
-          syncer.state.warnedFiles.add(file);
-          this.warn(pluginMessage(`${file} changed while it was being indexed; its messages are left untranslated.`));
+    transform: {
+      // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.
+      order: "pre",
+      async handler(code, id) {
+        const file = id.split("?")[0];
+        if (!syncer.state.fileMessages.has(file)) return null;
+        // Hashed once: the same hash decides whether the index is stale and whether the messages still fit this code.
+        const codeHash = hashContent(code);
+        if (codeHash !== syncer.state.hashOf(file)) {
+          // The file changed after it was indexed, e.g. the watcher has not fired yet; re-index once.
+          await syncer.runSync(reporterFor(config.logger), file);
         }
-        return null;
-      }
-      // A module with no messages comes out unchanged, so there is nothing to transform.
-      if (messages.length === 0) return null;
-      const locale = syncer.isServing() ? syncer.sourceLocale : syncer.selectedLocale();
-      // The dev server always uses source maps; a build only needs them when Vite writes sourcemaps.
-      const withMap = syncer.isServing() || Boolean(config.build.sourcemap);
-      const result = transformSource(
-        code,
-        file,
-        messages,
-        locale,
-        syncer.state.catalogs.get(locale) ?? {},
-        syncer.delivery === "runtime",
-        syncer.sourceLocale,
-        withMap,
-      );
-      return { code: result.code, map: result.map };
+        const messages = syncer.state.fileMessages.get(file);
+        if (!messages || codeHash !== syncer.state.hashOf(file)) {
+          if (!syncer.state.warnedFiles.has(file)) {
+            syncer.state.warnedFiles.add(file);
+            this.warn(pluginMessage(`${file} changed while it was being indexed; its messages are left untranslated.`));
+          }
+          return null;
+        }
+        // A module with no messages comes out unchanged, so there is nothing to transform.
+        if (messages.length === 0) return null;
+        const locale = syncer.isServing() ? syncer.sourceLocale : syncer.selectedLocale();
+        // The dev server always uses source maps; a build only needs them when Vite writes sourcemaps.
+        const withMap = syncer.isServing() || Boolean(config.build.sourcemap);
+        const result = transformSource(
+          code,
+          file,
+          messages,
+          locale,
+          syncer.state.catalogs.get(locale) ?? {},
+          syncer.delivery === "runtime",
+          syncer.sourceLocale,
+          withMap,
+        );
+        return { code: result.code, map: result.map };
+      },
     },
     async handleHotUpdate({ file }) {
       // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.

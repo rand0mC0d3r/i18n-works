@@ -13,9 +13,11 @@ npm install -D i18n-works
 
 Equivalent commands: `bun add -D`, `pnpm add -D`, or `yarn add -D`, with the same package name.
 
-- Requires **Vite 8+** (peer dependency) and **Node.js 26+**.
+- Requires **Vite 8.0 or later** (peer dependency) and **Node.js 26** (tested on 26.7.0).
 - Keep your framework's Vite plugin in the config: `@vitejs/plugin-react` for React, `vite-plugin-solid` for Solid, `@sveltejs/vite-plugin-svelte` for Svelte. Astro takes Vite plugins through `astro.config`.
-- Svelte and Astro files need their compiler to be installed too: `npm install -D svelte` or `npm install -D @astrojs/compiler`. These are optional peer dependencies, and the plugin reports which one is missing when it parses a file that needs it. Astro projects already have `@astrojs/compiler`.
+- Svelte and Astro files need their compiler to be installed too: `npm install -D svelte` (5.46.4 or later is tested) or `npm install -D @astrojs/compiler`. These are optional peer dependencies, and the plugin reports which one is missing when it parses a file that needs it. Astro 7 does not install `@astrojs/compiler` itself, so add it to your project.
+
+See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
 ## 2. Add your API key
 
@@ -96,7 +98,7 @@ Two files help an AI coding agent set the plugin up in your project:
 - [llms.txt](https://github.com/rand0mC0d3r/i18n-works/blob/main/llms.txt): a reference written for LLMs. It is also shipped in the npm package, so agents can read `node_modules/i18n-works/llms.txt`.
 - [scripts/install-i18n-works.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/install-i18n-works.mjs): a dependency-free Node script. Copy it into your repository and run `node install-i18n-works.mjs`. It installs the package with your package manager, adds `.env.local` to `.gitignore`, creates a template `.env.local`, and prints the setup steps (`vite-i18n.config.js` and `vite.config.ts`). Use `--dry-run` to preview and `--skip-install` to skip the install.
 
-## Try the bundled example
+## Try the bundled examples
 
 The [`example/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/example) folder contains a React document dashboard. It is a separate project with its own `package.json`, and it uses the published `i18n-works` package rather than this repository's source:
 
@@ -108,3 +110,5 @@ bun run build    # production build into example/dist
 ```
 
 The example reads provider keys from `example/.env.local`.
+
+The repository also has Svelte, Solid and Astro examples in [`examples/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples). They use an offline fake provider, so they build without API keys. They install this repository's package with `file:../..`, so run `bun run build` in the repository root first, then `npm install` in the example folder. Each example has `build` and `build:de` scripts, and the Svelte and Solid examples also have `build:runtime`.

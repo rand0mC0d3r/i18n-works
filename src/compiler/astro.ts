@@ -1,6 +1,7 @@
 import { basename, extname } from "node:path";
 
 import type * as AstroCompiler from "@astrojs/compiler/sync";
+import type { DiagnosticSeverity } from "@astrojs/compiler/types";
 
 import { parseScript, type SourceRegion } from "./ast.js";
 import { loadPeer } from "./peer.js";
@@ -22,7 +23,7 @@ interface Span {
 }
 
 /** Astro's `DiagnosticSeverity.Error`. The enum is type-only in the compiler's declarations, so the value is inlined. */
-const ERROR_SEVERITY = 1;
+const ERROR_SEVERITY: DiagnosticSeverity.Error = 1;
 /** Length of the opening `---` fence of frontmatter. */
 const FENCE_LENGTH = 3;
 

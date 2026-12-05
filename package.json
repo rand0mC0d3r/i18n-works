@@ -93,7 +93,7 @@
   "peerDependencies": {
     "@astrojs/compiler": "^4.0.0",
     "rolldown": ">=1.4.0",
-    "svelte": ">=5.0.0",
+    "svelte": ">=5.46.4",
     "vite": ">=8.0.0"
   },
   "peerDependenciesMeta": {

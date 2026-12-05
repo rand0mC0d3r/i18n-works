@@ -1,0 +1,12 @@
+{
+  "messages": {
+    "msg_affa50ce99a44294": "DE <Save>",
+    "msg_aa9e4a4781014553": "DE <Save the current document>",
+    "msg_c0632ec37b8248d9": "DE <Hello {name}>"
+  },
+  "sources": {
+    "msg_affa50ce99a44294": "Save",
+    "msg_aa9e4a4781014553": "Save the current document",
+    "msg_c0632ec37b8248d9": "Hello {name}"
+  }
+}

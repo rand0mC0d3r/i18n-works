@@ -1,0 +1,18 @@
+{
+  "name": "i18n-works-example-svelte",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:de": "I18N_WORKS_LOCALE=de vite build",
+    "build:runtime": "I18N_DELIVERY=runtime vite build"
+  },
+  "dependencies": {
+    "i18n-works": "file:../..",
+    "svelte": "5.60.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "vite": "8.4.1"
+  }
+}

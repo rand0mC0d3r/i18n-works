@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_affa50ce99a44294": {
+      "id": "msg_affa50ce99a44294",
+      "source": "Save",
+      "component": "index",
+      "fingerprint": "334906c15c1e6ae3b5214e1d",
+      "location": "/home/bogdan/git/i18n-works/examples/astro/src/pages/index.astro:97",
+      "status": "active",
+      "firstSeen": "2026-12-05T21:29:12.761Z",
+      "lastSeen": "2026-12-05T21:32:40.065Z"
+    },
+    "msg_aa9e4a4781014553": {
+      "id": "msg_aa9e4a4781014553",
+      "source": "Save the current document",
+      "component": "index",
+      "fingerprint": "76e204f397b86dae495053ce",
+      "location": "/home/bogdan/git/i18n-works/examples/astro/src/pages/index.astro:129",
+      "status": "active",
+      "firstSeen": "2026-12-05T21:29:12.761Z",
+      "lastSeen": "2026-12-05T21:32:40.065Z"
+    },
+    "msg_c0632ec37b8248d9": {
+      "id": "msg_c0632ec37b8248d9",
+      "source": "Hello {name}",
+      "component": "index",
+      "fingerprint": "a0edd07f68b11dbac2ba3da6",
+      "location": "/home/bogdan/git/i18n-works/examples/astro/src/pages/index.astro:162",
+      "status": "active",
+      "firstSeen": "2026-12-05T21:29:12.761Z",
+      "lastSeen": "2026-12-05T21:32:40.065Z"
+    }
+  },
+  "costs": {}
+}

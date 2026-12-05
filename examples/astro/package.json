@@ -1,0 +1,14 @@
+{
+  "name": "i18n-works-example-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "build:de": "I18N_WORKS_LOCALE=de astro build"
+  },
+  "dependencies": {
+    "@astrojs/compiler": "4.0.0",
+    "astro": "7.4.14",
+    "i18n-works": "file:../.."
+  }
+}
