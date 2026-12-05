@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="semantic-release">
 </div>
 
-# i18n-works (AI-powered i18n plugin) & CLI tools
+# i18n-works (Vite-plugin) & CLI tools & 🤖
 
 ![i18n-works](images/banner.png)
 
