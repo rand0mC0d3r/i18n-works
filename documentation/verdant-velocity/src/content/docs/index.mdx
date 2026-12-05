@@ -1,0 +1,45 @@
+---
+title: i18n-works
+description: Build and run-time localization for t() strings, translated by AI providers.
+template: splash
+hero:
+  tagline: Build and run-time localization for t() strings, translated by AI providers. Wrap user-facing copy in t(), and let the plugin extract, identify and translate it.
+  image:
+    file: ../../assets/i18n-works/landing2.png
+  actions:
+    - text: Get started
+      link: /getting-started/overview/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/rand0mC0d3r/i18n-works
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+:::caution[Beta]
+Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](/reference/known-limitations/) before shipping to production. Pin the version while in beta.
+:::
+
+## Features
+
+<CardGrid stagger>
+  <Card title="Extraction" icon="pencil">
+    String literals passed to `t("...")` imported from `virtual:i18n-works` are extracted. Nothing else is, so JSX text
+    and attributes need `t()` too.
+  </Card>
+  <Card title="Identity" icon="approve-check">
+    Opaque, persistent message IDs stored in `.i18n-works/registry.json`. Moving or renaming files and components does
+    not change IDs.
+  </Card>
+  <Card title="Translation" icon="rocket">
+    Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent. Source
+    English is always the fallback.
+  </Card>
+  <Card title="Delivery" icon="setting">
+    `build` produces one compiled bundle per locale. `runtime` produces one bundle, with locales loaded on demand.
+  </Card>
+</CardGrid>
+
+Start with the [overview](/getting-started/overview/), then follow the [installation steps](/getting-started/installation/).

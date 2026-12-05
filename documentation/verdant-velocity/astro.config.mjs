@@ -1,0 +1,77 @@
+// @ts-check
+import starlight from "@astrojs/starlight";
+import mermaid from "astro-mermaid";
+import { defineConfig } from "astro/config";
+
+// https://astro.build/config
+export default defineConfig({
+  integrations: [
+    // Must come before starlight so Mermaid blocks are rendered.
+    mermaid(),
+    starlight({
+      title: "i18n-works",
+      description: "Build and run-time localization for t() strings, translated by AI providers.",
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/rand0mC0d3r/i18n-works" }],
+      sidebar: [
+        {
+          label: "Getting started",
+          items: [
+            { label: "Overview", slug: "getting-started/overview" },
+            { label: "Installation", slug: "getting-started/installation" },
+          ],
+        },
+        {
+          label: "How it works",
+          items: [
+            { label: "Overview", slug: "how-it-works/overview" },
+            { label: "Writing strings", slug: "how-it-works/writing-strings" },
+            { label: "Extract and identify", slug: "how-it-works/extract-and-identify" },
+            { label: "Translate", slug: "how-it-works/translate" },
+            { label: "Transform", slug: "how-it-works/transform" },
+            { label: "Dev server", slug: "how-it-works/dev-server" },
+          ],
+        },
+        {
+          label: "Guides",
+          items: [
+            { label: "Delivery modes", slug: "guides/delivery-modes" },
+            { label: "CI builds per locale", slug: "guides/ci-builds" },
+            { label: "Runtime locale switcher", slug: "guides/runtime-locale-switcher" },
+            { label: "Locale groups", slug: "guides/locale-groups" },
+          ],
+        },
+        {
+          label: "Configuration",
+          items: [{ label: "Plugin options", slug: "configuration/plugin-options" }],
+        },
+        {
+          label: "Providers",
+          items: [
+            { label: "Choosing a provider", slug: "providers/choosing-a-provider" },
+            { label: "Provider options", slug: "providers/provider-options" },
+            { label: "Multiple providers and fallback", slug: "providers/multiple-providers" },
+            { label: "Custom providers", slug: "providers/custom-providers" },
+          ],
+        },
+        {
+          label: "Maintenance",
+          items: [
+            { label: "Orphans and retention", slug: "maintenance/orphans-and-retention" },
+            { label: "Command-line tool", slug: "maintenance/cli" },
+            { label: "Debugging", slug: "debugging" },
+          ],
+        },
+        {
+          label: "Reference",
+          items: [
+            { label: "Reliability", slug: "reliability" },
+            { label: "Upgrading", slug: "upgrading" },
+            { label: "Known limitations", slug: "reference/known-limitations" },
+            { label: "Design rules", slug: "reference/design-rules" },
+            { label: "Test coverage and release", slug: "reference/test-coverage-and-release" },
+          ],
+        },
+      ],
+    }),
+  ],
+});

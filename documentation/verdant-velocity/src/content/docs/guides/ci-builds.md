@@ -1,0 +1,27 @@
+---
+title: CI builds per locale
+description: Build one bundle per locale in a CI matrix by setting the locale or I18N_WORKS_LOCALE.
+---
+
+Set `locale` or the `I18N_WORKS_LOCALE` variable. Only that locale is translated and compiled:
+
+```js
+// vite-i18n.config.js
+export default {
+  locales: ["en", "de", "fr"],
+  locale: process.env.I18N_WORKS_LOCALE, // undefined = all locales
+  provider: new OpenAICompatibleProvider({ apiKey: process.env.OPENAI_API_KEY, model: "gpt-4.1-mini" }),
+  failOnMissingProvider: true,
+};
+```
+
+```yaml
+# .github/workflows/build.yml (excerpt)
+strategy:
+  matrix:
+    locale: [en, de, fr]
+steps:
+  - run: I18N_WORKS_LOCALE=${{ matrix.locale }} npx vite build --outDir dist/${{ matrix.locale }}
+```
+
+Each job writes its own bundle into `dist/<locale>`. See [Delivery modes](/guides/delivery-modes/#build-delivery) for the rules that apply to build delivery.

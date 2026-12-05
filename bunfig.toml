@@ -15,7 +15,7 @@ jsdoc = true
 [lint]
 plugins = ["unused-imports", "import"]
 typeAware = true
-ignorePatterns = ["scripts/install-i18n-works.mjs"]
+ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**"]
 
 [lint.rules]
 "@typescript-eslint/consistent-type-imports" = "error"
