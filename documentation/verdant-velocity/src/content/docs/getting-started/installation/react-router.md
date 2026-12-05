@@ -1,0 +1,55 @@
+---
+title: Install in React Router 7
+description: Set up i18n-works in a React Router 7 project. Add i18nWorks() before reactRouter() and set include so the app/ folder is scanned.
+---
+
+Complete [steps 1 to 3](../) first. This page covers the React Router 7 part of step 4.
+
+## Install React Router 7 and its Vite plugin
+
+The example pins `react-router` 7.18.7 with React 19.3.1.
+
+```sh
+npm install react-router @react-router/node
+npm install -D @react-router/dev
+```
+
+## Add the plugins
+
+Add `i18nWorks()` before `reactRouter()`:
+
+```ts title="vite.config.ts"
+import { reactRouter } from "@react-router/dev/vite";
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [i18nWorks(), reactRouter()],
+});
+```
+
+## Scan the app/ folder
+
+React Router keeps route code in `app/`, but the default `include` only scans `src/`. Set `include` in `vite-i18n.config.js`, or the registry stays empty:
+
+```js title="vite-i18n.config.js"
+export default {
+  locales: ["en", "de"],
+  sourceLocale: "en",
+  include: ["app/**/*.{ts,tsx,js,jsx}"],
+};
+```
+
+## Use t() in your components
+
+```tsx title="app/components/Save.tsx"
+import { t } from "virtual:i18n-works";
+
+export function Save() {
+  return <h1>{t("Save")}</h1>;
+}
+```
+
+## Next steps
+
+Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

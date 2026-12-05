@@ -1,0 +1,51 @@
+---
+title: Install in Astro
+description: Set up i18n-works in an Astro project. Add i18nWorks() through astro.config, install @astrojs/compiler, and build with astro build instead of vite build.
+---
+
+Complete [steps 1 to 3](../) first. This page covers the Astro part of step 4.
+
+Astro 7.0.0 is the minimum tested version.
+
+## Install the Astro compiler
+
+Astro 7 does not install the compiler that parses `.astro` files, so install `@astrojs/compiler` yourself (4.0.0 is tested). The compiler is an optional peer dependency. The plugin reports it as missing when it parses a `.astro` file.
+
+```sh
+npm install -D @astrojs/compiler
+```
+
+## Add the plugin
+
+Astro takes Vite plugins through `astro.config`. You do not need a framework Vite plugin.
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import i18nWorks from "i18n-works";
+
+export default defineConfig({
+  vite: {
+    plugins: [i18nWorks()],
+  },
+});
+```
+
+## Use t() in your pages
+
+```astro title="src/pages/index.astro"
+---
+import { t } from "virtual:i18n-works";
+---
+
+<html lang="en">
+  <body>
+    <h1>{t("Save")}</h1>
+  </body>
+</html>
+```
+
+Build with `astro build` (or run `astro dev`). Do not run `vite build` on an Astro project, because it cannot find the page entry.
+
+## Next steps
+
+Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

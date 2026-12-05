@@ -9,7 +9,7 @@
 //   1. Detects the package manager from the packageManager field or the lockfile.
 //   2. Adds the plugin as a dev dependency, unless it is already listed.
 //   3. Makes sure .gitignore ignores .env.local, and creates a template .env.local if missing.
-//   4. Detects the framework (Astro, Svelte, Solid or React) and prints the config snippet to apply. The config is not edited automatically.
+//   4. Detects the framework (Astro, Svelte, Solid, TanStack Start, React Router 7 or React) and prints the config snippet to apply. The config is not edited automatically.
 
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -38,24 +38,42 @@ const LOCKFILES = [
   ["yarn.lock", "yarn"],
   ["package-lock.json", "npm"],
 ];
-// Checked in order, so Astro wins when it sits next to another framework. `plugin` is the Vite plugin that goes
-// after i18n-works. Astro configures Vite through astro.config instead, so it has no plugin entry.
+// Checked in order, so Astro wins when it sits next to another framework. `plugins` are the Vite plugins that go
+// after i18n-works, in order. `include` is an extra vite-i18n.config.js option, and `note` is printed after the
+// snippet. Astro configures Vite through astro.config instead, so it has no plugins. TanStack Start and React Router 7
+// both list React, so they come before the plain React entry.
 const FRAMEWORKS = [
   { dependency: "astro", name: "Astro" },
   {
     dependency: "svelte",
     name: "Svelte",
-    plugin: { importLine: 'import { svelte } from "@sveltejs/vite-plugin-svelte";', call: "svelte()" },
+    plugins: [{ importLine: 'import { svelte } from "@sveltejs/vite-plugin-svelte";', call: "svelte()" }],
   },
   {
     dependency: "solid-js",
     name: "Solid",
-    plugin: { importLine: 'import solid from "vite-plugin-solid";', call: "solid()" },
+    plugins: [{ importLine: 'import solid from "vite-plugin-solid";', call: "solid()" }],
+  },
+  {
+    dependency: "@tanstack/react-start",
+    name: "TanStack Start",
+    plugins: [
+      { importLine: 'import { nitro } from "nitro/vite";', call: "nitro()" },
+      { importLine: 'import { tanstackStart } from "@tanstack/react-start/plugin/vite";', call: "tanstackStart()" },
+      { importLine: 'import viteReact from "@vitejs/plugin-react";', call: "viteReact()" },
+    ],
+    note: "This snippet imports nitro and @vitejs/plugin-react, so install both first.",
+  },
+  {
+    dependency: "@react-router/dev",
+    name: "React Router 7",
+    plugins: [{ importLine: 'import { reactRouter } from "@react-router/dev/vite";', call: "reactRouter()" }],
+    include: 'include: ["app/**/*.{ts,tsx,js,jsx}"],',
   },
   {
     dependency: "react",
     name: "React",
-    plugin: { importLine: 'import react from "@vitejs/plugin-react";', call: "react()" },
+    plugins: [{ importLine: 'import react from "@vitejs/plugin-react";', call: "react()" }],
   },
 ];
 
@@ -72,9 +90,9 @@ function configSnippet(framework) {
       `export default defineConfig({ vite: { plugins: [${plugins.join(", ")}] } });`,
     ].join("\n");
   }
-  if (framework?.plugin !== undefined) {
-    imports.unshift(framework.plugin.importLine);
-    plugins.push(framework.plugin.call);
+  if (framework?.plugins !== undefined) {
+    imports.unshift(...framework.plugins.map((plugin) => plugin.importLine));
+    plugins.push(...framework.plugins.map((plugin) => plugin.call));
   }
   return [
     "// vite.config.ts",
@@ -91,6 +109,8 @@ function nextSteps(framework) {
     .split("\n")
     .map((line) => (line === "" ? "" : `       ${line}`))
     .join("\n");
+  const include = framework?.include === undefined ? "" : `\n           ${framework.include}`;
+  const note = framework?.note === undefined ? "" : `\n\n       Note: ${framework.note}`;
   return `
 Next steps (for you or your AI agent):
   1. Create vite-i18n.config.js next to vite.config with the plugin options as the default export. Keys are read from .env.local:
@@ -102,14 +122,14 @@ Next steps (for you or your AI agent):
          const env = loadEnv(mode, process.cwd(), "");
          return {
            locales: ["en", "de"],
-           sourceLocale: "en",
+           sourceLocale: "en",${include}
            provider: { openai: hosted(HostedService.OpenAI, env.OPENAI_API_KEY) },
          };
        };
 
   2. Add the plugin to your config. It takes no arguments and goes before the framework plugin:
 
-${snippet}
+${snippet}${note}
 
   3. Fill in a key in .env.local, then run "vite build" to generate .i18n-works/.
   4. Commit .i18n-works/ so existing translations are reused.

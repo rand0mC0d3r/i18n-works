@@ -1,0 +1,57 @@
+---
+title: Install in Svelte
+description: Set up i18n-works in a Svelte project with Vite. Install the Svelte compiler and its Vite plugin, add i18nWorks() before svelte(), then import t from virtual:i18n-works.
+---
+
+Complete [steps 1 to 3](../) first. This page covers the Svelte part of step 4.
+
+## Install the Svelte compiler and Vite plugin
+
+Svelte 5.46.4 with `@sveltejs/vite-plugin-svelte` 7.0.0 is the minimum tested combination. The compiler is an optional peer dependency. The plugin reports it as missing when it parses a `.svelte` file, so install it explicitly.
+
+```sh
+npm install -D svelte @sveltejs/vite-plugin-svelte
+```
+
+## Add the plugins
+
+Add `i18nWorks()` before `svelte()`:
+
+```ts title="vite.config.ts"
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import i18nWorks from "i18n-works";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [i18nWorks(), svelte()],
+});
+```
+
+```html title="index.html"
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+```
+
+```js title="src/main.js"
+import { mount } from "svelte";
+
+import App from "./App.svelte";
+
+mount(App, { target: document.getElementById("root") });
+```
+
+## Use t() in your components
+
+```svelte title="src/App.svelte"
+<script>
+  import { t } from "virtual:i18n-works";
+</script>
+
+<h1>{t("Save")}</h1>
+```
+
+## Next steps
+
+Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

@@ -80,6 +80,37 @@ describe("install-i18n-works script", () => {
     expect(output).toContain("export default defineConfig({ plugins: [i18nWorks()] });");
   });
 
+  it("detects TanStack Start before React, keeps i18nWorks first, and notes the imports to install", async () => {
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { "@tanstack/react-start": "1.170.1", react: "^19.2.0" } }),
+    );
+
+    const { output } = runInstaller(dir, "--skip-install");
+
+    expect(output).toContain("Framework: TanStack Start");
+    expect(output).toContain(
+      "export default defineConfig({ plugins: [i18nWorks(), nitro(), tanstackStart(), viteReact()] });",
+    );
+    expect(output).toContain("Note: This snippet imports nitro and @vitejs/plugin-react");
+  });
+
+  it("detects React Router 7 before React and adds the app/ include to the config step", async () => {
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({
+        dependencies: { react: "^19.2.0", "react-router": "^7.18.7" },
+        devDependencies: { "@react-router/dev": "^7.18.7" },
+      }),
+    );
+
+    const { output } = runInstaller(dir, "--skip-install");
+
+    expect(output).toContain("Framework: React Router 7");
+    expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), reactRouter()] });");
+    expect(output).toContain('include: ["app/**/*.{ts,tsx,js,jsx}"],');
+  });
+
   it("uses the packageManager field over the lockfile, and reports the install command", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));
     await writeFile(path.join(dir, "bun.lock"), "");

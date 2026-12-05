@@ -152,3 +152,4 @@ vite.config.ts.timestamp-*
 .turbo
 .i18n-works/*
 vite-i18n.config.js
+!examples/*/vite-i18n.config.js

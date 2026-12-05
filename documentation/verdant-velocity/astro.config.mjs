@@ -20,6 +20,19 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "getting-started/overview" },
             { label: "Installation", slug: "getting-started/installation" },
+            {
+              label: "Install by framework",
+              items: [
+                { label: "React", slug: "getting-started/installation/react" },
+                { label: "Svelte", slug: "getting-started/installation/svelte" },
+                { label: "Solid", slug: "getting-started/installation/solid" },
+                { label: "TanStack Start", slug: "getting-started/installation/tanstack-start" },
+                { label: "React Router 7", slug: "getting-started/installation/react-router" },
+                { label: "Web Components", slug: "getting-started/installation/web-components" },
+                { label: "Plain TypeScript", slug: "getting-started/installation/typescript" },
+                { label: "Astro", slug: "getting-started/installation/astro" },
+              ],
+            },
             { label: "Installation with AI", slug: "getting-started/installation-with-ai" },
           ],
         },

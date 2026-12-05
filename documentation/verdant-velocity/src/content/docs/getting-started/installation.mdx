@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install i18n-works in a React, React Router, TanStack Start, Solid, Svelte, Astro, Web Components or plain TypeScript project with Vite, add your API key, configure Vite and commit the generated files.
+description: Install i18n-works with your package manager, add your API key, configure Vite, then follow the guide for your framework (React, Svelte, Solid, TanStack Start, React Router 7, Astro, Web Components or plain TypeScript).
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
@@ -41,8 +41,7 @@ bun add -D i18n-works
 </Tabs>
 
 - Requires **Vite 8.0 or later** (peer dependency) and **Node.js 26** (tested on 26.7.0).
-- Keep your framework's Vite plugin in the config: `@vitejs/plugin-react` for React, `vite-plugin-solid` for Solid, `@sveltejs/vite-plugin-svelte` for Svelte, `@tanstack/react-start` for TanStack Start and `@react-router/dev` for React Router 7. Web Components and plain TypeScript need no framework plugin. Astro takes Vite plugins through `astro.config`.
-- Svelte and Astro files need their compiler to be installed too: `npm install -D svelte` (5.46.4 or later is tested) or `npm install -D @astrojs/compiler`. These are optional peer dependencies, and the plugin reports which one is missing when it parses a file that needs it. Astro 7 does not install `@astrojs/compiler` itself, so add it to your project.
+- Your framework's Vite plugin, and any compiler it needs, are installed in the guide for your framework in step 4.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
@@ -87,280 +86,26 @@ export default ({ mode }) => {
 };
 ```
 
-Step 4 shows where `i18nWorks()` goes in each framework's config.
+Step 4 links to the guide for your framework, which shows where `i18nWorks()` goes.
 
 If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 
 See [Plugin options](../../configuration/plugin-options/) for every option.
 
-## 4. Wire up your framework
-
-Add `i18nWorks()` to the Vite plugins before your framework's plugin, then import `t` from `virtual:i18n-works` in your components. The install commands use npm, so use your package manager's equivalent.
-
-<Tabs>
-  <TabItem label="React">
-
-Install the React Vite plugin. React 19.0.0 with `@vitejs/plugin-react` 6.0.0 is the minimum tested combination.
-
-```sh
-npm install -D @vitejs/plugin-react
-```
-
-```ts title="vite.config.ts"
-import react from "@vitejs/plugin-react";
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks(), react()],
-});
-```
-
-```html title="index.html"
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-```
-
-```tsx title="src/main.tsx"
-import { createRoot } from "react-dom/client";
-import { t } from "virtual:i18n-works";
-
-function App() {
-  return <h1>{t("Save")}</h1>;
-}
-
-createRoot(document.getElementById("root")!).render(<App />);
-```
-
-  </TabItem>
-  <TabItem label="Svelte">
-
-Install the Svelte compiler and its Vite plugin. Svelte 5.46.4 with `@sveltejs/vite-plugin-svelte` 7.0.0 is the minimum tested combination.
-
-```sh
-npm install -D svelte @sveltejs/vite-plugin-svelte
-```
-
-```ts title="vite.config.ts"
-import { svelte } from "@sveltejs/vite-plugin-svelte";
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks(), svelte()],
-});
-```
-
-```html title="index.html"
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-```
-
-```js title="src/main.js"
-import { mount } from "svelte";
-
-import App from "./App.svelte";
-
-mount(App, { target: document.getElementById("root") });
-```
-
-```svelte title="src/App.svelte"
-<script>
-  import { t } from "virtual:i18n-works";
-</script>
-
-<h1>{t("Save")}</h1>
-```
-
-  </TabItem>
-  <TabItem label="Solid">
-
-Install Solid and its Vite plugin. `solid-js` 1.9.16 with `vite-plugin-solid` 2.11.17 is the minimum tested combination. `solid-js` 1.7.2 does not work with `vite-plugin-solid` 2.11.17. Solid 2 is not tested with this plugin, and `vite-plugin-solid` 2.11.17 does not accept it, so keep `solid-js` on the 1.x line.
-
-```sh
-npm install solid-js@^1.9.16
-npm install -D vite-plugin-solid
-```
-
-```ts title="vite.config.ts"
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-import solid from "vite-plugin-solid";
-
-export default defineConfig({
-  plugins: [i18nWorks(), solid()],
-});
-```
-
-```html title="index.html"
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-```
-
-```tsx title="src/main.tsx"
-import { render } from "solid-js/web";
-import { t } from "virtual:i18n-works";
-
-function App() {
-  return <h1>{t("Save")}</h1>;
-}
-
-render(() => <App />, document.getElementById("root")!);
-```
-
-  </TabItem>
-  <TabItem label="TanStack Start">
-
-Install TanStack Start, its Vite plugin and Nitro, which the example uses for the server. The example pins `@tanstack/react-start` 1.170.1 and `@tanstack/react-router` 1.171.0 with React 19.3.1.
-
-```sh
-npm install @tanstack/react-start @tanstack/react-router nitro
-npm install -D @vitejs/plugin-react
-```
-
-```ts title="vite.config.ts"
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
-import i18nWorks from "i18n-works";
-import { nitro } from "nitro/vite";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks(), nitro(), tanstackStart(), viteReact()],
-});
-```
-
-Keep `i18nWorks()` first, ahead of `nitro()`, `tanstackStart()` and `viteReact()`, as the example does.
-
-```tsx title="src/components/Save.tsx"
-import { t } from "virtual:i18n-works";
-
-export function Save() {
-  return <h1>{t("Save")}</h1>;
-}
-```
-
-  </TabItem>
-  <TabItem label="React Router 7">
-
-Install React Router 7 and its Vite plugin. The example pins `react-router` 7.18.7 with React 19.3.1.
-
-```sh
-npm install react-router @react-router/node
-npm install -D @react-router/dev
-```
-
-```ts title="vite.config.ts"
-import { reactRouter } from "@react-router/dev/vite";
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks(), reactRouter()],
-});
-```
-
-React Router keeps route code in `app/`, but the default `include` only scans `src/`. Set `include` in `vite-i18n.config.js`, or the registry stays empty:
-
-```js title="vite-i18n.config.js"
-export default {
-  locales: ["en", "de"],
-  sourceLocale: "en",
-  include: ["app/**/*.{ts,tsx,js,jsx}"],
-};
-```
-
-```tsx title="app/components/Save.tsx"
-import { t } from "virtual:i18n-works";
-
-export function Save() {
-  return <h1>{t("Save")}</h1>;
-}
-```
-
-  </TabItem>
-  <TabItem label="Web Components">
-
-No framework plugin is needed. Install Vite and add `i18nWorks()` to the plugins.
-
-```ts title="vite.config.ts"
-import i18nWorks from "i18n-works";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [i18nWorks()],
-});
-```
-
-```ts title="src/greeting-card.ts"
-import { t } from "virtual:i18n-works";
-
-class GreetingCard extends HTMLElement {
-  connectedCallback() {
-    this.innerHTML = `<h2>${t("Welcome to Web Components")}</h2>`;
-  }
-}
-
-customElements.define("greeting-card", GreetingCard);
-```
-
-  </TabItem>
-  <TabItem label="Plain TypeScript">
-
-No framework plugin is needed. Use the same `vite.config.ts` as the Web Components tab, and import `t` in any `.ts` module.
-
-```ts title="src/messages.ts"
-import { t } from "virtual:i18n-works";
-
-export function fileSummary(count: number): string {
-  return t("{count} files", { count });
-}
-```
-
-  </TabItem>
-  <TabItem label="Astro">
-
-Astro 7.0.0 is the minimum tested version. Astro 7 does not install the compiler that parses `.astro` files, so install `@astrojs/compiler` yourself (4.0.0 is tested).
-
-```sh
-npm install -D @astrojs/compiler
-```
-
-Astro takes Vite plugins through `astro.config`. You do not need a framework Vite plugin.
-
-```js title="astro.config.mjs"
-import { defineConfig } from "astro/config";
-import i18nWorks from "i18n-works";
-
-export default defineConfig({
-  vite: {
-    plugins: [i18nWorks()],
-  },
-});
-```
-
-```astro title="src/pages/index.astro"
----
-import { t } from "virtual:i18n-works";
----
-
-<html lang="en">
-  <body>
-    <h1>{t("Save")}</h1>
-  </body>
-</html>
-```
-
-Build with `astro build` (or run `astro dev`). Do not run `vite build` on an Astro project, because it cannot find the page entry.
-
-  </TabItem>
-</Tabs>
+## 4. Set up your framework
+
+Add `i18nWorks()` to the Vite plugins before your framework's plugin, then import `t` from `virtual:i18n-works` in your components. The install commands use npm, so use your package manager's equivalent. Each guide covers one setup:
+
+| Framework        | Guide                               |
+| ---------------- | ----------------------------------- |
+| React            | [React](./react/)                   |
+| Svelte           | [Svelte](./svelte/)                 |
+| Solid            | [Solid](./solid/)                   |
+| TanStack Start   | [TanStack Start](./tanstack-start/) |
+| React Router 7   | [React Router 7](./react-router/)   |
+| Web Components   | [Web Components](./web-components/) |
+| Plain TypeScript | [Plain TypeScript](./typescript/)   |
+| Astro            | [Astro](./astro/)                   |
 
 If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
