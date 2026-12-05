@@ -18,6 +18,7 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "getting-started/overview" },
             { label: "Installation", slug: "getting-started/installation" },
+            { label: "Installation with AI", slug: "getting-started/installation-with-ai" },
           ],
         },
         {
