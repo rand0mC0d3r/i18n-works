@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
+    "build:de": "I18N_WORKS_LOCALE=de react-router build",
+    "build:runtime": "I18N_DELIVERY=runtime react-router build",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc"

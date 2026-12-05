@@ -81,7 +81,7 @@ i18n-works is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) 
 ## Known Limitations
 
 - The plugin is currently in beta, so some configuration options and file formats may change.
-- Only Vite is officially supported as a bundler.
+- Only Vite is officially supported as a bundler. Vue (`.vue` files) is not supported. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the platforms that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
 - Review the [documentation](https://rand0mc0d3r.github.io/i18n-works/) for the latest updates and limitations.

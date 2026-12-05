@@ -5,16 +5,30 @@ description: Which frameworks, Vite versions and delivery modes i18n-works suppo
 
 Each row below is a real project that installs a packed copy of this package, runs `vite build` or `astro build`, and checks the output for translated text. Only the combinations listed here were tested. Anything else is untested, even when the peer ranges allow it.
 
+## Where it runs
+
+| Requirement      | Supported                                                                                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bundler          | Vite 8.0 or later. Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                                                   |
+| Node.js          | 26, tested on 26.7.0.                                                                                                                                                                              |
+| Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read. |
+| Platforms        | React, Svelte, Solid, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript. Vue is not supported.                                                                            |
+| Server rendering | TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.                                    |
+
 ## Tested combinations
 
-| Framework | Minimal tested                                                            | Latest tested                                                       | Build delivery              | Runtime delivery                 |
-| --------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------- | -------------------------------- |
-| React     | `react` 19.0.0, `@vitejs/plugin-react` 6.0.0, `vite` 8.0.0                | `react` 19.3.1, `@vitejs/plugin-react` 6.3.1, `vite` 8.4.1          | Passes (minimal and latest) | Builds (minimal only, see below) |
-| Svelte    | `svelte` 5.46.4, `@sveltejs/vite-plugin-svelte` 7.0.0, `vite` 8.0.0       | `svelte` 5.60.2, `@sveltejs/vite-plugin-svelte` 7.3.3, `vite` 8.4.1 | Passes (minimal and latest) | Builds (minimal and latest)      |
-| Solid     | `solid-js` 1.9.16, `vite-plugin-solid` 2.11.17, `vite` 8.0.0              | `solid-js` 1.9.20, `vite-plugin-solid` 2.11.17, `vite` 8.4.1        | Passes (minimal and latest) | Builds (minimal and latest)      |
-| Astro     | `astro` 7.0.0, `@astrojs/compiler` 4.0.0 (`vite` 8.4.1 resolved by Astro) | `astro` 7.4.14, `@astrojs/compiler` 4.0.0, `vite` 8.4.1             | Passes (minimal and latest) | Not verified                     |
+| Framework        | Minimal tested                                                            | Latest tested                                                                                                                 | Build delivery              | Runtime delivery                 |
+| ---------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------- | -------------------------------- |
+| React            | `react` 19.0.0, `@vitejs/plugin-react` 6.0.0, `vite` 8.0.0                | `react` 19.3.1, `@vitejs/plugin-react` 6.3.1, `vite` 8.4.1                                                                    | Passes (minimal and latest) | Builds (minimal only, see below) |
+| Svelte           | `svelte` 5.46.4, `@sveltejs/vite-plugin-svelte` 7.0.0, `vite` 8.0.0       | `svelte` 5.60.2, `@sveltejs/vite-plugin-svelte` 7.3.3, `vite` 8.4.1                                                           | Passes (minimal and latest) | Builds (minimal and latest)      |
+| Solid            | `solid-js` 1.9.16, `vite-plugin-solid` 2.11.17, `vite` 8.0.0              | `solid-js` 1.9.20, `vite-plugin-solid` 2.11.17, `vite` 8.4.1                                                                  | Passes (minimal and latest) | Builds (minimal and latest)      |
+| TanStack Start   | Not tested                                                                | `@tanstack/react-start` 1.170.1, `@tanstack/react-router` 1.171.0, `react` 19.3.1, `@vitejs/plugin-react` 6.3.1, `vite` 8.4.1 | Passes (latest)             | Builds (latest)                  |
+| React Router 7   | Not tested                                                                | `react-router` 7.18.7, `@react-router/dev` 7.18.7, `react` 19.3.1, `vite` 8.4.1                                               | Passes (latest)             | Builds (latest)                  |
+| Web Components   | Not tested                                                                | `vite` 8.4.1, `typescript` 7.0.2                                                                                              | Passes (latest)             | Builds (latest)                  |
+| Plain TypeScript | Not tested                                                                | `vite` 8.4.1, `typescript` 7.0.2                                                                                              | Passes (latest)             | Builds (latest)                  |
+| Astro            | `astro` 7.0.0, `@astrojs/compiler` 4.0.0 (`vite` 8.4.1 resolved by Astro) | `astro` 7.4.14, `@astrojs/compiler` 4.0.0, `vite` 8.4.1                                                                       | Passes (minimal and latest) | Not verified                     |
 
-Runtime delivery cells mean the runtime build completes and emits the expected pages. The runtime switcher has not been opened in a browser for any framework, so check it in your own app before relying on it.
+Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher has not been opened in a browser for any framework, so check it in your own app before relying on it.
 
 Node.js 26 is the only Node version tested, on 26.7.0.
 
@@ -25,23 +39,32 @@ Node.js 26 is the only Node version tested, on 26.7.0.
 - **React:** only React 19 was tested. React 18 and earlier are not tested.
 - **Svelte:** the plugin declares `svelte` `>=5.46.4`, the tested floor, which is the version `@sveltejs/vite-plugin-svelte` 7.0.0 requires. Svelte 5.0 to 5.46.3 and Svelte 4 are not tested.
 - **Solid:** `vite-plugin-solid` 2.11.17 declares `solid-js` `^1.7.2`, but its `babel-preset-solid` dependency needs `solid-js` 1.9.16 or later. Pinning `solid-js` 1.7.2 with it fails to install. Solid 1.8 and Solid 2.x are not tested.
+- **TanStack Start:** only the latest row was tested. The example lists `i18nWorks()` first in `plugins`, ahead of `nitro()`, `tanstackStart()` and `viteReact()`. Keep that order.
+- **React Router 7:** the default `include` (`src/**`) does not match the `app/` folder, so set `include: ["app/**/*.{ts,tsx,js,jsx}"]`. Without it the registry is empty.
+- **Web Components and plain TypeScript:** no framework Vite plugin is needed. Only `i18nWorks()` goes in `plugins`.
 - **Astro:** Astro 7.0.0 and 7.4.14 were tested. Astro 7 does not depend on `@astrojs/compiler`, so install it yourself (`npm install -D @astrojs/compiler`). Astro 6 and earlier are not tested.
 
 ## Combinations that are not tested
 
 - Two frameworks in one project, such as React and Svelte together.
 - Runtime delivery in Astro. Astro components render on the server, so runtime switching needs a client island, which has not been built.
-- Frameworks not listed above, including Vue, Preact and Next.js.
+- Minimal versions of TanStack Start, React Router 7, Web Components and plain TypeScript. Only the latest versions in the table were tested.
+- Vue. The plugin does not read `.vue` files, so `t()` calls in Vue components are not extracted.
+- Frameworks and bundlers not listed above, such as Preact, Next.js, Webpack and Rspack.
 
 ## Examples
 
-The repository contains one example per framework. Each one installs the local package with `file:../..`, so run `bun run build` in the repository root first.
+The repository contains one example per framework or platform. Each one installs the local package with `file:../..`, so run `bun run build` in the repository root first.
 
-| Framework | Example                                                                                                           |
-| --------- | ----------------------------------------------------------------------------------------------------------------- |
-| React     | [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react) (uses hosted providers)   |
-| Svelte    | [`examples/svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/svelte) (offline fake provider) |
-| Solid     | [`examples/solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/solid) (offline fake provider)   |
-| Astro     | [`examples/astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/astro) (offline fake provider)   |
+| Framework        | Example                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| React            | [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react) (uses hosted providers)                                |
+| Svelte           | [`examples/svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/svelte) (offline fake provider)                              |
+| Solid            | [`examples/solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/solid) (offline fake provider)                                |
+| TanStack Start   | [`examples/tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/tanstack-start) (committed translations, no API key) |
+| React Router 7   | [`examples/react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react-router) (committed translations, no API key)     |
+| Web Components   | [`examples/web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/web-components) (committed translations, no API key) |
+| Plain TypeScript | [`examples/typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/typescript) (committed translations, no API key)         |
+| Astro            | [`examples/astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/astro) (offline fake provider)                                |
 
-The Svelte and Solid examples have a `build:runtime` script. The Astro example has only build scripts.
+The Svelte, Solid, TanStack Start, React Router 7, Web Components and plain TypeScript examples have `build:de` and `build:runtime` scripts. The Astro example has only build scripts, and the React example has neither.

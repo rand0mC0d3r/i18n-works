@@ -4,6 +4,16 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-05: Platform compatibility matrix
+
+TanStack Start, React Router 7, Web Components and plain TypeScript were checked with a packed copy of the package. Each German build contains the translated text, and each runtime build moves the German text into its own `de-*` chunk, so the main bundle does not contain it. Vue was tried and dropped, because the plugin does not read `.vue` files.
+
+**What to remember**
+
+- React Router 7 keeps code in `app/`, but the default `include` only scans `src/**`. Without `include: ["app/**/*.{ts,tsx,js,jsx}"]` the registry is empty, and nothing is translated.
+- Examples that hard-code `delivery: "build"` cannot run a runtime build. Use `process.env.I18N_DELIVERY ?? "build"`, as the Solid example does.
+- The root [.gitignore](../.gitignore) ignores every `vite-i18n.config.js` (line 154), so no example config is tracked. The `.i18n-works/` catalogues are tracked, but a fresh clone of an example has no config. Fix the ignore rule before the examples can be built from a clone.
+
 ## 2026-12-05: Costs view in browse
 
 `c` in the language list opens a read-only view of the `costs` object: totals, a table per model and a table per month. The aggregation is the pure `summarizeCosts` in [browse-costs.ts](../src/cli/browse-costs.ts). `browse()` loads the registry once through `readRegistryView`, which returns the inspector and the costs together.
