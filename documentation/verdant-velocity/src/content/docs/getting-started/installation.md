@@ -20,12 +20,12 @@ Equivalent commands: `bun add -D`, `pnpm add -D`, or `yarn add -D`, with the sam
 
 Put the key in `.env.local` and keep that file out of git:
 
-| Provider                            | Variable                                                   |
-| ----------------------------------- | ---------------------------------------------------------- |
-| OpenAI or any OpenAI-compatible API | `OPENAI_API_KEY`                                           |
-| Anthropic (Claude)                  | `ANTHROPIC_API_KEY`                                        |
-| Gemini                              | `GEMINI_API_KEY`                                           |
-| Other services                      | See [Choosing a provider](/providers/choosing-a-provider/) |
+| Provider                            | Variable                                                        |
+| ----------------------------------- | --------------------------------------------------------------- |
+| OpenAI or any OpenAI-compatible API | `OPENAI_API_KEY`                                                |
+| Anthropic (Claude)                  | `ANTHROPIC_API_KEY`                                             |
+| Gemini                              | `GEMINI_API_KEY`                                                |
+| Other services                      | See [Choosing a provider](../../providers/choosing-a-provider/) |
 
 ## 3. Configure Vite
 
@@ -70,7 +70,7 @@ export default defineConfig({
 
 If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 
-See [Plugin options](/configuration/plugin-options/) for every option.
+See [Plugin options](../../configuration/plugin-options/) for every option.
 
 ## 4. Commit the generated files
 
@@ -84,7 +84,7 @@ import { t } from "virtual:i18n-works";
 <button title={t("Save the current document")}>{t("Save")}</button>;
 ```
 
-See [Writing strings](/how-it-works/writing-strings/) for the full set of helpers.
+See [Writing strings](../../how-it-works/writing-strings/) for the full set of helpers.
 
 ## Install with an AI agent
 

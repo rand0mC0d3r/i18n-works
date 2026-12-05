@@ -24,4 +24,4 @@ steps:
   - run: I18N_WORKS_LOCALE=${{ matrix.locale }} npx vite build --outDir dist/${{ matrix.locale }}
 ```
 
-Each job writes its own bundle into `dist/<locale>`. See [Delivery modes](/guides/delivery-modes/#build-delivery) for the rules that apply to build delivery.
+Each job writes its own bundle into `dist/<locale>`. See [Delivery modes](../../guides/delivery-modes/#build-delivery) for the rules that apply to build delivery.

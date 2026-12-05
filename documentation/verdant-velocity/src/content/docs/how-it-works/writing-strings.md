@@ -86,7 +86,7 @@ Only `"Shared with your team"` is translated. `"Private"` is not wrapped in `t()
 `t()` is recognised only when it is imported from `virtual:i18n-works`, so calls to other libraries' `t()` functions are left alone. A call is extracted when its first argument is a string literal, with an optional second argument of values. Variables, template literals and spread values are not translated, and at runtime `t(source, values)` formats its source with the values and otherwise returns it unchanged.
 
 :::note
-In runtime delivery, the lookup runs when the expression is evaluated. A `t()` call at module level runs at import time, so it needs the [module-level translations](/guides/delivery-modes/#module-level-translations) setup to follow the locale.
+In runtime delivery, the lookup runs when the expression is evaluated. A `t()` call at module level runs at import time, so it needs the [module-level translations](../../guides/delivery-modes/#module-level-translations) setup to follow the locale.
 :::
 
 ## Keeping copy untranslated

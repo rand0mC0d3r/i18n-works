@@ -23,7 +23,7 @@ flowchart TD
 
 Use `I18N_WORKS_LOCALE=de vite build` (on Windows, `cross-env I18N_WORKS_LOCALE=de vite build`) or `locale: "de"` in the plugin options, typically in a CI build matrix. When a locale is set explicitly, only that locale is translated during the build. Without one, all configured locales are translated. An unknown locale fails the build.
 
-See [CI builds per locale](/guides/ci-builds/) for a matrix example.
+See [CI builds per locale](../../guides/ci-builds/) for a matrix example.
 
 ## Runtime delivery
 
@@ -39,7 +39,7 @@ setLocale(resolveSupported(navigator.languages)); // call before first render
 - `subscribe(listener)` returns an unsubscribe function.
 - `getVersion()` changes whenever the locale or the catalogues change, so `useSyncExternalStore(subscribe, getVersion, getVersion)` re-renders components that read `t()` during render.
 
-For a complete component, see [Runtime locale switcher](/guides/runtime-locale-switcher/).
+For a complete component, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
 ## Module-level translations
 

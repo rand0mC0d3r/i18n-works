@@ -43,5 +43,5 @@ export function LocaleSwitcher() {
 ```
 
 :::note
-If the component's `t()` calls run at module level, read [Module-level translations](/guides/delivery-modes/#module-level-translations) first.
+If the component's `t()` calls run at module level, read [Module-level translations](../../guides/delivery-modes/#module-level-translations) first.
 :::

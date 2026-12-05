@@ -49,7 +49,7 @@ Each extracted message is matched against `.i18n-works/registry.json`:
 }
 ```
 
-The `costs` object holds one record per AI call, next to `entries`. It is written only when the [`costs`](/configuration/plugin-options/) option is on, and is described under [Debugging](/debugging/).
+The `costs` object holds one record per AI call, next to `entries`. It is written only when the [`costs`](../../configuration/plugin-options/) option is on, and is described under [Debugging](../../debugging/).
 
 The fingerprint is a hash of the normalized source text only. Component names, file paths and positions are not part of it, so moving or renaming a file or component does not change the ID. Whitespace-only edits do not change it either. `location` is informational and is not part of identity.
 
@@ -63,4 +63,4 @@ stateDiagram-v2
     orphaned --> [*]: Retention expired, deleted
 ```
 
-A deleted message that returns later gets a new ID and is translated again. Retention is set by [`orphanRetentionMinutes`](/configuration/plugin-options/).
+A deleted message that returns later gets a new ID and is translated again. Retention is set by [`orphanRetentionMinutes`](../../configuration/plugin-options/).

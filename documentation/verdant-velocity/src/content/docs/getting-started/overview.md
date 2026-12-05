@@ -6,7 +6,7 @@ description: What i18n-works does, the helpers it exposes, and how the four buil
 **Build/Run-time localization for `t()` strings.** Wrap user-facing copy in `t("...")` imported from `virtual:i18n-works`. The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus: `tauto()` and `tpick()` helpers for context-aware and conditional translations.
 
 :::caution[Beta]
-Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](/reference/known-limitations/) before shipping to production. Pin the version while in beta.
+Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](../../reference/known-limitations/) before shipping to production. Pin the version while in beta.
 :::
 
 ## TL;DR
@@ -55,7 +55,7 @@ tpick(
 );
 ```
 
-See [Writing strings](/how-it-works/writing-strings/) for the details of each helper.
+See [Writing strings](../../how-it-works/writing-strings/) for the details of each helper.
 
 ## Features
 
@@ -71,7 +71,7 @@ See [Writing strings](/how-it-works/writing-strings/) for the details of each he
 
 **Translation**
 
-- Pluggable providers: Anthropic, Gemini, any OpenAI-compatible API (OpenAI, Mistral, Groq, Ollama and [many more](/providers/choosing-a-provider/))
+- Pluggable providers: Anthropic, Gemini, any OpenAI-compatible API (OpenAI, Mistral, Groq, Ollama and [many more](../../providers/choosing-a-provider/))
 - Only new or changed messages are sent to the provider
 - Source English is always the fallback
 
@@ -97,4 +97,4 @@ flowchart LR
     p4 --> runtime["delivery: runtime<br/>one bundle + catalogues"]
 ```
 
-Every build, and every save in the dev server, runs the same four phases. [How it works](/how-it-works/overview/) follows one component through them.
+Every build, and every save in the dev server, runs the same four phases. [How it works](../../how-it-works/overview/) follows one component through them.

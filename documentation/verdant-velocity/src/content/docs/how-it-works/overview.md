@@ -5,12 +5,12 @@ description: The four phases every build runs, shown as a sequence of steps.
 
 Every build, and every save in the dev server, runs four phases: extract, identify, translate and transform. The pages in this section follow one component through them:
 
-1. [Writing strings](/how-it-works/writing-strings/): the source you write, with `t()`, `tt()` and `tauto()`.
-2. [Extract and identify](/how-it-works/extract-and-identify/): finding the strings and matching them to stable IDs.
-3. [Translate](/how-it-works/translate/): sending new or changed messages to a provider.
-4. [Transform](/how-it-works/transform/): rewriting the source for the chosen [delivery mode](/guides/delivery-modes/).
+1. [Writing strings](../../how-it-works/writing-strings/): the source you write, with `t()`, `tt()` and `tauto()`.
+2. [Extract and identify](../../how-it-works/extract-and-identify/): finding the strings and matching them to stable IDs.
+3. [Translate](../../how-it-works/translate/): sending new or changed messages to a provider.
+4. [Transform](../../how-it-works/transform/): rewriting the source for the chosen [delivery mode](../../guides/delivery-modes/).
 
-The [dev server](/how-it-works/dev-server/) runs the same phases on each save.
+The [dev server](../../how-it-works/dev-server/) runs the same phases on each save.
 
 ## Build at a glance
 

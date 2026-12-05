@@ -5,6 +5,8 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://rand0mc0d3r.github.io",
+  base: "/i18n-works",
   integrations: [
     // Must come before starlight so Mermaid blocks are rendered.
     mermaid(),

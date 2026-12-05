@@ -53,7 +53,7 @@ new OpenAICompatibleProvider({
 new OpenAICompatibleProvider({ baseURL: "http://localhost:11434/v1", model: "qwen2.5:7b" }); // Ollama, no key
 ```
 
-See [Built-in provider options](/providers/provider-options/) for the settings each class accepts, and [Multiple providers](/providers/multiple-providers/) to combine several services with fallback.
+See [Built-in provider options](../../providers/provider-options/) for the settings each class accepts, and [Multiple providers](../../providers/multiple-providers/) to combine several services with fallback.
 
 ## Provider requirement
 

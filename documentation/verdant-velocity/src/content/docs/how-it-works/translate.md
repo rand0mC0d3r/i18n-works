@@ -37,6 +37,6 @@ flowchart TD
     next -->|"still missing"| src["Keep source text, retry on next build"]
 ```
 
-Fallback runs per batch. See [Multiple providers and fallback](/providers/multiple-providers/).
+Fallback runs per batch. See [Multiple providers and fallback](../../providers/multiple-providers/).
 
-Translations need a provider. Without one, untranslated messages show the source text. See [Choosing a provider](/providers/choosing-a-provider/#provider-requirement).
+Translations need a provider. Without one, untranslated messages show the source text. See [Choosing a provider](../../providers/choosing-a-provider/#provider-requirement).

@@ -51,4 +51,4 @@ The source is rewritten according to `delivery`.
 
 If a locale has no translation for an ID, the source text is shown. Nothing breaks while translations are missing.
 
-See [Delivery modes](/guides/delivery-modes/) for how to choose between the two.
+See [Delivery modes](../../guides/delivery-modes/) for how to choose between the two.
