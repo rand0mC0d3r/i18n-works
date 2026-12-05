@@ -15,6 +15,7 @@
 > **Beta.** Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](#-known-limitations) before shipping to production. Pin the version while in beta.
 
 ![i18n-works](images/banner.png)
+![i18n-works](images/frameworks.png)
 
 ### TL;DR / Crash Course for impatient developers
 
@@ -66,13 +67,12 @@ tpick(
 
 ---
 
-## Documentation
-
-![i18n-works](images/documentation.png)
+## Documentation - [**i18n-works Documentation**](https://rand0mc0d3r.github.io/i18n-works/)
 
 Want to find out more? Check out the detailed documentation below to explore features, installation steps, configuration options, and examples of how to use i18n-works effectively in your project.
 
-[**📖 Explore the i18n-works Documentation**](https://rand0mc0d3r.github.io/i18n-works/)
+![i18n-works](images/documentation2.png)
+
 
 ## License
 
