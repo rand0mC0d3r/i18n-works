@@ -123,10 +123,12 @@ export class Syncer {
     return others;
   }
 
-  // Node's glob resolves paths relative to `cwd`, so they are made absolute here.
+  // Node's glob resolves paths relative to `cwd`, so they are made absolute here. Excludes are matched here, because Node 22's glob accepts only a function for `exclude`.
   private async collectFiles(): Promise<string[]> {
     const found: string[] = [];
-    for await (const file of glob(this.include, { cwd: this.config.root, exclude: this.exclude })) {
+    for await (const file of glob(this.include, { cwd: this.config.root })) {
+      const relative = file.split(path.sep).join("/");
+      if (this.exclude.some((p) => path.matchesGlob(relative, p))) continue;
       found.push(path.resolve(this.config.root, file));
     }
     return found;

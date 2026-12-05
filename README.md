@@ -23,8 +23,6 @@ A Vite plugin and CLI tools for AI-powered internationalization (i18n) and local
 
 [**Read the docs >>**](https://rand0mc0d3r.github.io/i18n-works/)
 
-
-
 ## Your favorite frameworks, supported
 
 ![i18n-works](images/frameworks.png)

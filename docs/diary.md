@@ -4,6 +4,18 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: Node engine floor lowered to 22.18
+
+`engines.node` is now `>=22.18.0`, down from 26. Verify each Node version with `volta run --node <version> bun run check`, which leaves the default Node alone.
+
+**What to remember**
+
+- On Node 22.12, `fs.glob` accepts only a function for `exclude`. The array form throws `The "options.exclude" property must be of type function`, and 47 tests failed. [sync.ts](../src/sync.ts) `collectFiles` filters the results with `path.matchesGlob`, the same rule as `isSourceCandidate`. A function `exclude` is not portable: on 22.12 it receives entry names, and on 26.7 it also receives directory paths.
+- Node 22.12 prints `ExperimentalWarning: glob is an experimental feature` on every run. Node 26.7 did not show it in the runs checked.
+- [tsdown.config.ts](../tsdown.config.ts) needs TypeScript support. On 22.12, tsdown fails with `Failed to import module "unrun"`, because `unrun` is an optional peer and is not installed. Node 22.18 runs TypeScript natively, so the build works without it.
+- A failed `bun run build` keeps the old `dist`. Examples then fail with the glob error even after the source is fixed, so rebuild before testing examples.
+- Running `examples/typescript` rewrites its tracked `.i18n-works/registry.json`. Revert it after a verification run.
+
 ## 2026-12-05: Platform compatibility matrix
 
 TanStack Start, React Router 7, Web Components and plain TypeScript were checked with a packed copy of the package. Each German build contains the translated text, and each runtime build moves the German text into its own `de-*` chunk, so the main bundle does not contain it. Vue was tried and dropped, because the plugin does not read `.vue` files.

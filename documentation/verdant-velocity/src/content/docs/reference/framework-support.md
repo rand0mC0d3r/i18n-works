@@ -10,7 +10,7 @@ Each row below is a real project that installs a packed copy of this package, ru
 | Requirement      | Supported                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bundler          | Vite 8.0 or later. Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                                                   |
-| Node.js          | 26, tested on 26.7.0.                                                                                                                                                                              |
+| Node.js          | 22.18 or later, tested on 22.18.0 and 26.7.0.                                                                                                                                                      |
 | Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read. |
 | Platforms        | React, Svelte, Solid, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript. Vue is not supported.                                                                            |
 | Server rendering | TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.                                    |
@@ -30,7 +30,7 @@ Each row below is a real project that installs a packed copy of this package, ru
 
 Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher has not been opened in a browser for any framework, so check it in your own app before relying on it.
 
-Node.js 26 is the only Node version tested, on 26.7.0.
+Node.js 22.18.0 and 26.7.0 are the tested versions. Node 22.12 to 22.17 cannot load the TypeScript build config (`tsdown.config.ts`), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.
 
 ## Versions and ranges
 
