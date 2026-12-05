@@ -83,8 +83,8 @@ out
 dist
 .output
 
-# NitroJS
-.nitro/
+# Bundle analyzer report (bun run analyze)
+bundle-stats.html
 
 # Gatsby files
 .cache/
@@ -148,10 +148,7 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
-# Turbo Repo (https://turborepo.dev/)
+# Turbo Repo
 .turbo
-
-# Nx (https://nx.dev/)
-.nx/cache
-.nx/workspace-data
-.nx/migrate-runs
+.vite-plugin-ai-auto-i18n/*
+vite-i18n.config.js
