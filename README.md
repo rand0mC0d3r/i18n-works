@@ -1,15 +1,21 @@
 ![i18n-works](images/sss5.png)
+
 # 🌍 i18n-works (AI-powered i18n plugin) & CLI tools
+
+[![npm version](https://img.shields.io/npm/v/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
+[![npm downloads](https://img.shields.io/npm/dm/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
+[![Node.js version](https://img.shields.io/node/v/i18n-works.svg)](https://www.npmjs.com/package/i18n-works)
+[![Tests and build](https://github.com/rand0mC0d3r/i18n-works/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/rand0mC0d3r/i18n-works/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/v/release/rand0mC0d3r/i18n-works.svg)](https://github.com/rand0mC0d3r/i18n-works/releases)
+[![Last commit](https://img.shields.io/github/last-commit/rand0mC0d3r/i18n-works/main.svg)](https://github.com/rand0mC0d3r/i18n-works/commits/main)
+[![License](https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg)](LICENSE)
 
 **Build/Run-time localization for typical `t()` strings.** Wrap user-facing copy in `t("...")` imported from `virtual:i18n-works`. The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus: `tauto()` and `tpick()` helpers for context-aware and conditional translations.
 
 > [!WARNING]
 > **Beta.** Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](#-known-limitations) before shipping to production. Pin the version while in beta.
 
-
 ![i18n-works](images/banner.png)
-
-
 
 ### TL;DR / Crash Course for impatient developers
 
@@ -67,13 +73,11 @@ tpick(
 
 Want to find out more? Check out the detailed documentation below to explore features, installation steps, configuration options, and examples of how to use i18n-works effectively in your project.
 
-
 [**📖 Explore the i18n-works Documentation**](https://rand0mc0d3r.github.io/i18n-works/)
-
 
 ## License
 
-i18n-works is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+i18n-works is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
 ## Known Limitations
 

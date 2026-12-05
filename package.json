@@ -17,7 +17,7 @@
   "bugs": {
     "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
   },
-  "license": "ISC",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
