@@ -12,19 +12,19 @@ import { reporterFor, Syncer } from "./sync.js";
 import { createRuntimeModule } from "./virtual/runtime.js";
 
 /** HMR event name that carries updated catalogues to the browser in dev. */
-const UPDATE_EVENT = "vite-plugin-ai-auto-i18n:update";
+const UPDATE_EVENT = "i18n-works:update";
 /** Delay before a burst of file add/remove events triggers one re-index. */
 const WATCH_DEBOUNCE_MS = 150;
 /** Id of the runtime module as Vite stores it after resolveId. */
 const RUNTIME_MODULE_ID = `\0${RUNTIME_MODULE}`;
 
 /**
- * Builds the Vite plugin. The options come from `loadOptions`, which `autoI18n()` points at `vite-i18n.config.js`.
+ * Builds the Vite plugin. The options come from `loadOptions`, which `i18nWorks()` points at `vite-i18n.config.js`.
  * Tests pass their own loader so they can use provider objects that a config file cannot hold.
  *
  * Options are loaded and validated in the `config` hook, so a bad configuration stops Vite before the build starts.
  */
-export function createAutoI18nPlugin(loadOptions: OptionsLoader): Plugin {
+export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
   let syncer!: Syncer;
   let config!: ResolvedConfig;
   let configPath = "";
@@ -86,7 +86,7 @@ export function createAutoI18nPlugin(loadOptions: OptionsLoader): Plugin {
   }
 
   return {
-    name: "vite-plugin-ai-auto-i18n",
+    name: "i18n-works",
     enforce: "pre",
     config(userConfig: { root?: string }, env: ConfigEnv): Promise<void> | void {
       const root = path.resolve(userConfig.root ?? process.cwd());
@@ -107,7 +107,7 @@ export function createAutoI18nPlugin(loadOptions: OptionsLoader): Plugin {
       const selected = syncer.selectedLocale();
       if (selected !== syncer.sourceLocale && !syncer.locales.includes(selected)) {
         throw pluginError(
-          `locale "${selected}" is not one of the configured locales (${syncer.locales.join(", ")}). Add it to locales in ${CONFIG_FILE_NAME}, or choose one of those locales for the locale option or the AUTOI18N_LOCALE variable.`,
+          `locale "${selected}" is not one of the configured locales (${syncer.locales.join(", ")}). Add it to locales in ${CONFIG_FILE_NAME}, or choose one of those locales for the locale option or the I18N_WORKS_LOCALE variable.`,
         );
       }
     },

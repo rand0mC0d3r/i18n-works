@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { translate } from "../../src/cli/translate.js";
 
-const IMPORT = `import { t } from "virtual:vite-plugin-ai-auto-i18n";\n`;
+const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 const SOURCE = `${IMPORT}export function App() { return <button>{t("Save")}</button>; }\n`;
 const PROVIDER = `provider: { translate: async ({ messages }) => Object.fromEntries(messages.map((m) => [m.id, \`DE:\${m.source}\`])) }`;
 
@@ -15,7 +15,7 @@ describe("translate", () => {
   let root: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-translate-"));
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-translate-"));
     await mkdir(path.join(root, "src"), { recursive: true });
     await writeFile(path.join(root, "src", "App.tsx"), SOURCE);
     await writeConfig(`export default { locales: ["en", "de"], sourceLocale: "en", ${PROVIDER} };\n`);
@@ -38,7 +38,7 @@ describe("translate", () => {
     const result = await translate({ root });
     expect(result.changedLocales).toEqual(["de"]);
     expect(result.warnings).toEqual([]);
-    const de = await readLocale(".vite-plugin-ai-auto-i18n", "de");
+    const de = await readLocale(".i18n-works", "de");
     expect(Object.values(de.messages)).toContain("DE:Save");
   });
 
@@ -51,7 +51,7 @@ describe("translate", () => {
   it("writes into the directory given as an option instead of the configured one", async () => {
     await translate({ root, directory: "i18n-out" });
     expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBe(true);
-    expect(existsSync(path.join(root, ".vite-plugin-ai-auto-i18n", "locales", "de.json"))).toBe(false);
+    expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBe(false);
   });
 
   it("rejects when the configuration is invalid", async () => {
@@ -76,8 +76,8 @@ describe("translate", () => {
   });
 
   it("rejects when the catalogue directory cannot be read", async () => {
-    await mkdir(path.join(root, ".vite-plugin-ai-auto-i18n"), { recursive: true });
-    await writeFile(path.join(root, ".vite-plugin-ai-auto-i18n", "locales"), "not a directory");
+    await mkdir(path.join(root, ".i18n-works"), { recursive: true });
+    await writeFile(path.join(root, ".i18n-works", "locales"), "not a directory");
     await expect(translate({ root })).rejects.toThrow();
   });
 });

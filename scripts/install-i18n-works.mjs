@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Installs vite-plugin-ai-auto-i18n into the project in the current directory.
+// Installs i18n-works into the project in the current directory.
 // Self-contained (Node.js built-ins only) so it can be copied into any repository or handed to an AI agent.
 //
 // Usage:
-//   node install-autoi18n.mjs [--dir <path>] [--dry-run] [--skip-install]
+//   node install-i18n-works.mjs [--dir <path>] [--dry-run] [--skip-install]
 //
 // Steps:
 //   1. Detects the package manager from the packageManager field or the lockfile.
@@ -16,7 +16,7 @@ import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } 
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const PACKAGE_NAME = "vite-plugin-ai-auto-i18n";
+const PACKAGE_NAME = "i18n-works";
 const ENV_FILE = ".env.local";
 const ENV_TEMPLATE = `# Provider keys for ${PACKAGE_NAME}. Keep this file out of git.
 OPENAI_API_KEY=
@@ -58,12 +58,12 @@ Next steps (for you or your AI agent):
   2. Add the plugin to vite.config.ts, before react(). It takes no arguments:
 
        import react from "@vitejs/plugin-react";
-       import autoI18n from "${PACKAGE_NAME}";
+       import i18nWorks from "${PACKAGE_NAME}";
 
-       export default defineConfig({ plugins: [autoI18n(), react()] });
+       export default defineConfig({ plugins: [i18nWorks(), react()] });
 
-  3. Fill in a key in .env.local, then run "vite build" to generate .vite-plugin-ai-auto-i18n/.
-  4. Commit .vite-plugin-ai-auto-i18n/ so existing translations are reused.
+  3. Fill in a key in .env.local, then run "vite build" to generate .i18n-works/.
+  4. Commit .i18n-works/ so existing translations are reused.
   Full reference: node_modules/${PACKAGE_NAME}/llms.txt
 `;
 

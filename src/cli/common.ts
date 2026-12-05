@@ -4,13 +4,13 @@ import path from "node:path";
 import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
 
 /** The catalogue directory the plugin writes to, relative to the Vite root. */
-export const DEFAULT_CATALOG_DIRECTORY = ".vite-plugin-ai-auto-i18n";
+export const DEFAULT_CATALOG_DIRECTORY = ".i18n-works";
 
 /** Where a project's catalogues are: `root` holds `vite-i18n.config.js` and `directory` is resolved against it. */
 export interface CatalogLocation {
   /** The Vite root. Defaults to the current working directory. */
   root?: string;
-  /** The catalogue directory, relative to `root` unless absolute. Defaults to `.vite-plugin-ai-auto-i18n`. */
+  /** The catalogue directory, relative to `root` unless absolute. Defaults to `.i18n-works`. */
   directory?: string;
 }
 

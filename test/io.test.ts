@@ -16,7 +16,7 @@ describe("io and catalog helpers", () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-io-"));
+    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-io-"));
   });
 
   afterEach(async () => {

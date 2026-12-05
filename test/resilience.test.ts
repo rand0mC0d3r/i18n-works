@@ -9,7 +9,7 @@ import { extractMessages } from "../src/compiler/extract.js";
 import { pruneOrphans, reconcile } from "../src/identity/registry.js";
 import { readJsonFile } from "../src/io/files.js";
 import { loadRegistry, readLocaleFile } from "../src/io/store.js";
-import { createAutoI18nPlugin } from "../src/plugin.js";
+import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { ExtractedMessage, Registry, TranslationRequest } from "../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
@@ -169,8 +169,7 @@ describe("registry identity", () => {
   });
 
   it("keeps the fingerprint stable when the t() call moves to another component", () => {
-    const code = (name: string) =>
-      `import { t } from "virtual:vite-plugin-ai-auto-i18n";\nexport const ${name} = () => t("Save");\n`;
+    const code = (name: string) => `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
     const [before] = extractMessages(code("A"), "A.tsx");
     const [after] = extractMessages(code("Submit"), "A.tsx");
     expect(after.fingerprint).toBe(before.fingerprint);
@@ -198,7 +197,7 @@ describe("registry identity", () => {
 describe("corrupt file handling", () => {
   let dir: string;
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-io-"));
+    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-io-"));
   });
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true });
@@ -291,16 +290,16 @@ describe("corrupt file handling", () => {
 
 describe("locale configuration", () => {
   // Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
-  const autoI18n = (options: unknown) => createAutoI18nPlugin(() => options);
+  const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
   const configure = (options: unknown) => {
-    const plugin = autoI18n(options) as unknown as {
+    const plugin = i18nWorks(options) as unknown as {
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
     };
     plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
   };
 
   it("rejects a locale that is not configured", () => {
-    const plugin = autoI18n({
+    const plugin = i18nWorks({
       locales: ["en", "de"],
       locale: "fr",
       provider: { translate: () => Promise.resolve({}) },

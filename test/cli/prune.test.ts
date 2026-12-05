@@ -29,8 +29,8 @@ describe("prune", () => {
   let outDir: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-prune-"));
-    outDir = path.join(root, ".vite-plugin-ai-auto-i18n");
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-prune-"));
+    outDir = path.join(root, ".i18n-works");
     await mkdir(path.join(outDir, "locales"), { recursive: true });
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
@@ -172,7 +172,7 @@ describe("prune", () => {
 
   it("reads the configuration and locales from root", async () => {
     const app = path.join(root, "app");
-    const appOut = path.join(app, ".vite-plugin-ai-auto-i18n");
+    const appOut = path.join(app, ".i18n-works");
     await mkdir(path.join(appOut, "locales"), { recursive: true });
     await writeFile(path.join(app, "vite-i18n.config.js"), `export default { locales: ["de"], sourceLocale: "en" };\n`);
     await writeFile(path.join(appOut, "registry.json"), JSON.stringify({ version: 1, entries: {} }));

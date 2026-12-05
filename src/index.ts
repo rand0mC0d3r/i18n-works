@@ -3,9 +3,9 @@ import type { Plugin } from "vite";
 import { loadI18nConfig } from "./config-file.js";
 import { pluginError } from "./messages.js";
 import { CONFIG_FILE_NAME } from "./options.js";
-import { createAutoI18nPlugin } from "./plugin.js";
+import { createI18nWorksPlugin } from "./plugin.js";
 
-export type { AutoI18nOptions } from "./options.js";
+export type { I18nWorksOptions } from "./options.js";
 
 /**
  * Vite plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes no
@@ -14,17 +14,17 @@ export type { AutoI18nOptions } from "./options.js";
  *
  * @example
  *   // vite.config.ts
- *   import autoI18n from "vite-plugin-ai-auto-i18n";
- *   export default defineConfig({ plugins: [autoI18n()] });
+ *   import i18nWorks from "i18n-works";
+ *   export default defineConfig({ plugins: [i18nWorks()] });
  */
-export default function autoI18n(...legacyOptions: never[]): Plugin {
+export default function i18nWorks(...legacyOptions: never[]): Plugin {
   // Typed as taking no arguments, so this only triggers for JavaScript callers or code that predates the config file.
   if (legacyOptions.length > 0) {
     throw pluginError(
-      `autoI18n() no longer takes options. Move them to ${CONFIG_FILE_NAME} as the default export, then call autoI18n() with no arguments in vite.config.`,
+      `i18nWorks() no longer takes options. Move them to ${CONFIG_FILE_NAME} as the default export, then call i18nWorks() with no arguments in vite.config.`,
     );
   }
-  return createAutoI18nPlugin(loadI18nConfig);
+  return createI18nWorksPlugin(loadI18nConfig);
 }
 
 export { PartialTranslationError } from "./errors.js";

@@ -1,4 +1,4 @@
-declare module "virtual:vite-plugin-ai-auto-i18n" {
+declare module "virtual:i18n-works" {
   export const locales: string[];
   export function getLocale(): string;
   export function getVersion(): number;

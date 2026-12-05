@@ -5,13 +5,13 @@
   "keywords": [
     "ai",
     "i18n",
-    "localization",
     "internationalization",
+    "localization",
+    "react-i18n",
+    "rolldown",
     "translation",
     "vite",
-    "vite-plugin",
-    "rolldown",
-    "react-i18n"
+    "vite-plugin"
   ],
   "homepage": "https://github.com/rand0mC0d3r/i18n-works#readme",
   "bugs": {

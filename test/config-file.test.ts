@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { loadI18nConfig } from "../src/config-file.js";
-import autoI18n from "../src/index.js";
+import i18nWorks from "../src/index.js";
 
 const env = { command: "build", mode: "test" } as const;
 
@@ -14,7 +14,7 @@ describe("loadI18nConfig", () => {
   const configFile = () => path.join(root, "vite-i18n.config.js");
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-config-"));
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-config-"));
   });
 
   afterEach(async () => {
@@ -41,13 +41,13 @@ describe("loadI18nConfig", () => {
   });
 });
 
-describe("autoI18n()", () => {
+describe("i18nWorks()", () => {
   it("returns the plugin when called with no arguments", () => {
-    expect(autoI18n()).toMatchObject({ name: "vite-plugin-ai-auto-i18n" });
+    expect(i18nWorks()).toMatchObject({ name: "i18n-works" });
   });
 
   it("throws when it is given options, which now belong in vite-i18n.config.js", () => {
-    expect(() => autoI18n({ locales: ["en", "de"] } as never)).toThrow(
+    expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(
       /no longer takes options.*vite-i18n\.config\.js/s,
     );
   });

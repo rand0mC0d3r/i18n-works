@@ -80,7 +80,7 @@ export function resolveProvider(
     if (value === undefined) continue;
     if (!isProvider(value))
       throw pluginError(
-        `provider "${name}" must be an object with a translate(input) method. Use hosted(), local(), or a provider class exported by vite-plugin-ai-auto-i18n.`,
+        `provider "${name}" must be an object with a translate(input) method. Use hosted(), local(), or a provider class exported by i18n-works.`,
       );
     named.push({ name, provider: value });
   }

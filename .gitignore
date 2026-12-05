@@ -150,5 +150,5 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
-.vite-plugin-ai-auto-i18n/*
+.i18n-works/*
 vite-i18n.config.js

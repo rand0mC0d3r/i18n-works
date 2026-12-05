@@ -32,7 +32,7 @@ describe("createRuntimeModule escaping", () => {
 
 describe("embedded runtime helpers", () => {
   it("createLocaleLoader works when its source is evaluated without the plugin's scope", async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-embedded-"));
+    const dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-embedded-"));
     try {
       const file = path.join(dir, "loader.mjs");
       await writeFile(file, `export const createLocaleLoader = ${createLocaleLoader.toString()};\n`);
@@ -48,7 +48,7 @@ describe("embedded runtime helpers", () => {
 describe("generated setLocale", () => {
   let dir: string;
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-runtime-"));
+    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-runtime-"));
   });
   afterEach(async () => {
     vi.restoreAllMocks();
@@ -139,7 +139,7 @@ describe("generated setLocale", () => {
 
   describe("with module-scope messages", () => {
     const catalogs = { en: `{ a: "Save" }`, de: `{ a: "Speichern" }`, fr: `{ a: "Enregistrer" }` };
-    const KEY = "vite-plugin-ai-auto-i18n:locale";
+    const KEY = "i18n-works:locale";
 
     function storage(initial: Record<string, string> = {}) {
       const values = new Map(Object.entries(initial));

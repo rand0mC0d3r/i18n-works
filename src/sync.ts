@@ -13,7 +13,7 @@ import { hashContent } from "./io/files.js";
 import { type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
 import { type LocaleFile, localeFilePath } from "./io/store.js";
 import { pluginMessage } from "./messages.js";
-import { type AutoI18nOptions, CONFIG_FILE_NAME } from "./options.js";
+import { CONFIG_FILE_NAME, type I18nWorksOptions } from "./options.js";
 import type { Catalog, ExtractedMessage } from "./types.js";
 
 /** Default source globs scanned for translatable text. */
@@ -65,10 +65,10 @@ export class Syncer {
   private config!: SyncConfig;
   private queue: Promise<void> = Promise.resolve();
 
-  constructor(private readonly options: AutoI18nOptions) {
+  constructor(private readonly options: I18nWorksOptions) {
     this.sourceLocale = options.sourceLocale ?? "en";
     this.locales = options.locales;
-    this.directory = options.directory ?? ".vite-plugin-ai-auto-i18n";
+    this.directory = options.directory ?? ".i18n-works";
     this.delivery = options.delivery ?? "build";
     this.debug = options.debug ?? false;
     this.costs = options.costs ?? false;
@@ -84,7 +84,7 @@ export class Syncer {
   }
 
   explicitLocale(): string | undefined {
-    return this.options.locale ?? process.env["AUTOI18N_LOCALE"];
+    return this.options.locale ?? process.env["I18N_WORKS_LOCALE"];
   }
 
   selectedLocale(): string {

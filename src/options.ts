@@ -5,7 +5,7 @@ import { optionsSchema } from "./schemas.js";
 import type { ProviderConfig } from "./types.js";
 import { safeParse } from "./validator.js";
 
-/** File in the Vite root that holds every plugin option. `vite.config` only calls `autoI18n()`. */
+/** File in the Vite root that holds every plugin option. `vite.config` only calls `i18nWorks()`. */
 export const CONFIG_FILE_NAME = "vite-i18n.config.js";
 
 /** Absolute path of the options file for a Vite root. */
@@ -13,15 +13,15 @@ export function configFilePath(root: string): string {
   return path.resolve(root, CONFIG_FILE_NAME);
 }
 
-export interface AutoI18nOptions {
+export interface I18nWorksOptions {
   locales: string[];
   sourceLocale?: string;
   /**
    * "build" (default) compiles one locale per build. "runtime" ships every catalogue and switches locale in the browser
-   * via `setLocale()` from the `virtual:vite-plugin-ai-auto-i18n` module.
+   * via `setLocale()` from the `virtual:i18n-works` module.
    */
   delivery?: "build" | "runtime";
-  /** Compile this build for one locale. Defaults to sourceLocale; set AUTOI18N_LOCALE for CI matrix builds. */
+  /** Compile this build for one locale. Defaults to sourceLocale; set I18N_WORKS_LOCALE for CI matrix builds. */
   locale?: string;
   include?: string[];
   exclude?: string[];
@@ -54,7 +54,7 @@ export interface AutoI18nOptions {
 }
 
 /** Throws a single error listing every invalid option, so a misconfigured plugin fails at startup. */
-export function validateOptions(options: unknown): asserts options is AutoI18nOptions {
+export function validateOptions(options: unknown): asserts options is I18nWorksOptions {
   const result = safeParse(optionsSchema, options);
   if (result.ok) return;
   const details = result.issues.map((issue) => `${issue.path.join(".") || "options"}: ${issue.message}`).join("; ");

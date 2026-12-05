@@ -14,12 +14,12 @@ function toJsStringLiteral(value: string): string {
 }
 
 /** LocalStorage key that keeps the locale the user picked, for apps whose module-scope messages need a page reload. */
-const LOCALE_STORAGE_KEY = "vite-plugin-ai-auto-i18n:locale";
+const LOCALE_STORAGE_KEY = "i18n-works:locale";
 
 /**
- * Builds the `virtual:vite-plugin-ai-auto-i18n` module. It is plain JavaScript because it runs in the browser and must
- * not import the plugin itself, so the shared helpers are embedded with `toString()`. Those helpers must stay
- * self-contained (see their doc comments).
+ * Builds the `virtual:i18n-works` module. It is plain JavaScript because it runs in the browser and must not import the
+ * plugin itself, so the shared helpers are embedded with `toString()`. Those helpers must stay self-contained (see
+ * their doc comments).
  *
  * With `persistLocale`, the chosen locale is stored and applied before any importer evaluates, and switching reloads
  * the page. This is needed when `t()` runs at module scope, because that text is only translated once at import time.
@@ -129,7 +129,7 @@ export function createRuntimeModule(
   const hmr = [
     `// Dev server pushes the catalogues that changed after a source change; no page reload is needed.`,
     `if (import.meta.hot) {`,
-    `  import.meta.hot.on("vite-plugin-ai-auto-i18n:update", data => {`,
+    `  import.meta.hot.on("i18n-works:update", data => {`,
     `    for (const [locale, catalog] of Object.entries(data.catalogs)) loadLocale.prime(locale, catalog);`,
     `    if (!data.catalogs[currentLocale]) return;`,
     `    messages = data.catalogs[currentLocale];`,

@@ -14,7 +14,7 @@ export interface LocaleStats {
   missing: string[];
   /** IDs of translated active messages whose stored source differs from the current source, so they need re-translating. */
   outdated: string[];
-  /** Keys in `messages` or `sources` that are no longer active. `autoi18n prune` removes these. */
+  /** Keys in `messages` or `sources` that are no longer active. `vite-i18n prune` removes these. */
   orphanedKeys: string[];
 }
 

@@ -29,8 +29,8 @@ describe("stats", () => {
   let outDir: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-stats-"));
-    outDir = path.join(root, ".vite-plugin-ai-auto-i18n");
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-stats-"));
+    outDir = path.join(root, ".i18n-works");
     await mkdir(path.join(outDir, "locales"), { recursive: true });
   });
 

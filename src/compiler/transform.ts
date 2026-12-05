@@ -3,15 +3,15 @@ import MagicString, { type SourceMap } from "magic-string";
 import type { Catalog, ResolvedMessage } from "../types.js";
 
 /** Virtual module id that exposes the runtime `setLocale()` and catalogues. */
-export const RUNTIME_MODULE = "virtual:vite-plugin-ai-auto-i18n";
+export const RUNTIME_MODULE = "virtual:i18n-works";
 /** Package subpath that exports the ICU formatter used by build output. */
-export const FORMAT_MODULE = "vite-plugin-ai-auto-i18n/runtime";
+export const FORMAT_MODULE = "i18n-works/runtime";
 /** Global name of the translation lookup function injected into transformed code. */
-const RUNTIME_LOOKUP = "__autoI18nT";
+const RUNTIME_LOOKUP = "__i18nWorksT";
 /** Global name of the ICU formatter injected into build output for calls with values. */
-const FORMAT_FN = "__autoI18nFormat";
+const FORMAT_FN = "__i18nWorksFormat";
 /** Global name of the fallback ICU generator injected for `tt()` calls. */
-const FORMAT_AUTO_FN = "__autoI18nFormatAutoPlural";
+const FORMAT_AUTO_FN = "__i18nWorksFormatAutoPlural";
 /** Matches one leading string-literal statement such as `"use client";`, including its line break. */
 const DIRECTIVE_SOURCE = String.raw`\s*(["'])[^"'\n]*\1[ \t]*;?[ \t]*(?:\r?\n|$)`;
 const DIRECTIVE = new RegExp(DIRECTIVE_SOURCE, "y");
@@ -77,7 +77,7 @@ export function transformSource(
     }
     let head: string;
     if (runtime && message.autoPlural === true) {
-      head = `__autoI18nLookupAutoPlural(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)}, `;
+      head = `__i18nWorksLookupAutoPlural(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)}, `;
     } else if (runtime) {
       head = `${RUNTIME_LOOKUP}(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)}, `;
     } else if (message.autoPlural === true) {
@@ -91,7 +91,7 @@ export function transformSource(
   const imports: string[] = [];
   if (runtime && messages.length) imports.push(`import { lookup as ${RUNTIME_LOOKUP} } from "${RUNTIME_MODULE}";`);
   if (runtime && messages.some((message) => message.autoPlural === true))
-    imports.push(`import { lookupAutoPlural as __autoI18nLookupAutoPlural } from "${RUNTIME_MODULE}";`);
+    imports.push(`import { lookupAutoPlural as __i18nWorksLookupAutoPlural } from "${RUNTIME_MODULE}";`);
   if (!runtime && messages.some((message) => message.valuesStart !== undefined))
     imports.push(`import { formatMessage as ${FORMAT_FN} } from "${FORMAT_MODULE}";`);
   if (!runtime && messages.some((message) => message.autoPlural === true))

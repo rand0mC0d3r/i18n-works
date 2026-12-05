@@ -25,8 +25,8 @@ describe("listLanguages", () => {
   let localesDir: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-browse-"));
-    localesDir = path.join(root, ".vite-plugin-ai-auto-i18n", "locales");
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
+    localesDir = path.join(root, ".i18n-works", "locales");
     await mkdir(localesDir, { recursive: true });
     await writeFile(
       path.join(localesDir, "en.json"),
@@ -71,8 +71,8 @@ describe("browse", () => {
   let localesDir: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-browse-"));
-    localesDir = path.join(root, ".vite-plugin-ai-auto-i18n", "locales");
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
+    localesDir = path.join(root, ".i18n-works", "locales");
     await mkdir(localesDir, { recursive: true });
     await writeFile(
       path.join(localesDir, "en.json"),
@@ -127,10 +127,7 @@ describe("browse", () => {
       b: entry("b", "active", new Date().toISOString()),
       gone: entry("gone", "orphaned", OLD),
     };
-    await writeFile(
-      path.join(root, ".vite-plugin-ai-auto-i18n", "registry.json"),
-      JSON.stringify({ version: 1, entries }),
-    );
+    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ version: 1, entries }));
     await writeFile(
       path.join(localesDir, "de.json"),
       JSON.stringify({ messages: { a: "Hallo", gone: "Weg" }, sources: {} }),
@@ -151,7 +148,7 @@ describe("browse", () => {
       summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 },
     });
     expect(data?.languages.map(({ locale }) => locale)).toEqual(["de", "en"]);
-    const saved = JSON.parse(await readFile(path.join(root, ".vite-plugin-ai-auto-i18n", "registry.json"), "utf8")) as {
+    const saved = JSON.parse(await readFile(path.join(root, ".i18n-works", "registry.json"), "utf8")) as {
       entries: object;
     };
     expect(Object.keys(saved.entries)).toEqual(["a", "b"]);
@@ -174,7 +171,7 @@ describe("browse", () => {
       c1: call("c1", "2026-11-03T10:00:00.000Z", 0.25),
       c2: call("c2", "2026-12-01T10:00:00.000Z"),
     };
-    const registryFile = path.join(root, ".vite-plugin-ai-auto-i18n", "registry.json");
+    const registryFile = path.join(root, ".i18n-works", "registry.json");
     await writeFile(registryFile, JSON.stringify({ version: 1, entries: {}, costs }));
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
@@ -193,10 +190,7 @@ describe("browse", () => {
   });
 
   it("reports prune as unavailable when the configuration cannot be loaded", async () => {
-    await writeFile(
-      path.join(root, ".vite-plugin-ai-auto-i18n", "registry.json"),
-      JSON.stringify({ version: 1, entries: {} }),
-    );
+    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ version: 1, entries: {} }));
     const input = stream(true);
     const output = stream(true);
 
@@ -216,7 +210,7 @@ describe("browse", () => {
     await mkdir(path.join(root, "src"), { recursive: true });
     await writeFile(
       path.join(root, "src", "App.tsx"),
-      `import { t } from "virtual:vite-plugin-ai-auto-i18n";\nexport const App = () => t("Save");\n`,
+      `import { t } from "virtual:i18n-works";\nexport const App = () => t("Save");\n`,
     );
     await browse({ root, input: stream(true), output: stream(true) });
 

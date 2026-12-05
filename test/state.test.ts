@@ -10,7 +10,7 @@ describe("IndexState.writeLocale", () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-state-"));
+    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-state-"));
   });
 
   afterEach(async () => {

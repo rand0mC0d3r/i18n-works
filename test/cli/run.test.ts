@@ -46,8 +46,8 @@ describe("runCli", () => {
   let restoreTTY: () => void;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-cli-"));
-    outDir = path.join(root, ".vite-plugin-ai-auto-i18n");
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-cli-"));
+    outDir = path.join(root, ".i18n-works");
     await mkdir(path.join(outDir, "locales"), { recursive: true });
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
@@ -76,7 +76,7 @@ describe("runCli", () => {
 
     it("prints an error and usage and exits 1 for an unknown command", async () => {
       expect(await runCli(["bogus"])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith('vite-plugin-ai-auto-i18n: unknown command "bogus"');
+      expect(vi.mocked(console.error)).toHaveBeenCalledWith('i18n-works: unknown command "bogus"');
       expect(printed(vi.mocked(console.error))).toContain("Usage: vite-i18n");
     });
   });
@@ -102,10 +102,8 @@ describe("runCli", () => {
       expect(await runCli(["prune", "--root", root])).toBe(0);
 
       const output = printed(vi.mocked(console.log));
-      expect(output).toContain(
-        "vite-plugin-ai-auto-i18n: removed 1 registry entries orphaned for more than 43200 minutes.",
-      );
-      expect(output).toContain("vite-plugin-ai-auto-i18n: removed stale keys from 1 locale files.");
+      expect(output).toContain("i18n-works: removed 1 registry entries orphaned for more than 43200 minutes.");
+      expect(output).toContain("i18n-works: removed stale keys from 1 locale files.");
       expect(output).not.toContain("locale files for locales not in");
     });
 
@@ -129,21 +127,21 @@ describe("runCli", () => {
       const lines = vi
         .mocked(console.log)
         .mock.calls.map((call) => String(call[0]))
-        .filter((line) => line.startsWith("[vite-plugin-ai-auto-i18n debug]"));
+        .filter((line) => line.startsWith("[i18n-works debug]"));
       expect(lines).toEqual([
         expect.stringMatching(/removed gone "text gone" \(last seen 2020/),
         expect.stringMatching(/removed .*ro\.json; its locale is not in vite-i18n\.config\.js$/),
         expect.stringMatching(/removed gone from .*de\.json$/),
       ]);
       expect(printed(vi.mocked(console.log))).toContain(
-        "vite-plugin-ai-auto-i18n: removed 1 locale files for locales not in vite-i18n.config.js.",
+        "i18n-works: removed 1 locale files for locales not in vite-i18n.config.js.",
       );
     });
 
     it("rejects a retention that is not a number of minutes", async () => {
       expect(await runCli(["prune", "--root", root, "--retention-minutes", "soon"])).toBe(1);
       expect(vi.mocked(console.error)).toHaveBeenCalledWith(
-        "vite-plugin-ai-auto-i18n: --retention-minutes must be a number of minutes, 0 or more",
+        "i18n-works: --retention-minutes must be a number of minutes, 0 or more",
       );
     });
 

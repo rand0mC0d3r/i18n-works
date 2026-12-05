@@ -7,18 +7,18 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-const SCRIPT = fileURLToPath(new URL("../../scripts/install-autoi18n.mjs", import.meta.url));
+const SCRIPT = fileURLToPath(new URL("../../scripts/install-i18n-works.mjs", import.meta.url));
 
 function runInstaller(dir: string, ...args: string[]) {
   const result = spawnSync(process.execPath, [SCRIPT, "--dir", dir, ...args], { encoding: "utf8" });
   return { status: result.status, output: `${result.stdout}${result.stderr}` };
 }
 
-describe("install-autoi18n script", () => {
+describe("install-i18n-works script", () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "autoi18n-install-"));
+    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-install-"));
   });
 
   afterEach(async () => {
@@ -55,20 +55,17 @@ describe("install-autoi18n script", () => {
 
     expect(status).toBe(0);
     expect(output).toContain("Package manager: pnpm");
-    expect(output).toContain("Running: pnpm add -D vite-plugin-ai-auto-i18n");
+    expect(output).toContain("Running: pnpm add -D i18n-works");
     expect(existsSync(path.join(dir, ".env.local"))).toBe(false);
   });
 
   it("skips the install when the plugin is already listed", async () => {
-    await writeFile(
-      path.join(dir, "package.json"),
-      JSON.stringify({ devDependencies: { "vite-plugin-ai-auto-i18n": "^0.9.15" } }),
-    );
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { "i18n-works": "^0.9.15" } }));
 
     const { status, output } = runInstaller(dir);
 
     expect(status).toBe(0);
-    expect(output).toContain("vite-plugin-ai-auto-i18n is already installed.");
+    expect(output).toContain("i18n-works is already installed.");
     expect(output).not.toContain("Running:");
   });
 

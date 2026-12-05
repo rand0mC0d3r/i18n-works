@@ -8,7 +8,7 @@ export default defineConfig({
     // load generated modules from temporary directories can resolve it.
     alias: [
       {
-        find: /^vite-plugin-ai-auto-i18n\/runtime$/,
+        find: /^i18n-works\/runtime$/,
         replacement: fileURLToPath(new URL("./src/runtime/index.ts", import.meta.url)),
       },
     ],

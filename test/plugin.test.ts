@@ -6,14 +6,14 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RUNTIME_MODULE } from "../src/compiler/transform.js";
-import { type AutoI18nOptions, PartialTranslationError } from "../src/index.js";
-import { createAutoI18nPlugin } from "../src/plugin.js";
+import { type I18nWorksOptions, PartialTranslationError } from "../src/index.js";
+import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
-const autoI18n = (options: unknown) => createAutoI18nPlugin(() => options);
+const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
 
-const IMPORT = `import { t } from "virtual:vite-plugin-ai-auto-i18n";\n`;
+const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 const SOURCE = `${IMPORT}export function App() { return <button title={t("Save the file")}>{t("Save")}</button>; }\n`;
 const TWO_SAVES = `${IMPORT}export function App() { return <div><button>{t("Save")}</button><button>{t("Save")}</button></div>; }\n`;
 const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t("Save")}</button></div>; }\n`;
@@ -62,37 +62,37 @@ const fakeProvider = (): TranslationProvider & { calls: TranslationRequest[][] }
   };
 };
 
-// Shape of the generated locale file under .vite-plugin-ai-auto-i18n/locales.
+// Shape of the generated locale file under .i18n-works/locales.
 type LocaleFile = { messages: Record<string, string>; sources: Record<string, string> };
 
 async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8")) as T;
 }
 
-describe("autoI18n plugin", () => {
+describe("i18nWorks plugin", () => {
   let root: string;
   let logger: { info: ReturnType<typeof vi.fn>; warn: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
-  const savedLocaleEnv = process.env["AUTOI18N_LOCALE"];
+  const savedLocaleEnv = process.env["I18N_WORKS_LOCALE"];
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "autoi18n-plugin-"));
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-plugin-"));
     await mkdir(path.join(root, "src"), { recursive: true });
     logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
-    delete process.env["AUTOI18N_LOCALE"];
+    delete process.env["I18N_WORKS_LOCALE"];
   });
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    if (savedLocaleEnv === undefined) delete process.env["AUTOI18N_LOCALE"];
-    else process.env["AUTOI18N_LOCALE"] = savedLocaleEnv;
+    if (savedLocaleEnv === undefined) delete process.env["I18N_WORKS_LOCALE"];
+    else process.env["I18N_WORKS_LOCALE"] = savedLocaleEnv;
     await rm(root, { recursive: true, force: true });
   });
 
   const srcFile = (name = "App.tsx") => path.join(root, "src", name);
-  const localeFile = (locale: string) => path.join(root, ".vite-plugin-ai-auto-i18n/locales", `${locale}.json`);
+  const localeFile = (locale: string) => path.join(root, ".i18n-works/locales", `${locale}.json`);
 
-  function start(options: AutoI18nOptions, command: "build" | "serve" = "build", sourcemap = false): Hooks {
-    const plugin = autoI18n(options) as unknown as Hooks;
+  function start(options: I18nWorksOptions, command: "build" | "serve" = "build", sourcemap = false): Hooks {
+    const plugin = i18nWorks(options) as unknown as Hooks;
     plugin.config({ root }, { command, mode: "test" });
     plugin.configResolved({ root, command, logger, build: { sourcemap } });
     return plugin;
@@ -106,7 +106,7 @@ describe("autoI18n plugin", () => {
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
     expect(result?.code).toContain('"DE:Save the file"');
     expect(result?.code).toContain('"DE:Save"');
-    expect(result?.code).not.toContain("__autoI18nT(");
+    expect(result?.code).not.toContain("__i18nWorksT(");
   });
 
   it("skips the source map in build mode when sourcemaps are off", async () => {
@@ -164,7 +164,7 @@ describe("autoI18n plugin", () => {
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
     expect(result?.code).toContain(`from "${RUNTIME_MODULE}"`);
-    expect(result?.code).toContain('__autoI18nT("');
+    expect(result?.code).toContain('__i18nWorksT("');
   });
 
   it("persists the locale and reloads on switch only when module-scope messages exist in runtime delivery", async () => {
@@ -242,9 +242,9 @@ describe("autoI18n plugin", () => {
     expect(provider.calls.length).toBe(1);
   });
 
-  it("honours the AUTOI18N_LOCALE environment variable as the selected locale", async () => {
+  it("honours the I18N_WORKS_LOCALE environment variable as the selected locale", async () => {
     await writeFile(srcFile(), SOURCE);
-    process.env["AUTOI18N_LOCALE"] = "de";
+    process.env["I18N_WORKS_LOCALE"] = "de";
     const hooks = start({ locales: ["en", "de", "fr"], provider: fakeProvider() });
     await hooks.buildStart.call(context());
     expect(existsSync(localeFile("de"))).toBe(true);
@@ -252,8 +252,8 @@ describe("autoI18n plugin", () => {
   });
 
   it("rejects a selected locale that is not in the configured list", () => {
-    process.env["AUTOI18N_LOCALE"] = "xx";
-    const plugin = autoI18n({ locales: ["en", "de"] }) as unknown as Hooks;
+    process.env["I18N_WORKS_LOCALE"] = "xx";
+    const plugin = i18nWorks({ locales: ["en", "de"] }) as unknown as Hooks;
     plugin.config({ root }, { command: "build", mode: "test" });
     expect(() => plugin.configResolved({ root, command: "build", logger })).toThrow(
       /"xx" is not one of the configured locales/,
@@ -351,16 +351,14 @@ describe("autoI18n plugin", () => {
       orphanRetentionMinutes: 0,
       debug: true,
     }).buildStart.call(ctx);
-    expect(ctx.info).toHaveBeenCalledWith(
-      "vite-plugin-ai-auto-i18n: removed 1 registry entries no longer in the source.",
-    );
+    expect(ctx.info).toHaveBeenCalledWith("i18n-works: removed 1 registry entries no longer in the source.");
     expect(
       log.mock.calls
         .map((call) => String(call[0]))
         .some((line) => line.includes("removed") && line.includes('"Remove me"')),
     ).toBe(true);
     const registry = await readJson<{ entries: Record<string, { source: string }> }>(
-      path.join(root, ".vite-plugin-ai-auto-i18n/registry.json"),
+      path.join(root, ".i18n-works/registry.json"),
     );
     expect(Object.values(registry.entries).map((e) => e.source)).toEqual(["Keep"]);
   });
@@ -387,10 +385,10 @@ describe("autoI18n plugin", () => {
 
   it("deletes the legacy <locale>.sources.json sidecar files", async () => {
     await writeFile(srcFile(), SOURCE);
-    await mkdir(path.join(root, ".vite-plugin-ai-auto-i18n/locales"), { recursive: true });
-    await writeFile(path.join(root, ".vite-plugin-ai-auto-i18n/locales/de.sources.json"), "{}");
+    await mkdir(path.join(root, ".i18n-works/locales"), { recursive: true });
+    await writeFile(path.join(root, ".i18n-works/locales/de.sources.json"), "{}");
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
-    expect(existsSync(path.join(root, ".vite-plugin-ai-auto-i18n/locales/de.sources.json"))).toBe(false);
+    expect(existsSync(path.join(root, ".i18n-works/locales/de.sources.json"))).toBe(false);
   });
 
   it("writes the source-locale catalogue alongside the translations", async () => {
@@ -454,7 +452,7 @@ describe("autoI18n plugin", () => {
       dev.handlers["add"](srcFile("New.tsx"));
       await vi.waitFor(() =>
         expect(dev.ws.send).toHaveBeenCalledWith(
-          expect.objectContaining({ type: "custom", event: "vite-plugin-ai-auto-i18n:update" }),
+          expect.objectContaining({ type: "custom", event: "i18n-works:update" }),
         ),
       );
     });
@@ -505,9 +503,7 @@ describe("autoI18n plugin", () => {
       await hooks.buildStart.call(context());
       const dev = server();
       hooks.configureServer(dev);
-      expect(
-        await hooks.handleHotUpdate({ file: path.join(root, ".vite-plugin-ai-auto-i18n/locales/de.json") }),
-      ).toEqual([]);
+      expect(await hooks.handleHotUpdate({ file: path.join(root, ".i18n-works/locales/de.json") })).toEqual([]);
       expect(await hooks.handleHotUpdate({ file: path.join(root, "src", "other.tsx") })).toBeUndefined();
       expect(dev.ws.send).not.toHaveBeenCalled();
     });
