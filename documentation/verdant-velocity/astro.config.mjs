@@ -72,6 +72,7 @@ export default defineConfig({
             { label: "Known limitations", slug: "reference/known-limitations" },
             { label: "Design rules", slug: "reference/design-rules" },
             { label: "Test coverage and release", slug: "reference/test-coverage-and-release" },
+            { label: "Comparison", slug: "reference/comparison" },
           ],
         },
       ],
