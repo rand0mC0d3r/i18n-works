@@ -1,9 +1,9 @@
 ---
-title: Writing strings
+title: Phase 0 - Writing strings
 description: How to mark user-facing strings with t(), tt(), tauto() and tpick(), and what the compiler accepts.
 ---
 
-## Phase 0: the source you write
+## The source you write
 
 ```tsx
 // src/Doc.tsx

@@ -1,5 +1,5 @@
 ---
-title: Translate
+title: Phase 2 - Translate
 description: How new and changed messages are sent to a provider, where catalogues are stored, and how provider fallback works.
 ---
 

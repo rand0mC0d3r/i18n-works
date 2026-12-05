@@ -1,9 +1,9 @@
 ---
-title: Extract and identify
+title: Phase 1 - Extract and identify
 description: How the compiler finds t() calls, assigns stable message IDs, and tracks removed messages as orphans.
 ---
 
-## Phase 1: extract
+## Extract
 
 The compiler parses each file in `include` and records every `t("...")` call with its component and a fingerprint. Nothing is written yet.
 
@@ -21,7 +21,7 @@ The compiler parses each file in `include` and records every `t("...")` call wit
 - A call is ignored when its first argument is not a string literal, for example a variable or a template literal. A second argument that is a spread (`t("Hi", ...args)`) is ignored too, since its values cannot be read statically. Such calls are returned unchanged at runtime and are not translated.
 - Strings with no letters, such as `t("…")` or `t("12")`, are skipped.
 
-## Phase 2: identify
+## Identify
 
 Each extracted message is matched against `.i18n-works/registry.json`:
 
