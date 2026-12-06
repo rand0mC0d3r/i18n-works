@@ -139,6 +139,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 | `localeConcurrency`      | `2`                                     | Locales translated at once.                                                                             |
 | `debug`                  | `false`                                 | Logs each message sent to and received from the provider, prefixed `[i18n-works debug]`.                  |
 | `costs`                  | `false`                                 | Logs each AI request that produced translations and, when on, stores it in `costs` in `registry.json`: time, message IDs, provider and model, tokens and estimated USD cost, prefixed `[i18n-works costs]`. |
+| `validation`             | `false`                                 | Rejects AI translations that are the source text unchanged in another language, or far outside the source's length, and flags translations shared by different messages. Placeholder, ICU and empty checks always run. Rejected messages are requested again on the next build. |
 
 ## Providers
 

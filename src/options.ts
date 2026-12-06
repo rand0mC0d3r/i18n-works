@@ -46,6 +46,12 @@ export interface I18nWorksOptions {
    */
   provider?: ProviderConfig;
   sourceLocale?: string;
+  /**
+   * Adds heuristic checks to AI translations. A translation that is the source text unchanged (across languages) or far
+   * outside the source's length is rejected and requested again. Identical translations of different messages are
+   * flagged in the build report. Placeholder, ICU and empty checks always run. Default false.
+   */
+  validation?: boolean;
 }
 
 /** Absolute path of the options file for a Vite root. */

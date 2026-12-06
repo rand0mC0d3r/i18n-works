@@ -107,6 +107,7 @@ export const optionsSchema = object(
     ),
     provider: optionalUndefined(record),
     sourceLocale: optionalUndefined(localeTag),
+    validation: optionalUndefined(boolean),
   },
   "reject",
 );

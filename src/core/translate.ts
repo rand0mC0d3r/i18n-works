@@ -1,10 +1,11 @@
 import { logUnreportedUsage, logUsage } from "../costs.js";
 import { debugLog } from "../debug.js";
 import { isPartialTranslationError } from "../errors.js";
-import { keepsArguments } from "../icu.js";
 import { pruneLocaleFile } from "../io/store.js";
 import type { LocaleFile } from "../io/store.js";
 import type { Catalog, TranslationProvider, TranslationRequest, UsageReport } from "../types.js";
+import { countSharedTranslations, reviewTranslation } from "./review.js";
+import type { ReviewContext } from "./review.js";
 
 /** Result of {@link translateLocale}: the updated locale file plus counts for reporting. */
 export interface LocaleTranslation {
@@ -16,6 +17,13 @@ export interface LocaleTranslation {
   failure?: string | undefined;
   /** The updated locale file, to be written to disk. */
   file: LocaleFile;
+  /** Kept translations that share their text with a message that has a different source. Zero unless `validation` is on. */
+  flagged: number;
+  /**
+   * Translations rejected this run, counted by reason such as `missing {username}`. They are requested again on the
+   * next build.
+   */
+  rejected: Record<string, number>;
   /** Messages that needed a translation this run. */
   requested: number;
   /** Messages that had no usable translation after this run, so they show the source text. */
@@ -41,6 +49,11 @@ export interface LocaleTranslationInput {
   requests: TranslationRequest[];
   /** Language the source strings are written in. */
   sourceLocale: string;
+  /**
+   * Also rejects translations that are the source text unchanged or far outside its length, and flags translations
+   * shared between messages. Argument, ICU and empty checks always run. Default false.
+   */
+  validation?: boolean | undefined;
 }
 
 /** What the provider returned for the missing messages in one run. */
@@ -53,30 +66,38 @@ interface TranslationAttempt {
   translated: Catalog;
 }
 
+/** A locale file after new translations were accepted, and how many were rejected for each reason. */
+interface Acceptance {
+  file: LocaleFile;
+  rejected: Record<string, number>;
+}
+
 /**
  * Keeps the previous translations and adds each new one that passes the checks. A request that fails them is left out,
- * so it is requested again on a later run.
+ * so it is requested again on a later run. A translation that drops or renames an argument would format wrongly, so it
+ * is rejected rather than shipped.
  */
-function acceptTranslations(missing: TranslationRequest[], translated: Catalog, previous: LocaleFile): LocaleFile {
+function acceptTranslations(
+  missing: TranslationRequest[],
+  translated: Catalog,
+  previous: LocaleFile,
+  review: ReviewContext,
+): Acceptance {
   const messages: Catalog = { ...previous.messages };
   const sources: Catalog = { ...previous.sources };
+  const rejected: Record<string, number> = {};
   for (const request of missing) {
     delete messages[request.id];
     delete sources[request.id];
     const text = translated[request.id];
-    if (request.autoPlural === true) {
-      const valid =
-        typeof text === "string" && text.includes("{count") && text.includes(", plural,") && text.includes("other");
-      if (!valid) continue;
-    }
-    // A translation that drops or renames an argument would format wrongly, so it is requested again instead. An
-    // Auto-plural template may add `count` (for example to express "Nobody" at zero) even when its source omits it.
-    const allowed = request.autoPlural === true ? ["count"] : [];
-    if (typeof text !== "string" || !text.trim() || !keepsArguments(request.source, text, allowed)) continue;
+    if (typeof text !== "string") continue;
+    const reasons = reviewTranslation(request, text, review);
+    for (const reason of reasons) rejected[reason] = (rejected[reason] ?? 0) + 1;
+    if (reasons.length > 0) continue;
     messages[request.id] = text;
     sources[request.id] = request.source;
   }
-  return { messages, sources };
+  return { file: { messages, sources }, rejected };
 }
 
 /** Sends the missing messages to the provider and logs what is sent and received. */
@@ -126,12 +147,11 @@ async function requestTranslations(
 
 /**
  * Brings one locale up to date. Messages are re-requested when they are new or when their source text changed under the
- * same ID. Empty translations, and translations that change the arguments of an ICU source, are dropped so they are
- * requested again later, and keys for messages that are no longer active are removed. A partially failed request keeps
- * the translations that did succeed.
+ * same ID. Translations that fail the checks are dropped so they are requested again later, and keys for messages that
+ * are no longer active are removed. A partially failed request keeps the translations that did succeed.
  */
 export async function translateLocale(input: LocaleTranslationInput): Promise<LocaleTranslation> {
-  const { previous, provider, requests } = input;
+  const { locale, previous, provider, requests, sourceLocale } = input;
   const active = new Set(requests.map((x) => x.id));
   const previousFile = pruneLocaleFile(previous, active).file;
 
@@ -142,13 +162,17 @@ export async function translateLocale(input: LocaleTranslationInput): Promise<Lo
     missing.length > 0 && provider
       ? await requestTranslations(input, provider, missing)
       : { calls: [], failed: 0, translated: {} };
-  const file = acceptTranslations(missing, attempt.translated, previousFile);
+  const review: ReviewContext = { locale, sourceLocale, validation: input.validation === true };
+  const accepted = acceptTranslations(missing, attempt.translated, previousFile, review);
+  const { file } = accepted;
   const untranslated = requests.filter((x) => !Object.hasOwn(file.messages, x.id)).length;
   return {
     calls: attempt.calls,
     failed: attempt.failed,
     failure: attempt.failure,
     file,
+    flagged: review.validation ? countSharedTranslations(requests, file.messages) : 0,
+    rejected: accepted.rejected,
     requested: missing.length,
     untranslated,
   };

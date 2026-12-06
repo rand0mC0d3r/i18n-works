@@ -68,6 +68,7 @@ export class Syncer {
   /** Resolved once, so an invalid provider fails at startup. Fallback warnings go to the sync that is running. */
   private readonly provider: ReturnType<typeof resolveProvider>;
   private queue: Promise<void> = Promise.resolve();
+  private readonly validation: boolean;
 
   public constructor(private readonly options: I18nWorksOptions) {
     this.sourceLocale = options.sourceLocale ?? "en";
@@ -80,6 +81,7 @@ export class Syncer {
     this.include = options.include ?? DEFAULT_INCLUDE;
     this.exclude = options.exclude ?? DEFAULT_EXCLUDE;
     this.provider = resolveProvider(options.provider, (message) => this.activeReport?.warn(message));
+    this.validation = options.validation ?? false;
   }
 
   /** Called once Vite has resolved the config, before any sync runs. The CLI passes only the root and the command. */
@@ -294,6 +296,7 @@ export class Syncer {
       provider: this.provider,
       registry,
       sourceLocale,
+      validation: this.validation,
     });
     return { previous, result };
   }

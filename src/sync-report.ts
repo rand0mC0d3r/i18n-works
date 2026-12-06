@@ -27,6 +27,22 @@ export function reportLocales(
         ),
       );
     }
+    const rejections = Object.entries(translation.rejected);
+    if (rejections.length > 0) {
+      const reasons = rejections.map(([reason, count]) => `${reason} (${count})`).join(", ");
+      report.warn(
+        pluginMessage(
+          `${locale} translations were rejected: ${reasons}. They will be requested again on the next build.`,
+        ),
+      );
+    }
+    if (translation.flagged > 0) {
+      report.warn(
+        pluginMessage(
+          `${translation.flagged} ${locale} translations share their text with a different message. Check them in the locale file.`,
+        ),
+      );
+    }
     if (translation.failed) {
       report.warn(
         pluginMessage(

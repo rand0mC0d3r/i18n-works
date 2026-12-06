@@ -36,6 +36,8 @@ export interface CatalogBuildInput {
   registry: Registry;
   /** Language of the source strings. Hinted `tt()` messages may receive a source-language AI catalogue entry. */
   sourceLocale: string;
+  /** Runs the optional heuristic checks on AI translations. See `validation` in the plugin options. */
+  validation?: boolean | undefined;
 }
 
 /** Result of {@link buildCatalogs}. Nothing has been written to disk yet; the caller persists it. */
@@ -136,6 +138,7 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
       provider: input.provider,
       requests: locale === input.sourceLocale ? requests.filter((m) => m.hint !== undefined) : requests,
       sourceLocale: input.sourceLocale,
+      validation: input.validation,
     }),
   );
   const { failures, locales } = collectOutcomes(

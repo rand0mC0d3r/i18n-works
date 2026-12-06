@@ -1,4 +1,4 @@
-import { argumentNames, keepsArguments } from "../src/icu.js";
+import { argumentNames, argumentProblems } from "../src/icu.js";
 
 describe("argumentNames", () => {
   it("collects arguments nested in plural branches and ignores literals and #", () => {
@@ -12,30 +12,39 @@ describe("argumentNames", () => {
   });
 });
 
-describe("keepsArguments", () => {
+describe("argumentProblems", () => {
   const source = "{count, plural, one {# file} other {# files}}";
 
-  it("accepts a translation that uses the same arguments with different text", () => {
-    expect(keepsArguments(source, "{count, plural, one {# Datei} other {# Dateien}}")).toBeTruthy();
+  it("reports nothing for a translation that uses the same arguments with different text", () => {
+    expect(argumentProblems(source, "{count, plural, one {# Datei} other {# Dateien}}")).toStrictEqual([]);
   });
 
-  it("rejects a translation that drops or renames an argument", () => {
-    expect(keepsArguments(source, "{anzahl, plural, one {# Datei} other {# Dateien}}")).toBeFalsy();
-    expect(keepsArguments("Hello {name}, {count} new", "Hallo {name}")).toBeFalsy();
+  it("names a dropped placeholder, so the report shows which one went missing", () => {
+    expect(argumentProblems("Hello {username}, {count} new", "Hallo, {count} neu")).toStrictEqual([
+      "missing {username}",
+    ]);
   });
 
-  it("rejects a translation that is not valid ICU", () => {
-    expect(keepsArguments(source, "{count, plural, one {# Datei}")).toBeFalsy();
+  it("reports a renamed argument as both missing and unexpected", () => {
+    expect(argumentProblems(source, "{anzahl, plural, one {# Datei} other {# Dateien}}")).toStrictEqual([
+      "missing {count}",
+      "unexpected {anzahl}",
+    ]);
   });
 
-  it("accepts any translation when the source is not valid ICU", () => {
-    expect(keepsArguments("Use {", "Verwende {")).toBeTruthy();
+  it("reports a translation that is not valid ICU", () => {
+    expect(argumentProblems(source, "{count, plural, one {# Datei}")).toStrictEqual(["invalid ICU"]);
   });
 
-  it("accepts an allowed extra argument, but still rejects any other one", () => {
+  it("checks plain placeholders when the source is not valid ICU", () => {
+    expect(argumentProblems("Hello {name} {", "Hallo {name}")).toStrictEqual([]);
+    expect(argumentProblems("Hello {name} {", "Hallo")).toStrictEqual(["missing {name}"]);
+  });
+
+  it("requires an allowed extra argument, and rejects any other one", () => {
     const nobody = "{count, plural, =0 {Niemand} one {{name} bearbeitet} other {{name} und # weitere}}";
-    expect(keepsArguments("{name} is editing", nobody)).toBeFalsy();
-    expect(keepsArguments("{name} is editing", nobody, ["count"])).toBeTruthy();
-    expect(keepsArguments("{name} is editing", `${nobody} {owner}`, ["count"])).toBeFalsy();
+    expect(argumentProblems("{name} is editing", nobody)).toStrictEqual(["unexpected {count}"]);
+    expect(argumentProblems("{name} is editing", nobody, ["count"])).toStrictEqual([]);
+    expect(argumentProblems("{name} is editing", `${nobody} {owner}`, ["count"])).toStrictEqual(["unexpected {owner}"]);
   });
 });

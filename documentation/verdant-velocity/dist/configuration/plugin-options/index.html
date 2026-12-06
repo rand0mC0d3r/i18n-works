@@ -152,6 +152,12 @@
 <td><code dir="auto">false</code></td>
 <td>Logs each AI request that produced translations and stores it in <code dir="auto">costs</code> in <code dir="auto">registry.json</code>: time, message IDs, model, tokens and estimated cost. See <a href="../../debugging/">Debugging</a>.</td>
 </tr>
+<tr>
+<td><code dir="auto">validation</code></td>
+<td><code dir="auto">boolean</code></td>
+<td><code dir="auto">false</code></td>
+<td>Rejects AI translations that are the source text unchanged in another language, or far outside the source’s length, and flags translations shared by different messages. Placeholder, ICU and empty checks always run, and rejected messages are requested again on the next build.</td>
+</tr>
 </tbody>
 </table>
 <p>To pick the <code dir="auto">locales</code> list from ready-made groups such as <code dir="auto">EUROPE</code> or <code dir="auto">ASIA</code>, see <a href="../../guides/locale-groups/">Locale groups</a>.</p>

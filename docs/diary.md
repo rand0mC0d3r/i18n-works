@@ -348,3 +348,16 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 - Run `bun run typecheck` and the tests after any `--fix-suggestions` run. Check each `?.` rewrite for a missing key that `!` used to report.
 - Under type stripping, avoid `enum`, namespaces and parameter properties in `.github/scripts/*.ts`.
+
+## 2026-12-06: Translation validation rejects by reason, and heuristics are opt-in
+
+Placeholder, ICU and empty checks always run and reject. `argumentProblems` in [icu.ts](../src/icu.ts) names each dropped or unexpected `{name}`, and the build report shows those reasons. The source-leakage and length checks sit behind `validation` in [review.ts](../src/core/review.ts), because an unchanged brand name or a short label can be correct. Duplicate outputs are only flagged, since two sources can share one correct translation.
+
+A rejected message is requested again on every build until the output changes. Each new rejection therefore costs an AI call per build, so keep the heuristics narrow. A source with no values argument skips extraction's ICU check, so `argumentProblems` falls back to plain `{name}` tokens when the source is not valid ICU.
+
+Lint splits the work. `max-lines` (310) stopped new cases going into [translate.test.ts](../test/translate.test.ts), so the review cases live in [review.test.ts](../test/core/review.test.ts). `--fix` also sorts object keys in fixtures, so an expected string may need its order updated.
+
+**What to remember**
+
+- Add a heuristic check behind `validation` unless it is always safe. Reject only when a wrong translation is more likely than a correct one.
+- Keep translate-level tests under the 310-line `max-lines` limit. Put checks for a new module in its mirror test file, such as `test/core/review.test.ts`.

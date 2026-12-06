@@ -24,25 +24,36 @@ export function argumentNames(message: string): Set<string> {
   return names;
 }
 
+const PLACEHOLDER = /\{\s*([A-Za-z_$][\w$]*)\s*[,}]/gu;
+
+/** Names of the plain `{name}` placeholders in a message, found by pattern when the message is not valid ICU. */
+function placeholderNames(message: string): Set<string> {
+  return new Set([...message.matchAll(PLACEHOLDER)].map((match) => String(match[1])));
+}
+
 /**
- * Checks that a translation still uses the same arguments as its source, so a translation that renames or drops
- * `{count}` is rejected. `allowed` lists arguments the translation may add beyond the source's own, such as `count` for
- * a count template whose source omits it. A source that is not valid ICU has nothing to compare against and is accepted
- * as is.
+ * Lists how a translation disagrees with its source's arguments, as labels such as `missing {username}`. An empty list
+ * means the arguments match. `allowed` lists arguments the translation must use beyond the source's own, such as
+ * `count` for an auto-plural template. A source that is not valid ICU is checked by its plain `{name}` placeholders
+ * only.
  */
-export function keepsArguments(source: string, translation: string, allowed: readonly string[] = []): boolean {
+export function argumentProblems(source: string, translation: string, allowed: readonly string[] = []): string[] {
   let expected: Set<string>;
   try {
     expected = argumentNames(source);
   } catch {
-    return true;
+    const actual = placeholderNames(translation);
+    return [...placeholderNames(source)].filter((name) => !actual.has(name)).map((name) => `missing {${name}}`);
   }
   for (const name of allowed) expected.add(name);
   let actual: Set<string>;
   try {
     actual = argumentNames(translation);
   } catch {
-    return false;
+    return ["invalid ICU"];
   }
-  return actual.size === expected.size && [...expected].every((name) => actual.has(name));
+  return [
+    ...[...expected].filter((name) => !actual.has(name)).map((name) => `missing {${name}}`),
+    ...[...actual].filter((name) => !expected.has(name)).map((name) => `unexpected {${name}}`),
+  ];
 }
