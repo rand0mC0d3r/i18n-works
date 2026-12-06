@@ -14,7 +14,7 @@ All three model providers send messages in batches, run requests in parallel, ti
 | `concurrency`  | `4`        | Batches sent in parallel across all locales of this provider instance.             |
 | `timeoutMs`    | `60000`    | Milliseconds before a single request is aborted.                                   |
 | `maxRetries`   | `2`        | Extra attempts for network errors, timeouts, 408/409/429/5xx and malformed output. |
-| `retryDelayMs` | `500`      | Delay before the first retry. It doubles on each attempt.                          |
+| `retryDelayMs` | `500`      | First retry delay. Doubles each attempt, with jitter; `Retry-After` overrides it.  |
 
 ## OpenAICompatibleProvider
 

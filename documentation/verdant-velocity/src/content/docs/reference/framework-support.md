@@ -9,7 +9,7 @@ Each row below is a real project that installs a packed copy of this package, ru
 
 | Requirement      | Supported                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bundler          | Vite 8.0 or later. Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                                                   |
+| Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x). Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                             |
 | Node.js          | 22.18 or later, tested on 22.18.0 and 26.7.0.                                                                                                                                                      |
 | Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read. |
 | Platforms        | React, Svelte, Solid, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript. Vue is not supported.                                                                            |
