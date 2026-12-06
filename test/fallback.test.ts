@@ -34,7 +34,7 @@ describe("FallbackProvider", () => {
     const result = await must(provider).translate({ messages: requests, sourceLocale: "en", targetLocale: "de" });
 
     expect(secondary.translate).toHaveBeenCalledTimes(1);
-    expect(result).toEqual({ constructor: "Bauen" });
+    expect(result).toStrictEqual({ constructor: "Bauen" });
   });
 
   it("uses the primary and never calls the fallback when it succeeds", async () => {
@@ -42,7 +42,7 @@ describe("FallbackProvider", () => {
     const secondary = fake(() => Promise.resolve({}));
     const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" });
 
-    expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(await must(provider).translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
     expect(secondary.translate).not.toHaveBeenCalled();
   });
 
@@ -52,8 +52,8 @@ describe("FallbackProvider", () => {
     const secondary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
     const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" }, onFallback);
 
-    expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
-    expect(secondary.translate.mock.calls[0][0].messages).toEqual(messages);
+    expect(await must(provider).translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
+    expect(secondary.translate.mock.calls[0][0].messages).toStrictEqual(messages);
     expect(onFallback).toHaveBeenCalledWith(expect.stringContaining("anthropic failed (401 unauthorized)"));
   });
 });
@@ -76,8 +76,8 @@ describe("FallbackProvider ordering and error descriptions", () => {
     const secondary = fake(() => Promise.resolve({ b: "B", c: "C" }));
     const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" });
 
-    expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
-    expect(secondary.translate.mock.calls[0][0].messages.map((m) => m.id)).toEqual(["b", "c"]);
+    expect(await must(provider).translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
+    expect(secondary.translate.mock.calls[0][0].messages.map((m) => m.id)).toStrictEqual(["b", "c"]);
   });
 
   it("uses the declared order when no primary is set", async () => {
@@ -89,7 +89,7 @@ describe("FallbackProvider ordering and error descriptions", () => {
     config.anthropic = second;
     const provider = resolveProvider(config);
 
-    expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(await must(provider).translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
     expect(first.translate).toHaveBeenCalledOnce();
     expect(second.translate).toHaveBeenCalledOnce();
   });
@@ -114,7 +114,7 @@ describe("FallbackProvider exhaustion", () => {
 
     const error: unknown = await provider.translate(input).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(PartialTranslationError);
-    expect((error as PartialTranslationError).partial).toEqual({ a: "A" });
+    expect((error as PartialTranslationError).partial).toStrictEqual({ a: "A" });
     expect((error as PartialTranslationError).failed).toBe(2);
   });
 
@@ -124,7 +124,7 @@ describe("FallbackProvider exhaustion", () => {
       { name: "openai", provider: fake(() => Promise.resolve({})) },
     ]);
 
-    await expect(provider.translate(input)).resolves.toEqual({});
+    await expect(provider.translate(input)).resolves.toStrictEqual({});
   });
 });
 
@@ -143,7 +143,7 @@ describe("FallbackProvider undefined rejections and skipped messages", () => {
       onFallback,
     );
 
-    expect(await provider.translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(await provider.translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
     expect(onFallback).toHaveBeenCalledWith(expect.stringContaining("anthropic failed (undefined)"));
   });
 
@@ -157,7 +157,7 @@ describe("FallbackProvider undefined rejections and skipped messages", () => {
       onFallback,
     );
 
-    expect(await provider.translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(await provider.translate(input)).toStrictEqual({ a: "A", b: "B", c: "C" });
     expect(onFallback).toHaveBeenCalledWith("anthropic left 2 messages untranslated; sending the rest to openai.");
   });
 });

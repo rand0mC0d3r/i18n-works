@@ -27,8 +27,8 @@ describe("createLocaleLoader", () => {
       Promise.resolve({ default: { a: "A" } }),
     );
     const load = createLocaleLoader({ en: loader });
-    expect(await load("en")).toEqual({ a: "A" });
-    expect(await load("en")).toEqual({ a: "A" });
+    expect(await load("en")).toStrictEqual({ a: "A" });
+    expect(await load("en")).toStrictEqual({ a: "A" });
     expect(loader).toHaveBeenCalledTimes(1);
   });
 
@@ -36,7 +36,7 @@ describe("createLocaleLoader", () => {
     const load = createLocaleLoader({
       en: () => Promise.resolve({ hello: "Hello" }),
     });
-    expect(await load("en")).toEqual({ hello: "Hello" });
+    expect(await load("en")).toStrictEqual({ hello: "Hello" });
   });
 
   it("rejects when neither the locale nor the fallback has a loader", async () => {
@@ -51,7 +51,7 @@ describe("createLocaleLoader", () => {
       .mockResolvedValueOnce({ default: { a: "A" } });
     const load = createLocaleLoader({ en: loader });
     await expect(load("en")).rejects.toThrow("network");
-    expect(await load("en")).toEqual({ a: "A" });
+    expect(await load("en")).toStrictEqual({ a: "A" });
     expect(loader).toHaveBeenCalledTimes(2);
   });
 
@@ -61,7 +61,7 @@ describe("createLocaleLoader", () => {
     );
     const load = createLocaleLoader({ de: loader });
     load.prime("de", { a: "new" });
-    expect(await load("de")).toEqual({ a: "new" });
+    expect(await load("de")).toStrictEqual({ a: "new" });
     expect(loader).not.toHaveBeenCalled();
   });
 });

@@ -23,7 +23,7 @@ describe("loadI18nConfig", () => {
 
   it("loads the default export of vite-i18n.config.js from the Vite root", async () => {
     await writeFile(configFile(), `export default { locales: ["en", "de"], sourceLocale: "en" };\n`);
-    await expect(loadI18nConfig(root, env)).resolves.toEqual({ locales: ["en", "de"], sourceLocale: "en" });
+    await expect(loadI18nConfig(root, env)).resolves.toStrictEqual({ locales: ["en", "de"], sourceLocale: "en" });
   });
 
   it("explains how to create the file when it is missing", async () => {

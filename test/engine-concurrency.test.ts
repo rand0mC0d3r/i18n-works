@@ -16,7 +16,7 @@ describe("mapWithConcurrency", () => {
       return n * 10;
     });
     expect(peak).toBe(2);
-    expect(results).toEqual([
+    expect(results).toStrictEqual([
       { status: "fulfilled", value: 10 },
       { status: "fulfilled", value: 20 },
       { status: "fulfilled", value: 30 },
@@ -32,15 +32,15 @@ describe("mapWithConcurrency", () => {
       c: () => Promise.resolve("C"),
     };
     const results = await mapWithConcurrency(["a", "b", "c"], 1, (item) => tasks[item]());
-    expect(results[0]).toEqual({ status: "fulfilled", value: "A" });
+    expect(results[0]).toStrictEqual({ status: "fulfilled", value: "A" });
     expect(results[1]).toMatchObject({ status: "rejected" });
-    expect(results[2]).toEqual({ status: "fulfilled", value: "C" });
+    expect(results[2]).toStrictEqual({ status: "fulfilled", value: "C" });
   });
 
   it("returns an empty result for no items and treats a non-positive limit as one", async () => {
-    expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toEqual([]);
+    expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toStrictEqual([]);
     const task = vi.fn<(n: number) => Promise<number>>((n) => Promise.resolve(n));
-    expect(await mapWithConcurrency([1, 2], 0, task)).toEqual([
+    expect(await mapWithConcurrency([1, 2], 0, task)).toStrictEqual([
       { status: "fulfilled", value: 1 },
       { status: "fulfilled", value: 2 },
     ]);

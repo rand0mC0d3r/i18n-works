@@ -140,7 +140,7 @@ describe("install-i18n-works package manager and guards", () => {
     expect(status).toBe(0);
     expect(output).toContain("Package manager: pnpm");
     expect(output).toContain("Running: pnpm add -D i18n-works");
-    expect(existsSync(path.join(dir, ".env.local"))).toBe(false);
+    expect(existsSync(path.join(dir, ".env.local"))).toBeFalsy();
   });
 
   it("skips the install when the plugin is already listed", async () => {
@@ -161,6 +161,6 @@ describe("install-i18n-works package manager and guards", () => {
 
     expect(status).toBe(1);
     expect(output).toContain("No package.json");
-    expect(existsSync(path.join(empty, ".env.local"))).toBe(false);
+    expect(existsSync(path.join(empty, ".env.local"))).toBeFalsy();
   });
 });

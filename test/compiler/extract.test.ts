@@ -14,7 +14,7 @@ describe("parsing", () => {
   });
 
   it("skips parsing a module that does not import the runtime module, so its syntax is not checked", () => {
-    expect(extract("export const = ;")).toEqual([]);
+    expect(extract("export const = ;")).toStrictEqual([]);
   });
 
   it("still reports a syntax error in a module that imports the runtime module", () => {
@@ -24,7 +24,7 @@ describe("parsing", () => {
 
 describe("t() calls", () => {
   it("extracts the string passed to t imported from the runtime module", () => {
-    expect(sources(`${RUNTIME}export const A = () => <p>{t("Save")}</p>;`)).toEqual(["Save"]);
+    expect(sources(`${RUNTIME}export const A = () => <p>{t("Save")}</p>;`)).toStrictEqual(["Save"]);
   });
 
   it("normalises the source text and records the whole call range", () => {
@@ -41,18 +41,18 @@ describe("t() calls", () => {
 
   it("follows an aliased import and an import placed after the call", () => {
     const code = `export const A = () => tr("Save");\nimport { t as tr } from "virtual:i18n-works";`;
-    expect(sources(code)).toEqual(["Save"]);
+    expect(sources(code)).toStrictEqual(["Save"]);
   });
 
   it("ignores a t() call whose function is not imported from the runtime module", () => {
-    expect(sources(`import { t } from "i18next";\nexport const A = () => t("Save");`)).toEqual([]);
-    expect(sources(`export const A = () => t("Save");`)).toEqual([]);
+    expect(sources(`import { t } from "i18next";\nexport const A = () => t("Save");`)).toStrictEqual([]);
+    expect(sources(`export const A = () => t("Save");`)).toStrictEqual([]);
   });
 
   it("ignores calls that are not a single string literal with letters", () => {
     const calls = [`t(name)`, `t()`, `t("123")`, "t(`Save`)", `i18n.t("Save")`];
     for (const call of calls) {
-      expect(sources(`${RUNTIME}export const A = () => ${call};`)).toEqual([]);
+      expect(sources(`${RUNTIME}export const A = () => ${call};`)).toStrictEqual([]);
     }
   });
 
@@ -69,13 +69,13 @@ describe("auto-plural and tauto() calls", () => {
     const code = `import { tt as countItems } from "virtual:i18n-works";\nexport const A = () => countItems("{count} items", { count: 5 });`;
     const [message] = extract(code);
     expect(message.source).toBe("{count} items");
-    expect(message.autoPlural).toBe(true);
+    expect(message.autoPlural).toBeTruthy();
   });
 
   it("extracts a third-argument hint from tt() calls", () => {
     const code = `import { tt } from "virtual:i18n-works";\nexport const A = () => tt("{count} seconds ago", { count }, "Use Now when count is 0");`;
     const [message] = extract(code);
-    expect(message.autoPlural).toBe(true);
+    expect(message.autoPlural).toBeTruthy();
     expect(message.hint).toBe("Use Now when count is 0");
   });
 
@@ -99,13 +99,13 @@ describe("auto-plural and tauto() calls", () => {
   it("skips a tauto() call that passes a string hint and a third argument", () => {
     expect(
       sources(`import { tauto } from "virtual:i18n-works";\nexport const A = () => tauto("Hello", "a", "b");`),
-    ).toEqual([]);
+    ).toStrictEqual([]);
   });
 });
 
 describe("rejected and skipped calls", () => {
   it("skips a call whose values are a spread, since its arguments are not known statically", () => {
-    expect(sources(`${RUNTIME}export const A = (v) => t("Hello {name}", ...[v]);`)).toEqual([]);
+    expect(sources(`${RUNTIME}export const A = (v) => t("Hello {name}", ...[v]);`)).toStrictEqual([]);
   });
 
   it("rejects a message with values that is not valid ICU, naming the file", () => {
@@ -115,7 +115,7 @@ describe("rejected and skipped calls", () => {
   });
 
   it("ignores JSX text and attributes, which are no longer extracted", () => {
-    expect(sources(`export const A = () => <button title="Close">Save</button>;`)).toEqual([]);
+    expect(sources(`export const A = () => <button title="Close">Save</button>;`)).toStrictEqual([]);
   });
 });
 
@@ -147,7 +147,7 @@ describe("Svelte files", () => {
   it("extracts t() calls from a Svelte script and its markup, named after the component", () => {
     const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n  const label = t("Save");\n</script>\n\n<button title={t("Close")}>{t("Open")}</button>\n`;
     const messages = extractMessages(code, "Counter.svelte");
-    expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toEqual([
+    expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toStrictEqual([
       ["Save", "Counter", 't("Save")'],
       ["Close", "Counter", 't("Close")'],
       ["Open", "Counter", 't("Open")'],
@@ -157,7 +157,7 @@ describe("Svelte files", () => {
   it("names module script code by the module scope and markup by the component", () => {
     const code = `<script context="module">\n  import { t } from "virtual:i18n-works";\n  export const title = t("Module");\n</script>\n<p>{t("Markup")}</p>\n`;
     const messages = extractMessages(code, "Mod.svelte");
-    expect(messages.map((m) => [m.source, m.component])).toEqual([
+    expect(messages.map((m) => [m.source, m.component])).toStrictEqual([
       ["Module", "<module>"],
       ["Markup", "Mod"],
     ]);
@@ -183,7 +183,7 @@ describe("Astro files", () => {
       "",
     ].join("\n");
     const messages = extractMessages(code, "Page.astro");
-    expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toEqual([
+    expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toStrictEqual([
       ["Welcome", "Page", 't("Welcome")'],
       ["Hover", "Page", 't("Hover")'],
       ["Hello", "Page", 't("Hello")'],
@@ -195,7 +195,7 @@ describe("Astro files", () => {
 
 describe("Svelte and Astro files without the runtime module", () => {
   it("skips Svelte and Astro files that do not import the runtime module", () => {
-    expect(extractMessages('<p>{t("Plain")}</p>', "Plain.svelte")).toEqual([]);
-    expect(extractMessages('---\nconst a = t("Plain");\n---\n<p>{a}</p>', "Plain.astro")).toEqual([]);
+    expect(extractMessages('<p>{t("Plain")}</p>', "Plain.svelte")).toStrictEqual([]);
+    expect(extractMessages('---\nconst a = t("Plain");\n---\n<p>{a}</p>', "Plain.astro")).toStrictEqual([]);
   });
 });

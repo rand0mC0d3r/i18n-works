@@ -19,8 +19,8 @@ describe("runtime loader", () => {
       de: () => Promise.resolve({ b: "B" }),
       en: () => Promise.resolve({ default: { a: "A" } }),
     });
-    expect(await load("de")).toEqual({ b: "B" });
-    expect(await load("fr")).toEqual({ a: "A" });
+    expect(await load("de")).toStrictEqual({ b: "B" });
+    expect(await load("fr")).toStrictEqual({ a: "A" });
   });
 
   it("resolves preferred languages to supported locales", () => {

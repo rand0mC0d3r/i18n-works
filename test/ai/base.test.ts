@@ -27,7 +27,7 @@ describe("BatchedProvider retries", () => {
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed")).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 
   it("honours a Retry-After given in seconds", async () => {
@@ -37,7 +37,7 @@ describe("BatchedProvider retries", () => {
     await vi.advanceTimersByTimeAsync(1_999);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(1);
-    await expect(pending).resolves.toEqual({ a: "Speichern" });
+    await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("honours a Retry-After given as an HTTP date", async () => {
@@ -48,21 +48,21 @@ describe("BatchedProvider retries", () => {
     await vi.advanceTimersByTimeAsync(2_000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(2_000);
-    await expect(pending).resolves.toEqual({ a: "Speichern" });
+    await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("falls back to the backoff delay when Retry-After is not a date or number", async () => {
     fetchMock.mockResolvedValueOnce(rateLimited("soon")).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a Retry-After date in the past as no delay", async () => {
     const past = new Date(Date.now() - 60_000).toUTCString();
     fetchMock.mockResolvedValueOnce(rateLimited(past)).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 });
 
@@ -77,7 +77,7 @@ describe("BatchedProvider scheduling and failures", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     await vi.advanceTimersByTimeAsync(60_000);
-    await expect(pending).resolves.toEqual({ a: "Speichern", b: "Löschen" });
+    await expect(pending).resolves.toStrictEqual({ a: "Speichern", b: "Löschen" });
   });
 
   it("caps Retry-After at 60 seconds", async () => {
@@ -87,7 +87,7 @@ describe("BatchedProvider scheduling and failures", () => {
     await vi.advanceTimersByTimeAsync(59_999);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(1);
-    await expect(pending).resolves.toEqual({ a: "Speichern" });
+    await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("fails a batch whose reply is a bare number instead of an object", async () => {

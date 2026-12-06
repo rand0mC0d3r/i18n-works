@@ -43,15 +43,15 @@ describe("renderScreen language list", () => {
   it("scrolls the language list so the selected language stays visible", () => {
     const many = Array.from({ length: 30 }, (_, i) => language(`l${i}`));
     const lines = renderScreen(list(20), many, "en", { height: 10, width: 80 }).split("\n");
-    expect(lines.some((line) => line.startsWith("› l20"))).toBe(true);
-    expect(lines.some((line) => line.trimStart().startsWith("l0 "))).toBe(false);
+    expect(lines.some((line) => line.startsWith("› l20"))).toBeTruthy();
+    expect(lines.some((line) => line.trimStart().startsWith("l0 "))).toBeFalsy();
   });
 
   it("truncates text that does not fit the width", () => {
     const wide = [language("en", { a: "x".repeat(60) }), language("de")];
     const lines = renderScreen(compare(0, 1), wide, "en", { height: 24, width: 30 }).split("\n");
     for (const line of lines) expect(line.length).toBeLessThanOrEqual(30);
-    expect(lines.some((line) => line.endsWith("…"))).toBe(true);
+    expect(lines.some((line) => line.endsWith("…"))).toBeTruthy();
   });
 });
 
@@ -86,7 +86,7 @@ describe("renderScreen comparison", () => {
   it("explains an empty comparison", () => {
     const empty = [language("en"), language("de")];
     const lines = renderScreen(compare(0, 1), empty, "en", size).split("\n");
-    expect(lines.some((line) => line.startsWith("no messages in either file."))).toBe(true);
+    expect(lines.some((line) => line.startsWith("no messages in either file."))).toBeTruthy();
     expect(lines.at(-2)).toBe("");
   });
 

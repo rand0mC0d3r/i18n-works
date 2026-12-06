@@ -36,8 +36,8 @@ async function readLocale(directory: string, locale: string): Promise<{ messages
 describe("translate", () => {
   it("translates the missing messages into the catalogues and reports the changed locales", async () => {
     const result = await translate({ root });
-    expect(result.changedLocales).toEqual(["de"]);
-    expect(result.warnings).toEqual([]);
+    expect(result.changedLocales).toStrictEqual(["de"]);
+    expect(result.warnings).toStrictEqual([]);
     const de = await readLocale(".i18n-works", "de");
     expect(Object.values(de.messages)).toContain("DE:Save");
   });
@@ -45,13 +45,13 @@ describe("translate", () => {
   it("changes nothing when every message is already translated", async () => {
     await translate({ root });
     const second = await translate({ root });
-    expect(second).toEqual({ changedLocales: [], warnings: [] });
+    expect(second).toStrictEqual({ changedLocales: [], warnings: [] });
   });
 
   it("writes into the directory given as an option instead of the configured one", async () => {
     await translate({ directory: "i18n-out", root });
-    expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBe(true);
-    expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBe(false);
+    expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBeTruthy();
+    expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBeFalsy();
   });
 });
 

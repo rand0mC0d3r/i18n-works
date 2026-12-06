@@ -39,7 +39,7 @@ describe("computeStats registry and orphans", () => {
       },
       version: 1,
     };
-    expect(computeStats(tied, {}).registry.orphans.map((orphan) => orphan.id)).toEqual(["m", "z"]);
+    expect(computeStats(tied, {}).registry.orphans.map((orphan) => orphan.id)).toStrictEqual(["m", "z"]);
   });
 
   it("counts registry entries by status and component, and lists orphans oldest first", () => {
@@ -47,8 +47,8 @@ describe("computeStats registry and orphans", () => {
     expect(report.registry.total).toBe(5);
     expect(report.registry.active).toBe(3);
     expect(report.registry.orphaned).toBe(2);
-    expect(report.registry.byComponent).toEqual({ Footer: 1, Header: 2 });
-    expect(report.registry.orphans.map((orphan) => orphan.id)).toEqual(["old2", "old1"]);
+    expect(report.registry.byComponent).toStrictEqual({ Footer: 1, Header: 2 });
+    expect(report.registry.orphans.map((orphan) => orphan.id)).toStrictEqual(["old2", "old1"]);
   });
 });
 
@@ -66,9 +66,9 @@ describe("computeStats locale coverage", () => {
     expect(de.total).toBe(3);
     expect(de.translated).toBe(2);
     expect(de.coverage).toBeCloseTo(2 / 3);
-    expect(de.missing).toEqual(["c"]);
-    expect(de.outdated).toEqual(["b"]);
-    expect(de.orphanedKeys).toEqual(["gone"]);
+    expect(de.missing).toStrictEqual(["c"]);
+    expect(de.outdated).toStrictEqual(["b"]);
+    expect(de.orphanedKeys).toStrictEqual(["gone"]);
     expect(report.averageCoverage).toBeCloseTo(2 / 3);
   });
 
@@ -77,7 +77,7 @@ describe("computeStats locale coverage", () => {
       de: { messages: {}, sources: {} },
       fr: { messages: { a: "x", b: "y", c: "z" }, sources: { a: "text a", b: "text b", c: "text c" } },
     });
-    expect(report.locales.map((stats) => stats.locale)).toEqual(["de", "fr"]);
+    expect(report.locales.map((stats) => stats.locale)).toStrictEqual(["de", "fr"]);
     expect(report.locales[0].coverage).toBe(0);
     expect(report.locales[1].coverage).toBe(1);
     expect(report.averageCoverage).toBe(0.5);

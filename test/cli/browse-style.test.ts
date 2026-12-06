@@ -17,11 +17,11 @@ describe("createPaint", () => {
 
 describe("colorEnabled", () => {
   it("is on only for a terminal, unless NO_COLOR is set or TERM is dumb", () => {
-    expect(colorEnabled(true, {})).toBe(true);
-    expect(colorEnabled(false, {})).toBe(false);
-    expect(colorEnabled(undefined, {})).toBe(false);
-    expect(colorEnabled(true, { NO_COLOR: "1" })).toBe(false);
-    expect(colorEnabled(true, { NO_COLOR: "" })).toBe(true);
-    expect(colorEnabled(true, { TERM: "dumb" })).toBe(false);
+    expect(colorEnabled(true, {})).toBeTruthy();
+    expect(colorEnabled(false, {})).toBeFalsy();
+    expect(colorEnabled(undefined, {})).toBeFalsy();
+    expect(colorEnabled(true, { NO_COLOR: "1" })).toBeFalsy();
+    expect(colorEnabled(true, { NO_COLOR: "" })).toBeTruthy();
+    expect(colorEnabled(true, { TERM: "dumb" })).toBeFalsy();
   });
 });

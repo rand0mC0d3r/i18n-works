@@ -262,3 +262,14 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 - Use `.toSorted()` rather than `[...x].sort()`. The `lib` entry is required for the types to resolve.
 - Test helpers that only use module imports or other module-level helpers belong above the `describe`. A helper that reads a `describe`-level `const` (such as `size`) needs that constant moved up as well.
 - After hoisting, check for a leftover duplicate inside the `describe`. TypeScript does not report it, because the inner binding shadows the outer one.
+
+## 2026-12-06: Vitest matcher rules need `--fix-suggestions`, and the formatter runs after
+
+`vitest/prefer-strict-equal`, `vitest/prefer-to-be-truthy` and `vitest/prefer-to-be-falsy` only offer suggestions, so `bun lint --fix` leaves them alone. Run `bun lint --fix-suggestions` to rewrite them. Rewritten lines can break the formatter's layout, so run `bun fmt` next. Re-run `bun lint` afterwards, because the rewrite can push a file past `max-lines` (300).
+
+`import/no-relative-parent-imports` flags every `../` import. Most of the violations are in `test/`, which imports `../src/` by design, so restructuring `src/` alone does not clear them. The rule is disabled in [bunfig.toml](../bunfig.toml).
+
+**What to remember**
+
+- Run `bun lint --fix-suggestions` followed by `bun fmt` when enabling a `vitest/prefer-*` rule.
+- Check `max-lines` after a formatter pass. A split-line assertion adds lines, and splitting one `toStrictEqual` object into two assertions keeps the same checks.

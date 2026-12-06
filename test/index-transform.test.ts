@@ -94,7 +94,9 @@ describe("transformSource in Svelte and Astro files", () => {
   it("injects the format import inside the Astro frontmatter", () => {
     const code = `---\nimport { t } from "virtual:i18n-works";\n---\n<p>{t("{count} files", { count: 2 })}</p>\n`;
     const out = values(code, "Files.astro");
-    expect(out.startsWith('---\nimport { formatMessage as __i18nWorksFormat } from "i18n-works/runtime";')).toBe(true);
+    expect(
+      out.startsWith('---\nimport { formatMessage as __i18nWorksFormat } from "i18n-works/runtime";'),
+    ).toBeTruthy();
     expect(out).toContain('"{count} Dateien"');
   });
 
@@ -112,7 +114,7 @@ describe("t() call sites", () => {
   const messages = withIds(extractMessages(CODE, "Items.tsx"));
 
   it("extracts only the string passed to t()", () => {
-    expect(messages.map((m) => m.source)).toEqual(["Shared with your team"]);
+    expect(messages.map((m) => m.source)).toStrictEqual(["Shared with your team"]);
   });
 
   it("uses the catalogue translation in build mode", () => {

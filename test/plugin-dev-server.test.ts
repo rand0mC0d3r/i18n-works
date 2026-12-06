@@ -137,7 +137,9 @@ describe("i18nWorks plugin dev server hot updates", () => {
     await hooks.buildStart.call(context());
     const dev = server();
     hooks.configureServer(dev);
-    expect(await hooks.handleHotUpdate({ file: path.join(fixture.root, ".i18n-works/locales/de.json") })).toEqual([]);
+    expect(await hooks.handleHotUpdate({ file: path.join(fixture.root, ".i18n-works/locales/de.json") })).toStrictEqual(
+      [],
+    );
     expect(await hooks.handleHotUpdate({ file: path.join(fixture.root, "src", "other.tsx") })).toBeUndefined();
     expect(dev.ws.send).not.toHaveBeenCalled();
   });
@@ -151,7 +153,7 @@ describe("i18nWorks plugin dev server hot updates", () => {
     await writeFile(srcFile(), SOURCE.replace("Save the file", "Save the note"));
     await hooks.handleHotUpdate({ file: srcFile() });
     const payloads = dev.ws.send.mock.calls.map((call) => call[0] as { data?: { catalogs?: Record<string, unknown> } });
-    expect(payloads.some((p) => typeof p.data?.catalogs?.["de"] === "object")).toBe(true);
+    expect(payloads.some((p) => typeof p.data?.catalogs?.["de"] === "object")).toBeTruthy();
   });
 
   it("logs an error instead of rejecting when a dev re-translation fails", async () => {

@@ -71,7 +71,7 @@ describe("translateLocale cost reporting", () => {
 
     expect(log).not.toHaveBeenCalled();
     expect(p.translate.mock.calls[0][0]).not.toHaveProperty("onUsage");
-    expect(result.calls).toEqual([]);
+    expect(result.calls).toStrictEqual([]);
   });
 
   it("returns each reported request in calls, including those made before a partial failure", async () => {
@@ -94,7 +94,7 @@ describe("translateLocale cost reporting", () => {
       requests: [text("a"), text("b")],
     });
 
-    expect(result.calls).toEqual([report]);
+    expect(result.calls).toStrictEqual([report]);
   });
 });
 
@@ -112,7 +112,8 @@ describe("translateLocale requests", () => {
       sourceLocale: "en",
       targetLocale: "de",
     });
-    expect(result.file).toEqual({ messages: { a: "Speichern", b: "Abbrechen" }, sources: { a: "Save", b: "Cancel" } });
+    expect(result.file.messages).toStrictEqual({ a: "Speichern", b: "Abbrechen" });
+    expect(result.file.sources).toStrictEqual({ a: "Save", b: "Cancel" });
     expect(result).toMatchObject({ failed: 0, failure: undefined, requested: 2, untranslated: 0 });
   });
 
@@ -132,9 +133,9 @@ describe("translateLocale requests", () => {
     const p = provider({ a: "Neu" });
     const previous = { messages: { a: "Alt" }, sources: { a: "Old text" } };
     const result = await translateLocale({ ...base, previous, provider: p, requests: [text("a")] });
-    expect(p.translate.mock.calls[0][0].messages).toEqual([text("a")]);
-    expect(result.file.messages).toEqual({ a: "Neu" });
-    expect(result.file.sources).toEqual({ a: "Save" });
+    expect(p.translate.mock.calls[0][0].messages).toStrictEqual([text("a")]);
+    expect(result.file.messages).toStrictEqual({ a: "Neu" });
+    expect(result.file.sources).toStrictEqual({ a: "Save" });
   });
 });
 
@@ -148,7 +149,7 @@ describe("translateLocale ICU and auto-plural checks", () => {
       provider: p,
       requests: [text("a", source)],
     });
-    expect(result.file.messages).toEqual({});
+    expect(result.file.messages).toStrictEqual({});
     expect(result.untranslated).toBe(1);
   });
 
@@ -161,7 +162,7 @@ describe("translateLocale ICU and auto-plural checks", () => {
       provider: p,
       requests: [request],
     });
-    expect(result.file.messages).toEqual({});
+    expect(result.file.messages).toStrictEqual({});
     expect(result.untranslated).toBe(1);
   });
 
@@ -179,7 +180,7 @@ describe("translateLocale ICU and auto-plural checks", () => {
       provider: p,
       requests: [request],
     });
-    expect(result.file.messages).toEqual({ a: nobody });
+    expect(result.file.messages).toStrictEqual({ a: nobody });
     expect(result.untranslated).toBe(0);
   });
 });
@@ -198,14 +199,14 @@ describe("translateLocale hints and pruning", () => {
       provider: p,
       requests: [request],
     });
-    expect(p.translate.mock.calls[0][0].messages).toEqual([request]);
+    expect(p.translate.mock.calls[0][0].messages).toStrictEqual([request]);
   });
 
   it("keeps a hinted non-plural translation that has no plural branch", async () => {
     const p = provider({ a: "Hallo {name}, Euer Hoheit" });
     const request = { ...text("a", "Hello {name}"), hint: "Be very formal" };
     const result = await translateLocale({ ...base, previous: emptyLocaleFile(), provider: p, requests: [request] });
-    expect(result.file.messages).toEqual({ a: "Hallo {name}, Euer Hoheit" });
+    expect(result.file.messages).toStrictEqual({ a: "Hallo {name}, Euer Hoheit" });
     expect(result.untranslated).toBe(0);
   });
 
@@ -217,7 +218,7 @@ describe("translateLocale hints and pruning", () => {
       provider: provider({}),
       requests: [text("keep", "Keep")],
     });
-    expect(result.file).toEqual({ messages: { keep: "Behalten" }, sources: { keep: "Keep" } });
+    expect(result.file).toStrictEqual({ messages: { keep: "Behalten" }, sources: { keep: "Keep" } });
   });
 
   it("leaves messages untranslated when there is no provider, keeping the source as the fallback", async () => {
@@ -235,7 +236,7 @@ describe("translateLocale failures", () => {
       provider: p,
       requests: [text("a"), text("b")],
     });
-    expect(result.file.messages).toEqual({});
+    expect(result.file.messages).toStrictEqual({});
     expect(result.untranslated).toBe(2);
   });
 
@@ -250,7 +251,7 @@ describe("translateLocale failures", () => {
       provider: p,
       requests: [text("a"), text("b")],
     });
-    expect(result.file.messages).toEqual({ a: "Speichern" });
+    expect(result.file.messages).toStrictEqual({ a: "Speichern" });
     expect(result).toMatchObject({ failed: 1, failure: error.message, untranslated: 1 });
   });
 
@@ -276,7 +277,7 @@ describe("translateLocale debug logging", () => {
       requests: [text("a"), text("b")],
     });
     const lines = log.mock.calls.map((call) => String(call[0]));
-    expect(lines).toEqual([
+    expect(lines).toStrictEqual([
       expect.stringMatching(/sent en -> de a: "Save" \(context: \)$/u),
       expect.stringMatching(/sent en -> de b: "Save" \(context: \)$/u),
       expect.stringMatching(/received en -> de a: "Speichern"$/u),

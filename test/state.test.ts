@@ -23,7 +23,7 @@ describe("IndexState.writeLocale", () => {
     const content = { messages: { a: "A" }, sources: { a: "src" } };
     await state.writeLocale(file, content);
     await state.writeLocale(file, { messages: { a: "A" }, sources: { a: "src" } });
-    expect(JSON.parse(await readFile(file, "utf8"))).toEqual(content);
+    expect(JSON.parse(await readFile(file, "utf8"))).toStrictEqual(content);
   });
 
   it("rewrites the file when it was edited outside the plugin", async () => {
@@ -33,6 +33,6 @@ describe("IndexState.writeLocale", () => {
     await state.writeLocale(file, content);
     await writeFile(file, JSON.stringify({ messages: { a: "edited by hand" }, sources: {} }));
     await state.writeLocale(file, content);
-    expect(JSON.parse(await readFile(file, "utf8"))).toEqual(content);
+    expect(JSON.parse(await readFile(file, "utf8"))).toStrictEqual(content);
   });
 });

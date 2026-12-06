@@ -35,7 +35,7 @@ describe("OpenAICompatibleProvider requests", () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider().translate(input([request("a")]));
 
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://api.openai.com/v1/chat/completions");
     const headers = init.headers as Record<string, string>;
@@ -44,11 +44,11 @@ describe("OpenAICompatibleProvider requests", () => {
     const body = JSON.parse(init.body as string) as ChatBody;
     expect(body.model).toBe("gpt-test");
     expect(body.temperature).toBe(0);
-    expect(body.response_format).toEqual({ type: "json_object" });
+    expect(body.response_format).toStrictEqual({ type: "json_object" });
     expect(body.messages[0].role).toBe("system");
     expect(body.messages[0].content).toContain("from en to de");
     expect(body.messages[1].role).toBe("user");
-    expect(JSON.parse(body.messages[1].content)).toEqual([{ context: "", id: "a", text: "Save" }]);
+    expect(JSON.parse(body.messages[1].content)).toStrictEqual([{ context: "", id: "a", text: "Save" }]);
   });
 
   it("sends no Authorization header when no apiKey is set (for example Ollama)", async () => {
@@ -76,7 +76,7 @@ describe("OpenAICompatibleProvider auto-plural hints", () => {
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string) as ChatBody;
     expect(body.messages[0].content).toContain("autoPlural");
-    expect(JSON.parse(body.messages[1].content)).toEqual([
+    expect(JSON.parse(body.messages[1].content)).toStrictEqual([
       { autoPlural: true, context: "Items", id: "a", text: "{count} items" },
     ]);
   });
@@ -97,7 +97,7 @@ describe("OpenAICompatibleProvider auto-plural hints", () => {
 
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string) as ChatBody;
-    expect(JSON.parse(body.messages[1].content)).toEqual([
+    expect(JSON.parse(body.messages[1].content)).toStrictEqual([
       {
         autoPlural: true,
         context: "App",
@@ -175,7 +175,7 @@ describe("OpenAICompatibleProvider usage and endpoints", () => {
     await provider().translate(input([{ context: "App", hint: "Be very formal", id: "a", source: "Hello {name}" }]));
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string) as ChatBody;
-    expect(JSON.parse(body.messages[1].content)).toEqual([
+    expect(JSON.parse(body.messages[1].content)).toStrictEqual([
       { context: "App", hint: "Be very formal", id: "a", text: "Hello {name}" },
     ]);
   });
@@ -186,7 +186,7 @@ describe("OpenAICompatibleProvider retries and failures", () => {
     fetchMock
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
       .mockResolvedValueOnce(chatResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -234,7 +234,7 @@ describe("OpenAICompatibleProvider replies and batching", () => {
 
   it("drops IDs that were not requested and empty translations", async () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern", b: "  ", extra: "x" })));
-    expect(await provider().translate(input([request("a"), request("b")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a"), request("b")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("splits requests into batches and reports partial failures", async () => {
@@ -245,7 +245,7 @@ describe("OpenAICompatibleProvider replies and batching", () => {
       .translate(input([request("a"), request("b")]))
       .catch((e: PartialTranslationError) => e);
     expect(error.name).toBe("PartialTranslationError");
-    expect(error.partial).toEqual({ a: "A" });
+    expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);
   });
 });

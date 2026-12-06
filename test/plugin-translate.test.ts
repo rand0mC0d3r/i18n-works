@@ -29,8 +29,8 @@ describe("i18nWorks plugin locale selection", () => {
     const provider = fakeProvider();
     const hooks = start({ locale: "fr", locales: ["en", "de", "fr"], provider });
     await hooks.buildStart.call(context());
-    expect(existsSync(localeFile("fr"))).toBe(true);
-    expect(existsSync(localeFile("de"))).toBe(false);
+    expect(existsSync(localeFile("fr"))).toBeTruthy();
+    expect(existsSync(localeFile("de"))).toBeFalsy();
     expect(provider.calls.length).toBe(1);
   });
 
@@ -39,8 +39,8 @@ describe("i18nWorks plugin locale selection", () => {
     process.env["I18N_WORKS_LOCALE"] = "de";
     const hooks = start({ locales: ["en", "de", "fr"], provider: fakeProvider() });
     await hooks.buildStart.call(context());
-    expect(existsSync(localeFile("de"))).toBe(true);
-    expect(existsSync(localeFile("fr"))).toBe(false);
+    expect(existsSync(localeFile("de"))).toBeTruthy();
+    expect(existsSync(localeFile("fr"))).toBeFalsy();
   });
 
   it("rejects a selected locale that is not in the configured list", () => {
@@ -90,7 +90,7 @@ describe("i18nWorks plugin untranslated messages", () => {
     const ctx = context();
     await expect(hooks.buildStart.call(ctx)).rejects.toThrow("boom");
     expect(ctx.warn).toHaveBeenCalledWith(expect.stringMatching(/fr translation failed: boom/u));
-    expect(existsSync(localeFile("de"))).toBe(false);
+    expect(existsSync(localeFile("de"))).toBeFalsy();
   });
 });
 
@@ -164,7 +164,7 @@ describe("i18nWorks plugin orphan removal", () => {
     const registry = await readJson<{ entries: Record<string, { source: string }> }>(
       path.join(fixture.root, ".i18n-works/registry.json"),
     );
-    expect(Object.values(registry.entries).map((e) => e.source)).toEqual(["Keep"]);
+    expect(Object.values(registry.entries).map((e) => e.source)).toStrictEqual(["Keep"]);
   });
 });
 
@@ -188,7 +188,7 @@ describe("i18nWorks plugin costs and catalogues", () => {
     await writeFile(srcFile(), SOURCE);
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
 
-    expect(log.mock.calls.map((call) => String(call[0])).some((line) => line.includes("costs]"))).toBe(false);
+    expect(log.mock.calls.map((call) => String(call[0])).some((line) => line.includes("costs]"))).toBeFalsy();
   });
 
   it("deletes the legacy <locale>.sources.json sidecar files", async () => {
@@ -196,13 +196,13 @@ describe("i18nWorks plugin costs and catalogues", () => {
     await mkdir(path.join(fixture.root, ".i18n-works/locales"), { recursive: true });
     await writeFile(path.join(fixture.root, ".i18n-works/locales/de.sources.json"), "{}");
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
-    expect(existsSync(path.join(fixture.root, ".i18n-works/locales/de.sources.json"))).toBe(false);
+    expect(existsSync(path.join(fixture.root, ".i18n-works/locales/de.sources.json"))).toBeFalsy();
   });
 
   it("writes the source-locale catalogue alongside the translations", async () => {
     await writeFile(srcFile(), SOURCE);
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
     const source = await readJson<LocaleFile>(localeFile("en"));
-    expect(Object.values(source.messages)).toEqual(["Save the file", "Save"]);
+    expect(Object.values(source.messages)).toStrictEqual(["Save the file", "Save"]);
   });
 });

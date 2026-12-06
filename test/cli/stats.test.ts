@@ -40,7 +40,7 @@ afterEach(async () => {
 describe("stats", () => {
   it("reports no registry and no report when none exists", async () => {
     const result = await stats({ root });
-    expect(result.registryFound).toBe(false);
+    expect(result.registryFound).toBeFalsy();
     expect(result.report).toBeUndefined();
   });
 });
@@ -69,8 +69,8 @@ describe("stats registry and locale coverage", () => {
     const { report } = await stats({ root });
 
     expect(report?.registry).toMatchObject({ active: 3, byComponent: { Footer: 1, Header: 2 }, orphaned: 1, total: 4 });
-    expect(report?.registry.orphans.map((orphan) => orphan.id)).toEqual(["gone"]);
-    expect(report?.locales).toEqual([
+    expect(report?.registry.orphans.map((orphan) => orphan.id)).toStrictEqual(["gone"]);
+    expect(report?.locales).toStrictEqual([
       {
         coverage: 2 / 3,
         locale: "de",
@@ -94,7 +94,7 @@ describe("stats locale files", () => {
 
     const { report } = await stats({ root });
 
-    expect(report?.locales).toEqual([]);
+    expect(report?.locales).toStrictEqual([]);
     expect(report?.averageCoverage).toBeNull();
   });
 
@@ -111,7 +111,7 @@ describe("stats locale files", () => {
     const { registryFile, report } = await stats({ directory: "i18n", root, sourceLocale: "en-GB" });
 
     expect(registryFile).toBe(path.join(custom, "registry.json"));
-    expect(report?.locales.map((locale) => locale.locale)).toEqual(["de"]);
+    expect(report?.locales.map((locale) => locale.locale)).toStrictEqual(["de"]);
     expect(report?.locales[0].coverage).toBe(1);
   });
 

@@ -45,7 +45,7 @@ describe("runBrowser prune confirmation", () => {
     await tick();
     await press(input, "x", "n");
     expect(prune).not.toHaveBeenCalled();
-    expect(written().endsWith("Enter compare · x prune · t translate · c costs · q quit")).toBe(true);
+    expect(written().endsWith("Enter compare · x prune · t translate · c costs · q quit")).toBeTruthy();
     await press(input, "q");
     await done;
   });
@@ -76,7 +76,7 @@ describe("runBrowser prune failures", () => {
     const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
     await tick();
     await press(input, "x", "y", "q");
-    expect(written().endsWith(LEAVE)).toBe(false);
+    expect(written().endsWith(LEAVE)).toBeFalsy();
     finish?.(quiet);
     await tick();
     expect(written()).toContain("Prune: nothing to remove.");

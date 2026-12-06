@@ -7,7 +7,7 @@ import { de, en, fr, language, languages, stripAnsi } from "./browse-model.helpe
 
 describe("comparisonRows", () => {
   it("unions the IDs of both files in left-first order, with each side's text", () => {
-    expect(comparisonRows(en.file, de.file)).toEqual([
+    expect(comparisonRows(en.file, de.file)).toStrictEqual([
       { id: "a", left: "Hello", right: "Hallo", source: "Hello" },
       { id: "b", left: "Bye", right: undefined, source: "Bye" },
     ]);
@@ -25,7 +25,7 @@ describe("comparisonRows", () => {
   it("ignores inherited object properties when looking up an ID", () => {
     const left = { messages: {}, sources: {} };
     const right = { messages: { toString: "text" }, sources: {} };
-    expect(comparisonRows(left, right)).toEqual([
+    expect(comparisonRows(left, right)).toStrictEqual([
       { id: "toString", left: undefined, right: "text", source: undefined },
     ]);
   });
@@ -35,18 +35,18 @@ describe("withSourceText", () => {
   it("fills the source language's missing messages from the sources other files record", () => {
     const sparse = [language("en", { a: "Hello" }, { a: "Hello", b: "Bye" }), de, fr];
     const filled = withSourceText(sparse, "en");
-    expect(filled[0].file.messages).toEqual({ a: "Hello", b: "Bye", c: "Thanks" });
+    expect(filled[0].file.messages).toStrictEqual({ a: "Hello", b: "Bye", c: "Thanks" });
     expect(filled[1]).toBe(de);
     expect(messageTotal(filled)).toBe(3);
   });
 
   it("keeps the source language's own text when it differs from the recorded source", () => {
     const edited = [language("en", { a: "Hi" }), language("de", {}, { a: "Hello" })];
-    expect(withSourceText(edited, "en")[0].file.messages).toEqual({ a: "Hi" });
+    expect(withSourceText(edited, "en")[0].file.messages).toStrictEqual({ a: "Hi" });
   });
 
   it("leaves the list unchanged when the source locale is not present", () => {
-    expect(withSourceText(languages, "xx")).toEqual(languages);
+    expect(withSourceText(languages, "xx")).toStrictEqual(languages);
   });
 });
 
@@ -57,7 +57,7 @@ describe("messageTotal and formatLanguageList", () => {
   });
 
   it("aligns the tags and marks only the source language", () => {
-    expect(formatLanguageList(languages, "en")).toEqual([
+    expect(formatLanguageList(languages, "en")).toStrictEqual([
       "en  2/3 translated (source)",
       "de  1/3 translated",
       "fr  2/3 translated",
@@ -65,13 +65,13 @@ describe("messageTotal and formatLanguageList", () => {
   });
 
   it("returns no lines for an empty list", () => {
-    expect(formatLanguageList([], "en")).toEqual([]);
+    expect(formatLanguageList([], "en")).toStrictEqual([]);
   });
 
   it("colours the list only when given a colouring paint", () => {
     const coloured = formatLanguageList(languages, "en", undefined, createPaint(true));
     expect(coloured[0]).toContain("\x1b[");
-    expect(coloured.map(stripAnsi)).toEqual(formatLanguageList(languages, "en"));
+    expect(coloured.map(stripAnsi)).toStrictEqual(formatLanguageList(languages, "en"));
   });
 });
 
@@ -86,7 +86,7 @@ describe("formatLanguageList with a stats report", () => {
   };
 
   it("adds the registry totals, components and per-locale coverage when given a report", () => {
-    expect(formatLanguageList(languages, "en", report)).toEqual([
+    expect(formatLanguageList(languages, "en", report)).toStrictEqual([
       "Registry: 3 entries (2 active, 1 orphaned) · average coverage 75.0%",
       "By component: Button 2",
       "",
@@ -102,7 +102,7 @@ describe("formatLanguageList with a stats report", () => {
       locales: [],
       registry: { active: 0, byComponent: {}, orphaned: 0, orphans: [], total: 0 },
     };
-    expect(formatLanguageList([en], "en", bare)).toEqual([
+    expect(formatLanguageList([en], "en", bare)).toStrictEqual([
       "Registry: 0 entries (0 active, 0 orphaned)",
       "",
       "en  2/2 translated (source)",

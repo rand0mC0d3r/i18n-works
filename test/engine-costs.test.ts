@@ -37,7 +37,7 @@ describe("buildCatalogs costs", () => {
     expect(calls).toHaveLength(1);
     const [call] = calls;
     expect(call.id).toMatch(/^call_[0-9a-f]{16}$/u);
-    expect(Number.isNaN(Date.parse(call.at))).toBe(false);
+    expect(Number.isNaN(Date.parse(call.at))).toBeFalsy();
     expect(call).toMatchObject({
       cost: 0.00045,
       ids: [result.messages[0].id],
@@ -76,6 +76,6 @@ describe("buildCatalogs costs when disabled", () => {
       provider: reportingProvider("gpt-4o-mini"),
     });
 
-    expect(result.registry.costs).toEqual({});
+    expect(result.registry.costs).toStrictEqual({});
   });
 });

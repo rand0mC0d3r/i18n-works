@@ -69,9 +69,9 @@ describe("i18nWorks build hook", () => {
     const plugin = i18nWorks({ locales: ["en", "de"], provider });
 
     await runBuild(plugin);
-    expect(provider.calls.flat().map((m) => m.source)).toEqual(["Save the file", "Save"]);
+    expect(provider.calls.flat().map((m) => m.source)).toStrictEqual(["Save the file", "Save"]);
     const catalog = (await readLocale(".i18n-works/locales/de.json")).messages;
-    expect(Object.values(catalog)).toEqual(["DE:Save the file", "DE:Save"]);
+    expect(Object.values(catalog)).toStrictEqual(["DE:Save the file", "DE:Save"]);
 
     // Second build with unchanged sources must not call the provider again.
     await runBuild(i18nWorks({ locales: ["en", "de"], provider }));
@@ -85,7 +85,7 @@ describe("i18nWorks build hook", () => {
     await writeFile(localePath, JSON.stringify(localeFile));
     await runBuild(i18nWorks({ locales: ["en", "de"], provider }));
     expect(provider.calls).toHaveLength(2);
-    expect(provider.calls[1].map((m) => m.id)).toEqual([staleId]);
+    expect(provider.calls[1].map((m) => m.id)).toStrictEqual([staleId]);
   });
 
   it("re-translates a message whose text changed in the source", async () => {
@@ -96,7 +96,7 @@ describe("i18nWorks build hook", () => {
     await writeFile(path.join(root, "src/App.tsx"), SOURCE.replace("Save the file", "Save the document"));
     await runBuild(i18nWorks({ locales: ["en", "de"], provider }));
     expect(provider.calls).toHaveLength(2);
-    expect(provider.calls[1].map((m) => m.source)).toEqual(["Save the document"]);
+    expect(provider.calls[1].map((m) => m.source)).toStrictEqual(["Save the document"]);
   });
 
   it("fails when translations are missing and no provider is configured", async () => {
@@ -142,12 +142,12 @@ describe("i18nWorks hot updates", () => {
 
     await writeFile(path.join(root, "src/App.tsx"), SOURCE.replace("Save the file", "Save the document"));
     await hooks.handleHotUpdate({ file: path.join(root, "src/App.tsx") });
-    expect(errors).toEqual([]);
+    expect(errors).toStrictEqual([]);
     expect(provider.calls).toHaveLength(2);
     expect(provider.calls[1].map((m) => m.source)).toContain("Save the document");
 
     await hooks.handleHotUpdate({ file: path.join(root, "src/App.tsx") });
-    expect(errors).toEqual([]);
+    expect(errors).toStrictEqual([]);
     expect(provider.calls).toHaveLength(2);
   });
 });

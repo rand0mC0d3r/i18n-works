@@ -46,10 +46,10 @@ describe("corrupt JSON file", () => {
     await writeFile(file, "{not json");
     const warn = vi.fn<(message: string) => void>();
     const value = await readJsonFile(file, { fallback: true }, warn);
-    expect(value).toEqual({ fallback: true });
+    expect(value).toStrictEqual({ fallback: true });
     expect(warn).toHaveBeenCalledTimes(1);
     const files = await readdir(dir);
-    expect(files.some((f) => f.startsWith("catalog.json.corrupt-"))).toBe(true);
+    expect(files.some((f) => f.startsWith("catalog.json.corrupt-"))).toBeTruthy();
     expect(files).not.toContain("catalog.json");
   });
 });
@@ -60,16 +60,16 @@ describe("registry file recovery", () => {
     await writeFile(file, "{bad");
     const warn = vi.fn<(message: string) => void>();
     const registry: Registry = await loadRegistry(file, warn);
-    expect(registry).toEqual({ costs: {}, entries: {}, version: 1 });
+    expect(registry).toStrictEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
-    expect((await readdir(dir)).some((f) => f.startsWith("registry.json.corrupt-"))).toBe(true);
+    expect((await readdir(dir)).some((f) => f.startsWith("registry.json.corrupt-"))).toBeTruthy();
   });
 
   it("loads an empty registry when the registry header has an unknown version", async () => {
     const file = path.join(dir, "registry.json");
     await writeFile(file, JSON.stringify({ entries: {}, version: 99 }));
     const warn = vi.fn<(message: string) => void>();
-    expect(await loadRegistry(file, warn)).toEqual({ costs: {}, entries: {}, version: 1 });
+    expect(await loadRegistry(file, warn)).toStrictEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
   });
 
@@ -78,7 +78,7 @@ describe("registry file recovery", () => {
     await writeFile(file, JSON.stringify({ entries: { msg_a: validEntry, msg_b: { id: "msg_b" } }, version: 1 }));
     const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
-    expect(Object.keys(registry.entries)).toEqual(["msg_a"]);
+    expect(Object.keys(registry.entries)).toStrictEqual(["msg_a"]);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("msg_b"));
   });
 
@@ -90,11 +90,11 @@ describe("registry file recovery", () => {
     );
     const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
-    expect(registry.costs).toEqual({ call_a: validCall });
+    expect(registry.costs).toStrictEqual({ call_a: validCall });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("call_b"));
 
     await writeFile(file, JSON.stringify({ entries: {}, version: 1 }));
-    expect((await loadRegistry(file)).costs).toEqual({});
+    expect((await loadRegistry(file)).costs).toStrictEqual({});
   });
 });
 
@@ -103,7 +103,7 @@ describe("corrupt locale file", () => {
     const file = path.join(dir, "de.json");
     await writeFile(file, JSON.stringify({ messages: { a: "Speichern", b: 3 }, sources: { a: "Save" } }));
     const warn = vi.fn<(message: string) => void>();
-    expect(await readLocaleFile(file, warn)).toEqual({ messages: { a: "Speichern" }, sources: { a: "Save" } });
+    expect(await readLocaleFile(file, warn)).toStrictEqual({ messages: { a: "Speichern" }, sources: { a: "Save" } });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('"b"'));
   });
 });

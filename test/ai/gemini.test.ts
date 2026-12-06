@@ -35,7 +35,7 @@ describe("GeminiProvider", () => {
     fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider({ maxOutputTokens: 1000 }).translate(input([request("a")]));
 
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-test:generateContent");
     const headers = init.headers as Record<string, string>;
@@ -44,8 +44,8 @@ describe("GeminiProvider", () => {
     const body = JSON.parse(init.body as string) as GeminiBody;
     expect(body.systemInstruction.parts[0].text).toContain("from en to de");
     expect(body.contents[0].role).toBe("user");
-    expect(JSON.parse(body.contents[0].parts[0].text)).toEqual([{ context: "", id: "a", text: "Save" }]);
-    expect(body.generationConfig).toEqual({ maxOutputTokens: 1000, responseMimeType: "application/json" });
+    expect(JSON.parse(body.contents[0].parts[0].text)).toStrictEqual([{ context: "", id: "a", text: "Save" }]);
+    expect(body.generationConfig).toStrictEqual({ maxOutputTokens: 1000, responseMimeType: "application/json" });
   });
 
   it("reports the Gemini provider and token counts to onUsage", async () => {
@@ -82,14 +82,14 @@ describe("GeminiProvider", () => {
 describe("GeminiProvider response handling", () => {
   it("strips a Markdown code fence around the JSON", async () => {
     fetchMock.mockResolvedValue(generateResponse('```json\n{"a":"Speichern"}\n```'));
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("retries a 429 and then succeeds", async () => {
     fetchMock
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
       .mockResolvedValueOnce(generateResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -112,7 +112,7 @@ describe("GeminiProvider response handling", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a candidate without content as an empty reply", async () => {
@@ -130,12 +130,12 @@ describe("GeminiProvider batching and partial failures", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("drops IDs that were not requested and empty translations", async () => {
     fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern", b: "  ", extra: "x" })));
-    expect(await provider().translate(input([request("a"), request("b")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a"), request("b")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("fails the batch when the reply is not JSON", async () => {
@@ -151,7 +151,7 @@ describe("GeminiProvider batching and partial failures", () => {
       .translate(input([request("a"), request("b")]))
       .catch((e: PartialTranslationError) => e);
     expect(error.name).toBe("PartialTranslationError");
-    expect(error.partial).toEqual({ a: "A" });
+    expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);
   });
 });

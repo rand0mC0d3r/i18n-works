@@ -126,7 +126,7 @@ describe("prune diagnostics", () => {
       .mocked(console.log)
       .mock.calls.map((call) => String(call[0]))
       .filter((line) => line.startsWith("[i18n-works debug]"));
-    expect(lines).toEqual([
+    expect(lines).toStrictEqual([
       expect.stringMatching(/removed gone "text gone" \(last seen 2020/u),
       expect.stringMatching(/removed .*ro\.json; its locale is not in vite-i18n\.config\.js$/u),
       expect.stringMatching(/removed gone from .*de\.json$/u),
@@ -212,7 +212,7 @@ describe("browse --list output", () => {
       registry: { total: number };
     };
     expect(report.registry.total).toBe(1);
-    expect(report.locales).toEqual([expect.objectContaining({ locale: "de", missing: ["a"] })]);
+    expect(report.locales).toStrictEqual([expect.objectContaining({ locale: "de", missing: ["a"] })]);
   });
 });
 

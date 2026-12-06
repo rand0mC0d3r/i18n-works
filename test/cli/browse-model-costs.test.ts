@@ -37,21 +37,21 @@ const pressCosts = (state: BrowseState, name: string) => reduceKey(state, { name
 
 describe("costs view", () => {
   it("opens on c from the language list and returns to the same language on escape", () => {
-    expect(press(list(2), "c")).toEqual({ row: 0, selected: 2, view: "costs" });
-    expect(pressCosts(costsState(4), "escape")).toEqual(list(2));
-    expect(pressCosts(costsState(4), "backspace")).toEqual(list(2));
+    expect(press(list(2), "c")).toStrictEqual({ row: 0, selected: 2, view: "costs" });
+    expect(pressCosts(costsState(4), "escape")).toStrictEqual(list(2));
+    expect(pressCosts(costsState(4), "backspace")).toStrictEqual(list(2));
   });
 
   it("scrolls the report and keeps the row inside its lines", () => {
-    expect(pressCosts(costsState(0), "up")).toEqual(costsState(0));
-    expect(pressCosts(costsState(0), "down")).toEqual(costsState(1));
-    expect(pressCosts(costsState(1), "k")).toEqual(costsState(0));
-    expect(pressCosts(costsState(0), "pagedown")).toEqual(costsState(10));
-    expect(pressCosts(costsState(10), "pageup")).toEqual(costsState(0));
-    expect(pressCosts(costsState(0), "end")).toEqual(costsState(14));
-    expect(pressCosts(costsState(14), "down")).toEqual(costsState(14));
-    expect(pressCosts(costsState(14), "home")).toEqual(costsState(0));
-    expect(pressCosts(costsState(0), "x")).toEqual(costsState(0));
+    expect(pressCosts(costsState(0), "up")).toStrictEqual(costsState(0));
+    expect(pressCosts(costsState(0), "down")).toStrictEqual(costsState(1));
+    expect(pressCosts(costsState(1), "k")).toStrictEqual(costsState(0));
+    expect(pressCosts(costsState(0), "pagedown")).toStrictEqual(costsState(10));
+    expect(pressCosts(costsState(10), "pageup")).toStrictEqual(costsState(0));
+    expect(pressCosts(costsState(0), "end")).toStrictEqual(costsState(14));
+    expect(pressCosts(costsState(14), "down")).toStrictEqual(costsState(14));
+    expect(pressCosts(costsState(14), "home")).toStrictEqual(costsState(0));
+    expect(pressCosts(costsState(0), "x")).toStrictEqual(costsState(0));
   });
 
   it("draws the totals, the models and the months, with the cost of unpriced calls counted", () => {

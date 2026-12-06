@@ -44,9 +44,9 @@ afterEach(async () => {
 describe("prune", () => {
   it("reports no registry and creates nothing when none exists", async () => {
     const result = await prune({ root });
-    expect(result.registryFound).toBe(false);
-    expect(result.removedEntries).toEqual([]);
-    expect(existsSync(path.join(outDir, "registry.json"))).toBe(false);
+    expect(result.registryFound).toBeFalsy();
+    expect(result.removedEntries).toStrictEqual([]);
+    expect(existsSync(path.join(outDir, "registry.json"))).toBeFalsy();
   });
 });
 
@@ -70,21 +70,21 @@ describe("prune removals", () => {
 
     const result = await prune({ root });
 
-    expect(result.registryFound).toBe(true);
-    expect(result.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
+    expect(result.registryFound).toBeTruthy();
+    expect(result.removedEntries.map((removed) => removed.id)).toStrictEqual(["gone"]);
     expect(result.catalogs).toHaveLength(1);
     expect(result.catalogs[0].file).toBe(path.join(outDir, "locales", "de.json"));
-    expect(result.catalogs[0].removed.toSorted()).toEqual(["gone", "recent"]);
-    expect(result.removedLocaleFiles).toEqual([]);
+    expect(result.catalogs[0].removed.toSorted()).toStrictEqual(["gone", "recent"]);
+    expect(result.removedLocaleFiles).toStrictEqual([]);
 
     const saved = JSON.parse(await readFile(path.join(outDir, "registry.json"), "utf8")) as Registry;
-    expect(Object.keys(saved.entries)).toEqual(["keep", "recent"]);
+    expect(Object.keys(saved.entries)).toStrictEqual(["keep", "recent"]);
     const locale = JSON.parse(await readFile(path.join(outDir, "locales", "de.json"), "utf8")) as {
       messages: unknown;
       sources: unknown;
     };
-    expect(locale.messages).toEqual({ keep: "A" });
-    expect(locale.sources).toEqual({ keep: "A-src" });
+    expect(locale.messages).toStrictEqual({ keep: "A" });
+    expect(locale.sources).toStrictEqual({ keep: "A-src" });
     expect(await readFile(path.join(outDir, "locales", "notes.txt"), "utf8")).toBe("ignored");
   });
 });
@@ -102,20 +102,20 @@ describe("prune planning", () => {
 
     const plan = await planPrune({ root });
 
-    expect(plan.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
+    expect(plan.removedEntries.map((removed) => removed.id)).toStrictEqual(["gone"]);
     expect(plan.registry?.entries).not.toHaveProperty("gone");
-    expect(plan.unconfiguredFiles).toEqual([path.join(outDir, "locales", "ro.json")]);
-    expect(plan.catalogs.map(({ file, pruned, removed }) => ({ file, messages: pruned.messages, removed }))).toEqual([
-      { file: path.join(outDir, "locales", "de.json"), messages: { keep: "A" }, removed: ["gone"] },
-    ]);
+    expect(plan.unconfiguredFiles).toStrictEqual([path.join(outDir, "locales", "ro.json")]);
+    expect(
+      plan.catalogs.map(({ file, pruned, removed }) => ({ file, messages: pruned.messages, removed })),
+    ).toStrictEqual([{ file: path.join(outDir, "locales", "de.json"), messages: { keep: "A" }, removed: ["gone"] }]);
     expect(await readFile(path.join(outDir, "registry.json"), "utf8")).toBe(registryBefore);
     expect(await readFile(path.join(outDir, "locales", "de.json"), "utf8")).toBe(localeBefore);
-    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBe(true);
+    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBeTruthy();
   });
 
   it("plans nothing when there is no registry", async () => {
     const plan = await planPrune({ root });
-    expect(plan).toEqual({
+    expect(plan).toStrictEqual({
       catalogs: [],
       registry: undefined,
       registryFile: path.join(outDir, "registry.json"),
@@ -134,8 +134,8 @@ describe("prune retention and directories", () => {
 
     const result = await prune({ root });
 
-    expect(result.removedEntries).toEqual([]);
-    expect(result.catalogs).toEqual([]);
+    expect(result.removedEntries).toStrictEqual([]);
+    expect(result.catalogs).toStrictEqual([]);
     expect(await readFile(path.join(outDir, "registry.json"), "utf8")).toBe(registryBefore);
     expect(await readFile(path.join(outDir, "locales", "de.json"), "utf8")).toBe(localeBefore);
   });
@@ -153,9 +153,9 @@ describe("prune retention and directories", () => {
     const result = await prune({ directory: "i18n", retentionMinutes: 1, root });
 
     expect(result.registryFile).toBe(path.join(custom, "registry.json"));
-    expect(result.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
+    expect(result.removedEntries.map((removed) => removed.id)).toStrictEqual(["gone"]);
     const saved = JSON.parse(await readFile(path.join(custom, "registry.json"), "utf8")) as Registry;
-    expect(saved.entries).toEqual({});
+    expect(saved.entries).toStrictEqual({});
   });
 });
 
@@ -172,10 +172,10 @@ describe("prune locale files", () => {
 
     const result = await prune({ root });
 
-    expect(result.removedLocaleFiles).toEqual([path.join(outDir, "locales", "ro.json")]);
-    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBe(false);
-    expect(existsSync(path.join(outDir, "locales", "en.json"))).toBe(true);
-    expect(existsSync(path.join(outDir, "locales", "de.json"))).toBe(true);
+    expect(result.removedLocaleFiles).toStrictEqual([path.join(outDir, "locales", "ro.json")]);
+    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBeFalsy();
+    expect(existsSync(path.join(outDir, "locales", "en.json"))).toBeTruthy();
+    expect(existsSync(path.join(outDir, "locales", "de.json"))).toBeTruthy();
   });
 
   it("reads the configuration and locales from root", async () => {
@@ -189,8 +189,8 @@ describe("prune locale files", () => {
 
     const result = await prune({ root: app });
 
-    expect(result.removedLocaleFiles).toEqual([path.join(appOut, "locales", "ro.json")]);
-    expect(existsSync(path.join(appOut, "locales", "de.json"))).toBe(true);
+    expect(result.removedLocaleFiles).toStrictEqual([path.join(appOut, "locales", "ro.json")]);
+    expect(existsSync(path.join(appOut, "locales", "de.json"))).toBeTruthy();
   });
 });
 
@@ -201,7 +201,7 @@ describe("prune configuration errors", () => {
     await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
 
     await expect(prune({ root })).rejects.toThrow("vite-i18n.config.js was not found");
-    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBe(true);
+    expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBeTruthy();
   });
 
   it.each([[-1], [Number.NaN]])("rejects retentionMinutes %s", async (retentionMinutes) => {

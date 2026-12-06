@@ -115,9 +115,9 @@ describe("buildCatalogs tauto and locales", () => {
       provider,
     });
     const [saveId, cancelId] = result.messages.map((m) => m.id);
-    expect(result.sourceFile.messages).toEqual({ [cancelId]: "Cancel", [saveId]: "Save" });
-    expect(result.locales.get("de")?.file.messages).toEqual({ [cancelId]: "de:Cancel", [saveId]: "de:Save" });
-    expect(result.locales.get("fr")?.file.messages).toEqual({ [cancelId]: "fr:Cancel", [saveId]: "fr:Save" });
+    expect(result.sourceFile.messages).toStrictEqual({ [cancelId]: "Cancel", [saveId]: "Save" });
+    expect(result.locales.get("de")?.file.messages).toStrictEqual({ [cancelId]: "de:Cancel", [saveId]: "de:Save" });
+    expect(result.locales.get("fr")?.file.messages).toStrictEqual({ [cancelId]: "fr:Cancel", [saveId]: "fr:Save" });
     expect(result.failures.size).toBe(0);
     expect(result.registry.entries[saveId]).toMatchObject({ source: "Save", status: "active" });
   });
@@ -127,7 +127,7 @@ describe("buildCatalogs registry and previous files", () => {
   it("does not mutate the registry it is given", async () => {
     const registry = emptyRegistry();
     await buildCatalogs({ ...baseInput, files: [{ file: "App.tsx", messages: [message(1)] }], locales: [], registry });
-    expect(registry.entries).toEqual({});
+    expect(registry.entries).toStrictEqual({});
   });
 
   it("keeps the previous file for a locale whose translation threw and reports the error", async () => {
@@ -145,8 +145,8 @@ describe("buildCatalogs registry and previous files", () => {
       locales: ["de", "fr"],
       provider,
     });
-    expect(result.locales.has("de")).toBe(true);
-    expect(result.locales.has("fr")).toBe(false);
+    expect(result.locales.has("de")).toBeTruthy();
+    expect(result.locales.has("fr")).toBeFalsy();
     expect(result.failures.get("fr")).toBe(error);
   });
 });
@@ -172,7 +172,7 @@ describe("buildCatalogs failures and reuse", () => {
       registry: first.registry,
     });
     expect(translate).toHaveBeenCalledTimes(1);
-    expect(second.locales.get("de")?.file.messages).toEqual({ [id]: "Speichern" });
+    expect(second.locales.get("de")?.file.messages).toStrictEqual({ [id]: "Speichern" });
   });
 
   it("returns ambiguous sources and pruned orphans from the registry reconciliation", async () => {
@@ -184,9 +184,9 @@ describe("buildCatalogs failures and reuse", () => {
       orphanRetentionMinutes: 0,
       registry: first.registry,
     });
-    expect(result.ambiguous).toEqual(["Save"]);
+    expect(result.ambiguous).toStrictEqual(["Save"]);
     // The second "Save" occurrence and "Other" are both gone from the source, and retention is 0.
-    expect(result.pruned.map((e) => e.source)).toEqual(["Save", "Other"]);
+    expect(result.pruned.map((e) => e.source)).toStrictEqual(["Save", "Other"]);
     expect(result.locales.size).toBe(0);
   });
 });
@@ -201,7 +201,7 @@ describe("buildCatalogs ordering and partial results", () => {
       ],
       locales: [],
     });
-    expect(result.messages.map((m) => [m.file, m.source])).toEqual([
+    expect(result.messages.map((m) => [m.file, m.source])).toStrictEqual([
       ["A.tsx", "First"],
       ["B.tsx", "Second"],
     ]);

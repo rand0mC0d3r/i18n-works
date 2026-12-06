@@ -30,14 +30,14 @@ describe("registry identity", () => {
     const originalIds = first.messages.map((m) => m.id);
     const shifted = [message(105), message(200)];
     const second = reconcile(first.registry, shifted);
-    expect(second.messages.map((m) => m.id)).toEqual(originalIds);
-    expect(second.ambiguous).toEqual([]);
+    expect(second.messages.map((m) => m.id)).toStrictEqual(originalIds);
+    expect(second.ambiguous).toStrictEqual([]);
   });
 
   it("reports ambiguity when the number of duplicates changes", () => {
     const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [message(1), message(50)]).registry;
     const result = reconcile(registry, [message(1)]);
-    expect(result.ambiguous).toEqual(["Save"]);
+    expect(result.ambiguous).toStrictEqual(["Save"]);
   });
 
   it("revives an orphaned ID when the same message returns", () => {
@@ -66,8 +66,8 @@ describe("registry identity across renames and reordering", () => {
       { ...message(50, "Save", "fp-save"), component: "Footer" },
     ];
     const second = reconcile(first.registry, renamed);
-    expect(second.messages.map((m) => m.id)).toEqual(first.messages.map((m) => m.id));
-    expect(second.ambiguous).toEqual([]);
+    expect(second.messages.map((m) => m.id)).toStrictEqual(first.messages.map((m) => m.id));
+    expect(second.ambiguous).toStrictEqual([]);
   });
 
   it("pairs by component when the duplicates are reordered", () => {
@@ -102,11 +102,11 @@ describe("registry pruning", () => {
     const cancel = requireEntry(registry, "Cancel");
     expect(cancel.status).toBe("orphaned");
     cancel.lastSeen = new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString();
-    expect(pruneOrphans(registry, 30 * 24 * 60, now)).toEqual([]);
+    expect(pruneOrphans(registry, 30 * 24 * 60, now)).toStrictEqual([]);
     cancel.lastSeen = new Date(now - 31 * 24 * 60 * 60 * 1000).toISOString();
     const removed = pruneOrphans(registry, 30 * 24 * 60, now);
-    expect(removed.map((e) => e.source)).toEqual(["Cancel"]);
-    expect(Object.values(registry.entries).map((e) => e.source)).toEqual(["Save"]);
-    expect(pruneOrphans(registry, Infinity, now)).toEqual([]);
+    expect(removed.map((e) => e.source)).toStrictEqual(["Cancel"]);
+    expect(Object.values(registry.entries).map((e) => e.source)).toStrictEqual(["Save"]);
+    expect(pruneOrphans(registry, Infinity, now)).toStrictEqual([]);
   });
 });

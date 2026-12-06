@@ -39,13 +39,13 @@ describe("OpenAICompatibleProvider responses", () => {
     });
     const result = await provider({ batchSize: 2 }).translate(input([request("a"), request("b"), request("c")]));
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(result).toEqual({ a: "DE:Save", b: "DE:Save", c: "DE:Save" });
+    expect(result).toStrictEqual({ a: "DE:Save", b: "DE:Save", c: "DE:Save" });
   });
 
   it("returns partial results instead of throwing when an ID is missing", async () => {
     fetchMock.mockResolvedValue(jsonResponse({ a: "Speichern", b: "   ", unrequested: "x" }));
     const result = await provider().translate(input([request("a"), request("b")]));
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 
   it("retries a server error and then succeeds", async () => {
@@ -54,13 +54,13 @@ describe("OpenAICompatibleProvider responses", () => {
       .mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 
   it("retries malformed JSON content", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse("not json")).mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
   });
 });
 
@@ -94,7 +94,7 @@ describe("OpenAICompatibleProvider errors and retries", () => {
       .mockResolvedValueOnce(new Response("slow down", { headers: { "retry-after": "0" }, status: 429 }))
       .mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
     const result = await provider({ retryDelayMs: 10_000 }).translate(input([request("a")]));
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 2_000);
 

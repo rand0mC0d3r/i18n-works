@@ -22,7 +22,7 @@ describe("OpenAICompatibleProvider", () => {
       sourceLocale: "en",
       targetLocale: "de",
     });
-    expect(result).toEqual({ msg_0: "Speichern" });
+    expect(result).toStrictEqual({ msg_0: "Speichern" });
     const init = fetchMock.mock.calls[0]?.[1];
     expect((init?.headers as Record<string, string>)["Authorization"]).toBe("Bearer test-key");
   });

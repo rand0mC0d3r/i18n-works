@@ -46,14 +46,14 @@ describe("details pane", () => {
 
   it("previews the source with the line the message sits on numbered and marked", () => {
     const lines = screen(pageInspector).split("\n");
-    expect(lines.some((line) => line.includes("  1 const a = 1;"))).toBe(true);
-    expect(lines.some((line) => line.includes("› 2 const b = 2;"))).toBe(true);
+    expect(lines.some((line) => line.includes("  1 const a = 1;"))).toBeTruthy();
+    expect(lines.some((line) => line.includes("› 2 const b = 2;"))).toBeTruthy();
   });
 
   it("keeps the target line inside a window of a long source file", () => {
     const long = Array.from({ length: 50 }, (_, i) => `line ${i + 1}`).join("\n");
     const lines = screen(inspectorWith(entryAt(long.indexOf("line 40")), long)).split("\n");
-    expect(lines.some((line) => line.includes("› 40 line 40"))).toBe(true);
+    expect(lines.some((line) => line.includes("› 40 line 40"))).toBeTruthy();
   });
 
   it("marks the target line in the focus colour without changing the plain text", () => {

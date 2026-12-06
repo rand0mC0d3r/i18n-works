@@ -23,12 +23,12 @@ describe("summarizeCosts", () => {
       call({ cost: 0.5, id: "1", inputTokens: 100, outputTokens: 20 }),
       call({ cost: undefined, id: "2", inputTokens: 50, outputTokens: 5 }),
     ]);
-    expect(summary.totals).toEqual({ calls: 2, cost: 0.5, inputTokens: 150, outputTokens: 25, unpriced: 1 });
+    expect(summary.totals).toStrictEqual({ calls: 2, cost: 0.5, inputTokens: 150, outputTokens: 25, unpriced: 1 });
   });
 
   it("counts missing token counts as zero", () => {
     const summary = summarizeCosts([call({ cost: undefined, inputTokens: undefined, outputTokens: undefined })]);
-    expect(summary.totals).toEqual({ calls: 1, cost: 0, inputTokens: 0, outputTokens: 0, unpriced: 1 });
+    expect(summary.totals).toStrictEqual({ calls: 1, cost: 0, inputTokens: 0, outputTokens: 0, unpriced: 1 });
   });
 
   it("lists the models most expensive first, with ties ordered by name", () => {
@@ -38,7 +38,7 @@ describe("summarizeCosts", () => {
       call({ cost: 0.2, model: "b-tie", provider: "anthropic" }),
       call({ cost: 0.2, model: "a-tie", provider: "anthropic" }),
     ]);
-    expect(summary.models.map((row) => row.label)).toEqual([
+    expect(summary.models.map((row) => row.label)).toStrictEqual([
       "anthropic pricey",
       "anthropic a-tie",
       "anthropic b-tie",
@@ -53,16 +53,16 @@ describe("summarizeCosts", () => {
       call({ at: "2026-11-30T23:59:59.000Z", id: "2" }),
       call({ at: "2026-11-02T00:00:00.000Z", id: "3" }),
     ]);
-    expect(summary.months.map((row) => [row.label, row.totals.calls])).toEqual([
+    expect(summary.months.map((row) => [row.label, row.totals.calls])).toStrictEqual([
       ["2026-11", 2],
       ["2026-12", 1],
     ]);
   });
 
   it("returns empty tables when no call is recorded", () => {
-    expect(summarizeCosts([])).toEqual(NO_COSTS);
+    expect(summarizeCosts([])).toStrictEqual(NO_COSTS);
     expect(NO_COSTS.totals.calls).toBe(0);
-    expect(NO_COSTS.models).toEqual([]);
-    expect(NO_COSTS.months).toEqual([]);
+    expect(NO_COSTS.models).toStrictEqual([]);
+    expect(NO_COSTS.months).toStrictEqual([]);
   });
 });

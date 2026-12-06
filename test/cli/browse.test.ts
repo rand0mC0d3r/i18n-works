@@ -95,14 +95,14 @@ describe("listLanguages", () => {
   it("lists every language sorted by locale, skipping legacy sidecars", async () => {
     const { languages, localesDir: dir } = await listLanguages({ root });
     expect(dir).toBe(localesDir);
-    expect(languages.map((language) => language.locale)).toEqual(["de", "en"]);
-    expect(languages[0].file.messages).toEqual({ a: "Hallo" });
+    expect(languages.map((language) => language.locale)).toStrictEqual(["de", "en"]);
+    expect(languages[0].file.messages).toStrictEqual({ a: "Hallo" });
   });
 
   it("returns no languages when the catalogue directory does not exist", async () => {
     await rm(localesDir, { force: true, recursive: true });
     const { languages } = await listLanguages({ root });
-    expect(languages).toEqual([]);
+    expect(languages).toStrictEqual([]);
   });
 
   it("passes invalid locale file contents to onWarning", async () => {
@@ -110,7 +110,7 @@ describe("listLanguages", () => {
     const onWarning = vi.fn<(message: string) => void>();
     const { languages } = await listLanguages({ onWarning, root });
     expect(onWarning).toHaveBeenCalled();
-    expect(languages.map((language) => language.locale)).toEqual(["de", "en"]);
+    expect(languages.map((language) => language.locale)).toStrictEqual(["de", "en"]);
   });
 });
 
@@ -120,7 +120,7 @@ describe("browse", () => {
   it("does not open the browser when there are no locale files", async () => {
     await rm(localesDir, { force: true, recursive: true });
     const result = await browse({ input: stream(true), output: stream(true), root });
-    expect(result).toEqual({ localesDir, opened: false });
+    expect(result).toStrictEqual({ localesDir, opened: false });
     expect(browser.run).not.toHaveBeenCalled();
   });
 
@@ -160,20 +160,20 @@ describe("browse prune callback", () => {
     await browse({ input, output, root });
 
     const io = browser.run.mock.calls[0]?.[2];
-    expect(io?.notice).toEqual({
+    expect(io?.notice).toStrictEqual({
       status: "ready",
       summary: { orphanedEntries: 1, staleKeys: 1, unconfiguredFiles: 0 },
     });
     const data = await io?.prune?.();
-    expect(data?.notice).toEqual({
+    expect(data?.notice).toStrictEqual({
       status: "ready",
       summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 },
     });
-    expect(data?.languages.map(({ locale }) => locale)).toEqual(["de", "en"]);
+    expect(data?.languages.map(({ locale }) => locale)).toStrictEqual(["de", "en"]);
     const saved = JSON.parse(await readFile(path.join(root, ".i18n-works", "registry.json"), "utf8")) as {
       entries: object;
     };
-    expect(Object.keys(saved.entries)).toEqual(["a", "b"]);
+    expect(Object.keys(saved.entries)).toStrictEqual(["a", "b"]);
   });
 });
 
@@ -195,8 +195,8 @@ describe("browse costs and prune notice", () => {
     await browse({ input: stream(true), output: stream(true), root });
 
     const io = browser.run.mock.calls[0]?.[2];
-    expect(io?.costs?.totals).toEqual({ calls: 2, cost: 0.25, inputTokens: 200, outputTokens: 20, unpriced: 1 });
-    expect(io?.costs?.months.map(({ label }) => label)).toEqual(["2026-11", "2026-12"]);
+    expect(io?.costs?.totals).toStrictEqual({ calls: 2, cost: 0.25, inputTokens: 200, outputTokens: 20, unpriced: 1 });
+    expect(io?.costs?.months.map(({ label }) => label)).toStrictEqual(["2026-11", "2026-12"]);
 
     await writeFile(registryFile, JSON.stringify({ costs: { c1: costs.c1 }, entries: {}, version: 1 }));
     const data = await io?.prune?.();
@@ -233,7 +233,7 @@ describe("browse translation", () => {
 
     const data = await browser.run.mock.calls[0]?.[2]?.translate?.();
     expect(data?.status).toMatch(/^Translated de\. .*no translation/u);
-    expect(data?.languages.map(({ locale }) => locale)).toEqual(["de", "en"]);
+    expect(data?.languages.map(({ locale }) => locale)).toStrictEqual(["de", "en"]);
   });
 
   it("reports an up-to-date run, then a run whose configuration is invalid, in the status", async () => {

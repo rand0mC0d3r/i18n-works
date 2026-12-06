@@ -33,7 +33,7 @@ describe("AnthropicProvider", () => {
     fetchMock.mockResolvedValue(messageResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider({ maxTokens: 1000 }).translate(input([request("a")]));
 
-    expect(result).toEqual({ a: "Speichern" });
+    expect(result).toStrictEqual({ a: "Speichern" });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://api.anthropic.com/v1/messages");
     const headers = init.headers as Record<string, string>;
@@ -45,7 +45,7 @@ describe("AnthropicProvider", () => {
     expect(body.max_tokens).toBe(1000);
     expect(body.system).toContain("from en to de");
     expect(body.messages[0].role).toBe("user");
-    expect(JSON.parse(body.messages[0].content)).toEqual([{ context: "", id: "a", text: "Save" }]);
+    expect(JSON.parse(body.messages[0].content)).toStrictEqual([{ context: "", id: "a", text: "Save" }]);
   });
 
   it("reports the provider, model, token counts and batch IDs to onUsage", async () => {
@@ -103,7 +103,7 @@ describe("AnthropicProvider response parsing", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a text block without text as empty", async () => {
@@ -114,12 +114,12 @@ describe("AnthropicProvider response parsing", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 
   it("accepts JSON wrapped in a Markdown code fence", async () => {
     fetchMock.mockResolvedValue(messageResponse('```json\n{"a": "Speichern"}\n```'));
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
   });
 });
 
@@ -128,7 +128,7 @@ describe("AnthropicProvider errors and batching", () => {
     fetchMock
       .mockResolvedValueOnce(new Response("overloaded", { status: 529 }))
       .mockResolvedValueOnce(messageResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
+    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -151,7 +151,7 @@ describe("AnthropicProvider errors and batching", () => {
       .translate(input([request("a"), request("b")]))
       .catch((e: PartialTranslationError) => e);
     expect(error.name).toBe("PartialTranslationError");
-    expect(error.partial).toEqual({ a: "A" });
+    expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);
   });
 });

@@ -10,7 +10,7 @@ describe("runBrowser lifecycle", () => {
     const { input, output, written } = streams({ columns: 60, rows: 12, tty: true });
     const done = runBrowser(languages, "en", { input, output });
     await tick();
-    expect(written().startsWith(ENTER + CLEAR)).toBe(true);
+    expect(written().startsWith(ENTER + CLEAR)).toBeTruthy();
     expect(written()).toContain("Translation files: 2 languages, source en");
 
     await press(input, "\x1b[B", "\r");
@@ -20,8 +20,8 @@ describe("runBrowser lifecycle", () => {
     await done;
     expect(input.setRawMode).toHaveBeenNthCalledWith(1, true);
     expect(input.setRawMode).toHaveBeenLastCalledWith(false);
-    expect(input.isPaused()).toBe(true);
-    expect(written().endsWith(LEAVE)).toBe(true);
+    expect(input.isPaused()).toBeTruthy();
+    expect(written().endsWith(LEAVE)).toBeTruthy();
   });
 
   it("does not change raw mode on a non-TTY input and exits on Ctrl+C", async () => {
@@ -31,7 +31,7 @@ describe("runBrowser lifecycle", () => {
     await press(input, "\x03");
     await done;
     expect(input.setRawMode).not.toHaveBeenCalled();
-    expect(written().endsWith(LEAVE)).toBe(true);
+    expect(written().endsWith(LEAVE)).toBeTruthy();
   });
 
   it("ignores key events that carry no key", async () => {
@@ -126,7 +126,7 @@ describe("runBrowser translate", () => {
     expect(written()).toContain("Translating every locale...");
 
     await press(input, "q");
-    expect(written().endsWith(LEAVE)).toBe(false);
+    expect(written().endsWith(LEAVE)).toBeFalsy();
 
     finish?.({
       costs: NO_COSTS,

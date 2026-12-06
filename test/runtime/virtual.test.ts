@@ -38,7 +38,7 @@ describe("embedded runtime helpers", () => {
       await writeFile(file, `export const createLocaleLoader = ${createLocaleLoader.toString()};\n`);
       const embedded = (await import(pathToFileURL(file).href)) as { createLocaleLoader: typeof createLocaleLoader };
       const load = embedded.createLocaleLoader({ en: () => Promise.resolve({ default: { a: "Save" } }) }, "en");
-      await expect(load("en")).resolves.toEqual({ a: "Save" });
+      await expect(load("en")).resolves.toStrictEqual({ a: "Save" });
     } finally {
       await rm(dir, { force: true, recursive: true });
     }
