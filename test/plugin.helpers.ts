@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, vi } from "vitest";
 
-import { type I18nWorksOptions } from "../src/index.js";
+import type { I18nWorksOptions } from "../src/index.js";
 import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 

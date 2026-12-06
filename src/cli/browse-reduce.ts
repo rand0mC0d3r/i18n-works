@@ -26,29 +26,6 @@ type CostsState = Extract<BrowseState, { view: "costs" }>;
 const PAGE_SIZE = 10;
 const wrap = (value: number, count: number): number => (value + count) % count;
 
-/**
- * Applies one keypress and returns the next screen, or `null` when the user quits. In the language list, Enter opens
- * the comparison with the source language on the right, or the next language when the selected one is the source, x
- * asks to prune when `canPrune` is set, t translates every locale, and c opens the costs report. The prune question is
- * answered by the browser itself: y runs the prune, and any other key cancels. In the comparison, ←/→ change the left
- * language, Tab and Shift+Tab change the right one, p shows or hides the details pane, and Escape or Backspace go back
- * to the list. In the costs report, the arrow and page keys scroll, and Escape or Backspace go back to the list.
- */
-export function reduceKey(
-  state: BrowseState,
-  key: BrowseKey,
-  languages: Language[],
-  sourceLocale: string,
-  canPrune = false,
-  costs: CostSummary = NO_COSTS,
-): BrowseState | null {
-  if (key.name === "q" || (key.ctrl === true && key.name === "c")) return null;
-  if (state.view === "compare") return reduceComparison(state, key, languages);
-  if (state.view === "costs") return reduceCosts(state, key, costs);
-  if (state.view === "prune") return { selected: state.selected, view: "languages" };
-  return reduceLanguages(state.selected, key, languages, sourceLocale, canPrune);
-}
-
 function lastRow(languages: Language[], left: number, right: number): number {
   return Math.max(0, comparisonRows(languages[left].file, languages[right].file).length - 1);
 }
@@ -152,4 +129,27 @@ function reduceLanguages(
     default:
       return { selected, view: "languages" };
   }
+}
+
+/**
+ * Applies one keypress and returns the next screen, or `null` when the user quits. In the language list, Enter opens
+ * the comparison with the source language on the right, or the next language when the selected one is the source, x
+ * asks to prune when `canPrune` is set, t translates every locale, and c opens the costs report. The prune question is
+ * answered by the browser itself: y runs the prune, and any other key cancels. In the comparison, ←/→ change the left
+ * language, Tab and Shift+Tab change the right one, p shows or hides the details pane, and Escape or Backspace go back
+ * to the list. In the costs report, the arrow and page keys scroll, and Escape or Backspace go back to the list.
+ */
+export function reduceKey(
+  state: BrowseState,
+  key: BrowseKey,
+  languages: Language[],
+  sourceLocale: string,
+  canPrune = false,
+  costs: CostSummary = NO_COSTS,
+): BrowseState | null {
+  if (key.name === "q" || (key.ctrl === true && key.name === "c")) return null;
+  if (state.view === "compare") return reduceComparison(state, key, languages);
+  if (state.view === "costs") return reduceCosts(state, key, costs);
+  if (state.view === "prune") return { selected: state.selected, view: "languages" };
+  return reduceLanguages(state.selected, key, languages, sourceLocale, canPrune);
 }

@@ -34,38 +34,6 @@ browse:
   --json                    With --list, print the registry statistics as JSON, including the missing, outdated and
                             orphaned IDs of each locale`;
 
-/**
- * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
- * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
- */
-export async function runCli(argv: string[]): Promise<number> {
-  const [first = "", ...rest] = argv;
-  const implicit = first === "" || first.startsWith("-");
-  const command = implicit ? DEFAULT_COMMAND : first;
-  const args = implicit ? argv : rest;
-  if (HELP_COMMANDS.has(command) || args.some((arg) => arg === "--help" || arg === "-h")) {
-    console.log(USAGE);
-    return 0;
-  }
-  try {
-    switch (command) {
-      case "browse":
-        await runBrowse(args);
-        return 0;
-      case "prune":
-        await runPrune(args);
-        return 0;
-      default:
-        console.error(pluginMessage(`unknown command "${command}"`));
-        console.error(USAGE);
-        return 1;
-    }
-  } catch (error) {
-    console.error(pluginMessage((error as Error).message));
-    return 1;
-  }
-}
-
 async function runBrowse(args: string[]): Promise<void> {
   const options = parseCliArgs<{
     directory: string;
@@ -138,4 +106,36 @@ async function runPrune(args: string[]): Promise<void> {
     console.log(
       pluginMessage(`removed ${result.removedLocaleFiles.length} locale files for locales not in ${CONFIG_FILE_NAME}.`),
     );
+}
+
+/**
+ * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
+ * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
+ */
+export async function runCli(argv: string[]): Promise<number> {
+  const [first = "", ...rest] = argv;
+  const implicit = first === "" || first.startsWith("-");
+  const command = implicit ? DEFAULT_COMMAND : first;
+  const args = implicit ? argv : rest;
+  if (HELP_COMMANDS.has(command) || args.some((arg) => arg === "--help" || arg === "-h")) {
+    console.log(USAGE);
+    return 0;
+  }
+  try {
+    switch (command) {
+      case "browse":
+        await runBrowse(args);
+        return 0;
+      case "prune":
+        await runPrune(args);
+        return 0;
+      default:
+        console.error(pluginMessage(`unknown command "${command}"`));
+        console.error(USAGE);
+        return 1;
+    }
+  } catch (error) {
+    console.error(pluginMessage((error as Error).message));
+    return 1;
+  }
 }

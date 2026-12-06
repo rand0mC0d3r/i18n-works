@@ -2,7 +2,7 @@ import { PassThrough } from "node:stream";
 
 import { vi } from "vitest";
 
-import { type Language } from "../../src/cli/browse-model.js";
+import type { Language } from "../../src/cli/browse-model.js";
 
 export const ENTER = "\x1b[?1049h\x1b[?25l";
 export const LEAVE = "\x1b[?25h\x1b[?1049l";

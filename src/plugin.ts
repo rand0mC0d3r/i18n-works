@@ -31,47 +31,10 @@ interface PluginSession {
 
 type TransformOutput = ReturnType<typeof transformSource>;
 
-/**
- * Builds the Vite plugin. The options come from `loadOptions`, which `i18nWorks()` points at `vite-i18n.config.js`.
- * Tests pass their own loader so they can use provider objects that a config file cannot hold.
- *
- * Options are loaded and validated in the `config` hook, so a bad configuration stops Vite before the build starts.
- */
-export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
-  // `config` and `configResolved` fill in `syncer` and `config`, and Vite runs them before any other hook.
-  const session = {
-    configPath: "",
-    servedReloadOnSwitch: false,
-    server: undefined,
-    watchTimer: undefined,
-  } as PluginSession;
-
-  return {
-    async buildStart() {
-      await session.syncer.sync({ error: (m) => this.error(m), info: (m) => this.info(m), warn: (m) => this.warn(m) });
-    },
-    closeBundle() {
-      clearTimeout(session.watchTimer);
-    },
-    config: (userConfig, env) => applyConfig(session, loadOptions, userConfig, env),
-    configResolved: (resolved) => configureResolved(session, resolved),
-    configureServer: (devServer) => configureDevServer(session, devServer),
-    enforce: "pre",
-    handleHotUpdate: ({ file }) => hotUpdate(session, file),
-    load: (id) => loadRuntime(session, id),
-    name: "i18n-works",
-    resolveId(id) {
-      if (id === RUNTIME_MODULE) return `\0${RUNTIME_MODULE}`;
-      return undefined;
-    },
-    transform: {
-      handler(code, id) {
-        return transformFile(session, code, id, (message) => this.warn(message));
-      },
-      // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.
-      order: "pre",
-    },
-  };
+function applyOptions(session: PluginSession, root: string, options: unknown): void {
+  validateOptions(options);
+  session.syncer = new Syncer(options);
+  session.configPath = configFilePath(root);
 }
 
 function applyConfig(
@@ -88,31 +51,6 @@ function applyConfig(
   return undefined;
 }
 
-function applyOptions(session: PluginSession, root: string, options: unknown): void {
-  validateOptions(options);
-  session.syncer = new Syncer(options);
-  session.configPath = configFilePath(root);
-}
-
-function configureDevServer(session: PluginSession, devServer: ViteDevServer): void {
-  session.server = devServer;
-  // Adding or removing a file cannot go through handleHotUpdate, so re-index here.
-  devServer.watcher.on("add", (file) => {
-    if (session.syncer.isSourceCandidate(file)) scheduleRetranslate(session);
-  });
-  devServer.watcher.on("unlink", (file) => {
-    if (session.syncer.state.fileMessages.has(file)) scheduleRetranslate(session);
-  });
-  // Options are read when the server starts, so saving the options file restarts the server to pick them up.
-  devServer.watcher.on("change", (file) => {
-    if (path.resolve(file) !== session.configPath) return;
-    devServer.restart().catch((error: unknown) => {
-      const reason = error instanceof Error ? error.message : String(error);
-      session.config.logger.error(pluginMessage(`could not restart after ${CONFIG_FILE_NAME} changed: ${reason}`));
-    });
-  });
-}
-
 function configureResolved(session: PluginSession, resolved: ResolvedConfig): void {
   session.config = resolved;
   session.syncer.attach(resolved);
@@ -122,24 +60,6 @@ function configureResolved(session: PluginSession, resolved: ResolvedConfig): vo
       `locale "${selected}" is not one of the configured locales (${session.syncer.locales.join(", ")}). Add it to locales in ${CONFIG_FILE_NAME}, or choose one of those locales for the locale option or the I18N_WORKS_LOCALE variable.`,
     );
   }
-}
-
-async function hotUpdate(session: PluginSession, file: string): Promise<[] | undefined> {
-  // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
-  if (file.startsWith(session.syncer.localesDir() + path.sep)) return [];
-  if (!session.syncer.state.fileMessages.has(file)) return undefined;
-  await retranslate(session, file);
-  return undefined;
-}
-
-function loadRuntime(session: PluginSession, id: string): string | undefined {
-  if (id !== RUNTIME_MODULE_ID) return undefined;
-  session.servedReloadOnSwitch = needsReloadOnSwitch(session.syncer);
-  return createRuntimeModule(
-    session.syncer.state.catalogFiles,
-    session.syncer.sourceLocale,
-    session.servedReloadOnSwitch,
-  );
 }
 
 /**
@@ -152,6 +72,16 @@ function needsReloadOnSwitch(syncer: Syncer): boolean {
     if (messages.some((message) => message.component === MODULE_SCOPE)) return true;
   }
   return false;
+}
+
+function loadRuntime(session: PluginSession, id: string): string | undefined {
+  if (id !== RUNTIME_MODULE_ID) return undefined;
+  session.servedReloadOnSwitch = needsReloadOnSwitch(session.syncer);
+  return createRuntimeModule(
+    session.syncer.state.catalogFiles,
+    session.syncer.sourceLocale,
+    session.servedReloadOnSwitch,
+  );
 }
 
 /** Sends the catalogues that changed to the browser over HMR, so a dev page updates without a reload. */
@@ -194,6 +124,33 @@ function scheduleRetranslate(session: PluginSession): void {
   session.watchTimer = setTimeout(() => void retranslate(session), WATCH_DEBOUNCE_MS);
 }
 
+function configureDevServer(session: PluginSession, devServer: ViteDevServer): void {
+  session.server = devServer;
+  // Adding or removing a file cannot go through handleHotUpdate, so re-index here.
+  devServer.watcher.on("add", (file) => {
+    if (session.syncer.isSourceCandidate(file)) scheduleRetranslate(session);
+  });
+  devServer.watcher.on("unlink", (file) => {
+    if (session.syncer.state.fileMessages.has(file)) scheduleRetranslate(session);
+  });
+  // Options are read when the server starts, so saving the options file restarts the server to pick them up.
+  devServer.watcher.on("change", (file) => {
+    if (path.resolve(file) !== session.configPath) return;
+    devServer.restart().catch((error: unknown) => {
+      const reason = error instanceof Error ? error.message : String(error);
+      session.config.logger.error(pluginMessage(`could not restart after ${CONFIG_FILE_NAME} changed: ${reason}`));
+    });
+  });
+}
+
+async function hotUpdate(session: PluginSession, file: string): Promise<[] | undefined> {
+  // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
+  if (file.startsWith(session.syncer.localesDir() + path.sep)) return [];
+  if (!session.syncer.state.fileMessages.has(file)) return undefined;
+  await retranslate(session, file);
+  return undefined;
+}
+
 async function transformFile(
   session: PluginSession,
   code: string,
@@ -233,4 +190,47 @@ async function transformFile(
     withMap,
   );
   return { code: result.code, map: result.map };
+}
+
+/**
+ * Builds the Vite plugin. The options come from `loadOptions`, which `i18nWorks()` points at `vite-i18n.config.js`.
+ * Tests pass their own loader so they can use provider objects that a config file cannot hold.
+ *
+ * Options are loaded and validated in the `config` hook, so a bad configuration stops Vite before the build starts.
+ */
+export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
+  // `config` and `configResolved` fill in `syncer` and `config`, and Vite runs them before any other hook.
+  const session = {
+    configPath: "",
+    servedReloadOnSwitch: false,
+    server: undefined,
+    watchTimer: undefined,
+  } as PluginSession;
+
+  return {
+    async buildStart() {
+      await session.syncer.sync({ error: (m) => this.error(m), info: (m) => this.info(m), warn: (m) => this.warn(m) });
+    },
+    closeBundle() {
+      clearTimeout(session.watchTimer);
+    },
+    config: (userConfig, env) => applyConfig(session, loadOptions, userConfig, env),
+    configResolved: (resolved) => configureResolved(session, resolved),
+    configureServer: (devServer) => configureDevServer(session, devServer),
+    enforce: "pre",
+    handleHotUpdate: ({ file }) => hotUpdate(session, file),
+    load: (id) => loadRuntime(session, id),
+    name: "i18n-works",
+    resolveId(id) {
+      if (id === RUNTIME_MODULE) return `\0${RUNTIME_MODULE}`;
+      return undefined;
+    },
+    transform: {
+      handler(code, id) {
+        return transformFile(session, code, id, (message) => this.warn(message));
+      },
+      // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.
+      order: "pre",
+    },
+  };
 }

@@ -7,6 +7,9 @@ export interface NamedProvider {
   provider: TranslationProvider;
 }
 
+/** Extracts a printable message from any thrown value. */
+const errorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
 /**
  * Tries providers in order. Messages a provider did not translate, whether it failed or returned a partial result, are
  * sent to the next provider. A provider that returns without error and leaves messages out is not a failure: its
@@ -22,7 +25,7 @@ export class FallbackProvider implements TranslationProvider {
    */
   constructor(
     private readonly providers: NamedProvider[],
-    private readonly onFallback: (message: string) => void = () => {},
+    private readonly onFallback?: (message: string) => void,
   ) {}
 
   async translate(input: TranslateInput): Promise<Catalog> {
@@ -47,7 +50,7 @@ export class FallbackProvider implements TranslationProvider {
 
       const next = this.providers.at(index + 1);
       if (next)
-        this.onFallback(
+        this.onFallback?.(
           `${name} ${failure ?? `left ${remaining.length} messages untranslated`}; sending the rest to ${next.name}.`,
         );
     }
@@ -61,6 +64,3 @@ export class FallbackProvider implements TranslationProvider {
     );
   }
 }
-
-/** Extracts a printable message from any thrown value. */
-const errorMessage = (error: unknown): string => (error instanceof Error ? error.message : String(error));

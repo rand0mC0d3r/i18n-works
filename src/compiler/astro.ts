@@ -30,6 +30,45 @@ const FENCE_LENGTH = 3;
 let compiler: typeof AstroCompiler | undefined;
 
 /**
+ * Astro reports UTF-8 byte offsets, while the rest of the plugin uses string indices. This returns a converter from one
+ * to the other. ASCII-only source has the same offsets, so it skips the table.
+ */
+function byteIndexMap(code: string): (offset: number) => number {
+  const byteLength = Buffer.byteLength(code);
+  if (byteLength === code.length) return (offset) => offset;
+  const map = new Uint32Array(byteLength + 1);
+  let byte = 0;
+  for (let index = 0; index < code.length;) {
+    const codePoint = code.codePointAt(index) as number;
+    const width = Buffer.byteLength(String.fromCodePoint(codePoint));
+    map.fill(index, byte, byte + width);
+    byte += width;
+    index += codePoint > 0xffff ? 2 : 1;
+  }
+  map[byte] = code.length;
+  return (offset) => map[offset];
+}
+
+/**
+ * Source span of a template node, or `undefined` when it has no source text to extract, such as a comment. An
+ * expression spans from its first child that has text to its last one, so it keeps the markup between its ends.
+ */
+function spanOf(node: AstroNode, toIndex: (offset: number) => number): Span | undefined {
+  if (node.type === "comment") return undefined;
+  if (node.type === "expression") {
+    const spans = (node.children ?? [])
+      .map((child) => spanOf(child, toIndex))
+      .filter((span): span is Span => span !== undefined);
+    if (spans.length === 0) return undefined;
+    return { end: spans[spans.length - 1].end, start: spans[0].start };
+  }
+  const start = toIndex(node.position.start.offset);
+  // Astro's text end positions are not reliable, but the value is the raw source text.
+  if (node.type === "text") return { end: start + node.value.length, start };
+  return { end: toIndex(node.position.end.offset), start };
+}
+
+/**
  * Splits an Astro component into its frontmatter script and its template. Each `{...}` expression in the template is
  * parsed as its own region, and so is each expression attribute, such as `title={t("x")}`. Expressions are not
  * descended into once collected, because the region already covers their nested markup.
@@ -82,45 +121,8 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
   return regions;
 }
 
-/** Source span of a template node, or `undefined` when it has no source text to extract, such as a comment. */
-function spanOf(node: AstroNode, toIndex: (offset: number) => number): Span | undefined {
-  if (node.type === "comment") return undefined;
-  if (node.type === "expression") return spanOfChildren(node.children ?? [], toIndex);
-  const start = toIndex(node.position.start.offset);
-  // Astro's text end positions are not reliable, but the value is the raw source text.
-  if (node.type === "text") return { end: start + node.value.length, start };
-  return { end: toIndex(node.position.end.offset), start };
-}
-
-/** Span from the first child that has text to the last one, so an expression keeps the markup between its ends. */
-function spanOfChildren(children: AstroNode[], toIndex: (offset: number) => number): Span | undefined {
-  const spans = children.map((child) => spanOf(child, toIndex)).filter((span): span is Span => span !== undefined);
-  if (spans.length === 0) return undefined;
-  return { end: spans[spans.length - 1].end, start: spans[0].start };
-}
-
 /**
  * Where `import` statements go in an Astro file: just after the opening fence of the frontmatter. Imports are only
  * injected for files that import `t()`, and those always have frontmatter.
  */
 export const ASTRO_IMPORT_OFFSET = FENCE_LENGTH;
-
-/**
- * Astro reports UTF-8 byte offsets, while the rest of the plugin uses string indices. This returns a converter from one
- * to the other. ASCII-only source has the same offsets, so it skips the table.
- */
-function byteIndexMap(code: string): (offset: number) => number {
-  const byteLength = Buffer.byteLength(code);
-  if (byteLength === code.length) return (offset) => offset;
-  const map = new Uint32Array(byteLength + 1);
-  let byte = 0;
-  for (let index = 0; index < code.length;) {
-    const codePoint = code.codePointAt(index) as number;
-    const width = Buffer.byteLength(String.fromCodePoint(codePoint));
-    map.fill(index, byte, byte + width);
-    byte += width;
-    index += codePoint > 0xffff ? 2 : 1;
-  }
-  map[byte] = code.length;
-  return (offset) => map[offset];
-}

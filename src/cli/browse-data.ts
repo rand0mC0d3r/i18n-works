@@ -16,6 +16,11 @@ export interface Language {
   locale: string;
 }
 
+/** Looks up an ID with an own-property check, so IDs such as `constructor` never resolve to a prototype member. */
+function lookup(catalog: Catalog, id: string): string | undefined {
+  return Object.hasOwn(catalog, id) ? catalog[id] : undefined;
+}
+
 /** Builds the side-by-side rows: every message ID from either language, left-hand file order first. */
 export function comparisonRows(left: LocaleFile, right: LocaleFile): ComparisonRow[] {
   const ids = new Set([...Object.keys(left.messages), ...Object.keys(right.messages)]);
@@ -33,11 +38,6 @@ export function comparisonRows(left: LocaleFile, right: LocaleFile): ComparisonR
  */
 export function messageTotal(languages: Language[]): number {
   return new Set(languages.flatMap(({ file }) => Object.keys(file.messages))).size;
-}
-
-/** Looks up an ID with an own-property check, so IDs such as `constructor` never resolve to a prototype member. */
-function lookup(catalog: Catalog, id: string): string | undefined {
-  return Object.hasOwn(catalog, id) ? catalog[id] : undefined;
 }
 
 export const translatedCount = ({ file }: Language): number => Object.keys(file.messages).length;

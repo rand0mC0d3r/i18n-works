@@ -17,6 +17,20 @@ export interface StatsResult {
   report?: StatsReport;
 }
 
+/** Reads every translated locale file (all `*.json` except the source locale and legacy `*.sources.json` sidecars). */
+async function readLocales(
+  localesDir: string,
+  sourceLocale: string,
+  onWarning: (message: string) => void,
+): Promise<Record<string, LocaleFile>> {
+  const targets = (await listLocaleFiles(localesDir))
+    .filter((name) => !name.endsWith(".sources.json"))
+    .map((name) => ({ locale: name.slice(0, -".json".length), name }))
+    .filter(({ locale }) => locale !== sourceLocale);
+  const files = await Promise.all(targets.map(({ name }) => readLocaleFile(path.join(localesDir, name), onWarning)));
+  return Object.fromEntries(targets.map(({ locale }, index) => [locale, files[index]]));
+}
+
 /**
  * Reads the registry and the translated locale files under `directory` and computes their statistics: registry counts,
  * per-locale translation coverage, outdated translations, orphaned keys and orphaned registry entries. Does nothing if
@@ -31,18 +45,4 @@ export async function stats(options: StatsOptions = {}): Promise<StatsResult> {
     readLocales(localesDir, options.sourceLocale ?? "en", onWarning),
   ]);
   return { registryFile, registryFound: true, report: computeStats(registry, locales) };
-}
-
-/** Reads every translated locale file (all `*.json` except the source locale and legacy `*.sources.json` sidecars). */
-async function readLocales(
-  localesDir: string,
-  sourceLocale: string,
-  onWarning: (message: string) => void,
-): Promise<Record<string, LocaleFile>> {
-  const targets = (await listLocaleFiles(localesDir))
-    .filter((name) => !name.endsWith(".sources.json"))
-    .map((name) => ({ locale: name.slice(0, -".json".length), name }))
-    .filter(({ locale }) => locale !== sourceLocale);
-  const files = await Promise.all(targets.map(({ name }) => readLocaleFile(path.join(localesDir, name), onWarning)));
-  return Object.fromEntries(targets.map(({ locale }, index) => [locale, files[index]]));
 }

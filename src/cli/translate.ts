@@ -15,6 +15,22 @@ export interface TranslateResult {
   warnings: string[];
 }
 
+/** Reads every catalogue file in the directory as text, keyed by locale. A missing directory has no catalogues. */
+async function readCatalogs(localesDir: string): Promise<Map<string, string>> {
+  const names = await readdir(localesDir).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  const entries = await Promise.all(
+    names
+      .filter((name) => name.endsWith(".json"))
+      .map(
+        async (name) => [path.basename(name, ".json"), await readFile(path.join(localesDir, name), "utf8")] as const,
+      ),
+  );
+  return new Map(entries);
+}
+
 /**
  * Translates every missing or stale message in every configured locale, the same way the plugin does during a build:
  * the sources are indexed, only the messages without a current translation are sent to the provider, and the catalogues
@@ -44,20 +60,4 @@ export async function translate(options: TranslateOptions = {}): Promise<Transla
     .filter(([locale, text]) => locale !== syncer.sourceLocale && before.get(locale) !== text)
     .map(([locale]) => locale);
   return { changedLocales, warnings };
-}
-
-/** Reads every catalogue file in the directory as text, keyed by locale. A missing directory has no catalogues. */
-async function readCatalogs(localesDir: string): Promise<Map<string, string>> {
-  const names = await readdir(localesDir).catch((error: NodeJS.ErrnoException) => {
-    if (error.code === "ENOENT") return [];
-    throw error;
-  });
-  const entries = await Promise.all(
-    names
-      .filter((name) => name.endsWith(".json"))
-      .map(
-        async (name) => [path.basename(name, ".json"), await readFile(path.join(localesDir, name), "utf8")] as const,
-      ),
-  );
-  return new Map(entries);
 }

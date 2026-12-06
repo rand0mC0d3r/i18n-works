@@ -53,36 +53,6 @@ interface TranslationAttempt {
 }
 
 /**
- * Brings one locale up to date. Messages are re-requested when they are new or when their source text changed under the
- * same ID. Empty translations, and translations that change the arguments of an ICU source, are dropped so they are
- * requested again later, and keys for messages that are no longer active are removed. A partially failed request keeps
- * the translations that did succeed.
- */
-export async function translateLocale(input: LocaleTranslationInput): Promise<LocaleTranslation> {
-  const { previous, provider, requests } = input;
-  const active = new Set(requests.map((x) => x.id));
-  const previousFile = pruneLocaleFile(previous, active).file;
-
-  const missing = requests.filter(
-    (x) => !Object.hasOwn(previousFile.messages, x.id) || previousFile.sources[x.id] !== x.source,
-  );
-  const attempt: TranslationAttempt =
-    missing.length && provider
-      ? await requestTranslations(input, provider, missing)
-      : { calls: [], failed: 0, translated: {} };
-  const file = acceptTranslations(missing, attempt.translated, previousFile);
-  const untranslated = requests.filter((x) => !Object.hasOwn(file.messages, x.id)).length;
-  return {
-    calls: attempt.calls,
-    failed: attempt.failed,
-    failure: attempt.failure,
-    file,
-    requested: missing.length,
-    untranslated,
-  };
-}
-
-/**
  * Keeps the previous translations and adds each new one that passes the checks. A request that fails them is left out,
  * so it is requested again on a later run.
  */
@@ -153,4 +123,34 @@ async function requestTranslations(
     }
   }
   return { calls, failed, failure, translated };
+}
+
+/**
+ * Brings one locale up to date. Messages are re-requested when they are new or when their source text changed under the
+ * same ID. Empty translations, and translations that change the arguments of an ICU source, are dropped so they are
+ * requested again later, and keys for messages that are no longer active are removed. A partially failed request keeps
+ * the translations that did succeed.
+ */
+export async function translateLocale(input: LocaleTranslationInput): Promise<LocaleTranslation> {
+  const { previous, provider, requests } = input;
+  const active = new Set(requests.map((x) => x.id));
+  const previousFile = pruneLocaleFile(previous, active).file;
+
+  const missing = requests.filter(
+    (x) => !Object.hasOwn(previousFile.messages, x.id) || previousFile.sources[x.id] !== x.source,
+  );
+  const attempt: TranslationAttempt =
+    missing.length && provider
+      ? await requestTranslations(input, provider, missing)
+      : { calls: [], failed: 0, translated: {} };
+  const file = acceptTranslations(missing, attempt.translated, previousFile);
+  const untranslated = requests.filter((x) => !Object.hasOwn(file.messages, x.id)).length;
+  return {
+    calls: attempt.calls,
+    failed: attempt.failed,
+    failure: attempt.failure,
+    file,
+    requested: missing.length,
+    untranslated,
+  };
 }

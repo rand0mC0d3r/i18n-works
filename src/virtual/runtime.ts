@@ -5,30 +5,6 @@ import { createLocaleLoader, resolveLocale, unwrapDefault } from "../runtime/loa
 /** LocalStorage key that keeps the locale the user picked, for apps whose module-scope messages need a page reload. */
 const LOCALE_STORAGE_KEY = "i18n-works:locale";
 
-/**
- * Builds the `virtual:i18n-works` module. It is plain JavaScript because it runs in the browser and must not import the
- * plugin itself, so the shared helpers are embedded with `toString()`. Those helpers must stay self-contained (see
- * their doc comments).
- *
- * With `persistLocale`, the chosen locale is stored and applied before any importer evaluates, and switching reloads
- * the page. This is needed when `t()` runs at module scope, because that text is only translated once at import time.
- */
-export function createRuntimeModule(
-  catalogFiles: Record<string, string>,
-  sourceLocale: string,
-  persistLocale = false,
-): string {
-  const localeChoice = persistLocale ? persistedLocaleLines() : [`export { applyLocale as setLocale };`];
-  const lines = [
-    ...stateLines(catalogFiles, sourceLocale),
-    ...applyLocaleLines(),
-    ...translationLines(),
-    ...localeChoice,
-    ...hotUpdateLines(),
-  ];
-  return lines.join("\n") + "\n";
-}
-
 /** Applies a locale by loading its catalogue, then notifies the subscribers. */
 function applyLocaleLines(): string[] {
   return [
@@ -76,6 +52,17 @@ function hotUpdateLines(): string[] {
     `  });`,
     `}`,
   ];
+}
+
+/**
+ * Encodes a value as a JavaScript string literal. Besides JSON escaping, `<`, `>`, `&`, U+2028 and U+2029 are written
+ * as unicode escapes so the literal cannot close a surrounding script or line early.
+ */
+function toJsStringLiteral(value: string): string {
+  return JSON.stringify(value).replaceAll(
+    /[<>&\u2028\u2029]/gu,
+    (c) => `\\u${(c.codePointAt(0) ?? 0).toString(16).padStart(4, "0")}`,
+  );
 }
 
 /** Builds the `loaders` table, which maps each locale to a dynamic import of its catalogue. */
@@ -139,17 +126,6 @@ function stateLines(catalogFiles: Record<string, string>, sourceLocale: string):
   ];
 }
 
-/**
- * Encodes a value as a JavaScript string literal. Besides JSON escaping, `<`, `>`, `&`, U+2028 and U+2029 are written
- * as unicode escapes so the literal cannot close a surrounding script or line early.
- */
-function toJsStringLiteral(value: string): string {
-  return JSON.stringify(value).replaceAll(
-    /[<>&\u2028\u2029]/gu,
-    (c) => `\\u${(c.codePointAt(0) ?? 0).toString(16).padStart(4, "0")}`,
-  );
-}
-
 /** Lookup and translation functions that the generated code calls. */
 function translationLines(): string[] {
   return [
@@ -173,4 +149,28 @@ function translationLines(): string[] {
     `  return values === undefined ? source : formatAutoPluralMessage(source, currentLocale, values);`,
     `}`,
   ];
+}
+
+/**
+ * Builds the `virtual:i18n-works` module. It is plain JavaScript because it runs in the browser and must not import the
+ * plugin itself, so the shared helpers are embedded with `toString()`. Those helpers must stay self-contained (see
+ * their doc comments).
+ *
+ * With `persistLocale`, the chosen locale is stored and applied before any importer evaluates, and switching reloads
+ * the page. This is needed when `t()` runs at module scope, because that text is only translated once at import time.
+ */
+export function createRuntimeModule(
+  catalogFiles: Record<string, string>,
+  sourceLocale: string,
+  persistLocale = false,
+): string {
+  const localeChoice = persistLocale ? persistedLocaleLines() : [`export { applyLocale as setLocale };`];
+  const lines = [
+    ...stateLines(catalogFiles, sourceLocale),
+    ...applyLocaleLines(),
+    ...translationLines(),
+    ...localeChoice,
+    ...hotUpdateLines(),
+  ];
+  return lines.join("\n") + "\n";
 }

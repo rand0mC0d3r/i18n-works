@@ -21,6 +21,10 @@ export interface CatalogOptions extends CatalogLocation {
 
 export const consoleWarning = (message: string): void => console.warn(message);
 
+function toFlagName(key: string): string {
+  return key.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
+}
+
 /** Lists the `*.json` file names in a locale directory, or an empty array if the directory does not exist. */
 export async function listLocaleFiles(localesDir: string): Promise<string[]> {
   if (!existsSync(localesDir)) return [];
@@ -51,7 +55,6 @@ export function parseCliArgs<T extends Record<string, boolean | number | string>
   }
   return args as T;
 }
-
 /** The resolved Vite root, the registry file and the locales directory for a catalogue location. */
 export function resolveCatalogLocation(location: CatalogLocation): {
   localesDir: string;
@@ -61,8 +64,4 @@ export function resolveCatalogLocation(location: CatalogLocation): {
   const root = path.resolve(location.root ?? process.cwd());
   const registryFile = path.resolve(root, location.directory ?? DEFAULT_CATALOG_DIRECTORY, "registry.json");
   return { localesDir: path.join(path.dirname(registryFile), "locales"), registryFile, root };
-}
-
-function toFlagName(key: string): string {
-  return key.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 }

@@ -32,13 +32,6 @@ export const paintSegments = (segments: Segment[], paint: Paint): string =>
 
 const textLength = (segments: Segment[]): number => segments.reduce((sum, { text }) => sum + text.length, 0);
 
-/** Clips the segments to `width` and pads them with spaces, so that a cell always takes exactly `width` columns. */
-export function fit(segments: Segment[], width: number): Segment[] {
-  const clipped = clip(segments, width);
-  const used = textLength(clipped);
-  return used < width ? [...clipped, { text: " ".repeat(width - used) }] : clipped;
-}
-
 /** Flattens the segments onto one line and shortens them to `width` characters, ending with an ellipsis when cut. */
 function clip(segments: Segment[], width: number): Segment[] {
   const flat = segments.map(({ role, text }) => ({ role, text: flatten(text) }));
@@ -51,6 +44,13 @@ function clip(segments: Segment[], width: number): Segment[] {
     budget -= text.length;
   }
   return [...kept, { role: kept.at(-1)?.role, text: "…" }];
+}
+
+/** Clips the segments to `width` and pads them with spaces, so that a cell always takes exactly `width` columns. */
+export function fit(segments: Segment[], width: number): Segment[] {
+  const clipped = clip(segments, width);
+  const used = textLength(clipped);
+  return used < width ? [...clipped, { text: " ".repeat(width - used) }] : clipped;
 }
 
 export const screenLine = (segments: Segment[], width: number, paint: Paint): string =>

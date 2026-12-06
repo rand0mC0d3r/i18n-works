@@ -64,46 +64,6 @@ function progressRole(translated: number, total: number): Role {
 
 const percent = (coverage: number): string => `${(coverage * 100).toFixed(1)}%`;
 
-/**
- * One aligned line per language: tag, progress, coverage and a marker on the source language. With a registry report,
- * the registry totals and components come first, followed by a blank line.
- */
-export function formatLanguageList(
-  languages: Language[],
-  sourceLocale: string,
-  report?: StatsReport,
-  paint: Paint = plainPaint,
-): string[] {
-  const rows = languageSegments(languages, sourceLocale, report).map((segments) => paintSegments(segments, paint));
-  if (report === undefined) return rows;
-  const header = [registrySegments(report), componentSegments(report)]
-    .filter((segments) => segments.length > 0)
-    .map((segments) => paintSegments(segments, paint));
-  return [...header, "", ...rows];
-}
-
-/**
- * Draws the current screen as text that fits `size`, coloured with `paint`. Lines are separated by newlines and the
- * last line has none. The comparison's details pane is read through `inspector`, and the language list shows `notice`
- * and the registry `report` above its rows. The costs report is drawn from `costs`.
- */
-export function renderScreen(
-  state: BrowseState,
-  languages: Language[],
-  sourceLocale: string,
-  size: ScreenSize,
-  paint: Paint = plainPaint,
-  inspector: Inspector = NO_INSPECTOR,
-  notice?: PruneNotice,
-  report?: StatsReport,
-  status?: string,
-  costs: CostSummary = NO_COSTS,
-): string {
-  if (state.view === "compare") return renderComparison(state, languages, size, paint, inspector);
-  if (state.view === "costs") return renderCosts(state.row, costs, size, paint);
-  return renderLanguages(state, languages, sourceLocale, size, paint, notice, report, status);
-}
-
 /** How many active registry entries each component has. Empty when there are none. */
 function componentSegments(report: StatsReport | undefined): Segment[] {
   const components = Object.entries(report?.registry.byComponent ?? {}).toSorted(([a], [b]) => a.localeCompare(b));
@@ -227,4 +187,44 @@ function renderLanguages(
     "",
     screenLine(footer, size.width, paint),
   ].join("\n");
+}
+
+/**
+ * One aligned line per language: tag, progress, coverage and a marker on the source language. With a registry report,
+ * the registry totals and components come first, followed by a blank line.
+ */
+export function formatLanguageList(
+  languages: Language[],
+  sourceLocale: string,
+  report?: StatsReport,
+  paint: Paint = plainPaint,
+): string[] {
+  const rows = languageSegments(languages, sourceLocale, report).map((segments) => paintSegments(segments, paint));
+  if (report === undefined) return rows;
+  const header = [registrySegments(report), componentSegments(report)]
+    .filter((segments) => segments.length > 0)
+    .map((segments) => paintSegments(segments, paint));
+  return [...header, "", ...rows];
+}
+
+/**
+ * Draws the current screen as text that fits `size`, coloured with `paint`. Lines are separated by newlines and the
+ * last line has none. The comparison's details pane is read through `inspector`, and the language list shows `notice`
+ * and the registry `report` above its rows. The costs report is drawn from `costs`.
+ */
+export function renderScreen(
+  state: BrowseState,
+  languages: Language[],
+  sourceLocale: string,
+  size: ScreenSize,
+  paint: Paint = plainPaint,
+  inspector: Inspector = NO_INSPECTOR,
+  notice?: PruneNotice,
+  report?: StatsReport,
+  status?: string,
+  costs: CostSummary = NO_COSTS,
+): string {
+  if (state.view === "compare") return renderComparison(state, languages, size, paint, inspector);
+  if (state.view === "costs") return renderCosts(state.row, costs, size, paint);
+  return renderLanguages(state, languages, sourceLocale, size, paint, notice, report, status);
 }

@@ -40,6 +40,11 @@ export const reporterFor = (logger: Logger): Reporter => ({
   warn: (m) => logger.warn(m),
 });
 
+// Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
+async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {
+  await Promise.all(locales.map((locale) => rm(path.join(outDir, `${locale}.sources.json`), { force: true })));
+}
+
 /**
  * Owns the source index for one plugin instance: which files are extracted, which messages are translated, and what is
  * written to disk. Syncs run one at a time through `runSync`.
@@ -292,9 +297,4 @@ export class Syncer {
     });
     return { previous, result };
   }
-}
-
-// Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
-async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {
-  await Promise.all(locales.map((locale) => rm(path.join(outDir, `${locale}.sources.json`), { force: true })));
 }

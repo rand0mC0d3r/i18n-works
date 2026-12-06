@@ -19,6 +19,16 @@ interface Cached<T> {
   written: boolean;
 }
 
+/** Changes whenever the file is replaced or edited; undefined when the file does not exist. */
+async function stampOf(file: string): Promise<string | undefined> {
+  try {
+    const info = await stat(file);
+    return `${info.mtimeMs}:${info.size}`;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Keeps parsed files by path, reusing an entry while its on-disk stamp is unchanged. */
 class StampCache<T> {
   private readonly entries = new Map<string, Cached<T>>();
@@ -49,6 +59,17 @@ class StampCache<T> {
     const stamp = await stampOf(file);
     if (stamp !== undefined) this.entries.set(file, { stamp, value, written: true });
   }
+}
+
+/** Two catalogues are the same when they hold the same keys with the same text. */
+export function sameCatalog(a: Catalog | undefined, b: Catalog): boolean {
+  if (!a) return false;
+  const keys = Object.keys(b);
+  return keys.length === Object.keys(a).length && keys.every((key) => a[key] === b[key]);
+}
+
+function sameLocale(a: LocaleFile, b: LocaleFile): boolean {
+  return sameCatalog(a.messages, b.messages) && sameCatalog(a.sources, b.sources);
 }
 
 /**
@@ -86,26 +107,5 @@ export class IndexState {
 
   writeRegistry(file: string, registry: Registry): Promise<void> {
     return this.registries.write(file, registry, () => saveRegistry(file, registry));
-  }
-}
-
-/** Two catalogues are the same when they hold the same keys with the same text. */
-export function sameCatalog(a: Catalog | undefined, b: Catalog): boolean {
-  if (!a) return false;
-  const keys = Object.keys(b);
-  return keys.length === Object.keys(a).length && keys.every((key) => a[key] === b[key]);
-}
-
-function sameLocale(a: LocaleFile, b: LocaleFile): boolean {
-  return sameCatalog(a.messages, b.messages) && sameCatalog(a.sources, b.sources);
-}
-
-/** Changes whenever the file is replaced or edited; undefined when the file does not exist. */
-async function stampOf(file: string): Promise<string | undefined> {
-  try {
-    const info = await stat(file);
-    return `${info.mtimeMs}:${info.size}`;
-  } catch {
-    return undefined;
   }
 }

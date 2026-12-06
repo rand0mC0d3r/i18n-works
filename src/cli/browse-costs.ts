@@ -38,19 +38,6 @@ interface CostTotals {
 
 const emptyTotals = (): CostTotals => ({ calls: 0, cost: 0, inputTokens: 0, outputTokens: 0, unpriced: 0 });
 
-/** Totals the recorded AI calls overall, per model and per month. */
-export function summarizeCosts(calls: CallCost[]): CostSummary {
-  const totals = emptyTotals();
-  for (const call of calls) addCall(totals, call);
-  return {
-    models: groupBy(calls, (call) => `${call.provider} ${call.model}`).toSorted(
-      (a, b) => b.totals.cost - a.totals.cost || a.label.localeCompare(b.label),
-    ),
-    months: groupBy(calls, (call) => call.at.slice(0, 7)).toSorted((a, b) => a.label.localeCompare(b.label)),
-    totals,
-  };
-}
-
 function addCall(totals: CostTotals, call: CallCost): void {
   totals.calls += 1;
   totals.inputTokens += call.inputTokens ?? 0;
@@ -70,6 +57,19 @@ function groupBy(calls: CallCost[], keyOf: (call: CallCost) => string): CostRow[
   return [...groups].map(([label, totals]) => ({ label, totals }));
 }
 
+/** Totals the recorded AI calls overall, per model and per month. */
+export function summarizeCosts(calls: CallCost[]): CostSummary {
+  const totals = emptyTotals();
+  for (const call of calls) addCall(totals, call);
+  return {
+    models: groupBy(calls, (call) => `${call.provider} ${call.model}`).toSorted(
+      (a, b) => b.totals.cost - a.totals.cost || a.label.localeCompare(b.label),
+    ),
+    months: groupBy(calls, (call) => call.at.slice(0, 7)).toSorted((a, b) => a.label.localeCompare(b.label)),
+    totals,
+  };
+}
+
 /** The summary of a registry with no recorded calls. */
 export const NO_COSTS: CostSummary = summarizeCosts([]);
 
@@ -78,6 +78,45 @@ const COSTS_CHROME = 4;
 /** Column widths of the cost tables: the calls count, then input and output tokens, right-aligned. */
 const COST_CALLS_WIDTH = 8;
 const COST_TOKENS_WIDTH = 12;
+
+/** The cost as USD, or `unknown` when no call has a price, with the unpriced calls counted when some do. */
+function formatCost(totals: CostTotals): string {
+  if (totals.calls === totals.unpriced) return "unknown";
+  const cost = `$${totals.cost.toFixed(6)}`;
+  return totals.unpriced === 0 ? cost : `${cost} (+${totals.unpriced} unpriced)`;
+}
+
+/** A table with one row per model or month, its heading and a blank line after it. */
+function costTable(heading: string, labelHeading: string, rows: CostRow[]): Segment[][] {
+  const width = Math.max(labelHeading.length, ...rows.map(({ label }) => label.length));
+  const header: Segment[] = [
+    { role: "hint", text: labelHeading.padEnd(width) },
+    { role: "hint", text: "calls".padStart(COST_CALLS_WIDTH) },
+    { role: "hint", text: "tokens in".padStart(COST_TOKENS_WIDTH) },
+    { role: "hint", text: "tokens out".padStart(COST_TOKENS_WIDTH) },
+    { role: "hint", text: " cost" },
+  ];
+  const line = ({ label, totals }: CostRow): Segment[] => [
+    { text: label.padEnd(width) },
+    { text: String(totals.calls).padStart(COST_CALLS_WIDTH) },
+    { text: String(totals.inputTokens).padStart(COST_TOKENS_WIDTH) },
+    { text: String(totals.outputTokens).padStart(COST_TOKENS_WIDTH) },
+    { text: ` ${formatCost(totals)}` },
+  ];
+  return [title(heading), header, ...rows.map(line), []];
+}
+
+/** The totals as labelled lines: calls, tokens in and out, and the cost. */
+function totalsLines(totals: CostTotals): Segment[][] {
+  return [
+    title("Totals"),
+    labelled("calls", plain(String(totals.calls))),
+    labelled("tokens in", plain(String(totals.inputTokens))),
+    labelled("tokens out", plain(String(totals.outputTokens))),
+    labelled("cost", plain(formatCost(totals))),
+    [],
+  ];
+}
 
 /** Every line of the costs report, or a single hint when no call has been recorded. */
 export function costLines(summary: CostSummary): Segment[][] {
@@ -119,43 +158,4 @@ export function renderCosts(row: number, summary: CostSummary, size: ScreenSize,
       paint,
     ),
   ].join("\n");
-}
-
-/** A table with one row per model or month, its heading and a blank line after it. */
-function costTable(heading: string, labelHeading: string, rows: CostRow[]): Segment[][] {
-  const width = Math.max(labelHeading.length, ...rows.map(({ label }) => label.length));
-  const header: Segment[] = [
-    { role: "hint", text: labelHeading.padEnd(width) },
-    { role: "hint", text: "calls".padStart(COST_CALLS_WIDTH) },
-    { role: "hint", text: "tokens in".padStart(COST_TOKENS_WIDTH) },
-    { role: "hint", text: "tokens out".padStart(COST_TOKENS_WIDTH) },
-    { role: "hint", text: " cost" },
-  ];
-  const line = ({ label, totals }: CostRow): Segment[] => [
-    { text: label.padEnd(width) },
-    { text: String(totals.calls).padStart(COST_CALLS_WIDTH) },
-    { text: String(totals.inputTokens).padStart(COST_TOKENS_WIDTH) },
-    { text: String(totals.outputTokens).padStart(COST_TOKENS_WIDTH) },
-    { text: ` ${formatCost(totals)}` },
-  ];
-  return [title(heading), header, ...rows.map(line), []];
-}
-
-/** The cost as USD, or `unknown` when no call has a price, with the unpriced calls counted when some do. */
-function formatCost(totals: CostTotals): string {
-  if (totals.calls === totals.unpriced) return "unknown";
-  const cost = `$${totals.cost.toFixed(6)}`;
-  return totals.unpriced === 0 ? cost : `${cost} (+${totals.unpriced} unpriced)`;
-}
-
-/** The totals as labelled lines: calls, tokens in and out, and the cost. */
-function totalsLines(totals: CostTotals): Segment[][] {
-  return [
-    title("Totals"),
-    labelled("calls", plain(String(totals.calls))),
-    labelled("tokens in", plain(String(totals.inputTokens))),
-    labelled("tokens out", plain(String(totals.outputTokens))),
-    labelled("cost", plain(formatCost(totals))),
-    [],
-  ];
 }

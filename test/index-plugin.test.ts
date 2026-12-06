@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { TranslationProvider, TranslationRequest } from "../src/types.js";
@@ -43,8 +43,8 @@ async function runBuild(plugin: ReturnType<typeof i18nWorks>) {
     error(message: string) {
       throw new Error(message);
     },
-    info() {},
-    warn() {},
+    info: vi.fn<(message: string) => void>(),
+    warn: vi.fn<(message: string) => void>(),
   });
 }
 
@@ -118,7 +118,11 @@ describe("i18nWorks hot updates", () => {
     const provider = fakeProvider();
     const plugin = i18nWorks({ locales: ["en", "de"], provider });
     const errors: string[] = [];
-    const logger = { error: (message: string) => errors.push(message), info() {}, warn() {} };
+    const logger = {
+      error: (message: string) => errors.push(message),
+      info: vi.fn<(message: string) => void>(),
+      warn: vi.fn<(message: string) => void>(),
+    };
     const hooks = plugin as unknown as {
       buildStart: (this: unknown) => Promise<void>;
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
@@ -131,8 +135,8 @@ describe("i18nWorks hot updates", () => {
       error(message: string) {
         throw new Error(message);
       },
-      info() {},
-      warn() {},
+      info: vi.fn<(message: string) => void>(),
+      warn: vi.fn<(message: string) => void>(),
     });
     expect(provider.calls.flat()).toHaveLength(3);
 

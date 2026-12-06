@@ -62,81 +62,12 @@ const EURO_COUNTRIES = new Set([
   "SK",
 ]);
 
-/** Converts a plain count template used by `tt()` into a fallback ICU plural message. */
-export function formatAutoPluralMessage(message: string, locale: string, values: MessageValues): string {
-  if (!message.includes("{count}") || typeof values["count"] !== "number") {
-    return formatMessage(message, locale, values);
-  }
-  return formatMessage(autoPluralTemplate(message, locale) ?? message, locale, values);
-}
-
-/**
- * Formats an ICU MessageFormat string, such as `{count, plural, one {# file} other {# files}}`, for a locale. Messages
- * that fail to parse or are missing a value are logged and returned unformatted, so a bad translation never breaks the
- * page.
- */
-export function formatMessage(message: string, locale: string, values: MessageValues): string {
-  const key = `${locale}\u0000${message}`;
-  let formatter = formatters.get(key);
-  if (formatter === undefined) {
-    try {
-      const numberFormatsByStyle = numberFormats(message, locale);
-      const formats = Object.keys(numberFormatsByStyle).length ? { number: numberFormatsByStyle } : undefined;
-      formatter = new IntlMessageFormat(message, locale, formats, ICU_PARSER_OPTIONS);
-    } catch (error) {
-      formatters.set(key, null);
-      console.warn(pluginMessage(`could not format "${message}" for "${locale}".`), error);
-      return message;
-    }
-    formatters.set(key, formatter);
-  }
-  if (formatter === null) return message;
-  try {
-    // Without rich-text callbacks the result is a single string, but the type also allows an array of parts.
-    return [formatter.format<string>(values)].flat().join("");
-  } catch (error) {
-    console.warn(pluginMessage(`could not format "${message}" for "${locale}".`), error);
-    return message;
-  }
-}
-
-/** The plural template for a message and locale. It does not depend on the values, so it is built once and reused. */
-function autoPluralTemplate(message: string, locale: string): null | string {
-  const key = `${locale}\u0000${message}`;
-  const cached = autoPluralTemplates.get(key);
-  if (cached !== undefined) return cached;
-  const template = buildAutoPluralTemplate(message, locale);
-  autoPluralTemplates.set(key, template);
-  return template;
-}
-
-function buildAutoPluralTemplate(message: string, locale: string): null | string {
-  // The agreement rules below are English-only. Other locales use the plain template until a translation exists.
-  if (locale.split(/[-_]/u)[0].toLowerCase() !== "en") return null;
-
-  const [prefix, suffix] = message.split("{count}", 2);
-  const word = suffix.match(/[A-Za-z][A-Za-z-]*\w*/u)?.[0];
-  if (word === undefined) return null;
-  const singular = singularWord(word);
-  const nounPlural = pluralWord(singular);
-  const singularSuffix = suffix.replace(word, singular);
-  const pluralSuffix = suffix.replace(word, nounPlural);
-  const trimmedPrefix = prefix.trim();
-  const singularPrefix = conjugateEnglishPrefix(trimmedPrefix, true);
-  const pluralPrefix = conjugateEnglishPrefix(trimmedPrefix, false);
-  const zeroPrefix = pluralPrefix ? `${pluralPrefix} no` : "No";
-  const onePhrase = `${singularPrefix} # ${singularSuffix.trim()}`.trim();
-  const otherPhrase = `${pluralPrefix} # ${pluralSuffix.trim()}`.trim();
-  const zeroPhrase = `${zeroPrefix} ${pluralSuffix.trim()}`.trim();
-  return `{count, plural, =0 {${zeroPhrase}} one {${onePhrase}} other {${otherPhrase}}}`;
-}
-
 function conjugateEnglishPrefix(prefix: string, singular: boolean): string {
-  if (!/^There\s+/iu.test(prefix)) return prefix;
+  if (!/^There\s+/i.test(prefix)) return prefix;
   const replacements = singular
     ? { are: "is", do: "does", have: "has", were: "was" }
     : { does: "do", has: "have", is: "are", was: "were" };
-  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/giu, (verb) => {
+  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/gi, (verb) => {
     const lower = verb.toLowerCase();
     const replacement = replacements[lower as keyof typeof replacements];
     if (replacement === undefined) return verb;
@@ -192,8 +123,10 @@ function pluralWord(word: string): string {
     const plural = irregular[word.toLowerCase()];
     return matchCase(word, plural);
   }
-  if (/[^aeiou]y$/iu.test(word)) return word.slice(0, -1) + (word.endsWith("Y") ? "IES" : "ies");
-  if (/(s|x|z|ch|sh)$/iu.test(word)) return word + "es";
+  // Matching the lowercased word keeps the rules to ASCII letters. The `u` flag alone would make `ſ` match `s`.
+  const lower = word.toLowerCase();
+  if (/[^aeiou]y$/u.test(lower)) return word.slice(0, -1) + (word.endsWith("Y") ? "IES" : "ies");
+  if (/(s|x|z|ch|sh)$/u.test(lower)) return word + "es";
   return word + "s";
 }
 
@@ -212,12 +145,83 @@ function singularWord(word: string): string {
     const singular = irregular[word.toLowerCase()];
     return matchCase(word, singular);
   }
-  if (/[^aeiou]ies$/iu.test(word)) return word.slice(0, -3) + (word.endsWith("IES") ? "Y" : "y");
-  if (/sses$/iu.test(word)) return word.slice(0, -2);
-  if (/ses$/iu.test(word)) {
-    return /(uses|oses|ises|eses)$/iu.test(word) ? word.slice(0, -2) : word.slice(0, -1);
+  // Matching the lowercased word keeps the rules to ASCII letters, as in pluralWord.
+  const lower = word.toLowerCase();
+  if (/[^aeiou]ies$/u.test(lower)) return word.slice(0, -3) + (word.endsWith("IES") ? "Y" : "y");
+  if (lower.endsWith("sses")) return word.slice(0, -2);
+  if (lower.endsWith("ses")) {
+    return /(uses|oses|ises|eses)$/u.test(lower) ? word.slice(0, -2) : word.slice(0, -1);
   }
-  if (/(xes|zes|ches|shes)$/iu.test(word)) return word.slice(0, -2);
-  if (/s$/iu.test(word) && !/ss$/iu.test(word)) return word.slice(0, -1);
+  if (/(xes|zes|ches|shes)$/u.test(lower)) return word.slice(0, -2);
+  if (lower.endsWith("s") && !lower.endsWith("ss")) return word.slice(0, -1);
   return word;
+}
+
+function buildAutoPluralTemplate(message: string, locale: string): null | string {
+  // The agreement rules below are English-only. Other locales use the plain template until a translation exists.
+  if (locale.split(/[-_]/u)[0].toLowerCase() !== "en") return null;
+
+  const [prefix, suffix] = message.split("{count}", 2);
+  const word = suffix.match(/[A-Za-z][A-Za-z-]*\w*/u)?.[0];
+  if (word === undefined) return null;
+  const singular = singularWord(word);
+  const nounPlural = pluralWord(singular);
+  const singularSuffix = suffix.replace(word, singular);
+  const pluralSuffix = suffix.replace(word, nounPlural);
+  const trimmedPrefix = prefix.trim();
+  const singularPrefix = conjugateEnglishPrefix(trimmedPrefix, true);
+  const pluralPrefix = conjugateEnglishPrefix(trimmedPrefix, false);
+  const zeroPrefix = pluralPrefix ? `${pluralPrefix} no` : "No";
+  const onePhrase = `${singularPrefix} # ${singularSuffix.trim()}`.trim();
+  const otherPhrase = `${pluralPrefix} # ${pluralSuffix.trim()}`.trim();
+  const zeroPhrase = `${zeroPrefix} ${pluralSuffix.trim()}`.trim();
+  return `{count, plural, =0 {${zeroPhrase}} one {${onePhrase}} other {${otherPhrase}}}`;
+}
+
+/** The plural template for a message and locale. It does not depend on the values, so it is built once and reused. */
+function autoPluralTemplate(message: string, locale: string): null | string {
+  const key = `${locale}\u0000${message}`;
+  const cached = autoPluralTemplates.get(key);
+  if (cached !== undefined) return cached;
+  const template = buildAutoPluralTemplate(message, locale);
+  autoPluralTemplates.set(key, template);
+  return template;
+}
+
+/**
+ * Formats an ICU MessageFormat string, such as `{count, plural, one {# file} other {# files}}`, for a locale. Messages
+ * that fail to parse or are missing a value are logged and returned unformatted, so a bad translation never breaks the
+ * page.
+ */
+export function formatMessage(message: string, locale: string, values: MessageValues): string {
+  const key = `${locale}\u0000${message}`;
+  let formatter = formatters.get(key);
+  if (formatter === undefined) {
+    try {
+      const numberFormatsByStyle = numberFormats(message, locale);
+      const formats = Object.keys(numberFormatsByStyle).length ? { number: numberFormatsByStyle } : undefined;
+      formatter = new IntlMessageFormat(message, locale, formats, ICU_PARSER_OPTIONS);
+    } catch (error) {
+      formatters.set(key, null);
+      console.warn(pluginMessage(`could not format "${message}" for "${locale}".`), error);
+      return message;
+    }
+    formatters.set(key, formatter);
+  }
+  if (formatter === null) return message;
+  try {
+    // Without rich-text callbacks the result is a single string, but the type also allows an array of parts.
+    return [formatter.format<string>(values)].flat().join("");
+  } catch (error) {
+    console.warn(pluginMessage(`could not format "${message}" for "${locale}".`), error);
+    return message;
+  }
+}
+
+/** Converts a plain count template used by `tt()` into a fallback ICU plural message. */
+export function formatAutoPluralMessage(message: string, locale: string, values: MessageValues): string {
+  if (!message.includes("{count}") || typeof values["count"] !== "number") {
+    return formatMessage(message, locale, values);
+  }
+  return formatMessage(autoPluralTemplate(message, locale) ?? message, locale, values);
 }

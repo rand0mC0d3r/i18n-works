@@ -7,6 +7,16 @@ import { loadPeer } from "./peer.js";
 
 let compiler: typeof SvelteCompiler | undefined;
 
+/** Parses a component with Svelte's modern AST, whose positions are already offsets into the file. */
+function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Root {
+  compiler ??= loadPeer("svelte/compiler", "svelte", "Svelte") as typeof SvelteCompiler;
+  try {
+    return compiler.parse(code, { modern: true });
+  } catch (error) {
+    throw new SyntaxError(`${filename}: ${(error as Error).message}`, { cause: error });
+  }
+}
+
 /**
  * Splits a component into its `<script>` blocks and its markup. The root's other keys, such as `js`, repeat the script
  * programs, so only these three are walked. Component-level code is named after the file, and module-level code is
@@ -28,14 +38,4 @@ export function svelteImportOffset(code: string, filename: string): number {
   const root = parseSvelteRoot(code, filename);
   const script = root.instance ?? root.module;
   return script ? (script.content as Node).start : 0;
-}
-
-/** Parses a component with Svelte's modern AST, whose positions are already offsets into the file. */
-function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Root {
-  compiler ??= loadPeer("svelte/compiler", "svelte", "Svelte") as typeof SvelteCompiler;
-  try {
-    return compiler.parse(code, { modern: true });
-  } catch (error) {
-    throw new SyntaxError(`${filename}: ${(error as Error).message}`, { cause: error });
-  }
 }

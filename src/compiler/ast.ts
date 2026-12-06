@@ -25,6 +25,11 @@ export type Visitor = (node: Node, ancestors: Ancestors) => boolean | void;
 /** Nodes from the root down to a node's parent, in order. */
 type Ancestors = Node[];
 
+/** Distinguishes AST nodes from other object values by the presence of a string `type`. */
+function isNode(value: unknown): value is Node {
+  return typeof value === "object" && value !== null && typeof (value as { type?: unknown }).type === "string";
+}
+
 /** Other literal kinds (numbers, regexes, ...) share the `Literal` type, so the value is checked as well. */
 export function isStringLiteral(node: unknown): node is StringLiteral {
   return isNode(node) && node.type === "Literal" && typeof (node as { value?: unknown }).value === "string";
@@ -56,9 +61,4 @@ export function walk(root: Node, visit: Visitor): void {
     ancestors.pop();
   };
   visitNode(root);
-}
-
-/** Distinguishes AST nodes from other object values by the presence of a string `type`. */
-function isNode(value: unknown): value is Node {
-  return typeof value === "object" && value !== null && typeof (value as { type?: unknown }).type === "string";
 }

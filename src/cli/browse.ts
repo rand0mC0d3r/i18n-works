@@ -35,6 +35,64 @@ export interface LanguageOptions extends CatalogOptions {
 }
 
 /**
+ * Reads every locale file in the catalogue directory, the source language included, sorted by locale. Skips
+ * `*.sources.json` sidecars. The source language's text is attached for comparison.
+ */
+export async function listLanguages(options: LanguageOptions = {}): Promise<LanguageListing> {
+  const { localesDir } = resolveCatalogLocation(options);
+  const onWarning = options.onWarning ?? consoleWarning;
+  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).toSorted();
+  const files = await Promise.all(names.map((name) => readLocaleFile(path.join(localesDir, name), onWarning)));
+  const languages = names.map((name, index) => ({ file: files[index], locale: name.slice(0, -".json".length) }));
+  return { languages: withSourceText(languages, options.sourceLocale ?? "en"), localesDir };
+}
+
+/** Works out what `prune` would remove. A failure, such as an invalid configuration, is returned as the notice. */
+async function evaluatePrune(options: CatalogOptions): Promise<PruneNotice> {
+  try {
+    const { catalogs, removedEntries, unconfiguredFiles } = await planPrune(options);
+    return {
+      status: "ready",
+      summary: {
+        orphanedEntries: removedEntries.length,
+        staleKeys: catalogs.reduce((total, catalog) => total + catalog.removed.length, 0),
+        unconfiguredFiles: unconfiguredFiles.length,
+      },
+    };
+  } catch (error) {
+    return unavailableNotice(error);
+  }
+}
+
+/** Reads the registry that the details pane and the costs report are drawn from. */
+async function readRegistryView(options: CatalogOptions): Promise<{ costs: CostSummary; inspector: Inspector }> {
+  const { registryFile, root } = resolveCatalogLocation(options);
+  const registry = await loadRegistry(registryFile, options.onWarning ?? consoleWarning);
+  return {
+    costs: summarizeCosts(Object.values(registry.costs)),
+    inspector: createInspector(registry.entries, root),
+  };
+}
+
+/** Reads everything the browser shows, after the catalogue has changed. */
+async function readBrowserData(options: BrowseOptions): Promise<BrowserData> {
+  const [{ languages }, { costs, inspector }, notice, { report }] = await Promise.all([
+    listLanguages(options),
+    readRegistryView(options),
+    evaluatePrune(options),
+    stats(options),
+  ]);
+  return { costs, inspector, languages, notice, report };
+}
+
+/** Describes a finished translation run in one line: what changed, and the first warning if there was one. */
+function translationStatus(changedLocales: string[], warnings: string[]): string {
+  const outcome =
+    changedLocales.length > 0 ? `Translated ${changedLocales.join(", ")}.` : "Translations are up to date.";
+  return warnings.length > 0 ? `${outcome} ${warnings[0]}` : outcome;
+}
+
+/**
  * Opens the interactive browser over the translation files. Move between the files and compare two of them side by
  * side. Before the list opens, it reports what `prune` would remove, and x in the list prunes after confirmation. t
  * runs {@link translate} on every missing message, and c shows the AI costs recorded in the registry. Needs an
@@ -77,62 +135,4 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
     },
   });
   return { localesDir, opened: true };
-}
-
-/**
- * Reads every locale file in the catalogue directory, the source language included, sorted by locale. Skips
- * `*.sources.json` sidecars. The source language's text is attached for comparison.
- */
-export async function listLanguages(options: LanguageOptions = {}): Promise<LanguageListing> {
-  const { localesDir } = resolveCatalogLocation(options);
-  const onWarning = options.onWarning ?? consoleWarning;
-  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).toSorted();
-  const files = await Promise.all(names.map((name) => readLocaleFile(path.join(localesDir, name), onWarning)));
-  const languages = names.map((name, index) => ({ file: files[index], locale: name.slice(0, -".json".length) }));
-  return { languages: withSourceText(languages, options.sourceLocale ?? "en"), localesDir };
-}
-
-/** Works out what `prune` would remove. A failure, such as an invalid configuration, is returned as the notice. */
-async function evaluatePrune(options: CatalogOptions): Promise<PruneNotice> {
-  try {
-    const { catalogs, removedEntries, unconfiguredFiles } = await planPrune(options);
-    return {
-      status: "ready",
-      summary: {
-        orphanedEntries: removedEntries.length,
-        staleKeys: catalogs.reduce((total, catalog) => total + catalog.removed.length, 0),
-        unconfiguredFiles: unconfiguredFiles.length,
-      },
-    };
-  } catch (error) {
-    return unavailableNotice(error);
-  }
-}
-
-/** Reads everything the browser shows, after the catalogue has changed. */
-async function readBrowserData(options: BrowseOptions): Promise<BrowserData> {
-  const [{ languages }, { costs, inspector }, notice, { report }] = await Promise.all([
-    listLanguages(options),
-    readRegistryView(options),
-    evaluatePrune(options),
-    stats(options),
-  ]);
-  return { costs, inspector, languages, notice, report };
-}
-
-/** Reads the registry that the details pane and the costs report are drawn from. */
-async function readRegistryView(options: CatalogOptions): Promise<{ costs: CostSummary; inspector: Inspector }> {
-  const { registryFile, root } = resolveCatalogLocation(options);
-  const registry = await loadRegistry(registryFile, options.onWarning ?? consoleWarning);
-  return {
-    costs: summarizeCosts(Object.values(registry.costs)),
-    inspector: createInspector(registry.entries, root),
-  };
-}
-
-/** Describes a finished translation run in one line: what changed, and the first warning if there was one. */
-function translationStatus(changedLocales: string[], warnings: string[]): string {
-  const outcome =
-    changedLocales.length > 0 ? `Translated ${changedLocales.join(", ")}.` : "Translations are up to date.";
-  return warnings.length > 0 ? `${outcome} ${warnings[0]}` : outcome;
 }

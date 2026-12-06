@@ -55,6 +55,54 @@ export interface CatalogBuildResult {
 }
 
 /**
+ * Records the cost of each successful locale translation in the registry, and copies the source-locale translations
+ * into `sourceCatalog`. Failed locales are returned with their reason.
+ */
+function collectOutcomes(
+  outcomes: PromiseSettledResult<LocaleTranslation>[],
+  localesToTranslate: string[],
+  registry: Registry,
+  sourceLocale: string,
+  sourceCatalog: Catalog,
+): { failures: Map<string, unknown>; locales: Map<string, LocaleTranslation> } {
+  const locales = new Map<string, LocaleTranslation>();
+  const failures = new Map<string, unknown>();
+  outcomes.forEach((outcome, index) => {
+    const locale = localesToTranslate[index];
+    if (outcome.status === "fulfilled") {
+      locales.set(locale, outcome.value);
+      for (const call of outcome.value.calls) recordCost(registry, sourceLocale, locale, call);
+      if (locale === sourceLocale) {
+        for (const [id, text] of Object.entries(outcome.value.file.messages)) sourceCatalog[id] = text;
+      }
+    } else failures.set(locale, outcome.reason);
+  });
+  return { failures, locales };
+}
+
+/**
+ * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
+ * shallow copy per record is enough.
+ */
+function copyRegistry(source: Registry): Registry {
+  const entries: Registry["entries"] = {};
+  for (const [id, entry] of Object.entries(source.entries)) entries[id] = { ...entry };
+  const costs: Registry["costs"] = {};
+  for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
+  return { costs, entries, version: source.version };
+}
+
+function toRequests(messages: ResolvedMessage[]): TranslationRequest[] {
+  return messages.map((m) => ({
+    autoPlural: m.autoPlural,
+    context: m.component,
+    hint: m.hint,
+    id: m.id,
+    source: m.source,
+  }));
+}
+
+/**
  * Pure build step: reconciles IDs with the registry, prunes orphans and translates the missing or stale messages for
  * each locale. It does no file IO and does not mutate its input, so the same inputs always produce the same catalogues
  * (apart from the IDs of newly seen messages, which are random).
@@ -105,52 +153,4 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
     registry,
     sourceFile: { messages: sourceCatalog, sources: {} },
   };
-}
-
-/**
- * Records the cost of each successful locale translation in the registry, and copies the source-locale translations
- * into `sourceCatalog`. Failed locales are returned with their reason.
- */
-function collectOutcomes(
-  outcomes: PromiseSettledResult<LocaleTranslation>[],
-  localesToTranslate: string[],
-  registry: Registry,
-  sourceLocale: string,
-  sourceCatalog: Catalog,
-): { failures: Map<string, unknown>; locales: Map<string, LocaleTranslation> } {
-  const locales = new Map<string, LocaleTranslation>();
-  const failures = new Map<string, unknown>();
-  outcomes.forEach((outcome, index) => {
-    const locale = localesToTranslate[index];
-    if (outcome.status === "fulfilled") {
-      locales.set(locale, outcome.value);
-      for (const call of outcome.value.calls) recordCost(registry, sourceLocale, locale, call);
-      if (locale === sourceLocale) {
-        for (const [id, text] of Object.entries(outcome.value.file.messages)) sourceCatalog[id] = text;
-      }
-    } else failures.set(locale, outcome.reason);
-  });
-  return { failures, locales };
-}
-
-/**
- * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
- * shallow copy per record is enough.
- */
-function copyRegistry(source: Registry): Registry {
-  const entries: Registry["entries"] = {};
-  for (const [id, entry] of Object.entries(source.entries)) entries[id] = { ...entry };
-  const costs: Registry["costs"] = {};
-  for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
-  return { costs, entries, version: source.version };
-}
-
-function toRequests(messages: ResolvedMessage[]): TranslationRequest[] {
-  return messages.map((m) => ({
-    autoPlural: m.autoPlural,
-    context: m.component,
-    hint: m.hint,
-    id: m.id,
-    source: m.source,
-  }));
 }

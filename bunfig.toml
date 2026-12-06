@@ -29,6 +29,7 @@ perf = "error"
 correctness = "error"
 # pedantic = "warn"
 # style = "warn"
+# restriction = "warn"
 
 
 [lint.rules]
@@ -86,6 +87,8 @@ correctness = "error"
 "@typescript-eslint/strict-boolean-expressions" = "error"
 # "@typescript-eslint/unbound-method" = "error"
 "@typescript-eslint/unified-signatures" = "error"
+"@typescript-eslint/no-import-type-side-effects" = "error"
+"@typescript-eslint/no-empty-function" = "error"
 
 "bun/format" = "error"
 "bun:test/expect-expect" = "error"
@@ -147,6 +150,7 @@ correctness = "error"
 # "no-useless-catch" = "error"
 # "no-useless-escape" = "error"
 "no-var" = "error"
+"no-use-before-define" = "error"
 
 "array-callback-return" = "error"
 "consistent-return" = "error"
@@ -156,7 +160,7 @@ correctness = "error"
 "prefer-const" = "error"
 "prefer-object-has-own" = "error"
 "prefer-promise-reject-errors" = "error"
-"require-unicode-regexp" = "error"
+"require-unicode-regexp" = "off"
 "symbol-description" = "error"
 "unused-imports/no-unused-imports" = "error"
 # "use-isnan" = "error"
@@ -198,7 +202,7 @@ correctness = "error"
 "perfectionist/sort-intersection-types" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-jsx-props" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-maps" = ["error", { type = "natural", order = "asc" }]
-"perfectionist/sort-modules" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-modules" = "off"
 "perfectionist/sort-named-exports" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-named-imports" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-object-types" = ["error", { type = "natural", order = "asc" }]

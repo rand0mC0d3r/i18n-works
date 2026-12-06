@@ -64,37 +64,6 @@ interface ColumnLayout {
   pane: number;
 }
 
-export function renderComparison(
-  state: CompareState,
-  languages: Language[],
-  size: ScreenSize,
-  paint: Paint,
-  inspector: Inspector,
-): string {
-  const left = languages[state.left];
-  const right = languages[state.right];
-  const rows = comparisonRows(left.file, right.file);
-  const total = messageTotal(languages);
-  const layout = columnLayout(size.width, state.preview);
-  const rule = paint("rule", "─".repeat(size.width));
-  return [
-    listRow(
-      false,
-      columnPair(
-        [{ role: "left", text: `${left.locale} (${translatedCount(left)}/${total})` }],
-        [{ role: "right", text: `${right.locale} (${translatedCount(right)}/${total})` }],
-        layout.column,
-      ),
-      paint,
-    ) + paneCell(title("Details"), layout.pane, paint),
-    rule,
-    ...comparisonBody(rows, state, size, layout, paint, inspector),
-    rule,
-    screenLine(sourceLine(rows.at(state.row)), size.width, paint),
-    screenLine(hints(COMPARE_HINTS), size.width, paint),
-  ].join("\n");
-}
-
 /**
  * Widths of the translation columns and the details pane. The pane is 0 wide, and hidden, when it is switched off or
  * when the terminal is too narrow to fit both translation columns beside it.
@@ -110,6 +79,64 @@ function columnLayout(width: number, preview: boolean): ColumnLayout {
 /** Two cells side by side, each fitted to `column` and divided by the separator. */
 function columnPair(first: Segment[], second: Segment[], column: number): Segment[] {
   return [...fit(first, column), { role: "rule", text: SEPARATOR }, ...fit(second, column)];
+}
+
+/** The details-pane cell beside a row, or nothing when the pane is hidden. */
+function paneCell(line: Segment[], pane: number, paint: Paint): string {
+  return pane === 0 ? "" : paintSegments([{ role: "rule", text: SEPARATOR }, ...fit(line, pane)], paint);
+}
+
+/**
+ * The 1-based line that `offset` falls on, or `undefined` when the offset is not inside `text`. Stored locations are
+ * character offsets, so the line is found by counting the line breaks before the offset.
+ */
+function lineAt(text: string, offset: number): number | undefined {
+  if (!Number.isInteger(offset) || offset < 0 || offset > text.length) return undefined;
+  return text.slice(0, offset).split("\n").length;
+}
+
+/** The lines of the source around `line` (1-based), numbered, with the target line marked. */
+function previewLines(text: string | undefined, line: number | undefined, count: number): Segment[][] {
+  if (text === undefined) return [[{ role: "missing", text: "(source file cannot be read)" }]];
+  if (line === undefined) return [[{ role: "missing", text: "(the file is shorter than the recorded location)" }]];
+  const lines = text.split("\n");
+  const target = line - 1;
+  const { end, start } = windowAround(target, lines.length, count);
+  const gutter = String(end).length;
+  return lines.slice(start, end).map((content, offset): Segment[] => {
+    const current = start + offset === target;
+    return [
+      current ? { role: "focus", text: CURSOR } : { text: NO_CURSOR },
+      { role: "hint", text: String(start + offset + 1).padStart(gutter) },
+      { text: " " },
+      { role: current ? "focus" : undefined, text: content.replace(/\r$/u, "").replaceAll("\t", "  ") },
+    ];
+  });
+}
+
+/** The details pane for the selected row: its registry facts, then the source line its location points at. */
+function detailPane(row: ComparisonRow | undefined, inspector: Inspector, height: number): Segment[][] {
+  if (row === undefined) return [[{ role: "hint", text: "No message selected." }]];
+  const heading = title(row.id);
+  const entry = inspector.entry(row.id);
+  if (entry === undefined) return [heading, [{ role: "missing", text: "(not in the registry)" }]];
+
+  const { file, start } = parseLocation(entry.location);
+  const text = inspector.readSource(file);
+  const line = text === undefined ? undefined : lineAt(text, start);
+  const details: Segment[][] = [
+    heading,
+    labelled("component", plain(entry.component)),
+    labelled("status", plain(entry.status)),
+    labelled("first seen", plain(entry.firstSeen.slice(0, 10))),
+    labelled("last seen", plain(entry.lastSeen.slice(0, 10))),
+    ...(entry.hint === undefined ? [] : [labelled("hint", plain(entry.hint))]),
+    ...(entry.autoPlural === true ? [labelled("plural", plain("automatic"))] : []),
+    labelled("file", plain(path.relative(process.cwd(), file))),
+    labelled("line", line === undefined ? [{ role: "missing", text: "unknown" }] : plain(String(line))),
+  ];
+  const room = Math.max(0, height - details.length - 2);
+  return [...details, [], title("preview"), ...previewLines(text, line, room)].slice(0, height);
 }
 
 /** The translation rows in view, each with its details-pane cell, padded with blank rows to the height of the screen. */
@@ -140,64 +167,6 @@ function comparisonBody(
   );
 }
 
-/** The details pane for the selected row: its registry facts, then the source line its location points at. */
-function detailPane(row: ComparisonRow | undefined, inspector: Inspector, height: number): Segment[][] {
-  if (row === undefined) return [[{ role: "hint", text: "No message selected." }]];
-  const heading = title(row.id);
-  const entry = inspector.entry(row.id);
-  if (entry === undefined) return [heading, [{ role: "missing", text: "(not in the registry)" }]];
-
-  const { file, start } = parseLocation(entry.location);
-  const text = inspector.readSource(file);
-  const line = text === undefined ? undefined : lineAt(text, start);
-  const details: Segment[][] = [
-    heading,
-    labelled("component", plain(entry.component)),
-    labelled("status", plain(entry.status)),
-    labelled("first seen", plain(entry.firstSeen.slice(0, 10))),
-    labelled("last seen", plain(entry.lastSeen.slice(0, 10))),
-    ...(entry.hint === undefined ? [] : [labelled("hint", plain(entry.hint))]),
-    ...(entry.autoPlural === true ? [labelled("plural", plain("automatic"))] : []),
-    labelled("file", plain(path.relative(process.cwd(), file))),
-    labelled("line", line === undefined ? [{ role: "missing", text: "unknown" }] : plain(String(line))),
-  ];
-  const room = Math.max(0, height - details.length - 2);
-  return [...details, [], title("preview"), ...previewLines(text, line, room)].slice(0, height);
-}
-
-/**
- * The 1-based line that `offset` falls on, or `undefined` when the offset is not inside `text`. Stored locations are
- * character offsets, so the line is found by counting the line breaks before the offset.
- */
-function lineAt(text: string, offset: number): number | undefined {
-  if (!Number.isInteger(offset) || offset < 0 || offset > text.length) return undefined;
-  return text.slice(0, offset).split("\n").length;
-}
-
-/** The details-pane cell beside a row, or nothing when the pane is hidden. */
-function paneCell(line: Segment[], pane: number, paint: Paint): string {
-  return pane === 0 ? "" : paintSegments([{ role: "rule", text: SEPARATOR }, ...fit(line, pane)], paint);
-}
-
-/** The lines of the source around `line` (1-based), numbered, with the target line marked. */
-function previewLines(text: string | undefined, line: number | undefined, count: number): Segment[][] {
-  if (text === undefined) return [[{ role: "missing", text: "(source file cannot be read)" }]];
-  if (line === undefined) return [[{ role: "missing", text: "(the file is shorter than the recorded location)" }]];
-  const lines = text.split("\n");
-  const target = line - 1;
-  const { end, start } = windowAround(target, lines.length, count);
-  const gutter = String(end).length;
-  return lines.slice(start, end).map((content, offset): Segment[] => {
-    const current = start + offset === target;
-    return [
-      current ? { role: "focus", text: CURSOR } : { text: NO_CURSOR },
-      { role: "hint", text: String(start + offset + 1).padStart(gutter) },
-      { text: " " },
-      { role: current ? "focus" : undefined, text: content.replace(/\r$/u, "").replaceAll("\t", "  ") },
-    ];
-  });
-}
-
 /** The source text of the current row, with a missing source called out. */
 function sourceLine(row: ComparisonRow | undefined): Segment[] {
   if (row === undefined) return [];
@@ -205,4 +174,35 @@ function sourceLine(row: ComparisonRow | undefined): Segment[] {
     { role: "source", text: "source: " },
     row.source === undefined ? { role: "missing", text: "(not recorded)" } : { role: "source", text: row.source },
   ];
+}
+
+export function renderComparison(
+  state: CompareState,
+  languages: Language[],
+  size: ScreenSize,
+  paint: Paint,
+  inspector: Inspector,
+): string {
+  const left = languages[state.left];
+  const right = languages[state.right];
+  const rows = comparisonRows(left.file, right.file);
+  const total = messageTotal(languages);
+  const layout = columnLayout(size.width, state.preview);
+  const rule = paint("rule", "─".repeat(size.width));
+  return [
+    listRow(
+      false,
+      columnPair(
+        [{ role: "left", text: `${left.locale} (${translatedCount(left)}/${total})` }],
+        [{ role: "right", text: `${right.locale} (${translatedCount(right)}/${total})` }],
+        layout.column,
+      ),
+      paint,
+    ) + paneCell(title("Details"), layout.pane, paint),
+    rule,
+    ...comparisonBody(rows, state, size, layout, paint, inspector),
+    rule,
+    screenLine(sourceLine(rows.at(state.row)), size.width, paint),
+    screenLine(hints(COMPARE_HINTS), size.width, paint),
+  ].join("\n");
 }

@@ -13,6 +13,10 @@ const PROVIDER = `provider: { translate: async ({ messages }) => Object.fromEntr
 
 let root: string;
 
+function writeConfig(source: string): Promise<void> {
+  return writeFile(path.join(root, "vite-i18n.config.js"), source);
+}
+
 beforeEach(async () => {
   root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-translate-"));
   await mkdir(path.join(root, "src"), { recursive: true });
@@ -27,10 +31,6 @@ afterEach(async () => {
 async function readLocale(directory: string, locale: string): Promise<{ messages: Record<string, string> }> {
   const text = await readFile(path.join(root, directory, "locales", `${locale}.json`), "utf8");
   return JSON.parse(text) as { messages: Record<string, string> };
-}
-
-function writeConfig(source: string): Promise<void> {
-  return writeFile(path.join(root, "vite-i18n.config.js"), source);
 }
 
 describe("translate", () => {
@@ -80,6 +80,6 @@ describe("translate failures and edge cases", () => {
   it("rejects when the catalogue directory cannot be read", async () => {
     await mkdir(path.join(root, ".i18n-works"), { recursive: true });
     await writeFile(path.join(root, ".i18n-works", "locales"), "not a directory");
-    await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/iu);
+    await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/i);
   });
 });

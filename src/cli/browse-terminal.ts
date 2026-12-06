@@ -73,52 +73,6 @@ interface Session {
   state: BrowseState;
 }
 
-/**
- * Runs the interactive browser on the given streams and resolves when the user quits. Raw mode is enabled on a TTY
- * input and reset on exit. Each keypress redraws the screen, and so does a terminal resize. Colour follows
- * `colorEnabled` for the output and `env` (`process.env` by default). `inspector` supplies the details pane.
- *
- * When `prune` is given, x offers to prune the catalogue and y runs it. When `translate` is given, t translates every
- * missing message. Each returns the data to show afterwards, so the browser reloads its languages and notice. If one
- * throws, the notice or status line says why and the data stays as it was.
- */
-export function runBrowser(languages: Language[], sourceLocale: string, io: BrowserIo): Promise<void> {
-  const { input, output } = io;
-  const paint = createPaint(colorEnabled(output.isTTY, io.env ?? process.env));
-  return new Promise((resolve) => {
-    const session = createSession(languages, io);
-    const draw = (): void => drawScreen(session, output, sourceLocale, paint);
-    const finish = (): void => {
-      input.off("keypress", onKeypress);
-      output.off("resize", draw);
-      if (input.isTTY === true) input.setRawMode?.(false);
-      input.pause();
-      output.write(LEAVE_SCREEN);
-      resolve();
-    };
-    const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
-      if (key === undefined || session.busy || runAction(session, key, io, draw)) return;
-      const canPrune = io.prune !== undefined && hasPruneWork(session.data.notice);
-      const { data, state } = session;
-      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs);
-      if (next === null) {
-        finish();
-        return;
-      }
-      session.state = next;
-      draw();
-    };
-
-    emitKeypressEvents(input);
-    if (input.isTTY === true) input.setRawMode?.(true);
-    output.write(ENTER_SCREEN);
-    input.on("keypress", onKeypress);
-    output.on("resize", draw);
-    input.resume();
-    draw();
-  });
-}
-
 function createSession(languages: Language[], io: BrowserIo): Session {
   return {
     busy: false,
@@ -130,6 +84,17 @@ function createSession(languages: Language[], io: BrowserIo): Session {
       report: io.report,
     },
     state: { selected: 0, view: "languages" },
+  };
+}
+
+const usable = (value: number | undefined, fallback: number): number =>
+  value !== undefined && value > 0 ? value : fallback;
+
+/** The output's size, or 80×24 when it reports no size or a zero one (for example a pseudo-terminal before resizing). */
+function screenSize(output: TerminalOutput): ScreenSize {
+  return {
+    height: usable(output.rows, DEFAULT_SIZE.height),
+    width: usable(output.columns, DEFAULT_SIZE.width),
   };
 }
 
@@ -156,20 +121,6 @@ function drawScreen(session: Session, output: TerminalOutput, sourceLocale: stri
 function returnToLanguages(session: Session, selected: number): void {
   const last = Math.max(0, session.data.languages.length - 1);
   session.state = { selected: Math.min(selected, last), view: "languages" };
-}
-
-/** Starts the prune or translation that `key` asks for, if the current view offers one. Returns whether it did. */
-function runAction(session: Session, key: BrowseKey, io: BrowserIo, draw: () => void): boolean {
-  const { state } = session;
-  if (state.view === "prune" && key.name === "y" && io.prune !== undefined) {
-    void runPrune(session, state.selected, io.prune, draw);
-    return true;
-  }
-  if (state.view === "languages" && key.name === "t" && io.translate !== undefined) {
-    void runTranslate(session, state.selected, io.translate, draw);
-    return true;
-  }
-  return false;
 }
 
 async function runPrune(
@@ -211,13 +162,59 @@ async function runTranslate(
   draw();
 }
 
-const usable = (value: number | undefined, fallback: number): number =>
-  value !== undefined && value > 0 ? value : fallback;
+/** Starts the prune or translation that `key` asks for, if the current view offers one. Returns whether it did. */
+function runAction(session: Session, key: BrowseKey, io: BrowserIo, draw: () => void): boolean {
+  const { state } = session;
+  if (state.view === "prune" && key.name === "y" && io.prune !== undefined) {
+    void runPrune(session, state.selected, io.prune, draw);
+    return true;
+  }
+  if (state.view === "languages" && key.name === "t" && io.translate !== undefined) {
+    void runTranslate(session, state.selected, io.translate, draw);
+    return true;
+  }
+  return false;
+}
 
-/** The output's size, or 80×24 when it reports no size or a zero one (for example a pseudo-terminal before resizing). */
-function screenSize(output: TerminalOutput): ScreenSize {
-  return {
-    height: usable(output.rows, DEFAULT_SIZE.height),
-    width: usable(output.columns, DEFAULT_SIZE.width),
-  };
+/**
+ * Runs the interactive browser on the given streams and resolves when the user quits. Raw mode is enabled on a TTY
+ * input and reset on exit. Each keypress redraws the screen, and so does a terminal resize. Colour follows
+ * `colorEnabled` for the output and `env` (`process.env` by default). `inspector` supplies the details pane.
+ *
+ * When `prune` is given, x offers to prune the catalogue and y runs it. When `translate` is given, t translates every
+ * missing message. Each returns the data to show afterwards, so the browser reloads its languages and notice. If one
+ * throws, the notice or status line says why and the data stays as it was.
+ */
+export function runBrowser(languages: Language[], sourceLocale: string, io: BrowserIo): Promise<void> {
+  const { input, output } = io;
+  const paint = createPaint(colorEnabled(output.isTTY, io.env ?? process.env));
+  return new Promise((resolve) => {
+    const session = createSession(languages, io);
+    const draw = (): void => drawScreen(session, output, sourceLocale, paint);
+    const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
+      if (key === undefined || session.busy || runAction(session, key, io, draw)) return;
+      const canPrune = io.prune !== undefined && hasPruneWork(session.data.notice);
+      const { data, state } = session;
+      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs);
+      if (next === null) {
+        input.off("keypress", onKeypress);
+        output.off("resize", draw);
+        if (input.isTTY === true) input.setRawMode?.(false);
+        input.pause();
+        output.write(LEAVE_SCREEN);
+        resolve();
+        return;
+      }
+      session.state = next;
+      draw();
+    };
+
+    emitKeypressEvents(input);
+    if (input.isTTY === true) input.setRawMode?.(true);
+    output.write(ENTER_SCREEN);
+    input.on("keypress", onKeypress);
+    output.on("resize", draw);
+    input.resume();
+    draw();
+  });
 }

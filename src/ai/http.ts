@@ -15,6 +15,31 @@ export class ProviderError extends Error {
   }
 }
 
+/** Accepts both forms of Retry-After: delay in seconds, or an HTTP date. Capped at {@link MAX_RETRY_AFTER_MS}. */
+function parseRetryAfter(header: null | string, now = Date.now()): number | undefined {
+  if (header === null || header === "") return undefined;
+  const seconds = Number(header);
+  if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, MAX_RETRY_AFTER_MS);
+  const date = Date.parse(header);
+  if (Number.isNaN(date)) return undefined;
+  return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
+}
+
+/**
+ * Classifies a non-2xx response. The body is not included in the message: provider error payloads can echo credentials
+ * or source text into logs.
+ */
+async function httpError(response: Response): Promise<ProviderError> {
+  const retryable =
+    response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500;
+  await response.body?.cancel().catch(() => undefined);
+  return new ProviderError(
+    `Translation API failed (${response.status})`,
+    retryable,
+    parseRetryAfter(response.headers.get("retry-after")),
+  );
+}
+
 /**
  * POSTs a JSON body and returns the parsed JSON reply. The request is aborted after `timeoutMs`. Non-2xx replies throw
  * a {@link ProviderError}; network failures and timeouts surface as the fetch error itself.
@@ -33,29 +58,4 @@ export async function postJson(
   });
   if (!response.ok) throw await httpError(response);
   return response.json();
-}
-
-/**
- * Classifies a non-2xx response. The body is not included in the message: provider error payloads can echo credentials
- * or source text into logs.
- */
-async function httpError(response: Response): Promise<ProviderError> {
-  const retryable =
-    response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500;
-  await response.body?.cancel().catch(() => undefined);
-  return new ProviderError(
-    `Translation API failed (${response.status})`,
-    retryable,
-    parseRetryAfter(response.headers.get("retry-after")),
-  );
-}
-
-/** Accepts both forms of Retry-After: delay in seconds, or an HTTP date. Capped at {@link MAX_RETRY_AFTER_MS}. */
-function parseRetryAfter(header: null | string, now = Date.now()): number | undefined {
-  if (header === null || header === "") return undefined;
-  const seconds = Number(header);
-  if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, MAX_RETRY_AFTER_MS);
-  const date = Date.parse(header);
-  if (Number.isNaN(date)) return undefined;
-  return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
 }

@@ -59,6 +59,21 @@ const isFunction = (node: Node, parent: Node | undefined): boolean => {
 };
 
 /**
+ * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
+ * step back. `fallback` names calls outside any function.
+ */
+function componentName(ancestors: Node[], fallback: string): string {
+  let index = ancestors.length - 1;
+  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
+  if (index < 0) return fallback;
+  const fn = ancestors[index];
+  const parent = index > 0 ? ancestors[index - 1] : undefined;
+  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
+  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
+  return "<anonymous>";
+}
+
+/**
  * Finds `t("...")` calls in a module, where `t` is imported from the runtime module and the first argument is a string
  * literal containing letters. An optional second argument holds values for ICU placeholders, such as `t("{count}
  * files", { count })`; the source is then validated as ICU. `tt()` accepts an optional third string hint describing
@@ -111,19 +126,4 @@ export function extractMessages(code: string, filename: string, parsed?: ParsedS
     });
   }
   return found.toSorted((a, b) => a.start - b.start);
-}
-
-/**
- * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
- * step back. `fallback` names calls outside any function.
- */
-function componentName(ancestors: Node[], fallback: string): string {
-  let index = ancestors.length - 1;
-  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
-  if (index < 0) return fallback;
-  const fn = ancestors[index];
-  const parent = index > 0 ? ancestors[index - 1] : undefined;
-  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
-  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
-  return "<anonymous>";
 }

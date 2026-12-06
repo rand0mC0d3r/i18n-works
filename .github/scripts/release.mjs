@@ -16,7 +16,7 @@ const FIELD = "\x1f";
 const RECORD = "\x1e";
 const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/u;
 const RELEASE_SUBJECT = /^chore\(release\): /u;
-const CONVENTIONAL = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/iu;
+const CONVENTIONAL = /^(?<type>[A-Za-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/u;
 const BUMP_RANK = { major: 3, minor: 2, none: 0, patch: 1 };
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
@@ -31,6 +31,35 @@ function bumpFor(commit) {
   if (commit.type === "feat") return "patch";
   if (commit.type === "fix" || commit.type === "perf") return "patch";
   return "none";
+}
+
+function commitLink(sha) {
+  const repository = process.env.GITHUB_REPOSITORY;
+  const short = sha.slice(0, 7);
+  return repository ? `[${short}](https://github.com/${repository}/commit/${sha})` : short;
+}
+
+function commitsBetween(range) {
+  const output = git("log", `--format=%H${FIELD}%s${FIELD}%b${RECORD}`, range);
+  return output
+    .split(RECORD)
+    .map((record) => record.trim())
+    .filter(Boolean)
+    .map((record) => {
+      const [sha, subject, body = ""] = record.split(FIELD);
+      return { body, sha, subject };
+    });
+}
+
+function parseCommit({ body, sha, subject }) {
+  const match = CONVENTIONAL.exec(subject);
+  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/mu.test(body);
+  return {
+    breaking,
+    description: match ? match.groups.description : subject,
+    sha,
+    type: match ? match.groups.type.toLowerCase() : "other",
+  };
 }
 
 function changelogCommand(from, to) {
@@ -67,24 +96,6 @@ function changelogCommand(from, to) {
   console.log(lines.join("\n"));
 }
 
-function commitLink(sha) {
-  const repository = process.env.GITHUB_REPOSITORY;
-  const short = sha.slice(0, 7);
-  return repository ? `[${short}](https://github.com/${repository}/commit/${sha})` : short;
-}
-
-function commitsBetween(range) {
-  const output = git("log", `--format=%H${FIELD}%s${FIELD}%b${RECORD}`, range);
-  return output
-    .split(RECORD)
-    .map((record) => record.trim())
-    .filter(Boolean)
-    .map((record) => {
-      const [sha, subject, body = ""] = record.split(FIELD);
-      return { body, sha, subject };
-    });
-}
-
 function coverageCommand(file) {
   const { total } = JSON.parse(readFileSync(file, "utf8"));
   const metrics = [
@@ -109,6 +120,12 @@ function coverageCommand(file) {
 
   console.log(lines.join("\n"));
 }
+
+const table = (headers, rows) => [
+  `| ${headers.join(" | ")} |`,
+  `|${headers.map(() => "---").join("|")}|`,
+  ...rows.map((row) => `| ${row.join(" | ")} |`),
+];
 
 function dependencySection(heading, dependencies) {
   const entries = Object.entries(dependencies ?? {});
@@ -173,11 +190,23 @@ function nextVersionCommand() {
   console.log(`tag=${version ? `v${version}` : ""}`);
 }
 
-const table = (headers, rows) => [
-  `| ${headers.join(" | ")} |`,
-  `|${headers.map(() => "---").join("|")}|`,
-  ...rows.map((row) => `| ${row.join(" | ")} |`),
-];
+function tally(files, keyOf) {
+  const totals = new Map();
+  for (const file of files) {
+    const key = keyOf(file.path);
+    const entry = totals.get(key) ?? { bytes: 0, files: 0 };
+    entry.files += 1;
+    entry.bytes += file.size;
+    totals.set(key, entry);
+  }
+  return [...totals.entries()].toSorted((a, b) => b[1].bytes - a[1].bytes);
+}
+
+function typeOf(path) {
+  if (path.endsWith(".d.ts")) return "Declarations (.d.ts)";
+  if (path.endsWith(".js")) return "JavaScript (.js)";
+  return "Other";
+}
 
 function packageCommand(packFile, packageFile) {
   const [pack] = JSON.parse(readFileSync(packFile, "utf8"));
@@ -217,35 +246,6 @@ function packageCommand(packFile, packageFile) {
   ];
 
   console.log(lines.join("\n"));
-}
-
-function parseCommit({ body, sha, subject }) {
-  const match = CONVENTIONAL.exec(subject);
-  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/mu.test(body);
-  return {
-    breaking,
-    description: match ? match.groups.description : subject,
-    sha,
-    type: match ? match.groups.type.toLowerCase() : "other",
-  };
-}
-
-function tally(files, keyOf) {
-  const totals = new Map();
-  for (const file of files) {
-    const key = keyOf(file.path);
-    const entry = totals.get(key) ?? { bytes: 0, files: 0 };
-    entry.files += 1;
-    entry.bytes += file.size;
-    totals.set(key, entry);
-  }
-  return [...totals.entries()].toSorted((a, b) => b[1].bytes - a[1].bytes);
-}
-
-function typeOf(path) {
-  if (path.endsWith(".d.ts")) return "Declarations (.d.ts)";
-  if (path.endsWith(".js")) return "JavaScript (.js)";
-  return "Other";
 }
 
 /* eslint-disable bun/no-side-effects-on-import -- script entry point: the switch dispatches the requested command */
