@@ -84,6 +84,7 @@ describe("formatAutoPluralMessage English wording", () => {
     expect(formatAutoPluralMessage("There is {count} file", "en", { count: 1 })).toBe("There is 1 file");
     expect(formatAutoPluralMessage("There is {count} file", "en", { count: 2 })).toBe("There are 2 files");
     expect(formatAutoPluralMessage("There is {count} file", "en", { count: 0 })).toBe("There are no files");
+    expect(formatAutoPluralMessage("There ſis {count} file", "en", { count: 2 })).toBe("There ſis 2 files");
     expect(formatAutoPluralMessage("there is {count} file", "en", { count: 2 })).toBe("there are 2 files");
     expect(formatAutoPluralMessage("THERE IS {count} file", "en", { count: 2 })).toBe("THERE ARE 2 files");
   });

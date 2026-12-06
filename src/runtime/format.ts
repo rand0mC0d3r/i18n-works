@@ -67,7 +67,8 @@ function conjugateEnglishPrefix(prefix: string, singular: boolean): string {
   const replacements = singular
     ? { are: "is", do: "does", have: "has", were: "was" }
     : { does: "do", has: "have", is: "are", was: "were" };
-  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/gi, (verb) => {
+  // Lookarounds treat ſ and the Kelvin sign as word characters, as the `u` flag did, without case-folding them to ASCII.
+  return prefix.replaceAll(/(?<![\w\u017F\u212A])(are|is|have|has|were|was|do|does)(?![\w\u017F\u212A])/gi, (verb) => {
     const lower = verb.toLowerCase();
     const replacement = replacements[lower as keyof typeof replacements];
     if (replacement === undefined) return verb;
