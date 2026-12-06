@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { Semaphore } from "../src/core/concurrency.js";
 
 describe("Semaphore", () => {

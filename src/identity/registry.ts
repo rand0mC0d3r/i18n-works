@@ -193,7 +193,7 @@ export function reconcile(registry: Registry, messages: ExtractedMessage[]): Rec
     const orphaned = group.filter((x) => x.status === "orphaned");
     // For repeated identical occurrences, preserve IDs by stable source ordering.
     // This survives line shifts and most edits, but deliberately cannot promise identity
-    // when indistinguishable duplicates are reordered or independently moved.
+    // When indistinguishable duplicates are reordered or independently moved.
     sortByKey(current, (message) => orderKey(message.file, message.start));
     sortByKey(active, (entry) => locationKey(entry.location));
     sortByKey(orphaned, (entry) => locationKey(entry.location));

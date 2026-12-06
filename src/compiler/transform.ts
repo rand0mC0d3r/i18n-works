@@ -1,6 +1,7 @@
 import { extname } from "node:path";
 
-import { MagicString, type SourceMap } from "magic-string";
+import { MagicString } from "magic-string";
+import type { SourceMap } from "magic-string";
 
 import type { Catalog, ResolvedMessage } from "../types.js";
 import { ASTRO_IMPORT_OFFSET } from "./astro.js";

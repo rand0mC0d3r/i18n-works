@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Usage:
-//   node .github/scripts/release.ts next-version
+//   Node .github/scripts/release.ts next-version
 //     Prints key=value lines (previous_tag, bump, version, tag) for $GITHUB_OUTPUT.
-//   node .github/scripts/release.ts changelog <from-ref> <to-ref>
+//   Node .github/scripts/release.ts changelog <from-ref> <to-ref>
 //     Prints Markdown release notes for the commits in <from-ref>..<to-ref>.
-//   node .github/scripts/release.ts coverage <coverage-summary.json>
+//   Node .github/scripts/release.ts coverage <coverage-summary.json>
 //     Prints a Markdown coverage table from a Vitest json-summary report.
-//   node .github/scripts/release.ts package <npm-pack-report.json> <package.json>
+//   Node .github/scripts/release.ts package <npm-pack-report.json> <package.json>
 //     Prints Markdown package size, distribution, and dependency tables.
 
 import { execFileSync } from "node:child_process";

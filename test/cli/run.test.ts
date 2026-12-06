@@ -2,8 +2,6 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import { runCli } from "../../src/cli/run.js";
 import type { Registry, RegistryEntry } from "../../src/types.js";
 
@@ -69,13 +67,13 @@ describe("help and unknown commands", () => {
   it.each([[["help"]], [["--help"]], [["-h"]], [["prune", "--help"]], [["browse", "-h"]]])(
     "prints usage and exits 0 for %j",
     async (argv) => {
-      expect(await runCli(argv)).toBe(0);
+      await expect(runCli(argv)).resolves.toBe(0);
       expect(printed(vi.mocked(console.log))).toContain("Usage: vite-i18n [command] [options]");
     },
   );
 
   it("prints an error and usage and exits 1 for an unknown command", async () => {
-    expect(await runCli(["bogus"])).toBe(1);
+    await expect(runCli(["bogus"])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith('i18n-works: unknown command "bogus"');
     expect(printed(vi.mocked(console.error))).toContain("Usage: vite-i18n");
   });
@@ -83,7 +81,7 @@ describe("help and unknown commands", () => {
 
 describe("prune", () => {
   it("reports that there is nothing to prune when no registry exists", async () => {
-    expect(await runCli(["prune", "--root", root])).toBe(0);
+    await expect(runCli(["prune", "--root", root])).resolves.toBe(0);
     expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to prune/u);
   });
 
@@ -99,7 +97,7 @@ describe("prune", () => {
       JSON.stringify({ messages: { gone: "C", keep: "A" }, sources: {} }),
     );
 
-    expect(await runCli(["prune", "--root", root])).toBe(0);
+    await expect(runCli(["prune", "--root", root])).resolves.toBe(0);
 
     const output = printed(vi.mocked(console.log));
     expect(output).toContain("i18n-works: removed 1 registry entries orphaned for more than 43200 minutes.");
@@ -121,7 +119,7 @@ describe("prune diagnostics", () => {
     await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: { gone: "C" }, sources: {} }));
     await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    expect(await runCli(["prune", "--root", root, "--debug"])).toBe(0);
+    await expect(runCli(["prune", "--root", root, "--debug"])).resolves.toBe(0);
 
     const lines = vi
       .mocked(console.log)
@@ -138,7 +136,7 @@ describe("prune diagnostics", () => {
   });
 
   it("rejects a retention that is not a number of minutes", async () => {
-    expect(await runCli(["prune", "--root", root, "--retention-minutes", "soon"])).toBe(1);
+    await expect(runCli(["prune", "--root", root, "--retention-minutes", "soon"])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith(
       "i18n-works: --retention-minutes must be a number of minutes, 0 or more",
     );
@@ -148,7 +146,7 @@ describe("prune diagnostics", () => {
     await rm(path.join(root, "vite-i18n.config.js"));
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
 
-    expect(await runCli(["prune", "--root", root])).toBe(1);
+    await expect(runCli(["prune", "--root", root])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("vite-i18n.config.js was not found"));
   });
 });
@@ -160,14 +158,14 @@ describe("browse", () => {
     restoreTTY();
     restoreTTY = setTTY(true);
 
-    expect(await runCli([])).toBe(0);
-    expect(await runCli(["--source-locale", "de"])).toBe(0);
+    await expect(runCli([])).resolves.toBe(0);
+    await expect(runCli(["--source-locale", "de"])).resolves.toBe(0);
     expect(browser.run).toHaveBeenCalledTimes(2);
     expect(browser.run).toHaveBeenLastCalledWith([expect.objectContaining({ locale: "de" })], "de", expect.anything());
   });
 
   it("rejects an unknown option given without a command", async () => {
-    expect(await runCli(["--bogus", "--root", root])).toBe(1);
+    await expect(runCli(["--bogus", "--root", root])).resolves.toBe(1);
     expect(printed(vi.mocked(console.error))).toContain("--bogus");
     expect(browser.run).not.toHaveBeenCalled();
   });
@@ -181,7 +179,7 @@ describe("browse --list output", () => {
       JSON.stringify({ messages: { a: "Hello" }, sources: { a: "Hello" } }),
     );
 
-    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--list"])).resolves.toBe(0);
     expect(printed(vi.mocked(console.log))).toMatch(/de\s+0\/1 translated\n.*en\s+1\/1 translated \(source\)/u);
     expect(browser.run).not.toHaveBeenCalled();
   });
@@ -193,7 +191,7 @@ describe("browse --list output", () => {
     );
     await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--list"])).resolves.toBe(0);
     const output = printed(vi.mocked(console.log));
     expect(output).toContain("Registry: 1 entries (1 active, 0 orphaned)");
     expect(output).toContain("de  0/1 translated (0.0%) · 1 missing · 0 outdated · 0 orphaned");
@@ -207,7 +205,7 @@ describe("browse --list output", () => {
     );
     await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--list", "--json"])).resolves.toBe(0);
     const report = JSON.parse(printed(vi.mocked(console.log))) as {
       locales: { locale: string; missing: string[] }[];
       registry: { total: number };
@@ -221,24 +219,24 @@ describe("browse --list errors and empty catalogue", () => {
   it("reports that there is nothing to report with --list --json when no registry exists", async () => {
     await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--list", "--json"])).resolves.toBe(0);
     expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to report/u);
   });
 
   it("rejects an unknown option given with --list", async () => {
-    expect(await runCli(["browse", "--list", "--bogus"])).toBe(1);
+    await expect(runCli(["browse", "--list", "--bogus"])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("Unknown option '--bogus'"));
   });
 
   it("rejects an option that is missing its value", async () => {
-    expect(await runCli(["browse", "--list", "--directory"])).toBe(1);
+    await expect(runCli(["browse", "--list", "--directory"])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith(
       expect.stringContaining("Option '--directory <value>' argument missing"),
     );
   });
 
   it("says there is nothing to list when the catalogue directory is empty", async () => {
-    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--list"])).resolves.toBe(0);
     expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
   });
 });
@@ -247,7 +245,7 @@ describe("browse interactive view", () => {
   it("refuses to open the interactive view without a terminal", async () => {
     await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    expect(await runCli(["browse", "--root", root])).toBe(1);
+    await expect(runCli(["browse", "--root", root])).resolves.toBe(1);
     expect(printed(vi.mocked(console.error))).toContain("interactive terminal");
     expect(browser.run).not.toHaveBeenCalled();
   });
@@ -257,7 +255,7 @@ describe("browse interactive view", () => {
     restoreTTY();
     restoreTTY = setTTY(true);
 
-    expect(await runCli(["browse", "--root", root, "--source-locale", "de"])).toBe(0);
+    await expect(runCli(["browse", "--root", root, "--source-locale", "de"])).resolves.toBe(0);
     expect(browser.run).toHaveBeenCalledWith([expect.objectContaining({ locale: "de" })], "de", expect.anything());
   });
 
@@ -265,7 +263,7 @@ describe("browse interactive view", () => {
     restoreTTY();
     restoreTTY = setTTY(true);
 
-    expect(await runCli(["browse", "--root", root])).toBe(0);
+    await expect(runCli(["browse", "--root", root])).resolves.toBe(0);
     expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
     expect(browser.run).not.toHaveBeenCalled();
   });

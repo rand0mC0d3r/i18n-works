@@ -1,6 +1,7 @@
 import { pluginError } from "../messages.js";
 import type { ProviderConfig, TranslationProvider } from "../types.js";
-import { FallbackProvider, type NamedProvider } from "./fallback.js";
+import { FallbackProvider } from "./fallback.js";
+import type { NamedProvider } from "./fallback.js";
 
 /** Type guard: true when the value is an object exposing a `translate` method. */
 const isProvider = (value: unknown): value is TranslationProvider =>

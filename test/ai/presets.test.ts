@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { AnthropicProvider } from "../../src/ai/anthropic.js";
 import { GeminiProvider } from "../../src/ai/gemini.js";

@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { loadPeer } from "../../src/compiler/peer.js";
 
 describe("loadPeer", () => {

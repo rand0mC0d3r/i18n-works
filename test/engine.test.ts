@@ -1,5 +1,3 @@
-import { describe, expect, it, vi } from "vitest";
-
 import { buildCatalogs } from "../src/core/engine.js";
 import { PartialTranslationError } from "../src/errors.js";
 import { reconcile } from "../src/identity/registry.js";

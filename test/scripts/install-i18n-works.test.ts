@@ -5,8 +5,6 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-
 const SCRIPT = fileURLToPath(new URL("../../scripts/install-i18n-works.mjs", import.meta.url));
 
 function runInstaller(dir: string, ...args: string[]): { output: string; status: null | number } {
@@ -32,8 +30,8 @@ describe("install-i18n-works config files", () => {
     const { status } = runInstaller(dir, "--skip-install");
 
     expect(status).toBe(0);
-    expect(await readFile(path.join(dir, ".gitignore"), "utf8")).toBe("node_modules\n.env.local\n");
-    expect(await readFile(path.join(dir, ".env.local"), "utf8")).toContain("OPENAI_API_KEY=");
+    await expect(readFile(path.join(dir, ".gitignore"), "utf8")).resolves.toBe("node_modules\n.env.local\n");
+    await expect(readFile(path.join(dir, ".env.local"), "utf8")).resolves.toContain("OPENAI_API_KEY=");
   });
 
   it("keeps an existing .env.local and does not touch .gitignore when .env files are already ignored", async () => {
@@ -43,8 +41,8 @@ describe("install-i18n-works config files", () => {
 
     runInstaller(dir, "--skip-install");
 
-    expect(await readFile(path.join(dir, ".gitignore"), "utf8")).toBe(".env*\n");
-    expect(await readFile(path.join(dir, ".env.local"), "utf8")).toBe("OPENAI_API_KEY=keep-me\n");
+    await expect(readFile(path.join(dir, ".gitignore"), "utf8")).resolves.toBe(".env*\n");
+    await expect(readFile(path.join(dir, ".env.local"), "utf8")).resolves.toBe("OPENAI_API_KEY=keep-me\n");
   });
 });
 

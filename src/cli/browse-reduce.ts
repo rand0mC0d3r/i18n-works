@@ -1,5 +1,7 @@
-import { costLines, type CostSummary, NO_COSTS } from "./browse-costs.js";
-import { comparisonRows, type Language } from "./browse-data.js";
+import { costLines, NO_COSTS } from "./browse-costs.js";
+import type { CostSummary } from "./browse-costs.js";
+import { comparisonRows } from "./browse-data.js";
+import type { Language } from "./browse-data.js";
 import { clamp } from "./browse-layout.js";
 
 /** A keypress from `node:readline`'s `keypress` event. Only the fields the browser reads are declared. */

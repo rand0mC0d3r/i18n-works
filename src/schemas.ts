@@ -1,16 +1,5 @@
-import {
-  array,
-  boolean,
-  literal,
-  narrow,
-  number,
-  object,
-  optional,
-  record,
-  type Schema,
-  string,
-  union,
-} from "./validator.js";
+import { array, boolean, literal, narrow, number, object, optional, record, string, union } from "./validator.js";
+import type { Schema } from "./validator.js";
 
 // Node-side validation only. Nothing here may be imported by the runtime module, which is embedded via toString().
 

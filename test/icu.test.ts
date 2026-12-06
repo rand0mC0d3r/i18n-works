@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { argumentNames, keepsArguments } from "../src/icu.js";
 
 describe("argumentNames", () => {

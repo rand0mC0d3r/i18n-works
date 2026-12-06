@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { extractMessages } from "../src/compiler/extract.js";
 import { transformSource } from "../src/compiler/transform.js";
 import type { ResolvedMessage } from "../src/types.js";

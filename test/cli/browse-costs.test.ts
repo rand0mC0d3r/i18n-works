@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { NO_COSTS, summarizeCosts } from "../../src/cli/browse-costs.js";
 import type { CallCost } from "../../src/types.js";
 

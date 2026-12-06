@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { createI18nWorksPlugin } from "../src/plugin.js";
 
 // Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.

@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { createLocaleLoader, resolveLocale } from "../src/runtime/index.js";
 import { createRuntimeModule } from "../src/virtual/runtime.js";
 
@@ -19,8 +17,8 @@ describe("runtime loader", () => {
       de: () => Promise.resolve({ b: "B" }),
       en: () => Promise.resolve({ default: { a: "A" } }),
     });
-    expect(await load("de")).toStrictEqual({ b: "B" });
-    expect(await load("fr")).toStrictEqual({ a: "A" });
+    await expect(load("de")).resolves.toStrictEqual({ b: "B" });
+    await expect(load("fr")).resolves.toStrictEqual({ a: "A" });
   });
 
   it("resolves preferred languages to supported locales", () => {

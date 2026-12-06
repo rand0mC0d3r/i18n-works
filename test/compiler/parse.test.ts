@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { parseSource } from "../../src/compiler/parse.js";
 
 describe("parseSource", () => {

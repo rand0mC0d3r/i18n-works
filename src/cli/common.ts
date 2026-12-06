@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
-import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
+import { parseArgs } from "node:util";
+import type { ParseArgsOptionsConfig } from "node:util";
 
 /** The catalogue directory the plugin writes to, relative to the Vite root. */
 export const DEFAULT_CATALOG_DIRECTORY = ".i18n-works";

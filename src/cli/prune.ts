@@ -4,17 +4,12 @@ import path from "node:path";
 
 import { loadI18nConfig } from "../config-file.js";
 import { DEFAULT_ORPHAN_RETENTION_MINUTES, pruneOrphans } from "../identity/registry.js";
-import {
-  loadRegistry,
-  type LocaleFile,
-  pruneLocaleFile,
-  readLocaleFile,
-  saveRegistry,
-  writeLocaleFile,
-} from "../io/store.js";
+import { loadRegistry, pruneLocaleFile, readLocaleFile, saveRegistry, writeLocaleFile } from "../io/store.js";
+import type { LocaleFile } from "../io/store.js";
 import { validateOptions } from "../options.js";
 import type { Registry, RegistryEntry } from "../types.js";
-import { type CatalogOptions, consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import type { CatalogOptions } from "./common.js";
 
 export interface PruneOptions extends CatalogOptions {
   /** Orphans last seen longer ago than this many minutes are removed. Defaults to 30 days. */

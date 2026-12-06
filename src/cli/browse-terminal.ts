@@ -2,21 +2,12 @@ import { emitKeypressEvents } from "node:readline";
 import type { Readable, Writable } from "node:stream";
 
 import type { StatsReport } from "../core/stats.js";
-import { type CostSummary, NO_COSTS } from "./browse-costs.js";
-import {
-  type BrowseKey,
-  type BrowseState,
-  hasPruneWork,
-  type Inspector,
-  type Language,
-  NO_INSPECTOR,
-  type PruneNotice,
-  reduceKey,
-  renderScreen,
-  type ScreenSize,
-  unavailableNotice,
-} from "./browse-model.js";
-import { colorEnabled, createPaint, type Paint } from "./browse-style.js";
+import { NO_COSTS } from "./browse-costs.js";
+import type { CostSummary } from "./browse-costs.js";
+import { hasPruneWork, NO_INSPECTOR, reduceKey, renderScreen, unavailableNotice } from "./browse-model.js";
+import type { BrowseKey, BrowseState, Inspector, Language, PruneNotice, ScreenSize } from "./browse-model.js";
+import { colorEnabled, createPaint } from "./browse-style.js";
+import type { Paint } from "./browse-style.js";
 
 /** Switches to the alternate screen and hides the cursor, so the terminal is restored on exit. */
 const ENTER_SCREEN = "\u001B[?1049h\u001B[?25l";

@@ -1,4 +1,5 @@
-import { type ESTree, parseSync } from "rolldown/utils";
+import { parseSync } from "rolldown/utils";
+import type { ESTree } from "rolldown/utils";
 
 export type Node = ESTree.Node;
 /** A parsed file, ready for AST traversal. */

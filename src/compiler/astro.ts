@@ -3,7 +3,8 @@ import { basename, extname } from "node:path";
 import type * as AstroCompiler from "@astrojs/compiler/sync";
 import type { DiagnosticSeverity } from "@astrojs/compiler/types";
 
-import { parseScript, type SourceRegion } from "./ast.js";
+import { parseScript } from "./ast.js";
+import type { SourceRegion } from "./ast.js";
 import { loadPeer } from "./peer.js";
 
 /** The subset of Astro's AST that extraction reads. Each field is only present on the node kinds that use it. */
@@ -90,7 +91,7 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
     const text = code.slice(start, end);
     if (text.trim() === "") return;
     // Brackets accept a comment-only expression, which parentheses reject. A line break before `]` keeps a trailing line
-    // comment from swallowing it. Both are one character, so the offset is the same.
+    // Comment from swallowing it. Both are one character, so the offset is the same.
     regions.push({ component, offset: start - 1, root: parseScript(`[${text}\n]`, filename) });
   };
 

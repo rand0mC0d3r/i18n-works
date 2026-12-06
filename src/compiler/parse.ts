@@ -1,6 +1,7 @@
 import { extname } from "node:path";
 
-import { type ParsedSource, parseScript } from "./ast.js";
+import { parseScript } from "./ast.js";
+import type { ParsedSource } from "./ast.js";
 import { parseAstro } from "./astro.js";
 import { parseSvelte } from "./svelte.js";
 

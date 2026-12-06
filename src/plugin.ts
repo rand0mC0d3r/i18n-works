@@ -124,6 +124,16 @@ function scheduleRetranslate(session: PluginSession): void {
   session.watchTimer = setTimeout(() => void retranslate(session), WATCH_DEBOUNCE_MS);
 }
 
+async function restartForConfigChange(session: PluginSession, devServer: ViteDevServer, file: string): Promise<void> {
+  if (path.resolve(file) !== session.configPath) return;
+  try {
+    await devServer.restart();
+  } catch (error: unknown) {
+    const reason = error instanceof Error ? error.message : String(error);
+    session.config.logger.error(pluginMessage(`could not restart after ${CONFIG_FILE_NAME} changed: ${reason}`));
+  }
+}
+
 function configureDevServer(session: PluginSession, devServer: ViteDevServer): void {
   session.server = devServer;
   // Adding or removing a file cannot go through handleHotUpdate, so re-index here.
@@ -134,13 +144,7 @@ function configureDevServer(session: PluginSession, devServer: ViteDevServer): v
     if (session.syncer.state.fileMessages.has(file)) scheduleRetranslate(session);
   });
   // Options are read when the server starts, so saving the options file restarts the server to pick them up.
-  devServer.watcher.on("change", (file) => {
-    if (path.resolve(file) !== session.configPath) return;
-    devServer.restart().catch((error: unknown) => {
-      const reason = error instanceof Error ? error.message : String(error);
-      session.config.logger.error(pluginMessage(`could not restart after ${CONFIG_FILE_NAME} changed: ${reason}`));
-    });
-  });
+  devServer.watcher.on("change", (file) => void restartForConfigChange(session, devServer, file));
 }
 
 async function hotUpdate(session: PluginSession, file: string): Promise<[] | undefined> {

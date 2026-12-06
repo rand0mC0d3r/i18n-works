@@ -1,6 +1,7 @@
 import type { Catalog, ExtractedMessage, Registry, ResolvedMessage } from "../types.js";
 import { StampCache } from "./stamp-cache.js";
-import { loadRegistry, type LocaleFile, readLocaleFile, saveRegistry, writeLocaleFile } from "./store.js";
+import { loadRegistry, readLocaleFile, saveRegistry, writeLocaleFile } from "./store.js";
+import type { LocaleFile } from "./store.js";
 
 /** Last extraction of one source file. The hash lets an unchanged file skip re-extraction. */
 export interface ExtractionCacheEntry {

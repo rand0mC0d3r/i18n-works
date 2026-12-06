@@ -1,14 +1,6 @@
 import type { CallCost } from "../types.js";
-import {
-  hints,
-  labelled,
-  plain,
-  screenLine,
-  type ScreenSize,
-  type Segment,
-  title,
-  windowAround,
-} from "./browse-layout.js";
+import { hints, labelled, plain, screenLine, title, windowAround } from "./browse-layout.js";
+import type { ScreenSize, Segment } from "./browse-layout.js";
 import type { Paint } from "./browse-style.js";
 
 export interface CostSummary {

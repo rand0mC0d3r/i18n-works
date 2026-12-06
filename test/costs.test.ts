@@ -1,5 +1,3 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { estimateCost, logUnreportedUsage, logUsage } from "../src/costs.js";
 import type { UsageReport } from "../src/types.js";
 
@@ -14,7 +12,7 @@ const report = (overrides: Partial<UsageReport> = {}): UsageReport => ({
 
 describe("estimateCost", () => {
   it("prices input and output tokens per million from the built-in table", () => {
-    // gpt-4.1-mini: $0.40 per million input tokens and $1.60 per million output tokens.
+    // Gpt-4.1-mini: $0.40 per million input tokens and $1.60 per million output tokens.
     expect(estimateCost(report())).toBeCloseTo(0.4 + 0.8, 10);
   });
 

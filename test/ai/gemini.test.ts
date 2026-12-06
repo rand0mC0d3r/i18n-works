@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { GeminiProvider } from "../../src/ai/gemini.js";
 import type { PartialTranslationError } from "../../src/errors.js";
@@ -88,14 +88,14 @@ describe("GeminiProvider", () => {
 describe("GeminiProvider response handling", () => {
   it("strips a Markdown code fence around the JSON", async () => {
     fetchMock.mockResolvedValue(generateResponse('```json\n{"a":"Speichern"}\n```'));
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("retries a 429 and then succeeds", async () => {
     fetchMock
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
       .mockResolvedValueOnce(generateResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -118,7 +118,7 @@ describe("GeminiProvider response handling", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a candidate without content as an empty reply", async () => {
@@ -136,12 +136,12 @@ describe("GeminiProvider batching and partial failures", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("drops IDs that were not requested and empty translations", async () => {
     fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern", b: "  ", extra: "x" })));
-    expect(await provider().translate(input([request("a"), request("b")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a"), request("b")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("fails the batch when the reply is not JSON", async () => {

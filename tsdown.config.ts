@@ -1,4 +1,5 @@
-import { visualizer, type VisualizerPlugin } from "rollup-plugin-visualizer";
+import { visualizer } from "rollup-plugin-visualizer";
+import type { VisualizerPlugin } from "rollup-plugin-visualizer";
 import { defineConfig } from "tsdown";
 
 function analyzerPlugins(): VisualizerPlugin[] {

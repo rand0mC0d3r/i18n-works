@@ -2,7 +2,8 @@ import { logUnreportedUsage, logUsage } from "../costs.js";
 import { debugLog } from "../debug.js";
 import { isPartialTranslationError } from "../errors.js";
 import { keepsArguments } from "../icu.js";
-import { type LocaleFile, pruneLocaleFile } from "../io/store.js";
+import { pruneLocaleFile } from "../io/store.js";
+import type { LocaleFile } from "../io/store.js";
 import type { Catalog, TranslationProvider, TranslationRequest, UsageReport } from "../types.js";
 
 /** Result of {@link translateLocale}: the updated locale file plus counts for reporting. */
@@ -69,7 +70,7 @@ function acceptTranslations(missing: TranslationRequest[], translated: Catalog, 
       if (!valid) continue;
     }
     // A translation that drops or renames an argument would format wrongly, so it is requested again instead. An
-    // auto-plural template may add `count` (for example to express "Nobody" at zero) even when its source omits it.
+    // Auto-plural template may add `count` (for example to express "Nobody" at zero) even when its source omits it.
     const allowed = request.autoPlural === true ? ["count"] : [];
     if (typeof text !== "string" || !text.trim() || !keepsArguments(request.source, text, allowed)) continue;
     messages[request.id] = text;

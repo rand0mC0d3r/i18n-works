@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { locales } from "../src/locales.js";
 
 describe("locale groups", () => {

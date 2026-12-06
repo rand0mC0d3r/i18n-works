@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { AnthropicProvider } from "../../src/ai/anthropic.js";
 import type { PartialTranslationError } from "../../src/errors.js";
@@ -109,7 +109,7 @@ describe("AnthropicProvider response parsing", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a text block without text as empty", async () => {
@@ -120,12 +120,12 @@ describe("AnthropicProvider response parsing", () => {
         }),
       ),
     );
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("accepts JSON wrapped in a Markdown code fence", async () => {
     fetchMock.mockResolvedValue(messageResponse('```json\n{"a": "Speichern"}\n```'));
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 });
 
@@ -134,7 +134,7 @@ describe("AnthropicProvider errors and batching", () => {
     fetchMock
       .mockResolvedValueOnce(new Response("overloaded", { status: 529 }))
       .mockResolvedValueOnce(messageResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 

@@ -1,5 +1,3 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { OpenAICompatibleProvider } from "../src/index.js";
 
 describe("OpenAICompatibleProvider", () => {

@@ -3,8 +3,6 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-
 import { planPrune, prune } from "../../src/cli/prune.js";
 import type { Registry, RegistryEntry } from "../../src/types.js";
 
@@ -85,7 +83,7 @@ describe("prune removals", () => {
     };
     expect(locale.messages).toStrictEqual({ keep: "A" });
     expect(locale.sources).toStrictEqual({ keep: "A-src" });
-    expect(await readFile(path.join(outDir, "locales", "notes.txt"), "utf8")).toBe("ignored");
+    await expect(readFile(path.join(outDir, "locales", "notes.txt"), "utf8")).resolves.toBe("ignored");
   });
 });
 
@@ -108,8 +106,8 @@ describe("prune planning", () => {
     expect(
       plan.catalogs.map(({ file, pruned, removed }) => ({ file, messages: pruned.messages, removed })),
     ).toStrictEqual([{ file: path.join(outDir, "locales", "de.json"), messages: { keep: "A" }, removed: ["gone"] }]);
-    expect(await readFile(path.join(outDir, "registry.json"), "utf8")).toBe(registryBefore);
-    expect(await readFile(path.join(outDir, "locales", "de.json"), "utf8")).toBe(localeBefore);
+    await expect(readFile(path.join(outDir, "registry.json"), "utf8")).resolves.toBe(registryBefore);
+    await expect(readFile(path.join(outDir, "locales", "de.json"), "utf8")).resolves.toBe(localeBefore);
     expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBeTruthy();
   });
 
@@ -136,8 +134,8 @@ describe("prune retention and directories", () => {
 
     expect(result.removedEntries).toStrictEqual([]);
     expect(result.catalogs).toStrictEqual([]);
-    expect(await readFile(path.join(outDir, "registry.json"), "utf8")).toBe(registryBefore);
-    expect(await readFile(path.join(outDir, "locales", "de.json"), "utf8")).toBe(localeBefore);
+    await expect(readFile(path.join(outDir, "registry.json"), "utf8")).resolves.toBe(registryBefore);
+    await expect(readFile(path.join(outDir, "locales", "de.json"), "utf8")).resolves.toBe(localeBefore);
   });
 
   it("honours directory and retentionMinutes", async () => {

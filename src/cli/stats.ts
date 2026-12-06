@@ -1,9 +1,12 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { computeStats, type StatsReport } from "../core/stats.js";
-import { loadRegistry, type LocaleFile, readLocaleFile } from "../io/store.js";
-import { type CatalogOptions, consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import { computeStats } from "../core/stats.js";
+import type { StatsReport } from "../core/stats.js";
+import { loadRegistry, readLocaleFile } from "../io/store.js";
+import type { LocaleFile } from "../io/store.js";
+import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import type { CatalogOptions } from "./common.js";
 
 export interface StatsOptions extends CatalogOptions {
   /** The locale the source strings are written in. It is skipped when reading translations. Defaults to `en`. */

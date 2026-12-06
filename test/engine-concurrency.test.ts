@@ -1,5 +1,3 @@
-import { describe, expect, it, vi } from "vitest";
-
 import { mapWithConcurrency } from "../src/core/concurrency.js";
 
 describe("mapWithConcurrency", () => {
@@ -38,9 +36,9 @@ describe("mapWithConcurrency", () => {
   });
 
   it("returns an empty result for no items and treats a non-positive limit as one", async () => {
-    expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toStrictEqual([]);
+    await expect(mapWithConcurrency([], 4, () => Promise.resolve(1))).resolves.toStrictEqual([]);
     const task = vi.fn<(n: number) => Promise<number>>((n) => Promise.resolve(n));
-    expect(await mapWithConcurrency([1, 2], 0, task)).toStrictEqual([
+    await expect(mapWithConcurrency([1, 2], 0, task)).resolves.toStrictEqual([
       { status: "fulfilled", value: 1 },
       { status: "fulfilled", value: 2 },
     ]);

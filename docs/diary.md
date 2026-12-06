@@ -4,6 +4,16 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: Lint rules that conflict with each other
+
+`import/consistent-type-specifier-style` moves inline `type` specifiers onto separate `import type` lines. `no-duplicate-imports` then flags those pairs unless `allowSeparateTypeImports = true` is set in [bunfig.toml](../bunfig.toml). That matches `@typescript-eslint/consistent-type-imports`, which already prefers separate type imports.
+
+**What to remember**
+
+- `vitest/no-importing-vitest-globals` needs `test.globals: true` in [vitest.config.ts](../vitest.config.ts) and `vitest/globals` in the tsconfig `types`. Without them, the removed imports leave `describe` and `expect` untyped, which produces thousands of `no-unsafe-*` errors.
+- A test file with no imports is treated as a script by `import/unambiguous`. `export {}` and a bare `import "vitest"` are both rejected, so give the file a real import, as [bin.test.ts](../test/cli/bin.test.ts) does with the mocked `runCli`.
+- `max-lines` is 310 because the split type imports add lines to [sync.ts](../src/sync.ts).
+
 ## 2026-12-06: AI provider fixes and the src/ai module split
 
 `FallbackProvider` threw `undefined` when every provider returned an empty catalog without throwing. It now returns the partial result. Failures are tracked in a `{ error }` wrapper, because a thrown `undefined` cannot be detected by truthiness. `onFallback` also reports a provider that silently returns fewer translations than requested.

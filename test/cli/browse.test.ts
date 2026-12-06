@@ -3,8 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import { PassThrough } from "node:stream";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import type { runBrowser } from "../../src/cli/browse-terminal.js";
 import { browse, listLanguages } from "../../src/cli/browse.js";
 import type { CallCost } from "../../src/types.js";

@@ -3,8 +3,6 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-
 import { translate } from "../../src/cli/translate.js";
 
 const IMPORT = `import { t } from "virtual:i18n-works";\n`;

@@ -1,5 +1,3 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-
 import { formatAutoPluralMessage, formatMessage } from "../../src/runtime/format.js";
 
 const FILES = "{count, plural, one {# file} other {# files}}";

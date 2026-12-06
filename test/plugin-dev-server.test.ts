@@ -1,11 +1,10 @@
 import { rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { describe, expect, it, vi } from "vitest";
-
 import { RUNTIME_MODULE } from "../src/compiler/transform.js";
 import type { TranslationProvider } from "../src/types.js";
-import { context, fakeProvider, type FakeServer, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
+import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
+import type { FakeServer } from "./plugin.helpers.js";
 
 function server(): FakeServer {
   const handlers: Record<string, (file: string) => void> = {};
@@ -137,10 +136,10 @@ describe("i18nWorks plugin dev server hot updates", () => {
     await hooks.buildStart.call(context());
     const dev = server();
     hooks.configureServer(dev);
-    expect(await hooks.handleHotUpdate({ file: path.join(fixture.root, ".i18n-works/locales/de.json") })).toStrictEqual(
-      [],
-    );
-    expect(await hooks.handleHotUpdate({ file: path.join(fixture.root, "src", "other.tsx") })).toBeUndefined();
+    await expect(
+      hooks.handleHotUpdate({ file: path.join(fixture.root, ".i18n-works/locales/de.json") }),
+    ).resolves.toStrictEqual([]);
+    await expect(hooks.handleHotUpdate({ file: path.join(fixture.root, "src", "other.tsx") })).resolves.toBeUndefined();
     expect(dev.ws.send).not.toHaveBeenCalled();
   });
 

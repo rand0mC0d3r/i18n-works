@@ -1,11 +1,15 @@
 import path from "node:path";
 
 import { loadRegistry, readLocaleFile } from "../io/store.js";
-import { type CostSummary, summarizeCosts } from "./browse-costs.js";
+import { summarizeCosts } from "./browse-costs.js";
+import type { CostSummary } from "./browse-costs.js";
 import { createInspector } from "./browse-inspect.js";
-import { type Inspector, type Language, type PruneNotice, unavailableNotice, withSourceText } from "./browse-model.js";
-import { type BrowserData, runBrowser, type TerminalInput, type TerminalOutput } from "./browse-terminal.js";
-import { type CatalogOptions, consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import { unavailableNotice, withSourceText } from "./browse-model.js";
+import type { Inspector, Language, PruneNotice } from "./browse-model.js";
+import { runBrowser } from "./browse-terminal.js";
+import type { BrowserData, TerminalInput, TerminalOutput } from "./browse-terminal.js";
+import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
+import type { CatalogOptions } from "./common.js";
 import { planPrune, prune } from "./prune.js";
 import { stats } from "./stats.js";
 import { translate } from "./translate.js";

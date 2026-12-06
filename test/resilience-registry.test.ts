@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { extractMessages } from "../src/compiler/extract.js";
 import { pruneOrphans, reconcile } from "../src/identity/registry.js";
 import type { ExtractedMessage, Registry, RegistryEntry } from "../src/types.js";

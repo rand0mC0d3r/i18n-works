@@ -2,23 +2,20 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { describe, expect, it, vi } from "vitest";
-
 import { PartialTranslationError } from "../src/index.js";
 import type { TranslationProvider } from "../src/types.js";
 import {
   context,
   fakeProvider,
-  type Hooks,
   i18nWorks,
   IMPORT,
-  type LocaleFile,
   ONE_SAVE,
   readJson,
   SOURCE,
   TWO_SAVES,
   usePluginFixture,
 } from "./plugin.helpers.js";
+import type { Hooks, LocaleFile } from "./plugin.helpers.js";
 
 describe("i18nWorks plugin locale selection", () => {
   const fixture = usePluginFixture();

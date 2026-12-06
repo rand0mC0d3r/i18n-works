@@ -1,6 +1,7 @@
 import { anthropicMessageSchema } from "../schemas.js";
 import type { Catalog, TranslateInput } from "../types.js";
-import { BatchedProvider, type BatchedProviderOptions } from "./base.js";
+import { BatchedProvider } from "./base.js";
+import type { BatchedProviderOptions } from "./base.js";
 import { userContent } from "./prompt.js";
 
 /** Default API endpoint for the Anthropic Messages API. */

@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { extractMessages } from "../../src/compiler/extract.js";
 import { parseSource } from "../../src/compiler/parse.js";
 import { createFingerprint } from "../../src/identity/fingerprint.js";

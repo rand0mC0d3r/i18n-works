@@ -2,8 +2,6 @@ import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
 import { readJsonFile } from "../src/io/files.js";
 import { loadRegistry, readLocaleFile } from "../src/io/store.js";
 import type { Registry } from "../src/types.js";
@@ -69,7 +67,7 @@ describe("registry file recovery", () => {
     const file = path.join(dir, "registry.json");
     await writeFile(file, JSON.stringify({ entries: {}, version: 99 }));
     const warn = vi.fn<(message: string) => void>();
-    expect(await loadRegistry(file, warn)).toStrictEqual({ costs: {}, entries: {}, version: 1 });
+    await expect(loadRegistry(file, warn)).resolves.toStrictEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
   });
 
@@ -103,7 +101,10 @@ describe("corrupt locale file", () => {
     const file = path.join(dir, "de.json");
     await writeFile(file, JSON.stringify({ messages: { a: "Speichern", b: 3 }, sources: { a: "Save" } }));
     const warn = vi.fn<(message: string) => void>();
-    expect(await readLocaleFile(file, warn)).toStrictEqual({ messages: { a: "Speichern" }, sources: { a: "Save" } });
+    await expect(readLocaleFile(file, warn)).resolves.toStrictEqual({
+      messages: { a: "Speichern" },
+      sources: { a: "Save" },
+    });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('"b"'));
   });
 });

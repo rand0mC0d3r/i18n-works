@@ -1,4 +1,4 @@
-import { describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { resolveProvider } from "../../src/ai/resolve.js";
 import type { Catalog, TranslationProvider } from "../../src/types.js";

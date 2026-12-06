@@ -1,8 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
-
 import { RUNTIME_MODULE } from "../src/compiler/transform.js";
 import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 
@@ -61,7 +59,7 @@ describe("i18nWorks plugin transform results", () => {
     const hooks = start({ locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
-    expect(await hooks.transform.call(ctx, "export const answer = 42;\n", plain)).toBeNull();
+    await expect(hooks.transform.call(ctx, "export const answer = 42;\n", plain)).resolves.toBeNull();
   });
 
   it("uses the source text in serve mode, even when another locale is selected", async () => {
@@ -106,7 +104,9 @@ describe("i18nWorks plugin runtime and unindexed files", () => {
     const hooks = start({ locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
-    expect(await hooks.transform.call(ctx, "const a = 1;", path.join(fixture.root, "src", "other.css"))).toBeNull();
+    await expect(
+      hooks.transform.call(ctx, "const a = 1;", path.join(fixture.root, "src", "other.css")),
+    ).resolves.toBeNull();
   });
 
   it("strips query strings from the module id when looking up indexed files", async () => {
@@ -143,8 +143,8 @@ describe("i18nWorks plugin edits and the runtime module", () => {
     await hooks.buildStart.call(ctx);
 
     const unsaved = SOURCE.replace("Save the file", "Unsaved text");
-    expect(await hooks.transform.call(ctx, unsaved, srcFile())).toBeNull();
-    expect(await hooks.transform.call(ctx, unsaved, srcFile())).toBeNull();
+    await expect(hooks.transform.call(ctx, unsaved, srcFile())).resolves.toBeNull();
+    await expect(hooks.transform.call(ctx, unsaved, srcFile())).resolves.toBeNull();
     expect(ctx.warn).toHaveBeenCalledTimes(1);
     expect(ctx.warn.mock.calls[0][0]).toMatch(/changed while it was being indexed/u);
   });

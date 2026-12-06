@@ -3,8 +3,10 @@ import path from "node:path";
 
 import { loadI18nConfig } from "../config-file.js";
 import { validateOptions } from "../options.js";
-import { type Reporter, Syncer } from "../sync.js";
-import { type CatalogLocation, resolveCatalogLocation } from "./common.js";
+import { Syncer } from "../sync.js";
+import type { Reporter } from "../sync.js";
+import { resolveCatalogLocation } from "./common.js";
+import type { CatalogLocation } from "./common.js";
 
 export type TranslateOptions = CatalogLocation;
 

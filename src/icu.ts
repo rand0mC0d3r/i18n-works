@@ -1,4 +1,5 @@
-import { type MessageFormatElement, parse, TYPE } from "@formatjs/icu-messageformat-parser";
+import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
+import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 
 /** Parser options shared with the runtime formatter, so `<b>` stays literal text in both places. */
 export const ICU_PARSER_OPTIONS = { ignoreTag: true } as const;

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import type { PartialTranslationError } from "../../src/errors.js";
@@ -192,7 +192,7 @@ describe("OpenAICompatibleProvider retries and failures", () => {
     fetchMock
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
       .mockResolvedValueOnce(chatResponse(JSON.stringify({ a: "Speichern" })));
-    expect(await provider().translate(input([request("a")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -240,7 +240,7 @@ describe("OpenAICompatibleProvider replies and batching", () => {
 
   it("drops IDs that were not requested and empty translations", async () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern", b: "  ", extra: "x" })));
-    expect(await provider().translate(input([request("a"), request("b")]))).toStrictEqual({ a: "Speichern" });
+    await expect(provider().translate(input([request("a"), request("b")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("splits requests into batches and reports partial failures", async () => {

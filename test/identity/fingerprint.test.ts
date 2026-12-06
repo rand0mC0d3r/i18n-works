@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { createFingerprint } from "../../src/identity/fingerprint.js";
 
 describe("createFingerprint", () => {

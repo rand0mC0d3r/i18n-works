@@ -2,7 +2,8 @@ import path from "node:path";
 
 import { parseLocation } from "../identity/registry.js";
 import type { RegistryEntry } from "../types.js";
-import { type ComparisonRow, comparisonRows, type Language, messageTotal, translatedCount } from "./browse-data.js";
+import { comparisonRows, messageTotal, translatedCount } from "./browse-data.js";
+import type { ComparisonRow, Language } from "./browse-data.js";
 import {
   clamp,
   CURSOR,
@@ -14,11 +15,10 @@ import {
   paintSegments,
   plain,
   screenLine,
-  type ScreenSize,
-  type Segment,
   title,
   windowAround,
 } from "./browse-layout.js";
+import type { ScreenSize, Segment } from "./browse-layout.js";
 import type { CompareState } from "./browse-reduce.js";
 import type { Paint } from "./browse-style.js";
 

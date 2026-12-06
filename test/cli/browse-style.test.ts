@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { colorEnabled, createPaint, plainPaint } from "../../src/cli/browse-style.js";
 
 describe("createPaint", () => {

@@ -10,11 +10,14 @@ import { buildCatalogs } from "./core/engine.js";
 import { debugLog } from "./debug.js";
 import { DEFAULT_ORPHAN_RETENTION_MINUTES } from "./identity/registry.js";
 import { hashContent } from "./io/files.js";
-import { type ExtractionBatch, type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
-import { type LocaleFile, localeFilePath } from "./io/store.js";
+import { IndexState, sameCatalog } from "./io/state.js";
+import type { ExtractionBatch, ExtractionCacheEntry } from "./io/state.js";
+import { localeFilePath } from "./io/store.js";
+import type { LocaleFile } from "./io/store.js";
 import { pluginMessage } from "./messages.js";
 import type { I18nWorksOptions } from "./options.js";
-import { type BuildResult, reportLocales } from "./sync-report.js";
+import { reportLocales } from "./sync-report.js";
+import type { BuildResult } from "./sync-report.js";
 import type { Catalog, ExtractedMessage } from "./types.js";
 
 /** Default source globs scanned for translatable text. */
@@ -123,9 +126,9 @@ export class Syncer {
 
   // Re-indexes source files, translates only missing or stale messages and writes the catalogues.
   // With `changedFile` set (a hot update to an already indexed file), only that file is read again and the
-  // rest reuse their cached extraction, so the project is not scanned on every save. Adding or removing
-  // files, and the first build, use a full glob. In-memory state is swapped in before any
-  // translation error is rethrown, so a transform never sees a half-updated index.
+  // Rest reuse their cached extraction, so the project is not scanned on every save. Adding or removing
+  // Files, and the first build, use a full glob. In-memory state is swapped in before any
+  // Translation error is rethrown, so a transform never sees a half-updated index.
   public async sync(report: Reporter, changedFile?: string): Promise<string[]> {
     this.activeReport = report;
     const incremental = changedFile !== undefined && this.state.extractions.has(changedFile);

@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { createLocaleLoader } from "../../src/runtime/loader.js";
 import { createRuntimeModule } from "../../src/virtual/runtime.js";

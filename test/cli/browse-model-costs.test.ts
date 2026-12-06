@@ -1,7 +1,6 @@
-import { describe, expect, it } from "vitest";
-
 import { NO_COSTS, summarizeCosts } from "../../src/cli/browse-costs.js";
-import { type BrowseState, NO_INSPECTOR, reduceKey, renderScreen } from "../../src/cli/browse-model.js";
+import { NO_INSPECTOR, reduceKey, renderScreen } from "../../src/cli/browse-model.js";
+import type { BrowseState } from "../../src/cli/browse-model.js";
 import { plainPaint } from "../../src/cli/browse-style.js";
 import { languages, list, press, stripAnsi } from "./browse-model.helpers.js";
 

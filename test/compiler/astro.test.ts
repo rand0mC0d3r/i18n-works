@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { parseAstro } from "../../src/compiler/astro.js";
 
 describe("parseAstro", () => {

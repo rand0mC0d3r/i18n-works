@@ -2,8 +2,6 @@ import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { afterEach, beforeEach, vi } from "vitest";
-
 import type { I18nWorksOptions } from "../src/index.js";
 import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { TranslationProvider, TranslationRequest } from "../src/types.js";

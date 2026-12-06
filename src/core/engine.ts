@@ -1,5 +1,6 @@
 import { pruneOrphans, reconcile, recordCost } from "../identity/registry.js";
-import { emptyLocaleFile, type LocaleFile } from "../io/store.js";
+import { emptyLocaleFile } from "../io/store.js";
+import type { LocaleFile } from "../io/store.js";
 import type {
   Catalog,
   ExtractedMessage,
@@ -10,7 +11,8 @@ import type {
   TranslationRequest,
 } from "../types.js";
 import { mapWithConcurrency } from "./concurrency.js";
-import { type LocaleTranslation, translateLocale } from "./translate.js";
+import { translateLocale } from "./translate.js";
+import type { LocaleTranslation } from "./translate.js";
 
 /** Inputs for {@link buildCatalogs}. */
 export interface CatalogBuildInput {

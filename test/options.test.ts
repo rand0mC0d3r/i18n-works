@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { validateOptions } from "../src/options.js";
 
 describe("validateOptions costs", () => {

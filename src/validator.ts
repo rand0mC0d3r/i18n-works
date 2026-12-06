@@ -1,5 +1,5 @@
 // Node-side validation for JSON files, provider replies and plugin options. Nothing here may be imported by the runtime
-// module, which is embedded via toString().
+// Module, which is embedded via toString().
 
 /** One step in the path to a value: an object key or an array index. */
 type PathKey = string | number;

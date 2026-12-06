@@ -1,8 +1,7 @@
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
-
-import { type Inspector, NO_INSPECTOR, renderScreen } from "../../src/cli/browse-model.js";
+import { NO_INSPECTOR, renderScreen } from "../../src/cli/browse-model.js";
+import type { Inspector } from "../../src/cli/browse-model.js";
 import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
 import type { RegistryEntry } from "../../src/types.js";
 import { compare, language, languages, stripAnsi } from "./browse-model.helpers.js";

@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { svelteImportOffset } from "../../src/compiler/svelte.js";
 
 describe("svelteImportOffset", () => {

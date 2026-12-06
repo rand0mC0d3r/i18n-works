@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { comparisonRows, formatLanguageList, messageTotal, withSourceText } from "../../src/cli/browse-model.js";
 import { createPaint } from "../../src/cli/browse-style.js";
 import type { StatsReport } from "../../src/core/stats.js";

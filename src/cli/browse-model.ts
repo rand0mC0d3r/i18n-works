@@ -1,19 +1,16 @@
 import type { LocaleStats, StatsReport } from "../core/stats.js";
-import { type Inspector, NO_INSPECTOR, renderComparison } from "./browse-compare.js";
-import { type CostSummary, NO_COSTS, renderCosts } from "./browse-costs.js";
-import { comparisonRows, type Language, messageTotal, translatedCount, withSourceText } from "./browse-data.js";
-import {
-  fit,
-  hints,
-  listRow,
-  paintSegments,
-  screenLine,
-  type ScreenSize,
-  type Segment,
-  windowAround,
-} from "./browse-layout.js";
-import { type BrowseKey, type BrowseState, reduceKey } from "./browse-reduce.js";
-import { type Paint, plainPaint, type Role } from "./browse-style.js";
+import { NO_INSPECTOR, renderComparison } from "./browse-compare.js";
+import type { Inspector } from "./browse-compare.js";
+import { NO_COSTS, renderCosts } from "./browse-costs.js";
+import type { CostSummary } from "./browse-costs.js";
+import { comparisonRows, messageTotal, translatedCount, withSourceText } from "./browse-data.js";
+import type { Language } from "./browse-data.js";
+import { fit, hints, listRow, paintSegments, screenLine, windowAround } from "./browse-layout.js";
+import type { ScreenSize, Segment } from "./browse-layout.js";
+import { reduceKey } from "./browse-reduce.js";
+import type { BrowseKey, BrowseState } from "./browse-reduce.js";
+import { plainPaint } from "./browse-style.js";
+import type { Paint, Role } from "./browse-style.js";
 
 export {
   type BrowseKey,

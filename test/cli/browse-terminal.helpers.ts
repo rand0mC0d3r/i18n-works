@@ -1,6 +1,6 @@
 import { PassThrough } from "node:stream";
 
-import { type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import type { Language } from "../../src/cli/browse-model.js";
 

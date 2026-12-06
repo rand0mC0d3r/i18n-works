@@ -1,5 +1,3 @@
-import { describe, expect, it, vi } from "vitest";
-
 import { createLocaleLoader, resolveLocale } from "../../src/runtime/loader.js";
 
 describe("resolveLocale", () => {
@@ -27,8 +25,8 @@ describe("createLocaleLoader", () => {
       Promise.resolve({ default: { a: "A" } }),
     );
     const load = createLocaleLoader({ en: loader });
-    expect(await load("en")).toStrictEqual({ a: "A" });
-    expect(await load("en")).toStrictEqual({ a: "A" });
+    await expect(load("en")).resolves.toStrictEqual({ a: "A" });
+    await expect(load("en")).resolves.toStrictEqual({ a: "A" });
     expect(loader).toHaveBeenCalledTimes(1);
   });
 
@@ -36,7 +34,7 @@ describe("createLocaleLoader", () => {
     const load = createLocaleLoader({
       en: () => Promise.resolve({ hello: "Hello" }),
     });
-    expect(await load("en")).toStrictEqual({ hello: "Hello" });
+    await expect(load("en")).resolves.toStrictEqual({ hello: "Hello" });
   });
 
   it("rejects when neither the locale nor the fallback has a loader", async () => {
@@ -51,7 +49,7 @@ describe("createLocaleLoader", () => {
       .mockResolvedValueOnce({ default: { a: "A" } });
     const load = createLocaleLoader({ en: loader });
     await expect(load("en")).rejects.toThrow("network");
-    expect(await load("en")).toStrictEqual({ a: "A" });
+    await expect(load("en")).resolves.toStrictEqual({ a: "A" });
     expect(loader).toHaveBeenCalledTimes(2);
   });
 
@@ -61,7 +59,7 @@ describe("createLocaleLoader", () => {
     );
     const load = createLocaleLoader({ de: loader });
     load.prime("de", { a: "new" });
-    expect(await load("de")).toStrictEqual({ a: "new" });
+    await expect(load("de")).resolves.toStrictEqual({ a: "new" });
     expect(loader).not.toHaveBeenCalled();
   });
 });

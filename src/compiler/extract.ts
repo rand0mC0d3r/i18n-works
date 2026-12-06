@@ -1,15 +1,8 @@
 import { argumentNames } from "../icu.js";
 import { createFingerprint, normalizeSource } from "../identity/fingerprint.js";
 import type { ExtractedMessage } from "../types.js";
-import {
-  componentName,
-  isStringLiteral,
-  type Node,
-  type ParsedSource,
-  type SourceRegion,
-  type StringLiteral,
-  walk,
-} from "./ast.js";
+import { componentName, isStringLiteral, walk } from "./ast.js";
+import type { Node, ParsedSource, SourceRegion, StringLiteral } from "./ast.js";
 import { parseSource } from "./parse.js";
 import { RUNTIME_MODULE } from "./transform.js";
 

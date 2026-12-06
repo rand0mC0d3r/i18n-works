@@ -1,7 +1,8 @@
 import { Semaphore } from "../core/concurrency.js";
 import { PartialTranslationError } from "../errors.js";
 import type { Catalog, TranslateInput, TranslationProvider, TranslationRequest, UsageReport } from "../types.js";
-import { safeParse, type Schema } from "../validator.js";
+import { safeParse } from "../validator.js";
+import type { Schema } from "../validator.js";
 import { postJson, ProviderError } from "./http.js";
 import { systemPrompt } from "./prompt.js";
 import { parseCatalog } from "./reply.js";

@@ -2,8 +2,6 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-
 import { createInspector } from "../../src/cli/browse-inspect.js";
 import type { RegistryEntry } from "../../src/types.js";
 
@@ -12,6 +10,7 @@ describe("createInspector", () => {
   beforeAll(() => {
     dir = mkdtempSync(path.join(os.tmpdir(), "browse-inspect-"));
   });
+
   afterAll(() => {
     rmSync(dir, { force: true, recursive: true });
   });

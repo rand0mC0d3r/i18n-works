@@ -1,6 +1,5 @@
-import { describe, expect, it } from "vitest";
-
-import { NO_INSPECTOR, type PruneNotice, renderScreen } from "../../src/cli/browse-model.js";
+import { NO_INSPECTOR, renderScreen } from "../../src/cli/browse-model.js";
+import type { PruneNotice } from "../../src/cli/browse-model.js";
 import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
 import { compare, de, en, language, languages, list, stripAnsi } from "./browse-model.helpers.js";
 

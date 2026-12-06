@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
 
 import { translateLocale } from "../src/core/translate.js";
 import { PartialTranslationError } from "../src/errors.js";

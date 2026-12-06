@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 
-import { type ConfigEnv, loadConfigFromFile } from "vite";
+import { loadConfigFromFile } from "vite";
+import type { ConfigEnv } from "vite";
 
 import { pluginError } from "./messages.js";
 import { CONFIG_FILE_NAME, configFilePath } from "./options.js";

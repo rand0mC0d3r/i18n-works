@@ -1,5 +1,3 @@
-import { describe, expect, it } from "vitest";
-
 import { parseLocation } from "../../src/identity/registry.js";
 
 describe("parseLocation", () => {
