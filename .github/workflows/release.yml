@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
-    name: Verify
+  typecheck:
+    name: Typecheck
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,17 +29,45 @@ jobs:
 
       - run: bun run typecheck
 
+  test:
+    name: Test with coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - run: npm install -g bun@1.4.4-canary.20261114.1
+
+      - run: bun install --frozen-lockfile
+
       - run: bun run test:coverage
-
-      - run: bun run build
-
-      - run: npm pack --dry-run --json > package-pack.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-summary
           path: coverage/coverage-summary.json
           if-no-files-found: error
+
+  build:
+    name: Build and pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - run: npm install -g bun@1.4.4-canary.20261114.1
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run build
+
+      - run: npm pack --dry-run --json > package-pack.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -49,7 +77,7 @@ jobs:
 
   prepare:
     name: Determine next version
-    needs: verify
+    needs: [typecheck, test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -117,12 +145,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-  release:
-    name: Create GitHub Release
-    needs: [prepare, publish]
+  notes:
+    name: Generate release notes
+    needs: [prepare, test, build]
+    if: needs.prepare.outputs.bump != 'none'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -148,12 +175,34 @@ jobs:
           PREVIOUS_TAG: ${{ needs.prepare.outputs.previous_tag }}
           TAG: ${{ needs.prepare.outputs.tag }}
         run: |
-          node .github/scripts/release.mjs changelog "$PREVIOUS_TAG" "$TAG" > "$RUNNER_TEMP/release-notes.md"
-          node .github/scripts/release.mjs coverage coverage-summary/coverage-summary.json >> "$RUNNER_TEMP/release-notes.md"
-          node .github/scripts/release.mjs package package-pack/package-pack.json package.json >> "$RUNNER_TEMP/release-notes.md"
+          node .github/scripts/release.mjs changelog "$PREVIOUS_TAG" "$TAG" > release-notes.md
+          node .github/scripts/release.mjs coverage coverage-summary/coverage-summary.json >> release-notes.md
+          node .github/scripts/release.mjs package package-pack/package-pack.json package.json >> release-notes.md
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub Release
+    needs: [prepare, publish, notes]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+          path: release-notes
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.prepare.outputs.tag }}
-        run: gh release create "$TAG" --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md" --verify-tag
+        run: gh release create "$TAG" --title "$TAG" --notes-file release-notes/release-notes.md --verify-tag
