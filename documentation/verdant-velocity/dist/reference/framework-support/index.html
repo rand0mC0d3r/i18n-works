@@ -72,7 +72,7 @@
 </tr>
 <tr>
 <td>Node.js</td>
-<td>22.18 or later, tested on 22.18.0 and 26.7.0.</td>
+<td>22.18 or later. CI runs the tests on 22.18, 24 and 26, and builds consumer apps on each of them.</td>
 </tr>
 <tr>
 <td>Source files</td>
@@ -173,7 +173,7 @@
 </tbody>
 </table>
 <p>Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher was opened in a browser only for Preact, at its minimal and latest versions. For the other frameworks, check it in your own app before relying on it.</p>
-<p>Node.js 22.18.0 and 26.7.0 are the tested versions. Node 22.12 to 22.17 cannot load the TypeScript build config (<code dir="auto">tsdown.config.ts</code>), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.</p>
+<p>Node.js 22.18, 24 and 26 are the tested versions. The <a href="../../contributing/test-coverage-and-release/#compatibility-matrix">compatibility matrix</a> lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the TypeScript build config (<code dir="auto">tsdown.config.ts</code>), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="combinations-that-are-not-tested">Combinations that are not tested</h2><a class="sl-anchor-link" href="#combinations-that-are-not-tested"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Combinations that are not tested”</span></a></div>
 <p>For why each minimum version is the lowest that works, and which releases fail, see <a href="../version-notes/">Version notes</a>.</p>
 <ul>

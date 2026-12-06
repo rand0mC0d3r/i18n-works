@@ -195,6 +195,7 @@ const myProvider: TranslationProvider = {
 
 - Writes are atomic. Catalogues and registry are written only when content changes.
 - A failed batch leaves its messages in the source language until the next build. A failed locale keeps its previous file.
+- A translation that drops or adds a `{name}` placeholder, is not valid ICU, or is empty is rejected and requested again on the next build. `validation: true` also rejects translations left identical to the source and translations far outside its length.
 - Corrupt `registry.json` or catalogue files are renamed to `<file>.corrupt-<timestamp>` and the plugin continues with empty state.
 - Provider errors log only the HTTP status. Response bodies are discarded.
 - IDs are opaque (`msg_` + random hex). Each message is matched to its stored entry by a fingerprint of its source text, so a moved file or renamed component keeps its ID. Editing the text gives a new ID and re-translates it. A removed message becomes an orphan and keeps its ID for `orphanRetentionMinutes`.

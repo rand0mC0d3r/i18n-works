@@ -25,4 +25,43 @@ If you upgrade from a version that took options in `vite.config.ts` (`i18nWorks(
 | `costs`                  | `boolean`                                                                       | `false`                                     | Logs each AI request that produced translations and stores it in `costs` in `registry.json`: time, message IDs, model, tokens and estimated cost. See [Debugging](../../debugging/).                                                                                                |
 | `validation`             | `boolean`                                                                       | `false`                                     | Rejects AI translations that are the source text unchanged in another language, or far outside the source's length, and flags translations shared by different messages. Placeholder, ICU and empty checks always run, and rejected messages are requested again on the next build. |
 
+## Translation checks
+
+Every AI translation is checked before it is stored. A translation that fails a check is rejected, so the message shows the source text, and it is requested again on the next build. The build reports the rejections by reason:
+
+```text
+i18n-works: de translations were rejected: missing {username} (2), length out of range (1). They will be requested again on the next build.
+```
+
+These checks always run:
+
+- **Placeholders:** every `{name}` in the source must be in the translation, and the translation must not add placeholders that the source does not have.
+- **ICU:** every translation must parse as ICU MessageFormat. Arguments inside plural and select branches count as placeholders too.
+- **Empty output:** a blank translation is rejected.
+- **Auto-plural:** a `tt()` translation must contain plural branches.
+
+Set `validation: true` to add these checks:
+
+- **Source text left as is:** a translation that matches the source in a different language is rejected. This applies when the source has at least 4 letters. Brand names and single words that are the same in both languages can be rejected too, so turn this option on only when you want the check.
+- **Suspicious length:** sources of at least 10 characters are checked. A translation more than 3 times as long as the source, or under 1/6 of its length, is rejected.
+- **Shared translations:** when messages with different sources receive the same text, the build warns with the count. These are flagged and not rejected, because some shared translations are correct.
+
+```js
+import { hosted, HostedService } from "i18n-works";
+// vite-i18n.config.js
+import { loadEnv } from "vite";
+
+export default ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+  return {
+    locales: ["en", "de", "fr"],
+    sourceLocale: "en",
+    provider: { openai: hosted(HostedService.OpenAI, env.OPENAI_API_KEY) },
+    validation: true,
+  };
+};
+```
+
+Placeholder examples are in [Placeholders and validation](../../how-it-works/writing-strings/#placeholders-and-validation).
+
 To pick the `locales` list from ready-made groups such as `EUROPE` or `ASIA`, see [Locale groups](../../guides/locale-groups/).

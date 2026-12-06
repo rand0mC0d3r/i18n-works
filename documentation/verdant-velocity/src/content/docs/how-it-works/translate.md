@@ -39,4 +39,8 @@ flowchart TD
 
 Fallback runs per batch. See [Multiple providers and fallback](../../providers/multiple-providers/).
 
+## Checking translations
+
+A provider's output is checked before it is stored. Translations that drop or add a placeholder, fail to parse as ICU, or come back empty are rejected. The `validation` option adds checks for untranslated text and unusual length. A rejected message is not stored, so it shows the source text and is requested again on the next build. See [Translation checks](../../configuration/plugin-options/#translation-checks).
+
 Translations need a provider. Without one, untranslated messages show the source text. See [Choosing a provider](../../providers/choosing-a-provider/#provider-requirement).

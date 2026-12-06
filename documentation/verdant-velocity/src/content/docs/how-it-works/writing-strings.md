@@ -62,6 +62,16 @@ The hint is sent to the provider as free-form context for tone and audience and 
 
 Plurals, `select` and simple `{name}` placeholders all work. Messages are checked at build time, so an invalid ICU string fails the build and names the file. At runtime the values are formatted for the active locale with [`intl-messageformat`](https://formatjs.io/docs/intl-messageformat/). That library is bundled only when a build uses values with `delivery: "build"`, but `delivery: "runtime"` always includes it, since the shared runtime module formats values. A missing value is logged and the message is shown unformatted.
 
+AI translations are checked for placeholders too. A translation that drops or adds a `{name}` is rejected, and the message shows the source text until the next build gets a correct translation:
+
+| Source                      | AI translation (German)          | Result                                              |
+| --------------------------- | -------------------------------- | --------------------------------------------------- |
+| `Welcome back, {username}!` | `Willkommen zurück!`             | Rejected: `missing {username}`                      |
+| `Welcome back, {username}!` | `Willkommen zurück, {username}!` | Accepted                                            |
+| `Welcome back, {username}!` | `Willkommen zurück, {user}!`     | Rejected: `missing {username}`, `unexpected {user}` |
+
+See [Translation checks](../../configuration/plugin-options/#translation-checks) for the other checks.
+
 ## Marking strings
 
 Wrap each literal in `t()`, imported from the virtual module:

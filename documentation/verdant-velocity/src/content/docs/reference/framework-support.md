@@ -10,7 +10,7 @@ Each row below is a real project that installs a packed copy of this package, ru
 | Requirement      | Supported                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x). Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                             |
-| Node.js          | 22.18 or later, tested on 22.18.0 and 26.7.0.                                                                                                                                                      |
+| Node.js          | 22.18 or later. CI runs the tests on 22.18, 24 and 26, and builds consumer apps on each of them.                                                                                                   |
 | Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read. |
 | Platforms        | React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Vue is not supported.                                                               |
 | Server rendering | TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.                                    |
@@ -32,7 +32,7 @@ Each row below is a real project that installs a packed copy of this package, ru
 
 Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher was opened in a browser only for Preact, at its minimal and latest versions. For the other frameworks, check it in your own app before relying on it.
 
-Node.js 22.18.0 and 26.7.0 are the tested versions. Node 22.12 to 22.17 cannot load the TypeScript build config (`tsdown.config.ts`), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.
+Node.js 22.18, 24 and 26 are the tested versions. The [compatibility matrix](../../contributing/test-coverage-and-release/#compatibility-matrix) lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the TypeScript build config (`tsdown.config.ts`), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.
 
 ## Combinations that are not tested
 
