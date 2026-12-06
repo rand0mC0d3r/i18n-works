@@ -25,7 +25,7 @@ export default defineConfig({
   minify: true,
   plugins: analyzerPlugins(),
   suppressWarnings: [/TypeScript Go is experimental/u],
-  target: "node26",
+  target: "node22.18",
   treeshake: true,
   unbundle: false,
 });

@@ -59,6 +59,19 @@ The docs site output in `documentation/verdant-velocity/dist` is tracked. The ro
 - A commit made with `--no-verify` skips the hook, so `dist/` can fall out of date. Rebuild with `npm run build` in the docs folder before pushing.
 - Git only runs the hook after `bun install` (the root `prepare` script sets `core.hooksPath`). A fresh clone needs that step once.
 
+## 2026-12-06: Compatibility matrix and the Node 22 emitted-JS check
+
+The build target in [tsdown.config.ts](../tsdown.config.ts) is `node22.18`, the declared engine floor, not `node26`. The two targets emit byte-identical `dist` output, so the change corrects the declaration without changing the build. [compatibility.yml](../.github/workflows/compatibility.yml) runs the unit suite on Node 22.18, 24 and 26, and checks the packed `dist` on Node 22.18. Five consumer rows cover the peer floors and the latest versions, each built by [compat-smoke.mjs](../scripts/compat-smoke.mjs).
+
+**What to remember**
+
+- Svelte and Astro floors pair with a specific Vite: `@sveltejs/vite-plugin-svelte` 4.0.0 needs Vite 5, 5.x needs Vite 6, 6.x needs Vite 6.3 or 7, and 7.x needs Vite 8. `@astrojs/compiler` 2.4.0 is the Astro 4.0.0 floor.
+- An imported Svelte component that the entry never uses is tree-shaken, so its text is missing from `dist`. The smoke app mounts `Badge.svelte` for this reason.
+- Translated `{placeholder}` text is interpolated at build time, so the smoke check looks for the longest placeholder-free fragment of each source, not the whole string.
+- The smoke script has no top-level side effects, because `bun/no-side-effects-on-import` flags them. The workflow calls its exported `main` with `node --input-type=module -e`. Do not add the script to `ignorePatterns` in [bunfig.toml](../bunfig.toml) to get past the rule.
+- The matrix does not run the Vite 4.x dev server, so the `this.info` failure in the 2026-12-07 entry below is not covered there. Vite 4.4 rows are TypeScript only, because Vite 4 cannot pair with the Svelte 5 plugin.
+- `volta run` reports exit code 2 as 126. Check the exit code of the script directly when verifying usage errors.
+
 ## 2026-12-07: Peer dependency floors lowered
 
 The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0` and `@astrojs/compiler` `>=2.4.0`. Each floor was found by packing the plugin and running the repo suite or the typescript example against the older version.
