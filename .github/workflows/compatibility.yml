@@ -44,7 +44,7 @@ jobs:
       - name: Import the built entry points with Node 22.18
         run: node --input-type=module -e "await import('./dist/index.js'); await import('./dist/runtime/index.js');"
 
-      - run: npm pack --pack-destination compat-pack
+      - run: mkdir -p compat-pack && npm pack --pack-destination compat-pack
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
