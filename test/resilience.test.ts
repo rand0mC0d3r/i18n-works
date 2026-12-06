@@ -182,7 +182,10 @@ describe("registry identity", () => {
       message(20, "Cancel", "fp-cancel"),
     ]).registry;
     reconcile(registry, [message(1)]);
-    const [cancel] = Object.values(registry.entries).filter((e) => e.source === "Cancel");
+    const cancel = Object.values(registry.entries).find((e) => e.source === "Cancel");
+    if (cancel === undefined) {
+      throw new Error("Expected a Cancel entry");
+    }
     expect(cancel.status).toBe("orphaned");
     cancel.lastSeen = new Date(now - 10 * 24 * 60 * 60 * 1000).toISOString();
     expect(pruneOrphans(registry, 30 * 24 * 60, now)).toEqual([]);
