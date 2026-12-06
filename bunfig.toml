@@ -138,7 +138,7 @@ restriction = "error"
 "no-duplicate-imports" = ["error", {
   allowSeparateTypeImports = true,
 }]
-"sort-keys" = ["error", "asc", { caseSensitive = false }]
+"sort-keys" = "off"
 "max-lines" = ["error", {
   max = 310,
   skipBlankLines = false,

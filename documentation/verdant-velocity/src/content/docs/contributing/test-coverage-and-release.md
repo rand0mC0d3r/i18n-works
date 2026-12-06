@@ -16,7 +16,7 @@ bunx vitest run --coverage --coverage.include='src/**' --coverage.reporter=text
 Every push to `main` runs [.github/workflows/release.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/release.yml):
 
 1. **Verify.** The `verify` job runs first.
-2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag: `fix`/`perf` → patch, `feat` → minor, `!` or `BREAKING CHANGE:` → major.
+2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `feat`, `fix` and `perf` each bump the patch version. A `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. The script never bumps the minor version on its own. See [Versioning and releases](../../reference/versioning/) for what this means for users.
 3. **Publish** to npm and create a GitHub Release whose notes list the changes since the previous tag.
 
 Pushes without a releasable commit do nothing. The release commit is `chore(release): vX.Y.Z [skip ci]`.

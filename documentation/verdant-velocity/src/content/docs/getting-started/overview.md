@@ -57,29 +57,6 @@ tpick(
 
 See [Writing strings](../../how-it-works/writing-strings/) for the details of each helper.
 
-## Features
-
-**Extraction**
-
-- String literals passed to `t("...")` imported from `virtual:i18n-works`. Nothing else is extracted, so JSX text and attributes need `t()` too.
-
-**Identity**
-
-- Opaque, persistent message IDs stored in `.i18n-works/registry.json`
-- Moving or renaming files and components does not change IDs
-- Removed messages are kept as orphans for 30 days, so their IDs can come back
-
-**Translation**
-
-- Pluggable providers: Anthropic, Gemini, any OpenAI-compatible API (OpenAI, Mistral, Groq, Ollama and [many more](../../providers/choosing-a-provider/))
-- Only new or changed messages are sent to the provider
-- Source English is always the fallback
-
-**Delivery**
-
-- `build`: one compiled bundle per locale
-- `runtime`: one bundle, with locales loaded on demand
-
 ## Overview
 
 ![Flow from source strings through extract, identify, translate and transform to the delivery bundles](../../../assets/i18n-works/flow.png)

@@ -50,7 +50,7 @@ function App() {
 render(<App />, document.getElementById("root")!);
 ```
 
-To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+To let visitors switch languages in the browser, see [Runtime locale switcher](../../../guides/runtime-locale-switcher/).
 
 ## Next steps
 

@@ -124,16 +124,13 @@ import { t } from "virtual:i18n-works";
 
 See [Writing strings](../../how-it-works/writing-strings/) for the full set of helpers.
 
-## Install with an AI agent
+## Set up with an AI agent or a script
 
-Two files help an AI coding agent set the plugin up in your project:
-
-- [llms.txt](https://github.com/rand0mC0d3r/i18n-works/blob/main/llms.txt): a reference written for LLMs. It is also shipped in the npm package, so agents can read `node_modules/i18n-works/llms.txt`.
-- [scripts/install-i18n-works.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/install-i18n-works.mjs): a dependency-free Node script. Copy it into your repository and run `node install-i18n-works.mjs`. It installs the package with your package manager, adds `.env.local` to `.gitignore`, creates a template `.env.local`, and prints the setup steps (`vite-i18n.config.js` and `vite.config.ts`). Use `--dry-run` to preview and `--skip-install` to skip the install.
+To let an AI coding agent or a bundled install script do steps 1 to 3, see [Installation with AI](../installation-with-ai/).
 
 ## Try the bundled examples
 
-The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), contains a React document dashboard. It is a separate project with its own `package.json`, and it uses the published `i18n-works` package rather than this repository's source:
+The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), is a separate project with its own `package.json`. It uses the published `i18n-works` package rather than this repository's source:
 
 ```sh
 cd examples/react
@@ -144,4 +141,4 @@ bun run build    # production build into examples/react/dist
 
 The example reads provider keys from `examples/react/.env.local`.
 
-The repository also has examples for Svelte, Solid, Preact, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript in [`examples/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples). All of them build without API keys, using an offline fake provider or committed translations. They install this repository's package with `file:../..`, so run `bun run build` in the repository root first, then `npm install` in the example folder. Each of these examples has `build` and `build:de` scripts, and all except Astro also have `build:runtime`.
+The other framework examples, and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).

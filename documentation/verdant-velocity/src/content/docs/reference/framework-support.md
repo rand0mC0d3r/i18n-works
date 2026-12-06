@@ -34,21 +34,9 @@ Runtime delivery cells mean the runtime build completes and moves each locale in
 
 Node.js 22.18.0 and 26.7.0 are the tested versions. Node 22.12 to 22.17 cannot load the TypeScript build config (`tsdown.config.ts`), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.
 
-## Versions and ranges
-
-- **Vite:** the plugin declares `vite` `>=4.4.0`. Vite 4.4.0 is the lowest version where both `vite build` and `vite` (dev server) work. Vite 4.0 to 4.3 build, but the dev server fails on start with `this.info is not a function`, and Vite 3 fails to build. Vite 4.4.0, 5, 6, 7 and 8 were tested for build and dev.
-- **rolldown:** the plugin declares `rolldown` `>=1.0.0-rc.4`, the first release that exports `parseSync` from `rolldown/utils`. Earlier releases fail with `parseSync` not found. Release rc.4 and rc.5 do not export the `ESTree` type, so the plugin's own `tsc` check needs `rolldown` rc.6 or later. Vite 8.0.0 depends on an older rolldown release, so install `rolldown` yourself if your package manager does not pick it up. npm 7 and later install it automatically; with `--legacy-peer-deps` you must add it.
-- **React:** only React 19 was tested. React 18 and earlier are not tested.
-- **Svelte:** the plugin declares `svelte` `>=5.0.0`. The plugin parses the modern Svelte 5 AST, which Svelte 5.0.0 provides. Svelte 4 returns the legacy AST, so its `.svelte` files are not read. Svelte 5.0.0 and 5.46.4 were tested.
-- **Solid:** `vite-plugin-solid` 2.11.17 declares `solid-js` `^1.7.2`, but its `babel-preset-solid` dependency needs `solid-js` 1.9.16 or later. Pinning `solid-js` 1.7.2 with it fails to install. Solid 1.8 and Solid 2.x are not tested.
-- **Preact:** `preact` 10.5.0 and 10.5.1 fail to build. Their `./jsx-runtime` export points to `jsx-runtime.mjs`, but the package ships `jsxRuntime.mjs`, so `preact/jsx-runtime` does not resolve. 10.5.2 is the lowest release that works. The runtime switcher uses `useState` and `useEffect` instead of `useSyncExternalStore`, which needs Preact 10.11 or later. `@preact/preset-vite` 2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs `@babel/core` as its peer dependency. Preact 11.3.0 with `@preact/preset-vite` 2.10.6 and Vite 8.4.1 is the latest tested.
-- **TanStack Start:** only the latest row was tested. The example lists `i18nWorks()` first in `plugins`, ahead of `nitro()`, `tanstackStart()` and `viteReact()`. Keep that order.
-- **React Router 7:** the default `include` (`src/**`) does not match the `app/` folder, so set `include: ["app/**/*.{ts,tsx,js,jsx}"]`. Without it the registry is empty.
-- **Lit:** `lit` 3.3.3 was tested with TypeScript 7. TypeScript 7 rejects Lit's legacy `@property` field decorators unless `experimentalDecorators` is `true` and `useDefineForClassFields` is `false` in `tsconfig.json`, as the Lit example sets. No framework Vite plugin is needed. Only `i18nWorks()` goes in `plugins`.
-- **Web Components and plain TypeScript:** no framework Vite plugin is needed. Only `i18nWorks()` goes in `plugins`.
-- **Astro:** Astro 7.0.0 and 7.4.14 were tested. Astro 7 does not depend on `@astrojs/compiler`, so install it yourself (`npm install -D @astrojs/compiler`). Astro 6 and earlier are not tested. The plugin declares `@astrojs/compiler` `>=2.4.0`. Versions 2.0.0 to 2.3.x load but fail to report template errors with the file name, and 1.x does not export `@astrojs/compiler/sync`. Versions 2.4.0, 2.13.0 and 3.0.0 were tested.
-
 ## Combinations that are not tested
+
+For why each minimum version is the lowest that works, and which releases fail, see [Version notes](../version-notes/).
 
 - Two frameworks in one project, such as React and Svelte together.
 - Runtime delivery in Astro. Astro components render on the server, so runtime switching needs a client island, which has not been built.

@@ -1,55 +1,62 @@
-# Starlight Starter Kit: Basics
+# i18n-works documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The public documentation site for [i18n-works](https://github.com/rand0mC0d3r/i18n-works), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). It is published to GitHub Pages at `https://rand0mc0d3r.github.io/i18n-works/`.
 
-```
-npm create astro@latest -- --template starlight
-```
+Requirements: Node.js 22.18 or later, and npm (this folder has a `package-lock.json`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Project structure
 
 ```
 .
-├── public/
+├── astro.config.mjs        # site settings, Starlight options and the sidebar
 ├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+│   ├── content.config.ts   # Starlight content collection
+│   └── content/docs/       # every page, one .md or .mdx file each
+│       ├── getting-started/
+│       ├── how-it-works/
+│       ├── guides/
+│       ├── configuration/
+│       ├── providers/
+│       ├── maintenance/
+│       ├── contributing/
+│       └── reference/
+├── public/                 # static files copied as-is (favicons, etc.)
+├── dist/                   # built site, committed to git (see below)
+└── package.json
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Each file under `src/content/docs/` becomes a route. The URL is the path without the extension, for example `reference/versioning.md` is served at `/reference/versioning/`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+The sidebar is written by hand in `astro.config.mjs`, not generated from the folders. A page is not listed in the navigation until you add it there.
 
-Static assets, like favicons, can be placed in the `public/` directory.
+## Commands
 
-## 🧞 Commands
+Run these from this folder (`documentation/verdant-velocity`):
 
-All commands are run from the root of the project, from a terminal:
+| Command           | Action                                                  |
+| :---------------- | :------------------------------------------------------ |
+| `npm ci`          | Install the exact versions from `package-lock.json`     |
+| `npm run dev`     | Start the dev server at `http://localhost:4321`         |
+| `npm run build`   | Build the site into `dist/`                             |
+| `npm run preview` | Serve the built `dist/` locally to check it before pushing |
+| `npm run astro -- --help` | List the Astro CLI commands                     |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Adding a page
 
-## 🏗️ Building and deploying
+1. Create the `.md` or `.mdx` file in the right folder under `src/content/docs/`. Every page needs a `title` and a `description` in its frontmatter.
+2. Add an entry for it in the matching group in `sidebar` in [astro.config.mjs](./astro.config.mjs). Use the slug (the path without the extension) and the group's existing style.
+3. Link to other pages with relative paths, such as `../../guides/ci-builds/`. Starlight resolves them against the page URL, which ends in `/`.
+4. Run `npm run build` and check that the build passes.
 
-`dist/` is committed to git. The pre-commit hook in [.githooks/pre-commit](../../.githooks/pre-commit) runs `npm run build` whenever a commit includes changes to this folder outside `dist/`, then stages the result. Run `npm ci` here once so the hook can build, and run `bun install` in the repository root once so git uses `.githooks` (the root `prepare` script sets `core.hooksPath`).
+When a page moves or is renamed, update its sidebar entry and every link to it. The build does not fail on a broken internal link, so search the folder for the old slug.
 
-The Deploy docs workflow uploads the committed `dist/` to GitHub Pages without rebuilding it.
+## Building and deploying
 
-## 👀 Want to learn more?
+`dist/` is committed to git, because the GitHub Pages workflow uploads it without building the site. Two pieces keep it in sync with the sources:
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+- The pre-commit hook in [.githooks/pre-commit](../../.githooks/pre-commit) runs `npm run build` when a commit changes files in this folder outside `dist/`, then stages the new `dist/`. It stops the commit if `node_modules` is missing, so run `npm ci` here first.
+- The root `prepare` script sets `core.hooksPath` to `.githooks`. Run `bun install` in the repository root once so git uses the hook.
+
+The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../../.github/workflows/deploy-docs.yml) runs when `dist/` changes. It uploads `dist/` to GitHub Pages and does not rebuild it. If you commit with the hook disabled (`--no-verify`), run `npm run build` yourself and commit `dist/` in the same commit, or the published site will not match the sources.
+
+Do not edit files in `dist/` by hand. They are overwritten by the next build.

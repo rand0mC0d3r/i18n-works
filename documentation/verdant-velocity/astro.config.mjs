@@ -85,12 +85,17 @@ export default defineConfig({
           items: [
             { label: "Reliability", slug: "reliability" },
             { label: "Upgrading", slug: "upgrading" },
+            { label: "Versioning and releases", slug: "reference/versioning" },
             { label: "Framework support", slug: "reference/framework-support" },
+            { label: "Version notes", slug: "reference/version-notes" },
             { label: "Known limitations", slug: "reference/known-limitations" },
             { label: "Design rules", slug: "reference/design-rules" },
-            { label: "Test coverage and release", slug: "reference/test-coverage-and-release" },
             { label: "Comparison", slug: "reference/comparison" },
           ],
+        },
+        {
+          label: "Contributing",
+          items: [{ label: "Test coverage and release", slug: "contributing/test-coverage-and-release" }],
         },
       ],
     }),
