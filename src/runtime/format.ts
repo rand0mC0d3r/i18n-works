@@ -1,4 +1,4 @@
-import IntlMessageFormat, { type MessageValues } from "intl-messageformat";
+import { IntlMessageFormat, type MessageValues } from "intl-messageformat";
 
 import { ICU_PARSER_OPTIONS } from "../icu.js";
 import { pluginMessage } from "../messages.js";

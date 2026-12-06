@@ -24,11 +24,12 @@ typeAware = true
 ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "examples/**"]
 
 [lint.categories]
-# suspicious = "error"
-# pedantic = "warn"
+suspicious = "error"
 perf = "error"
-# style = "warn"
 correctness = "error"
+# pedantic = "warn"
+# style = "warn"
+
 
 [lint.rules]
 # Redundant: enabled at error by [lint.categories] (perf, correctness).
