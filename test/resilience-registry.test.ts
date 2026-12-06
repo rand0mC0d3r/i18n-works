@@ -12,16 +12,18 @@ const requireEntry = (registry: Registry, source: string) => {
   return entry;
 };
 
-describe("registry identity", () => {
-  const message = (start: number, source = "Save", fingerprint = "fp-save"): ExtractedMessage => ({
-    component: "App",
-    end: start + 4,
-    file: "App.tsx",
-    fingerprint,
-    source,
-    start,
-  });
+const message = (start: number, source = "Save", fingerprint = "fp-save"): ExtractedMessage => ({
+  component: "App",
+  end: start + 4,
+  file: "App.tsx",
+  fingerprint,
+  source,
+  start,
+});
 
+const code = (name: string) => `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
+
+describe("registry identity", () => {
   it("keeps IDs in order when offsets cross a digit boundary", () => {
     const initial = [message(9), message(100)];
     const first = reconcile({ costs: {}, entries: {}, version: 1 }, initial);
@@ -81,7 +83,6 @@ describe("registry identity", () => {
   });
 
   it("keeps the fingerprint stable when the t() call moves to another component", () => {
-    const code = (name: string) => `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
     const [before] = extractMessages(code("A"), "A.tsx");
     const [after] = extractMessages(code("Submit"), "A.tsx");
     expect(after.fingerprint).toBe(before.fingerprint);

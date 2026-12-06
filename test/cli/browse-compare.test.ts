@@ -7,6 +7,11 @@ import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
 import type { RegistryEntry } from "../../src/types.js";
 import { compare, language, languages, stripAnsi } from "./browse-model.helpers.js";
 
+const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefined): Inspector => ({
+  entry: () => entry,
+  readSource: () => text,
+});
+
 describe("details pane", () => {
   const size = { height: 24, width: 80 };
   const sourceText = "const a = 1;\nconst b = 2;\nconst c = 3;\n";
@@ -21,10 +26,6 @@ describe("details pane", () => {
     source: "Hello",
     status: "active",
     ...extra,
-  });
-  const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefined): Inspector => ({
-    entry: () => entry,
-    readSource: () => text,
   });
   const pageInspector = inspectorWith(entryAt(13), sourceText);
   const screen = (inspector: Inspector, dims = size, paint = plainPaint, all = languages) =>

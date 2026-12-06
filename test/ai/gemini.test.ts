@@ -7,6 +7,9 @@ import type { TranslationRequest, UsageReport } from "../../src/types.js";
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
+const provider = (extra = {}) =>
+  new GeminiProvider({ apiKey: "gemini-test-key", model: "gemini-test", retryDelayMs: 0, ...extra });
+
 type GeminiBody = {
   contents: { parts: { text: string }[]; role: string }[];
   generationConfig: unknown;
@@ -21,8 +24,6 @@ const generateResponse = (text: string, status = 200) =>
 
 describe("GeminiProvider", () => {
   let fetchMock: Mock<typeof fetch>;
-  const provider = (extra = {}) =>
-    new GeminiProvider({ apiKey: "gemini-test-key", model: "gemini-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();

@@ -45,6 +45,16 @@ describe("embedded runtime helpers", () => {
   });
 });
 
+function storage(initial: Record<string, string> = {}) {
+  const values = new Map(Object.entries(initial));
+  return {
+    getItem: vi.fn<(key: string) => null | string>((key) => values.get(key) ?? null),
+    setItem: vi.fn<(key: string, value: string) => void>((key, value) => {
+      values.set(key, value);
+    }),
+  };
+}
+
 describe("generated setLocale", () => {
   let dir: string;
   beforeEach(async () => {
@@ -140,16 +150,6 @@ describe("generated setLocale", () => {
   describe("with module-scope messages", () => {
     const catalogs = { de: `{ a: "Speichern" }`, en: `{ a: "Save" }`, fr: `{ a: "Enregistrer" }` };
     const KEY = "i18n-works:locale";
-
-    function storage(initial: Record<string, string> = {}) {
-      const values = new Map(Object.entries(initial));
-      return {
-        getItem: vi.fn<(key: string) => null | string>((key) => values.get(key) ?? null),
-        setItem: vi.fn<(key: string, value: string) => void>((key, value) => {
-          values.set(key, value);
-        }),
-      };
-    }
 
     afterEach(() => vi.unstubAllGlobals());
 

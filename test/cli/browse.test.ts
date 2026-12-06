@@ -22,6 +22,19 @@ const OLD = "2020-01-01T00:00:00.000Z";
 /** A stream that reports itself as a terminal, or not, the way `process.stdin` and `process.stdout` do. */
 const stream = (isTTY: boolean) => Object.assign(new PassThrough(), { isTTY });
 
+const call = (id: string, at: string, cost?: number) => ({
+  at,
+  cost,
+  id,
+  ids: ["a"],
+  inputTokens: 100,
+  locale: "de",
+  model: "gpt-4o",
+  outputTokens: 10,
+  provider: "openai",
+  sourceLocale: "en",
+});
+
 describe("listLanguages", () => {
   let root: string;
   let localesDir: string;
@@ -157,18 +170,6 @@ describe("browse", () => {
   });
 
   it("shows the costs recorded in the registry, and reloads them after a prune", async () => {
-    const call = (id: string, at: string, cost?: number) => ({
-      at,
-      cost,
-      id,
-      ids: ["a"],
-      inputTokens: 100,
-      locale: "de",
-      model: "gpt-4o",
-      outputTokens: 10,
-      provider: "openai",
-      sourceLocale: "en",
-    });
     const costs = {
       c1: call("c1", "2026-11-03T10:00:00.000Z", 0.25),
       c2: call("c2", "2026-12-01T10:00:00.000Z"),

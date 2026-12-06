@@ -7,6 +7,9 @@ import type { TranslationRequest, UsageReport } from "../../src/types.js";
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
+const provider = (extra = {}) =>
+  new OpenAICompatibleProvider({ apiKey: "sk-test", model: "gpt-test", retryDelayMs: 0, ...extra });
+
 type ChatBody = {
   messages: { content: string; role: string }[];
   model: string;
@@ -21,8 +24,6 @@ const chatResponse = (content: string, status = 200) =>
 
 describe("OpenAICompatibleProvider", () => {
   let fetchMock: Mock<typeof fetch>;
-  const provider = (extra = {}) =>
-    new OpenAICompatibleProvider({ apiKey: "sk-test", model: "gpt-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();

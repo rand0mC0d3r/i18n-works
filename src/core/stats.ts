@@ -53,10 +53,10 @@ export function computeStats(registry: Registry, locales: Record<string, LocaleF
   const activeIds = new Set(active.map((entry) => entry.id));
   const orphans = entries
     .filter((entry) => entry.status === "orphaned")
-    .sort((a, b) => a.lastSeen.localeCompare(b.lastSeen) || a.id.localeCompare(b.id));
+    .toSorted((a, b) => a.lastSeen.localeCompare(b.lastSeen) || a.id.localeCompare(b.id));
 
   const localeStats: LocaleStats[] = Object.keys(locales)
-    .sort((a, b) => a.localeCompare(b))
+    .toSorted((a, b) => a.localeCompare(b))
     .map((locale) => {
       const file = locales[locale];
       const missing = active.filter((entry) => !Object.hasOwn(file.messages, entry.id)).map((entry) => entry.id);
@@ -73,9 +73,9 @@ export function computeStats(registry: Registry, locales: Record<string, LocaleF
         translated,
         total,
         coverage: total === 0 ? 1 : translated / total,
-        missing: missing.sort(),
-        outdated: outdated.sort(),
-        orphanedKeys: orphanedKeys.sort(),
+        missing: missing.toSorted(),
+        outdated: outdated.toSorted(),
+        orphanedKeys: orphanedKeys.toSorted(),
       };
     });
 

@@ -9,6 +9,13 @@ import {
 } from "../../src/cli/browse-model.js";
 import { compare, de, language, languages, list, press } from "./browse-model.helpers.js";
 
+const noSource = (state: BrowseState) => reduceKey(state, { name: "return" }, languages, "xx");
+const at = (row: number) => compare(0, 1, row);
+const ready = (orphanedEntries: number, staleKeys: number, unconfiguredFiles: number): PruneNotice => ({
+  status: "ready",
+  summary: { orphanedEntries, staleKeys, unconfiguredFiles },
+});
+
 describe("reduceKey", () => {
   it("quits on q and Ctrl+C only", () => {
     expect(press(list(0), "q")).toBeNull();
@@ -51,7 +58,6 @@ describe("reduceKey", () => {
   });
 
   it("wraps to the next language when the source locale is not in the list", () => {
-    const noSource = (state: BrowseState) => reduceKey(state, { name: "return" }, languages, "xx");
     expect(noSource(list(1))).toEqual(compare(1, 2));
     expect(noSource(list(2))).toEqual(compare(2, 0));
   });
@@ -59,7 +65,6 @@ describe("reduceKey", () => {
   it("moves one row at a time, page by page, and to both ends", () => {
     const rows = 25;
     const many = [language("en", Object.fromEntries(Array.from({ length: rows }, (_, i) => [`k${i}`, "x"]))), de];
-    const at = (row: number) => compare(0, 1, row);
     expect(press(at(0), "down", {}, many)).toEqual(at(1));
     expect(press(at(1), "j", {}, many)).toEqual(at(2));
     expect(press(at(0), "up", {}, many)).toEqual(at(0));
@@ -110,11 +115,6 @@ describe("reduceKey", () => {
 });
 
 describe("prune notices", () => {
-  const ready = (orphanedEntries: number, staleKeys: number, unconfiguredFiles: number): PruneNotice => ({
-    status: "ready",
-    summary: { orphanedEntries, staleKeys, unconfiguredFiles },
-  });
-
   it("offers a prune only when the evaluation found something to remove", () => {
     expect(hasPruneWork(undefined)).toBe(false);
     expect(hasPruneWork({ message: "no config", status: "unavailable" })).toBe(false);

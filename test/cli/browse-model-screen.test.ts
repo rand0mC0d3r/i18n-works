@@ -4,9 +4,12 @@ import { NO_INSPECTOR, type PruneNotice, renderScreen } from "../../src/cli/brow
 import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
 import { compare, de, en, language, languages, list, stripAnsi } from "./browse-model.helpers.js";
 
-describe("renderScreen", () => {
-  const size = { height: 24, width: 80 };
+const size = { height: 24, width: 80 };
 
+const notice = (value: PruneNotice | undefined): string | undefined =>
+  renderScreen(list(0), languages, "en", size, plainPaint, NO_INSPECTOR, value).split("\n")[1];
+
+describe("renderScreen", () => {
   it("draws the language list with the cursor on the selected language and the key hints", () => {
     const lines = renderScreen(list(1), languages, "en", size)
       .split("\n")
@@ -63,8 +66,6 @@ describe("renderScreen", () => {
   });
 
   it("shows the prune notice above the language list", () => {
-    const notice = (value: PruneNotice | undefined): string | undefined =>
-      renderScreen(list(0), languages, "en", size, plainPaint, NO_INSPECTOR, value).split("\n")[1];
     expect(notice(undefined)).toBe("");
     expect(notice({ status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
       "Prune: nothing to remove.",

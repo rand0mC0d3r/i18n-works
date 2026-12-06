@@ -11,6 +11,17 @@ import { SOURCE } from "./index.helpers.js";
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
 const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
 
+function fakeProvider(): TranslationProvider & { calls: TranslationRequest[][] } {
+  const calls: TranslationRequest[][] = [];
+  return {
+    calls,
+    translate({ messages }) {
+      calls.push(messages);
+      return Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `DE:${m.source}`])));
+    },
+  };
+}
+
 describe("i18nWorks build hook", () => {
   let root: string;
 
@@ -28,17 +39,6 @@ describe("i18nWorks build hook", () => {
 
   async function readLocale(file: string): Promise<LocaleFile> {
     return JSON.parse(await readFile(path.join(root, file), "utf8")) as LocaleFile;
-  }
-
-  function fakeProvider(): TranslationProvider & { calls: TranslationRequest[][] } {
-    const calls: TranslationRequest[][] = [];
-    return {
-      calls,
-      translate({ messages }) {
-        calls.push(messages);
-        return Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `DE:${m.source}`])));
-      },
-    };
   }
 
   async function runBuild(plugin: ReturnType<typeof i18nWorks>) {

@@ -5,6 +5,8 @@ import { type BrowseState, NO_INSPECTOR, reduceKey, renderScreen } from "../../s
 import { plainPaint } from "../../src/cli/browse-style.js";
 import { languages, list, press, stripAnsi } from "./browse-model.helpers.js";
 
+const costsState = (row = 0): BrowseState => ({ row, selected: 2, view: "costs" });
+
 describe("costs view", () => {
   const size = { height: 24, width: 80 };
   const costs = summarizeCosts([
@@ -33,7 +35,6 @@ describe("costs view", () => {
       sourceLocale: "en",
     },
   ]);
-  const costsState = (row = 0): BrowseState => ({ row, selected: 2, view: "costs" });
   const pressCosts = (state: BrowseState, name: string) => reduceKey(state, { name }, languages, "en", false, costs);
 
   it("opens on c from the language list and returns to the same language on escape", () => {

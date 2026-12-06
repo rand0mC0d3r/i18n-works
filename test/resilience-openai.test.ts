@@ -5,6 +5,9 @@ import type { TranslationRequest } from "../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 
+const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
+const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+
 // Request body sent by OpenAICompatibleProvider; only the fields these tests read.
 type ChatRequest = { messages: { content: string }[] };
 
@@ -21,8 +24,6 @@ const jsonResponse = (content: unknown, status = 200) =>
 
 describe("OpenAICompatibleProvider", () => {
   let fetchMock: Mock<typeof fetch>;
-  const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
-  const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();

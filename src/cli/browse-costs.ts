@@ -43,10 +43,10 @@ export function summarizeCosts(calls: CallCost[]): CostSummary {
   const totals = emptyTotals();
   for (const call of calls) addCall(totals, call);
   return {
-    models: groupBy(calls, (call) => `${call.provider} ${call.model}`).sort(
+    models: groupBy(calls, (call) => `${call.provider} ${call.model}`).toSorted(
       (a, b) => b.totals.cost - a.totals.cost || a.label.localeCompare(b.label),
     ),
-    months: groupBy(calls, (call) => call.at.slice(0, 7)).sort((a, b) => a.label.localeCompare(b.label)),
+    months: groupBy(calls, (call) => call.at.slice(0, 7)).toSorted((a, b) => a.label.localeCompare(b.label)),
     totals,
   };
 }

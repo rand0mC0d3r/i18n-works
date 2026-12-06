@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { createI18nWorksPlugin } from "../src/plugin.js";
 
-describe("locale configuration", () => {
-  // Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
-  const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
-  const configure = (options: unknown) => {
-    const plugin = i18nWorks(options) as unknown as {
-      config: (c: { root: string }, env: { command: string; mode: string }) => void;
-    };
-    plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
+// Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
+const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
+const configure = (options: unknown) => {
+  const plugin = i18nWorks(options) as unknown as {
+    config: (c: { root: string }, env: { command: string; mode: string }) => void;
   };
+  plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
+};
 
+describe("locale configuration", () => {
   it("rejects a locale that is not configured", () => {
     const plugin = i18nWorks({
       locale: "fr",

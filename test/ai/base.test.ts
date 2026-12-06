@@ -5,6 +5,7 @@ import type { TranslationRequest } from "../../src/types.js";
 
 const request = (id: string): TranslationRequest => ({ context: "", id, source: "Save" });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
 const chat = (content: unknown) =>
   new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }] }), { status: 200 });
 const rateLimited = (retryAfter?: string) =>
@@ -12,7 +13,6 @@ const rateLimited = (retryAfter?: string) =>
 
 describe("BatchedProvider retries", () => {
   let fetchMock: Mock<typeof fetch>;
-  const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();

@@ -46,6 +46,8 @@ const PANE_MIN = 24;
 const PANE_MAX = 48;
 const MIN_PANE_COLUMN = 12;
 const MISSING = "(missing)";
+const cell = (value: string | undefined): Segment[] =>
+  value === undefined ? [{ role: "missing", text: MISSING }] : [{ text: value }];
 
 export function renderComparison(
   state: CompareState,
@@ -64,8 +66,6 @@ export function renderComparison(
     { role: "rule", text: SEPARATOR },
     ...fit(second, column),
   ];
-  const cell = (value: string | undefined): Segment[] =>
-    value === undefined ? [{ role: "missing", text: MISSING }] : [{ text: value }];
   const visible = Math.max(1, size.height - COMPARE_CHROME);
   const { end, start } = windowAround(state.row, rows.length, visible);
   const paneLines = pane === 0 ? [] : detailPane(rows.at(state.row), inspector, visible);

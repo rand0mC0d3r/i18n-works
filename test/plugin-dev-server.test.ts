@@ -7,28 +7,28 @@ import { RUNTIME_MODULE } from "../src/compiler/transform.js";
 import type { TranslationProvider } from "../src/types.js";
 import { context, fakeProvider, type FakeServer, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 
+function server(): FakeServer {
+  const handlers: Record<string, (file: string) => void> = {};
+  return {
+    handlers,
+    moduleGraph: {
+      getModuleById: vi.fn<(id: string) => unknown>(() => ({ id: "runtime" })),
+      invalidateModule: vi.fn<(module: unknown) => void>(),
+    },
+    watcher: {
+      on: (event, handler) => {
+        handlers[event] = handler;
+      },
+    },
+    ws: { send: vi.fn<(payload: unknown) => void>() },
+  };
+}
+
 describe("i18nWorks plugin", () => {
   const fixture = usePluginFixture();
   const { srcFile, start } = fixture;
 
   describe("dev server", () => {
-    function server(): FakeServer {
-      const handlers: Record<string, (file: string) => void> = {};
-      return {
-        handlers,
-        moduleGraph: {
-          getModuleById: vi.fn<(id: string) => unknown>(() => ({ id: "runtime" })),
-          invalidateModule: vi.fn<(module: unknown) => void>(),
-        },
-        watcher: {
-          on: (event, handler) => {
-            handlers[event] = handler;
-          },
-        },
-        ws: { send: vi.fn<(payload: unknown) => void>() },
-      };
-    }
-
     it("restarts the dev server when vite-i18n.config.js changes, and ignores other files", () => {
       const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
       const restart = vi.fn<() => Promise<void>>(() => Promise.resolve());

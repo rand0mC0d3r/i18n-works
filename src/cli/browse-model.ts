@@ -106,7 +106,7 @@ export function renderScreen(
 
 /** How many active registry entries each component has. Empty when there are none. */
 function componentSegments(report: StatsReport | undefined): Segment[] {
-  const components = Object.entries(report?.registry.byComponent ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const components = Object.entries(report?.registry.byComponent ?? {}).toSorted(([a], [b]) => a.localeCompare(b));
   if (components.length === 0) return [];
   return [
     { role: "hint", text: "By component:" },

@@ -72,7 +72,7 @@ describe("prune", () => {
     expect(result.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
     expect(result.catalogs).toHaveLength(1);
     expect(result.catalogs[0].file).toBe(path.join(outDir, "locales", "de.json"));
-    expect(result.catalogs[0].removed.sort()).toEqual(["gone", "recent"]);
+    expect(result.catalogs[0].removed.toSorted()).toEqual(["gone", "recent"]);
     expect(result.removedLocaleFiles).toEqual([]);
 
     const saved = JSON.parse(await readFile(path.join(outDir, "registry.json"), "utf8")) as Registry;

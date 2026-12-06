@@ -14,13 +14,14 @@ type AnthropicBody = {
   system: string;
 };
 
+const provider = (extra = {}) =>
+  new AnthropicProvider({ apiKey: "sk-ant-test", model: "claude-test", retryDelayMs: 0, ...extra });
+
 const messageResponse = (text: string, status = 200) =>
   new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
 
 describe("AnthropicProvider", () => {
   let fetchMock: Mock<typeof fetch>;
-  const provider = (extra = {}) =>
-    new AnthropicProvider({ apiKey: "sk-ant-test", model: "claude-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();

@@ -71,12 +71,12 @@ describe("transformSource", () => {
   });
 });
 
-describe("transformSource in Svelte and Astro files", () => {
-  const values = (code: string, filename: string) => {
-    const found = withIds(extractMessages(code, filename));
-    return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }).code;
-  };
+const values = (code: string, filename: string) => {
+  const found = withIds(extractMessages(code, filename));
+  return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }).code;
+};
 
+describe("transformSource in Svelte and Astro files", () => {
   it("injects the format import inside the Svelte instance script", () => {
     const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n</script>\n<p>{t("{count} files", { count: 2 })}</p>\n`;
     const out = values(code, "Files.svelte");

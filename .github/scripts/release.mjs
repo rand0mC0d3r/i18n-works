@@ -158,15 +158,15 @@ function nextVersionCommand() {
   console.log(`tag=${version ? `v${version}` : ""}`);
 }
 
+const table = (headers, rows) => [
+  `| ${headers.join(" | ")} |`,
+  `|${headers.map(() => "---").join("|")}|`,
+  ...rows.map((row) => `| ${row.join(" | ")} |`),
+];
+
 function packageCommand(packFile, packageFile) {
   const [pack] = JSON.parse(readFileSync(packFile, "utf8"));
   const pkg = JSON.parse(readFileSync(packageFile, "utf8"));
-  const table = (headers, rows) => [
-    `| ${headers.join(" | ")} |`,
-    `|${headers.map(() => "---").join("|")}|`,
-    ...rows.map((row) => `| ${row.join(" | ")} |`),
-  ];
-
   const lines = [
     "## Package",
     "",
@@ -246,7 +246,7 @@ function tally(files, keyOf) {
     entry.bytes += file.size;
     totals.set(key, entry);
   }
-  return [...totals.entries()].sort((a, b) => b[1].bytes - a[1].bytes);
+  return [...totals.entries()].toSorted((a, b) => b[1].bytes - a[1].bytes);
 }
 
 function typeOf(path) {

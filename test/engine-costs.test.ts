@@ -4,21 +4,22 @@ import { buildCatalogs } from "../src/core/engine.js";
 import type { TranslationProvider } from "../src/types.js";
 import { baseInput, message } from "./engine.helpers.js";
 
+const reportingProvider = (model: string): TranslationProvider => ({
+  translate: vi.fn<TranslationProvider["translate"]>((input) => {
+    input.onUsage?.({
+      ids: input.messages.map((m) => m.id),
+      inputTokens: 1000,
+      model,
+      outputTokens: 500,
+      provider: "openai",
+    });
+    return Promise.resolve(Object.fromEntries(input.messages.map((m) => [m.id, "Speichern"])));
+  }),
+});
+
 describe("buildCatalogs costs", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  const reportingProvider = (model: string): TranslationProvider => ({
-    translate: vi.fn<TranslationProvider["translate"]>((input) => {
-      input.onUsage?.({
-        ids: input.messages.map((m) => m.id),
-        inputTokens: 1000,
-        model,
-        outputTokens: 500,
-        provider: "openai",
-      });
-      return Promise.resolve(Object.fromEntries(input.messages.map((m) => [m.id, "Speichern"])));
-    }),
-  });
   const files = [{ file: "App.tsx", messages: [message(1)] }];
 
   it("records each AI call with its estimated cost when costs is on", async () => {

@@ -171,6 +171,8 @@ correctness = "error"
 "unicorn/prefer-set-has" = "error"
 "unicorn/prefer-string-starts-ends-with" = "error"
 "unicorn/prefer-string-replace-all" = "error"
+"unicorn/consistent-function-scoping" = "error"
+"unicorn/no-array-sort" = "error"
 
 "perfectionist/sort-array-includes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-classes" = ["error", { type = "natural", order = "asc" }]

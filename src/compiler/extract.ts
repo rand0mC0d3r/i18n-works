@@ -110,7 +110,7 @@ export function extractMessages(code: string, filename: string, parsed?: ParsedS
       });
     });
   }
-  return found.sort((a, b) => a.start - b.start);
+  return found.toSorted((a, b) => a.start - b.start);
 }
 
 /**

@@ -250,3 +250,15 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 - `vitest/no-conditional-in-test` flags `if`, ternaries, `&&`, `||` and `??` inside test callbacks. Replace them with a lookup keyed by the input, separate mocks per case, or `toContainEqual(expect.stringContaining(...))`. A guard can move into a module-level helper, because the rule only checks test bodies.
 - `expect.stringMatching` returns `any`. Inside an object literal passed to `toMatchObject`, lint reports `no-unsafe-assignment`. Use `toHaveProperty(key, expect.stringMatching(...))`, where the value parameter is `unknown`.
 - `replace(/…/g, …)` becomes `replaceAll(/…/g, …)`. The regex must keep its `g` flag, so the behaviour is the same.
+
+## 2026-12-06: Sorting with toSorted needs the ES2023 lib, and helpers hoist out of test scopes
+
+`unicorn/no-array-sort` flags `.sort()` on arrays that are used afterwards, including after a spread copy. The fix is `.toSorted()`, which needs the `ES2023` lib because the target stays at ES2022. [tsconfig.json](../tsconfig.json) adds `"lib": ["ES2023", "DOM", "DOM.Iterable"]`. `engines.node` is `>=22.18.0`, which has `toSorted` at runtime.
+
+`unicorn/consistent-function-scoping` flags an inner function that captures nothing from its enclosing function. Module-level bindings are not captures, so the helper moves to module scope. Hoisting one helper can leave another in the same scope with no captures, as with `configure` and `i18nWorks` in [resilience-locale-config.test.ts](../test/resilience-locale-config.test.ts). Move them together.
+
+**What to remember**
+
+- Use `.toSorted()` rather than `[...x].sort()`. The `lib` entry is required for the types to resolve.
+- Test helpers that only use module imports or other module-level helpers belong above the `describe`. A helper that reads a `describe`-level `const` (such as `size`) needs that constant moved up as well.
+- After hoisting, check for a leftover duplicate inside the `describe`. TypeScript does not report it, because the inner binding shadows the outer one.

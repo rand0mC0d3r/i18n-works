@@ -86,7 +86,7 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
 export async function listLanguages(options: LanguageOptions = {}): Promise<LanguageListing> {
   const { localesDir } = resolveCatalogLocation(options);
   const onWarning = options.onWarning ?? consoleWarning;
-  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).sort();
+  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).toSorted();
   const files = await Promise.all(names.map((name) => readLocaleFile(path.join(localesDir, name), onWarning)));
   const languages = names.map((name, index) => ({ file: files[index], locale: name.slice(0, -".json".length) }));
   return { languages: withSourceText(languages, options.sourceLocale ?? "en"), localesDir };

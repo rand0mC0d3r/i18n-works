@@ -169,10 +169,11 @@ export function runBrowser(
   });
 }
 
+const usable = (value: number | undefined, fallback: number): number =>
+  value !== undefined && value > 0 ? value : fallback;
+
 /** The output's size, or 80×24 when it reports no size or a zero one (for example a pseudo-terminal before resizing). */
 function screenSize(output: TerminalOutput): ScreenSize {
-  const usable = (value: number | undefined, fallback: number): number =>
-    value !== undefined && value > 0 ? value : fallback;
   return {
     height: usable(output.rows, DEFAULT_SIZE.height),
     width: usable(output.columns, DEFAULT_SIZE.width),
