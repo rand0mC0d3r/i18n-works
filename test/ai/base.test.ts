@@ -103,7 +103,9 @@ describe("BatchedProvider scheduling and failures", () => {
   });
 
   it("gives up on an empty model reply after the retry budget", async () => {
-    fetchMock.mockResolvedValue(Response.json({ choices: [{ message: { content: null } }] }, { status: 200 }));
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: null } }] }, { status: 200 }))
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: null } }] }, { status: 200 }));
     await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow("no content");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });

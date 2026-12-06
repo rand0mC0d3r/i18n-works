@@ -4,6 +4,20 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: Strict lint rules and what was turned off
+
+The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Most were auto-fixable. Three decisions were made on purpose.
+
+- `unicorn/no-null` and `vitest/require-hook` are off. `null` is a real wire value in [schemas.ts](../src/schemas.ts), and top-level `vi.fn` setup in tests is intentional.
+- `sort-keys` is off for the five files in the `[[lint.overrides]]` block: [validator.ts](../src/validator.ts), [stats.ts](../src/core/stats.ts), [store.ts](../src/io/store.ts), [registry.ts](../src/identity/registry.ts) and [prompt.ts](../src/ai/prompt.ts). Their key order is persisted to `registry.json`, sent to the LLM, or printed by `--json`. Reordering them changes output.
+- `sort-keys` uses `caseSensitive = false`, so it agrees with `perfectionist/sort-objects` on keys such as `SOUTH_AMERICA` and `SOUTHEAST_ASIA` in [locales.ts](../src/locales.ts).
+
+**What to remember**
+
+- `vi.fn().mockResolvedValue(response)` returns the same `Response` on every call. The second read fails with `Body is unusable`. The `prefer-mock-promise-shorthand` auto-fix can introduce this, so use `vi.fn(() => Promise.resolve(...))` or `mockResolvedValueOnce` chains when a mock is called more than once.
+- `async () => value` with no `await` fails `@typescript-eslint/require-await`. Use `() => Promise.resolve(value)` instead.
+- `new Response(JSON.stringify(x), init)` becomes `Response.json(x, init)` (`unicorn/prefer-response-static-json`).
+
 ## 2026-12-06: Lint rules that conflict with each other
 
 `import/consistent-type-specifier-style` moves inline `type` specifiers onto separate `import type` lines. `no-duplicate-imports` then flags those pairs unless `allowSeparateTypeImports = true` is set in [bunfig.toml](../bunfig.toml). That matches `@typescript-eslint/consistent-type-imports`, which already prefers separate type imports.

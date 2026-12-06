@@ -23,7 +23,7 @@ describe("provider presets", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse());
+    fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(chatResponse()));
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {
@@ -68,7 +68,7 @@ describe("provider presets for local and hosted services", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse());
+    fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(chatResponse()));
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {
