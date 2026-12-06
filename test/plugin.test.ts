@@ -468,7 +468,9 @@ describe("i18nWorks plugin", () => {
       hooks.configureServer(dev);
       dev.handlers["add"](path.join(root, "src", "styles.css"));
       dev.handlers["add"](path.join(root, "src", "App.test.tsx"));
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 250);
+      });
       expect(dev.ws.send).not.toHaveBeenCalled();
     });
 
@@ -480,7 +482,9 @@ describe("i18nWorks plugin", () => {
       hooks.configureServer(dev);
 
       dev.handlers["unlink"](path.join(root, "src", "unknown.tsx"));
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 250);
+      });
       expect(dev.ws.send).not.toHaveBeenCalled();
 
       await rm(srcFile());
@@ -496,7 +500,9 @@ describe("i18nWorks plugin", () => {
       hooks.configureServer(dev);
       dev.handlers["add"](path.join(root, "src", "New.tsx"));
       hooks.closeBundle();
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 250);
+      });
       expect(dev.ws.send).not.toHaveBeenCalled();
     });
 

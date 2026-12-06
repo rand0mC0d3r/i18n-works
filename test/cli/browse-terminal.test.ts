@@ -28,7 +28,10 @@ function streams({ tty = false, columns, rows }: { tty?: boolean; columns?: numb
 }
 
 /** Lets pending stream events run, so the browser has handled the last key before the next one is sent. */
-const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
+const tick = () =>
+  new Promise<void>((resolve) => {
+    setImmediate(resolve);
+  });
 
 async function press(input: PassThrough, ...keys: string[]): Promise<void> {
   for (const key of keys) {
@@ -195,7 +198,12 @@ describe("runBrowser", () => {
 
     it("ignores keys while a prune is running", async () => {
       let finish: ((data: BrowserData) => void) | undefined;
-      const prune = vi.fn(() => new Promise<BrowserData>((resolve) => (finish = resolve)));
+      const prune = vi.fn(
+        () =>
+          new Promise<BrowserData>((resolve) => {
+            finish = resolve;
+          }),
+      );
       const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
       const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending, prune });
       await tick();
@@ -222,7 +230,12 @@ describe("runBrowser", () => {
   describe("translate", () => {
     it("runs the translation on t, shows progress, then the result and the reloaded languages", async () => {
       let finish: ((data: BrowserData) => void) | undefined;
-      const translate = vi.fn(() => new Promise<BrowserData>((resolve) => (finish = resolve)));
+      const translate = vi.fn(
+        () =>
+          new Promise<BrowserData>((resolve) => {
+            finish = resolve;
+          }),
+      );
       const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
       const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, translate });
       await tick();

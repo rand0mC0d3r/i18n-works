@@ -321,7 +321,9 @@ describe("mapWithConcurrency", () => {
     const results = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => {
       active++;
       peak = Math.max(peak, active);
-      await new Promise((resolve) => setTimeout(resolve, 5));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 5);
+      });
       active--;
       return n * 10;
     });

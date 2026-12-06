@@ -55,7 +55,10 @@ function parseRetryAfter(header: string | null, now = Date.now()): number | unde
   return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 /** Builds the system instruction that tells the model the locale pair and to reply with a bare JSON ID-to-text object. */
 export function systemPrompt(input: TranslateInput): string {

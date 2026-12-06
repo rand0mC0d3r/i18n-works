@@ -50,7 +50,9 @@ export class Semaphore {
       this.available--;
       return Promise.resolve();
     }
-    return new Promise((resolve) => this.waiters.push(resolve));
+    return new Promise((resolve) => {
+      this.waiters.push(resolve);
+    });
   }
 
   private release(): void {
