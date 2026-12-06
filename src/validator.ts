@@ -2,10 +2,10 @@
 // module, which is embedded via toString().
 
 /** One step in the path to a value: an object key or an array index. */
-export type PathKey = string | number;
+type PathKey = string | number;
 
 /** A problem found while checking a value. `path` is empty when the root value itself is wrong. */
-export interface Issue {
+interface Issue {
   readonly path: readonly PathKey[];
   readonly message: string;
 }

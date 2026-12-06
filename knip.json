@@ -1,0 +1,6 @@
+{
+  "entry": ["scripts/check.ts"],
+  "ignoreBinaries": ["lint"],
+  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-unused-imports"],
+  "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "*.ts"]
+}

@@ -8,7 +8,7 @@ import { loadPeer } from "./peer.js";
 let compiler: typeof SvelteCompiler | undefined;
 
 /** Parses a component with Svelte's modern AST, whose positions are already offsets into the file. */
-export function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Root {
+function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Root {
   compiler ??= loadPeer("svelte/compiler", "svelte", "Svelte") as typeof SvelteCompiler;
   try {
     return compiler.parse(code, { modern: true });

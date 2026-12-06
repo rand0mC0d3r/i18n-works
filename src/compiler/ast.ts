@@ -4,7 +4,7 @@ export type Node = ESTree.Node;
 export type StringLiteral = ESTree.StringLiteral;
 
 /** Nodes from the root down to a node's parent, in order. */
-export type Ancestors = Node[];
+type Ancestors = Node[];
 /** Callback invoked by {@link walk} for every node, with its ancestors. Returning `false` skips the node's children. */
 export type Visitor = (node: Node, ancestors: Ancestors) => void | boolean;
 

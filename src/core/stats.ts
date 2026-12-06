@@ -19,7 +19,7 @@ export interface LocaleStats {
 }
 
 /** Registry-level counts and the orphaned entries that are waiting for pruning. */
-export interface RegistryStats {
+interface RegistryStats {
   total: number;
   active: number;
   orphaned: number;

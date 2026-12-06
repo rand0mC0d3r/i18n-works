@@ -7,7 +7,7 @@ import { systemPrompt } from "./prompt.js";
 import { parseCatalog } from "./reply.js";
 
 /** How a provider describes its reply for cost logging: its family, the model, and the token counts in the envelope. */
-export interface UsageSource<E> {
+interface UsageSource<E> {
   /** Provider family, which keys the price table. */
   provider: UsageReport["provider"];
   model: string;

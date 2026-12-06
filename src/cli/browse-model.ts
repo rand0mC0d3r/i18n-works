@@ -1,14 +1,7 @@
 import type { LocaleStats, StatsReport } from "../core/stats.js";
 import { type Inspector, NO_INSPECTOR, renderComparison } from "./browse-compare.js";
 import { type CostSummary, NO_COSTS, renderCosts } from "./browse-costs.js";
-import {
-  type ComparisonRow,
-  comparisonRows,
-  type Language,
-  messageTotal,
-  translatedCount,
-  withSourceText,
-} from "./browse-data.js";
+import { comparisonRows, type Language, messageTotal, translatedCount, withSourceText } from "./browse-data.js";
 import {
   fit,
   hints,
@@ -25,7 +18,6 @@ import { type Paint, plainPaint, type Role } from "./browse-style.js";
 export {
   type BrowseKey,
   type BrowseState,
-  type ComparisonRow,
   comparisonRows,
   type Inspector,
   type Language,
@@ -37,7 +29,7 @@ export {
 };
 
 /** What `prune` would remove, counted by {@link PrunePlan}-style totals. */
-export interface PruneSummary {
+interface PruneSummary {
   orphanedEntries: number;
   staleKeys: number;
   unconfiguredFiles: number;

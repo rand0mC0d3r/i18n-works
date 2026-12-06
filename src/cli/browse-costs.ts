@@ -12,7 +12,7 @@ import {
 import type { Paint } from "./browse-style.js";
 
 /** Totals over a set of AI calls. */
-export interface CostTotals {
+interface CostTotals {
   calls: number;
   inputTokens: number;
   outputTokens: number;
@@ -23,7 +23,7 @@ export interface CostTotals {
 }
 
 /** The totals for one model or one month. */
-export interface CostRow {
+interface CostRow {
   label: string;
   totals: CostTotals;
 }
