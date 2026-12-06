@@ -1,6 +1,7 @@
 import { describe, expect, it, type Mock, vi } from "vitest";
 
-import { FallbackProvider, resolveProvider } from "../src/ai/fallback.js";
+import { FallbackProvider } from "../src/ai/fallback.js";
+import { resolveProvider } from "../src/ai/resolve.js";
 import { PartialTranslationError } from "../src/errors.js";
 import type { Catalog, TranslationProvider, TranslationRequest } from "../src/types.js";
 
@@ -22,35 +23,6 @@ type Translate = TranslationProvider["translate"];
 function fake(result: () => Promise<Catalog>): { translate: Mock<Translate> } {
   return { translate: vi.fn<Translate>(result) };
 }
-
-describe("resolveProvider", () => {
-  it("returns a single provider unchanged", () => {
-    const provider = fake(() => Promise.resolve({}));
-    expect(resolveProvider(provider)).toBe(provider);
-  });
-
-  it("returns undefined when nothing is configured", () => {
-    expect(resolveProvider(undefined)).toBeUndefined();
-    expect(resolveProvider({ anthropic: undefined, openai: undefined })).toBeUndefined();
-  });
-
-  it("returns the only configured provider without wrapping it", () => {
-    const anthropic = fake(() => Promise.resolve({}));
-    expect(resolveProvider({ anthropic, openai: undefined })).toBe(anthropic);
-  });
-
-  it("rejects a primary that is not configured", () => {
-    expect(() => resolveProvider({ primary: "openai", anthropic: fake(() => Promise.resolve({})) })).toThrow(
-      /primary provider "openai" is not configured/,
-    );
-  });
-
-  it("rejects an entry that is not a provider", () => {
-    expect(() => resolveProvider({ anthropic: "key" as unknown as TranslationProvider })).toThrow(
-      /provider "anthropic" must be/,
-    );
-  });
-});
 
 describe("FallbackProvider", () => {
   it("sends message IDs that match Object.prototype names to the fallback", async () => {
@@ -136,5 +108,46 @@ describe("FallbackProvider", () => {
     expect(error).toBeInstanceOf(PartialTranslationError);
     expect((error as PartialTranslationError).partial).toEqual({ a: "A" });
     expect((error as PartialTranslationError).failed).toBe(2);
+  });
+
+  it("resolves to an empty catalog without throwing when every provider returns nothing", async () => {
+    const provider = new FallbackProvider([
+      { name: "anthropic", provider: fake(() => Promise.resolve({})) },
+      { name: "openai", provider: fake(() => Promise.resolve({})) },
+    ]);
+
+    await expect(provider.translate(input)).resolves.toEqual({});
+  });
+
+  it("counts a provider that throws undefined as a failure and falls back", async () => {
+    const onFallback = vi.fn();
+    // Deliberately a non-Error rejection reason: a bare `undefined` must still trigger the fallback.
+    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the test needs an undefined reason
+    const primary = fake(() => Promise.reject(undefined));
+    const secondary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
+    const provider = new FallbackProvider(
+      [
+        { name: "anthropic", provider: primary },
+        { name: "openai", provider: secondary },
+      ],
+      onFallback,
+    );
+
+    expect(await provider.translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(onFallback).toHaveBeenCalledWith(expect.stringContaining("anthropic failed (undefined)"));
+  });
+
+  it("reports a provider that silently leaves messages out before sending them on", async () => {
+    const onFallback = vi.fn();
+    const provider = new FallbackProvider(
+      [
+        { name: "anthropic", provider: fake(() => Promise.resolve({ a: "A" })) },
+        { name: "openai", provider: fake(() => Promise.resolve({ b: "B", c: "C" })) },
+      ],
+      onFallback,
+    );
+
+    expect(await provider.translate(input)).toEqual({ a: "A", b: "B", c: "C" });
+    expect(onFallback).toHaveBeenCalledWith("anthropic left 2 messages untranslated; sending the rest to openai.");
   });
 });

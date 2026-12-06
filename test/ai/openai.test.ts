@@ -192,6 +192,30 @@ describe("OpenAICompatibleProvider", () => {
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow();
   });
 
+  it("reports usage for a billed reply that fails to parse, before the error is thrown", async () => {
+    const onUsage = vi.fn();
+    fetchMock.mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [{ message: { role: "assistant", content: "Sure! Here you go." }, finish_reason: "stop" }],
+          usage: { prompt_tokens: 80, completion_tokens: 20 },
+        }),
+        { status: 200 },
+      ),
+    );
+
+    await expect(provider({ maxRetries: 0 }).translate({ ...input([request("a")]), onUsage })).rejects.toThrow(
+      "invalid JSON",
+    );
+    expect(onUsage).toHaveBeenCalledWith({
+      provider: "openai",
+      model: "gpt-test",
+      ids: ["a"],
+      inputTokens: 80,
+      outputTokens: 20,
+    });
+  });
+
   it("fails the batch when the reply is not JSON", async () => {
     fetchMock.mockResolvedValue(chatResponse("Sure! Here you go."));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("invalid JSON");

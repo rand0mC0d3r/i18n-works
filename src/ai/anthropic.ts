@@ -1,6 +1,7 @@
 import { anthropicMessageSchema } from "../schemas.js";
 import type { Catalog, TranslateInput } from "../types.js";
-import { BatchedProvider, type BatchedProviderOptions, systemPrompt, userContent } from "./base.js";
+import { BatchedProvider, type BatchedProviderOptions } from "./base.js";
+import { userContent } from "./prompt.js";
 
 /** Default API endpoint for the Anthropic Messages API. */
 const ANTHROPIC_BASE_URL = "https://api.anthropic.com/v1";
@@ -19,24 +20,23 @@ export interface AnthropicOptions extends BatchedProviderOptions {
 
 /** Translates batches through the Anthropic Messages API. The reply's text blocks are joined before parsing. */
 export class AnthropicProvider extends BatchedProvider<AnthropicOptions> {
-  protected async request(input: TranslateInput): Promise<Catalog> {
-    return this.complete(
-      `${this.options.baseURL ?? ANTHROPIC_BASE_URL}/messages`,
-      { "x-api-key": this.options.apiKey, "anthropic-version": ANTHROPIC_VERSION },
-      {
+  protected async request(input: TranslateInput, system: string): Promise<Catalog> {
+    return this.complete(input, {
+      url: `${this.options.baseURL ?? ANTHROPIC_BASE_URL}/messages`,
+      headers: { "x-api-key": this.options.apiKey, "anthropic-version": ANTHROPIC_VERSION },
+      body: {
         model: this.options.model,
         max_tokens: this.options.maxTokens ?? 8192,
-        system: systemPrompt(input),
+        system,
         messages: [{ role: "user", content: userContent(input.messages) }],
       },
-      anthropicMessageSchema,
-      (envelope) =>
+      schema: anthropicMessageSchema,
+      text: (envelope) =>
         envelope.content
           .filter((block) => block.type === "text")
           .map((block) => block.text ?? "")
           .join(""),
-      input,
-      {
+      usage: {
         provider: "anthropic",
         model: this.options.model,
         tokens: (envelope) => ({
@@ -44,6 +44,6 @@ export class AnthropicProvider extends BatchedProvider<AnthropicOptions> {
           outputTokens: envelope.usage?.output_tokens ?? undefined,
         }),
       },
-    );
+    });
   }
 }

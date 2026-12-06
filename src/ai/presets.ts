@@ -32,7 +32,13 @@ export enum LocalService {
   DockerModelRunner = "dockermodelrunner",
 }
 
-const HOSTED_PRESETS: Record<OpenAIHostedService, { baseURL?: string; model: string }> = {
+/** True when a configured value is present and non-empty. */
+const isSet = (value: string | undefined): value is string => value !== undefined && value !== "";
+
+/** Endpoint and default model per hosted service. Anthropic and Gemini use their own APIs, so they have no `baseURL`. */
+const HOSTED_PRESETS: Record<HostedService, { baseURL?: string; model: string }> = {
+  [HostedService.Anthropic]: { model: "claude-haiku-5-5" },
+  [HostedService.Gemini]: { model: "gemini-3.5-flash-lite" },
   [HostedService.OpenAI]: { model: "gpt-4.1-mini" },
   [HostedService.Mistral]: { baseURL: "https://api.mistral.ai/v1", model: "mistral-small-latest" },
   [HostedService.Groq]: { baseURL: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
@@ -78,16 +84,20 @@ type HostedProvider<S extends HostedService> = S extends HostedService.Anthropic
 
 type OpenAIHostedService = Exclude<HostedService, HostedService.Anthropic | HostedService.Gemini>;
 
+/** Builds the factory for a service that speaks the OpenAI chat completions API, labelling its usage with the service. */
 const openAICompatible = (service: OpenAIHostedService) => (apiKey: string, model?: string) =>
   new OpenAICompatibleProvider({
     apiKey,
     baseURL: HOSTED_PRESETS[service].baseURL,
     model: model ?? HOSTED_PRESETS[service].model,
+    service,
   });
 
 const HOSTED_FACTORIES: { [S in HostedService]: (apiKey: string, model?: string) => HostedProvider<S> } = {
-  [HostedService.Anthropic]: (apiKey, model) => new AnthropicProvider({ apiKey, model: model ?? "claude-haiku-5-5" }),
-  [HostedService.Gemini]: (apiKey, model) => new GeminiProvider({ apiKey, model: model ?? "gemini-3.5-flash-lite" }),
+  [HostedService.Anthropic]: (apiKey, model) =>
+    new AnthropicProvider({ apiKey, model: model ?? HOSTED_PRESETS[HostedService.Anthropic].model }),
+  [HostedService.Gemini]: (apiKey, model) =>
+    new GeminiProvider({ apiKey, model: model ?? HOSTED_PRESETS[HostedService.Gemini].model }),
   [HostedService.OpenAI]: openAICompatible(HostedService.OpenAI),
   [HostedService.Mistral]: openAICompatible(HostedService.Mistral),
   [HostedService.Groq]: openAICompatible(HostedService.Groq),
@@ -113,7 +123,7 @@ export function hosted<S extends HostedService>(
   apiKey: string | undefined,
   model?: string,
 ): HostedProvider<S> | undefined {
-  return apiKey !== undefined && apiKey !== "" ? HOSTED_FACTORIES[service](apiKey, model) : undefined;
+  return isSet(apiKey) ? HOSTED_FACTORIES[service](apiKey, model) : undefined;
 }
 
 /**
@@ -125,8 +135,8 @@ export function local(
   model: string | undefined,
   baseURL?: string,
 ): OpenAICompatibleProvider | undefined {
-  if (model === undefined || model === "") return undefined;
-  return new OpenAICompatibleProvider({ baseURL: baseURL ?? LOCAL_BASE_URLS[service], model });
+  if (!isSet(model)) return undefined;
+  return new OpenAICompatibleProvider({ baseURL: baseURL ?? LOCAL_BASE_URLS[service], model, service });
 }
 
 /**

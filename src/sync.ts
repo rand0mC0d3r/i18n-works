@@ -3,7 +3,7 @@ import path from "node:path";
 
 import type { Logger, ResolvedConfig } from "vite";
 
-import { resolveProvider } from "./ai/fallback.js";
+import { resolveProvider } from "./ai/resolve.js";
 import { extractMessages } from "./compiler/extract.js";
 import { mapWithConcurrency } from "./core/concurrency.js";
 import { buildCatalogs } from "./core/engine.js";

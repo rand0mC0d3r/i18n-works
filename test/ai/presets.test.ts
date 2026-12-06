@@ -52,6 +52,19 @@ describe("provider presets", () => {
     ).toBe("mistral-large-latest");
   });
 
+  it("labels usage with the hosted or local service name", async () => {
+    const onUsage = vi.fn();
+    await must(hosted(HostedService.Mistral, "key")).translate({ ...input, onUsage });
+    expect(onUsage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ provider: "openai-compatible", service: "mistral" }),
+    );
+
+    await must(local(LocalService.Ollama, "qwen2.5:7b")).translate({ ...input, onUsage });
+    expect(onUsage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ provider: "openai-compatible", service: "ollama" }),
+    );
+  });
+
   it("uses the local runtime's default address, or the given override", async () => {
     await must(local(LocalService.Ollama, "qwen2.5:7b")).translate(input);
     expect((fetchMock.mock.calls[0] as [string])[0]).toBe("http://localhost:11434/v1/chat/completions");

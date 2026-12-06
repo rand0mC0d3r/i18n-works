@@ -1,18 +1,32 @@
 import { Semaphore } from "../core/concurrency.js";
 import { PartialTranslationError } from "../errors.js";
-import { translationMapSchema } from "../schemas.js";
 import type { Catalog, TranslateInput, TranslationProvider, TranslationRequest, UsageReport } from "../types.js";
 import { safeParse, type Schema } from "../validator.js";
+import { postJson, ProviderError } from "./http.js";
+import { systemPrompt } from "./prompt.js";
+import { parseCatalog } from "./reply.js";
 
-/** How a provider describes its reply for cost logging: its name, the model, and the token counts in the envelope. */
+/** How a provider describes its reply for cost logging: its family, the model, and the token counts in the envelope. */
 export interface UsageSource<E> {
+  /** Provider family, which keys the price table. */
   provider: UsageReport["provider"];
   model: string;
+  /** Configured service name shown in cost logs in place of the family, such as `mistral`. */
+  service?: string | undefined;
   tokens: (envelope: E) => Pick<UsageReport, "inputTokens" | "outputTokens">;
 }
 
-/** Upper bound on how long a `Retry-After` header can delay a retry. */
-const MAX_RETRY_AFTER_MS = 60_000;
+/** Everything {@link BatchedProvider.complete} needs to send one batch and read its reply. */
+export interface CompletionRequest<E> {
+  url: string;
+  headers: Record<string, string>;
+  body: unknown;
+  /** Validates the provider's response envelope. An invalid envelope is treated as an empty reply. */
+  schema: Schema<E>;
+  /** Extracts the model's text from a valid envelope. */
+  text: (envelope: E) => string | undefined;
+  usage: UsageSource<E>;
+}
 
 /** Tuning options shared by every HTTP provider that sends messages in batches. */
 export interface BatchedProviderOptions {
@@ -31,67 +45,10 @@ export interface BatchedProviderOptions {
   concurrency?: number;
 }
 
-/**
- * Error raised for failures in a provider's response. `retryable` tells the batch retry loop whether another attempt
- * may succeed; `retryAfterMs` carries the server's Retry-After hint when one was sent.
- */
-export class ProviderError extends Error {
-  constructor(
-    message: string,
-    readonly retryable: boolean,
-    readonly retryAfterMs?: number,
-  ) {
-    super(message);
-  }
-}
-
-/** Accepts both forms of Retry-After: delay in seconds, or an HTTP date. */
-function parseRetryAfter(header: string | null, now = Date.now()): number | undefined {
-  if (header === null || header === "") return undefined;
-  const seconds = Number(header);
-  if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, MAX_RETRY_AFTER_MS);
-  const date = Date.parse(header);
-  if (Number.isNaN(date)) return undefined;
-  return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
-}
-
 const sleep = (ms: number) =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-
-/** Builds the system instruction that tells the model the locale pair and to reply with a bare JSON ID-to-text object. */
-export function systemPrompt(input: TranslateInput): string {
-  return `You are a professional software localization engine. Translate UI messages from ${input.sourceLocale} to ${input.targetLocale}. Preserve placeholders exactly. Some messages use ICU MessageFormat, such as {name}, {count, plural, one {# file} other {# files}} or {gender, select, ...}. Keep argument names, the keywords (one, other, select, plural, ...) and the # symbol unchanged, translate only the text inside the branches, and write the plural branches the target language needs. Messages marked "autoPlural" are natural-language count templates: convert their source to valid ICU plural syntax using the count argument, include language-appropriate categories (zero, one, two, few, many, other as needed), and include an explicit =0 branch when natural UI wording is different. A "hint" on an autoPlural message gives free-form source-author guidance for special count-dependent wording or thresholds; apply it naturally in the target language, using exact =N branches when a hint identifies specific counts and normal plural categories for ranges. Preserve {count} semantics and translate only the words inside branches. Respect context and UI conventions. When the source and target locales are the same, the source text is only a seed: rewrite it to apply the hint, keeping its placeholders. Keep the rewrite's length proportional to the seed: a one-word seed gets back one to three words, and a longer seed gets a proportionally longer rewrite, never a paragraph. A "hint" on a message without autoPlural is free-form author context, such as tone or audience; follow it in the wording while keeping every placeholder unchanged. Return ONLY a JSON object mapping message IDs to translated strings. Do not translate product names or code.`;
-}
-
-/** Serializes messages as a JSON array of `{ id, text, context }` for the user turn of the prompt. */
-export function userContent(messages: TranslationRequest[]): string {
-  return JSON.stringify(
-    messages.map((m) => ({
-      id: m.id,
-      text: m.source,
-      context: m.context,
-      ...(m.autoPlural === true ? { autoPlural: true } : {}),
-      ...(m.hint !== undefined && m.hint.length > 0 ? { hint: m.hint } : {}),
-    })),
-  );
-}
-
-/**
- * Builds a retryable-or-not error from a non-2xx response. The body is not included: provider error payloads can echo
- * credentials or source text into logs.
- */
-async function httpError(response: Response): Promise<Error> {
-  const retryable =
-    response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500;
-  await response.body?.cancel().catch(() => undefined);
-  return new ProviderError(
-    `Translation API failed (${response.status})`,
-    retryable,
-    parseRetryAfter(response.headers.get("retry-after")),
-  );
-}
 
 /**
  * Shared batching, concurrency and retry logic for HTTP translation providers. Subclasses implement one request per
@@ -115,8 +72,9 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
     for (let start = 0; start < input.messages.length; start += batchSize)
       batches.push(input.messages.slice(start, start + batchSize));
 
+    const system = systemPrompt(input);
     const settled = await Promise.allSettled(
-      batches.map((batch) => this.translateBatch({ ...input, messages: batch })),
+      batches.map((batch) => this.translateBatch({ ...input, messages: batch }, system)),
     );
     const result: Catalog = {};
     const errors: unknown[] = [];
@@ -144,13 +102,13 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
    * Runs one batch, retrying retryable failures with exponential backoff (`retryDelayMs * 2^attempt`, jittered) up to
    * `maxRetries` extra attempts. Non-retryable errors are rethrown immediately.
    */
-  private async translateBatch(input: TranslateInput): Promise<Catalog> {
+  private async translateBatch(input: TranslateInput, system: string): Promise<Catalog> {
     const maxRetries = this.options.maxRetries ?? 2;
     const retryDelayMs = this.options.retryDelayMs ?? 500;
     for (let attempt = 0; ; attempt++) {
       try {
         // The slot is held only while a request is in flight, so a batch waiting out a backoff does not block others.
-        return await this.slots.run(() => this.request(input));
+        return await this.slots.run(() => this.request(input, system));
       } catch (error) {
         // Errors thrown by fetch itself (network failure, timeout) are transient and retried.
         const retryable = !(error instanceof ProviderError) || error.retryable;
@@ -163,69 +121,23 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
   }
 
   /** Sends one batch to the provider and returns the translations it produced for the requested IDs. */
-  protected abstract request(input: TranslateInput): Promise<Catalog>;
+  protected abstract request(input: TranslateInput, system: string): Promise<Catalog>;
 
   /**
-   * POSTs a JSON body with the given headers and returns the parsed JSON reply. Non-2xx replies throw a classified
-   * error.
+   * Sends one batch and reads its translations from the reply. Usage is reported to `input.onUsage` before the reply is
+   * parsed, so a billed reply that turns out unusable still shows up in the cost log.
    */
-  protected async post(url: string, headers: Record<string, string>, body: unknown): Promise<unknown> {
-    const response = await fetch(url, {
-      method: "POST",
-      signal: AbortSignal.timeout(this.options.timeoutMs ?? 60_000),
-      headers: { ...headers, "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (!response.ok) throw await httpError(response);
-    return response.json();
-  }
-
-  /**
-   * Posts one batch and reads its translations from the reply. `parse` validates the provider's response envelope and
-   * `text` extracts the model's text from it. An invalid envelope is treated as an empty reply. `usage` describes the
-   * reply for `input.onUsage`, which is called only once the translations have been read.
-   */
-  protected async complete<E>(
-    url: string,
-    headers: Record<string, string>,
-    body: unknown,
-    schema: Schema<E>,
-    text: (envelope: E) => string | undefined,
-    input: TranslateInput,
-    usage: UsageSource<E>,
-  ): Promise<Catalog> {
-    const envelope = safeParse(schema, await this.post(url, headers, body));
-    const catalog = this.toCatalog(envelope.ok ? text(envelope.value) : undefined, input.messages);
+  protected async complete<E>(input: TranslateInput, request: CompletionRequest<E>): Promise<Catalog> {
+    const response = await postJson(request.url, request.headers, request.body, this.options.timeoutMs ?? 60_000);
+    const envelope = safeParse(request.schema, response);
+    const { usage } = request;
     input.onUsage?.({
       provider: usage.provider,
       model: usage.model,
+      ...(usage.service === undefined ? {} : { service: usage.service }),
       ids: input.messages.map((m) => m.id),
       ...(envelope.ok ? usage.tokens(envelope.value) : {}),
     });
-    return catalog;
-  }
-
-  /**
-   * Parses the model's text reply, which must be a JSON object mapping IDs to strings. A surrounding Markdown code
-   * fence is stripped first, because models sometimes add one even when told not to.
-   */
-  protected toCatalog(content: string | undefined, messages: TranslationRequest[]): Catalog {
-    const text = content?.trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
-    if (text === undefined || text === "") throw new ProviderError("Translation provider returned no content", true);
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      throw new ProviderError("Translation provider returned invalid JSON", true);
-    }
-    const map = safeParse(translationMapSchema, parsed);
-    if (!map.ok) throw new ProviderError("Translation provider returned a non-object", true);
-    // Keep only usable strings for the IDs that were requested; the caller decides what to do with the rest.
-    const requested = new Set(messages.map((m) => m.id));
-    const result: Catalog = {};
-    for (const [id, text] of Object.entries(map.value)) {
-      if (requested.has(id) && typeof text === "string" && text.trim()) result[id] = text;
-    }
-    return result;
+    return parseCatalog(envelope.ok ? request.text(envelope.value) : undefined, input.messages);
   }
 }

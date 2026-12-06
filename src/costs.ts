@@ -42,7 +42,7 @@ export function logUsage(sourceLocale: string, locale: string, report: UsageRepo
   const cost = estimateCost(report);
   const price = cost === undefined ? "cost unknown" : `cost $${cost.toFixed(6)}`;
   costLog(
-    `${sourceLocale} -> ${locale} ${report.ids.length} messages (${report.ids.join(", ")}) via ${report.provider} ${report.model}: ${tokens}, ${price}`,
+    `${sourceLocale} -> ${locale} ${report.ids.length} messages (${report.ids.join(", ")}) via ${report.service ?? report.provider} ${report.model}: ${tokens}, ${price}`,
   );
 }
 

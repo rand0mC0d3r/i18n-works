@@ -28,7 +28,8 @@ export default function i18nWorks(...legacyOptions: never[]): Plugin {
 }
 
 export { PartialTranslationError } from "./errors.js";
-export { FallbackProvider, resolveProvider } from "./ai/fallback.js";
+export { FallbackProvider } from "./ai/fallback.js";
+export { resolveProvider } from "./ai/resolve.js";
 export { OpenAICompatibleProvider } from "./ai/openai.js";
 export type { OpenAICompatibleOptions } from "./ai/openai.js";
 export { AnthropicProvider } from "./ai/anthropic.js";

@@ -4,6 +4,22 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: AI provider fixes and the src/ai module split
+
+`FallbackProvider` threw `undefined` when every provider returned an empty catalog without throwing. It now returns the partial result. Failures are tracked in a `{ error }` wrapper, because a thrown `undefined` cannot be detected by truthiness. `onFallback` also reports a provider that silently returns fewer translations than requested.
+
+`onUsage` now runs after the HTTP call succeeds and before the reply is parsed. A billed reply that fails to parse is logged, with token counts from the envelope when it is valid and `undefined` otherwise. The cost log now counts requests the provider answered, not requests that produced translations.
+
+`UsageReport.service` carries the configured name, such as `mistral` or `ollama`, and is shown in the cost log. `provider` stays the family, because the price table in [costs.ts](../src/costs.ts) is keyed by it.
+
+`src/ai` is split into [http.ts](../src/ai/http.ts) (`ProviderError`, `postJson`), [prompt.ts](../src/ai/prompt.ts), [reply.ts](../src/ai/reply.ts) (`parseCatalog`) and [resolve.ts](../src/ai/resolve.ts) (`resolveProvider`, moved out of `fallback.ts`). `BatchedProvider.complete` takes one request object instead of seven positional parameters.
+
+**What to remember**
+
+- `provider` is `openai` only for `api.openai.com`. Every other endpoint is `openai-compatible`, so Mistral and Ollama usage shows `service` for the name.
+- A parse failure is a retryable `ProviderError`. Tests that expect one call need `maxRetries: 0`.
+- `service` is added with a conditional spread, because the project uses `exactOptionalPropertyTypes`.
+
 ## 2026-12-06: Docs dist is committed and built by a pre-commit hook
 
 The docs site output in `documentation/verdant-velocity/dist` is tracked. The root `.gitignore` has a bare `dist` rule that also matches that folder, so it needs the `!documentation/verdant-velocity/dist/` negation. The nested `.gitignore` no longer ignores `dist/`. The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) rebuilds and stages `dist/` only when a commit touches the docs. Build output takes about 5 seconds. The Deploy docs workflow uploads the committed `dist/` and does not rebuild it.
@@ -104,7 +120,7 @@ Added `costs: boolean` (default `false`). When `true`, each AI request that prod
 **What still needs attention**
 
 - Prices in the built-in table come from the Anthropic and OpenAI pricing pages as checked on this date. Check them again before relying on the figures. Gemini has no price, so its cost is reported as unknown.
-- A billed request that fails to parse is not logged, because `onUsage` runs only after a successful parse. Retries are not logged separately.
+- A billed request that fails to parse is logged with `onUsage` before the parse error is thrown. Retries are logged separately, once per answered request.
 - Gemini's `candidatesTokenCount` may exclude thinking tokens. This has not been verified.
 - `test/engine.test.ts` "returns ambiguous sources and pruned orphans from the registry reconciliation" failed once in a parallel coverage run and passed on every later run. Its `orphanRetentionMinutes: 0` pruning depends on timing. The root cause is unknown, and the test was not changed. Fake timers would make it deterministic if it fails again.
 
@@ -144,7 +160,7 @@ Each AI call's cost used to be logged only. `registry.json` now has a `costs` ob
 
 - Recording is gated by the `costs` option. Without it, `costs` stays `{}` and `registry.json` changes only as before. This was a deliberate choice, so the file does not grow for users who did not ask for cost data.
 - `translateLocale` in [translate.ts](../src/core/translate.ts) collects the `UsageReport`s into `calls`. `buildCatalogs` in [engine.ts](../src/core/engine.ts) turns them into records with `recordCost` in [registry.ts](../src/identity/registry.ts). Calls from a locale that fails outright are not recorded, because the provider reported no usage for them.
-- Calls from providers that do not report token counts, such as Gemini, are logged but not stored. `translateLocale` does not know the provider or model at that point, so it cannot build a record. Fixing this needs the usage report to carry the provider and model through the whole path.
+- Calls from providers that do not report token counts are logged but not stored. `translateLocale` does not know the provider or model at that point, so it cannot build a record. The built-in providers all report counts, including Gemini, so this applies only to custom providers.
 - `costs` grows without bound. Nothing prunes it, unlike `orphanRetentionMinutes` for `entries`. Add a retention rule before this is enabled on large projects.
 - Test edits can leave duplicate or missing lines. After editing several fixtures or describe blocks, re-grep the file and check that each `describe` header is still present. A missing header caused a parse error during this change.
 

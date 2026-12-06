@@ -70,9 +70,14 @@ export interface TranslationRequest {
 }
 /** What one completed AI request used, reported to `onUsage` when cost logging is enabled. */
 export interface UsageReport {
-  /** Provider family: `anthropic`, `gemini`, `openai` (api.openai.com) or `openai-compatible` for any other endpoint. */
+  /**
+   * Provider family, which keys the price table: `anthropic`, `gemini`, `openai` (api.openai.com) or
+   * `openai-compatible`.
+   */
   provider: string;
   model: string;
+  /** Configured service name, such as `mistral` or `ollama`, shown in cost logs in place of the family when set. */
+  service?: string | undefined;
   /** IDs of the messages sent in this request. */
   ids: string[];
   /** Undefined when the server did not report token counts. */

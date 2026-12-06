@@ -56,6 +56,15 @@ describe("logUsage", () => {
     expect(line).toContain("cost unknown");
   });
 
+  it("names the service in place of the price family when one is given", () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    logUsage("en", "de", report({ service: "mistral" }));
+
+    const line = String(log.mock.calls[0][0]);
+    expect(line).toContain("via mistral gpt-4.1-mini");
+    expect(line).toContain("cost $1.200000");
+  });
+
   it("says the tokens were not reported when the provider sent no counts", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     logUsage("en", "de", report({ outputTokens: undefined }));
