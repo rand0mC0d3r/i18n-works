@@ -183,3 +183,11 @@ The browse screen lived in one 748-line file. It is now split by job. `browse-mo
 - Import direction: data and layout are the base. Reduce imports costs, data and layout. Compare imports reduce for types only. Model imports everything. Nothing imports back up, so there are no cycles.
 - `renderCosts` takes the row number, not `CostsState`. Taking the state would create a cycle between costs and reduce.
 - `browse-model.ts` still exports every name it exported before, including `renderScreen`, `reduceKey`, `formatLanguageList` and `comparisonRows`. Keep new browse code in the matching module and re-export from `browse-model.ts` only when an importer needs it.
+
+## 2026-12-06: Generic loaders flagged by no-unnecessary-type-parameters
+
+`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../src/compiler/peer.ts) now returns `unknown`, and the callers in [svelte.ts](../src/compiler/svelte.ts) and [astro.ts](../src/compiler/astro.ts) cast the result to the compiler type.
+
+**What to remember**
+
+- A generic that only sets the return type is flagged. Return `unknown` and cast at the call site, or give the parameter a real use in the signature.

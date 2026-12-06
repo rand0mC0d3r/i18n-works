@@ -12,9 +12,9 @@ const requireFrom = createRequire(import.meta.url);
  * @param packageName Package to install, named in the error when the module is missing.
  * @param kind Human-readable file kind, such as `Svelte`.
  */
-export function loadPeer<T>(specifier: string, packageName: string, kind: string): T {
+export function loadPeer(specifier: string, packageName: string, kind: string): unknown {
   try {
-    return requireFrom(specifier) as T;
+    return requireFrom(specifier);
   } catch {
     throw pluginError(`${kind} files need the "${packageName}" package. Install it with your package manager.`);
   }

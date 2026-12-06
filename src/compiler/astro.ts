@@ -37,7 +37,7 @@ let compiler: typeof AstroCompiler | undefined;
  * @throws SyntaxError if Astro reports an error, or a frontmatter or expression is not valid JavaScript.
  */
 export function parseAstro(code: string, filename: string): SourceRegion[] {
-  compiler ??= loadPeer<typeof AstroCompiler>("@astrojs/compiler/sync", "@astrojs/compiler", "Astro");
+  compiler ??= loadPeer("@astrojs/compiler/sync", "@astrojs/compiler", "Astro") as typeof AstroCompiler;
   const { ast, diagnostics } = compiler.parse(code, { position: true });
   const error = diagnostics.find((diagnostic) => diagnostic.severity === ERROR_SEVERITY);
   if (error) throw new SyntaxError(`${filename}: ${error.text}`);

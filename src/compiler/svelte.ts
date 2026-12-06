@@ -9,7 +9,7 @@ let compiler: typeof SvelteCompiler | undefined;
 
 /** Parses a component with Svelte's modern AST, whose positions are already offsets into the file. */
 export function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Root {
-  compiler ??= loadPeer<typeof SvelteCompiler>("svelte/compiler", "svelte", "Svelte");
+  compiler ??= loadPeer("svelte/compiler", "svelte", "Svelte") as typeof SvelteCompiler;
   try {
     return compiler.parse(code, { modern: true });
   } catch (error) {
