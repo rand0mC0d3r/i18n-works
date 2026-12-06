@@ -3,27 +3,18 @@ import { NO_INSPECTOR, renderComparison } from "./browse-compare.js";
 import type { Inspector } from "./browse-compare.js";
 import { NO_COSTS, renderCosts } from "./browse-costs.js";
 import type { CostSummary } from "./browse-costs.js";
-import { comparisonRows, messageTotal, translatedCount, withSourceText } from "./browse-data.js";
+import { messageTotal, translatedCount } from "./browse-data.js";
 import type { Language } from "./browse-data.js";
 import { fit, hints, listRow, paintSegments, screenLine, windowAround } from "./browse-layout.js";
 import type { ScreenSize, Segment } from "./browse-layout.js";
-import { reduceKey } from "./browse-reduce.js";
-import type { BrowseKey, BrowseState } from "./browse-reduce.js";
+import type { BrowseState } from "./browse-reduce.js";
 import { plainPaint } from "./browse-style.js";
 import type { Paint, Role } from "./browse-style.js";
 
-export {
-  type BrowseKey,
-  type BrowseState,
-  comparisonRows,
-  type Inspector,
-  type Language,
-  messageTotal,
-  NO_INSPECTOR,
-  reduceKey,
-  type ScreenSize,
-  withSourceText,
-};
+export { type Inspector, NO_INSPECTOR } from "./browse-compare.js";
+export { comparisonRows, type Language, messageTotal, withSourceText } from "./browse-data.js";
+export type { ScreenSize } from "./browse-layout.js";
+export { type BrowseKey, type BrowseState, reduceKey } from "./browse-reduce.js";
 
 /** The start-up evaluation of `prune`, shown above the language list. */
 export type PruneNotice = { message: string; status: "unavailable" } | { status: "ready"; summary: PruneSummary };

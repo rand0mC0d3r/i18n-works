@@ -121,7 +121,7 @@ describe("listLanguages", () => {
     await writeFile(path.join(localesDir, "de.json"), JSON.stringify({ messages: { a: 1 }, sources: {} }));
     const onWarning = vi.fn<(message: string) => void>();
     const { languages } = await listLanguages({ onWarning, root });
-    expect(onWarning).toHaveBeenCalled();
+    expect(onWarning).toHaveBeenCalledWith(expect.stringContaining('dropped non-text value for "a"'));
     expect(languages.map((language) => language.locale)).toStrictEqual(["de", "en"]);
   });
 });

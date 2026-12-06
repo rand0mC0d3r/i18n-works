@@ -5,7 +5,7 @@ import { ICU_PARSER_OPTIONS } from "../icu.js";
 import { pluginMessage } from "../messages.js";
 
 /** Values for the placeholders of an ICU message. */
-export type { MessageValues };
+export type { MessageValues } from "intl-messageformat";
 
 /**
  * Bounded least-recently-used map. A hit moves the entry to the back, so the entry evicted first is the one used least
@@ -85,7 +85,7 @@ function conjugateEnglishPrefix(prefix: string, singular: boolean): string {
 }
 
 function defaultCurrency(locale: string): string {
-  const region = new Intl.Locale(locale).maximize().region;
+  const { region } = new Intl.Locale(locale).maximize();
   if (region !== undefined && EURO_COUNTRIES.has(region)) return "EUR";
   if (region === "GB") return "GBP";
   if (region === "JP") return "JPY";

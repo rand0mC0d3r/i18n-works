@@ -162,7 +162,7 @@ async function transformFile(
   warn: (message: string) => void,
 ): Promise<null | TransformOutput> {
   const { syncer } = session;
-  const file = id.split("?")[0];
+  const [file] = id.split("?");
   if (!syncer.state.fileMessages.has(file)) return null;
   // Hashed once: the same hash decides whether the index is stale and whether the messages still fit this code.
   const codeHash = hashContent(code);

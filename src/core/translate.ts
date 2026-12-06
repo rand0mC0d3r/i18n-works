@@ -110,9 +110,7 @@ async function requestTranslations(
     });
   } catch (error) {
     if (!isPartialTranslationError(error)) throw error;
-    translated = error.partial;
-    failed = error.failed;
-    failure = error.message;
+    ({ failed, message: failure, partial: translated } = error);
   }
   if (costs === true && calls.length === 0) logUnreportedUsage(sourceLocale, locale, Object.keys(translated).length);
   if (debug === true) {

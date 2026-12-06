@@ -171,7 +171,7 @@ export class Syncer {
     previous: Map<string, LocaleFile>,
     result: BuildResult,
   ): string[] {
-    const state = this.state;
+    const { state } = this;
     const outDir = this.localesDir();
     const nextCatalogs = new Map<string, Catalog>([[this.sourceLocale, result.sourceFile.messages]]);
     for (const [locale, translation] of result.locales) nextCatalogs.set(locale, translation.file.messages);
@@ -236,8 +236,7 @@ export class Syncer {
   }
 
   private async saveLocales(result: BuildResult): Promise<void> {
-    const state = this.state;
-    const sourceLocale = this.sourceLocale;
+    const { sourceLocale, state } = this;
     const outDir = this.localesDir();
     // The registry is written first: if a catalogue write is interrupted, the IDs it refers to are still stored.
     await Promise.all([
@@ -274,8 +273,7 @@ export class Syncer {
     report: Reporter,
     indexed: { file: string; messages: ExtractedMessage[] }[],
   ): Promise<{ previous: Map<string, LocaleFile>; result: BuildResult }> {
-    const state = this.state;
-    const sourceLocale = this.sourceLocale;
+    const { sourceLocale, state } = this;
     const outDir = this.localesDir();
     const locales = this.localesToTranslate();
     const localeIds = [sourceLocale, ...locales];

@@ -34,7 +34,7 @@ describe("registry identity", () => {
   });
 
   it("reports ambiguity when the number of duplicates changes", () => {
-    const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [message(1), message(50)]).registry;
+    const { registry } = reconcile({ costs: {}, entries: {}, version: 1 }, [message(1), message(50)]);
     const result = reconcile(registry, [message(1)]);
     expect(result.ambiguous).toStrictEqual(["Save"]);
   });
@@ -93,10 +93,10 @@ describe("registry identity across renames and reordering", () => {
 describe("registry pruning", () => {
   it("prunes only orphans that have been missing longer than the retention window", () => {
     const now = Date.parse("2026-11-09T00:00:00.000Z");
-    const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [
+    const { registry } = reconcile({ costs: {}, entries: {}, version: 1 }, [
       message(1),
       message(20, "Cancel", "fp-cancel"),
-    ]).registry;
+    ]);
     reconcile(registry, [message(1)]);
     const cancel = requireEntry(registry, "Cancel");
     expect(cancel.status).toBe("orphaned");

@@ -118,9 +118,8 @@ describe("stats locale files", () => {
     await writeFile(path.join(outDir, "locales", "de.json"), "{not json");
     const onWarning = vi.fn<(message: string) => void>();
 
-    const { report } = await stats({ onWarning, root });
+    await stats({ onWarning, root });
 
-    expect(onWarning).toHaveBeenCalled();
-    expect(report?.locales).toHaveLength(1);
+    expect(onWarning).toHaveBeenCalledWith(expect.stringContaining("is not valid JSON"));
   });
 });

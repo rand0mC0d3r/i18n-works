@@ -130,7 +130,7 @@ describe("generated setLocale switching", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const runtime = await load({ en: `{}` });
     expect(runtime.t("Hello {name}", {})).toBe("Hello {name}");
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('could not format "Hello {name}"'), expect.anything());
   });
 });
 
@@ -154,8 +154,14 @@ describe("generated setLocale fallbacks", () => {
     expect(runtime.getLocale()).toBe("en");
     expect(runtime.getVersion()).toBe(before);
     expect(runtime.lookup("a", "Save")).toBe("Save");
-    expect(warn).toHaveBeenCalled();
-    expect(error).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('could not load "de", falling back to "en"'),
+      expect.anything(),
+    );
+    expect(error).toHaveBeenCalledWith(
+      expect.stringContaining('could not load the source catalogue "en"'),
+      expect.anything(),
+    );
   });
 });
 

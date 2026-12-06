@@ -34,7 +34,7 @@ export const geminiResponseSchema = object({
 
 // The model's reply must be a JSON object; individual values are checked per ID by the caller.
 /** Validates a model reply as an object keyed by message ID. */
-export const translationMapSchema = record;
+export { record as translationMapSchema } from "./validator.js";
 
 /** Validates a locale file (`messages` and `sources` maps) read from disk. */
 export const localeFileSchema = object({ messages: record, sources: record });

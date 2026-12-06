@@ -156,7 +156,7 @@ describe("buildCatalogs failures and reuse", () => {
       locales: ["de"],
       provider,
     });
-    const id = first.messages[0].id;
+    const [{ id }] = first.messages;
     const previous = new Map([["de", { messages: { [id]: "Speichern" }, sources: { [id]: "Save" } }]]);
     const second = await buildCatalogs({
       ...baseInput,

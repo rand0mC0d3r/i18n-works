@@ -59,7 +59,7 @@ describe("registry file recovery", () => {
     const warn = vi.fn<(message: string) => void>();
     const registry: Registry = await loadRegistry(file, warn);
     expect(registry).toStrictEqual({ costs: {}, entries: {}, version: 1 });
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("is not valid JSON"));
     expect((await readdir(dir)).some((f) => f.startsWith("registry.json.corrupt-"))).toBeTruthy();
   });
 
@@ -68,7 +68,7 @@ describe("registry file recovery", () => {
     await writeFile(file, JSON.stringify({ entries: {}, version: 99 }));
     const warn = vi.fn<(message: string) => void>();
     await expect(loadRegistry(file, warn)).resolves.toStrictEqual({ costs: {}, entries: {}, version: 1 });
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("has an unsupported format"));
   });
 
   it("keeps valid registry entries and drops invalid ones", async () => {
