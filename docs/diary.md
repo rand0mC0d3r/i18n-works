@@ -4,6 +4,15 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: Docs dist is committed and built by a pre-commit hook
+
+The docs site output in `documentation/verdant-velocity/dist` is tracked. The root `.gitignore` has a bare `dist` rule that also matches that folder, so it needs the `!documentation/verdant-velocity/dist/` negation. The nested `.gitignore` no longer ignores `dist/`. The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) rebuilds and stages `dist/` only when a commit touches the docs. Build output takes about 5 seconds. The Deploy docs workflow uploads the committed `dist/` and does not rebuild it.
+
+**What to remember**
+
+- A commit made with `--no-verify` skips the hook, so `dist/` can fall out of date. Rebuild with `npm run build` in the docs folder before pushing.
+- Git only runs the hook after `bun install` (the root `prepare` script sets `core.hooksPath`). A fresh clone needs that step once.
+
 ## 2026-12-07: Peer dependency floors lowered
 
 The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0` and `@astrojs/compiler` `>=2.4.0`. Each floor was found by packing the plugin and running the repo suite or the typescript example against the older version.

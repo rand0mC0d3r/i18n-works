@@ -66,6 +66,7 @@
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
     "fmt:check": "bun fmt --check",
     "lint:check": "bun lint",
+    "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "bun run build",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.include='src/**' --coverage.reporter=text --coverage.reporter=json-summary",

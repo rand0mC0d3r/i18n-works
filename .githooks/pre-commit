@@ -1,0 +1,19 @@
+#!/bin/sh
+# Rebuilds the docs site and stages its committed dist/ when docs sources are part of this commit.
+set -eu
+
+DOCS=documentation/verdant-velocity
+
+changed=$(git diff --cached --name-only -- "$DOCS" | grep -v "^$DOCS/dist/" || true)
+if [ -z "$changed" ]; then
+  exit 0
+fi
+
+if [ ! -d "$DOCS/node_modules" ]; then
+  echo "pre-commit: $DOCS/node_modules is missing. Run 'npm ci' in $DOCS first." >&2
+  exit 1
+fi
+
+echo "pre-commit: docs sources changed, rebuilding $DOCS"
+npm --prefix "$DOCS" run build
+git add -A -- "$DOCS/dist"

@@ -44,6 +44,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## 🏗️ Building and deploying
+
+`dist/` is committed to git. The pre-commit hook in [.githooks/pre-commit](../../.githooks/pre-commit) runs `npm run build` whenever a commit includes changes to this folder outside `dist/`, then stages the result. Run `npm ci` here once so the hook can build, and run `bun install` in the repository root once so git uses `.githooks` (the root `prepare` script sets `core.hooksPath`).
+
+The Deploy docs workflow uploads the committed `dist/` to GitHub Pages without rebuilding it.
+
 ## 👀 Want to learn more?
 
 Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).

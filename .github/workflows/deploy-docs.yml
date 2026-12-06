@@ -14,34 +14,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build docs
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: documentation/verdant-velocity
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: documentation/verdant-velocity/package-lock.json
-
-      - run: npm ci
-
-      - run: npm run build
-
-      - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: documentation/verdant-velocity/dist
-
   deploy:
     name: Deploy to GitHub Pages
-    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -50,5 +24,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/configure-pages@v6
+
+      # dist/ is built locally by the pre-commit hook (.githooks/pre-commit) and committed.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: documentation/verdant-velocity/dist
+
       - id: deployment
         uses: actions/deploy-pages@v5
