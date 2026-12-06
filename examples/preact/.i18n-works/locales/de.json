@@ -1,0 +1,12 @@
+{
+  "messages": {
+    "msg_a229e8fe13f447ac": "DE <Save>",
+    "msg_952e4e2602144794": "DE <Save the current document>",
+    "msg_4dc7f1d790064ab5": "DE <Hello {name}>"
+  },
+  "sources": {
+    "msg_a229e8fe13f447ac": "Save",
+    "msg_952e4e2602144794": "Save the current document",
+    "msg_4dc7f1d790064ab5": "Hello {name}"
+  }
+}

@@ -42,7 +42,7 @@ export function LocaleSwitcher() {
 }
 ```
 
-Solid and Svelte use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
+Solid, Svelte and Preact use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
 
 ```tsx
 // Solid: src/LocaleSwitcher.tsx
@@ -82,6 +82,45 @@ export function LocaleSwitcher() {
     <option value={code} translate="no">{code}</option>
   {/each}
 </select>
+```
+
+Preact also uses hooks, but it re-renders only the component that holds state. Subscribe in a root component that renders the switcher and the rest of the page, so the translated text updates too:
+
+```tsx
+// src/Root.tsx
+import { useEffect, useState } from "preact/hooks";
+import { getVersion, subscribe } from "virtual:i18n-works";
+
+import { App } from "./App";
+import { Switcher } from "./Switcher";
+
+export function Root() {
+  const [, setVersion] = useState(getVersion());
+  useEffect(() => subscribe(() => setVersion(getVersion())), []);
+  return (
+    <>
+      <Switcher />
+      <App />
+    </>
+  );
+}
+```
+
+```tsx
+// src/Switcher.tsx
+import { getLocale, locales, setLocale } from "virtual:i18n-works";
+
+export function Switcher() {
+  return (
+    <select value={getLocale()} onChange={(e) => void setLocale(e.currentTarget.value)}>
+      {locales.map((code) => (
+        <option key={code} value={code} translate="no">
+          {code}
+        </option>
+      ))}
+    </select>
+  );
+}
 ```
 
 Astro components run on the server, so a switcher only works as a client-side island. Use build delivery for Astro until runtime delivery is verified there.

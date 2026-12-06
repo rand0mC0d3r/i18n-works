@@ -200,3 +200,15 @@ The browse screen lived in one 748-line file. It is now split by job. `browse-mo
 **What to remember**
 
 - A generic that only sets the return type is flagged. Return `unknown` and cast at the call site, or give the parameter a real use in the signature.
+
+## 2026-12-06: Preact floor is 10.5.2, and Qwik does not work client-only
+
+Preact and Qwik were added as examples. The Preact floor was found by building each candidate version. Qwik was dropped because its switcher never worked without server rendering.
+
+**What to remember**
+
+- `preact` 10.5.0 and 10.5.1 export `./jsx-runtime` as `jsx-runtime.mjs`, but the package ships `jsxRuntime.mjs`, so `preact/jsx-runtime` does not resolve. When you pick a floor for a package, check its export targets against the tarball contents, not only the install and build.
+- Preact re-renders only the component that holds the state. A subscription in a child switcher leaves the translated text stale. Subscribe in the root component that renders the whole page, as in [runtime.tsx](../examples/preact/src/runtime.tsx).
+- `useState` and `useEffect` work on Preact 10.5.2. `useSyncExternalStore` needs Preact 10.11 or later, so the runtime pattern avoids it.
+- `@preact/preset-vite` 2.5.0 is the lowest preset whose peer range includes Vite 4. Preset 2.0.0 peers only Vite 2.
+- Qwik's client `render()` pushes `on*$` props into the element context and does not write `on:click` or `on:change` attributes. Only the SSR pause step writes them, and qwikloader needs them. In client-only mode, handlers never fire and the text never changes, even when the render target is `document.body`. Qwik needs server rendering before it can support a runtime switcher.

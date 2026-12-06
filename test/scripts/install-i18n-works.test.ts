@@ -58,6 +58,20 @@ describe("install-i18n-works script", () => {
     expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), svelte()] });");
   });
 
+  it("wires the Preact preset after i18n-works and detects Preact before React", async () => {
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { preact: "^10.5.2", react: "^19.0.0" } }),
+    );
+
+    const { status, output } = runInstaller(dir, "--skip-install");
+
+    expect(status).toBe(0);
+    expect(output).toContain("Framework: Preact");
+    expect(output).toContain('import preact from "@preact/preset-vite";');
+    expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), preact()] });");
+  });
+
   it("puts the plugin in astro.config.mjs under vite.plugins when Astro is a dependency", async () => {
     await writeFile(
       path.join(dir, "package.json"),

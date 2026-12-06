@@ -1,13 +1,14 @@
 {
   "name": "i18n-works",
   "version": "0.1.27",
-  "description": "Build-time AI localization for strings marked with t() in React, Solid, Svelte and Astro applications",
+  "description": "Build-time AI localization for strings marked with t() in React, Preact, Solid, Svelte and Astro applications",
   "keywords": [
     "ai",
     "astro",
     "i18n",
     "internationalization",
     "localization",
+    "preact",
     "react",
     "rolldown",
     "solid",

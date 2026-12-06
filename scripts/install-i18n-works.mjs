@@ -9,7 +9,7 @@
 //   1. Detects the package manager from the packageManager field or the lockfile.
 //   2. Adds the plugin as a dev dependency, unless it is already listed.
 //   3. Makes sure .gitignore ignores .env.local, and creates a template .env.local if missing.
-//   4. Detects the framework (Astro, Svelte, Solid, TanStack Start, React Router 7 or React) and prints the config snippet to apply. The config is not edited automatically.
+//   4. Detects the framework (Astro, Svelte, Solid, Preact, TanStack Start, React Router 7 or React) and prints the config snippet to apply. The config is not edited automatically.
 
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -41,7 +41,8 @@ const LOCKFILES = [
 // Checked in order, so Astro wins when it sits next to another framework. `plugins` are the Vite plugins that go
 // after i18n-works, in order. `include` is an extra vite-i18n.config.js option, and `note` is printed after the
 // snippet. Astro configures Vite through astro.config instead, so it has no plugins. TanStack Start and React Router 7
-// both list React, so they come before the plain React entry.
+// both list React, so they come before the plain React entry. Preact is listed before React for the same reason: a
+// Preact project can also list react (for example through preact/compat aliases).
 const FRAMEWORKS = [
   { dependency: "astro", name: "Astro" },
   {
@@ -53,6 +54,11 @@ const FRAMEWORKS = [
     dependency: "solid-js",
     name: "Solid",
     plugins: [{ importLine: 'import solid from "vite-plugin-solid";', call: "solid()" }],
+  },
+  {
+    dependency: "preact",
+    name: "Preact",
+    plugins: [{ importLine: 'import preact from "@preact/preset-vite";', call: "preact()" }],
   },
   {
     dependency: "@tanstack/react-start",

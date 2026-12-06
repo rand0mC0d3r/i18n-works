@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install i18n-works with your package manager, add your API key, configure Vite, then follow the guide for your framework (React, Svelte, Solid, TanStack Start, React Router 7, Astro, Web Components or plain TypeScript).
+description: Install i18n-works with your package manager, add your API key, configure Vite, then follow the guide for your framework (React, Preact, Svelte, Solid, TanStack Start, React Router 7, Astro, Web Components or plain TypeScript).
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
@@ -101,6 +101,7 @@ Add `i18nWorks()` to the Vite plugins before your framework's plugin, then impor
 | React            | [React](./react/)                   |
 | Svelte           | [Svelte](./svelte/)                 |
 | Solid            | [Solid](./solid/)                   |
+| Preact           | [Preact](./preact/)                 |
 | TanStack Start   | [TanStack Start](./tanstack-start/) |
 | React Router 7   | [React Router 7](./react-router/)   |
 | Web Components   | [Web Components](./web-components/) |
@@ -143,4 +144,4 @@ bun run build    # production build into examples/react/dist
 
 The example reads provider keys from `examples/react/.env.local`.
 
-The repository also has examples for Svelte, Solid, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript in [`examples/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples). All of them build without API keys, using an offline fake provider or committed translations. They install this repository's package with `file:../..`, so run `bun run build` in the repository root first, then `npm install` in the example folder. Each of these examples has `build` and `build:de` scripts, and all except Astro also have `build:runtime`.
+The repository also has examples for Svelte, Solid, Preact, Astro, TanStack Start, React Router 7, Web Components and plain TypeScript in [`examples/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples). All of them build without API keys, using an offline fake provider or committed translations. They install this repository's package with `file:../..`, so run `bun run build` in the repository root first, then `npm install` in the example folder. Each of these examples has `build` and `build:de` scripts, and all except Astro also have `build:runtime`.

@@ -26,6 +26,7 @@ export default defineConfig({
                 { label: "React", slug: "getting-started/installation/react" },
                 { label: "Svelte", slug: "getting-started/installation/svelte" },
                 { label: "Solid", slug: "getting-started/installation/solid" },
+                { label: "Preact", slug: "getting-started/installation/preact" },
                 { label: "TanStack Start", slug: "getting-started/installation/tanstack-start" },
                 { label: "React Router 7", slug: "getting-started/installation/react-router" },
                 { label: "Web Components", slug: "getting-started/installation/web-components" },

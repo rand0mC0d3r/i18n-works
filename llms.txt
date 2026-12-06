@@ -73,6 +73,7 @@ useSyncExternalStore(subscribe, getVersion, getVersion);
 
 - Solid: `const [version, setVersion] = createSignal(getVersion()); const off = subscribe(() => setVersion(getVersion())); onCleanup(off);` and read `version()` in the component.
 - Svelte: `export const version = readable(getVersion(), (set) => subscribe(() => set(getVersion())));` and read `$version` in markup.
+- Preact: `const [, setVersion] = useState(getVersion()); useEffect(() => subscribe(() => setVersion(getVersion())), []);` in a root component that renders the switcher and the page, because Preact re-renders only the component that holds the state.
 - Astro: runtime delivery is not verified. Use build delivery, which renders one locale per bundle.
 - `locales`: the codes this build ships. `getLocale()`: current code. `subscribe(fn)`: returns an unsubscribe function. `getVersion()`: changes on any locale or catalogue change.
 - `setLocale(code)` is async and loads the catalogue for that code.
@@ -87,13 +88,13 @@ The plugin is not tied to React. It reads these source files. Vue is not support
 
 | Files                    | Framework | Parser                                                                                  |
 | ------------------------ | --------- | --------------------------------------------------------------------------------------- |
-| `.tsx`, `.jsx`, `.ts`, `.js` | React, Solid, TanStack Start, React Router 7, Web Components, plain TypeScript | Built in (Oxc).                                                                 |
+| `.tsx`, `.jsx`, `.ts`, `.js` | React, Preact, Solid, TanStack Start, React Router 7, Web Components, plain TypeScript | Built in (Oxc).                                                                 |
 | `.svelte`                | Svelte    | `svelte` 5 compiler, an optional peer dependency. Its `<script>` and `<script module>` blocks and markup are scanned. |
 | `.astro`                 | Astro     | `@astrojs/compiler`, an optional peer dependency. Frontmatter, markup and `{}` expressions are scanned.              |
 
 - Install `svelte` or `@astrojs/compiler` only for the files you use. Astro 7 does not install `@astrojs/compiler`, so add it to Astro projects. A missing compiler fails the build with the package name.
 - React Router 7 keeps code in `app/`, so set `include: ["app/**/*.{ts,tsx,js,jsx}"]`, or the registry stays empty. TanStack Start needs no `include` change, but keep `i18nWorks()` first in `plugins`, ahead of `nitro()`, `tanstackStart()` and `viteReact()`.
-- Tested versions (full table in `reference/framework-support`): Vite 8.0.0 to 8.4.1 on Node.js 26.7.0; React 19.0.0 to 19.3.1; Svelte 5.46.4 to 5.60.2 with `@sveltejs/vite-plugin-svelte` 7.0.0 to 7.3.3; `solid-js` 1.9.16 to 1.9.20 with `vite-plugin-solid` 2.11.17; Astro 7.0.0 to 7.4.14 with `@astrojs/compiler` 4.0.0 (build delivery only). Latest versions only: TanStack Start 1.170.1 and React Router 7.18.7 (React 19.3.1, Vite 8.4.1), and Web Components and plain TypeScript (Vite 8.4.1, TypeScript 7.0.2). Untested: Vue, Solid 2.x, Svelte 4, Astro 6 and earlier, two frameworks in one project, and minimal versions of TanStack Start, React Router 7, Web Components and plain TypeScript.
+- Tested versions (full table in `reference/framework-support`): Vite 8.0.0 to 8.4.1 on Node.js 26.7.0; React 19.0.0 to 19.3.1; Svelte 5.46.4 to 5.60.2 with `@sveltejs/vite-plugin-svelte` 7.0.0 to 7.3.3; `solid-js` 1.9.16 to 1.9.20 with `vite-plugin-solid` 2.11.17; `preact` 10.5.2 to 11.3.0 with `@preact/preset-vite` 2.5.0 to 2.10.6 (Vite 4.4.0 and 8.4.1); Astro 7.0.0 to 7.4.14 with `@astrojs/compiler` 4.0.0 (build delivery only). Latest versions only: TanStack Start 1.170.1 and React Router 7.18.7 (React 19.3.1, Vite 8.4.1), and Web Components and plain TypeScript (Vite 8.4.1, TypeScript 7.0.2). Untested: Vue, Solid 2.x, Svelte 4, Astro 6 and earlier, two frameworks in one project, and minimal versions of TanStack Start, React Router 7, Web Components and plain TypeScript.
 - Svelte: a `t()` call in the instance script is named after the component file, and one in `<script module>` is named `<module>`.
 - Astro: `t()` in frontmatter and in markup is supported. Expressions that contain nested HTML with void tags such as `<br>` cannot be parsed as JavaScript, so move that markup out of the expression.
 - Only files that import `t` from `virtual:i18n-works` are parsed, so Svelte and Astro files without the import are unchanged.
