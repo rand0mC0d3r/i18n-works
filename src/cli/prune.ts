@@ -79,7 +79,7 @@ export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> 
       continue;
     }
     const pruned = pruneLocaleFile(await readLocaleFile(file, onWarning), activeIds);
-    if (pruned.removed.length) catalogs.push({ file, pruned: pruned.file, removed: pruned.removed });
+    if (pruned.removed.length > 0) catalogs.push({ file, pruned: pruned.file, removed: pruned.removed });
   }
   return { catalogs, registry, registryFile, removedEntries, unconfiguredFiles };
 }
@@ -97,7 +97,7 @@ export async function prune(options: PruneOptions = {}): Promise<PruneResult> {
   if (registry === undefined) {
     return { catalogs: [], registryFile, registryFound: false, removedEntries: [], removedLocaleFiles: [] };
   }
-  if (plan.removedEntries.length) await saveRegistry(registryFile, registry);
+  if (plan.removedEntries.length > 0) await saveRegistry(registryFile, registry);
   for (const file of plan.unconfiguredFiles) await rm(file);
   for (const catalog of plan.catalogs) await writeLocaleFile(catalog.file, catalog.pruned);
   return {

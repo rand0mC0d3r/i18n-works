@@ -70,7 +70,7 @@ describe("messageTotal and formatLanguageList", () => {
 
   it("colours the list only when given a colouring paint", () => {
     const coloured = formatLanguageList(languages, "en", undefined, createPaint(true));
-    expect(coloured[0]).toContain("\x1b[");
+    expect(coloured[0]).toContain("\u001B[");
     expect(coloured.map(stripAnsi)).toStrictEqual(formatLanguageList(languages, "en"));
   });
 });

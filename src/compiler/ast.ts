@@ -42,7 +42,7 @@ export function isStringLiteral(node: unknown): node is StringLiteral {
  */
 export function parseScript(code: string, filename: string): Node {
   const result = parseSync(filename, code, { lang: "tsx", sourceType: "unambiguous" });
-  if (result.errors.length) throw new SyntaxError(`${filename}: ${result.errors[0].message}`);
+  if (result.errors.length > 0) throw new SyntaxError(`${filename}: ${result.errors[0].message}`);
   return result.program;
 }
 
@@ -55,8 +55,9 @@ export function walk(root: Node, visit: Visitor): void {
     for (const key of Object.keys(node)) {
       if (key === "parent") continue;
       const value: unknown = (node as unknown as Record<string, unknown>)[key];
-      if (Array.isArray(value)) value.forEach((child) => isNode(child) && visitNode(child));
-      else if (isNode(value)) visitNode(value);
+      if (Array.isArray(value)) {
+        for (const child of value) if (isNode(child)) visitNode(child);
+      } else if (isNode(value)) visitNode(value);
     }
     ancestors.pop();
   };

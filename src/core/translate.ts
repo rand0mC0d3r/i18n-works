@@ -140,7 +140,7 @@ export async function translateLocale(input: LocaleTranslationInput): Promise<Lo
     (x) => !Object.hasOwn(previousFile.messages, x.id) || previousFile.sources[x.id] !== x.source,
   );
   const attempt: TranslationAttempt =
-    missing.length && provider
+    missing.length > 0 && provider
       ? await requestTranslations(input, provider, missing)
       : { calls: [], failed: 0, translated: {} };
   const file = acceptTranslations(missing, attempt.translated, previousFile);

@@ -13,7 +13,7 @@ describe("runBrowser lifecycle", () => {
     expect(written().startsWith(ENTER + CLEAR)).toBeTruthy();
     expect(written()).toContain("Translation files: 2 languages, source en");
 
-    await press(input, "\x1b[B", "\r");
+    await press(input, "\u001B[B", "\r");
     expect(written()).toContain("de (1/2)");
 
     await press(input, "q");
@@ -28,7 +28,7 @@ describe("runBrowser lifecycle", () => {
     const { input, output, written } = streams();
     const done = runBrowser(languages, "en", { input, output });
     await tick();
-    await press(input, "\x03");
+    await press(input, "\u0003");
     await done;
     expect(input.setRawMode).not.toHaveBeenCalled();
     expect(written().endsWith(LEAVE)).toBeTruthy();
@@ -80,7 +80,7 @@ describe("runBrowser colours and costs", () => {
     const coloured = streams({ columns: 60, rows: 12, tty: true });
     const colouredDone = runBrowser(languages, "en", { env: {}, input: coloured.input, output: coloured.output });
     await tick();
-    expect(coloured.written()).toContain("\x1b[");
+    expect(coloured.written()).toContain("\u001B[");
     await press(coloured.input, "q");
     await colouredDone;
 
@@ -102,7 +102,7 @@ describe("runBrowser colours and costs", () => {
     await tick();
     await press(input, "c");
     expect(written()).toContain("No AI calls recorded yet.");
-    await press(input, "\x1b");
+    await press(input, "\u001B");
     expect(written()).toContain("Translation files: 2 languages, source en");
     await press(input, "q");
     await done;

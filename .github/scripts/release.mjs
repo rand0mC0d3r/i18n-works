@@ -12,8 +12,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const FIELD = "\x1f";
-const RECORD = "\x1e";
+const FIELD = "\u001F";
+const RECORD = "\u001E";
 const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/u;
 const RELEASE_SUBJECT = /^chore\(release\): /u;
 const CONVENTIONAL = /^(?<type>[A-Za-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/u;
@@ -132,7 +132,7 @@ function dependencySection(heading, dependencies) {
   return [
     `### ${heading}`,
     "",
-    ...(entries.length
+    ...(entries.length > 0
       ? table(
           ["Package", "Range"],
           entries.map(([name, range]) => [`\`${name}\``, `\`${range}\``]),

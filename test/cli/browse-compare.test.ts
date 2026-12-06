@@ -58,7 +58,7 @@ describe("details pane", () => {
 
   it("marks the target line in the focus colour without changing the plain text", () => {
     const coloured = screen(pageInspector, size, createPaint(true));
-    expect(coloured).toContain("\x1b[1;33m");
+    expect(coloured).toContain("\u001B[1;33m");
     expect(stripAnsi(coloured)).toBe(screen(pageInspector));
   });
 });

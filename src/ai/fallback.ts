@@ -46,7 +46,7 @@ export class FallbackProvider implements TranslationProvider {
         failure = `failed (${errorMessage(error)})`;
       }
       remaining = remaining.filter((m) => !Object.hasOwn(result, m.id));
-      if (!remaining.length) return result;
+      if (remaining.length === 0) return result;
 
       const next = this.providers.at(index + 1);
       if (next)

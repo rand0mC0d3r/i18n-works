@@ -19,9 +19,9 @@ import {
 import { colorEnabled, createPaint, type Paint } from "./browse-style.js";
 
 /** Switches to the alternate screen and hides the cursor, so the terminal is restored on exit. */
-const ENTER_SCREEN = "\x1b[?1049h\x1b[?25l";
-const LEAVE_SCREEN = "\x1b[?25h\x1b[?1049l";
-const CLEAR = "\x1b[H\x1b[2J";
+const ENTER_SCREEN = "\u001B[?1049h\u001B[?25l";
+const LEAVE_SCREEN = "\u001B[?25h\u001B[?1049l";
+const CLEAR = "\u001B[H\u001B[2J";
 
 export interface TerminalInput extends Readable {
   isTTY?: boolean;

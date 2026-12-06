@@ -273,3 +273,16 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 - Run `bun lint --fix-suggestions` followed by `bun fmt` when enabling a `vitest/prefer-*` rule.
 - Check `max-lines` after a formatter pass. A split-line assertion adds lines, and splitting one `toStrictEqual` object into two assertions keeps the same checks.
+
+## 2026-12-06: `.at()` is typed `T | undefined`, and `max-classes-per-file` moves a class out
+
+`unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in [astro.ts](../src/compiler/astro.ts).
+
+`@typescript-eslint/strict-void-return` rejects an arrow such as `(m) => list.push(m)` when the target type returns `void`. Use a block body, as in [translate.ts](../src/cli/translate.ts).
+
+`max-classes-per-file` allows one class per file. [stamp-cache.ts](../src/io/stamp-cache.ts) holds `StampCache`, and [state.ts](../src/io/state.ts) keeps `IndexState`.
+
+**What to remember**
+
+- Run `bun run typecheck` after any `--fix` run. An autofix can compile to a type error that lint does not report.
+- Keep one class per file under `src/`. Move a helper class into its own module instead of disabling the rule.

@@ -126,7 +126,7 @@ describe("renderScreen colours", () => {
     for (const state of [list(1), compare(0, 1, 1)]) {
       for (const dims of [size, { height: 8, width: 30 }]) {
         const coloured = renderScreen(state, languages, "en", dims, paint);
-        expect(coloured).toContain("\x1b[");
+        expect(coloured).toContain("\u001B[");
         expect(stripAnsi(coloured)).toBe(renderScreen(state, languages, "en", dims));
       }
     }
@@ -134,9 +134,9 @@ describe("renderScreen colours", () => {
 
   it("marks progress, missing translations and the cursor row with their own colours", () => {
     const paint = createPaint(true);
-    expect(renderScreen(list(0), languages, "en", size, paint)).toContain("\x1b[33m2/3\x1b[39m");
+    expect(renderScreen(list(0), languages, "en", size, paint)).toContain("\u001B[33m2/3\u001B[39m");
     const text = renderScreen(compare(0, 1, 1), languages, "en", size, paint);
-    expect(text).toContain("\x1b[3;31m(missing)\x1b[23;39m");
-    expect(text).toContain("\x1b[7m");
+    expect(text).toContain("\u001B[3;31m(missing)\u001B[23;39m");
+    expect(text).toContain("\u001B[7m");
   });
 });

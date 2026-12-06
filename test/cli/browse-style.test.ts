@@ -10,8 +10,8 @@ describe("createPaint", () => {
 
   it("wraps text in the role's codes, and a nested role leaves the outer attribute on", () => {
     const paint = createPaint(true);
-    expect(paint("complete", "ok")).toBe("\x1b[32mok\x1b[39m");
-    expect(paint("selected", paint("missing", "x"))).toBe("\x1b[7m\x1b[3;31mx\x1b[23;39m\x1b[27m");
+    expect(paint("complete", "ok")).toBe("\u001B[32mok\u001B[39m");
+    expect(paint("selected", paint("missing", "x"))).toBe("\u001B[7m\u001B[3;31mx\u001B[23;39m\u001B[27m");
   });
 });
 

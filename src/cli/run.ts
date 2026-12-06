@@ -100,9 +100,9 @@ async function runPrune(args: string[]): Promise<void> {
       `removed ${result.removedEntries.length} registry entries orphaned for more than ${options.retentionMinutes} minutes.`,
     ),
   );
-  if (result.catalogs.length)
+  if (result.catalogs.length > 0)
     console.log(pluginMessage(`removed stale keys from ${result.catalogs.length} locale files.`));
-  if (result.removedLocaleFiles.length)
+  if (result.removedLocaleFiles.length > 0)
     console.log(
       pluginMessage(`removed ${result.removedLocaleFiles.length} locale files for locales not in ${CONFIG_FILE_NAME}.`),
     );

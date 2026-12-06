@@ -4,9 +4,9 @@ import { vi } from "vitest";
 
 import type { Language } from "../../src/cli/browse-model.js";
 
-export const ENTER = "\x1b[?1049h\x1b[?25l";
-export const LEAVE = "\x1b[?25h\x1b[?1049l";
-export const CLEAR = "\x1b[H\x1b[2J";
+export const ENTER = "\u001B[?1049h\u001B[?25l";
+export const LEAVE = "\u001B[?25h\u001B[?1049l";
+export const CLEAR = "\u001B[H\u001B[2J";
 
 export const languages: Language[] = [
   { file: { messages: { a: "Hello", b: "Bye" }, sources: {} }, locale: "en" },

@@ -58,6 +58,6 @@ export function createPaint(enabled: boolean): Paint {
   if (!enabled) return plainPaint;
   return (role, text) => {
     const [on, off] = SGR[role];
-    return `\x1b[${on}m${text}\x1b[${off}m`;
+    return `\u001B[${on}m${text}\u001B[${off}m`;
   };
 }

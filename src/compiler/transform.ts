@@ -39,7 +39,7 @@ function importInsertionOffset(code: string): number {
 function importLines(messages: ResolvedMessage[], runtime: boolean): string[] {
   const imports: string[] = [];
   const hasAutoPlural = messages.some((message) => message.autoPlural === true);
-  if (runtime && messages.length) imports.push(`import { lookup as ${RUNTIME_LOOKUP} } from "${RUNTIME_MODULE}";`);
+  if (runtime && messages.length > 0) imports.push(`import { lookup as ${RUNTIME_LOOKUP} } from "${RUNTIME_MODULE}";`);
   if (runtime && hasAutoPlural)
     imports.push(`import { lookupAutoPlural as __i18nWorksLookupAutoPlural } from "${RUNTIME_MODULE}";`);
   if (!runtime && messages.some((message) => message.valuesStart !== undefined))
@@ -129,7 +129,7 @@ export function transformSource(
   }
 
   const imports = importLines(messages, runtime);
-  if (imports.length) {
+  if (imports.length > 0) {
     const slot = importSlot(code, filename);
     s.appendLeft(slot.offset, slot.format(imports.join("\n")));
   }

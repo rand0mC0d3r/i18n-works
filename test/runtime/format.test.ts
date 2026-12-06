@@ -18,13 +18,13 @@ describe("formatMessage", () => {
 
   it("formats generic currency values using the rendered locale's currency", () => {
     expect(formatMessage("Price: {price, number, currency}", "en-US", { price: 129.99 })).toBe("Price: $129.99");
-    expect(formatMessage("Price: {price, number, currency}", "de-DE", { price: 129.99 })).toBe("Price: 129,99\u00a0€");
+    expect(formatMessage("Price: {price, number, currency}", "de-DE", { price: 129.99 })).toBe("Price: 129,99\u00A0€");
     expect(formatMessage("Price: {price, number, currency}", "en-GB", { price: 129.99 })).toBe("Price: £129.99");
     expect(formatMessage("Price: {price, number, currency}", "ja-JP", { price: 129.99 })).toBe("Price: ￥130");
     expect(formatMessage("Price: {price, number, currency}", "en-CA", { price: 129.99 })).toBe("Price: $129.99");
     expect(formatMessage("Price: {price, number, currency}", "en-IN", { price: 129.99 })).toBe("Price: ₹129.99");
     expect(formatMessage("Price: {price, number, currency}", "zh-CN", { price: 129.99 })).toBe("Price: ¥129.99");
-    expect(formatMessage("Price: {price, number, currency}", "es", { price: 129.99 })).toBe("Price: 129,99\u00a0€");
+    expect(formatMessage("Price: {price, number, currency}", "es", { price: 129.99 })).toBe("Price: 129,99\u00A0€");
   });
 
   it("does not depend on the operating system locale for generic currency", () => {

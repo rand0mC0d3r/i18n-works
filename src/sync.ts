@@ -139,14 +139,14 @@ export class Syncer {
 
     reportLocales(report, result, Boolean(this.provider), this.options.failOnMissingProvider);
 
-    if (result.messages.length)
+    if (result.messages.length > 0)
       report.info(pluginMessage(`indexed ${result.messages.length} messages across ${files.length} files.`));
 
     // The successful locales are already written, so only the first failure is thrown; the rest are reported.
     const failures = [...result.failures];
     for (const [locale, error] of failures.slice(1))
       report.warn(pluginMessage(`${locale} translation failed: ${(error as Error).message}`));
-    if (failures.length) throw failures[0][1];
+    if (failures.length > 0) throw failures[0][1];
     return changed;
   }
 
@@ -255,10 +255,10 @@ export class Syncer {
     if (this.debug)
       for (const entry of result.pruned)
         debugLog(`removed ${entry.id} ${JSON.stringify(entry.source)} (last seen ${entry.lastSeen})`);
-    if (result.pruned.length)
+    if (result.pruned.length > 0)
       report.info(pluginMessage(`removed ${result.pruned.length} registry entries no longer in the source.`));
     await this.state.writeRegistry(this.registryFile(), result.registry);
-    if (result.ambiguous.length) {
+    if (result.ambiguous.length > 0) {
       const message = pluginMessage(
         `${result.ambiguous.length} duplicated texts changed occurrence count, so their IDs may have moved (e.g. "${result.ambiguous[0]}").`,
       );

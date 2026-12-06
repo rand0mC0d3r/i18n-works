@@ -49,9 +49,13 @@ export async function translate(options: TranslateOptions = {}): Promise<Transla
   const before = await readCatalogs(localesDir);
   const warnings: string[] = [];
   const report: Reporter = {
-    error: (message) => warnings.push(message),
+    error: (message) => {
+      warnings.push(message);
+    },
     info: () => undefined,
-    warn: (message) => warnings.push(message),
+    warn: (message) => {
+      warnings.push(message);
+    },
   };
   await syncer.runSync(report);
   // A fresh syncer has no earlier state to diff against, so the catalogues on disk decide what changed.

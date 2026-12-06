@@ -89,7 +89,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
         failed += batches[index].length;
       }
     });
-    if (!errors.length) return result;
+    if (errors.length === 0) return result;
     if (!succeeded) throw errors[0];
     throw new PartialTranslationError(
       `${failed} messages failed to translate: ${(errors[0] as Error).message}`,

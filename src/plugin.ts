@@ -86,7 +86,7 @@ function loadRuntime(session: PluginSession, id: string): string | undefined {
 
 /** Sends the catalogues that changed to the browser over HMR, so a dev page updates without a reload. */
 function pushCatalogs(session: PluginSession, locales: string[]): void {
-  if (!locales.length) return;
+  if (locales.length === 0) return;
   session.server?.ws.send({
     data: {
       catalogs: Object.fromEntries(locales.map((locale) => [locale, session.syncer.state.catalogs.get(locale)])),

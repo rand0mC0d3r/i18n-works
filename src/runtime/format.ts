@@ -200,7 +200,7 @@ export function formatMessage(message: string, locale: string, values: MessageVa
   if (formatter === undefined) {
     try {
       const numberFormatsByStyle = numberFormats(message, locale);
-      const formats = Object.keys(numberFormatsByStyle).length ? { number: numberFormatsByStyle } : undefined;
+      const formats = Object.keys(numberFormatsByStyle).length > 0 ? { number: numberFormatsByStyle } : undefined;
       formatter = new IntlMessageFormat(message, locale, formats, ICU_PARSER_OPTIONS);
     } catch (error) {
       formatters.set(key, null);

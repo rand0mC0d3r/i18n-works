@@ -59,8 +59,9 @@ function spanOf(node: AstroNode, toIndex: (offset: number) => number): Span | un
     const spans = (node.children ?? [])
       .map((child) => spanOf(child, toIndex))
       .filter((span): span is Span => span !== undefined);
-    if (spans.length === 0) return undefined;
-    return { end: spans[spans.length - 1].end, start: spans[0].start };
+    const last = spans.at(-1);
+    if (last === undefined) return undefined;
+    return { end: last.end, start: spans[0].start };
   }
   const start = toIndex(node.position.start.offset);
   // Astro's text end positions are not reliable, but the value is the raw source text.
