@@ -176,7 +176,7 @@ describe("tt() calls", () => {
 
 describe("runtime module", () => {
   it("lists every catalogue and resolves unknown locales to the source", () => {
-    const code = createRuntimeModule({ en: "/x/en.json", de: "/x/de.json" }, "en");
+    const code = createRuntimeModule({ de: "/x/de.json", en: "/x/en.json" }, "en");
     expect(code).toContain('"de": () => import("/x/de.json")');
     expect(code).toContain('const sourceLocale = "en"');
     expect(code).toContain("export function lookup(id, source, values)");
@@ -187,8 +187,8 @@ describe("runtime module", () => {
 describe("runtime loader", () => {
   it("falls back to the fallback locale and unwraps JSON default exports", async () => {
     const load = createLocaleLoader({
-      en: () => Promise.resolve({ default: { a: "A" } }),
       de: () => Promise.resolve({ b: "B" }),
+      en: () => Promise.resolve({ default: { a: "A" } }),
     });
     expect(await load("de")).toEqual({ b: "B" });
     expect(await load("fr")).toEqual({ a: "A" });
@@ -216,9 +216,9 @@ describe("OpenAICompatibleProvider", () => {
     vi.stubGlobal("fetch", fetchMock);
     const provider = new OpenAICompatibleProvider({ apiKey: "test-key", model: "m" });
     const result = await provider.translate({
+      messages: [{ context: "", id: "msg_0", source: "Save" }],
       sourceLocale: "en",
       targetLocale: "de",
-      messages: [{ id: "msg_0", source: "Save", context: "" }],
     });
     expect(result).toEqual({ msg_0: "Speichern" });
     const init = fetchMock.mock.calls[0]?.[1];
@@ -235,7 +235,7 @@ describe("i18nWorks build hook", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   // Shape of the generated locale file under .i18n-works/locales.
@@ -258,18 +258,18 @@ describe("i18nWorks build hook", () => {
 
   async function runBuild(plugin: ReturnType<typeof i18nWorks>) {
     const hooks = plugin as unknown as {
+      buildStart: (this: unknown) => Promise<void>;
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
       configResolved: (c: { root: string }) => void;
-      buildStart: (this: unknown) => Promise<void>;
     };
     hooks.config({ root }, { command: "build", mode: "test" });
     hooks.configResolved({ root });
     await hooks.buildStart.call({
-      info() {},
-      warn() {},
       error(message: string) {
         throw new Error(message);
       },
+      info() {},
+      warn() {},
     });
   }
 
@@ -311,7 +311,7 @@ describe("i18nWorks build hook", () => {
 
   it("fails when translations are missing and no provider is configured", async () => {
     await writeFile(path.join(root, "src/App.tsx"), SOURCE);
-    const plugin = i18nWorks({ locales: ["en", "de"], failOnMissingProvider: true });
+    const plugin = i18nWorks({ failOnMissingProvider: true, locales: ["en", "de"] });
     await expect(runBuild(plugin)).rejects.toThrow(/no provider is configured/);
   });
 
@@ -324,21 +324,21 @@ describe("i18nWorks build hook", () => {
     const provider = fakeProvider();
     const plugin = i18nWorks({ locales: ["en", "de"], provider });
     const errors: string[] = [];
-    const logger = { info() {}, warn() {}, error: (message: string) => errors.push(message) };
+    const logger = { error: (message: string) => errors.push(message), info() {}, warn() {} };
     const hooks = plugin as unknown as {
-      config: (c: { root: string }, env: { command: string; mode: string }) => void;
-      configResolved: (c: { root: string; logger: unknown }) => void;
       buildStart: (this: unknown) => Promise<void>;
+      config: (c: { root: string }, env: { command: string; mode: string }) => void;
+      configResolved: (c: { logger: unknown; root: string }) => void;
       handleHotUpdate: (context: { file: string }) => Promise<unknown>;
     };
     hooks.config({ root }, { command: "build", mode: "test" });
-    hooks.configResolved({ root, logger });
+    hooks.configResolved({ logger, root });
     await hooks.buildStart.call({
-      info() {},
-      warn() {},
       error(message: string) {
         throw new Error(message);
       },
+      info() {},
+      warn() {},
     });
     expect(provider.calls.flat()).toHaveLength(3);
 
@@ -357,8 +357,8 @@ describe("i18nWorks build hook", () => {
 describe("plugin hooks", () => {
   type Hooks = {
     config: (this: unknown, userConfig: { root: string }, env: { command: string; mode: string }) => void;
-    resolveId: (this: unknown, id: string) => unknown;
     load: (this: unknown, id: string) => unknown;
+    resolveId: (this: unknown, id: string) => unknown;
   };
   const noopProvider: TranslationProvider = { translate: () => Promise.resolve({}) };
 

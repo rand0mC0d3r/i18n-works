@@ -28,6 +28,9 @@ export {
   withSourceText,
 };
 
+/** The start-up evaluation of `prune`, shown above the language list. */
+export type PruneNotice = { message: string; status: "unavailable" } | { status: "ready"; summary: PruneSummary };
+
 /** What `prune` would remove, counted by {@link PrunePlan}-style totals. */
 interface PruneSummary {
   orphanedEntries: number;
@@ -35,19 +38,16 @@ interface PruneSummary {
   unconfiguredFiles: number;
 }
 
-/** The start-up evaluation of `prune`, shown above the language list. */
-export type PruneNotice = { status: "ready"; summary: PruneSummary } | { status: "unavailable"; message: string };
-
-/** Turns a failed evaluation into a notice that the list can still show. */
-export function unavailableNotice(error: unknown): PruneNotice {
-  return { status: "unavailable", message: error instanceof Error ? error.message : String(error) };
-}
-
 /** `true` when `prune` would remove something, so the browser can offer it. */
 export function hasPruneWork(notice: PruneNotice | undefined): boolean {
   if (notice?.status !== "ready") return false;
   const { orphanedEntries, staleKeys, unconfiguredFiles } = notice.summary;
   return orphanedEntries + staleKeys + unconfiguredFiles > 0;
+}
+
+/** Turns a failed evaluation into a notice that the list can still show. */
+export function unavailableNotice(error: unknown): PruneNotice {
+  return { message: error instanceof Error ? error.message : String(error), status: "unavailable" };
 }
 
 /**
@@ -63,65 +63,6 @@ function progressRole(translated: number, total: number): Role {
 }
 
 const percent = (coverage: number): string => `${(coverage * 100).toFixed(1)}%`;
-
-/** A locale's coverage of the active registry entries, and how many of them are missing, outdated or orphaned. */
-function coverageSegments(stats: LocaleStats): Segment[] {
-  return [
-    { text: ` (${percent(stats.coverage)})` },
-    {
-      text: ` · ${stats.missing.length} missing · ${stats.outdated.length} outdated · ${stats.orphanedKeys.length} orphaned`,
-    },
-  ];
-}
-
-/**
- * Each language's line in the list: tag, progress (coloured by how complete it is) and a marker on the source. With a
- * registry report, a translated language's progress is counted against the active registry entries, and its coverage,
- * missing, outdated and orphaned counts follow it. The source language has no such counts.
- */
-function languageSegments(languages: Language[], sourceLocale: string, report?: StatsReport): Segment[][] {
-  const total = messageTotal(languages);
-  const width = Math.max(...languages.map(({ locale }) => locale.length));
-  return languages.map((language) => {
-    const marker: Segment[] = language.locale === sourceLocale ? [{ role: "source", text: " (source)" }] : [];
-    const stats = report?.locales.find(({ locale }) => locale === language.locale);
-    const progress: Segment[] =
-      stats === undefined
-        ? [
-            { role: progressRole(translatedCount(language), total), text: `${translatedCount(language)}/${total}` },
-            { text: " translated" },
-          ]
-        : [
-            { role: progressRole(stats.translated, stats.total), text: `${stats.translated}/${stats.total}` },
-            { text: " translated" },
-            ...coverageSegments(stats),
-          ];
-    return [{ role: "language", text: language.locale.padEnd(width) }, { text: "  " }, ...progress, ...marker];
-  });
-}
-
-/** The registry's totals and the average coverage across locales. Empty without a registry report. */
-function registrySegments(report: StatsReport | undefined): Segment[] {
-  if (report === undefined) return [];
-  const { total, active, orphaned } = report.registry;
-  const average =
-    report.averageCoverage === null ? [] : [{ text: ` · average coverage ${percent(report.averageCoverage)}` }];
-  return [
-    { role: "title", text: "Registry:" },
-    { text: ` ${total} entries (${active} active, ${orphaned} orphaned)` },
-    ...average,
-  ];
-}
-
-/** How many active registry entries each component has. Empty when there are none. */
-function componentSegments(report: StatsReport | undefined): Segment[] {
-  const components = Object.entries(report?.registry.byComponent ?? {}).sort(([a], [b]) => a.localeCompare(b));
-  if (components.length === 0) return [];
-  return [
-    { role: "hint", text: "By component:" },
-    { text: ` ${components.map(([name, count]) => `${name} ${count}`).join(", ")}` },
-  ];
-}
 
 /**
  * One aligned line per language: tag, progress, coverage and a marker on the source language. With a registry report,
@@ -163,6 +104,52 @@ export function renderScreen(
   return renderLanguages(state, languages, sourceLocale, size, paint, notice, report, status);
 }
 
+/** How many active registry entries each component has. Empty when there are none. */
+function componentSegments(report: StatsReport | undefined): Segment[] {
+  const components = Object.entries(report?.registry.byComponent ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  if (components.length === 0) return [];
+  return [
+    { role: "hint", text: "By component:" },
+    { text: ` ${components.map(([name, count]) => `${name} ${count}`).join(", ")}` },
+  ];
+}
+
+/** A locale's coverage of the active registry entries, and how many of them are missing, outdated or orphaned. */
+function coverageSegments(stats: LocaleStats): Segment[] {
+  return [
+    { text: ` (${percent(stats.coverage)})` },
+    {
+      text: ` · ${stats.missing.length} missing · ${stats.outdated.length} outdated · ${stats.orphanedKeys.length} orphaned`,
+    },
+  ];
+}
+
+/**
+ * Each language's line in the list: tag, progress (coloured by how complete it is) and a marker on the source. With a
+ * registry report, a translated language's progress is counted against the active registry entries, and its coverage,
+ * missing, outdated and orphaned counts follow it. The source language has no such counts.
+ */
+function languageSegments(languages: Language[], sourceLocale: string, report?: StatsReport): Segment[][] {
+  const total = messageTotal(languages);
+  const width = Math.max(...languages.map(({ locale }) => locale.length));
+  return languages.map((language) => {
+    const marker: Segment[] = language.locale === sourceLocale ? [{ role: "source", text: " (source)" }] : [];
+    const stats = report?.locales.find(({ locale }) => locale === language.locale);
+    const progress: Segment[] =
+      stats === undefined
+        ? [
+            { role: progressRole(translatedCount(language), total), text: `${translatedCount(language)}/${total}` },
+            { text: " translated" },
+          ]
+        : [
+            { role: progressRole(stats.translated, stats.total), text: `${stats.translated}/${stats.total}` },
+            { text: " translated" },
+            ...coverageSegments(stats),
+          ];
+    return [{ role: "language", text: language.locale.padEnd(width) }, { text: "  " }, ...progress, ...marker];
+  });
+}
+
 /** The prune notice's line: what `prune` would remove, or why it could not be worked out. */
 function pruneLine(notice: PruneNotice | undefined): Segment[] {
   const label: Segment = { role: "title", text: "Prune:" };
@@ -178,6 +165,19 @@ function pruneLine(notice: PruneNotice | undefined): Segment[] {
   return [label, { text: ` ${parts.join(", ")}.` }];
 }
 
+/** The registry's totals and the average coverage across locales. Empty without a registry report. */
+function registrySegments(report: StatsReport | undefined): Segment[] {
+  if (report === undefined) return [];
+  const { active, orphaned, total } = report.registry;
+  const average =
+    report.averageCoverage === null ? [] : [{ text: ` · average coverage ${percent(report.averageCoverage)}` }];
+  return [
+    { role: "title", text: "Registry:" },
+    { text: ` ${total} entries (${active} active, ${orphaned} orphaned)` },
+    ...average,
+  ];
+}
+
 function renderLanguages(
   state: Extract<BrowseState, { view: "languages" | "prune" }>,
   languages: Language[],
@@ -190,7 +190,7 @@ function renderLanguages(
 ): string {
   const { selected } = state;
   const lines = languageSegments(languages, sourceLocale, report);
-  const { start, end } = windowAround(selected, lines.length, size.height - LANGUAGE_CHROME);
+  const { end, start } = windowAround(selected, lines.length, size.height - LANGUAGE_CHROME);
   const body = lines
     .slice(start, end)
     .map((segments, offset) => listRow(start + offset === selected, fit(segments, size.width - 2), paint));

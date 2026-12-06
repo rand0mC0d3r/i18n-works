@@ -23,12 +23,12 @@ const tokenCount = optional(union(number, literal(null)));
 /** Shape of an OpenAI-compatible chat completion response. It must contain at least one choice. */
 export const chatCompletionSchema = object({
   choices: array(object({ message: object({ content: optional(union(string, literal(null))) }) }), { nonEmpty: true }),
-  usage: optional(union(object({ prompt_tokens: tokenCount, completion_tokens: tokenCount }), literal(null))),
+  usage: optional(union(object({ completion_tokens: tokenCount, prompt_tokens: tokenCount }), literal(null))),
 });
 
 /** Shape of an Anthropic Messages API response. Only text blocks carry translations. */
 export const anthropicMessageSchema = object({
-  content: array(object({ type: string, text: optional(string) })),
+  content: array(object({ text: optional(string), type: string })),
   usage: optional(union(object({ input_tokens: tokenCount, output_tokens: tokenCount }), literal(null))),
 });
 
@@ -38,7 +38,7 @@ export const geminiResponseSchema = object({
     object({ content: optional(object({ parts: optional(array(object({ text: optional(string) }))) })) }),
   ),
   usageMetadata: optional(
-    union(object({ promptTokenCount: tokenCount, candidatesTokenCount: tokenCount }), literal(null)),
+    union(object({ candidatesTokenCount: tokenCount, promptTokenCount: tokenCount }), literal(null)),
   ),
 });
 
@@ -51,37 +51,37 @@ export const localeFileSchema = object({ messages: record, sources: record });
 
 /** Validates a registry entry read from `registry.json`. Keys not listed here are dropped from the result. */
 export const registryEntrySchema = object({
-  id: string,
-  source: string,
+  autoPlural: optionalUndefined(boolean),
   component: string,
   fingerprint: string,
-  autoPlural: optionalUndefined(boolean),
-  hint: optionalUndefined(string),
-  location: string,
-  status: union(literal("active"), literal("orphaned")),
   firstSeen: string,
+  hint: optionalUndefined(string),
+  id: string,
   lastSeen: string,
+  location: string,
+  source: string,
+  status: union(literal("active"), literal("orphaned")),
 });
 
 /** Validates a recorded AI call read from `registry.json`. Keys not listed here are dropped from the result. */
 export const callCostSchema = object({
-  id: string,
   at: string,
-  sourceLocale: string,
-  locale: string,
-  provider: string,
-  model: string,
+  cost: optionalUndefined(number),
+  id: string,
   ids: array(string),
   inputTokens: optionalUndefined(number),
+  locale: string,
+  model: string,
   outputTokens: optionalUndefined(number),
-  cost: optionalUndefined(number),
+  provider: string,
+  sourceLocale: string,
 });
 
 /**
  * Validates the top level of `registry.json`. Entries and costs are checked one at a time when they are loaded. `costs`
  * is optional so registries written before it existed still load.
  */
-export const registryFileSchema = object({ version: literal(1), entries: record, costs: optional(record) });
+export const registryFileSchema = object({ costs: optional(record), entries: record, version: literal(1) });
 
 const nonEmptyString = narrow(string, (value) => value.length > 0, "a non-empty string");
 
@@ -98,15 +98,16 @@ const localeTag = narrow(string, (value) => LOCALE_TAG.test(value), "a locale ta
  */
 export const optionsSchema = object(
   {
-    locales: array(localeTag),
-    sourceLocale: optionalUndefined(localeTag),
+    costs: optionalUndefined(boolean),
+    debug: optionalUndefined(boolean),
     delivery: optionalUndefined(union(literal("build"), literal("runtime"))),
-    locale: optionalUndefined(localeTag),
-    include: optionalUndefined(array(string)),
-    exclude: optionalUndefined(array(string)),
     directory: optionalUndefined(nonEmptyString),
-    provider: optionalUndefined(record),
+    exclude: optionalUndefined(array(string)),
     failOnMissingProvider: optionalUndefined(boolean),
+    include: optionalUndefined(array(string)),
+    locale: optionalUndefined(localeTag),
+    localeConcurrency: optionalUndefined(narrow(number, (value) => value >= 1, "a number >= 1")),
+    locales: array(localeTag),
     onAmbiguous: optionalUndefined(union(literal("warn"), literal("error"))),
     orphanRetentionMinutes: optionalUndefined(
       union(
@@ -114,9 +115,8 @@ export const optionsSchema = object(
         literal(Infinity),
       ),
     ),
-    localeConcurrency: optionalUndefined(narrow(number, (value) => value >= 1, "a number >= 1")),
-    debug: optionalUndefined(boolean),
-    costs: optionalUndefined(boolean),
+    provider: optionalUndefined(record),
+    sourceLocale: optionalUndefined(localeTag),
   },
   "reject",
 );

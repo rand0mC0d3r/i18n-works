@@ -41,18 +41,18 @@ describe("listLanguages", () => {
 
   afterEach(async () => {
     vi.clearAllMocks();
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   it("lists every language sorted by locale, skipping legacy sidecars", async () => {
-    const { localesDir: dir, languages } = await listLanguages({ root });
+    const { languages, localesDir: dir } = await listLanguages({ root });
     expect(dir).toBe(localesDir);
     expect(languages.map((language) => language.locale)).toEqual(["de", "en"]);
     expect(languages[0].file.messages).toEqual({ a: "Hallo" });
   });
 
   it("returns no languages when the catalogue directory does not exist", async () => {
-    await rm(localesDir, { recursive: true, force: true });
+    await rm(localesDir, { force: true, recursive: true });
     const { languages } = await listLanguages({ root });
     expect(languages).toEqual([]);
   });
@@ -60,7 +60,7 @@ describe("listLanguages", () => {
   it("passes invalid locale file contents to onWarning", async () => {
     await writeFile(path.join(localesDir, "de.json"), JSON.stringify({ messages: { a: 1 }, sources: {} }));
     const onWarning = vi.fn();
-    const { languages } = await listLanguages({ root, onWarning });
+    const { languages } = await listLanguages({ onWarning, root });
     expect(onWarning).toHaveBeenCalled();
     expect(languages.map((language) => language.locale)).toEqual(["de", "en"]);
   });
@@ -86,12 +86,12 @@ describe("browse", () => {
 
   afterEach(async () => {
     vi.clearAllMocks();
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   it("does not open the browser when there are no locale files", async () => {
-    await rm(localesDir, { recursive: true, force: true });
-    const result = await browse({ root, input: stream(true), output: stream(true) });
+    await rm(localesDir, { force: true, recursive: true });
+    const result = await browse({ input: stream(true), output: stream(true), root });
     expect(result).toEqual({ localesDir, opened: false });
     expect(browser.run).not.toHaveBeenCalled();
   });
@@ -100,7 +100,7 @@ describe("browse", () => {
     ["the input", false, true],
     ["the output", true, false],
   ])("refuses to open without a terminal for %s", async (_name, inputTTY, outputTTY) => {
-    await expect(browse({ root, input: stream(inputTTY), output: stream(outputTTY) })).rejects.toThrow(
+    await expect(browse({ input: stream(inputTTY), output: stream(outputTTY), root })).rejects.toThrow(
       "browse needs an interactive terminal",
     );
     expect(browser.run).not.toHaveBeenCalled();
@@ -113,21 +113,21 @@ describe("browse", () => {
     );
     await rm(path.join(localesDir, "de.sources.json"), { force: true });
     const entry = (id: string, status: string, lastSeen: string) => ({
-      id,
-      source: id,
       component: "App",
-      location: "src/a.tsx:1",
-      status,
-      firstSeen: OLD,
-      lastSeen,
       fingerprint: id,
+      firstSeen: OLD,
+      id,
+      lastSeen,
+      location: "src/a.tsx:1",
+      source: id,
+      status,
     });
     const entries = {
       a: entry("a", "active", new Date().toISOString()),
       b: entry("b", "active", new Date().toISOString()),
       gone: entry("gone", "orphaned", OLD),
     };
-    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ version: 1, entries }));
+    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ entries, version: 1 }));
     await writeFile(
       path.join(localesDir, "de.json"),
       JSON.stringify({ messages: { a: "Hallo", gone: "Weg" }, sources: {} }),
@@ -135,7 +135,7 @@ describe("browse", () => {
     const input = stream(true);
     const output = stream(true);
 
-    await browse({ root, input, output });
+    await browse({ input, output, root });
 
     const io = browser.run.mock.calls[0]?.[2];
     expect(io?.notice).toEqual({
@@ -156,45 +156,45 @@ describe("browse", () => {
 
   it("shows the costs recorded in the registry, and reloads them after a prune", async () => {
     const call = (id: string, at: string, cost?: number) => ({
-      id,
       at,
-      sourceLocale: "en",
-      locale: "de",
-      provider: "openai",
-      model: "gpt-4o",
+      cost,
+      id,
       ids: ["a"],
       inputTokens: 100,
+      locale: "de",
+      model: "gpt-4o",
       outputTokens: 10,
-      cost,
+      provider: "openai",
+      sourceLocale: "en",
     });
     const costs = {
       c1: call("c1", "2026-11-03T10:00:00.000Z", 0.25),
       c2: call("c2", "2026-12-01T10:00:00.000Z"),
     };
     const registryFile = path.join(root, ".i18n-works", "registry.json");
-    await writeFile(registryFile, JSON.stringify({ version: 1, entries: {}, costs }));
+    await writeFile(registryFile, JSON.stringify({ costs, entries: {}, version: 1 }));
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
 
-    await browse({ root, input: stream(true), output: stream(true) });
+    await browse({ input: stream(true), output: stream(true), root });
 
     const io = browser.run.mock.calls[0]?.[2];
-    expect(io?.costs?.totals).toEqual({ calls: 2, inputTokens: 200, outputTokens: 20, cost: 0.25, unpriced: 1 });
+    expect(io?.costs?.totals).toEqual({ calls: 2, cost: 0.25, inputTokens: 200, outputTokens: 20, unpriced: 1 });
     expect(io?.costs?.months.map(({ label }) => label)).toEqual(["2026-11", "2026-12"]);
 
-    await writeFile(registryFile, JSON.stringify({ version: 1, entries: {}, costs: { c1: costs.c1 } }));
+    await writeFile(registryFile, JSON.stringify({ costs: { c1: costs.c1 }, entries: {}, version: 1 }));
     const data = await io?.prune?.();
     expect(data?.costs.totals.calls).toBe(1);
   });
 
   it("reports prune as unavailable when the configuration cannot be loaded", async () => {
-    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ version: 1, entries: {} }));
+    await writeFile(path.join(root, ".i18n-works", "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     const input = stream(true);
     const output = stream(true);
 
-    await browse({ root, input, output });
+    await browse({ input, output, root });
 
     const notice = browser.run.mock.calls[0]?.[2]?.notice;
     expect(notice?.status).toBe("unavailable");
@@ -212,7 +212,7 @@ describe("browse", () => {
       path.join(root, "src", "App.tsx"),
       `import { t } from "virtual:i18n-works";\nexport const App = () => t("Save");\n`,
     );
-    await browse({ root, input: stream(true), output: stream(true) });
+    await browse({ input: stream(true), output: stream(true), root });
 
     const data = await browser.run.mock.calls[0]?.[2]?.translate?.();
     expect(data?.status).toMatch(/^Translated de\. .*no translation/);
@@ -224,7 +224,7 @@ describe("browse", () => {
       path.join(root, "vite-i18n.config.js"),
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
-    await browse({ root, input: stream(true), output: stream(true) });
+    await browse({ input: stream(true), output: stream(true), root });
     const translate = browser.run.mock.calls[0]?.[2]?.translate;
 
     await translate?.();

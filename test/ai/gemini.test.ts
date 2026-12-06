@@ -4,18 +4,18 @@ import { GeminiProvider } from "../../src/ai/gemini.js";
 import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest } from "../../src/types.js";
 
-const request = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
-const input = (messages: TranslationRequest[]) => ({ sourceLocale: "en", targetLocale: "de", messages });
+const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
+const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
 type GeminiBody = {
-  systemInstruction: { parts: { text: string }[] };
-  contents: { role: string; parts: { text: string }[] }[];
+  contents: { parts: { text: string }[]; role: string }[];
   generationConfig: unknown;
+  systemInstruction: { parts: { text: string }[] };
 };
 
 const generateResponse = (text: string, status = 200) =>
   new Response(
-    JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }] }),
+    JSON.stringify({ candidates: [{ content: { parts: [{ text }], role: "model" }, finishReason: "STOP" }] }),
     { status },
   );
 
@@ -43,8 +43,8 @@ describe("GeminiProvider", () => {
     const body = JSON.parse(init.body as string) as GeminiBody;
     expect(body.systemInstruction.parts[0].text).toContain("from en to de");
     expect(body.contents[0].role).toBe("user");
-    expect(JSON.parse(body.contents[0].parts[0].text)).toEqual([{ id: "a", text: "Save", context: "" }]);
-    expect(body.generationConfig).toEqual({ responseMimeType: "application/json", maxOutputTokens: 1000 });
+    expect(JSON.parse(body.contents[0].parts[0].text)).toEqual([{ context: "", id: "a", text: "Save" }]);
+    expect(body.generationConfig).toEqual({ maxOutputTokens: 1000, responseMimeType: "application/json" });
   });
 
   it("reports the Gemini provider and token counts to onUsage", async () => {
@@ -53,9 +53,9 @@ describe("GeminiProvider", () => {
       new Response(
         JSON.stringify({
           candidates: [
-            { content: { role: "model", parts: [{ text: JSON.stringify({ a: "Speichern" }) }] }, finishReason: "STOP" },
+            { content: { parts: [{ text: JSON.stringify({ a: "Speichern" }) }], role: "model" }, finishReason: "STOP" },
           ],
-          usageMetadata: { promptTokenCount: 200, candidatesTokenCount: 40 },
+          usageMetadata: { candidatesTokenCount: 40, promptTokenCount: 200 },
         }),
         { status: 200 },
       ),
@@ -63,11 +63,11 @@ describe("GeminiProvider", () => {
     await provider().translate({ ...input([request("a")]), onUsage });
 
     expect(onUsage).toHaveBeenCalledWith({
-      provider: "gemini",
-      model: "gemini-test",
       ids: ["a"],
       inputTokens: 200,
+      model: "gemini-test",
       outputTokens: 40,
+      provider: "gemini",
     });
   });
 
@@ -105,7 +105,7 @@ describe("GeminiProvider", () => {
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
-          candidates: [{ content: { role: "model", parts: [{ text: '{"a":"Speichern"}' }, { inlineData: {} }] } }],
+          candidates: [{ content: { parts: [{ text: '{"a":"Speichern"}' }, { inlineData: {} }], role: "model" } }],
         }),
       ),
     );
@@ -121,7 +121,7 @@ describe("GeminiProvider", () => {
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
-          candidates: [{ content: { role: "model", parts: [{ text: '{"a":' }, { text: '"Speichern"}' }] } }],
+          candidates: [{ content: { parts: [{ text: '{"a":' }, { text: '"Speichern"}' }], role: "model" } }],
         }),
       ),
     );

@@ -11,7 +11,7 @@ const SCRIPT = fileURLToPath(new URL("../../scripts/install-i18n-works.mjs", imp
 
 function runInstaller(dir: string, ...args: string[]) {
   const result = spawnSync(process.execPath, [SCRIPT, "--dir", dir, ...args], { encoding: "utf8" });
-  return { status: result.status, output: `${result.stdout}${result.stderr}` };
+  return { output: `${result.stdout}${result.stderr}`, status: result.status };
 }
 
 describe("install-i18n-works script", () => {
@@ -22,7 +22,7 @@ describe("install-i18n-works script", () => {
   });
 
   afterEach(async () => {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { force: true, recursive: true });
   });
 
   it("adds .env.local to an existing .gitignore that lacks a trailing newline, and creates the env template", async () => {
@@ -50,7 +50,7 @@ describe("install-i18n-works script", () => {
   it("wires the Svelte Vite plugin after i18n-works when Svelte is a dependency", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { svelte: "^5.0.0" } }));
 
-    const { status, output } = runInstaller(dir, "--skip-install");
+    const { output, status } = runInstaller(dir, "--skip-install");
 
     expect(status).toBe(0);
     expect(output).toContain("Framework: Svelte");
@@ -64,7 +64,7 @@ describe("install-i18n-works script", () => {
       JSON.stringify({ dependencies: { preact: "^10.5.2", react: "^19.0.0" } }),
     );
 
-    const { status, output } = runInstaller(dir, "--skip-install");
+    const { output, status } = runInstaller(dir, "--skip-install");
 
     expect(status).toBe(0);
     expect(output).toContain("Framework: Preact");
@@ -129,7 +129,7 @@ describe("install-i18n-works script", () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));
     await writeFile(path.join(dir, "bun.lock"), "");
 
-    const { status, output } = runInstaller(dir, "--dry-run");
+    const { output, status } = runInstaller(dir, "--dry-run");
 
     expect(status).toBe(0);
     expect(output).toContain("Package manager: pnpm");
@@ -140,7 +140,7 @@ describe("install-i18n-works script", () => {
   it("skips the install when the plugin is already listed", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { "i18n-works": "^0.9.15" } }));
 
-    const { status, output } = runInstaller(dir);
+    const { output, status } = runInstaller(dir);
 
     expect(status).toBe(0);
     expect(output).toContain("i18n-works is already installed.");
@@ -151,7 +151,7 @@ describe("install-i18n-works script", () => {
     const empty = path.join(dir, "missing");
     await mkdir(empty);
 
-    const { status, output } = runInstaller(empty, "--skip-install");
+    const { output, status } = runInstaller(empty, "--skip-install");
 
     expect(status).toBe(1);
     expect(output).toContain("No package.json");

@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vite
 import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import type { TranslationRequest } from "../../src/types.js";
 
-const request = (id: string): TranslationRequest => ({ id, source: "Save", context: "" });
-const input = (messages: TranslationRequest[]) => ({ sourceLocale: "en", targetLocale: "de", messages });
+const request = (id: string): TranslationRequest => ({ context: "", id, source: "Save" });
+const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 const chat = (content: unknown) =>
   new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }] }), { status: 200 });
 const rateLimited = (retryAfter?: string) =>
-  new Response("slow down", { status: 429, headers: retryAfter === undefined ? {} : { "retry-after": retryAfter } });
+  new Response("slow down", { headers: retryAfter === undefined ? {} : { "retry-after": retryAfter }, status: 429 });
 
 describe("BatchedProvider retries", () => {
   let fetchMock: Mock<typeof fetch>;
@@ -71,7 +71,7 @@ describe("BatchedProvider retries", () => {
       .mockResolvedValueOnce(rateLimited("60"))
       .mockResolvedValueOnce(chat({ b: "Löschen" }))
       .mockResolvedValueOnce(chat({ a: "Speichern" }));
-    const pending = provider({ concurrency: 1, batchSize: 1 }).translate(input([request("a"), request("b")]));
+    const pending = provider({ batchSize: 1, concurrency: 1 }).translate(input([request("a"), request("b")]));
     await vi.advanceTimersByTimeAsync(0);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     await vi.advanceTimersByTimeAsync(60_000);

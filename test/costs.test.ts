@@ -4,11 +4,11 @@ import { estimateCost, logUnreportedUsage, logUsage } from "../src/costs.js";
 import type { UsageReport } from "../src/types.js";
 
 const report = (overrides: Partial<UsageReport> = {}): UsageReport => ({
-  provider: "openai",
-  model: "gpt-4.1-mini",
   ids: ["a", "b"],
   inputTokens: 1_000_000,
+  model: "gpt-4.1-mini",
   outputTokens: 500_000,
+  provider: "openai",
   ...overrides,
 });
 
@@ -23,7 +23,7 @@ describe("estimateCost", () => {
   });
 
   it("returns undefined for a provider without a built-in price, such as Gemini", () => {
-    expect(estimateCost(report({ provider: "gemini", model: "gemini-3.5-flash-lite" }))).toBeUndefined();
+    expect(estimateCost(report({ model: "gemini-3.5-flash-lite", provider: "gemini" }))).toBeUndefined();
   });
 
   it("returns undefined when the provider did not report token counts", () => {

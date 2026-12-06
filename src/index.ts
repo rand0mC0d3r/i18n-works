@@ -5,7 +5,7 @@ import { pluginError } from "./messages.js";
 import { CONFIG_FILE_NAME } from "./options.js";
 import { createI18nWorksPlugin } from "./plugin.js";
 
-export type { I18nWorksOptions } from "./options.js";
+export { AnthropicProvider } from "./ai/anthropic.js";
 
 /**
  * Vite plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes no
@@ -27,16 +27,16 @@ export default function i18nWorks(...legacyOptions: never[]): Plugin {
   return createI18nWorksPlugin(loadI18nConfig);
 }
 
-export { PartialTranslationError } from "./errors.js";
-export { FallbackProvider } from "./ai/fallback.js";
-export { resolveProvider } from "./ai/resolve.js";
-export { OpenAICompatibleProvider } from "./ai/openai.js";
-export type { OpenAICompatibleOptions } from "./ai/openai.js";
-export { AnthropicProvider } from "./ai/anthropic.js";
 export type { AnthropicOptions } from "./ai/anthropic.js";
+export { FallbackProvider } from "./ai/fallback.js";
 export { GeminiProvider } from "./ai/gemini.js";
 export type { GeminiOptions } from "./ai/gemini.js";
-export { HostedService, LocalService, hosted, hostedFromEnv, local, localFromEnv } from "./ai/presets.js";
-export { tpick } from "./runtime/pick.js";
+export { OpenAICompatibleProvider } from "./ai/openai.js";
+export type { OpenAICompatibleOptions } from "./ai/openai.js";
+export { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "./ai/presets.js";
+export { resolveProvider } from "./ai/resolve.js";
+export { PartialTranslationError } from "./errors.js";
 export * from "./locales.js";
+export type { I18nWorksOptions } from "./options.js";
+export { tpick } from "./runtime/pick.js";
 export type * from "./types.js";

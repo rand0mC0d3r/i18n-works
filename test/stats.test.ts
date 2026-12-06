@@ -5,39 +5,39 @@ import type { Registry, RegistryEntry } from "../src/types.js";
 
 function entry(id: string, overrides: Partial<RegistryEntry> = {}): RegistryEntry {
   return {
-    id,
-    source: `text ${id}`,
     component: "App",
-    location: "src/App.tsx:1",
-    status: "active",
-    firstSeen: "2020-01-01T00:00:00.000Z",
-    lastSeen: "2020-01-01T00:00:00.000Z",
     fingerprint: id,
+    firstSeen: "2020-01-01T00:00:00.000Z",
+    id,
+    lastSeen: "2020-01-01T00:00:00.000Z",
+    location: "src/App.tsx:1",
+    source: `text ${id}`,
+    status: "active",
     ...overrides,
   };
 }
 
 describe("computeStats", () => {
   const registry: Registry = {
-    version: 1,
     costs: {},
     entries: {
       a: entry("a", { component: "Header" }),
       b: entry("b", { component: "Header" }),
       c: entry("c", { component: "Footer" }),
-      old1: entry("old1", { status: "orphaned", lastSeen: "2021-01-01T00:00:00.000Z" }),
-      old2: entry("old2", { status: "orphaned", lastSeen: "2020-06-01T00:00:00.000Z" }),
+      old1: entry("old1", { lastSeen: "2021-01-01T00:00:00.000Z", status: "orphaned" }),
+      old2: entry("old2", { lastSeen: "2020-06-01T00:00:00.000Z", status: "orphaned" }),
     },
+    version: 1,
   };
 
   it("breaks ties between orphans with the same last-seen time by ID", () => {
     const tied: Registry = {
-      version: 1,
       costs: {},
       entries: {
-        z: entry("z", { status: "orphaned", lastSeen: "2020-01-01T00:00:00.000Z" }),
-        m: entry("m", { status: "orphaned", lastSeen: "2020-01-01T00:00:00.000Z" }),
+        m: entry("m", { lastSeen: "2020-01-01T00:00:00.000Z", status: "orphaned" }),
+        z: entry("z", { lastSeen: "2020-01-01T00:00:00.000Z", status: "orphaned" }),
       },
+      version: 1,
     };
     expect(computeStats(tied, {}).registry.orphans.map((orphan) => orphan.id)).toEqual(["m", "z"]);
   });
@@ -47,7 +47,7 @@ describe("computeStats", () => {
     expect(report.registry.total).toBe(5);
     expect(report.registry.active).toBe(3);
     expect(report.registry.orphaned).toBe(2);
-    expect(report.registry.byComponent).toEqual({ Header: 2, Footer: 1 });
+    expect(report.registry.byComponent).toEqual({ Footer: 1, Header: 2 });
     expect(report.registry.orphans.map((orphan) => orphan.id)).toEqual(["old2", "old1"]);
   });
 
@@ -72,8 +72,8 @@ describe("computeStats", () => {
 
   it("sorts locales and averages coverage across them", () => {
     const report = computeStats(registry, {
-      fr: { messages: { a: "x", b: "y", c: "z" }, sources: { a: "text a", b: "text b", c: "text c" } },
       de: { messages: {}, sources: {} },
+      fr: { messages: { a: "x", b: "y", c: "z" }, sources: { a: "text a", b: "text b", c: "text c" } },
     });
     expect(report.locales.map((stats) => stats.locale)).toEqual(["de", "fr"]);
     expect(report.locales[0].coverage).toBe(0);
@@ -83,7 +83,7 @@ describe("computeStats", () => {
 
   it("reports null average and full coverage when there is nothing to translate", () => {
     expect(computeStats(registry, {}).averageCoverage).toBeNull();
-    const empty = computeStats({ version: 1, entries: {}, costs: {} }, { de: { messages: {}, sources: {} } });
+    const empty = computeStats({ costs: {}, entries: {}, version: 1 }, { de: { messages: {}, sources: {} } });
     expect(empty.locales[0].coverage).toBe(1);
     expect(empty.averageCoverage).toBe(1);
   });

@@ -4,39 +4,39 @@ import { NO_COSTS, summarizeCosts } from "../../src/cli/browse-costs.js";
 import type { CallCost } from "../../src/types.js";
 
 const call = (overrides: Partial<CallCost>): CallCost => ({
-  id: "call",
   at: "2026-11-03T10:00:00.000Z",
-  sourceLocale: "en",
-  locale: "de",
-  provider: "openai",
-  model: "gpt-4o",
+  cost: 0.001,
+  id: "call",
   ids: ["a"],
   inputTokens: 100,
+  locale: "de",
+  model: "gpt-4o",
   outputTokens: 20,
-  cost: 0.001,
+  provider: "openai",
+  sourceLocale: "en",
   ...overrides,
 });
 
 describe("summarizeCosts", () => {
   it("totals the calls, tokens and cost, and counts the calls without a price as unpriced", () => {
     const summary = summarizeCosts([
-      call({ id: "1", inputTokens: 100, outputTokens: 20, cost: 0.5 }),
-      call({ id: "2", inputTokens: 50, outputTokens: 5, cost: undefined }),
+      call({ cost: 0.5, id: "1", inputTokens: 100, outputTokens: 20 }),
+      call({ cost: undefined, id: "2", inputTokens: 50, outputTokens: 5 }),
     ]);
-    expect(summary.totals).toEqual({ calls: 2, inputTokens: 150, outputTokens: 25, cost: 0.5, unpriced: 1 });
+    expect(summary.totals).toEqual({ calls: 2, cost: 0.5, inputTokens: 150, outputTokens: 25, unpriced: 1 });
   });
 
   it("counts missing token counts as zero", () => {
-    const summary = summarizeCosts([call({ inputTokens: undefined, outputTokens: undefined, cost: undefined })]);
-    expect(summary.totals).toEqual({ calls: 1, inputTokens: 0, outputTokens: 0, cost: 0, unpriced: 1 });
+    const summary = summarizeCosts([call({ cost: undefined, inputTokens: undefined, outputTokens: undefined })]);
+    expect(summary.totals).toEqual({ calls: 1, cost: 0, inputTokens: 0, outputTokens: 0, unpriced: 1 });
   });
 
   it("lists the models most expensive first, with ties ordered by name", () => {
     const summary = summarizeCosts([
-      call({ provider: "openai", model: "cheap", cost: 0.1 }),
-      call({ provider: "anthropic", model: "pricey", cost: 0.9 }),
-      call({ provider: "anthropic", model: "b-tie", cost: 0.2 }),
-      call({ provider: "anthropic", model: "a-tie", cost: 0.2 }),
+      call({ cost: 0.1, model: "cheap", provider: "openai" }),
+      call({ cost: 0.9, model: "pricey", provider: "anthropic" }),
+      call({ cost: 0.2, model: "b-tie", provider: "anthropic" }),
+      call({ cost: 0.2, model: "a-tie", provider: "anthropic" }),
     ]);
     expect(summary.models.map((row) => row.label)).toEqual([
       "anthropic pricey",
@@ -49,9 +49,9 @@ describe("summarizeCosts", () => {
 
   it("groups calls into UTC months, oldest first", () => {
     const summary = summarizeCosts([
-      call({ id: "1", at: "2026-12-01T08:00:00.000Z" }),
-      call({ id: "2", at: "2026-11-30T23:59:59.000Z" }),
-      call({ id: "3", at: "2026-11-02T00:00:00.000Z" }),
+      call({ at: "2026-12-01T08:00:00.000Z", id: "1" }),
+      call({ at: "2026-11-30T23:59:59.000Z", id: "2" }),
+      call({ at: "2026-11-02T00:00:00.000Z", id: "3" }),
     ]);
     expect(summary.months.map((row) => [row.label, row.totals.calls])).toEqual([
       ["2026-11", 2],

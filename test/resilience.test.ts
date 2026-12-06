@@ -12,7 +12,7 @@ import { loadRegistry, readLocaleFile } from "../src/io/store.js";
 import { createI18nWorksPlugin } from "../src/plugin.js";
 import type { ExtractedMessage, Registry, TranslationRequest } from "../src/types.js";
 
-const request = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
+const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 
 // Request body sent by OpenAICompatibleProvider; only the fields these tests read.
 type ChatRequest = { messages: { content: string }[] };
@@ -28,7 +28,7 @@ const jsonResponse = (content: unknown, status = 200) =>
 describe("OpenAICompatibleProvider", () => {
   let fetchMock: Mock<typeof fetch>;
   const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
-  const input = (messages: TranslationRequest[]) => ({ sourceLocale: "en", targetLocale: "de", messages });
+  const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
   beforeEach(() => {
     fetchMock = vi.fn<typeof fetch>();
@@ -48,7 +48,7 @@ describe("OpenAICompatibleProvider", () => {
   });
 
   it("returns partial results instead of throwing when an ID is missing", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ a: "Speichern", unrequested: "x", b: "   " }));
+    fetchMock.mockResolvedValue(jsonResponse({ a: "Speichern", b: "   ", unrequested: "x" }));
     const result = await provider().translate(input([request("a"), request("b")]));
     expect(result).toEqual({ a: "Speichern" });
   });
@@ -80,7 +80,7 @@ describe("OpenAICompatibleProvider", () => {
 
   it("honours Retry-After on a rate limit instead of the backoff delay", async () => {
     fetchMock
-      .mockResolvedValueOnce(new Response("slow down", { status: 429, headers: { "retry-after": "0" } }))
+      .mockResolvedValueOnce(new Response("slow down", { headers: { "retry-after": "0" }, status: 429 }))
       .mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
     const result = await provider({ retryDelayMs: 10_000 }).translate(input([request("a")]));
     expect(result).toEqual({ a: "Speichern" });
@@ -102,17 +102,17 @@ describe("OpenAICompatibleProvider", () => {
 
 describe("registry identity", () => {
   const message = (start: number, source = "Save", fingerprint = "fp-save"): ExtractedMessage => ({
-    source,
-    file: "App.tsx",
-    start,
-    end: start + 4,
     component: "App",
+    end: start + 4,
+    file: "App.tsx",
     fingerprint,
+    source,
+    start,
   });
 
   it("keeps IDs in order when offsets cross a digit boundary", () => {
     const initial = [message(9), message(100)];
-    const first = reconcile({ version: 1, entries: {}, costs: {} }, initial);
+    const first = reconcile({ costs: {}, entries: {}, version: 1 }, initial);
     const originalIds = first.messages.map((m) => m.id);
     const shifted = [message(105), message(200)];
     const second = reconcile(first.registry, shifted);
@@ -121,13 +121,13 @@ describe("registry identity", () => {
   });
 
   it("reports ambiguity when the number of duplicates changes", () => {
-    const registry = reconcile({ version: 1, entries: {}, costs: {} }, [message(1), message(50)]).registry;
+    const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [message(1), message(50)]).registry;
     const result = reconcile(registry, [message(1)]);
     expect(result.ambiguous).toEqual(["Save"]);
   });
 
   it("revives an orphaned ID when the same message returns", () => {
-    const first = reconcile({ version: 1, entries: {}, costs: {} }, [
+    const first = reconcile({ costs: {}, entries: {}, version: 1 }, [
       message(1, "Save", "fp-save"),
       message(50, "Cancel", "fp-cancel"),
     ]);
@@ -141,7 +141,7 @@ describe("registry identity", () => {
   });
 
   it("keeps a message's ID when its component is renamed and the component order changes", () => {
-    const first = reconcile({ version: 1, entries: {}, costs: {} }, [
+    const first = reconcile({ costs: {}, entries: {}, version: 1 }, [
       message(1, "Save", "fp-save"),
       { ...message(50, "Save", "fp-save"), component: "Footer" },
     ]);
@@ -155,7 +155,7 @@ describe("registry identity", () => {
   });
 
   it("pairs by component when the duplicates are reordered", () => {
-    const first = reconcile({ version: 1, entries: {}, costs: {} }, [
+    const first = reconcile({ costs: {}, entries: {}, version: 1 }, [
       { ...message(1), component: "A" },
       { ...message(50), component: "B" },
     ]);
@@ -177,7 +177,7 @@ describe("registry identity", () => {
 
   it("prunes only orphans that have been missing longer than the retention window", () => {
     const now = Date.parse("2026-11-09T00:00:00.000Z");
-    const registry = reconcile({ version: 1, entries: {}, costs: {} }, [
+    const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [
       message(1),
       message(20, "Cancel", "fp-cancel"),
     ]).registry;
@@ -200,7 +200,7 @@ describe("corrupt file handling", () => {
     dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-io-"));
   });
   afterEach(async () => {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { force: true, recursive: true });
   });
 
   it("returns the fallback and keeps a backup of a corrupt JSON file", async () => {
@@ -220,32 +220,32 @@ describe("corrupt file handling", () => {
     await writeFile(file, "{bad");
     const warn = vi.fn();
     const registry: Registry = await loadRegistry(file, warn);
-    expect(registry).toEqual({ version: 1, entries: {}, costs: {} });
+    expect(registry).toEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
     expect((await readdir(dir)).some((f) => f.startsWith("registry.json.corrupt-"))).toBe(true);
   });
 
   it("loads an empty registry when the registry header has an unknown version", async () => {
     const file = path.join(dir, "registry.json");
-    await writeFile(file, JSON.stringify({ version: 99, entries: {} }));
+    await writeFile(file, JSON.stringify({ entries: {}, version: 99 }));
     const warn = vi.fn();
-    expect(await loadRegistry(file, warn)).toEqual({ version: 1, entries: {}, costs: {} });
+    expect(await loadRegistry(file, warn)).toEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
   });
 
   it("keeps valid registry entries and drops invalid ones", async () => {
     const file = path.join(dir, "registry.json");
     const valid = {
-      id: "msg_a",
-      source: "Save",
       component: "App",
       fingerprint: "fp",
-      location: "App.tsx:1",
-      status: "active",
       firstSeen: "2026-01-01T00:00:00.000Z",
+      id: "msg_a",
       lastSeen: "2026-01-01T00:00:00.000Z",
+      location: "App.tsx:1",
+      source: "Save",
+      status: "active",
     };
-    await writeFile(file, JSON.stringify({ version: 1, entries: { msg_a: valid, msg_b: { id: "msg_b" } } }));
+    await writeFile(file, JSON.stringify({ entries: { msg_a: valid, msg_b: { id: "msg_b" } }, version: 1 }));
     const warn = vi.fn();
     const registry = await loadRegistry(file, warn);
     expect(Object.keys(registry.entries)).toEqual(["msg_a"]);
@@ -255,27 +255,27 @@ describe("corrupt file handling", () => {
   it("keeps valid cost records, drops invalid ones, and loads registries written before costs existed", async () => {
     const file = path.join(dir, "registry.json");
     const call = {
-      id: "call_a",
       at: "2026-01-01T00:00:00.000Z",
-      sourceLocale: "en",
-      locale: "de",
-      provider: "openai",
-      model: "gpt-4o-mini",
+      cost: 0.00001,
+      id: "call_a",
       ids: ["msg_a"],
       inputTokens: 10,
+      locale: "de",
+      model: "gpt-4o-mini",
       outputTokens: 5,
-      cost: 0.00001,
+      provider: "openai",
+      sourceLocale: "en",
     };
     await writeFile(
       file,
-      JSON.stringify({ version: 1, entries: {}, costs: { call_a: call, call_b: { id: "call_b" } } }),
+      JSON.stringify({ costs: { call_a: call, call_b: { id: "call_b" } }, entries: {}, version: 1 }),
     );
     const warn = vi.fn();
     const registry = await loadRegistry(file, warn);
     expect(registry.costs).toEqual({ call_a: call });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("call_b"));
 
-    await writeFile(file, JSON.stringify({ version: 1, entries: {} }));
+    await writeFile(file, JSON.stringify({ entries: {}, version: 1 }));
     expect((await loadRegistry(file)).costs).toEqual({});
   });
 
@@ -300,31 +300,31 @@ describe("locale configuration", () => {
 
   it("rejects a locale that is not configured", () => {
     const plugin = i18nWorks({
-      locales: ["en", "de"],
       locale: "fr",
+      locales: ["en", "de"],
       provider: { translate: () => Promise.resolve({}) },
     }) as unknown as {
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
-      configResolved: (c: { root: string; command: string }) => void;
+      configResolved: (c: { command: string; root: string }) => void;
     };
     plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
-    expect(() => plugin.configResolved({ root: process.cwd(), command: "build" })).toThrow(/"fr"/);
+    expect(() => plugin.configResolved({ command: "build", root: process.cwd() })).toThrow(/"fr"/);
   });
 
   it("rejects malformed options when the config hook runs", () => {
-    expect(() => configure({ locales: ["de"], localeConcurrency: NaN })).toThrow(/invalid options.*localeConcurrency/);
+    expect(() => configure({ localeConcurrency: NaN, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/);
     expect(() => configure({ locales: "de" })).toThrow(/invalid options.*locales/);
-    expect(() => configure({ locales: ["de"], localeConcurrency: 0 })).toThrow(/invalid options.*localeConcurrency/);
+    expect(() => configure({ localeConcurrency: 0, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/);
     expect(() => configure({ locales: ["de"], orphanRetentionMinutes: -1 })).toThrow(
       /invalid options.*orphanRetentionMinutes/,
     );
-    expect(() => configure({ locales: ["de"], delivry: "build" })).toThrow(/invalid options.*delivry/);
-    expect(() => configure({ locales: ["en"], directory: "" })).toThrow(/invalid options.*directory/);
+    expect(() => configure({ delivry: "build", locales: ["de"] })).toThrow(/invalid options.*delivry/);
+    expect(() => configure({ directory: "", locales: ["en"] })).toThrow(/invalid options.*directory/);
   });
 
   it("accepts an explicit undefined and an infinite retention for optional options", () => {
     expect(() =>
-      configure({ locales: ["en"], sourceLocale: undefined, orphanRetentionMinutes: Infinity, debug: undefined }),
+      configure({ debug: undefined, locales: ["en"], orphanRetentionMinutes: Infinity, sourceLocale: undefined }),
     ).not.toThrow();
   });
 

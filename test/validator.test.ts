@@ -43,34 +43,34 @@ describe("object keys", () => {
   });
 
   it("reports a missing required key at its own path", () => {
-    expect(safeParse(shape, {})).toEqual({ ok: false, issues: [{ path: ["name"], message: "is required" }] });
+    expect(safeParse(shape, {})).toEqual({ issues: [{ message: "is required", path: ["name"] }], ok: false });
   });
 
   it("drops unknown keys by default and reports them when rejecting", () => {
-    expect(safeParse(shape, { name: "a", extra: 1 })).toEqual({ ok: true, value: { name: "a" } });
+    expect(safeParse(shape, { extra: 1, name: "a" })).toEqual({ ok: true, value: { name: "a" } });
     const strict = object({ name: string }, "reject");
-    expect(safeParse(strict, { name: "a", extra: 1 })).toEqual({
+    expect(safeParse(strict, { extra: 1, name: "a" })).toEqual({
+      issues: [{ message: "is not a known key", path: ["extra"] }],
       ok: false,
-      issues: [{ path: ["extra"], message: "is not a known key" }],
     });
   });
 
   it("collects every issue, each with its full path", () => {
     const nested = object({
-      items: array(object({ id: string, count: number })),
+      items: array(object({ count: number, id: string })),
     });
     const result = safeParse(nested, {
       items: [
-        { id: "a", count: NaN },
-        { id: 3, count: 1 },
+        { count: NaN, id: "a" },
+        { count: 1, id: 3 },
       ],
     });
     expect(result).toEqual({
-      ok: false,
       issues: [
-        { path: ["items", 0, "count"], message: "must be a finite number" },
-        { path: ["items", 1, "id"], message: "must be a string" },
+        { message: "must be a finite number", path: ["items", 0, "count"] },
+        { message: "must be a string", path: ["items", 1, "id"] },
       ],
+      ok: false,
     });
   });
 });
@@ -84,8 +84,8 @@ describe("arrays, unions and refinements", () => {
   it("describes the accepted alternatives when a union fails", () => {
     const schema = union(literal("build"), literal("runtime"));
     expect(safeParse(schema, "watch")).toEqual({
+      issues: [{ message: 'must be "build" or "runtime"', path: [] }],
       ok: false,
-      issues: [{ path: [], message: 'must be "build" or "runtime"' }],
     });
   });
 
@@ -93,8 +93,8 @@ describe("arrays, unions and refinements", () => {
     const positive = narrow(number, (value) => value > 0, "a positive number");
     expect(safeParse(positive, 2).ok).toBe(true);
     expect(safeParse(positive, -2)).toEqual({
+      issues: [{ message: "must be a positive number", path: [] }],
       ok: false,
-      issues: [{ path: [], message: "must be a positive number" }],
     });
     expect(safeParse(positive, "2").ok).toBe(false);
   });

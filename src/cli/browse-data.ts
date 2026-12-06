@@ -1,24 +1,19 @@
 import type { LocaleFile } from "../io/store.js";
 import type { Catalog } from "../types.js";
 
-/** A language and its parsed `locales/<locale>.json`. */
-export interface Language {
-  locale: string;
-  file: LocaleFile;
-}
-
 /** One message in the side-by-side view. `left` and `right` are `undefined` where that language has no translation. */
 export interface ComparisonRow {
   id: string;
-  /** Source text recorded by either file, used as the reference for the translations. */
-  source: string | undefined;
   left: string | undefined;
   right: string | undefined;
+  /** Source text recorded by either file, used as the reference for the translations. */
+  source: string | undefined;
 }
 
-/** Looks up an ID with an own-property check, so IDs such as `constructor` never resolve to a prototype member. */
-function lookup(catalog: Catalog, id: string): string | undefined {
-  return Object.hasOwn(catalog, id) ? catalog[id] : undefined;
+/** A language and its parsed `locales/<locale>.json`. */
+export interface Language {
+  file: LocaleFile;
+  locale: string;
 }
 
 /** Builds the side-by-side rows: every message ID from either language, left-hand file order first. */
@@ -26,9 +21,9 @@ export function comparisonRows(left: LocaleFile, right: LocaleFile): ComparisonR
   const ids = new Set([...Object.keys(left.messages), ...Object.keys(right.messages)]);
   return [...ids].map((id) => ({
     id,
-    source: lookup(left.sources, id) ?? lookup(right.sources, id),
     left: lookup(left.messages, id),
     right: lookup(right.messages, id),
+    source: lookup(left.sources, id) ?? lookup(right.sources, id),
   }));
 }
 
@@ -38,6 +33,11 @@ export function comparisonRows(left: LocaleFile, right: LocaleFile): ComparisonR
  */
 export function messageTotal(languages: Language[]): number {
   return new Set(languages.flatMap(({ file }) => Object.keys(file.messages))).size;
+}
+
+/** Looks up an ID with an own-property check, so IDs such as `constructor` never resolve to a prototype member. */
+function lookup(catalog: Catalog, id: string): string | undefined {
+  return Object.hasOwn(catalog, id) ? catalog[id] : undefined;
 }
 
 export const translatedCount = ({ file }: Language): number => Object.keys(file.messages).length;

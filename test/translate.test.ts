@@ -5,7 +5,7 @@ import { PartialTranslationError } from "../src/errors.js";
 import { emptyLocaleFile } from "../src/io/store.js";
 import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 
-const text = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
+const text = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 
 type Translate = TranslationProvider["translate"];
 
@@ -13,7 +13,7 @@ const provider = (result: Record<string, string>): { translate: Mock<Translate> 
   translate: vi.fn<Translate>(() => Promise.resolve(result)),
 });
 
-const base = { sourceLocale: "en", locale: "de" };
+const base = { locale: "de", sourceLocale: "en" };
 
 describe("translateLocale costs", () => {
   afterEach(() => vi.restoreAllMocks());
@@ -23,17 +23,17 @@ describe("translateLocale costs", () => {
     const p = {
       translate: vi.fn<Translate>((input) => {
         input.onUsage?.({
-          provider: "openai",
-          model: "gpt-4.1-mini",
           ids: ["a"],
           inputTokens: 10,
+          model: "gpt-4.1-mini",
           outputTokens: 5,
+          provider: "openai",
         });
         return Promise.resolve({ a: "Speichern" });
       }),
     };
 
-    await translateLocale({ ...base, provider: p, requests: [text("a")], previous: emptyLocaleFile(), costs: true });
+    await translateLocale({ ...base, costs: true, previous: emptyLocaleFile(), provider: p, requests: [text("a")] });
 
     expect(log).toHaveBeenCalledTimes(1);
     expect(String(log.mock.calls[0][0])).toContain("en -> de 1 messages (a) via openai gpt-4.1-mini");
@@ -45,10 +45,10 @@ describe("translateLocale costs", () => {
 
     await translateLocale({
       ...base,
+      costs: true,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b", "Cancel")],
-      previous: emptyLocaleFile(),
-      costs: true,
     });
 
     expect(log).toHaveBeenCalledTimes(1);
@@ -61,10 +61,10 @@ describe("translateLocale costs", () => {
 
     const result = await translateLocale({
       ...base,
+      costs: false,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a")],
-      previous: emptyLocaleFile(),
-      costs: false,
     });
 
     expect(log).not.toHaveBeenCalled();
@@ -74,7 +74,7 @@ describe("translateLocale costs", () => {
 
   it("returns each reported request in calls, including those made before a partial failure", async () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
-    const report = { provider: "openai", model: "gpt-4.1-mini", ids: ["a"], inputTokens: 10, outputTokens: 5 };
+    const report = { ids: ["a"], inputTokens: 10, model: "gpt-4.1-mini", outputTokens: 5, provider: "openai" };
     const p: TranslationProvider = {
       translate: vi.fn<TranslationProvider["translate"]>((input) => {
         input.onUsage?.(report);
@@ -86,10 +86,10 @@ describe("translateLocale costs", () => {
 
     const result = await translateLocale({
       ...base,
+      costs: true,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b")],
-      previous: emptyLocaleFile(),
-      costs: true,
     });
 
     expect(result.calls).toEqual([report]);
@@ -103,35 +103,35 @@ describe("translateLocale", () => {
     const p = provider({ a: "Speichern", b: "Abbrechen" });
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b", "Cancel")],
-      previous: emptyLocaleFile(),
     });
     expect(p.translate).toHaveBeenCalledWith({
+      messages: [text("a"), text("b", "Cancel")],
       sourceLocale: "en",
       targetLocale: "de",
-      messages: [text("a"), text("b", "Cancel")],
     });
     expect(result.file).toEqual({ messages: { a: "Speichern", b: "Abbrechen" }, sources: { a: "Save", b: "Cancel" } });
-    expect(result).toMatchObject({ untranslated: 0, requested: 2, failed: 0, failure: undefined });
+    expect(result).toMatchObject({ failed: 0, failure: undefined, requested: 2, untranslated: 0 });
   });
 
   it("does not call the provider when every message is already translated from the same source", async () => {
     const p = provider({});
     const previous = { messages: { a: "Speichern" }, sources: { a: "Save" } };
-    const result = await translateLocale({ ...base, provider: p, requests: [text("a")], previous });
+    const result = await translateLocale({ ...base, previous, provider: p, requests: [text("a")] });
     expect(p.translate).not.toHaveBeenCalled();
     expect(result).toMatchObject({
+      file: { messages: { a: "Speichern" }, sources: { a: "Save" } },
       requested: 0,
       untranslated: 0,
-      file: { messages: { a: "Speichern" }, sources: { a: "Save" } },
     });
   });
 
   it("re-requests a message whose recorded source no longer matches", async () => {
     const p = provider({ a: "Neu" });
     const previous = { messages: { a: "Alt" }, sources: { a: "Old text" } };
-    const result = await translateLocale({ ...base, provider: p, requests: [text("a")], previous });
+    const result = await translateLocale({ ...base, previous, provider: p, requests: [text("a")] });
     expect(p.translate.mock.calls[0][0].messages).toEqual([text("a")]);
     expect(result.file.messages).toEqual({ a: "Neu" });
     expect(result.file.sources).toEqual({ a: "Save" });
@@ -142,9 +142,9 @@ describe("translateLocale", () => {
     const p = provider({ a: "{anzahl, plural, one {# Datei} other {# Dateien}}" });
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a", source)],
-      previous: emptyLocaleFile(),
     });
     expect(result.file.messages).toEqual({});
     expect(result.untranslated).toBe(1);
@@ -155,9 +155,9 @@ describe("translateLocale", () => {
     const request = { ...text("a", "{count} items"), autoPlural: true };
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [request],
-      previous: emptyLocaleFile(),
     });
     expect(result.file.messages).toEqual({});
     expect(result.untranslated).toBe(1);
@@ -173,9 +173,9 @@ describe("translateLocale", () => {
     };
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [request],
-      previous: emptyLocaleFile(),
     });
     expect(result.file.messages).toEqual({ a: nobody });
     expect(result.untranslated).toBe(0);
@@ -190,9 +190,9 @@ describe("translateLocale", () => {
     };
     await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [request],
-      previous: emptyLocaleFile(),
     });
     expect(p.translate.mock.calls[0][0].messages).toEqual([request]);
   });
@@ -200,34 +200,34 @@ describe("translateLocale", () => {
   it("keeps a hinted non-plural translation that has no plural branch", async () => {
     const p = provider({ a: "Hallo {name}, Euer Hoheit" });
     const request = { ...text("a", "Hello {name}"), hint: "Be very formal" };
-    const result = await translateLocale({ ...base, provider: p, requests: [request], previous: emptyLocaleFile() });
+    const result = await translateLocale({ ...base, previous: emptyLocaleFile(), provider: p, requests: [request] });
     expect(result.file.messages).toEqual({ a: "Hallo {name}, Euer Hoheit" });
     expect(result.untranslated).toBe(0);
   });
 
   it("prunes keys for messages that are no longer active", async () => {
-    const previous = { messages: { keep: "Behalten", gone: "Weg" }, sources: { keep: "Keep", gone: "Gone" } };
+    const previous = { messages: { gone: "Weg", keep: "Behalten" }, sources: { gone: "Gone", keep: "Keep" } };
     const result = await translateLocale({
       ...base,
+      previous,
       provider: provider({}),
       requests: [text("keep", "Keep")],
-      previous,
     });
     expect(result.file).toEqual({ messages: { keep: "Behalten" }, sources: { keep: "Keep" } });
   });
 
   it("leaves messages untranslated when there is no provider, keeping the source as the fallback", async () => {
-    const result = await translateLocale({ ...base, requests: [text("a")], previous: emptyLocaleFile() });
-    expect(result).toMatchObject({ requested: 1, untranslated: 1, file: { messages: {}, sources: {} } });
+    const result = await translateLocale({ ...base, previous: emptyLocaleFile(), requests: [text("a")] });
+    expect(result).toMatchObject({ file: { messages: {}, sources: {} }, requested: 1, untranslated: 1 });
   });
 
   it("drops blank and non-string translations so they are requested again later", async () => {
     const p = provider({ a: "   ", b: 42 as unknown as string });
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b")],
-      previous: emptyLocaleFile(),
     });
     expect(result.file.messages).toEqual({});
     expect(result.untranslated).toBe(2);
@@ -240,9 +240,9 @@ describe("translateLocale", () => {
     };
     const result = await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b")],
-      previous: emptyLocaleFile(),
     });
     expect(result.file.messages).toEqual({ a: "Speichern" });
     expect(result).toMatchObject({ failed: 1, failure: error.message, untranslated: 1 });
@@ -253,7 +253,7 @@ describe("translateLocale", () => {
       translate: vi.fn(() => Promise.reject(new Error("offline"))),
     };
     await expect(
-      translateLocale({ ...base, provider: p, requests: [text("a")], previous: emptyLocaleFile() }),
+      translateLocale({ ...base, previous: emptyLocaleFile(), provider: p, requests: [text("a")] }),
     ).rejects.toThrow("offline");
   });
 
@@ -262,10 +262,10 @@ describe("translateLocale", () => {
     const p = provider({ a: "Speichern" });
     await translateLocale({
       ...base,
+      debug: true,
+      previous: emptyLocaleFile(),
       provider: p,
       requests: [text("a"), text("b")],
-      previous: emptyLocaleFile(),
-      debug: true,
     });
     const lines = log.mock.calls.map((call) => String(call[0]));
     expect(lines).toEqual([
@@ -281,9 +281,9 @@ describe("translateLocale", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     await translateLocale({
       ...base,
+      previous: emptyLocaleFile(),
       provider: provider({ a: "Speichern" }),
       requests: [text("a")],
-      previous: emptyLocaleFile(),
     });
     expect(log).not.toHaveBeenCalled();
   });

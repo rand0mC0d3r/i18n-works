@@ -12,8 +12,8 @@ describe("createFingerprint", () => {
   });
 
   it("changes when the auto-plural hint changes", () => {
-    expect(createFingerprint({ source: "{count} seconds ago", autoPlural: true, hint: "Use Now at zero" })).not.toBe(
-      createFingerprint({ source: "{count} seconds ago", autoPlural: true, hint: "Use Later at zero" }),
+    expect(createFingerprint({ autoPlural: true, hint: "Use Now at zero", source: "{count} seconds ago" })).not.toBe(
+      createFingerprint({ autoPlural: true, hint: "Use Later at zero", source: "{count} seconds ago" }),
     );
   });
 

@@ -13,7 +13,7 @@ describe("createInspector", () => {
     dir = mkdtempSync(path.join(os.tmpdir(), "browse-inspect-"));
   });
   afterAll(() => {
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, { force: true, recursive: true });
   });
 
   const entry = { id: "greeting", location: "/app/page.ts:0" } as RegistryEntry;

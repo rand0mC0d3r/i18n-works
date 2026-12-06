@@ -11,58 +11,46 @@ import type {
 import { mapWithConcurrency } from "./concurrency.js";
 import { type LocaleTranslation, translateLocale } from "./translate.js";
 
-/**
- * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
- * shallow copy per record is enough.
- */
-function copyRegistry(source: Registry): Registry {
-  const entries: Registry["entries"] = {};
-  for (const [id, entry] of Object.entries(source.entries)) entries[id] = { ...entry };
-  const costs: Registry["costs"] = {};
-  for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
-  return { version: source.version, entries, costs };
-}
-
 /** Inputs for {@link buildCatalogs}. */
 export interface CatalogBuildInput {
+  /** Logs each AI request that produced translations, and records it in `registry.costs` with its estimated cost. */
+  costs: boolean;
+  /** Logs every message sent to and received from the provider. */
+  debug: boolean;
   /** Messages extracted from each source file, in the order the files were found. */
   files: { file: string; messages: ExtractedMessage[] }[];
-  /** Persisted ID registry from the previous run. It is copied, never modified in place. */
-  registry: Registry;
-  /** Minutes an orphaned registry entry is kept before it is pruned. */
-  orphanRetentionMinutes: number;
-  /** Language of the source strings. Hinted `tt()` messages may receive a source-language AI catalogue entry. */
-  sourceLocale: string;
-  /** Locales to translate in this run. */
-  locales: string[];
   /** Locales translated in parallel. */
   localeConcurrency: number;
+  /** Locales to translate in this run. */
+  locales: string[];
+  /** Minutes an orphaned registry entry is kept before it is pruned. */
+  orphanRetentionMinutes: number;
   /** The current contents of each locale file, keyed by locale. Missing locales start empty. */
   previous: Map<string, LocaleFile>;
   /** Without a provider, missing translations are not requested and stay untranslated. */
   provider?: TranslationProvider | undefined;
-  /** Logs every message sent to and received from the provider. */
-  debug: boolean;
-  /** Logs each AI request that produced translations, and records it in `registry.costs` with its estimated cost. */
-  costs: boolean;
+  /** Persisted ID registry from the previous run. It is copied, never modified in place. */
+  registry: Registry;
+  /** Language of the source strings. Hinted `tt()` messages may receive a source-language AI catalogue entry. */
+  sourceLocale: string;
 }
 
 /** Result of {@link buildCatalogs}. Nothing has been written to disk yet; the caller persists it. */
 export interface CatalogBuildResult {
-  /** The updated registry to persist, with reconciled IDs and orphans pruned. */
-  registry: Registry;
   /** Sources whose duplicate count changed, so their IDs may have moved. */
   ambiguous: string[];
-  /** Registry entries deleted because they were orphaned for longer than the retention period. */
-  pruned: RegistryEntry[];
-  /** Every extracted message with its resolved stable ID, in the same order as the input files. */
-  messages: ResolvedMessage[];
-  /** The source-locale catalogue: each ID mapped to its source text. */
-  sourceFile: LocaleFile;
-  /** Successful translations, keyed by locale. */
-  locales: Map<string, LocaleTranslation>;
   /** Locales whose translation threw. Their previous file is left as it was. */
   failures: Map<string, unknown>;
+  /** Successful translations, keyed by locale. */
+  locales: Map<string, LocaleTranslation>;
+  /** Every extracted message with its resolved stable ID, in the same order as the input files. */
+  messages: ResolvedMessage[];
+  /** Registry entries deleted because they were orphaned for longer than the retention period. */
+  pruned: RegistryEntry[];
+  /** The updated registry to persist, with reconciled IDs and orphans pruned. */
+  registry: Registry;
+  /** The source-locale catalogue: each ID mapped to its source text. */
+  sourceFile: LocaleFile;
 }
 
 /**
@@ -81,11 +69,11 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
   const sourceCatalog: Catalog = {};
   for (const m of messages) sourceCatalog[m.id] = m.source;
   const requests = messages.map((m) => ({
+    autoPlural: m.autoPlural,
+    context: m.component,
+    hint: m.hint,
     id: m.id,
     source: m.source,
-    context: m.component,
-    autoPlural: m.autoPlural,
-    hint: m.hint,
   }));
 
   const hasHintedRequests = requests.some((m) => m.hint !== undefined);
@@ -96,13 +84,13 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
 
   const outcomes = await mapWithConcurrency(localesToTranslate, input.localeConcurrency, (locale) =>
     translateLocale({
-      provider: input.provider,
-      sourceLocale: input.sourceLocale,
-      locale,
-      requests: locale === input.sourceLocale ? requests.filter((m) => m.hint !== undefined) : requests,
-      previous: input.previous.get(locale) ?? emptyLocaleFile(),
-      debug: input.debug,
       costs: input.costs,
+      debug: input.debug,
+      locale,
+      previous: input.previous.get(locale) ?? emptyLocaleFile(),
+      provider: input.provider,
+      requests: locale === input.sourceLocale ? requests.filter((m) => m.hint !== undefined) : requests,
+      sourceLocale: input.sourceLocale,
     }),
   );
 
@@ -120,12 +108,24 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
   });
 
   return {
-    registry,
     ambiguous,
-    pruned,
-    messages,
-    sourceFile: { messages: sourceCatalog, sources: {} },
-    locales,
     failures,
+    locales,
+    messages,
+    pruned,
+    registry,
+    sourceFile: { messages: sourceCatalog, sources: {} },
   };
+}
+
+/**
+ * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
+ * shallow copy per record is enough.
+ */
+function copyRegistry(source: Registry): Registry {
+  const entries: Registry["entries"] = {};
+  for (const [id, entry] of Object.entries(source.entries)) entries[id] = { ...entry };
+  const costs: Registry["costs"] = {};
+  for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
+  return { costs, entries, version: source.version };
 }

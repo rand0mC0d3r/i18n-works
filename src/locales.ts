@@ -38,7 +38,7 @@ const BALKANS: string[] = ["bg", "bs", "el", "hr", "mk", "ro", "sq", "sr", "sl"]
 /** Benelux: Dutch, French, Luxembourgish. */
 const BENELUX: string[] = ["nl", "fr", "lb"];
 /** Europe: EU languages plus the major non-EU languages of the continent. */
-const EUROPE: string[] = [...new Set([...EU, "no", "is", "sq", "bs", "mk", "sr", "uk", "ru", "be", "ca"])];
+const EUROPE: string[] = [...new Set([...EU, "be", "bs", "ca", "is", "mk", "no", "ru", "sq", "sr", "uk"])];
 
 /** Eastern Asia: Chinese, Japanese, Korean, Mongolian. */
 const EAST_ASIA: string[] = ["zh", "ja", "ko", "mn"];
@@ -106,30 +106,30 @@ const WORLDWIDE_POPULAR: string[] = [
 
 /** Ready-made locale lists for the `locales` option, grouped by region or organization: `locales: [...locales.EUROPE]`. */
 export const locales = {
+  AFRICA,
+  AMERICAS,
+  ASEAN,
+  ASIA,
+  BALKANS,
+  BALTIC,
+  BENELUX,
+  CAUCASUS,
+  CENTRAL_AMERICA_CARIBBEAN,
+  CENTRAL_ASIA,
+  CIS,
+  EAST_ASIA,
   EU,
   EUROPE,
+  FRANCOPHONE,
+  G7,
+  GCC,
+  MERCOSUR,
+  MIDDLE_EAST,
   NORDIC,
-  BALTIC,
-  BALKANS,
-  BENELUX,
-  EAST_ASIA,
+  NORTH_AMERICA,
+  OCEANIA,
+  SOUTH_AMERICA,
   SOUTH_ASIA,
   SOUTHEAST_ASIA,
-  CENTRAL_ASIA,
-  CAUCASUS,
-  ASIA,
-  MIDDLE_EAST,
-  AFRICA,
-  NORTH_AMERICA,
-  CENTRAL_AMERICA_CARIBBEAN,
-  SOUTH_AMERICA,
-  AMERICAS,
-  OCEANIA,
-  ASEAN,
-  MERCOSUR,
-  GCC,
-  CIS,
-  G7,
-  FRANCOPHONE,
   WORLDWIDE_POPULAR,
 };

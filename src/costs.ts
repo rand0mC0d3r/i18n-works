@@ -10,8 +10,8 @@ type Price = { input: number; output: number };
 const PRICES: Partial<Record<string, Partial<Record<string, Price>>>> = {
   // Haiku 5.5 is priced for prompts up to 100k tokens. Longer prompts cost more, which batches never reach.
   anthropic: {
-    "claude-haiku-5-5": { input: 0.1, output: 0.5 },
     "claude-haiku-4-5": { input: 1, output: 5 },
+    "claude-haiku-5-5": { input: 0.1, output: 0.5 },
   },
   openai: {
     "gpt-4.1": { input: 2, output: 8 },
@@ -33,6 +33,11 @@ export function estimateCost(report: UsageReport): number | undefined {
 const costLog = (message: string): void =>
   console.log(`[${PLUGIN_PREFIX} costs] ${new Date().toISOString()} ${message}`);
 
+/** Logs translations from a provider that did not report usage, so there is no cost to show. */
+export function logUnreportedUsage(sourceLocale: string, locale: string, count: number): void {
+  costLog(`${sourceLocale} -> ${locale} ${count} messages translated, provider reported no usage: cost unknown`);
+}
+
 /** Logs one AI request: the locale pair, the message IDs, the model, the token counts and the estimated cost. */
 export function logUsage(sourceLocale: string, locale: string, report: UsageReport): void {
   const tokens =
@@ -44,9 +49,4 @@ export function logUsage(sourceLocale: string, locale: string, report: UsageRepo
   costLog(
     `${sourceLocale} -> ${locale} ${report.ids.length} messages (${report.ids.join(", ")}) via ${report.service ?? report.provider} ${report.model}: ${tokens}, ${price}`,
   );
-}
-
-/** Logs translations from a provider that did not report usage, so there is no cost to show. */
-export function logUnreportedUsage(sourceLocale: string, locale: string, count: number): void {
-  costLog(`${sourceLocale} -> ${locale} ${count} messages translated, provider reported no usage: cost unknown`);
 }

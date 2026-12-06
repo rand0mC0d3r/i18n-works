@@ -10,12 +10,12 @@ const OPENAI_BASE_URL = "https://api.openai.com/v1";
 export interface OpenAICompatibleOptions extends BatchedProviderOptions {
   /** Sent as a bearer token. Omit it for servers that need no key, such as a local Ollama. */
   apiKey?: string;
-  model: string;
   /**
    * API root. Defaults to OpenAI. Point it at any compatible service, for example `http://localhost:11434/v1` for
    * Ollama.
    */
   baseURL?: string | undefined;
+  model: string;
   /** Service name shown in cost logs, such as `mistral` or `ollama`. Omit it to log the provider family. */
   service?: string | undefined;
 }
@@ -26,24 +26,24 @@ export interface OpenAICompatibleOptions extends BatchedProviderOptions {
  */
 export class OpenAICompatibleProvider extends BatchedProvider<OpenAICompatibleOptions> {
   protected async request(input: TranslateInput, system: string): Promise<Catalog> {
-    const { apiKey, model, baseURL = OPENAI_BASE_URL, service } = this.options;
+    const { apiKey, baseURL = OPENAI_BASE_URL, model, service } = this.options;
     return this.complete(input, {
-      url: `${baseURL}/chat/completions`,
-      headers: apiKey !== undefined && apiKey !== "" ? { Authorization: `Bearer ${apiKey}` } : {},
       body: {
-        model,
-        temperature: 0,
-        response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: system },
-          { role: "user", content: userContent(input.messages) },
+          { content: system, role: "system" },
+          { content: userContent(input.messages), role: "user" },
         ],
+        model,
+        response_format: { type: "json_object" },
+        temperature: 0,
       },
+      headers: apiKey !== undefined && apiKey !== "" ? { Authorization: `Bearer ${apiKey}` } : {},
       schema: chatCompletionSchema,
       text: (envelope) => envelope.choices[0].message.content ?? undefined,
+      url: `${baseURL}/chat/completions`,
       usage: {
-        provider: baseURL === OPENAI_BASE_URL ? "openai" : "openai-compatible",
         model,
+        provider: baseURL === OPENAI_BASE_URL ? "openai" : "openai-compatible",
         service,
         tokens: (envelope) => ({
           inputTokens: envelope.usage?.prompt_tokens ?? undefined,

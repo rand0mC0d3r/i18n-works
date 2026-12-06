@@ -14,7 +14,7 @@ describe("IndexState.writeLocale", () => {
   });
 
   afterEach(async () => {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { force: true, recursive: true });
   });
 
   it("writes the content and skips a repeat write of the same content", async () => {

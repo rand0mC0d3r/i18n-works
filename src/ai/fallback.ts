@@ -29,7 +29,7 @@ export class FallbackProvider implements TranslationProvider {
     const result: Catalog = {};
     let remaining = input.messages;
     // Kept as a box so that a provider throwing `undefined` still counts as a failure.
-    let firstFailure: { error: unknown } | undefined;
+    let firstFailure: undefined | { error: unknown };
     let lastError: unknown;
 
     for (const [index, { name, provider }] of this.providers.entries()) {

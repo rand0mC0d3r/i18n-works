@@ -6,34 +6,12 @@ import { postJson, ProviderError } from "./http.js";
 import { systemPrompt } from "./prompt.js";
 import { parseCatalog } from "./reply.js";
 
-/** How a provider describes its reply for cost logging: its family, the model, and the token counts in the envelope. */
-interface UsageSource<E> {
-  /** Provider family, which keys the price table. */
-  provider: UsageReport["provider"];
-  model: string;
-  /** Configured service name shown in cost logs in place of the family, such as `mistral`. */
-  service?: string | undefined;
-  tokens: (envelope: E) => Pick<UsageReport, "inputTokens" | "outputTokens">;
-}
-
-/** Everything {@link BatchedProvider.complete} needs to send one batch and read its reply. */
-export interface CompletionRequest<E> {
-  url: string;
-  headers: Record<string, string>;
-  body: unknown;
-  /** Validates the provider's response envelope. An invalid envelope is treated as an empty reply. */
-  schema: Schema<E>;
-  /** Extracts the model's text from a valid envelope. */
-  text: (envelope: E) => string | undefined;
-  usage: UsageSource<E>;
-}
-
 /** Tuning options shared by every HTTP provider that sends messages in batches. */
 export interface BatchedProviderOptions {
   /** Messages sent per request. Smaller batches keep responses within output limits. Default 40. */
   batchSize?: number;
-  /** Abort a single request after this many milliseconds. Default 60000. */
-  timeoutMs?: number;
+  /** Batches sent in parallel across all locales of one provider instance. Default 4. */
+  concurrency?: number;
   /** Extra attempts for network errors, timeouts, 408/409/429/5xx and malformed responses. Default 2. */
   maxRetries?: number;
   /**
@@ -41,8 +19,30 @@ export interface BatchedProviderOptions {
    * Default 500.
    */
   retryDelayMs?: number;
-  /** Batches sent in parallel across all locales of one provider instance. Default 4. */
-  concurrency?: number;
+  /** Abort a single request after this many milliseconds. Default 60000. */
+  timeoutMs?: number;
+}
+
+/** Everything {@link BatchedProvider.complete} needs to send one batch and read its reply. */
+export interface CompletionRequest<E> {
+  body: unknown;
+  headers: Record<string, string>;
+  /** Validates the provider's response envelope. An invalid envelope is treated as an empty reply. */
+  schema: Schema<E>;
+  /** Extracts the model's text from a valid envelope. */
+  text: (envelope: E) => string | undefined;
+  url: string;
+  usage: UsageSource<E>;
+}
+
+/** How a provider describes its reply for cost logging: its family, the model, and the token counts in the envelope. */
+interface UsageSource<E> {
+  model: string;
+  /** Provider family, which keys the price table. */
+  provider: UsageReport["provider"];
+  /** Configured service name shown in cost logs in place of the family, such as `mistral`. */
+  service?: string | undefined;
+  tokens: (envelope: E) => Pick<UsageReport, "inputTokens" | "outputTokens">;
 }
 
 const sleep = (ms: number) =>
@@ -99,6 +99,27 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
   }
 
   /**
+   * Sends one batch and reads its translations from the reply. Usage is reported to `input.onUsage` before the reply is
+   * parsed, so a billed reply that turns out unusable still shows up in the cost log.
+   */
+  protected async complete<E>(input: TranslateInput, request: CompletionRequest<E>): Promise<Catalog> {
+    const response = await postJson(request.url, request.headers, request.body, this.options.timeoutMs ?? 60_000);
+    const envelope = safeParse(request.schema, response);
+    const { usage } = request;
+    input.onUsage?.({
+      model: usage.model,
+      provider: usage.provider,
+      ...(usage.service === undefined ? {} : { service: usage.service }),
+      ids: input.messages.map((m) => m.id),
+      ...(envelope.ok ? usage.tokens(envelope.value) : {}),
+    });
+    return parseCatalog(envelope.ok ? request.text(envelope.value) : undefined, input.messages);
+  }
+
+  /** Sends one batch to the provider and returns the translations it produced for the requested IDs. */
+  protected abstract request(input: TranslateInput, system: string): Promise<Catalog>;
+
+  /**
    * Runs one batch, retrying retryable failures with exponential backoff (`retryDelayMs * 2^attempt`, jittered) up to
    * `maxRetries` extra attempts. Non-retryable errors are rethrown immediately.
    */
@@ -118,26 +139,5 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
         await sleep(retryAfterMs ?? retryDelayMs * 2 ** attempt * (0.5 + Math.random() / 2));
       }
     }
-  }
-
-  /** Sends one batch to the provider and returns the translations it produced for the requested IDs. */
-  protected abstract request(input: TranslateInput, system: string): Promise<Catalog>;
-
-  /**
-   * Sends one batch and reads its translations from the reply. Usage is reported to `input.onUsage` before the reply is
-   * parsed, so a billed reply that turns out unusable still shows up in the cost log.
-   */
-  protected async complete<E>(input: TranslateInput, request: CompletionRequest<E>): Promise<Catalog> {
-    const response = await postJson(request.url, request.headers, request.body, this.options.timeoutMs ?? 60_000);
-    const envelope = safeParse(request.schema, response);
-    const { usage } = request;
-    input.onUsage?.({
-      provider: usage.provider,
-      model: usage.model,
-      ...(usage.service === undefined ? {} : { service: usage.service }),
-      ids: input.messages.map((m) => m.id),
-      ...(envelope.ok ? usage.tokens(envelope.value) : {}),
-    });
-    return parseCatalog(envelope.ok ? request.text(envelope.value) : undefined, input.messages);
   }
 }

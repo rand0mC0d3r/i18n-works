@@ -21,36 +21,6 @@ const DIRECTIVE_SOURCE = String.raw`\s*(["'])[^"'\n]*\1[ \t]*;?[ \t]*(?:\r?\n|$)
 const DIRECTIVE = new RegExp(DIRECTIVE_SOURCE, "y");
 
 /**
- * Returns where injected imports can go: after an optional hashbang line and any directive prologue, which must stay
- * first in the module.
- */
-function importInsertionOffset(code: string): number {
-  let offset = 0;
-  if (code.startsWith("#!")) {
-    const eol = code.indexOf("\n");
-    offset = eol === -1 ? code.length : eol + 1;
-  }
-  DIRECTIVE.lastIndex = offset;
-  for (let match = DIRECTIVE.exec(code); match; match = DIRECTIVE.exec(code)) offset = DIRECTIVE.lastIndex;
-  return offset;
-}
-
-/**
- * Returns where injected imports go, with the formatting that suits the file. Plain modules take them after an optional
- * hashbang line and any directive prologue, which must stay first in the module. Svelte and Astro take them inside
- * their script or frontmatter, where the markup cannot hold statements.
- */
-function importSlot(code: string, filename: string): { offset: number; format: (imports: string) => string } {
-  switch (extname(filename)) {
-    case ".svelte":
-      return { offset: svelteImportOffset(code, filename), format: (imports) => `\n${imports}` };
-    case ".astro":
-      return { offset: ASTRO_IMPORT_OFFSET, format: (imports) => `\n${imports}` };
-    default:
-      return { offset: importInsertionOffset(code), format: (imports) => `${imports}\n` };
-  }
-}
-/**
  * Build mode bakes the catalogue for `locale` into the code. Runtime mode emits `lookup(id, source)` calls that resolve
  * against the catalogues loaded by RUNTIME_MODULE. Messages written in `sourceLocale` are emitted as-is, except hinted
  * ones, whose source-locale text is the provider's rewrite of the seed.
@@ -81,7 +51,7 @@ export function transformSource(
   runtime = false,
   sourceLocale = "en",
   withMap = true,
-): { code: string; map: SourceMap | null } {
+): { code: string; map: null | SourceMap } {
   const s = new MagicString(code);
 
   const textFor = (message: ResolvedMessage): string =>
@@ -123,6 +93,36 @@ export function transformSource(
 
   return {
     code: s.toString(),
-    map: withMap ? s.generateMap({ source: filename, hires: true, includeContent: false }) : null,
+    map: withMap ? s.generateMap({ hires: true, includeContent: false, source: filename }) : null,
   };
+}
+
+/**
+ * Returns where injected imports can go: after an optional hashbang line and any directive prologue, which must stay
+ * first in the module.
+ */
+function importInsertionOffset(code: string): number {
+  let offset = 0;
+  if (code.startsWith("#!")) {
+    const eol = code.indexOf("\n");
+    offset = eol === -1 ? code.length : eol + 1;
+  }
+  DIRECTIVE.lastIndex = offset;
+  for (let match = DIRECTIVE.exec(code); match; match = DIRECTIVE.exec(code)) offset = DIRECTIVE.lastIndex;
+  return offset;
+}
+/**
+ * Returns where injected imports go, with the formatting that suits the file. Plain modules take them after an optional
+ * hashbang line and any directive prologue, which must stay first in the module. Svelte and Astro take them inside
+ * their script or frontmatter, where the markup cannot hold statements.
+ */
+function importSlot(code: string, filename: string): { format: (imports: string) => string; offset: number } {
+  switch (extname(filename)) {
+    case ".astro":
+      return { format: (imports) => `\n${imports}`, offset: ASTRO_IMPORT_OFFSET };
+    case ".svelte":
+      return { format: (imports) => `\n${imports}`, offset: svelteImportOffset(code, filename) };
+    default:
+      return { format: (imports) => `${imports}\n`, offset: importInsertionOffset(code) };
+  }
 }

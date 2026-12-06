@@ -8,49 +8,49 @@ import { safeParse } from "./validator.js";
 /** File in the Vite root that holds every plugin option. `vite.config` only calls `i18nWorks()`. */
 export const CONFIG_FILE_NAME = "vite-i18n.config.js";
 
-/** Absolute path of the options file for a Vite root. */
-export function configFilePath(root: string): string {
-  return path.resolve(root, CONFIG_FILE_NAME);
-}
-
 export interface I18nWorksOptions {
-  locales: string[];
-  sourceLocale?: string;
-  /**
-   * "build" (default) compiles one locale per build. "runtime" ships every catalogue and switches locale in the browser
-   * via `setLocale()` from the `virtual:i18n-works` module.
-   */
-  delivery?: "build" | "runtime";
-  /** Compile this build for one locale. Defaults to sourceLocale; set I18N_WORKS_LOCALE for CI matrix builds. */
-  locale?: string;
-  include?: string[];
-  exclude?: string[];
-  directory?: string;
-  /**
-   * One provider, or named providers such as `{ primary: "anthropic", anthropic, openai }`. The primary is tried first;
-   * when it fails, messages it did not translate go to the next configured provider.
-   */
-  provider?: ProviderConfig;
-  failOnMissingProvider?: boolean;
-  onAmbiguous?: "warn" | "error";
-  /**
-   * Minutes an orphaned message (one no longer in the source) is kept in the registry before it is deleted. Default
-   * 43200 (30 days). `0` deletes orphans on the next build; `Infinity` keeps them forever.
-   */
-  orphanRetentionMinutes?: number;
-  /**
-   * Locales translated at the same time. Default 2. The provider's `concurrency` option caps the batches in flight
-   * across all locales, so the total number of parallel requests does not multiply with this value.
-   */
-  localeConcurrency?: number;
-  /** Log each message sent to the translation provider and each translation received, with timestamps. Default false. */
-  debug?: boolean;
   /**
    * Log each AI request that produced translations: when it ran, the message IDs, the model and provider used, token
    * counts and the estimated cost in USD. Costs are estimated from a built-in price table, so models without a price
    * show "cost unknown". Default false.
    */
   costs?: boolean;
+  /** Log each message sent to the translation provider and each translation received, with timestamps. Default false. */
+  debug?: boolean;
+  /**
+   * "build" (default) compiles one locale per build. "runtime" ships every catalogue and switches locale in the browser
+   * via `setLocale()` from the `virtual:i18n-works` module.
+   */
+  delivery?: "build" | "runtime";
+  directory?: string;
+  exclude?: string[];
+  failOnMissingProvider?: boolean;
+  include?: string[];
+  /** Compile this build for one locale. Defaults to sourceLocale; set I18N_WORKS_LOCALE for CI matrix builds. */
+  locale?: string;
+  /**
+   * Locales translated at the same time. Default 2. The provider's `concurrency` option caps the batches in flight
+   * across all locales, so the total number of parallel requests does not multiply with this value.
+   */
+  localeConcurrency?: number;
+  locales: string[];
+  onAmbiguous?: "error" | "warn";
+  /**
+   * Minutes an orphaned message (one no longer in the source) is kept in the registry before it is deleted. Default
+   * 43200 (30 days). `0` deletes orphans on the next build; `Infinity` keeps them forever.
+   */
+  orphanRetentionMinutes?: number;
+  /**
+   * One provider, or named providers such as `{ primary: "anthropic", anthropic, openai }`. The primary is tried first;
+   * when it fails, messages it did not translate go to the next configured provider.
+   */
+  provider?: ProviderConfig;
+  sourceLocale?: string;
+}
+
+/** Absolute path of the options file for a Vite root. */
+export function configFilePath(root: string): string {
+  return path.resolve(root, CONFIG_FILE_NAME);
 }
 
 /** Throws a single error listing every invalid option, so a misconfigured plugin fails at startup. */

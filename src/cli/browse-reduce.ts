@@ -4,8 +4,8 @@ import { clamp } from "./browse-layout.js";
 
 /** A keypress from `node:readline`'s `keypress` event. Only the fields the browser reads are declared. */
 export interface BrowseKey {
-  name?: string;
   ctrl?: boolean;
+  name?: string;
   shift?: boolean;
 }
 
@@ -14,10 +14,10 @@ export interface BrowseKey {
  * the cursor on one row, or the costs report scrolled to a line. `selected` is the language to return to.
  */
 export type BrowseState =
-  | { view: "languages"; selected: number }
-  | { view: "prune"; selected: number }
-  | { view: "compare"; left: number; right: number; row: number; preview: boolean }
-  | { view: "costs"; selected: number; row: number };
+  | { left: number; preview: boolean; right: number; row: number; view: "compare" }
+  | { row: number; selected: number; view: "costs" }
+  | { selected: number; view: "languages" }
+  | { selected: number; view: "prune" };
 
 export type CompareState = Extract<BrowseState, { view: "compare" }>;
 type CostsState = Extract<BrowseState, { view: "costs" }>;
@@ -45,45 +45,18 @@ export function reduceKey(
   if (key.name === "q" || (key.ctrl === true && key.name === "c")) return null;
   if (state.view === "compare") return reduceComparison(state, key, languages);
   if (state.view === "costs") return reduceCosts(state, key, costs);
-  if (state.view === "prune") return { view: "languages", selected: state.selected };
+  if (state.view === "prune") return { selected: state.selected, view: "languages" };
   return reduceLanguages(state.selected, key, languages, sourceLocale, canPrune);
 }
 
-function reduceLanguages(
-  selected: number,
-  key: BrowseKey,
-  languages: Language[],
-  sourceLocale: string,
-  canPrune: boolean,
-): BrowseState {
-  const last = languages.length - 1;
-  switch (key.name) {
-    case "up":
-    case "k":
-      return { view: "languages", selected: clamp(selected - 1, 0, last) };
-    case "down":
-    case "j":
-      return { view: "languages", selected: clamp(selected + 1, 0, last) };
-    case "return":
-    case "enter":
-      return last < 0 ? { view: "languages", selected } : openComparison(selected, languages, sourceLocale);
-    case "x":
-      return canPrune ? { view: "prune", selected } : { view: "languages", selected };
-    case "c":
-      return { view: "costs", selected, row: 0 };
-    default:
-      return { view: "languages", selected };
-  }
+function lastRow(languages: Language[], left: number, right: number): number {
+  return Math.max(0, comparisonRows(languages[left].file, languages[right].file).length - 1);
 }
 
 function openComparison(selected: number, languages: Language[], sourceLocale: string): CompareState {
   const source = languages.findIndex(({ locale }) => locale === sourceLocale);
   const right = source !== -1 && source !== selected ? source : wrap(selected + 1, languages.length);
-  return { view: "compare", left: selected, right, row: 0, preview: true };
-}
-
-function lastRow(languages: Language[], left: number, right: number): number {
-  return Math.max(0, comparisonRows(languages[left].file, languages[right].file).length - 1);
+  return { left: selected, preview: true, right, row: 0, view: "compare" };
 }
 
 function reduceComparison(state: CompareState, key: BrowseKey, languages: Language[]): BrowseState {
@@ -97,31 +70,31 @@ function reduceComparison(state: CompareState, key: BrowseKey, languages: Langua
     row: clamp(state.row, 0, lastRow(languages, left, right)),
   });
   switch (key.name) {
-    case "up":
-    case "k":
-      return moveTo(state.row - 1);
+    case "backspace":
+    case "escape":
+      return { selected: state.left, view: "languages" };
     case "down":
     case "j":
       return moveTo(state.row + 1);
-    case "pageup":
-      return moveTo(state.row - PAGE_SIZE);
-    case "pagedown":
-      return moveTo(state.row + PAGE_SIZE);
-    case "home":
-      return moveTo(0);
     case "end":
       return moveTo(last);
+    case "home":
+      return moveTo(0);
+    case "k":
+    case "up":
+      return moveTo(state.row - 1);
     case "left":
       return selectFiles(wrap(state.left - 1, count), state.right);
+    case "p":
+      return { ...state, preview: !state.preview };
+    case "pagedown":
+      return moveTo(state.row + PAGE_SIZE);
+    case "pageup":
+      return moveTo(state.row - PAGE_SIZE);
     case "right":
       return selectFiles(wrap(state.left + 1, count), state.right);
     case "tab":
       return selectFiles(state.left, wrap(state.right + (key.shift === true ? -1 : 1), count));
-    case "p":
-      return { ...state, preview: !state.preview };
-    case "escape":
-    case "backspace":
-      return { view: "languages", selected: state.left };
     default:
       return state;
   }
@@ -132,24 +105,51 @@ function reduceCosts(state: CostsState, key: BrowseKey, costs: CostSummary): Bro
   const last = Math.max(0, costLines(costs).length - 1);
   const moveTo = (row: number): CostsState => ({ ...state, row: clamp(row, 0, last) });
   switch (key.name) {
-    case "up":
-    case "k":
-      return moveTo(state.row - 1);
+    case "backspace":
+    case "escape":
+      return { selected: state.selected, view: "languages" };
     case "down":
     case "j":
       return moveTo(state.row + 1);
-    case "pageup":
-      return moveTo(state.row - PAGE_SIZE);
-    case "pagedown":
-      return moveTo(state.row + PAGE_SIZE);
-    case "home":
-      return moveTo(0);
     case "end":
       return moveTo(last);
-    case "escape":
-    case "backspace":
-      return { view: "languages", selected: state.selected };
+    case "home":
+      return moveTo(0);
+    case "k":
+    case "up":
+      return moveTo(state.row - 1);
+    case "pagedown":
+      return moveTo(state.row + PAGE_SIZE);
+    case "pageup":
+      return moveTo(state.row - PAGE_SIZE);
     default:
       return state;
+  }
+}
+
+function reduceLanguages(
+  selected: number,
+  key: BrowseKey,
+  languages: Language[],
+  sourceLocale: string,
+  canPrune: boolean,
+): BrowseState {
+  const last = languages.length - 1;
+  switch (key.name) {
+    case "c":
+      return { row: 0, selected, view: "costs" };
+    case "down":
+    case "j":
+      return { selected: clamp(selected + 1, 0, last), view: "languages" };
+    case "enter":
+    case "return":
+      return last < 0 ? { selected, view: "languages" } : openComparison(selected, languages, sourceLocale);
+    case "k":
+    case "up":
+      return { selected: clamp(selected - 1, 0, last), view: "languages" };
+    case "x":
+      return canPrune ? { selected, view: "prune" } : { selected, view: "languages" };
+    default:
+      return { selected, view: "languages" };
   }
 }

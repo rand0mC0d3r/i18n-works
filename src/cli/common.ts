@@ -8,10 +8,10 @@ export const DEFAULT_CATALOG_DIRECTORY = ".i18n-works";
 
 /** Where a project's catalogues are: `root` holds `vite-i18n.config.js` and `directory` is resolved against it. */
 export interface CatalogLocation {
-  /** The Vite root. Defaults to the current working directory. */
-  root?: string;
   /** The catalogue directory, relative to `root` unless absolute. Defaults to `.i18n-works`. */
   directory?: string;
+  /** The Vite root. Defaults to the current working directory. */
+  root?: string;
 }
 
 export interface CatalogOptions extends CatalogLocation {
@@ -21,15 +21,10 @@ export interface CatalogOptions extends CatalogLocation {
 
 export const consoleWarning = (message: string): void => console.warn(message);
 
-/** The resolved Vite root, the registry file and the locales directory for a catalogue location. */
-export function resolveCatalogLocation(location: CatalogLocation): {
-  root: string;
-  registryFile: string;
-  localesDir: string;
-} {
-  const root = path.resolve(location.root ?? process.cwd());
-  const registryFile = path.resolve(root, location.directory ?? DEFAULT_CATALOG_DIRECTORY, "registry.json");
-  return { root, registryFile, localesDir: path.join(path.dirname(registryFile), "locales") };
+/** Lists the `*.json` file names in a locale directory, or an empty array if the directory does not exist. */
+export async function listLocaleFiles(localesDir: string): Promise<string[]> {
+  if (!existsSync(localesDir)) return [];
+  return (await readdir(localesDir)).filter((name) => name.endsWith(".json"));
 }
 
 /**
@@ -46,7 +41,7 @@ export function parseCliArgs<T extends Record<string, boolean | number | string>
   for (const key of keys) {
     options[toFlagName(key)] = { type: typeof defaults[key] === "boolean" ? "boolean" : "string" };
   }
-  const { values } = parseArgs({ args: argv, options, strict: true, allowPositionals: false });
+  const { values } = parseArgs({ allowPositionals: false, args: argv, options, strict: true });
   const args: Record<string, boolean | number | string> = { ...defaults };
   for (const key of keys) {
     const value = values[toFlagName(key)];
@@ -57,12 +52,17 @@ export function parseCliArgs<T extends Record<string, boolean | number | string>
   return args as T;
 }
 
-function toFlagName(key: string): string {
-  return key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+/** The resolved Vite root, the registry file and the locales directory for a catalogue location. */
+export function resolveCatalogLocation(location: CatalogLocation): {
+  localesDir: string;
+  registryFile: string;
+  root: string;
+} {
+  const root = path.resolve(location.root ?? process.cwd());
+  const registryFile = path.resolve(root, location.directory ?? DEFAULT_CATALOG_DIRECTORY, "registry.json");
+  return { localesDir: path.join(path.dirname(registryFile), "locales"), registryFile, root };
 }
 
-/** Lists the `*.json` file names in a locale directory, or an empty array if the directory does not exist. */
-export async function listLocaleFiles(localesDir: string): Promise<string[]> {
-  if (!existsSync(localesDir)) return [];
-  return (await readdir(localesDir)).filter((name) => name.endsWith(".json"));
+function toFlagName(key: string): string {
+  return key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 }

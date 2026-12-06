@@ -10,17 +10,6 @@ import { planPrune, prune } from "./prune.js";
 import { stats } from "./stats.js";
 import { translate } from "./translate.js";
 
-export interface LanguageListing {
-  localesDir: string;
-  /** Every locale file, the source language included, sorted by locale. Empty when there are no locale files. */
-  languages: Language[];
-}
-
-export interface LanguageOptions extends CatalogOptions {
-  /** The locale the source strings are written in. Defaults to `en`. */
-  sourceLocale?: string;
-}
-
 export interface BrowseOptions extends LanguageOptions {
   /** The terminal to read keys from. Defaults to `process.stdin`. */
   input?: TerminalInput;
@@ -34,17 +23,15 @@ export interface BrowseResult {
   opened: boolean;
 }
 
-/**
- * Reads every locale file in the catalogue directory, the source language included, sorted by locale. Skips
- * `*.sources.json` sidecars. The source language's text is attached for comparison.
- */
-export async function listLanguages(options: LanguageOptions = {}): Promise<LanguageListing> {
-  const { localesDir } = resolveCatalogLocation(options);
-  const onWarning = options.onWarning ?? consoleWarning;
-  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).sort();
-  const files = await Promise.all(names.map((name) => readLocaleFile(path.join(localesDir, name), onWarning)));
-  const languages = names.map((name, index) => ({ locale: name.slice(0, -".json".length), file: files[index] }));
-  return { localesDir, languages: withSourceText(languages, options.sourceLocale ?? "en") };
+export interface LanguageListing {
+  /** Every locale file, the source language included, sorted by locale. Empty when there are no locale files. */
+  languages: Language[];
+  localesDir: string;
+}
+
+export interface LanguageOptions extends CatalogOptions {
+  /** The locale the source strings are written in. Defaults to `en`. */
+  sourceLocale?: string;
 }
 
 /**
@@ -56,7 +43,7 @@ export async function listLanguages(options: LanguageOptions = {}): Promise<Lang
  * @throws If there is no interactive terminal, or the registry cannot be read.
  */
 export async function browse(options: BrowseOptions = {}): Promise<BrowseResult> {
-  const { localesDir, languages } = await listLanguages(options);
+  const { languages, localesDir } = await listLanguages(options);
   if (languages.length === 0) return { localesDir, opened: false };
   const input = options.input ?? process.stdin;
   const output = options.output ?? process.stdout;
@@ -65,22 +52,22 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
       "browse needs an interactive terminal; use listLanguages(), or `vite-i18n browse --list`, to print the languages instead.",
     );
   }
-  const [{ inspector, costs }, notice, { report }] = await Promise.all([
+  const [{ costs, inspector }, notice, { report }] = await Promise.all([
     readRegistryView(options),
     evaluatePrune(options),
     stats(options),
   ]);
   await runBrowser(languages, options.sourceLocale ?? "en", {
+    costs,
     input,
-    output,
     inspector,
     notice,
-    report,
-    costs,
+    output,
     prune: async () => {
       await prune(options);
       return readBrowserData(options);
     },
+    report,
     translate: async () => {
       const status = await translate(options).then(
         ({ changedLocales, warnings }) => translationStatus(changedLocales, warnings),
@@ -92,27 +79,23 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
   return { localesDir, opened: true };
 }
 
-/** Describes a finished translation run in one line: what changed, and the first warning if there was one. */
-function translationStatus(changedLocales: string[], warnings: string[]): string {
-  const outcome =
-    changedLocales.length > 0 ? `Translated ${changedLocales.join(", ")}.` : "Translations are up to date.";
-  return warnings.length > 0 ? `${outcome} ${warnings[0]}` : outcome;
-}
-
-/** Reads the registry that the details pane and the costs report are drawn from. */
-async function readRegistryView(options: CatalogOptions): Promise<{ inspector: Inspector; costs: CostSummary }> {
-  const { registryFile, root } = resolveCatalogLocation(options);
-  const registry = await loadRegistry(registryFile, options.onWarning ?? consoleWarning);
-  return {
-    inspector: createInspector(registry.entries, root),
-    costs: summarizeCosts(Object.values(registry.costs)),
-  };
+/**
+ * Reads every locale file in the catalogue directory, the source language included, sorted by locale. Skips
+ * `*.sources.json` sidecars. The source language's text is attached for comparison.
+ */
+export async function listLanguages(options: LanguageOptions = {}): Promise<LanguageListing> {
+  const { localesDir } = resolveCatalogLocation(options);
+  const onWarning = options.onWarning ?? consoleWarning;
+  const names = (await listLocaleFiles(localesDir)).filter((name) => !name.endsWith(".sources.json")).sort();
+  const files = await Promise.all(names.map((name) => readLocaleFile(path.join(localesDir, name), onWarning)));
+  const languages = names.map((name, index) => ({ file: files[index], locale: name.slice(0, -".json".length) }));
+  return { languages: withSourceText(languages, options.sourceLocale ?? "en"), localesDir };
 }
 
 /** Works out what `prune` would remove. A failure, such as an invalid configuration, is returned as the notice. */
 async function evaluatePrune(options: CatalogOptions): Promise<PruneNotice> {
   try {
-    const { removedEntries, unconfiguredFiles, catalogs } = await planPrune(options);
+    const { catalogs, removedEntries, unconfiguredFiles } = await planPrune(options);
     return {
       status: "ready",
       summary: {
@@ -128,11 +111,28 @@ async function evaluatePrune(options: CatalogOptions): Promise<PruneNotice> {
 
 /** Reads everything the browser shows, after the catalogue has changed. */
 async function readBrowserData(options: BrowseOptions): Promise<BrowserData> {
-  const [{ languages }, { inspector, costs }, notice, { report }] = await Promise.all([
+  const [{ languages }, { costs, inspector }, notice, { report }] = await Promise.all([
     listLanguages(options),
     readRegistryView(options),
     evaluatePrune(options),
     stats(options),
   ]);
-  return { languages, inspector, notice, report, costs };
+  return { costs, inspector, languages, notice, report };
+}
+
+/** Reads the registry that the details pane and the costs report are drawn from. */
+async function readRegistryView(options: CatalogOptions): Promise<{ costs: CostSummary; inspector: Inspector }> {
+  const { registryFile, root } = resolveCatalogLocation(options);
+  const registry = await loadRegistry(registryFile, options.onWarning ?? consoleWarning);
+  return {
+    costs: summarizeCosts(Object.values(registry.costs)),
+    inspector: createInspector(registry.entries, root),
+  };
+}
+
+/** Describes a finished translation run in one line: what changed, and the first warning if there was one. */
+function translationStatus(changedLocales: string[], warnings: string[]): string {
+  const outcome =
+    changedLocales.length > 0 ? `Translated ${changedLocales.join(", ")}.` : "Translations are up to date.";
+  return warnings.length > 0 ? `${outcome} ${warnings[0]}` : outcome;
 }

@@ -12,14 +12,14 @@ const OLDER = "2019-01-01T00:00:00.000Z";
 
 function entry(id: string, overrides: Partial<RegistryEntry> = {}): RegistryEntry {
   return {
-    id,
-    source: `text ${id}`,
     component: "App",
-    location: "src/a.tsx:1",
-    status: "active",
-    firstSeen: OLD,
-    lastSeen: OLD,
     fingerprint: id,
+    firstSeen: OLD,
+    id,
+    lastSeen: OLD,
+    location: "src/a.tsx:1",
+    source: `text ${id}`,
+    status: "active",
     ...overrides,
   };
 }
@@ -35,7 +35,7 @@ describe("stats", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   it("reports no registry and no report when none exists", async () => {
@@ -46,14 +46,14 @@ describe("stats", () => {
 
   it("computes registry counts, per-locale coverage and orphans", async () => {
     const registry: Registry = {
-      version: 1,
       costs: {},
       entries: {
         a: entry("a", { component: "Header" }),
         b: entry("b", { component: "Header" }),
         c: entry("c", { component: "Footer" }),
-        gone: entry("gone", { status: "orphaned", lastSeen: OLDER }),
+        gone: entry("gone", { lastSeen: OLDER, status: "orphaned" }),
       },
+      version: 1,
     };
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify(registry));
     await writeFile(
@@ -66,24 +66,24 @@ describe("stats", () => {
 
     const { report } = await stats({ root });
 
-    expect(report?.registry).toMatchObject({ total: 4, active: 3, orphaned: 1, byComponent: { Header: 2, Footer: 1 } });
+    expect(report?.registry).toMatchObject({ active: 3, byComponent: { Footer: 1, Header: 2 }, orphaned: 1, total: 4 });
     expect(report?.registry.orphans.map((orphan) => orphan.id)).toEqual(["gone"]);
     expect(report?.locales).toEqual([
       {
-        locale: "de",
-        translated: 2,
-        total: 3,
         coverage: 2 / 3,
+        locale: "de",
         missing: ["c"],
-        outdated: ["b"],
         orphanedKeys: ["stale"],
+        outdated: ["b"],
+        total: 3,
+        translated: 2,
       },
     ]);
     expect(report?.averageCoverage).toBe(2 / 3);
   });
 
   it("skips the source locale, legacy sidecars and non-JSON files", async () => {
-    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: { a: entry("a") } }));
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: { a: entry("a") }, version: 1 }));
     await writeFile(path.join(outDir, "locales", "en.json"), JSON.stringify({ messages: {}, sources: {} }));
     await writeFile(path.join(outDir, "locales", "de.json.sources.json"), JSON.stringify({}));
     await writeFile(path.join(outDir, "locales", "notes.txt"), "ignored");
@@ -97,14 +97,14 @@ describe("stats", () => {
   it("honours directory and sourceLocale", async () => {
     const custom = path.join(root, "i18n");
     await mkdir(path.join(custom, "locales"), { recursive: true });
-    await writeFile(path.join(custom, "registry.json"), JSON.stringify({ version: 1, entries: { a: entry("a") } }));
+    await writeFile(path.join(custom, "registry.json"), JSON.stringify({ entries: { a: entry("a") }, version: 1 }));
     await writeFile(
       path.join(custom, "locales", "de.json"),
       JSON.stringify({ messages: { a: "Hallo" }, sources: { a: "text a" } }),
     );
     await writeFile(path.join(custom, "locales", "en-GB.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    const { registryFile, report } = await stats({ root, directory: "i18n", sourceLocale: "en-GB" });
+    const { registryFile, report } = await stats({ directory: "i18n", root, sourceLocale: "en-GB" });
 
     expect(registryFile).toBe(path.join(custom, "registry.json"));
     expect(report?.locales.map((locale) => locale.locale)).toEqual(["de"]);
@@ -112,11 +112,11 @@ describe("stats", () => {
   });
 
   it("passes invalid locale file contents to onWarning and drops them", async () => {
-    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: { a: entry("a") } }));
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: { a: entry("a") }, version: 1 }));
     await writeFile(path.join(outDir, "locales", "de.json"), "{not json");
     const onWarning = vi.fn();
 
-    const { report } = await stats({ root, onWarning });
+    const { report } = await stats({ onWarning, root });
 
     expect(onWarning).toHaveBeenCalled();
     expect(report?.locales).toHaveLength(1);

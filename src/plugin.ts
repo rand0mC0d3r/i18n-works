@@ -29,7 +29,7 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
   let config!: ResolvedConfig;
   let configPath = "";
 
-  let server: ViteDevServer | undefined;
+  let server: undefined | ViteDevServer;
   let watchTimer: ReturnType<typeof setTimeout> | undefined;
   /** Whether the runtime module last handed to Vite was built with page reloads on locale switch. */
   let servedReloadOnSwitch = false;
@@ -50,11 +50,11 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
   function pushCatalogs(locales: string[]): void {
     if (!locales.length) return;
     server?.ws.send({
-      type: "custom",
-      event: UPDATE_EVENT,
       data: {
         catalogs: Object.fromEntries(locales.map((locale) => [locale, syncer.state.catalogs.get(locale)])),
       },
+      event: UPDATE_EVENT,
+      type: "custom",
     });
   }
 
@@ -86,8 +86,12 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
   }
 
   return {
-    name: "i18n-works",
-    enforce: "pre",
+    async buildStart() {
+      await syncer.sync({ error: (m) => this.error(m), info: (m) => this.info(m), warn: (m) => this.warn(m) });
+    },
+    closeBundle() {
+      clearTimeout(watchTimer);
+    },
     config(userConfig: { root?: string }, env: ConfigEnv): Promise<void> | void {
       const root = path.resolve(userConfig.root ?? process.cwd());
       const apply = (options: unknown): void => {
@@ -111,15 +115,6 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
         );
       }
     },
-    resolveId(id) {
-      if (id === RUNTIME_MODULE) return `\0${RUNTIME_MODULE}`;
-      return undefined;
-    },
-    load(id) {
-      if (id !== RUNTIME_MODULE_ID) return undefined;
-      servedReloadOnSwitch = needsReloadOnSwitch();
-      return createRuntimeModule(syncer.state.catalogFiles, syncer.sourceLocale, servedReloadOnSwitch);
-    },
     configureServer(devServer) {
       server = devServer;
       // Adding or removing a file cannot go through handleHotUpdate, so re-index here.
@@ -138,15 +133,25 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
         });
       });
     },
-    closeBundle() {
-      clearTimeout(watchTimer);
+    enforce: "pre",
+    async handleHotUpdate({ file }) {
+      // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
+      if (file.startsWith(syncer.localesDir() + path.sep)) return [];
+      if (!syncer.state.fileMessages.has(file)) return undefined;
+      await retranslate(file);
+      return undefined;
     },
-    async buildStart() {
-      await syncer.sync({ info: (m) => this.info(m), warn: (m) => this.warn(m), error: (m) => this.error(m) });
+    load(id) {
+      if (id !== RUNTIME_MODULE_ID) return undefined;
+      servedReloadOnSwitch = needsReloadOnSwitch();
+      return createRuntimeModule(syncer.state.catalogFiles, syncer.sourceLocale, servedReloadOnSwitch);
+    },
+    name: "i18n-works",
+    resolveId(id) {
+      if (id === RUNTIME_MODULE) return `\0${RUNTIME_MODULE}`;
+      return undefined;
     },
     transform: {
-      // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.
-      order: "pre",
       async handler(code, id) {
         const file = id.split("?")[0];
         if (!syncer.state.fileMessages.has(file)) return null;
@@ -181,13 +186,8 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
         );
         return { code: result.code, map: result.map };
       },
-    },
-    async handleHotUpdate({ file }) {
-      // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
-      if (file.startsWith(syncer.localesDir() + path.sep)) return [];
-      if (!syncer.state.fileMessages.has(file)) return undefined;
-      await retranslate(file);
-      return undefined;
+      // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.
+      order: "pre",
     },
   };
 }

@@ -19,36 +19,36 @@ const TWO_SAVES = `${IMPORT}export function App() { return <div><button>{t("Save
 const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t("Save")}</button></div>; }\n`;
 
 interface Ctx {
+  error: ReturnType<typeof vi.fn>;
   info: ReturnType<typeof vi.fn>;
   warn: ReturnType<typeof vi.fn>;
-  error: ReturnType<typeof vi.fn>;
 }
 
 interface FakeServer {
+  handlers: Record<string, (file: string) => void>;
+  moduleGraph: { getModuleById: ReturnType<typeof vi.fn>; invalidateModule: ReturnType<typeof vi.fn> };
   watcher: { on: (event: string, handler: (file: string) => void) => void };
   ws: { send: ReturnType<typeof vi.fn> };
-  moduleGraph: { getModuleById: ReturnType<typeof vi.fn>; invalidateModule: ReturnType<typeof vi.fn> };
-  handlers: Record<string, (file: string) => void>;
 }
 
 interface Hooks {
+  buildStart(this: Ctx): Promise<void>;
+  closeBundle(): void;
   config(userConfig: { root: string }, env: { command: string; mode: string }): void;
   configResolved(config: Record<string, unknown>): void;
-  buildStart(this: Ctx): Promise<void>;
-  transform(this: Ctx, code: string, id: string): Promise<{ code: string; map: unknown } | null>;
-  resolveId(id: string): string | undefined;
-  load(id: string): string | undefined;
   configureServer(server: FakeServer): void;
   handleHotUpdate(ctx: { file: string }): Promise<unknown>;
-  closeBundle(): void;
+  load(id: string): string | undefined;
+  resolveId(id: string): string | undefined;
+  transform(this: Ctx, code: string, id: string): Promise<null | { code: string; map: unknown }>;
 }
 
 const context = (): Ctx => ({
-  info: vi.fn(),
-  warn: vi.fn(),
   error: vi.fn((message: string) => {
     throw new Error(message);
   }),
+  info: vi.fn(),
+  warn: vi.fn(),
 });
 
 const fakeProvider = (): TranslationProvider & { calls: TranslationRequest[][] } => {
@@ -71,13 +71,13 @@ async function readJson<T>(file: string): Promise<T> {
 
 describe("i18nWorks plugin", () => {
   let root: string;
-  let logger: { info: ReturnType<typeof vi.fn>; warn: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
+  let logger: { error: ReturnType<typeof vi.fn>; info: ReturnType<typeof vi.fn>; warn: ReturnType<typeof vi.fn> };
   const savedLocaleEnv = process.env["I18N_WORKS_LOCALE"];
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-plugin-"));
     await mkdir(path.join(root, "src"), { recursive: true });
-    logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
+    logger = { error: vi.fn(), info: vi.fn(), warn: vi.fn() };
     delete process.env["I18N_WORKS_LOCALE"];
   });
 
@@ -85,7 +85,7 @@ describe("i18nWorks plugin", () => {
     vi.restoreAllMocks();
     if (savedLocaleEnv === undefined) delete process.env["I18N_WORKS_LOCALE"];
     else process.env["I18N_WORKS_LOCALE"] = savedLocaleEnv;
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   const srcFile = (name = "App.tsx") => path.join(root, "src", name);
@@ -97,13 +97,13 @@ describe("i18nWorks plugin", () => {
       transform: { handler: Hooks["transform"] };
     };
     plugin.config({ root }, { command, mode: "test" });
-    plugin.configResolved({ root, command, logger, build: { sourcemap } });
+    plugin.configResolved({ build: { sourcemap }, command, logger, root });
     return { ...plugin, transform: plugin.transform.handler };
   }
 
   it("bakes the translated text into the source on transform in build mode", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" });
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
@@ -114,7 +114,7 @@ describe("i18nWorks plugin", () => {
 
   it("skips the source map in build mode when sourcemaps are off", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" });
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
@@ -124,7 +124,7 @@ describe("i18nWorks plugin", () => {
 
   it("keeps the source map in build mode when sourcemaps are on", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" }, "build", true);
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() }, "build", true);
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
@@ -152,7 +152,7 @@ describe("i18nWorks plugin", () => {
 
   it("uses the source text in serve mode, even when another locale is selected", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" }, "serve");
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() }, "serve");
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
@@ -162,7 +162,7 @@ describe("i18nWorks plugin", () => {
 
   it("emits runtime lookups that import the virtual module in runtime delivery", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" });
+    const hooks = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
@@ -172,12 +172,12 @@ describe("i18nWorks plugin", () => {
 
   it("persists the locale and reloads on switch only when module-scope messages exist in runtime delivery", async () => {
     await writeFile(srcFile(), `${IMPORT}const title = t("Save");\nexport const App = () => title;\n`);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" });
+    const hooks = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() });
     await hooks.buildStart.call(context());
     expect(hooks.load(`\0${RUNTIME_MODULE}`)).toContain("location.reload()");
 
     await writeFile(srcFile(), SOURCE);
-    const componentOnly = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" });
+    const componentOnly = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() });
     await componentOnly.buildStart.call(context());
     expect(componentOnly.load(`\0${RUNTIME_MODULE}`)).not.toContain("location.reload()");
   });
@@ -192,7 +192,7 @@ describe("i18nWorks plugin", () => {
 
   it("strips query strings from the module id when looking up indexed files", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" });
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
     const result = await hooks.transform.call(ctx, SOURCE, `${srcFile()}?v=1`);
@@ -201,7 +201,7 @@ describe("i18nWorks plugin", () => {
 
   it("re-indexes a file that changed after the last build before transforming it", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), locale: "de" });
+    const hooks = start({ locale: "de", locales: ["en", "de"], provider: fakeProvider() });
     const ctx = context();
     await hooks.buildStart.call(ctx);
 
@@ -238,7 +238,7 @@ describe("i18nWorks plugin", () => {
   it("only translates the explicitly selected locale when building one locale", async () => {
     await writeFile(srcFile(), SOURCE);
     const provider = fakeProvider();
-    const hooks = start({ locales: ["en", "de", "fr"], provider, locale: "fr" });
+    const hooks = start({ locale: "fr", locales: ["en", "de", "fr"], provider });
     await hooks.buildStart.call(context());
     expect(existsSync(localeFile("fr"))).toBe(true);
     expect(existsSync(localeFile("de"))).toBe(false);
@@ -258,14 +258,14 @@ describe("i18nWorks plugin", () => {
     process.env["I18N_WORKS_LOCALE"] = "xx";
     const plugin = i18nWorks({ locales: ["en", "de"] }) as unknown as Hooks;
     plugin.config({ root }, { command: "build", mode: "test" });
-    expect(() => plugin.configResolved({ root, command: "build", logger })).toThrow(
+    expect(() => plugin.configResolved({ command: "build", logger, root })).toThrow(
       /"xx" is not one of the configured locales/,
     );
   });
 
   it("fails the build when a locale needs translation but no provider is configured and failOnMissingProvider is set", async () => {
     await writeFile(srcFile(), SOURCE);
-    const hooks = start({ locales: ["en", "de"], failOnMissingProvider: true });
+    const hooks = start({ failOnMissingProvider: true, locales: ["en", "de"] });
     await expect(hooks.buildStart.call(context())).rejects.toThrow(/Missing 2 de translations/);
   });
 
@@ -332,7 +332,7 @@ describe("i18nWorks plugin", () => {
     await writeFile(srcFile(), ONE_SAVE);
     const strict = context();
     await expect(
-      start({ locales: ["en", "de"], provider: fakeProvider(), onAmbiguous: "error" }).buildStart.call(strict),
+      start({ locales: ["en", "de"], onAmbiguous: "error", provider: fakeProvider() }).buildStart.call(strict),
     ).rejects.toThrow(/duplicated texts changed occurrence count/);
   });
 
@@ -342,17 +342,17 @@ describe("i18nWorks plugin", () => {
       srcFile(),
       `${IMPORT}export function App() { return <div><p>{t("Keep")}</p><p>{t("Remove me")}</p></div>; }\n`,
     );
-    await start({ locales: ["en", "de"], provider: fakeProvider(), orphanRetentionMinutes: 0 }).buildStart.call(
+    await start({ locales: ["en", "de"], orphanRetentionMinutes: 0, provider: fakeProvider() }).buildStart.call(
       context(),
     );
 
     await writeFile(srcFile(), `${IMPORT}export function App() { return <div><p>{t("Keep")}</p></div>; }\n`);
     const ctx = context();
     await start({
-      locales: ["en", "de"],
-      provider: fakeProvider(),
-      orphanRetentionMinutes: 0,
       debug: true,
+      locales: ["en", "de"],
+      orphanRetentionMinutes: 0,
+      provider: fakeProvider(),
     }).buildStart.call(ctx);
     expect(ctx.info).toHaveBeenCalledWith("i18n-works: removed 1 registry entries no longer in the source.");
     expect(
@@ -369,7 +369,7 @@ describe("i18nWorks plugin", () => {
   it("logs translation costs through the plugin when costs is enabled", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     await writeFile(srcFile(), SOURCE);
-    await start({ locales: ["en", "de"], provider: fakeProvider(), costs: true }).buildStart.call(context());
+    await start({ costs: true, locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
 
     expect(
       log.mock.calls
@@ -406,13 +406,13 @@ describe("i18nWorks plugin", () => {
       const handlers: Record<string, (file: string) => void> = {};
       return {
         handlers,
+        moduleGraph: { getModuleById: vi.fn(() => ({ id: "runtime" })), invalidateModule: vi.fn() },
         watcher: {
           on: (event, handler) => {
             handlers[event] = handler;
           },
         },
         ws: { send: vi.fn() },
-        moduleGraph: { getModuleById: vi.fn(() => ({ id: "runtime" })), invalidateModule: vi.fn() },
       };
     }
 
@@ -455,7 +455,7 @@ describe("i18nWorks plugin", () => {
       dev.handlers["add"](srcFile("New.tsx"));
       await vi.waitFor(() =>
         expect(dev.ws.send).toHaveBeenCalledWith(
-          expect.objectContaining({ type: "custom", event: "i18n-works:update" }),
+          expect.objectContaining({ event: "i18n-works:update", type: "custom" }),
         ),
       );
     });
@@ -553,7 +553,7 @@ describe("i18nWorks plugin", () => {
 
     it("drops the cached runtime module and reloads when a module-scope message appears while serving", async () => {
       await writeFile(srcFile(), SOURCE);
-      const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" }, "serve");
+      const hooks = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() }, "serve");
       await hooks.buildStart.call(context());
       hooks.load(`\0${RUNTIME_MODULE}`);
       const dev = server();
@@ -566,7 +566,7 @@ describe("i18nWorks plugin", () => {
 
     it("reloads even when Vite has not cached the runtime module yet", async () => {
       await writeFile(srcFile(), SOURCE);
-      const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" }, "serve");
+      const hooks = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() }, "serve");
       await hooks.buildStart.call(context());
       hooks.load(`\0${RUNTIME_MODULE}`);
       const dev = server();
@@ -580,7 +580,7 @@ describe("i18nWorks plugin", () => {
 
     it("does not reload when the module-scope messages are unchanged", async () => {
       await writeFile(srcFile(), SOURCE);
-      const hooks = start({ locales: ["en", "de"], provider: fakeProvider(), delivery: "runtime" }, "serve");
+      const hooks = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() }, "serve");
       await hooks.buildStart.call(context());
       hooks.load(`\0${RUNTIME_MODULE}`);
       const dev = server();

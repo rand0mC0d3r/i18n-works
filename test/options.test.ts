@@ -4,11 +4,11 @@ import { validateOptions } from "../src/options.js";
 
 describe("validateOptions costs", () => {
   it("accepts a boolean costs option", () => {
-    expect(() => validateOptions({ locales: ["de"], costs: true })).not.toThrow();
-    expect(() => validateOptions({ locales: ["de"], costs: false })).not.toThrow();
+    expect(() => validateOptions({ costs: true, locales: ["de"] })).not.toThrow();
+    expect(() => validateOptions({ costs: false, locales: ["de"] })).not.toThrow();
   });
 
   it("rejects a non-boolean costs option", () => {
-    expect(() => validateOptions({ locales: ["de"], costs: "yes" })).toThrow(/costs: /);
+    expect(() => validateOptions({ costs: "yes", locales: ["de"] })).toThrow(/costs: /);
   });
 });

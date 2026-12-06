@@ -11,11 +11,11 @@ const LEAVE = "\x1b[?25h\x1b[?1049l";
 const CLEAR = "\x1b[H\x1b[2J";
 
 const languages: Language[] = [
-  { locale: "en", file: { messages: { a: "Hello", b: "Bye" }, sources: {} } },
-  { locale: "de", file: { messages: { a: "Hallo" }, sources: {} } },
+  { file: { messages: { a: "Hello", b: "Bye" }, sources: {} }, locale: "en" },
+  { file: { messages: { a: "Hallo" }, sources: {} }, locale: "de" },
 ];
 
-function streams({ tty = false, columns, rows }: { tty?: boolean; columns?: number; rows?: number } = {}) {
+function streams({ columns, rows, tty = false }: { columns?: number; rows?: number; tty?: boolean } = {}) {
   const input = Object.assign(new PassThrough(), { isTTY: tty, setRawMode: vi.fn() });
   const output = new PassThrough() as PassThrough & { columns?: number; rows?: number };
   if (columns !== undefined) output.columns = columns;
@@ -24,7 +24,7 @@ function streams({ tty = false, columns, rows }: { tty?: boolean; columns?: numb
   output.on("data", (chunk: Buffer | string) => {
     written += String(chunk);
   });
-  return { input, output, written: () => written, frames: () => written.split(CLEAR).length - 1 };
+  return { frames: () => written.split(CLEAR).length - 1, input, output, written: () => written };
 }
 
 /** Lets pending stream events run, so the browser has handled the last key before the next one is sent. */
@@ -42,7 +42,7 @@ async function press(input: PassThrough, ...keys: string[]): Promise<void> {
 
 describe("runBrowser", () => {
   it("draws the list, opens a comparison, and restores the terminal on quit", async () => {
-    const { input, output, written } = streams({ tty: true, columns: 60, rows: 12 });
+    const { input, output, written } = streams({ columns: 60, rows: 12, tty: true });
     const done = runBrowser(languages, "en", { input, output });
     await tick();
     expect(written().startsWith(ENTER + CLEAR)).toBe(true);
@@ -70,7 +70,7 @@ describe("runBrowser", () => {
   });
 
   it("ignores key events that carry no key", async () => {
-    const { input, output, frames } = streams();
+    const { frames, input, output } = streams();
     const done = runBrowser(languages, "en", { input, output });
     await tick();
     input.emit("keypress", undefined, undefined);
@@ -80,7 +80,7 @@ describe("runBrowser", () => {
   });
 
   it("redraws on resize and stops listening once the browser has exited", async () => {
-    const { input, output, frames } = streams({ columns: 40, rows: 10 });
+    const { frames, input, output } = streams({ columns: 40, rows: 10 });
     const done = runBrowser(languages, "en", { input, output });
     await tick();
     output.emit("resize");
@@ -108,18 +108,18 @@ describe("runBrowser", () => {
   });
 
   it("colours the screen on a terminal, unless NO_COLOR is set", async () => {
-    const coloured = streams({ tty: true, columns: 60, rows: 12 });
-    const colouredDone = runBrowser(languages, "en", { input: coloured.input, output: coloured.output, env: {} });
+    const coloured = streams({ columns: 60, rows: 12, tty: true });
+    const colouredDone = runBrowser(languages, "en", { env: {}, input: coloured.input, output: coloured.output });
     await tick();
     expect(coloured.written()).toContain("\x1b[");
     await press(coloured.input, "q");
     await colouredDone;
 
-    const plain = streams({ tty: true, columns: 60, rows: 12 });
+    const plain = streams({ columns: 60, rows: 12, tty: true });
     const plainDone = runBrowser(languages, "en", {
+      env: { NO_COLOR: "1" },
       input: plain.input,
       output: plain.output,
-      env: { NO_COLOR: "1" },
     });
     await tick();
     expect(plain.written()).not.toMatch(/\[[\d;]*m/);
@@ -128,8 +128,8 @@ describe("runBrowser", () => {
   });
 
   it("opens the costs report on c and returns to the language list on escape", async () => {
-    const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-    const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, costs: NO_COSTS });
+    const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+    const done = runBrowser(languages, "en", { costs: NO_COSTS, env: { NO_COLOR: "1" }, input, output });
     await tick();
     await press(input, "c");
     expect(written()).toContain("No AI calls recorded yet.");
@@ -145,17 +145,17 @@ describe("runBrowser", () => {
       summary: { orphanedEntries: 1, staleKeys: 0, unconfiguredFiles: 0 },
     };
     const quiet: BrowserData = {
-      languages,
+      costs: NO_COSTS,
       inspector: NO_INSPECTOR,
+      languages,
       notice: { status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } },
       report: undefined,
-      costs: NO_COSTS,
     };
 
     it("asks before pruning: x opens the question, y prunes and redraws with the new notice", async () => {
       const prune = vi.fn(() => Promise.resolve(quiet));
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending, prune });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
       expect(written()).toContain("Prune: 1 orphaned entry.");
 
@@ -174,8 +174,8 @@ describe("runBrowser", () => {
 
     it("cancels the question on any key other than y", async () => {
       const prune = vi.fn(() => Promise.resolve(quiet));
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending, prune });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
       await press(input, "x", "n");
       expect(prune).not.toHaveBeenCalled();
@@ -186,8 +186,8 @@ describe("runBrowser", () => {
 
     it("shows why the prune failed and keeps the languages", async () => {
       const prune = vi.fn(() => Promise.reject(new Error("disk full")));
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending, prune });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
       await press(input, "x", "y");
       expect(written()).toContain("Prune: unavailable (disk full)");
@@ -204,8 +204,8 @@ describe("runBrowser", () => {
             finish = resolve;
           }),
       );
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending, prune });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
       await press(input, "x", "y", "q");
       expect(written().endsWith(LEAVE)).toBe(false);
@@ -217,8 +217,8 @@ describe("runBrowser", () => {
     });
 
     it("does not offer the prune question without a prune callback or without work to do", async () => {
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, notice: pending });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output });
       await tick();
       await press(input, "x");
       expect(written()).not.toContain("y prune now");
@@ -236,8 +236,8 @@ describe("runBrowser", () => {
             finish = resolve;
           }),
       );
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, translate });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, output, translate });
       await tick();
       await press(input, "t");
       expect(translate).toHaveBeenCalledOnce();
@@ -247,11 +247,11 @@ describe("runBrowser", () => {
       expect(written().endsWith(LEAVE)).toBe(false);
 
       finish?.({
-        languages,
+        costs: NO_COSTS,
         inspector: NO_INSPECTOR,
+        languages,
         notice: { status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } },
         report: undefined,
-        costs: NO_COSTS,
         status: "Translated de.",
       });
       await tick();
@@ -264,8 +264,8 @@ describe("runBrowser", () => {
 
     it("shows the failure in the status line and keeps the browser open", async () => {
       const translate = vi.fn(() => Promise.reject(new Error("provider offline")));
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, translate });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, output, translate });
       await tick();
       await press(input, "t");
       expect(written()).toContain("Translation failed: provider offline");
@@ -276,13 +276,13 @@ describe("runBrowser", () => {
 
     it("ignores t when no translate callback is given, and ignores it on the comparison view", async () => {
       const translate = vi.fn(() =>
-        Promise.resolve({ languages, inspector: NO_INSPECTOR, notice: undefined, report: undefined, costs: NO_COSTS }),
+        Promise.resolve({ costs: NO_COSTS, inspector: NO_INSPECTOR, languages, notice: undefined, report: undefined }),
       );
-      const plain = streams({ tty: true, columns: 80, rows: 12 });
+      const plain = streams({ columns: 80, rows: 12, tty: true });
       const plainDone = runBrowser(languages, "en", {
+        env: { NO_COLOR: "1" },
         input: plain.input,
         output: plain.output,
-        env: { NO_COLOR: "1" },
       });
       await tick();
       await press(plain.input, "t");
@@ -290,8 +290,8 @@ describe("runBrowser", () => {
       await press(plain.input, "q");
       await plainDone;
 
-      const { input, output, written } = streams({ tty: true, columns: 80, rows: 12 });
-      const done = runBrowser(languages, "en", { input, output, env: { NO_COLOR: "1" }, translate });
+      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, output, translate });
       await tick();
       await press(input, "\r", "t");
       expect(translate).not.toHaveBeenCalled();

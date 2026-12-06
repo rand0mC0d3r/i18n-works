@@ -26,8 +26,8 @@ const stripAnsi = (text: string): string =>
   text.replaceAll(new RegExp(`${String.fromCharCode(27)}\\[[\\d;]*m`, "g"), "");
 
 const language = (locale: string, messages: Record<string, string> = {}, sources: Record<string, string> = {}) => ({
-  locale,
   file: { messages, sources },
+  locale,
 });
 
 const en = language("en", { a: "Hello", b: "Bye" }, { a: "Hello", b: "Bye" });
@@ -35,13 +35,13 @@ const de = language("de", { a: "Hallo" }, { a: "Hello" });
 const fr = language("fr", { a: "Bonjour", c: "Merci" }, { c: "Thanks" });
 const languages: Language[] = [en, de, fr];
 
-const list = (selected: number): BrowseState => ({ view: "languages", selected });
+const list = (selected: number): BrowseState => ({ selected, view: "languages" });
 const compare = (left: number, right: number, row = 0, preview = true): BrowseState => ({
-  view: "compare",
   left,
+  preview,
   right,
   row,
-  preview,
+  view: "compare",
 });
 const press = (state: BrowseState, name: string, extra: { ctrl?: boolean; shift?: boolean } = {}, all = languages) =>
   reduceKey(state, { name, ...extra }, all, "en");
@@ -49,17 +49,17 @@ const press = (state: BrowseState, name: string, extra: { ctrl?: boolean; shift?
 describe("comparisonRows", () => {
   it("unions the IDs of both files in left-first order, with each side's text", () => {
     expect(comparisonRows(en.file, de.file)).toEqual([
-      { id: "a", source: "Hello", left: "Hello", right: "Hallo" },
-      { id: "b", source: "Bye", left: "Bye", right: undefined },
+      { id: "a", left: "Hello", right: "Hallo", source: "Hello" },
+      { id: "b", left: "Bye", right: undefined, source: "Bye" },
     ]);
   });
 
   it("takes the source from the right file when the left one does not record it", () => {
     expect(comparisonRows(de.file, fr.file)).toContainEqual({
       id: "c",
-      source: "Thanks",
       left: undefined,
       right: "Merci",
+      source: "Thanks",
     });
   });
 
@@ -67,7 +67,7 @@ describe("comparisonRows", () => {
     const left = { messages: {}, sources: {} };
     const right = { messages: { toString: "text" }, sources: {} };
     expect(comparisonRows(left, right)).toEqual([
-      { id: "toString", source: undefined, left: undefined, right: "text" },
+      { id: "toString", left: undefined, right: "text", source: undefined },
     ]);
   });
 });
@@ -93,12 +93,12 @@ describe("withSourceText", () => {
 
 describe("messageTotal and formatLanguageList", () => {
   const report: StatsReport = {
-    registry: { total: 3, active: 2, orphaned: 1, byComponent: { Button: 2 }, orphans: [] },
-    locales: [
-      { locale: "de", translated: 1, total: 2, coverage: 0.5, missing: ["b"], outdated: [], orphanedKeys: [] },
-      { locale: "fr", translated: 2, total: 2, coverage: 1, missing: [], outdated: ["a"], orphanedKeys: ["c"] },
-    ],
     averageCoverage: 0.75,
+    locales: [
+      { coverage: 0.5, locale: "de", missing: ["b"], orphanedKeys: [], outdated: [], total: 2, translated: 1 },
+      { coverage: 1, locale: "fr", missing: [], orphanedKeys: ["c"], outdated: ["a"], total: 2, translated: 2 },
+    ],
+    registry: { active: 2, byComponent: { Button: 2 }, orphaned: 1, orphans: [], total: 3 },
   };
 
   it("counts distinct IDs across every language", () => {
@@ -137,9 +137,9 @@ describe("messageTotal and formatLanguageList", () => {
 
   it("leaves out the components and the average when there are none", () => {
     const bare: StatsReport = {
-      registry: { total: 0, active: 0, orphaned: 0, byComponent: {}, orphans: [] },
-      locales: [],
       averageCoverage: null,
+      locales: [],
+      registry: { active: 0, byComponent: {}, orphaned: 0, orphans: [], total: 0 },
     };
     expect(formatLanguageList([en], "en", bare)).toEqual([
       "Registry: 0 entries (0 active, 0 orphaned)",
@@ -153,7 +153,7 @@ describe("reduceKey", () => {
   it("quits on q and Ctrl+C only", () => {
     expect(press(list(0), "q")).toBeNull();
     expect(press(list(0), "c", { ctrl: true })).toBeNull();
-    expect(press(list(0), "c")).toEqual({ view: "costs", selected: 0, row: 0 });
+    expect(press(list(0), "c")).toEqual({ row: 0, selected: 0, view: "costs" });
     expect(press(list(0), "x", { ctrl: true })).toEqual(list(0));
   });
 
@@ -170,12 +170,12 @@ describe("reduceKey", () => {
   });
 
   it("asks to prune on x only when there is work to prune", () => {
-    expect(reduceKey(list(1), { name: "x" }, languages, "en", true)).toEqual({ view: "prune", selected: 1 });
+    expect(reduceKey(list(1), { name: "x" }, languages, "en", true)).toEqual({ selected: 1, view: "prune" });
     expect(reduceKey(list(1), { name: "x" }, languages, "en", false)).toEqual(list(1));
   });
 
   it("returns to the list on any key but q, so the prune question is cancelled", () => {
-    const asking: BrowseState = { view: "prune", selected: 2 };
+    const asking: BrowseState = { selected: 2, view: "prune" };
     expect(reduceKey(asking, { name: "n" }, languages, "en", true)).toEqual(list(2));
     expect(reduceKey(asking, { name: "escape" }, languages, "en", true)).toEqual(list(2));
     expect(reduceKey(asking, { name: "q" }, languages, "en", true)).toBeNull();
@@ -257,20 +257,20 @@ describe("prune notices", () => {
 
   it("offers a prune only when the evaluation found something to remove", () => {
     expect(hasPruneWork(undefined)).toBe(false);
-    expect(hasPruneWork({ status: "unavailable", message: "no config" })).toBe(false);
+    expect(hasPruneWork({ message: "no config", status: "unavailable" })).toBe(false);
     expect(hasPruneWork(ready(0, 0, 0))).toBe(false);
     expect(hasPruneWork(ready(0, 1, 0))).toBe(true);
     expect(hasPruneWork(ready(1, 0, 0))).toBe(true);
   });
 
   it("describes a failed evaluation by its message", () => {
-    expect(unavailableNotice(new Error("bad config"))).toEqual({ status: "unavailable", message: "bad config" });
-    expect(unavailableNotice("oops")).toEqual({ status: "unavailable", message: "oops" });
+    expect(unavailableNotice(new Error("bad config"))).toEqual({ message: "bad config", status: "unavailable" });
+    expect(unavailableNotice("oops")).toEqual({ message: "oops", status: "unavailable" });
   });
 });
 
 describe("renderScreen", () => {
-  const size = { width: 80, height: 24 };
+  const size = { height: 24, width: 80 };
 
   it("draws the language list with the cursor on the selected language and the key hints", () => {
     const lines = renderScreen(list(1), languages, "en", size)
@@ -304,14 +304,14 @@ describe("renderScreen", () => {
 
   it("scrolls the language list so the selected language stays visible", () => {
     const many = Array.from({ length: 30 }, (_, i) => language(`l${i}`));
-    const lines = renderScreen(list(20), many, "en", { width: 80, height: 10 }).split("\n");
+    const lines = renderScreen(list(20), many, "en", { height: 10, width: 80 }).split("\n");
     expect(lines.some((line) => line.startsWith("› l20"))).toBe(true);
     expect(lines.some((line) => line.trimStart().startsWith("l0 "))).toBe(false);
   });
 
   it("truncates text that does not fit the width", () => {
     const wide = [language("en", { a: "x".repeat(60) }), language("de")];
-    const lines = renderScreen(compare(0, 1), wide, "en", { width: 30, height: 24 }).split("\n");
+    const lines = renderScreen(compare(0, 1), wide, "en", { height: 24, width: 30 }).split("\n");
     for (const line of lines) expect(line.length).toBeLessThanOrEqual(30);
     expect(lines.some((line) => line.endsWith("…"))).toBe(true);
   });
@@ -340,11 +340,11 @@ describe("renderScreen", () => {
     expect(notice({ status: "ready", summary: { orphanedEntries: 2, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
       "Prune: 2 orphaned entries.",
     );
-    expect(notice({ status: "unavailable", message: "no config" })).toBe("Prune: unavailable (no config)");
+    expect(notice({ message: "no config", status: "unavailable" })).toBe("Prune: unavailable (no config)");
   });
 
   it("asks for confirmation on the prune view, with the cursor kept on the language", () => {
-    const text = renderScreen({ view: "prune", selected: 1 }, languages, "en", size);
+    const text = renderScreen({ selected: 1, view: "prune" }, languages, "en", size);
     expect(text).toContain("› de");
     expect(text.split("\n").at(-1)).toBe("y prune now · any other key cancel");
   });
@@ -374,7 +374,7 @@ describe("renderScreen", () => {
 
   it("scrolls the comparison rows so the cursor row stays visible", () => {
     const many = [language("en", Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`k${i}`, `v${i}`]))), de];
-    const text = renderScreen(compare(0, 1, 25), many, "en", { width: 80, height: 12 });
+    const text = renderScreen(compare(0, 1, 25), many, "en", { height: 12, width: 80 });
     expect(text).toContain("v25");
     expect(text).not.toContain("v0 ");
   });
@@ -382,7 +382,7 @@ describe("renderScreen", () => {
   it("colours the screens without changing their plain text, including when truncated", () => {
     const paint = createPaint(true);
     for (const state of [list(1), compare(0, 1, 1)]) {
-      for (const dims of [size, { width: 30, height: 8 }]) {
+      for (const dims of [size, { height: 8, width: 30 }]) {
         const coloured = renderScreen(state, languages, "en", dims, paint);
         expect(coloured).toContain("\x1b[");
         expect(stripAnsi(coloured)).toBe(renderScreen(state, languages, "en", dims));
@@ -400,18 +400,18 @@ describe("renderScreen", () => {
 });
 
 describe("details pane", () => {
-  const size = { width: 80, height: 24 };
+  const size = { height: 24, width: 80 };
   const sourceText = "const a = 1;\nconst b = 2;\nconst c = 3;\n";
   const pageFile = path.join(import.meta.dirname, "page.ts");
   const entryAt = (start: number | string, extra: Partial<RegistryEntry> = {}): RegistryEntry => ({
-    id: "a",
-    source: "Hello",
     component: "Page",
     fingerprint: "f",
-    location: `${pageFile}:${start}`,
-    status: "active",
     firstSeen: "2024-01-02T10:00:00.000Z",
+    id: "a",
     lastSeen: "2024-03-04T10:00:00.000Z",
+    location: `${pageFile}:${start}`,
+    source: "Hello",
+    status: "active",
     ...extra,
   });
   const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefined): Inspector => ({
@@ -423,7 +423,7 @@ describe("details pane", () => {
     renderScreen(compare(0, 1), all, "en", dims, paint, inspector);
 
   it("shows the registry facts of the selected message and the file it sits in", () => {
-    const text = screen(inspectorWith(entryAt(13, { hint: "Use the count", autoPlural: true }), sourceText));
+    const text = screen(inspectorWith(entryAt(13, { autoPlural: true, hint: "Use the count" }), sourceText));
     expect(text.split("\n")[0]).toContain("Details");
     expect(text).toMatch(/component +Page/);
     expect(text).toMatch(/status +active/);
@@ -468,7 +468,7 @@ describe("details pane", () => {
   });
 
   it("hides the pane when the terminal is too narrow to fit it beside both columns", () => {
-    const text = screen(pageInspector, { width: 50, height: 24 });
+    const text = screen(pageInspector, { height: 24, width: 50 });
     expect(text).not.toContain("Details");
     expect(text).not.toContain("preview");
   });
@@ -486,44 +486,44 @@ describe("details pane", () => {
   });
 
   it("offers the preview toggle in the key hints", () => {
-    const wide = { width: 120, height: 24 };
+    const wide = { height: 24, width: 120 };
     expect(screen(pageInspector, wide).split("\n").at(-1)).toContain("p toggle preview");
   });
 });
 
 describe("costs view", () => {
-  const size = { width: 80, height: 24 };
+  const size = { height: 24, width: 80 };
   const costs = summarizeCosts([
     {
-      id: "1",
       at: "2026-11-03T10:00:00.000Z",
-      sourceLocale: "en",
-      locale: "de",
-      provider: "openai",
-      model: "gpt-4o",
+      cost: 0.25,
+      id: "1",
       ids: ["a"],
       inputTokens: 1000,
+      locale: "de",
+      model: "gpt-4o",
       outputTokens: 200,
-      cost: 0.25,
+      provider: "openai",
+      sourceLocale: "en",
     },
     {
-      id: "2",
       at: "2026-12-01T10:00:00.000Z",
-      sourceLocale: "en",
-      locale: "fr",
-      provider: "openai",
-      model: "gpt-4o",
+      cost: undefined,
+      id: "2",
       ids: ["b"],
       inputTokens: 500,
+      locale: "fr",
+      model: "gpt-4o",
       outputTokens: 100,
-      cost: undefined,
+      provider: "openai",
+      sourceLocale: "en",
     },
   ]);
-  const costsState = (row = 0): BrowseState => ({ view: "costs", selected: 2, row });
+  const costsState = (row = 0): BrowseState => ({ row, selected: 2, view: "costs" });
   const pressCosts = (state: BrowseState, name: string) => reduceKey(state, { name }, languages, "en", false, costs);
 
   it("opens on c from the language list and returns to the same language on escape", () => {
-    expect(press(list(2), "c")).toEqual({ view: "costs", selected: 2, row: 0 });
+    expect(press(list(2), "c")).toEqual({ row: 0, selected: 2, view: "costs" });
     expect(pressCosts(costsState(4), "escape")).toEqual(list(2));
     expect(pressCosts(costsState(4), "backspace")).toEqual(list(2));
   });
@@ -585,13 +585,13 @@ describe("costs view", () => {
   it("shows the cost as unknown when no call has a price", () => {
     const unpriced = summarizeCosts([
       {
-        id: "1",
         at: "2026-11-03T10:00:00.000Z",
-        sourceLocale: "en",
-        locale: "de",
-        provider: "openai",
-        model: "x",
+        id: "1",
         ids: ["a"],
+        locale: "de",
+        model: "x",
+        provider: "openai",
+        sourceLocale: "en",
       },
     ]);
     const text = renderScreen(

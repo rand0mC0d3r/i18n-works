@@ -9,14 +9,14 @@ import { createLocaleLoader } from "../../src/runtime/loader.js";
 import { createRuntimeModule } from "../../src/virtual/runtime.js";
 
 type RuntimeModule = {
-  setLocale(locale: string): Promise<void>;
   getLocale(): string;
   getVersion(): number;
   lookup(id: string, source: string, values?: Record<string, unknown>): string;
+  setLocale(locale: string): Promise<void>;
   t(source: string, values?: Record<string, unknown>): string;
-  tt(source: string, values?: Record<string, unknown>, hint?: string): string;
   tauto(source: string, values?: Record<string, unknown>, hint?: string): string;
   tauto(source: string, hint: string): string;
+  tt(source: string, values?: Record<string, unknown>, hint?: string): string;
 };
 
 describe("createRuntimeModule escaping", () => {
@@ -40,7 +40,7 @@ describe("embedded runtime helpers", () => {
       const load = embedded.createLocaleLoader({ en: () => Promise.resolve({ default: { a: "Save" } }) }, "en");
       await expect(load("en")).resolves.toEqual({ a: "Save" });
     } finally {
-      await rm(dir, { recursive: true, force: true });
+      await rm(dir, { force: true, recursive: true });
     }
   });
 });
@@ -52,10 +52,10 @@ describe("generated setLocale", () => {
   });
   afterEach(async () => {
     vi.restoreAllMocks();
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { force: true, recursive: true });
   });
 
-  async function load(catalogs: Record<string, string | null>, persist = false): Promise<RuntimeModule> {
+  async function load(catalogs: Record<string, null | string>, persist = false): Promise<RuntimeModule> {
     const files: Record<string, string> = {};
     for (const [locale, body] of Object.entries(catalogs)) {
       if (body === null) {
@@ -73,7 +73,7 @@ describe("generated setLocale", () => {
   }
 
   it("switches to a locale whose catalogue loads", async () => {
-    const runtime = await load({ en: `{ a: "Save" }`, de: `{ a: "Speichern" }` });
+    const runtime = await load({ de: `{ a: "Speichern" }`, en: `{ a: "Save" }` });
     await runtime.setLocale("de");
     expect(runtime.getLocale()).toBe("de");
     expect(runtime.lookup("a", "Save")).toBe("Speichern");
@@ -82,8 +82,8 @@ describe("generated setLocale", () => {
 
   it("formats messages with values in the active locale", async () => {
     const runtime = await load({
-      en: `{ a: "{count, plural, one {# file} other {# files}}" }`,
       de: `{ a: "{count, plural, one {# Datei} other {# Dateien}}" }`,
+      en: `{ a: "{count, plural, one {# file} other {# files}}" }`,
     });
     await runtime.setLocale("en");
     expect(runtime.lookup("a", "unused", { count: 1 })).toBe("1 file");
@@ -118,7 +118,7 @@ describe("generated setLocale", () => {
 
   it("falls back to the source locale when the requested catalogue fails", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    const runtime = await load({ en: `{ a: "Save" }`, de: null });
+    const runtime = await load({ de: null, en: `{ a: "Save" }` });
     await expect(runtime.setLocale("de")).resolves.toBeUndefined();
     expect(runtime.getLocale()).toBe("en");
     expect(runtime.lookup("a", "Save")).toBe("Save");
@@ -127,7 +127,7 @@ describe("generated setLocale", () => {
   it("does not reject and keeps the current state when the source catalogue fails", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const runtime = await load({ en: null, de: null });
+    const runtime = await load({ de: null, en: null });
     const before = runtime.getVersion();
     await expect(runtime.setLocale("de")).resolves.toBeUndefined();
     expect(runtime.getLocale()).toBe("en");
@@ -138,7 +138,7 @@ describe("generated setLocale", () => {
   });
 
   describe("with module-scope messages", () => {
-    const catalogs = { en: `{ a: "Save" }`, de: `{ a: "Speichern" }`, fr: `{ a: "Enregistrer" }` };
+    const catalogs = { de: `{ a: "Speichern" }`, en: `{ a: "Save" }`, fr: `{ a: "Enregistrer" }` };
     const KEY = "i18n-works:locale";
 
     function storage(initial: Record<string, string> = {}) {

@@ -2,15 +2,7 @@
  * Lazily imports one locale's catalogue. Resolves to a module whose default export, or the object itself, is the
  * catalogue.
  */
-export type LocaleLoader = () => Promise<{ default: Record<string, string> } | Record<string, string>>;
-
-/**
- * Returns a module's default export when it has one, otherwise the module itself. Serialised into the runtime module
- * via toString(), so it must not reference anything outside its body.
- */
-export function unwrapDefault(module: object): unknown {
-  return "default" in module ? module.default : module;
-}
+export type LocaleLoader = () => Promise<Record<string, string> | { default: Record<string, string> }>;
 
 /**
  * Returns a cached catalogue loader. Unknown locales load the fallback, and a failed load is not cached. `prime` stores
@@ -64,4 +56,12 @@ export function resolveLocale(preferred: string[], supported: string[], fallback
     if (language !== undefined) return language;
   }
   return fallback;
+}
+
+/**
+ * Returns a module's default export when it has one, otherwise the module itself. Serialised into the runtime module
+ * via toString(), so it must not reference anything outside its body.
+ */
+export function unwrapDefault(module: object): unknown {
+  return "default" in module ? module.default : module;
 }

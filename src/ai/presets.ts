@@ -5,31 +5,31 @@ import { OpenAICompatibleProvider } from "./openai.js";
 /** Hosted LLM services, created with {@link hosted}. */
 export enum HostedService {
   Anthropic = "anthropic",
-  Gemini = "gemini",
-  OpenAI = "openai",
-  Mistral = "mistral",
-  Groq = "groq",
-  DeepSeek = "deepseek",
-  OpenRouter = "openrouter",
-  XAI = "xai",
   Cerebras = "cerebras",
-  Perplexity = "perplexity",
-  Together = "together",
-  Fireworks = "fireworks",
-  HuggingFace = "huggingface",
   DeepInfra = "deepinfra",
-  SambaNova = "sambanova",
+  DeepSeek = "deepseek",
+  Fireworks = "fireworks",
+  Gemini = "gemini",
+  Groq = "groq",
+  HuggingFace = "huggingface",
+  Mistral = "mistral",
   Moonshot = "moonshot",
+  OpenAI = "openai",
+  OpenRouter = "openrouter",
+  Perplexity = "perplexity",
+  SambaNova = "sambanova",
+  Together = "together",
+  XAI = "xai",
 }
 
 /** Local OpenAI-compatible runtimes that need no key, created with {@link local}. */
 export enum LocalService {
-  Ollama = "ollama",
-  LMStudio = "lmstudio",
-  LlamaCpp = "llamacpp",
-  VLLM = "vllm",
-  LocalAI = "localai",
   DockerModelRunner = "dockermodelrunner",
+  LlamaCpp = "llamacpp",
+  LMStudio = "lmstudio",
+  LocalAI = "localai",
+  Ollama = "ollama",
+  VLLM = "vllm",
 }
 
 /** True when a configured value is present and non-empty. */
@@ -38,42 +38,42 @@ const isSet = (value: string | undefined): value is string => value !== undefine
 /** Endpoint and default model per hosted service. Anthropic and Gemini use their own APIs, so they have no `baseURL`. */
 const HOSTED_PRESETS: Record<HostedService, { baseURL?: string; model: string }> = {
   [HostedService.Anthropic]: { model: "claude-haiku-5-5" },
-  [HostedService.Gemini]: { model: "gemini-3.5-flash-lite" },
-  [HostedService.OpenAI]: { model: "gpt-4.1-mini" },
-  [HostedService.Mistral]: { baseURL: "https://api.mistral.ai/v1", model: "mistral-small-latest" },
-  [HostedService.Groq]: { baseURL: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
-  [HostedService.DeepSeek]: { baseURL: "https://api.deepseek.com/v1", model: "deepseek-chat" },
-  [HostedService.OpenRouter]: { baseURL: "https://openrouter.ai/api/v1", model: "openai/gpt-4.1-mini" },
-  [HostedService.XAI]: { baseURL: "https://api.x.ai/v1", model: "grok-3-mini" },
   [HostedService.Cerebras]: { baseURL: "https://api.cerebras.ai/v1", model: "llama-3.3-70b" },
-  [HostedService.Perplexity]: { baseURL: "https://api.perplexity.ai", model: "sonar" },
-  [HostedService.Together]: {
-    baseURL: "https://api.together.xyz/v1",
-    model: "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-  },
-  [HostedService.Fireworks]: {
-    baseURL: "https://api.fireworks.ai/inference/v1",
-    model: "accounts/fireworks/models/llama-v3p3-70b-instruct",
-  },
-  [HostedService.HuggingFace]: {
-    baseURL: "https://router.huggingface.co/v1",
-    model: "meta-llama/Llama-3.3-70B-Instruct",
-  },
   [HostedService.DeepInfra]: {
     baseURL: "https://api.deepinfra.com/v1/openai",
     model: "meta-llama/Meta-Llama-3.1-70B-Instruct",
   },
-  [HostedService.SambaNova]: { baseURL: "https://api.sambanova.ai/v1", model: "Meta-Llama-3.3-70B-Instruct" },
+  [HostedService.DeepSeek]: { baseURL: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+  [HostedService.Fireworks]: {
+    baseURL: "https://api.fireworks.ai/inference/v1",
+    model: "accounts/fireworks/models/llama-v3p3-70b-instruct",
+  },
+  [HostedService.Gemini]: { model: "gemini-3.5-flash-lite" },
+  [HostedService.Groq]: { baseURL: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
+  [HostedService.HuggingFace]: {
+    baseURL: "https://router.huggingface.co/v1",
+    model: "meta-llama/Llama-3.3-70B-Instruct",
+  },
+  [HostedService.Mistral]: { baseURL: "https://api.mistral.ai/v1", model: "mistral-small-latest" },
   [HostedService.Moonshot]: { baseURL: "https://api.moonshot.ai/v1", model: "moonshot-v1-8k" },
+  [HostedService.OpenAI]: { model: "gpt-4.1-mini" },
+  [HostedService.OpenRouter]: { baseURL: "https://openrouter.ai/api/v1", model: "openai/gpt-4.1-mini" },
+  [HostedService.Perplexity]: { baseURL: "https://api.perplexity.ai", model: "sonar" },
+  [HostedService.SambaNova]: { baseURL: "https://api.sambanova.ai/v1", model: "Meta-Llama-3.3-70B-Instruct" },
+  [HostedService.Together]: {
+    baseURL: "https://api.together.xyz/v1",
+    model: "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  },
+  [HostedService.XAI]: { baseURL: "https://api.x.ai/v1", model: "grok-3-mini" },
 };
 
 const LOCAL_BASE_URLS: Record<LocalService, string> = {
-  [LocalService.Ollama]: "http://localhost:11434/v1",
-  [LocalService.LMStudio]: "http://localhost:1234/v1",
-  [LocalService.LlamaCpp]: "http://localhost:8080/v1",
-  [LocalService.VLLM]: "http://localhost:8000/v1",
-  [LocalService.LocalAI]: "http://localhost:8080/v1",
   [LocalService.DockerModelRunner]: "http://localhost:12434/engines/v1",
+  [LocalService.LlamaCpp]: "http://localhost:8080/v1",
+  [LocalService.LMStudio]: "http://localhost:1234/v1",
+  [LocalService.LocalAI]: "http://localhost:8080/v1",
+  [LocalService.Ollama]: "http://localhost:11434/v1",
+  [LocalService.VLLM]: "http://localhost:8000/v1",
 };
 
 type HostedProvider<S extends HostedService> = S extends HostedService.Anthropic
@@ -96,22 +96,22 @@ const openAICompatible = (service: OpenAIHostedService) => (apiKey: string, mode
 const HOSTED_FACTORIES: { [S in HostedService]: (apiKey: string, model?: string) => HostedProvider<S> } = {
   [HostedService.Anthropic]: (apiKey, model) =>
     new AnthropicProvider({ apiKey, model: model ?? HOSTED_PRESETS[HostedService.Anthropic].model }),
+  [HostedService.Cerebras]: openAICompatible(HostedService.Cerebras),
+  [HostedService.DeepInfra]: openAICompatible(HostedService.DeepInfra),
+  [HostedService.DeepSeek]: openAICompatible(HostedService.DeepSeek),
+  [HostedService.Fireworks]: openAICompatible(HostedService.Fireworks),
   [HostedService.Gemini]: (apiKey, model) =>
     new GeminiProvider({ apiKey, model: model ?? HOSTED_PRESETS[HostedService.Gemini].model }),
-  [HostedService.OpenAI]: openAICompatible(HostedService.OpenAI),
-  [HostedService.Mistral]: openAICompatible(HostedService.Mistral),
   [HostedService.Groq]: openAICompatible(HostedService.Groq),
-  [HostedService.DeepSeek]: openAICompatible(HostedService.DeepSeek),
-  [HostedService.OpenRouter]: openAICompatible(HostedService.OpenRouter),
-  [HostedService.XAI]: openAICompatible(HostedService.XAI),
-  [HostedService.Cerebras]: openAICompatible(HostedService.Cerebras),
-  [HostedService.Perplexity]: openAICompatible(HostedService.Perplexity),
-  [HostedService.Together]: openAICompatible(HostedService.Together),
-  [HostedService.Fireworks]: openAICompatible(HostedService.Fireworks),
   [HostedService.HuggingFace]: openAICompatible(HostedService.HuggingFace),
-  [HostedService.DeepInfra]: openAICompatible(HostedService.DeepInfra),
-  [HostedService.SambaNova]: openAICompatible(HostedService.SambaNova),
+  [HostedService.Mistral]: openAICompatible(HostedService.Mistral),
   [HostedService.Moonshot]: openAICompatible(HostedService.Moonshot),
+  [HostedService.OpenAI]: openAICompatible(HostedService.OpenAI),
+  [HostedService.OpenRouter]: openAICompatible(HostedService.OpenRouter),
+  [HostedService.Perplexity]: openAICompatible(HostedService.Perplexity),
+  [HostedService.SambaNova]: openAICompatible(HostedService.SambaNova),
+  [HostedService.Together]: openAICompatible(HostedService.Together),
+  [HostedService.XAI]: openAICompatible(HostedService.XAI),
 };
 
 /**
@@ -124,19 +124,6 @@ export function hosted<S extends HostedService>(
   model?: string,
 ): HostedProvider<S> | undefined {
   return isSet(apiKey) ? HOSTED_FACTORIES[service](apiKey, model) : undefined;
-}
-
-/**
- * Creates a provider for a local runtime. It is enabled by `model`, the model you have loaded, since local servers need
- * no key. `baseURL` overrides the server address.
- */
-export function local(
-  service: LocalService,
-  model: string | undefined,
-  baseURL?: string,
-): OpenAICompatibleProvider | undefined {
-  if (!isSet(model)) return undefined;
-  return new OpenAICompatibleProvider({ baseURL: baseURL ?? LOCAL_BASE_URLS[service], model, service });
 }
 
 /**
@@ -154,6 +141,19 @@ export function hostedFromEnv<S extends HostedService>(
 }
 
 /**
+ * Creates a provider for a local runtime. It is enabled by `model`, the model you have loaded, since local servers need
+ * no key. `baseURL` overrides the server address.
+ */
+export function local(
+  service: LocalService,
+  model: string | undefined,
+  baseURL?: string,
+): OpenAICompatibleProvider | undefined {
+  if (!isSet(model)) return undefined;
+  return new OpenAICompatibleProvider({ baseURL: baseURL ?? LOCAL_BASE_URLS[service], model, service });
+}
+
+/**
  * Like {@link local}, but takes the values as an object so callers can pass only the variables they read. Returns
  * `undefined` when `model` is unset or empty.
  *
@@ -162,7 +162,7 @@ export function hostedFromEnv<S extends HostedService>(
  */
 export function localFromEnv(
   service: LocalService,
-  vars: { model?: string; baseURL?: string },
+  vars: { baseURL?: string; model?: string },
 ): OpenAICompatibleProvider | undefined {
   return local(service, vars.model, vars.baseURL);
 }

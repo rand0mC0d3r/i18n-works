@@ -4,18 +4,18 @@ import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest } from "../../src/types.js";
 
-const request = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
-const input = (messages: TranslationRequest[]) => ({ sourceLocale: "en", targetLocale: "de", messages });
+const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
+const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
 type ChatBody = {
+  messages: { content: string; role: string }[];
   model: string;
-  temperature: number;
   response_format: unknown;
-  messages: { role: string; content: string }[];
+  temperature: number;
 };
 
 const chatResponse = (content: string, status = 200) =>
-  new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content }, finish_reason: "stop" }] }), {
+  new Response(JSON.stringify({ choices: [{ finish_reason: "stop", message: { content, role: "assistant" } }] }), {
     status,
   });
 
@@ -47,12 +47,12 @@ describe("OpenAICompatibleProvider", () => {
     expect(body.messages[0].role).toBe("system");
     expect(body.messages[0].content).toContain("from en to de");
     expect(body.messages[1].role).toBe("user");
-    expect(JSON.parse(body.messages[1].content)).toEqual([{ id: "a", text: "Save", context: "" }]);
+    expect(JSON.parse(body.messages[1].content)).toEqual([{ context: "", id: "a", text: "Save" }]);
   });
 
   it("sends no Authorization header when no apiKey is set (for example Ollama)", async () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
-    await new OpenAICompatibleProvider({ model: "llama-test", baseURL: "http://localhost:11434/v1" }).translate(
+    await new OpenAICompatibleProvider({ baseURL: "http://localhost:11434/v1", model: "llama-test" }).translate(
       input([request("a")]),
     );
 
@@ -69,12 +69,12 @@ describe("OpenAICompatibleProvider", () => {
         }),
       ),
     );
-    await provider().translate(input([{ id: "a", source: "{count} items", context: "Items", autoPlural: true }]));
+    await provider().translate(input([{ autoPlural: true, context: "Items", id: "a", source: "{count} items" }]));
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string) as ChatBody;
     expect(body.messages[0].content).toContain("autoPlural");
     expect(JSON.parse(body.messages[1].content)).toEqual([
-      { id: "a", text: "{count} items", context: "Items", autoPlural: true },
+      { autoPlural: true, context: "Items", id: "a", text: "{count} items" },
     ]);
   });
 
@@ -88,7 +88,7 @@ describe("OpenAICompatibleProvider", () => {
     );
     await provider().translate(
       input([
-        { id: "a", source: "{count} seconds ago", context: "App", autoPlural: true, hint: "Use Now when count is 0" },
+        { autoPlural: true, context: "App", hint: "Use Now when count is 0", id: "a", source: "{count} seconds ago" },
       ]),
     );
 
@@ -96,11 +96,11 @@ describe("OpenAICompatibleProvider", () => {
     const body = JSON.parse(init.body as string) as ChatBody;
     expect(JSON.parse(body.messages[1].content)).toEqual([
       {
+        autoPlural: true,
+        context: "App",
+        hint: "Use Now when count is 0",
         id: "a",
         text: "{count} seconds ago",
-        context: "App",
-        autoPlural: true,
-        hint: "Use Now when count is 0",
       },
     ]);
   });
@@ -111,9 +111,9 @@ describe("OpenAICompatibleProvider", () => {
       new Response(
         JSON.stringify({
           choices: [
-            { message: { role: "assistant", content: JSON.stringify({ a: "Speichern" }) }, finish_reason: "stop" },
+            { finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } },
           ],
-          usage: { prompt_tokens: 80, completion_tokens: 20 },
+          usage: { completion_tokens: 20, prompt_tokens: 80 },
         }),
         { status: 200 },
       ),
@@ -121,11 +121,11 @@ describe("OpenAICompatibleProvider", () => {
     await provider({ baseURL: "https://api.openai.com/v1" }).translate({ ...input([request("a")]), onUsage });
 
     expect(onUsage).toHaveBeenCalledWith({
-      provider: "openai",
-      model: "gpt-test",
       ids: ["a"],
       inputTokens: 80,
+      model: "gpt-test",
       outputTokens: 20,
+      provider: "openai",
     });
   });
 
@@ -134,7 +134,7 @@ describe("OpenAICompatibleProvider", () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
     await provider({ baseURL: "http://localhost:11434/v1" }).translate({ ...input([request("a")]), onUsage });
 
-    expect(onUsage.mock.calls[0][0]).toMatchObject({ provider: "openai-compatible", model: "gpt-test" });
+    expect(onUsage.mock.calls[0][0]).toMatchObject({ model: "gpt-test", provider: "openai-compatible" });
   });
 
   it("treats a null usage block as unreported token counts", async () => {
@@ -143,7 +143,7 @@ describe("OpenAICompatibleProvider", () => {
       new Response(
         JSON.stringify({
           choices: [
-            { message: { role: "assistant", content: JSON.stringify({ a: "Speichern" }) }, finish_reason: "stop" },
+            { finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } },
           ],
           usage: null,
         }),
@@ -165,11 +165,11 @@ describe("OpenAICompatibleProvider", () => {
 
   it("sends a non-plural tauto() hint without the autoPlural flag", async () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Hallo {name}" })));
-    await provider().translate(input([{ id: "a", source: "Hello {name}", context: "App", hint: "Be very formal" }]));
+    await provider().translate(input([{ context: "App", hint: "Be very formal", id: "a", source: "Hello {name}" }]));
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const body = JSON.parse(init.body as string) as ChatBody;
     expect(JSON.parse(body.messages[1].content)).toEqual([
-      { id: "a", text: "Hello {name}", context: "App", hint: "Be very formal" },
+      { context: "App", hint: "Be very formal", id: "a", text: "Hello {name}" },
     ]);
   });
 
@@ -197,8 +197,8 @@ describe("OpenAICompatibleProvider", () => {
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
-          choices: [{ message: { role: "assistant", content: "Sure! Here you go." }, finish_reason: "stop" }],
-          usage: { prompt_tokens: 80, completion_tokens: 20 },
+          choices: [{ finish_reason: "stop", message: { content: "Sure! Here you go.", role: "assistant" } }],
+          usage: { completion_tokens: 20, prompt_tokens: 80 },
         }),
         { status: 200 },
       ),
@@ -208,11 +208,11 @@ describe("OpenAICompatibleProvider", () => {
       "invalid JSON",
     );
     expect(onUsage).toHaveBeenCalledWith({
-      provider: "openai",
-      model: "gpt-test",
       ids: ["a"],
       inputTokens: 80,
+      model: "gpt-test",
       outputTokens: 20,
+      provider: "openai",
     });
   });
 

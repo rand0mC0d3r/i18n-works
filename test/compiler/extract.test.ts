@@ -31,11 +31,11 @@ describe("t() calls", () => {
     const code = `${RUNTIME}export const A = () => t("  Save   changes ");`;
     const [message] = extract(code);
     expect(message).toMatchObject({
-      source: "Save changes",
-      file: "App.tsx",
-      start: code.indexOf('t("'),
       end: code.indexOf('")') + 2,
+      file: "App.tsx",
       fingerprint: createFingerprint({ source: "Save changes" }),
+      source: "Save changes",
+      start: code.indexOf('t("'),
     });
   });
 
@@ -89,9 +89,9 @@ describe("t() calls", () => {
   it("extracts tauto() calls whose second string argument is the hint, with no values", () => {
     const code = `import { tauto } from "virtual:i18n-works";\nexport const A = () => tauto("Hello", "Be very formal");`;
     const [message] = extract(code);
-    expect(message).toMatchObject({ source: "Hello", hint: "Be very formal", autoPlural: undefined });
+    expect(message).toMatchObject({ autoPlural: undefined, hint: "Be very formal", source: "Hello" });
     expect(message.valuesStart).toBeUndefined();
-    expect(message.fingerprint).toBe(createFingerprint({ source: "Hello", hint: "Be very formal" }));
+    expect(message.fingerprint).toBe(createFingerprint({ hint: "Be very formal", source: "Hello" }));
   });
 
   it("skips a tauto() call that passes a string hint and a third argument", () => {

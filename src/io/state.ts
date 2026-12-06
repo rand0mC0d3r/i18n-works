@@ -19,29 +19,9 @@ interface Cached<T> {
   written: boolean;
 }
 
-/** Changes whenever the file is replaced or edited; undefined when the file does not exist. */
-async function stampOf(file: string): Promise<string | undefined> {
-  try {
-    const info = await stat(file);
-    return `${info.mtimeMs}:${info.size}`;
-  } catch {
-    return undefined;
-  }
-}
-
 /** Keeps parsed files by path, reusing an entry while its on-disk stamp is unchanged. */
 class StampCache<T> {
   private readonly entries = new Map<string, Cached<T>>();
-
-  /** Returns the cached value while the file's stamp is unchanged; otherwise loads the file again. */
-  async read(file: string, load: () => Promise<T>): Promise<T> {
-    const stamp = await stampOf(file);
-    const cached = this.entries.get(file);
-    if (stamp !== undefined && cached?.stamp === stamp) return cached.value;
-    const value = await load();
-    if (stamp !== undefined) this.entries.set(file, { stamp, value, written: false });
-    return value;
-  }
 
   /**
    * True when this process last saved an equal value and the file has not changed since, so saving again would change
@@ -53,11 +33,59 @@ class StampCache<T> {
     return (await stampOf(file)) === cached.stamp;
   }
 
+  /** Returns the cached value while the file's stamp is unchanged; otherwise loads the file again. */
+  async read(file: string, load: () => Promise<T>): Promise<T> {
+    const stamp = await stampOf(file);
+    const cached = this.entries.get(file);
+    if (stamp !== undefined && cached?.stamp === stamp) return cached.value;
+    const value = await load();
+    if (stamp !== undefined) this.entries.set(file, { stamp, value, written: false });
+    return value;
+  }
+
   /** Saves the file, then caches the value under the stamp the save produced. */
   async write(file: string, value: T, save: () => Promise<void>): Promise<void> {
     await save();
     const stamp = await stampOf(file);
     if (stamp !== undefined) this.entries.set(file, { stamp, value, written: true });
+  }
+}
+
+/**
+ * Everything the plugin remembers between syncs: the source index, the compiled catalogues and the caches for files
+ * read from disk. Files are cached by their stamp, so a locale or registry file edited outside the plugin is read again
+ * on the next sync.
+ */
+export class IndexState {
+  catalogFiles: Record<string, string> = {};
+  catalogs = new Map<string, Catalog>();
+  extractions = new Map<string, ExtractionCacheEntry>();
+  fileMessages = new Map<string, ResolvedMessage[]>();
+  legacySidecarsRemoved = false;
+  readonly warnedFiles = new Set<string>();
+  private readonly locales = new StampCache<LocaleFile>();
+  private readonly registries = new StampCache<Registry>();
+
+  /** Hash of an indexed file. Derived from `extractions`, so the two cannot diverge. */
+  hashOf(file: string): string | undefined {
+    return this.extractions.get(file)?.hash;
+  }
+
+  readLocale(file: string, warn: (message: string) => void): Promise<LocaleFile> {
+    return this.locales.read(file, () => readLocaleFile(file, warn));
+  }
+
+  readRegistry(file: string, warn: (message: string) => void): Promise<Registry> {
+    return this.registries.read(file, () => loadRegistry(file, warn));
+  }
+
+  async writeLocale(file: string, content: LocaleFile): Promise<void> {
+    if (await this.locales.holds(file, content, sameLocale)) return;
+    return this.locales.write(file, content, () => writeLocaleFile(file, content));
+  }
+
+  writeRegistry(file: string, registry: Registry): Promise<void> {
+    return this.registries.write(file, registry, () => saveRegistry(file, registry));
   }
 }
 
@@ -72,40 +100,12 @@ function sameLocale(a: LocaleFile, b: LocaleFile): boolean {
   return sameCatalog(a.messages, b.messages) && sameCatalog(a.sources, b.sources);
 }
 
-/**
- * Everything the plugin remembers between syncs: the source index, the compiled catalogues and the caches for files
- * read from disk. Files are cached by their stamp, so a locale or registry file edited outside the plugin is read again
- * on the next sync.
- */
-export class IndexState {
-  extractions = new Map<string, ExtractionCacheEntry>();
-  fileMessages = new Map<string, ResolvedMessage[]>();
-  catalogs = new Map<string, Catalog>();
-  catalogFiles: Record<string, string> = {};
-  readonly warnedFiles = new Set<string>();
-  legacySidecarsRemoved = false;
-  private readonly locales = new StampCache<LocaleFile>();
-  private readonly registries = new StampCache<Registry>();
-
-  /** Hash of an indexed file. Derived from `extractions`, so the two cannot diverge. */
-  hashOf(file: string): string | undefined {
-    return this.extractions.get(file)?.hash;
-  }
-
-  readLocale(file: string, warn: (message: string) => void): Promise<LocaleFile> {
-    return this.locales.read(file, () => readLocaleFile(file, warn));
-  }
-
-  async writeLocale(file: string, content: LocaleFile): Promise<void> {
-    if (await this.locales.holds(file, content, sameLocale)) return;
-    return this.locales.write(file, content, () => writeLocaleFile(file, content));
-  }
-
-  readRegistry(file: string, warn: (message: string) => void): Promise<Registry> {
-    return this.registries.read(file, () => loadRegistry(file, warn));
-  }
-
-  writeRegistry(file: string, registry: Registry): Promise<void> {
-    return this.registries.write(file, registry, () => saveRegistry(file, registry));
+/** Changes whenever the file is replaced or edited; undefined when the file does not exist. */
+async function stampOf(file: string): Promise<string | undefined> {
+  try {
+    const info = await stat(file);
+    return `${info.mtimeMs}:${info.size}`;
+  } catch {
+    return undefined;
   }
 }

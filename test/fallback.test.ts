@@ -3,7 +3,7 @@ import { describe, expect, it, type Mock, vi } from "vitest";
 import { FallbackProvider } from "../src/ai/fallback.js";
 import { resolveProvider } from "../src/ai/resolve.js";
 import { PartialTranslationError } from "../src/errors.js";
-import type { Catalog, TranslationProvider, TranslationRequest } from "../src/types.js";
+import type { Catalog, NamedProviders, TranslationProvider, TranslationRequest } from "../src/types.js";
 
 /** Narrows an optional provider for tests, failing loudly if resolution returned nothing. */
 function must<T>(value: T | undefined): T {
@@ -12,11 +12,11 @@ function must<T>(value: T | undefined): T {
 }
 
 const messages: TranslationRequest[] = [
-  { id: "a", source: "Save", context: "" },
-  { id: "b", source: "Open", context: "" },
-  { id: "c", source: "Close", context: "" },
+  { context: "", id: "a", source: "Save" },
+  { context: "", id: "b", source: "Open" },
+  { context: "", id: "c", source: "Close" },
 ];
-const input = { sourceLocale: "en", targetLocale: "de", messages };
+const input = { messages, sourceLocale: "en", targetLocale: "de" };
 
 type Translate = TranslationProvider["translate"];
 
@@ -26,12 +26,12 @@ function fake(result: () => Promise<Catalog>): { translate: Mock<Translate> } {
 
 describe("FallbackProvider", () => {
   it("sends message IDs that match Object.prototype names to the fallback", async () => {
-    const requests: TranslationRequest[] = [{ id: "constructor", source: "Build", context: "" }];
+    const requests: TranslationRequest[] = [{ context: "", id: "constructor", source: "Build" }];
     const primary = fake(() => Promise.resolve({}));
     const secondary = fake(() => Promise.resolve({ constructor: "Bauen" }));
-    const provider = resolveProvider({ primary: "anthropic", anthropic: primary, openai: secondary });
+    const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" });
 
-    const result = await must(provider).translate({ sourceLocale: "en", targetLocale: "de", messages: requests });
+    const result = await must(provider).translate({ messages: requests, sourceLocale: "en", targetLocale: "de" });
 
     expect(secondary.translate).toHaveBeenCalledTimes(1);
     expect(result).toEqual({ constructor: "Bauen" });
@@ -40,7 +40,7 @@ describe("FallbackProvider", () => {
   it("uses the primary and never calls the fallback when it succeeds", async () => {
     const primary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
     const secondary = fake(() => Promise.resolve({}));
-    const provider = resolveProvider({ primary: "anthropic", anthropic: primary, openai: secondary });
+    const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" });
 
     expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
     expect(secondary.translate).not.toHaveBeenCalled();
@@ -50,7 +50,7 @@ describe("FallbackProvider", () => {
     const onFallback = vi.fn();
     const primary = fake(() => Promise.reject(new Error("401 unauthorized")));
     const secondary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
-    const provider = resolveProvider({ primary: "anthropic", anthropic: primary, openai: secondary }, onFallback);
+    const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" }, onFallback);
 
     expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
     expect(secondary.translate.mock.calls[0][0].messages).toEqual(messages);
@@ -63,7 +63,7 @@ describe("FallbackProvider", () => {
     // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the test needs a non-Error reason
     const primary = fake(() => Promise.reject("quota exhausted"));
     const secondary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
-    const provider = resolveProvider({ primary: "anthropic", anthropic: primary, openai: secondary }, onFallback);
+    const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" }, onFallback);
 
     await must(provider).translate(input);
     expect(onFallback).toHaveBeenCalledWith(expect.stringContaining("anthropic failed (quota exhausted)"));
@@ -72,7 +72,7 @@ describe("FallbackProvider", () => {
   it("sends only the missing messages after a partial result", async () => {
     const primary = fake(() => Promise.reject(new PartialTranslationError("1 failed", { a: "A" }, 2)));
     const secondary = fake(() => Promise.resolve({ b: "B", c: "C" }));
-    const provider = resolveProvider({ primary: "anthropic", anthropic: primary, openai: secondary });
+    const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" });
 
     expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
     expect(secondary.translate.mock.calls[0][0].messages.map((m) => m.id)).toEqual(["b", "c"]);
@@ -81,7 +81,11 @@ describe("FallbackProvider", () => {
   it("uses the declared order when no primary is set", async () => {
     const first = fake(() => Promise.reject(new Error("down")));
     const second = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
-    const provider = resolveProvider({ openai: first, anthropic: second });
+    // Assigned in order: an object literal would be sorted by key, and this test checks the declared order.
+    const config: NamedProviders = {};
+    config.openai = first;
+    config.anthropic = second;
+    const provider = resolveProvider(config);
 
     expect(await must(provider).translate(input)).toEqual({ a: "A", b: "B", c: "C" });
     expect(first.translate).toHaveBeenCalledOnce();

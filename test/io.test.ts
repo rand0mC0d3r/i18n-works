@@ -21,7 +21,7 @@ describe("io and catalog helpers", () => {
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { force: true, recursive: true });
   });
 
   describe("readJsonFile", () => {

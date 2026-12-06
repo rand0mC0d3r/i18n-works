@@ -9,7 +9,7 @@ import { DEFAULT_CATALOG_DIRECTORY, parseCliArgs } from "./common.js";
 import { prune } from "./prune.js";
 import { stats } from "./stats.js";
 
-const HELP_COMMANDS = new Set(["help", "--help", "-h"]);
+const HELP_COMMANDS = new Set(["--help", "-h", "help"]);
 
 /** The command that runs when none is given, or when the arguments start with an option. */
 const DEFAULT_COMMAND = "browse";
@@ -34,13 +34,84 @@ browse:
   --json                    With --list, print the registry statistics as JSON, including the missing, outdated and
                             orphaned IDs of each locale`;
 
+/**
+ * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
+ * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
+ */
+export async function runCli(argv: string[]): Promise<number> {
+  const [first = "", ...rest] = argv;
+  const implicit = first === "" || first.startsWith("-");
+  const command = implicit ? DEFAULT_COMMAND : first;
+  const args = implicit ? argv : rest;
+  if (HELP_COMMANDS.has(command) || args.some((arg) => arg === "--help" || arg === "-h")) {
+    console.log(USAGE);
+    return 0;
+  }
+  try {
+    switch (command) {
+      case "browse":
+        await runBrowse(args);
+        return 0;
+      case "prune":
+        await runPrune(args);
+        return 0;
+      default:
+        console.error(pluginMessage(`unknown command "${command}"`));
+        console.error(USAGE);
+        return 1;
+    }
+  } catch (error) {
+    console.error(pluginMessage((error as Error).message));
+    return 1;
+  }
+}
+
+async function runBrowse(args: string[]): Promise<void> {
+  const options = parseCliArgs<{
+    directory: string;
+    json: boolean;
+    list: boolean;
+    root: string;
+    sourceLocale: string;
+  }>(args, {
+    directory: DEFAULT_CATALOG_DIRECTORY,
+    json: false,
+    list: false,
+    root: process.cwd(),
+    sourceLocale: "en",
+  });
+  if (options.list) {
+    const [{ languages, localesDir }, { registryFile, report }] = await Promise.all([
+      listLanguages(options),
+      stats(options),
+    ]);
+    if (options.json) {
+      console.log(
+        report
+          ? JSON.stringify(report, null, 2)
+          : pluginMessage(`no registry found at ${registryFile}; nothing to report.`),
+      );
+      return;
+    }
+    if (languages.length === 0) {
+      console.log(pluginMessage(`no locale files found in ${localesDir}; nothing to browse.`));
+      return;
+    }
+    const paint = createPaint(colorEnabled(process.stdout.isTTY, process.env));
+    console.log(formatLanguageList(languages, options.sourceLocale, report, paint).join("\n"));
+    return;
+  }
+  const result = await browse(options);
+  if (!result.opened) console.log(pluginMessage(`no locale files found in ${result.localesDir}; nothing to browse.`));
+}
+
 /** Parses `prune` options, runs the prune and prints what it removed. */
 async function runPrune(args: string[]): Promise<void> {
-  const options = parseCliArgs<{ root: string; directory: string; retentionMinutes: number; debug: boolean }>(args, {
-    root: process.cwd(),
+  const options = parseCliArgs<{ debug: boolean; directory: string; retentionMinutes: number; root: string }>(args, {
+    debug: false,
     directory: DEFAULT_CATALOG_DIRECTORY,
     retentionMinutes: DEFAULT_ORPHAN_RETENTION_MINUTES,
-    debug: false,
+    root: process.cwd(),
   });
   if (!(options.retentionMinutes >= 0)) throw new Error("--retention-minutes must be a number of minutes, 0 or more");
   const result = await prune(options);
@@ -67,75 +138,4 @@ async function runPrune(args: string[]): Promise<void> {
     console.log(
       pluginMessage(`removed ${result.removedLocaleFiles.length} locale files for locales not in ${CONFIG_FILE_NAME}.`),
     );
-}
-
-async function runBrowse(args: string[]): Promise<void> {
-  const options = parseCliArgs<{
-    root: string;
-    directory: string;
-    sourceLocale: string;
-    list: boolean;
-    json: boolean;
-  }>(args, {
-    root: process.cwd(),
-    directory: DEFAULT_CATALOG_DIRECTORY,
-    sourceLocale: "en",
-    list: false,
-    json: false,
-  });
-  if (options.list) {
-    const [{ localesDir, languages }, { report, registryFile }] = await Promise.all([
-      listLanguages(options),
-      stats(options),
-    ]);
-    if (options.json) {
-      console.log(
-        report
-          ? JSON.stringify(report, null, 2)
-          : pluginMessage(`no registry found at ${registryFile}; nothing to report.`),
-      );
-      return;
-    }
-    if (languages.length === 0) {
-      console.log(pluginMessage(`no locale files found in ${localesDir}; nothing to browse.`));
-      return;
-    }
-    const paint = createPaint(colorEnabled(process.stdout.isTTY, process.env));
-    console.log(formatLanguageList(languages, options.sourceLocale, report, paint).join("\n"));
-    return;
-  }
-  const result = await browse(options);
-  if (!result.opened) console.log(pluginMessage(`no locale files found in ${result.localesDir}; nothing to browse.`));
-}
-
-/**
- * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
- * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
- */
-export async function runCli(argv: string[]): Promise<number> {
-  const [first = "", ...rest] = argv;
-  const implicit = first === "" || first.startsWith("-");
-  const command = implicit ? DEFAULT_COMMAND : first;
-  const args = implicit ? argv : rest;
-  if (HELP_COMMANDS.has(command) || args.some((arg) => arg === "--help" || arg === "-h")) {
-    console.log(USAGE);
-    return 0;
-  }
-  try {
-    switch (command) {
-      case "prune":
-        await runPrune(args);
-        return 0;
-      case "browse":
-        await runBrowse(args);
-        return 0;
-      default:
-        console.error(pluginMessage(`unknown command "${command}"`));
-        console.error(USAGE);
-        return 1;
-    }
-  } catch (error) {
-    console.error(pluginMessage((error as Error).message));
-    return 1;
-  }
 }

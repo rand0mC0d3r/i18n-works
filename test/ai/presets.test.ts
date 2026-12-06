@@ -6,8 +6,8 @@ import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "../../src/ai/presets.js";
 import type { TranslationRequest } from "../../src/types.js";
 
-const request: TranslationRequest = { id: "a", source: "Save", context: "" };
-const input = { sourceLocale: "en", targetLocale: "de", messages: [request] };
+const request: TranslationRequest = { context: "", id: "a", source: "Save" };
+const input = { messages: [request], sourceLocale: "en", targetLocale: "de" };
 
 /** Narrows an optional provider for tests, failing loudly if the factory returned nothing. */
 function must<T>(value: T | undefined): T {
@@ -17,7 +17,7 @@ function must<T>(value: T | undefined): T {
 const chatResponse = () =>
   new Response(
     JSON.stringify({
-      choices: [{ message: { role: "assistant", content: JSON.stringify({ a: "Speichern" }) }, finish_reason: "stop" }],
+      choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } }],
     }),
   );
 
@@ -96,7 +96,7 @@ describe("provider presets", () => {
     expect(localFromEnv(LocalService.Ollama, { baseURL: "http://gpu-box:11434/v1" })).toBeUndefined();
 
     await must(
-      localFromEnv(LocalService.Ollama, { model: "qwen2.5:7b", baseURL: "http://gpu-box:11434/v1" }),
+      localFromEnv(LocalService.Ollama, { baseURL: "http://gpu-box:11434/v1", model: "qwen2.5:7b" }),
     ).translate(input);
     expect((fetchMock.mock.calls[0] as [string])[0]).toBe("http://gpu-box:11434/v1/chat/completions");
   });

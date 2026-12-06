@@ -19,7 +19,7 @@ addDefaultToDescription = true
 commentLineStrategy = "singleLine"
 
 [lint]
-plugins = ["unused-imports", "import"]
+plugins = ["unused-imports", "import", "perfectionist"]
 typeAware = true
 ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "examples/**"]
 
@@ -112,8 +112,44 @@ ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "example
 "unicorn/prefer-set-has" = "error"
 "unicorn/prefer-string-starts-ends-with" = "error"
 
+"perfectionist/sort-array-includes" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-classes" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-decorators" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-enums" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-export-attributes" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-exports" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-heritage-clauses" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-import-attributes" = ["error", { type = "natural", order = "asc" }]
+# The formatter already sorts imports (sortImports above), and this rule would fight it.
+"perfectionist/sort-imports" = "off"
+"perfectionist/sort-interfaces" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-intersection-types" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-jsx-props" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-maps" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-modules" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-named-exports" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-named-imports" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-object-types" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-objects" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-sets" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-switch-case" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-union-types" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-variable-declarations" = ["error", { type = "natural", order = "asc" }]
+
 "@typescript-eslint/no-confusing-void-expression" = "off"
 "require-atomic-updates" = "off"
 "unicorn/no-array-for-each" = "off"
 "no-await-in-loop" = "off"
 "@typescript-eslint/promise-function-async" = "off"
+
+# These files keep their written order on purpose: key order is saved to disk (registry.json), sent to the LLM (prompt.ts)
+# or printed by --json (stats.ts), and validator.ts reports issues in shape order.
+[[lint.overrides]]
+files = ["src/validator.ts", "src/core/stats.ts", "src/io/store.ts", "src/identity/registry.ts", "src/ai/prompt.ts"]
+
+[lint.overrides.rules]
+"perfectionist/sort-interfaces" = "off"
+"perfectionist/sort-modules" = "off"
+"perfectionist/sort-object-types" = "off"
+"perfectionist/sort-objects" = "off"
+"perfectionist/sort-union-types" = "off"

@@ -3,7 +3,7 @@
  * status. Falls back to `fallback`, then to "Unknown".
  */
 export function tpick(
-  variable: Record<string, string | number>,
+  variable: Record<string, number | string>,
   options: Record<string, string>,
   fallback = "other",
 ): string {

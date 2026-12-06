@@ -6,25 +6,25 @@ function analyzerPlugins() {
     ? [
         visualizer({
           filename: "bundle-stats.html",
-          template: "treemap",
           gzipSize: true,
           open: true,
+          template: "treemap",
         }),
       ]
     : [];
 }
 
 export default defineConfig({
-  entry: ["src/index.ts", "src/runtime/index.ts", "src/cli/index.ts", "src/cli/bin.ts"],
-  plugins: analyzerPlugins(),
-  format: "esm",
-  dts: true,
   clean: true,
-  fixedExtension: false,
-  unbundle: false,
-  minify: true,
-  treeshake: true,
-  target: "node26",
+  dts: true,
+  entry: ["src/index.ts", "src/runtime/index.ts", "src/cli/index.ts", "src/cli/bin.ts"],
   failOnWarn: true,
+  fixedExtension: false,
+  format: "esm",
+  minify: true,
+  plugins: analyzerPlugins(),
   suppressWarnings: [/TypeScript Go is experimental/],
+  target: "node26",
+  treeshake: true,
+  unbundle: false,
 });

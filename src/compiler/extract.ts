@@ -30,8 +30,8 @@ function checkIcu(source: string, filename: string): void {
  * unrelated `t()` from another library is left alone. Svelte and Astro files import in their script and call in their
  * markup, so the bindings of every region are merged.
  */
-function translateBindings(regions: SourceRegion[]): { t: Set<string>; tt: Set<string>; tauto: Set<string> } {
-  const names = { t: new Set<string>(), tt: new Set<string>(), tauto: new Set<string>() };
+function translateBindings(regions: SourceRegion[]): { t: Set<string>; tauto: Set<string>; tt: Set<string> } {
+  const names = { t: new Set<string>(), tauto: new Set<string>(), tt: new Set<string>() };
   for (const { root } of regions) {
     if (root.type !== "Program") continue;
     for (const statement of root.body) {
@@ -59,21 +59,6 @@ const isFunction = (node: Node, parent: Node | undefined): boolean => {
 };
 
 /**
- * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
- * step back. `fallback` names calls outside any function.
- */
-function componentName(ancestors: Node[], fallback: string): string {
-  let index = ancestors.length - 1;
-  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
-  if (index < 0) return fallback;
-  const fn = ancestors[index];
-  const parent = index > 0 ? ancestors[index - 1] : undefined;
-  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
-  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
-  return "<anonymous>";
-}
-
-/**
  * Finds `t("...")` calls in a module, where `t` is imported from the runtime module and the first argument is a string
  * literal containing letters. An optional second argument holds values for ICU placeholders, such as `t("{count}
  * files", { count })`; the source is then validated as ICU. `tt()` accepts an optional third string hint describing
@@ -94,7 +79,7 @@ export function extractMessages(code: string, filename: string, parsed?: ParsedS
   const translateNames = translateBindings(regions);
   const found: ExtractedMessage[] = [];
   for (const region of regions) {
-    const { root, offset } = region;
+    const { offset, root } = region;
     walk(root, (node, ancestors) => {
       if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return;
       const autoPlural = translateNames.tt.has(node.callee.name);
@@ -113,17 +98,32 @@ export function extractMessages(code: string, filename: string, parsed?: ParsedS
       if (values) checkIcu(source, filename);
       const hint = isStringLiteral(hintArgument) ? normalizeSource(hintArgument.value) : undefined;
       found.push({
-        source,
-        file: filename,
-        start: offset + node.start,
-        end: offset + node.end,
-        valuesStart: values === undefined ? undefined : offset + values.start,
         autoPlural: autoPlural || undefined,
-        hint: hint !== undefined && hint.length > 0 ? hint : undefined,
         component: componentName(ancestors, region.component ?? MODULE_SCOPE),
-        fingerprint: createFingerprint({ source, autoPlural, hint }),
+        end: offset + node.end,
+        file: filename,
+        fingerprint: createFingerprint({ autoPlural, hint, source }),
+        hint: hint !== undefined && hint.length > 0 ? hint : undefined,
+        source,
+        start: offset + node.start,
+        valuesStart: values === undefined ? undefined : offset + values.start,
       });
     });
   }
   return found.sort((a, b) => a.start - b.start);
+}
+
+/**
+ * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
+ * step back. `fallback` names calls outside any function.
+ */
+function componentName(ancestors: Node[], fallback: string): string {
+  let index = ancestors.length - 1;
+  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
+  if (index < 0) return fallback;
+  const fn = ancestors[index];
+  const parent = index > 0 ? ancestors[index - 1] : undefined;
+  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
+  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
+  return "<anonymous>";
 }

@@ -5,41 +5,41 @@ import { keepsArguments } from "../icu.js";
 import { type LocaleFile, pruneLocaleFile } from "../io/store.js";
 import type { Catalog, TranslationProvider, TranslationRequest, UsageReport } from "../types.js";
 
+/** Result of {@link translateLocale}: the updated locale file plus counts for reporting. */
+export interface LocaleTranslation {
+  /** Usage of each AI request that returned translations this run. Empty unless `costs` is enabled. */
+  calls: UsageReport[];
+  /** Messages whose batch failed at the provider this run. They are requested again on the next build. */
+  failed: number;
+  /** The provider's error message for the failed batches, if any. */
+  failure?: string | undefined;
+  /** The updated locale file, to be written to disk. */
+  file: LocaleFile;
+  /** Messages that needed a translation this run. */
+  requested: number;
+  /** Messages that had no usable translation after this run, so they show the source text. */
+  untranslated: number;
+}
+
 /** Inputs for {@link translateLocale}, which brings a single target locale up to date. */
 export interface LocaleTranslationInput {
-  /** Without a provider, missing messages are left untranslated and reported as such. */
-  provider?: TranslationProvider | undefined;
-  /** Language the source strings are written in. */
-  sourceLocale: string;
-  /** Target locale to translate into. */
-  locale: string;
-  /** Every message that is currently active. Anything else in `previous` is pruned. */
-  requests: TranslationRequest[];
-  /** The locale file as it currently exists on disk. Its translations are reused when still valid. */
-  previous: LocaleFile;
-  /** Logs every message sent to the provider and every translation received, with timestamps. */
-  debug?: boolean;
   /**
    * Logs each AI request that produced translations, with its model, tokens and estimated cost. Also returns each
    * request in `calls` so it can be recorded.
    */
   costs?: boolean;
-}
-
-/** Result of {@link translateLocale}: the updated locale file plus counts for reporting. */
-export interface LocaleTranslation {
-  /** The updated locale file, to be written to disk. */
-  file: LocaleFile;
-  /** Messages that had no usable translation after this run, so they show the source text. */
-  untranslated: number;
-  /** Messages that needed a translation this run. */
-  requested: number;
-  /** Messages whose batch failed at the provider this run. They are requested again on the next build. */
-  failed: number;
-  /** The provider's error message for the failed batches, if any. */
-  failure?: string | undefined;
-  /** Usage of each AI request that returned translations this run. Empty unless `costs` is enabled. */
-  calls: UsageReport[];
+  /** Logs every message sent to the provider and every translation received, with timestamps. */
+  debug?: boolean;
+  /** Target locale to translate into. */
+  locale: string;
+  /** The locale file as it currently exists on disk. Its translations are reused when still valid. */
+  previous: LocaleFile;
+  /** Without a provider, missing messages are left untranslated and reported as such. */
+  provider?: TranslationProvider | undefined;
+  /** Every message that is currently active. Anything else in `previous` is pruned. */
+  requests: TranslationRequest[];
+  /** Language the source strings are written in. */
+  sourceLocale: string;
 }
 
 /**
@@ -49,7 +49,7 @@ export interface LocaleTranslation {
  * the translations that did succeed.
  */
 export async function translateLocale(input: LocaleTranslationInput): Promise<LocaleTranslation> {
-  const { provider, sourceLocale, locale, requests, previous, debug, costs } = input;
+  const { costs, debug, locale, previous, provider, requests, sourceLocale } = input;
   const active = new Set(requests.map((x) => x.id));
   const { messages: previousMessages, sources: previousSources } = pruneLocaleFile(previous, active).file;
 
@@ -72,9 +72,9 @@ export async function translateLocale(input: LocaleTranslationInput): Promise<Lo
         : undefined;
     try {
       translated = await provider.translate({
+        messages: missing,
         sourceLocale,
         targetLocale: locale,
-        messages: missing,
         ...(onUsage === undefined ? {} : { onUsage }),
       });
     } catch (error) {
@@ -113,5 +113,5 @@ export async function translateLocale(input: LocaleTranslationInput): Promise<Lo
     sources[request.id] = request.source;
   }
   const untranslated = requests.filter((x) => !Object.hasOwn(messages, x.id)).length;
-  return { file: { messages, sources }, untranslated, requested: missing.length, failed, failure, calls };
+  return { calls, failed, failure, file: { messages, sources }, requested: missing.length, untranslated };
 }

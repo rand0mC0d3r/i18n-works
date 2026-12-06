@@ -22,7 +22,7 @@ describe("translate", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   function writeConfig(source: string): Promise<void> {
@@ -49,7 +49,7 @@ describe("translate", () => {
   });
 
   it("writes into the directory given as an option instead of the configured one", async () => {
-    await translate({ root, directory: "i18n-out" });
+    await translate({ directory: "i18n-out", root });
     expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBe(true);
     expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBe(false);
   });

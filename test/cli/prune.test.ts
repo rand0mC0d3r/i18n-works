@@ -13,14 +13,14 @@ const RECENT = new Date().toISOString();
 
 function entry(id: string, status: RegistryEntry["status"], lastSeen: string): RegistryEntry {
   return {
-    id,
-    source: `text ${id}`,
     component: "App",
-    location: "src/a.tsx:1",
-    status,
-    firstSeen: OLD,
-    lastSeen,
     fingerprint: id,
+    firstSeen: OLD,
+    id,
+    lastSeen,
+    location: "src/a.tsx:1",
+    source: `text ${id}`,
+    status,
   };
 }
 
@@ -39,7 +39,7 @@ describe("prune", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   it("reports no registry and creates nothing when none exists", async () => {
@@ -51,18 +51,18 @@ describe("prune", () => {
 
   it("removes orphans past retention, keeps active and recent orphans, and strips stale locale keys", async () => {
     const registry: Registry = {
-      version: 1,
       costs: {},
       entries: {
+        gone: entry("gone", "orphaned", OLD),
         keep: entry("keep", "active", RECENT),
         recent: entry("recent", "orphaned", RECENT),
-        gone: entry("gone", "orphaned", OLD),
       },
+      version: 1,
     };
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify(registry));
     await writeFile(
       path.join(outDir, "locales", "de.json"),
-      JSON.stringify({ messages: { keep: "A", recent: "B", gone: "C" }, sources: { gone: "C-src", keep: "A-src" } }),
+      JSON.stringify({ messages: { gone: "C", keep: "A", recent: "B" }, sources: { gone: "C-src", keep: "A-src" } }),
     );
     await writeFile(path.join(outDir, "locales", "notes.txt"), "ignored");
 
@@ -88,10 +88,10 @@ describe("prune", () => {
 
   it("plans the same removals as prune without writing any file", async () => {
     const registryBefore = JSON.stringify({
+      entries: { gone: entry("gone", "orphaned", OLD), keep: entry("keep", "active", RECENT) },
       version: 1,
-      entries: { keep: entry("keep", "active", RECENT), gone: entry("gone", "orphaned", OLD) },
     });
-    const localeBefore = JSON.stringify({ messages: { keep: "A", gone: "C" }, sources: {} });
+    const localeBefore = JSON.stringify({ messages: { gone: "C", keep: "A" }, sources: {} });
     await writeFile(path.join(outDir, "registry.json"), registryBefore);
     await writeFile(path.join(outDir, "locales", "de.json"), localeBefore);
     await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
@@ -101,8 +101,8 @@ describe("prune", () => {
     expect(plan.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
     expect(plan.registry?.entries).not.toHaveProperty("gone");
     expect(plan.unconfiguredFiles).toEqual([path.join(outDir, "locales", "ro.json")]);
-    expect(plan.catalogs.map(({ file, removed, pruned }) => ({ file, removed, messages: pruned.messages }))).toEqual([
-      { file: path.join(outDir, "locales", "de.json"), removed: ["gone"], messages: { keep: "A" } },
+    expect(plan.catalogs.map(({ file, pruned, removed }) => ({ file, messages: pruned.messages, removed }))).toEqual([
+      { file: path.join(outDir, "locales", "de.json"), messages: { keep: "A" }, removed: ["gone"] },
     ]);
     expect(await readFile(path.join(outDir, "registry.json"), "utf8")).toBe(registryBefore);
     expect(await readFile(path.join(outDir, "locales", "de.json"), "utf8")).toBe(localeBefore);
@@ -112,16 +112,16 @@ describe("prune", () => {
   it("plans nothing when there is no registry", async () => {
     const plan = await planPrune({ root });
     expect(plan).toEqual({
-      registryFile: path.join(outDir, "registry.json"),
+      catalogs: [],
       registry: undefined,
+      registryFile: path.join(outDir, "registry.json"),
       removedEntries: [],
       unconfiguredFiles: [],
-      catalogs: [],
     });
   });
 
   it("leaves the registry and locale files alone when nothing is past retention", async () => {
-    const registryBefore = JSON.stringify({ version: 1, entries: { keep: entry("keep", "active", OLD) } });
+    const registryBefore = JSON.stringify({ entries: { keep: entry("keep", "active", OLD) }, version: 1 });
     const localeBefore = JSON.stringify({ messages: { keep: "A" }, sources: {} });
     await writeFile(path.join(outDir, "registry.json"), registryBefore);
     await writeFile(path.join(outDir, "locales", "de.json"), localeBefore);
@@ -138,13 +138,13 @@ describe("prune", () => {
     const custom = path.join(root, "i18n");
     await mkdir(custom, { recursive: true });
     const registry: Registry = {
-      version: 1,
       costs: {},
       entries: { gone: entry("gone", "orphaned", new Date(Date.now() - 5 * 60_000).toISOString()) },
+      version: 1,
     };
     await writeFile(path.join(custom, "registry.json"), JSON.stringify(registry));
 
-    const result = await prune({ root, directory: "i18n", retentionMinutes: 1 });
+    const result = await prune({ directory: "i18n", retentionMinutes: 1, root });
 
     expect(result.registryFile).toBe(path.join(custom, "registry.json"));
     expect(result.removedEntries.map((removed) => removed.id)).toEqual(["gone"]);
@@ -157,7 +157,7 @@ describe("prune", () => {
       path.join(root, "vite-i18n.config.js"),
       `export default { locales: ["de"], sourceLocale: "en" };\n`,
     );
-    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: {} }));
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     for (const locale of ["en", "de", "ro"]) {
       await writeFile(path.join(outDir, "locales", `${locale}.json`), JSON.stringify({ messages: {}, sources: {} }));
     }
@@ -175,7 +175,7 @@ describe("prune", () => {
     const appOut = path.join(app, ".i18n-works");
     await mkdir(path.join(appOut, "locales"), { recursive: true });
     await writeFile(path.join(app, "vite-i18n.config.js"), `export default { locales: ["de"], sourceLocale: "en" };\n`);
-    await writeFile(path.join(appOut, "registry.json"), JSON.stringify({ version: 1, entries: {} }));
+    await writeFile(path.join(appOut, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     await writeFile(path.join(appOut, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
     await writeFile(path.join(appOut, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
 
@@ -187,7 +187,7 @@ describe("prune", () => {
 
   it("changes nothing and throws when vite-i18n.config.js is missing", async () => {
     await rm(path.join(root, "vite-i18n.config.js"));
-    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: {} }));
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
 
     await expect(prune({ root })).rejects.toThrow("vite-i18n.config.js was not found");
@@ -195,8 +195,8 @@ describe("prune", () => {
   });
 
   it.each([[-1], [Number.NaN]])("rejects retentionMinutes %s", async (retentionMinutes) => {
-    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: {} }));
-    await expect(prune({ root, retentionMinutes })).rejects.toThrow(
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
+    await expect(prune({ retentionMinutes, root })).rejects.toThrow(
       "retentionMinutes must be a number of minutes, 0 or more",
     );
   });

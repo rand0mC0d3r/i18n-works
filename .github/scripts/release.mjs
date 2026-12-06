@@ -17,7 +17,7 @@ const RECORD = "\x1e";
 const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/;
 const RELEASE_SUBJECT = /^chore\(release\): /;
 const CONVENTIONAL = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/i;
-const BUMP_RANK = { none: 0, patch: 1, minor: 2, major: 3 };
+const BUMP_RANK = { major: 3, minor: 2, none: 0, patch: 1 };
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
@@ -26,76 +26,11 @@ const fail = (message) => {
   process.exit(1);
 };
 
-function latestReleaseTag() {
-  try {
-    return git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*.[0-9]*.[0-9]*", "HEAD");
-  } catch {
-    return null;
-  }
-}
-
-function commitsBetween(range) {
-  const output = git("log", `--format=%H${FIELD}%s${FIELD}%b${RECORD}`, range);
-  return output
-    .split(RECORD)
-    .map((record) => record.trim())
-    .filter(Boolean)
-    .map((record) => {
-      const [sha, subject, body = ""] = record.split(FIELD);
-      return { sha, subject, body };
-    });
-}
-
-function parseCommit({ sha, subject, body }) {
-  const match = CONVENTIONAL.exec(subject);
-  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/m.test(body);
-  return {
-    sha,
-    type: match ? match.groups.type.toLowerCase() : "other",
-    description: match ? match.groups.description : subject,
-    breaking,
-  };
-}
-
 function bumpFor(commit) {
   if (commit.breaking) return "major";
   if (commit.type === "feat") return "patch";
   if (commit.type === "fix" || commit.type === "perf") return "patch";
   return "none";
-}
-
-function nextVersion(tag, bump) {
-  const match = TAG_PATTERN.exec(tag);
-  if (!match) fail(`Latest release tag "${tag}" is not a plain semver tag (vMAJOR.MINOR.PATCH).`);
-  const [major, minor, patch] = match.slice(1).map(Number);
-  if (bump === "major") return `${major + 1}.0.0`;
-  if (bump === "minor") return `${major}.${minor + 1}.0`;
-  if (bump === "patch") return `${major}.${minor}.${patch + 1}`;
-  return `${major}.${minor}.${patch}`;
-}
-
-function nextVersionCommand() {
-  const previousTag = latestReleaseTag();
-  if (!previousTag) {
-    fail("No vMAJOR.MINOR.PATCH tag found. Create a baseline tag (e.g. `git tag v0.6.0 <commit>`) and push it.");
-  }
-
-  const bump = commitsBetween(`${previousTag}..HEAD`)
-    .map(parseCommit)
-    .map(bumpFor)
-    .reduce((highest, current) => (BUMP_RANK[current] > BUMP_RANK[highest] ? current : highest), "none");
-
-  const version = bump === "none" ? "" : nextVersion(previousTag, bump);
-  console.log(`previous_tag=${previousTag}`);
-  console.log(`bump=${bump}`);
-  console.log(`version=${version}`);
-  console.log(`tag=${version ? `v${version}` : ""}`);
-}
-
-function commitLink(sha) {
-  const repository = process.env.GITHUB_REPOSITORY;
-  const short = sha.slice(0, 7);
-  return repository ? `[${short}](https://github.com/${repository}/commit/${sha})` : short;
 }
 
 function changelogCommand(from, to) {
@@ -104,11 +39,11 @@ function changelogCommand(from, to) {
     .map(parseCommit);
 
   const sections = [
-    { title: "⚠ BREAKING CHANGES", include: (c) => c.breaking },
-    { title: "Features", include: (c) => !c.breaking && c.type === "feat" },
-    { title: "Bug Fixes", include: (c) => !c.breaking && c.type === "fix" },
-    { title: "Performance Improvements", include: (c) => !c.breaking && c.type === "perf" },
-    { title: "Other Changes", include: (c) => !c.breaking && !["feat", "fix", "perf"].includes(c.type) },
+    { include: (c) => c.breaking, title: "⚠ BREAKING CHANGES" },
+    { include: (c) => !c.breaking && c.type === "feat", title: "Features" },
+    { include: (c) => !c.breaking && c.type === "fix", title: "Bug Fixes" },
+    { include: (c) => !c.breaking && c.type === "perf", title: "Performance Improvements" },
+    { include: (c) => !c.breaking && !["feat", "fix", "perf"].includes(c.type), title: "Other Changes" },
   ];
 
   const lines = [`## ${to}`, ""];
@@ -130,6 +65,24 @@ function changelogCommand(from, to) {
   }
 
   console.log(lines.join("\n"));
+}
+
+function commitLink(sha) {
+  const repository = process.env.GITHUB_REPOSITORY;
+  const short = sha.slice(0, 7);
+  return repository ? `[${short}](https://github.com/${repository}/commit/${sha})` : short;
+}
+
+function commitsBetween(range) {
+  const output = git("log", `--format=%H${FIELD}%s${FIELD}%b${RECORD}`, range);
+  return output
+    .split(RECORD)
+    .map((record) => record.trim())
+    .filter(Boolean)
+    .map((record) => {
+      const [sha, subject, body = ""] = record.split(FIELD);
+      return { body, sha, subject };
+    });
 }
 
 function coverageCommand(file) {
@@ -162,6 +115,14 @@ function formatBytes(bytes) {
   return `${(bytes / 1024).toFixed(1)} KiB`;
 }
 
+function latestReleaseTag() {
+  try {
+    return git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*.[0-9]*.[0-9]*", "HEAD");
+  } catch {
+    return null;
+  }
+}
+
 function locationOf(path) {
   const parts = path.split("/");
   if (parts.length > 2) return `${parts[0]}/${parts[1]}/`;
@@ -169,22 +130,32 @@ function locationOf(path) {
   return "./";
 }
 
-function typeOf(path) {
-  if (path.endsWith(".d.ts")) return "Declarations (.d.ts)";
-  if (path.endsWith(".js")) return "JavaScript (.js)";
-  return "Other";
+function nextVersion(tag, bump) {
+  const match = TAG_PATTERN.exec(tag);
+  if (!match) fail(`Latest release tag "${tag}" is not a plain semver tag (vMAJOR.MINOR.PATCH).`);
+  const [major, minor, patch] = match.slice(1).map(Number);
+  if (bump === "major") return `${major + 1}.0.0`;
+  if (bump === "minor") return `${major}.${minor + 1}.0`;
+  if (bump === "patch") return `${major}.${minor}.${patch + 1}`;
+  return `${major}.${minor}.${patch}`;
 }
 
-function tally(files, keyOf) {
-  const totals = new Map();
-  for (const file of files) {
-    const key = keyOf(file.path);
-    const entry = totals.get(key) ?? { files: 0, bytes: 0 };
-    entry.files += 1;
-    entry.bytes += file.size;
-    totals.set(key, entry);
+function nextVersionCommand() {
+  const previousTag = latestReleaseTag();
+  if (!previousTag) {
+    fail("No vMAJOR.MINOR.PATCH tag found. Create a baseline tag (e.g. `git tag v0.6.0 <commit>`) and push it.");
   }
-  return [...totals.entries()].sort((a, b) => b[1].bytes - a[1].bytes);
+
+  const bump = commitsBetween(`${previousTag}..HEAD`)
+    .map(parseCommit)
+    .map(bumpFor)
+    .reduce((highest, current) => (BUMP_RANK[current] > BUMP_RANK[highest] ? current : highest), "none");
+
+  const version = bump === "none" ? "" : nextVersion(previousTag, bump);
+  console.log(`previous_tag=${previousTag}`);
+  console.log(`bump=${bump}`);
+  console.log(`version=${version}`);
+  console.log(`tag=${version ? `v${version}` : ""}`);
 }
 
 function packageCommand(packFile, packageFile) {
@@ -255,13 +226,39 @@ function packageCommand(packFile, packageFile) {
   console.log(lines.join("\n"));
 }
 
+function parseCommit({ body, sha, subject }) {
+  const match = CONVENTIONAL.exec(subject);
+  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/m.test(body);
+  return {
+    breaking,
+    description: match ? match.groups.description : subject,
+    sha,
+    type: match ? match.groups.type.toLowerCase() : "other",
+  };
+}
+
+function tally(files, keyOf) {
+  const totals = new Map();
+  for (const file of files) {
+    const key = keyOf(file.path);
+    const entry = totals.get(key) ?? { bytes: 0, files: 0 };
+    entry.files += 1;
+    entry.bytes += file.size;
+    totals.set(key, entry);
+  }
+  return [...totals.entries()].sort((a, b) => b[1].bytes - a[1].bytes);
+}
+
+function typeOf(path) {
+  if (path.endsWith(".d.ts")) return "Declarations (.d.ts)";
+  if (path.endsWith(".js")) return "JavaScript (.js)";
+  return "Other";
+}
+
 /* eslint-disable bun/no-side-effects-on-import -- script entry point: the switch dispatches the requested command */
 const [command, ...args] = process.argv.slice(2);
 
 switch (command) {
-  case "next-version":
-    nextVersionCommand();
-    break;
   case "changelog":
     if (args.length !== 2) fail("Usage: release.mjs changelog <from-ref> <to-ref>");
     changelogCommand(args[0], args[1]);
@@ -269,6 +266,9 @@ switch (command) {
   case "coverage":
     if (args.length !== 1) fail("Usage: release.mjs coverage <coverage-summary.json>");
     coverageCommand(args[0]);
+    break;
+  case "next-version":
+    nextVersionCommand();
     break;
   case "package":
     if (args.length !== 2) fail("Usage: release.mjs package <npm-pack-report.json> <package.json>");

@@ -4,18 +4,18 @@ import { AnthropicProvider } from "../../src/ai/anthropic.js";
 import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest } from "../../src/types.js";
 
-const request = (id: string, source = "Save"): TranslationRequest => ({ id, source, context: "" });
-const input = (messages: TranslationRequest[]) => ({ sourceLocale: "en", targetLocale: "de", messages });
+const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
+const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
 
 type AnthropicBody = {
-  model: string;
   max_tokens: number;
+  messages: { content: string; role: string }[];
+  model: string;
   system: string;
-  messages: { role: string; content: string }[];
 };
 
 const messageResponse = (text: string, status = 200) =>
-  new Response(JSON.stringify({ content: [{ type: "text", text }], stop_reason: "end_turn" }), { status });
+  new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
 
 describe("AnthropicProvider", () => {
   let fetchMock: ReturnType<typeof vi.fn>;
@@ -44,7 +44,7 @@ describe("AnthropicProvider", () => {
     expect(body.max_tokens).toBe(1000);
     expect(body.system).toContain("from en to de");
     expect(body.messages[0].role).toBe("user");
-    expect(JSON.parse(body.messages[0].content)).toEqual([{ id: "a", text: "Save", context: "" }]);
+    expect(JSON.parse(body.messages[0].content)).toEqual([{ context: "", id: "a", text: "Save" }]);
   });
 
   it("reports the provider, model, token counts and batch IDs to onUsage", async () => {
@@ -52,7 +52,7 @@ describe("AnthropicProvider", () => {
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
-          content: [{ type: "text", text: JSON.stringify({ a: "Speichern" }) }],
+          content: [{ text: JSON.stringify({ a: "Speichern" }), type: "text" }],
           stop_reason: "end_turn",
           usage: { input_tokens: 120, output_tokens: 30 },
         }),
@@ -62,11 +62,11 @@ describe("AnthropicProvider", () => {
     await provider().translate({ ...input([request("a")]), onUsage });
 
     expect(onUsage).toHaveBeenCalledWith({
-      provider: "anthropic",
-      model: "claude-test",
       ids: ["a"],
       inputTokens: 120,
+      model: "claude-test",
       outputTokens: 30,
+      provider: "anthropic",
     });
   });
 
@@ -91,9 +91,9 @@ describe("AnthropicProvider", () => {
       new Response(
         JSON.stringify({
           content: [
-            { type: "thinking", text: "ignored" },
-            { type: "text", text: '{"a":' },
-            { type: "text", text: '"Speichern"}' },
+            { text: "ignored", type: "thinking" },
+            { text: '{"a":', type: "text" },
+            { text: '"Speichern"}', type: "text" },
           ],
         }),
       ),
@@ -105,7 +105,7 @@ describe("AnthropicProvider", () => {
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
-          content: [{ type: "text" }, { type: "text", text: '{"a":"Speichern"}' }],
+          content: [{ type: "text" }, { text: '{"a":"Speichern"}', type: "text" }],
         }),
       ),
     );

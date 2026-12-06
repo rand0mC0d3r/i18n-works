@@ -15,14 +15,24 @@ export class ProviderError extends Error {
   }
 }
 
-/** Accepts both forms of Retry-After: delay in seconds, or an HTTP date. Capped at {@link MAX_RETRY_AFTER_MS}. */
-function parseRetryAfter(header: string | null, now = Date.now()): number | undefined {
-  if (header === null || header === "") return undefined;
-  const seconds = Number(header);
-  if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, MAX_RETRY_AFTER_MS);
-  const date = Date.parse(header);
-  if (Number.isNaN(date)) return undefined;
-  return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
+/**
+ * POSTs a JSON body and returns the parsed JSON reply. The request is aborted after `timeoutMs`. Non-2xx replies throw
+ * a {@link ProviderError}; network failures and timeouts surface as the fetch error itself.
+ */
+export async function postJson(
+  url: string,
+  headers: Record<string, string>,
+  body: unknown,
+  timeoutMs: number,
+): Promise<unknown> {
+  const response = await fetch(url, {
+    body: JSON.stringify(body),
+    headers: { ...headers, "content-type": "application/json" },
+    method: "POST",
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw await httpError(response);
+  return response.json();
 }
 
 /**
@@ -40,22 +50,12 @@ async function httpError(response: Response): Promise<ProviderError> {
   );
 }
 
-/**
- * POSTs a JSON body and returns the parsed JSON reply. The request is aborted after `timeoutMs`. Non-2xx replies throw
- * a {@link ProviderError}; network failures and timeouts surface as the fetch error itself.
- */
-export async function postJson(
-  url: string,
-  headers: Record<string, string>,
-  body: unknown,
-  timeoutMs: number,
-): Promise<unknown> {
-  const response = await fetch(url, {
-    method: "POST",
-    signal: AbortSignal.timeout(timeoutMs),
-    headers: { ...headers, "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) throw await httpError(response);
-  return response.json();
+/** Accepts both forms of Retry-After: delay in seconds, or an HTTP date. Capped at {@link MAX_RETRY_AFTER_MS}. */
+function parseRetryAfter(header: null | string, now = Date.now()): number | undefined {
+  if (header === null || header === "") return undefined;
+  const seconds = Number(header);
+  if (Number.isFinite(seconds)) return Math.min(Math.max(seconds, 0) * 1000, MAX_RETRY_AFTER_MS);
+  const date = Date.parse(header);
+  if (Number.isNaN(date)) return undefined;
+  return Math.min(Math.max(date - now, 0), MAX_RETRY_AFTER_MS);
 }

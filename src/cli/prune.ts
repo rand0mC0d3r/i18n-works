@@ -21,7 +21,23 @@ export interface PruneOptions extends CatalogOptions {
   retentionMinutes?: number;
 }
 
+/**
+ * What {@link prune} would do, computed without writing anything. `registry` is the loaded registry with the orphans
+ * removed, and is `undefined` when no registry exists yet.
+ */
+export interface PrunePlan {
+  /** Configured locale files with stale keys, already rewritten without them. */
+  catalogs: { file: string; pruned: LocaleFile; removed: string[] }[];
+  registry: Registry | undefined;
+  registryFile: string;
+  removedEntries: RegistryEntry[];
+  /** Locale files whose locale is not in the configuration. They are deleted. */
+  unconfiguredFiles: string[];
+}
+
 export interface PruneResult {
+  /** Locale files whose stale keys were removed, with those keys. */
+  catalogs: { file: string; removed: string[] }[];
   registryFile: string;
   /** `false` when no registry exists yet. Nothing is changed in that case. */
   registryFound: boolean;
@@ -29,22 +45,6 @@ export interface PruneResult {
   removedEntries: RegistryEntry[];
   /** Locale files deleted because their locale is not in the configuration. */
   removedLocaleFiles: string[];
-  /** Locale files whose stale keys were removed, with those keys. */
-  catalogs: { file: string; removed: string[] }[];
-}
-
-/**
- * What {@link prune} would do, computed without writing anything. `registry` is the loaded registry with the orphans
- * removed, and is `undefined` when no registry exists yet.
- */
-export interface PrunePlan {
-  registryFile: string;
-  registry: Registry | undefined;
-  removedEntries: RegistryEntry[];
-  /** Locale files whose locale is not in the configuration. They are deleted. */
-  unconfiguredFiles: string[];
-  /** Configured locale files with stale keys, already rewritten without them. */
-  catalogs: { file: string; pruned: LocaleFile; removed: string[] }[];
 }
 
 /**
@@ -53,10 +53,10 @@ export interface PrunePlan {
  * @throws If the configuration is missing or invalid, or the retention is not a number of minutes, 0 or more.
  */
 export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> {
-  const { registryFile, localesDir, root } = resolveCatalogLocation(options);
+  const { localesDir, registryFile, root } = resolveCatalogLocation(options);
   const onWarning = options.onWarning ?? consoleWarning;
   if (!existsSync(registryFile)) {
-    return { registryFile, registry: undefined, removedEntries: [], unconfiguredFiles: [], catalogs: [] };
+    return { catalogs: [], registry: undefined, registryFile, removedEntries: [], unconfiguredFiles: [] };
   }
   const retentionMinutes = options.retentionMinutes ?? DEFAULT_ORPHAN_RETENTION_MINUTES;
   if (!(retentionMinutes >= 0)) throw new Error("retentionMinutes must be a number of minutes, 0 or more");
@@ -81,7 +81,7 @@ export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> 
     const pruned = pruneLocaleFile(await readLocaleFile(file, onWarning), activeIds);
     if (pruned.removed.length) catalogs.push({ file, pruned: pruned.file, removed: pruned.removed });
   }
-  return { registryFile, registry, removedEntries, unconfiguredFiles, catalogs };
+  return { catalogs, registry, registryFile, removedEntries, unconfiguredFiles };
 }
 
 /**
@@ -95,16 +95,16 @@ export async function prune(options: PruneOptions = {}): Promise<PruneResult> {
   const plan = await planPrune(options);
   const { registry, registryFile } = plan;
   if (registry === undefined) {
-    return { registryFile, registryFound: false, removedEntries: [], removedLocaleFiles: [], catalogs: [] };
+    return { catalogs: [], registryFile, registryFound: false, removedEntries: [], removedLocaleFiles: [] };
   }
   if (plan.removedEntries.length) await saveRegistry(registryFile, registry);
   for (const file of plan.unconfiguredFiles) await rm(file);
   for (const catalog of plan.catalogs) await writeLocaleFile(catalog.file, catalog.pruned);
   return {
+    catalogs: plan.catalogs.map(({ file, removed }) => ({ file, removed })),
     registryFile,
     registryFound: true,
     removedEntries: plan.removedEntries,
     removedLocaleFiles: plan.unconfiguredFiles,
-    catalogs: plan.catalogs.map(({ file, removed }) => ({ file, removed })),
   };
 }

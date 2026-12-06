@@ -1,28 +1,33 @@
 import { type ESTree, parseSync } from "rolldown/utils";
 
 export type Node = ESTree.Node;
-export type StringLiteral = ESTree.StringLiteral;
-
-/** Nodes from the root down to a node's parent, in order. */
-type Ancestors = Node[];
-/** Callback invoked by {@link walk} for every node, with its ancestors. Returning `false` skips the node's children. */
-export type Visitor = (node: Node, ancestors: Ancestors) => void | boolean;
+/** A parsed file, ready for AST traversal. */
+export interface ParsedSource {
+  regions: SourceRegion[];
+}
 
 /**
  * A piece of a file that holds JavaScript, parsed on its own. Svelte and Astro files have several: the scripts and the
  * markup, which contains expressions.
  */
 export interface SourceRegion {
-  root: Node;
-  /** Added to every position in `root` to get the position in the file. */
-  offset: number;
   /** Name reported for calls outside any function. Defaults to the module scope. */
   component?: string;
+  /** Added to every position in `root` to get the position in the file. */
+  offset: number;
+  root: Node;
 }
+export type StringLiteral = ESTree.StringLiteral;
 
-/** A parsed file, ready for AST traversal. */
-export interface ParsedSource {
-  regions: SourceRegion[];
+/** Callback invoked by {@link walk} for every node, with its ancestors. Returning `false` skips the node's children. */
+export type Visitor = (node: Node, ancestors: Ancestors) => boolean | void;
+
+/** Nodes from the root down to a node's parent, in order. */
+type Ancestors = Node[];
+
+/** Other literal kinds (numbers, regexes, ...) share the `Literal` type, so the value is checked as well. */
+export function isStringLiteral(node: unknown): node is StringLiteral {
+  return isNode(node) && node.type === "Literal" && typeof (node as { value?: unknown }).value === "string";
 }
 
 /**
@@ -56,9 +61,4 @@ export function walk(root: Node, visit: Visitor): void {
 /** Distinguishes AST nodes from other object values by the presence of a string `type`. */
 function isNode(value: unknown): value is Node {
   return typeof value === "object" && value !== null && typeof (value as { type?: unknown }).type === "string";
-}
-
-/** Other literal kinds (numbers, regexes, ...) share the `Literal` type, so the value is checked as well. */
-export function isStringLiteral(node: unknown): node is StringLiteral {
-  return isNode(node) && node.type === "Literal" && typeof (node as { value?: unknown }).value === "string";
 }

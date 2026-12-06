@@ -17,6 +17,22 @@ export interface StatsResult {
   report?: StatsReport;
 }
 
+/**
+ * Reads the registry and the translated locale files under `directory` and computes their statistics: registry counts,
+ * per-locale translation coverage, outdated translations, orphaned keys and orphaned registry entries. Does nothing if
+ * no registry exists yet. The browser shows these figures in its language list.
+ */
+export async function stats(options: StatsOptions = {}): Promise<StatsResult> {
+  const { localesDir, registryFile } = resolveCatalogLocation(options);
+  const onWarning = options.onWarning ?? consoleWarning;
+  if (!existsSync(registryFile)) return { registryFile, registryFound: false };
+  const [registry, locales] = await Promise.all([
+    loadRegistry(registryFile, onWarning),
+    readLocales(localesDir, options.sourceLocale ?? "en", onWarning),
+  ]);
+  return { registryFile, registryFound: true, report: computeStats(registry, locales) };
+}
+
 /** Reads every translated locale file (all `*.json` except the source locale and legacy `*.sources.json` sidecars). */
 async function readLocales(
   localesDir: string,
@@ -25,24 +41,8 @@ async function readLocales(
 ): Promise<Record<string, LocaleFile>> {
   const targets = (await listLocaleFiles(localesDir))
     .filter((name) => !name.endsWith(".sources.json"))
-    .map((name) => ({ name, locale: name.slice(0, -".json".length) }))
+    .map((name) => ({ locale: name.slice(0, -".json".length), name }))
     .filter(({ locale }) => locale !== sourceLocale);
   const files = await Promise.all(targets.map(({ name }) => readLocaleFile(path.join(localesDir, name), onWarning)));
   return Object.fromEntries(targets.map(({ locale }, index) => [locale, files[index]]));
-}
-
-/**
- * Reads the registry and the translated locale files under `directory` and computes their statistics: registry counts,
- * per-locale translation coverage, outdated translations, orphaned keys and orphaned registry entries. Does nothing if
- * no registry exists yet. The browser shows these figures in its language list.
- */
-export async function stats(options: StatsOptions = {}): Promise<StatsResult> {
-  const { registryFile, localesDir } = resolveCatalogLocation(options);
-  const onWarning = options.onWarning ?? consoleWarning;
-  if (!existsSync(registryFile)) return { registryFile, registryFound: false };
-  const [registry, locales] = await Promise.all([
-    loadRegistry(registryFile, onWarning),
-    readLocales(localesDir, options.sourceLocale ?? "en", onWarning),
-  ]);
-  return { registryFile, registryFound: true, report: computeStats(registry, locales) };
 }

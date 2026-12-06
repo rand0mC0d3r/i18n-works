@@ -26,7 +26,7 @@ describe("resolveProvider", () => {
   });
 
   it("rejects a primary that is not configured", () => {
-    expect(() => resolveProvider({ primary: "openai", anthropic: fake(() => Promise.resolve({})) })).toThrow(
+    expect(() => resolveProvider({ anthropic: fake(() => Promise.resolve({})), primary: "openai" })).toThrow(
       /primary provider "openai" is not configured/,
     );
   });

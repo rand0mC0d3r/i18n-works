@@ -25,44 +25,39 @@ const READ_CONCURRENCY = 16;
 
 /** Sink for build-time messages. Vite's logger and the plugin context's `info`/`warn`/`error` both satisfy this shape. */
 export interface Reporter {
+  error: (message: string) => void;
   info: (message: string) => void;
   warn: (message: string) => void;
-  error: (message: string) => void;
 }
 type BuildResult = Awaited<ReturnType<typeof buildCatalogs>>;
 /** The parts of Vite's resolved config that a sync reads. */
-type SyncConfig = Pick<ResolvedConfig, "root" | "command">;
+type SyncConfig = Pick<ResolvedConfig, "command" | "root">;
 
 export const reporterFor = (logger: Logger): Reporter => ({
+  error: (m) => logger.error(m),
   info: (m) => logger.info(m),
   warn: (m) => logger.warn(m),
-  error: (m) => logger.error(m),
 });
-
-// Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
-async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {
-  await Promise.all(locales.map((locale) => rm(path.join(outDir, `${locale}.sources.json`), { force: true })));
-}
 
 /**
  * Owns the source index for one plugin instance: which files are extracted, which messages are translated, and what is
  * written to disk. Syncs run one at a time through `runSync`.
  */
 export class Syncer {
-  readonly sourceLocale: string;
-  readonly locales: string[];
   readonly delivery: "build" | "runtime";
+  readonly locales: string[];
+  readonly sourceLocale: string;
   readonly state = new IndexState();
-  /** Resolved once, so an invalid provider fails at startup. Fallback warnings go to the sync that is running. */
-  private readonly provider: ReturnType<typeof resolveProvider>;
-  private readonly directory: string;
-  private readonly debug: boolean;
-  private readonly costs: boolean;
-  private readonly orphanRetentionMinutes: number;
-  private readonly include: string[];
-  private readonly exclude: string[];
   private activeReport: Reporter | undefined;
   private config!: SyncConfig;
+  private readonly costs: boolean;
+  private readonly debug: boolean;
+  private readonly directory: string;
+  private readonly exclude: string[];
+  private readonly include: string[];
+  private readonly orphanRetentionMinutes: number;
+  /** Resolved once, so an invalid provider fails at startup. Fallback warnings go to the sync that is running. */
+  private readonly provider: ReturnType<typeof resolveProvider>;
   private queue: Promise<void> = Promise.resolve();
 
   constructor(private readonly options: I18nWorksOptions) {
@@ -87,21 +82,9 @@ export class Syncer {
     return this.options.locale ?? process.env["I18N_WORKS_LOCALE"];
   }
 
-  selectedLocale(): string {
-    return this.explicitLocale() ?? this.sourceLocale;
-  }
-
   /** True under the Vite dev server, which renders the source locale and keeps every catalogue. */
   isServing(): boolean {
     return this.config.command === "serve";
-  }
-
-  localesDir(): string {
-    return path.resolve(this.config.root, this.directory, "locales");
-  }
-
-  private registryFile(): string {
-    return path.resolve(this.config.root, this.directory, "registry.json");
   }
 
   /** Whether a newly created file matches the configured `include` and `exclude` globs, relative to the Vite root. */
@@ -114,83 +97,22 @@ export class Syncer {
     );
   }
 
-  // With build delivery and an explicit locale (for example one CI matrix job), only that catalogue is needed.
-  private localesToTranslate(): string[] {
-    const others = this.locales.filter((x) => x !== this.sourceLocale);
-    const explicit = this.explicitLocale();
-    if (this.delivery === "build" && explicit !== undefined && explicit !== "" && !this.isServing())
-      return others.filter((x) => x === explicit);
-    return others;
+  localesDir(): string {
+    return path.resolve(this.config.root, this.directory, "locales");
   }
 
-  // Node's glob resolves paths relative to `cwd`, so they are made absolute here. Excludes are matched here, because Node 22's glob accepts only a function for `exclude`.
-  private async collectFiles(): Promise<string[]> {
-    const found: string[] = [];
-    for await (const file of glob(this.include, { cwd: this.config.root })) {
-      const relative = file.split(path.sep).join("/");
-      if (this.exclude.some((p) => path.matchesGlob(relative, p))) continue;
-      found.push(path.resolve(this.config.root, file));
-    }
-    return found;
-  }
-
-  // Reads and extracts each file, reusing a cached extraction whose content hash is unchanged.
-  private async extractFiles(files: string[], incremental: boolean, changedFile: string | undefined) {
-    const outcomes = await mapWithConcurrency(files, READ_CONCURRENCY, (file) =>
-      this.extractFile(file, incremental, changedFile),
+  // Runs syncs one after another so overlapping saves cannot interleave writes or API calls.
+  runSync(report: Reporter, changedFile?: string): Promise<string[]> {
+    const next = this.queue.then(() => this.sync(report, changedFile));
+    this.queue = next.then(
+      () => undefined,
+      () => undefined,
     );
-    const nextExtractions = new Map<string, ExtractionCacheEntry>();
-    const indexed: { file: string; messages: ExtractedMessage[] }[] = [];
-    files.forEach((file, index) => {
-      const outcome = outcomes[index];
-      if (outcome.status === "rejected") throw outcome.reason;
-      nextExtractions.set(file, outcome.value);
-      indexed.push({ file, messages: outcome.value.messages });
-    });
-    return { nextExtractions, indexed };
+    return next;
   }
 
-  // Returns the cached extraction when it is still valid, otherwise reads and extracts the file.
-  private async extractFile(
-    file: string,
-    incremental: boolean,
-    changedFile: string | undefined,
-  ): Promise<ExtractionCacheEntry> {
-    const cached = this.state.extractions.get(file);
-    if (cached && incremental && file !== changedFile) return cached;
-    const code = await readFile(file, "utf8");
-    const hash = hashContent(code);
-    if (cached?.hash === hash) return cached;
-    return { hash, messages: extractMessages(code, file) };
-  }
-
-  // Logs the per-locale outcome of a build: missing providers, untranslated and failed messages.
-  private reportLocales(report: Reporter, result: BuildResult): void {
-    for (const [locale, translation] of result.locales) {
-      if (translation.requested > 0 && !this.provider && this.options.failOnMissingProvider === true) {
-        report.error(
-          `Missing ${translation.requested} ${locale} translations and no provider is configured. Add a provider to ${CONFIG_FILE_NAME}, for example provider: hosted(HostedService.OpenAI, apiKey), or set failOnMissingProvider to false.`,
-        );
-      }
-      if (translation.untranslated) {
-        const log = this.provider ? report.warn : report.info;
-        const hint = this.provider
-          ? ""
-          : ` No provider is configured; add one to ${CONFIG_FILE_NAME} to translate them.`;
-        log(
-          pluginMessage(
-            `${translation.untranslated} ${locale} messages have no translation and fall back to the source text.${hint}`,
-          ),
-        );
-      }
-      if (translation.failed) {
-        report.warn(
-          pluginMessage(
-            `${translation.failed} ${locale} translation batches failed (${translation.failure}); they will be requested again on the next build.`,
-          ),
-        );
-      }
-    }
+  selectedLocale(): string {
+    return this.explicitLocale() ?? this.sourceLocale;
   }
 
   // Re-indexes source files, translates only missing or stale messages and writes the catalogues.
@@ -204,7 +126,7 @@ export class Syncer {
     this.activeReport = report;
     const incremental = changedFile !== undefined && state.extractions.has(changedFile);
     const files = incremental ? [...state.extractions.keys()] : await this.collectFiles();
-    const { nextExtractions, indexed } = await this.extractFiles(files, incremental, changedFile);
+    const { indexed, nextExtractions } = await this.extractFiles(files, incremental, changedFile);
 
     const outDir = this.localesDir();
     const locales = this.localesToTranslate();
@@ -216,16 +138,16 @@ export class Syncer {
     const previous = new Map<string, LocaleFile>(localeIds.map((locale, index) => [locale, localeFiles[index]]));
 
     const result = await buildCatalogs({
+      costs: this.costs,
+      debug: this.debug,
       files: indexed,
-      registry,
-      orphanRetentionMinutes: this.orphanRetentionMinutes,
-      sourceLocale,
-      locales,
       localeConcurrency: Math.max(1, Math.floor(this.options.localeConcurrency ?? 2)),
+      locales,
+      orphanRetentionMinutes: this.orphanRetentionMinutes,
       previous,
       provider: this.provider,
-      debug: this.debug,
-      costs: this.costs,
+      registry,
+      sourceLocale,
     });
 
     if (this.debug)
@@ -285,13 +207,91 @@ export class Syncer {
     return changed;
   }
 
-  // Runs syncs one after another so overlapping saves cannot interleave writes or API calls.
-  runSync(report: Reporter, changedFile?: string): Promise<string[]> {
-    const next = this.queue.then(() => this.sync(report, changedFile));
-    this.queue = next.then(
-      () => undefined,
-      () => undefined,
-    );
-    return next;
+  // Node's glob resolves paths relative to `cwd`, so they are made absolute here. Excludes are matched here, because Node 22's glob accepts only a function for `exclude`.
+  private async collectFiles(): Promise<string[]> {
+    const found: string[] = [];
+    for await (const file of glob(this.include, { cwd: this.config.root })) {
+      const relative = file.split(path.sep).join("/");
+      if (this.exclude.some((p) => path.matchesGlob(relative, p))) continue;
+      found.push(path.resolve(this.config.root, file));
+    }
+    return found;
   }
+
+  // Returns the cached extraction when it is still valid, otherwise reads and extracts the file.
+  private async extractFile(
+    file: string,
+    incremental: boolean,
+    changedFile: string | undefined,
+  ): Promise<ExtractionCacheEntry> {
+    const cached = this.state.extractions.get(file);
+    if (cached && incremental && file !== changedFile) return cached;
+    const code = await readFile(file, "utf8");
+    const hash = hashContent(code);
+    if (cached?.hash === hash) return cached;
+    return { hash, messages: extractMessages(code, file) };
+  }
+
+  // Reads and extracts each file, reusing a cached extraction whose content hash is unchanged.
+  private async extractFiles(files: string[], incremental: boolean, changedFile: string | undefined) {
+    const outcomes = await mapWithConcurrency(files, READ_CONCURRENCY, (file) =>
+      this.extractFile(file, incremental, changedFile),
+    );
+    const nextExtractions = new Map<string, ExtractionCacheEntry>();
+    const indexed: { file: string; messages: ExtractedMessage[] }[] = [];
+    files.forEach((file, index) => {
+      const outcome = outcomes[index];
+      if (outcome.status === "rejected") throw outcome.reason;
+      nextExtractions.set(file, outcome.value);
+      indexed.push({ file, messages: outcome.value.messages });
+    });
+    return { indexed, nextExtractions };
+  }
+
+  // With build delivery and an explicit locale (for example one CI matrix job), only that catalogue is needed.
+  private localesToTranslate(): string[] {
+    const others = this.locales.filter((x) => x !== this.sourceLocale);
+    const explicit = this.explicitLocale();
+    if (this.delivery === "build" && explicit !== undefined && explicit !== "" && !this.isServing())
+      return others.filter((x) => x === explicit);
+    return others;
+  }
+
+  private registryFile(): string {
+    return path.resolve(this.config.root, this.directory, "registry.json");
+  }
+
+  // Logs the per-locale outcome of a build: missing providers, untranslated and failed messages.
+  private reportLocales(report: Reporter, result: BuildResult): void {
+    for (const [locale, translation] of result.locales) {
+      if (translation.requested > 0 && !this.provider && this.options.failOnMissingProvider === true) {
+        report.error(
+          `Missing ${translation.requested} ${locale} translations and no provider is configured. Add a provider to ${CONFIG_FILE_NAME}, for example provider: hosted(HostedService.OpenAI, apiKey), or set failOnMissingProvider to false.`,
+        );
+      }
+      if (translation.untranslated) {
+        const log = this.provider ? report.warn : report.info;
+        const hint = this.provider
+          ? ""
+          : ` No provider is configured; add one to ${CONFIG_FILE_NAME} to translate them.`;
+        log(
+          pluginMessage(
+            `${translation.untranslated} ${locale} messages have no translation and fall back to the source text.${hint}`,
+          ),
+        );
+      }
+      if (translation.failed) {
+        report.warn(
+          pluginMessage(
+            `${translation.failed} ${locale} translation batches failed (${translation.failure}); they will be requested again on the next build.`,
+          ),
+        );
+      }
+    }
+  }
+}
+
+// Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
+async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {
+  await Promise.all(locales.map((locale) => rm(path.join(outDir, `${locale}.sources.json`), { force: true })));
 }

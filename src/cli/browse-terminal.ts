@@ -29,35 +29,25 @@ export interface TerminalInput extends Readable {
 }
 
 export interface TerminalOutput extends Writable {
-  isTTY?: boolean;
   columns?: number;
+  isTTY?: boolean;
   rows?: number;
 }
 
-const DEFAULT_SIZE = { width: 80, height: 24 };
-
-/** The output's size, or 80×24 when it reports no size or a zero one (for example a pseudo-terminal before resizing). */
-function screenSize(output: TerminalOutput): ScreenSize {
-  const usable = (value: number | undefined, fallback: number): number =>
-    value !== undefined && value > 0 ? value : fallback;
-  return {
-    width: usable(output.columns, DEFAULT_SIZE.width),
-    height: usable(output.rows, DEFAULT_SIZE.height),
-  };
-}
+const DEFAULT_SIZE = { height: 24, width: 80 };
 
 /**
  * What the browser shows: the languages, the details inspector, the prune notice, the registry statistics, the recorded
  * costs and a status line.
  */
 export interface BrowserData {
-  languages: Language[];
+  /** Totals of the AI calls recorded in the registry, shown by the costs report. */
+  costs: CostSummary;
   inspector: Inspector;
+  languages: Language[];
   notice: PruneNotice | undefined;
   /** `undefined` when there is no registry yet. */
   report: StatsReport | undefined;
-  /** Totals of the AI calls recorded in the registry, shown by the costs report. */
-  costs: CostSummary;
   /** Outcome of the last translation run, shown in the status line until the next action. */
   status?: string;
 }
@@ -75,27 +65,27 @@ export function runBrowser(
   languages: Language[],
   sourceLocale: string,
   io: {
-    input: TerminalInput;
-    output: TerminalOutput;
+    costs?: CostSummary;
     env?: Record<string, string | undefined>;
+    input: TerminalInput;
     inspector?: Inspector;
     notice?: PruneNotice;
-    report?: StatsReport | undefined;
-    costs?: CostSummary;
+    output: TerminalOutput;
     prune?: () => Promise<BrowserData>;
+    report?: StatsReport | undefined;
     translate?: () => Promise<BrowserData>;
   },
 ): Promise<void> {
   const { input, output } = io;
   const paint = createPaint(colorEnabled(output.isTTY, io.env ?? process.env));
   return new Promise((resolve) => {
-    let state: BrowseState = { view: "languages", selected: 0 };
+    let state: BrowseState = { selected: 0, view: "languages" };
     let data: BrowserData = {
-      languages,
+      costs: io.costs ?? NO_COSTS,
       inspector: io.inspector ?? NO_INSPECTOR,
+      languages,
       notice: io.notice,
       report: io.report,
-      costs: io.costs ?? NO_COSTS,
     };
     let busy = false;
     const draw = (): void => {
@@ -124,7 +114,7 @@ export function runBrowser(
       }
       busy = false;
       const last = Math.max(0, data.languages.length - 1);
-      state = { view: "languages", selected: Math.min(selected, last) };
+      state = { selected: Math.min(selected, last), view: "languages" };
       draw();
     };
     const runTranslate = async (selected: number, translate: () => Promise<BrowserData>): Promise<void> => {
@@ -138,7 +128,7 @@ export function runBrowser(
       }
       busy = false;
       const last = Math.max(0, data.languages.length - 1);
-      state = { view: "languages", selected: Math.min(selected, last) };
+      state = { selected: Math.min(selected, last), view: "languages" };
       draw();
     };
     const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
@@ -177,4 +167,14 @@ export function runBrowser(
     input.resume();
     draw();
   });
+}
+
+/** The output's size, or 80×24 when it reports no size or a zero one (for example a pseudo-terminal before resizing). */
+function screenSize(output: TerminalOutput): ScreenSize {
+  const usable = (value: number | undefined, fallback: number): number =>
+    value !== undefined && value > 0 ? value : fallback;
+  return {
+    height: usable(output.rows, DEFAULT_SIZE.height),
+    width: usable(output.columns, DEFAULT_SIZE.width),
+  };
 }

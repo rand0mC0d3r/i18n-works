@@ -7,24 +7,24 @@ import { reconcile } from "../src/identity/registry.js";
 import type { ExtractedMessage, Registry, TranslationProvider } from "../src/types.js";
 
 const message = (start: number, source = "Save", file = "App.tsx"): ExtractedMessage => ({
-  source,
-  file,
-  start,
-  end: start + source.length,
   component: "App",
+  end: start + source.length,
+  file,
   fingerprint: `fp-${source}`,
+  source,
+  start,
 });
 
-const emptyRegistry = (): Registry => ({ version: 1, entries: {}, costs: {} });
+const emptyRegistry = (): Registry => ({ costs: {}, entries: {}, version: 1 });
 
 const baseInput = {
-  registry: emptyRegistry(),
-  orphanRetentionMinutes: 30 * 24 * 60,
-  sourceLocale: "en",
-  localeConcurrency: 2,
-  previous: new Map(),
-  debug: false,
   costs: false,
+  debug: false,
+  localeConcurrency: 2,
+  orphanRetentionMinutes: 30 * 24 * 60,
+  previous: new Map(),
+  registry: emptyRegistry(),
+  sourceLocale: "en",
 };
 
 describe("buildCatalogs", () => {
@@ -54,9 +54,9 @@ describe("buildCatalogs", () => {
       expect.objectContaining({
         messages: [
           expect.objectContaining({
-            source: "{count} seconds ago",
             autoPlural: true,
             hint: "Use Now at zero; use Later above five",
+            source: "{count} seconds ago",
           }),
         ],
       }),
@@ -103,7 +103,7 @@ describe("buildCatalogs", () => {
 
   it("rewrites the English source of a tauto() hint from its seed", async () => {
     const tauto = { ...message(1, "Hello {name}"), hint: "Be very formal" };
-    const translate = vi.fn<TranslationProvider["translate"]>(({ targetLocale, messages }) =>
+    const translate = vi.fn<TranslationProvider["translate"]>(({ messages, targetLocale }) =>
       Promise.resolve(
         Object.fromEntries(
           messages.map((m) => [m.id, targetLocale === "en" ? "Most gracious greetings, {name}." : "Hallo {name}"]),
@@ -120,8 +120,8 @@ describe("buildCatalogs", () => {
 
     expect(translate).toHaveBeenCalledWith(
       expect.objectContaining({
+        messages: [expect.objectContaining({ hint: "Be very formal", source: "Hello {name}" })],
         targetLocale: "en",
-        messages: [expect.objectContaining({ source: "Hello {name}", hint: "Be very formal" })],
       }),
     );
     expect(result.sourceFile.messages[result.messages[0].id]).toBe("Most gracious greetings, {name}.");
@@ -129,7 +129,7 @@ describe("buildCatalogs", () => {
 
   it("builds the source catalogue and translates every requested locale", async () => {
     const provider: TranslationProvider = {
-      translate: vi.fn(({ targetLocale, messages }: Parameters<TranslationProvider["translate"]>[0]) =>
+      translate: vi.fn(({ messages, targetLocale }: Parameters<TranslationProvider["translate"]>[0]) =>
         Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `${targetLocale}:${m.source}`]))),
       ),
     };
@@ -140,16 +140,16 @@ describe("buildCatalogs", () => {
       provider,
     });
     const [saveId, cancelId] = result.messages.map((m) => m.id);
-    expect(result.sourceFile.messages).toEqual({ [saveId]: "Save", [cancelId]: "Cancel" });
-    expect(result.locales.get("de")?.file.messages).toEqual({ [saveId]: "de:Save", [cancelId]: "de:Cancel" });
-    expect(result.locales.get("fr")?.file.messages).toEqual({ [saveId]: "fr:Save", [cancelId]: "fr:Cancel" });
+    expect(result.sourceFile.messages).toEqual({ [cancelId]: "Cancel", [saveId]: "Save" });
+    expect(result.locales.get("de")?.file.messages).toEqual({ [cancelId]: "de:Cancel", [saveId]: "de:Save" });
+    expect(result.locales.get("fr")?.file.messages).toEqual({ [cancelId]: "fr:Cancel", [saveId]: "fr:Save" });
     expect(result.failures.size).toBe(0);
     expect(result.registry.entries[saveId]).toMatchObject({ source: "Save", status: "active" });
   });
 
   it("does not mutate the registry it is given", async () => {
     const registry = emptyRegistry();
-    await buildCatalogs({ ...baseInput, registry, files: [{ file: "App.tsx", messages: [message(1)] }], locales: [] });
+    await buildCatalogs({ ...baseInput, files: [{ file: "App.tsx", messages: [message(1)] }], locales: [], registry });
     expect(registry.entries).toEqual({});
   });
 
@@ -182,11 +182,11 @@ describe("buildCatalogs", () => {
     const previous = new Map([["de", { messages: { [id]: "Speichern" }, sources: { [id]: "Save" } }]]);
     const second = await buildCatalogs({
       ...baseInput,
-      registry: first.registry,
       files: [{ file: "App.tsx", messages: [message(1)] }],
       locales: ["de"],
-      provider,
       previous,
+      provider,
+      registry: first.registry,
     });
     expect(translate).toHaveBeenCalledTimes(1);
     expect(second.locales.get("de")?.file.messages).toEqual({ [id]: "Speichern" });
@@ -196,10 +196,10 @@ describe("buildCatalogs", () => {
     const first = reconcile(emptyRegistry(), [message(1), message(50), message(90, "Other")]);
     const result = await buildCatalogs({
       ...baseInput,
-      registry: first.registry,
-      orphanRetentionMinutes: 0,
       files: [{ file: "App.tsx", messages: [message(1)] }],
       locales: [],
+      orphanRetentionMinutes: 0,
+      registry: first.registry,
     });
     expect(result.ambiguous).toEqual(["Save"]);
     // The second "Save" occurrence and "Other" are both gone from the source, and retention is 0.
@@ -247,11 +247,11 @@ describe("buildCatalogs costs", () => {
   const reportingProvider = (model: string): TranslationProvider => ({
     translate: vi.fn<TranslationProvider["translate"]>((input) => {
       input.onUsage?.({
-        provider: "openai",
-        model,
         ids: input.messages.map((m) => m.id),
         inputTokens: 1000,
+        model,
         outputTokens: 500,
+        provider: "openai",
       });
       return Promise.resolve(Object.fromEntries(input.messages.map((m) => [m.id, "Speichern"])));
     }),
@@ -263,10 +263,10 @@ describe("buildCatalogs costs", () => {
 
     const result = await buildCatalogs({
       ...baseInput,
+      costs: true,
       files,
       locales: ["de"],
       provider: reportingProvider("gpt-4o-mini"),
-      costs: true,
     });
 
     const calls = Object.values(result.registry.costs);
@@ -275,14 +275,14 @@ describe("buildCatalogs costs", () => {
     expect(call.id).toMatch(/^call_[0-9a-f]{16}$/);
     expect(Number.isNaN(Date.parse(call.at))).toBe(false);
     expect(call).toMatchObject({
-      sourceLocale: "en",
-      locale: "de",
-      provider: "openai",
-      model: "gpt-4o-mini",
+      cost: 0.00045,
       ids: [result.messages[0].id],
       inputTokens: 1000,
+      locale: "de",
+      model: "gpt-4o-mini",
       outputTokens: 500,
-      cost: 0.00045,
+      provider: "openai",
+      sourceLocale: "en",
     });
   });
 
@@ -291,14 +291,14 @@ describe("buildCatalogs costs", () => {
 
     const result = await buildCatalogs({
       ...baseInput,
+      costs: true,
       files,
       locales: ["de"],
       provider: reportingProvider("unpriced-model"),
-      costs: true,
     });
 
     const [call] = Object.values(result.registry.costs);
-    expect(call).toMatchObject({ model: "unpriced-model", inputTokens: 1000, outputTokens: 500 });
+    expect(call).toMatchObject({ inputTokens: 1000, model: "unpriced-model", outputTokens: 500 });
     expect(call).not.toHaveProperty("cost");
   });
 

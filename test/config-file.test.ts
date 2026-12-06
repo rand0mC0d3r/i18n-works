@@ -18,7 +18,7 @@ describe("loadI18nConfig", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   it("loads the default export of vite-i18n.config.js from the Vite root", async () => {

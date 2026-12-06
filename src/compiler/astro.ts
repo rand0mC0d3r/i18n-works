@@ -8,18 +8,18 @@ import { loadPeer } from "./peer.js";
 
 /** The subset of Astro's AST that extraction reads. Each field is only present on the node kinds that use it. */
 interface AstroNode {
+  attributes?: AstroNode[];
+  children?: AstroNode[];
+  kind: string;
+  name: string;
+  position: { end: { offset: number }; start: { offset: number } };
   type: string;
   value: string;
-  name: string;
-  kind: string;
-  position: { start: { offset: number }; end: { offset: number } };
-  children?: AstroNode[];
-  attributes?: AstroNode[];
 }
 
 interface Span {
-  start: number;
   end: number;
+  start: number;
 }
 
 /** Astro's `DiagnosticSeverity.Error`. The enum is type-only in the compiler's declarations, so the value is inlined. */
@@ -51,7 +51,7 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
     if (text.trim() === "") return;
     // Brackets accept a comment-only expression, which parentheses reject. A line break before `]` keeps a trailing line
     // comment from swallowing it. Both are one character, so the offset is the same.
-    regions.push({ root: parseScript(`[${text}\n]`, filename), offset: start - 1, component });
+    regions.push({ component, offset: start - 1, root: parseScript(`[${text}\n]`, filename) });
   };
 
   const spanOf = (node: AstroNode): Span | undefined => {
@@ -59,14 +59,14 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
     if (node.type === "expression") return spanOfChildren(node.children ?? []);
     const start = toIndex(node.position.start.offset);
     // Astro's text end positions are not reliable, but the value is the raw source text.
-    if (node.type === "text") return { start, end: start + node.value.length };
-    return { start, end: toIndex(node.position.end.offset) };
+    if (node.type === "text") return { end: start + node.value.length, start };
+    return { end: toIndex(node.position.end.offset), start };
   };
 
   const spanOfChildren = (children: AstroNode[]): Span | undefined => {
     const spans = children.map(spanOf).filter((span): span is Span => span !== undefined);
     if (spans.length === 0) return undefined;
-    return { start: spans[0].start, end: spans[spans.length - 1].end };
+    return { end: spans[spans.length - 1].end, start: spans[0].start };
   };
 
   const addAttribute = (attribute: AstroNode): void => {
@@ -79,7 +79,7 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
   const collect = (node: AstroNode): void => {
     if (node.type === "frontmatter") {
       const valueStart = toIndex(node.position.start.offset) + FENCE_LENGTH;
-      regions.push({ root: parseScript(node.value, filename), offset: valueStart, component });
+      regions.push({ component, offset: valueStart, root: parseScript(node.value, filename) });
       return;
     }
     if (node.type === "expression") {

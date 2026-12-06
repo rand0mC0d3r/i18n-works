@@ -14,14 +14,14 @@ const OLD = "2020-01-01T00:00:00.000Z";
 
 function entry(id: string, status: RegistryEntry["status"], lastSeen: string): RegistryEntry {
   return {
-    id,
-    source: `text ${id}`,
     component: "App",
-    location: "src/a.tsx:1",
-    status,
-    firstSeen: OLD,
-    lastSeen,
     fingerprint: id,
+    firstSeen: OLD,
+    id,
+    lastSeen,
+    location: "src/a.tsx:1",
+    source: `text ${id}`,
+    status,
   };
 }
 
@@ -29,7 +29,7 @@ function entry(id: string, status: RegistryEntry["status"], lastSeen: string): R
 function setTTY(value: boolean): () => void {
   const streams = [process.stdin, process.stdout];
   const before = streams.map((stream) => Object.getOwnPropertyDescriptor(stream, "isTTY"));
-  for (const stream of streams) Object.defineProperty(stream, "isTTY", { value, configurable: true });
+  for (const stream of streams) Object.defineProperty(stream, "isTTY", { configurable: true, value });
   return () =>
     streams.forEach((stream, index) => {
       const descriptor = before[index];
@@ -62,7 +62,7 @@ describe("runCli", () => {
   afterEach(async () => {
     restoreTTY();
     vi.restoreAllMocks();
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { force: true, recursive: true });
   });
 
   describe("help and unknown commands", () => {
@@ -89,14 +89,14 @@ describe("runCli", () => {
 
     it("prints what it removed", async () => {
       const registry: Registry = {
-        version: 1,
         costs: {},
-        entries: { keep: entry("keep", "active", OLD), gone: entry("gone", "orphaned", OLD) },
+        entries: { gone: entry("gone", "orphaned", OLD), keep: entry("keep", "active", OLD) },
+        version: 1,
       };
       await writeFile(path.join(outDir, "registry.json"), JSON.stringify(registry));
       await writeFile(
         path.join(outDir, "locales", "de.json"),
-        JSON.stringify({ messages: { keep: "A", gone: "C" }, sources: {} }),
+        JSON.stringify({ messages: { gone: "C", keep: "A" }, sources: {} }),
       );
 
       expect(await runCli(["prune", "--root", root])).toBe(0);
@@ -114,7 +114,7 @@ describe("runCli", () => {
       );
       await writeFile(
         path.join(outDir, "registry.json"),
-        JSON.stringify({ version: 1, entries: { gone: entry("gone", "orphaned", OLD) } }),
+        JSON.stringify({ entries: { gone: entry("gone", "orphaned", OLD) }, version: 1 }),
       );
       await writeFile(
         path.join(outDir, "locales", "de.json"),
@@ -147,7 +147,7 @@ describe("runCli", () => {
 
     it("reports a missing configuration and exits 1", async () => {
       await rm(path.join(root, "vite-i18n.config.js"));
-      await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ version: 1, entries: {} }));
+      await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
 
       expect(await runCli(["prune", "--root", root])).toBe(1);
       expect(vi.mocked(console.error)).toHaveBeenCalledWith(
@@ -194,7 +194,7 @@ describe("runCli", () => {
     it("adds registry coverage to the list when a registry exists", async () => {
       await writeFile(
         path.join(outDir, "registry.json"),
-        JSON.stringify({ version: 1, entries: { a: entry("a", "active", OLD) } }),
+        JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
       );
       await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
@@ -208,14 +208,14 @@ describe("runCli", () => {
     it("prints the stats report as JSON with --list --json", async () => {
       await writeFile(
         path.join(outDir, "registry.json"),
-        JSON.stringify({ version: 1, entries: { a: entry("a", "active", OLD) } }),
+        JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
       );
       await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
       expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
       const report = JSON.parse(printed(vi.mocked(console.log))) as {
-        registry: { total: number };
         locales: { locale: string; missing: string[] }[];
+        registry: { total: number };
       };
       expect(report.registry.total).toBe(1);
       expect(report.locales).toEqual([expect.objectContaining({ locale: "de", missing: ["a"] })]);

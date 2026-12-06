@@ -12,11 +12,11 @@ import { parseSvelte } from "./svelte.js";
  */
 export function parseSource(code: string, filename: string): ParsedSource {
   switch (extname(filename)) {
-    case ".svelte":
-      return { regions: parseSvelte(code, filename) };
     case ".astro":
       return { regions: parseAstro(code, filename) };
+    case ".svelte":
+      return { regions: parseSvelte(code, filename) };
     default:
-      return { regions: [{ root: parseScript(code, filename), offset: 0 }] };
+      return { regions: [{ offset: 0, root: parseScript(code, filename) }] };
   }
 }
