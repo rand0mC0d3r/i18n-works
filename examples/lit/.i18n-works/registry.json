@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_b69bc8f5c07242b5": {
+      "id": "msg_b69bc8f5c07242b5",
+      "source": "Welcome to Lit",
+      "component": "<module>",
+      "fingerprint": "2e2a56ce1ae72fd1c272463f",
+      "location": "/home/bogdan/git/i18n-works/examples/lit/src/greeting-card.ts:305",
+      "status": "active",
+      "firstSeen": "2026-12-06T11:05:05.051Z",
+      "lastSeen": "2026-12-06T11:06:55.085Z"
+    },
+    "msg_6d5f9a3f71184497": {
+      "id": "msg_6d5f9a3f71184497",
+      "source": "{count} files",
+      "component": "<module>",
+      "fingerprint": "7a6b6c152692bfd27bd3544f",
+      "location": "/home/bogdan/git/i18n-works/examples/lit/src/greeting-card.ts:342",
+      "status": "active",
+      "firstSeen": "2026-12-06T11:05:05.051Z",
+      "lastSeen": "2026-12-06T11:06:55.085Z"
+    }
+  },
+  "costs": {}
+}

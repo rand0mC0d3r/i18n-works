@@ -212,3 +212,14 @@ Preact and Qwik were added as examples. The Preact floor was found by building e
 - `useState` and `useEffect` work on Preact 10.5.2. `useSyncExternalStore` needs Preact 10.11 or later, so the runtime pattern avoids it.
 - `@preact/preset-vite` 2.5.0 is the lowest preset whose peer range includes Vite 4. Preset 2.0.0 peers only Vite 2.
 - Qwik's client `render()` pushes `on*$` props into the element context and does not write `on:click` or `on:change` attributes. Only the SSR pause step writes them, and qwikloader needs them. In client-only mode, handlers never fire and the text never changes, even when the render target is `document.body`. Qwik needs server rendering before it can support a runtime switcher.
+
+## 2026-12-06: Lit needs legacy decorators under TypeScript 7, and AnalogJS drops the transform
+
+Lit was added as an example. Its `@property` field decorators are the legacy form, so TypeScript 7 rejects them with TS1240 and TS1270 under standard decorator rules. [tsconfig.json](../examples/lit/tsconfig.json) sets `experimentalDecorators` to `true` and `useDefineForClassFields` to `false`, as Lit's own docs advise.
+
+AnalogJS was dropped. Its Angular compiler creates the program from disk in `buildStart` and emits from that program, so the rewrite from our `transform` hook never reaches the output. Setting `ngp` or the compilation-api mode did not change this. It needs a change in AnalogJS, not in this plugin.
+
+**What to remember**
+
+- Lit's `@property` field decorators need `experimentalDecorators: true` and `useDefineForClassFields: false` under TypeScript 7. Without them the build fails before any i18n-works code runs.
+- A plugin that rewrites code in `transform` only works if the framework's compiler emits from the code it received. Frameworks that build their own program from disk, such as AnalogJS (`readFile` override and `buildStart` in `ngtsc-compile-plugin.js`), discard the rewrite. Check this with a build that greps for the translated text before adding a framework.
