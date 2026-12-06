@@ -8,9 +8,14 @@ trailingComma = "all"
 
 # Built-in enhancements
 sortImports = true
-sortPackageJson = true
-jsdoc = true
+sortPackageJson = { sortScripts = true }
 
+[fmt.jsdoc]
+capitalizeDescriptions = true
+descriptionWithDot = true
+descriptionTag = false
+addDefaultToDescription = true
+commentLineStrategy = "singleLine"
 
 [lint]
 plugins = ["unused-imports", "import"]
@@ -55,6 +60,7 @@ ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "example
 "import/no-self-import" = "error"
 "import/no-unresolved" = "error"
 
+"no-array-constructor" = "error"
 "no-async-promise-executor" = "error"
 "no-constant-binary-expression" = "error"
 "no-constant-condition" = "error"
@@ -67,18 +73,24 @@ ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "example
 "no-loss-of-precision" = "error"
 "no-nested-ternary" = "error"
 "no-new-func" = "error"
+"no-new-native-nonconstructor" = "error"
 "no-new-wrappers" = "error"
 "no-prototype-builtins" = "error"
+"no-regex-spaces" = "error"
 "no-script-url" = "error"
 "no-self-compare" = "error"
+"no-sparse-arrays" = "error"
 "no-template-curly-in-string" = "error"
 "no-throw-literal" = "error"
+"no-unexpected-multiline" = "error"
 "no-unmodified-loop-condition" = "error"
 "no-unreachable-loop" = "error"
 "no-unreachable" = "error"
 "no-unsafe-finally" = "error"
+"no-unsafe-negation" = "error"
 "no-unsafe-optional-chaining" = "error"
 "no-useless-catch" = "error"
+"no-useless-escape" = "error"
 "no-var" = "error"
 
 "prefer-const" = "error"

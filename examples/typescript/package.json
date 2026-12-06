@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
     "build": "tsc && vite build",
     "build:de": "I18N_WORKS_LOCALE=de vite build",
     "build:runtime": "I18N_DELIVERY=runtime vite build",
+    "dev": "vite",
     "preview": "vite preview"
   },
   "dependencies": {
