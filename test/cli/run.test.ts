@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runCli } from "../../src/cli/run.js";
 import type { Registry, RegistryEntry } from "../../src/types.js";
 
-const browser = vi.hoisted(() => ({ run: vi.fn((): Promise<void> => Promise.resolve()) }));
+const browser = vi.hoisted(() => ({ run: vi.fn<() => Promise<void>>(() => Promise.resolve()) }));
 vi.mock("../../src/cli/browse-terminal.js", () => ({ runBrowser: browser.run }));
 
 const OLD = "2020-01-01T00:00:00.000Z";

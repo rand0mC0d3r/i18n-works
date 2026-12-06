@@ -209,7 +209,7 @@ describe("corrupt file handling", () => {
   it("returns the fallback and keeps a backup of a corrupt JSON file", async () => {
     const file = path.join(dir, "catalog.json");
     await writeFile(file, "{not json");
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     const value = await readJsonFile(file, { fallback: true }, warn);
     expect(value).toEqual({ fallback: true });
     expect(warn).toHaveBeenCalledTimes(1);
@@ -221,7 +221,7 @@ describe("corrupt file handling", () => {
   it("loads an empty registry when the registry file is corrupt", async () => {
     const file = path.join(dir, "registry.json");
     await writeFile(file, "{bad");
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     const registry: Registry = await loadRegistry(file, warn);
     expect(registry).toEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
@@ -231,7 +231,7 @@ describe("corrupt file handling", () => {
   it("loads an empty registry when the registry header has an unknown version", async () => {
     const file = path.join(dir, "registry.json");
     await writeFile(file, JSON.stringify({ entries: {}, version: 99 }));
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     expect(await loadRegistry(file, warn)).toEqual({ costs: {}, entries: {}, version: 1 });
     expect(warn).toHaveBeenCalled();
   });
@@ -249,7 +249,7 @@ describe("corrupt file handling", () => {
       status: "active",
     };
     await writeFile(file, JSON.stringify({ entries: { msg_a: valid, msg_b: { id: "msg_b" } }, version: 1 }));
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
     expect(Object.keys(registry.entries)).toEqual(["msg_a"]);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("msg_b"));
@@ -273,7 +273,7 @@ describe("corrupt file handling", () => {
       file,
       JSON.stringify({ costs: { call_a: call, call_b: { id: "call_b" } }, entries: {}, version: 1 }),
     );
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
     expect(registry.costs).toEqual({ call_a: call });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("call_b"));
@@ -285,7 +285,7 @@ describe("corrupt file handling", () => {
   it("drops non-text values from a locale file", async () => {
     const file = path.join(dir, "de.json");
     await writeFile(file, JSON.stringify({ messages: { a: "Speichern", b: 3 }, sources: { a: "Save" } }));
-    const warn = vi.fn();
+    const warn = vi.fn<(message: string) => void>();
     expect(await readLocaleFile(file, warn)).toEqual({ messages: { a: "Speichern" }, sources: { a: "Save" } });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('"b"'));
   });

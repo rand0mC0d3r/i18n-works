@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { AnthropicProvider } from "../../src/ai/anthropic.js";
 import { GeminiProvider } from "../../src/ai/gemini.js";
 import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "../../src/ai/presets.js";
-import type { TranslationRequest } from "../../src/types.js";
+import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request: TranslationRequest = { context: "", id: "a", source: "Save" };
 const input = { messages: [request], sourceLocale: "en", targetLocale: "de" };
@@ -22,10 +22,10 @@ const chatResponse = () =>
   );
 
 describe("provider presets", () => {
-  let fetchMock: ReturnType<typeof vi.fn>;
+  let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
-    fetchMock = vi.fn().mockImplementation(() => Promise.resolve(chatResponse()));
+    fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(chatResponse()));
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {
@@ -53,7 +53,7 @@ describe("provider presets", () => {
   });
 
   it("labels usage with the hosted or local service name", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     await must(hosted(HostedService.Mistral, "key")).translate({ ...input, onUsage });
     expect(onUsage).toHaveBeenLastCalledWith(
       expect.objectContaining({ provider: "openai-compatible", service: "mistral" }),

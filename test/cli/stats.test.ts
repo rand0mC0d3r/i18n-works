@@ -114,7 +114,7 @@ describe("stats", () => {
   it("passes invalid locale file contents to onWarning and drops them", async () => {
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: { a: entry("a") }, version: 1 }));
     await writeFile(path.join(outDir, "locales", "de.json"), "{not json");
-    const onWarning = vi.fn();
+    const onWarning = vi.fn<(message: string) => void>();
 
     const { report } = await stats({ onWarning, root });
 

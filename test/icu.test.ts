@@ -10,7 +10,7 @@ describe("argumentNames", () => {
   });
 
   it("throws for a message that is not valid ICU", () => {
-    expect(() => argumentNames("Use {")).toThrow();
+    expect(() => argumentNames("Use {")).toThrow(SyntaxError);
   });
 });
 

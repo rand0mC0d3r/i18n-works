@@ -23,6 +23,13 @@ plugins = ["unused-imports", "import", "perfectionist"]
 typeAware = true
 ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "examples/**"]
 
+[lint.categories]
+# suspicious = "error"
+# pedantic = "warn"
+perf = "error"
+# style = "warn"
+correctness = "error"
+
 [lint.rules]
 "@typescript-eslint/await-thenable" = "error"
 "@typescript-eslint/consistent-type-imports" = "error"

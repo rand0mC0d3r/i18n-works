@@ -129,7 +129,7 @@ describe("buildCatalogs", () => {
 
   it("builds the source catalogue and translates every requested locale", async () => {
     const provider: TranslationProvider = {
-      translate: vi.fn(({ messages, targetLocale }: Parameters<TranslationProvider["translate"]>[0]) =>
+      translate: vi.fn<TranslationProvider["translate"]>(({ messages, targetLocale }) =>
         Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `${targetLocale}:${m.source}`]))),
       ),
     };
@@ -156,7 +156,9 @@ describe("buildCatalogs", () => {
   it("keeps the previous file for a locale whose translation threw and reports the error", async () => {
     const error = new Error("quota exceeded");
     const provider: TranslationProvider = {
-      translate: vi.fn(({ targetLocale }) => (targetLocale === "fr" ? Promise.reject(error) : Promise.resolve({}))),
+      translate: vi.fn<TranslationProvider["translate"]>(({ targetLocale }) =>
+        targetLocale === "fr" ? Promise.reject(error) : Promise.resolve({}),
+      ),
     };
     const result = await buildCatalogs({
       ...baseInput,
@@ -170,7 +172,7 @@ describe("buildCatalogs", () => {
   });
 
   it("uses the previous locale file when one exists and does not translate messages already stored", async () => {
-    const translate = vi.fn(() => Promise.resolve({}));
+    const translate = vi.fn<TranslationProvider["translate"]>(() => Promise.resolve({}));
     const provider: TranslationProvider = { translate };
     const first = await buildCatalogs({
       ...baseInput,
@@ -224,7 +226,7 @@ describe("buildCatalogs", () => {
 
   it("keeps partial translations from a locale whose batches partly failed", async () => {
     const provider: TranslationProvider = {
-      translate: vi.fn(({ messages }: Parameters<TranslationProvider["translate"]>[0]) =>
+      translate: vi.fn<TranslationProvider["translate"]>(({ messages }) =>
         Promise.reject(new PartialTranslationError("1 messages failed", { [messages[0].id]: "Speichern" }, 1)),
       ),
     };
@@ -343,7 +345,7 @@ describe("mapWithConcurrency", () => {
 
   it("returns an empty result for no items and treats a non-positive limit as one", async () => {
     expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toEqual([]);
-    const task = vi.fn((n: number) => Promise.resolve(n));
+    const task = vi.fn<(n: number) => Promise<number>>((n) => Promise.resolve(n));
     expect(await mapWithConcurrency([1, 2], 0, task)).toEqual([
       { status: "fulfilled", value: 1 },
       { status: "fulfilled", value: 2 },

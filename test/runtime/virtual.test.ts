@@ -144,8 +144,8 @@ describe("generated setLocale", () => {
     function storage(initial: Record<string, string> = {}) {
       const values = new Map(Object.entries(initial));
       return {
-        getItem: vi.fn((key: string) => values.get(key) ?? null),
-        setItem: vi.fn((key: string, value: string) => {
+        getItem: vi.fn<(key: string) => null | string>((key) => values.get(key) ?? null),
+        setItem: vi.fn<(key: string, value: string) => void>((key, value) => {
           values.set(key, value);
         }),
       };
@@ -176,7 +176,7 @@ describe("generated setLocale", () => {
 
     it("stores the chosen locale and reloads the page instead of switching in memory", async () => {
       const store = storage();
-      const reload = vi.fn();
+      const reload = vi.fn<() => void>();
       vi.stubGlobal("localStorage", store);
       vi.stubGlobal("location", { reload });
       vi.stubGlobal("navigator", { languages: ["en-US"] });
@@ -189,7 +189,7 @@ describe("generated setLocale", () => {
 
     it("does not store or reload when the locale is already active", async () => {
       const store = storage();
-      const reload = vi.fn();
+      const reload = vi.fn<() => void>();
       vi.stubGlobal("localStorage", store);
       vi.stubGlobal("location", { reload });
       vi.stubGlobal("navigator", { languages: ["en-US"] });
@@ -201,7 +201,7 @@ describe("generated setLocale", () => {
 
     it("switches in memory when the choice cannot be saved", async () => {
       vi.spyOn(console, "warn").mockImplementation(() => undefined);
-      const reload = vi.fn();
+      const reload = vi.fn<() => void>();
       vi.stubGlobal("localStorage", {
         getItem: () => null,
         setItem: () => {

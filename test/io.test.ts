@@ -26,7 +26,7 @@ describe("io and catalog helpers", () => {
 
   describe("readJsonFile", () => {
     it("returns the fallback silently when the file is missing", async () => {
-      const warn = vi.fn();
+      const warn = vi.fn<(message: string) => void>();
       expect(await readJsonFile(path.join(dir, "missing.json"), { a: 1 }, warn)).toEqual({ a: 1 });
       expect(warn).not.toHaveBeenCalled();
     });
@@ -38,7 +38,7 @@ describe("io and catalog helpers", () => {
     });
 
     it("warns and returns the fallback when the file cannot be read for another reason", async () => {
-      const warn = vi.fn();
+      const warn = vi.fn<(message: string) => void>();
       expect(await readJsonFile(dir, "fallback", warn)).toBe("fallback");
       expect(warn).toHaveBeenCalledWith(expect.stringMatching(/could not read .*EISDIR/));
     });
@@ -46,7 +46,7 @@ describe("io and catalog helpers", () => {
     it("moves a corrupt file aside, warns, and returns the fallback", async () => {
       const file = path.join(dir, "bad.json");
       await writeFile(file, "{not json");
-      const warn = vi.fn();
+      const warn = vi.fn<(message: string) => void>();
       expect(await readJsonFile(file, [], warn)).toEqual([]);
       expect(warn).toHaveBeenCalledWith(expect.stringMatching(/is not valid JSON .* moved to .*bad\.json\.corrupt-/));
       const backups = (await readdir(dir)).filter((name) => name.startsWith("bad.json.corrupt-"));

@@ -44,11 +44,11 @@ interface Hooks {
 }
 
 const context = (): Ctx => ({
-  error: vi.fn((message: string) => {
+  error: vi.fn<(message: string) => never>((message) => {
     throw new Error(message);
   }),
-  info: vi.fn(),
-  warn: vi.fn(),
+  info: vi.fn<(message: string) => void>(),
+  warn: vi.fn<(message: string) => void>(),
 });
 
 const fakeProvider = (): TranslationProvider & { calls: TranslationRequest[][] } => {
@@ -77,7 +77,11 @@ describe("i18nWorks plugin", () => {
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-plugin-"));
     await mkdir(path.join(root, "src"), { recursive: true });
-    logger = { error: vi.fn(), info: vi.fn(), warn: vi.fn() };
+    logger = {
+      error: vi.fn<(message: string) => void>(),
+      info: vi.fn<(message: string) => void>(),
+      warn: vi.fn<(message: string) => void>(),
+    };
     delete process.env["I18N_WORKS_LOCALE"];
   });
 
@@ -406,19 +410,22 @@ describe("i18nWorks plugin", () => {
       const handlers: Record<string, (file: string) => void> = {};
       return {
         handlers,
-        moduleGraph: { getModuleById: vi.fn(() => ({ id: "runtime" })), invalidateModule: vi.fn() },
+        moduleGraph: {
+          getModuleById: vi.fn<(id: string) => unknown>(() => ({ id: "runtime" })),
+          invalidateModule: vi.fn<(module: unknown) => void>(),
+        },
         watcher: {
           on: (event, handler) => {
             handlers[event] = handler;
           },
         },
-        ws: { send: vi.fn() },
+        ws: { send: vi.fn<(payload: unknown) => void>() },
       };
     }
 
     it("restarts the dev server when vite-i18n.config.js changes, and ignores other files", () => {
       const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
-      const restart = vi.fn(() => Promise.resolve());
+      const restart = vi.fn<() => Promise<void>>(() => Promise.resolve());
       const dev = { ...server(), restart };
       hooks.configureServer(dev);
 
@@ -431,7 +438,7 @@ describe("i18nWorks plugin", () => {
 
     it("logs an error when the dev server cannot restart after the options file changes", async () => {
       const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
-      const restart = vi.fn(() => Promise.reject(new Error("port in use")));
+      const restart = vi.fn<() => Promise<void>>(() => Promise.reject(new Error("port in use")));
       const dev = { ...server(), restart };
       hooks.configureServer(dev);
 

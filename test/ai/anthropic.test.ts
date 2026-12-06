@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { AnthropicProvider } from "../../src/ai/anthropic.js";
 import type { PartialTranslationError } from "../../src/errors.js";
-import type { TranslationRequest } from "../../src/types.js";
+import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
@@ -18,12 +18,12 @@ const messageResponse = (text: string, status = 200) =>
   new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
 
 describe("AnthropicProvider", () => {
-  let fetchMock: ReturnType<typeof vi.fn>;
+  let fetchMock: Mock<typeof fetch>;
   const provider = (extra = {}) =>
     new AnthropicProvider({ apiKey: "sk-ant-test", model: "claude-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
-    fetchMock = vi.fn();
+    fetchMock = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -48,7 +48,7 @@ describe("AnthropicProvider", () => {
   });
 
   it("reports the provider, model, token counts and batch IDs to onUsage", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -71,7 +71,7 @@ describe("AnthropicProvider", () => {
   });
 
   it("reports missing token counts as undefined when the response has no usage", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(messageResponse(JSON.stringify({ a: "Speichern" })));
     await provider().translate({ ...input([request("a")]), onUsage });
 

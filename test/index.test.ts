@@ -204,7 +204,7 @@ describe("OpenAICompatibleProvider", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("sends the API key as a bearer token and validates the response", async () => {
-    const fetchMock = vi.fn((_url: string, _init?: RequestInit) =>
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((_url, _init) =>
       Promise.resolve(
         new Response(
           JSON.stringify({

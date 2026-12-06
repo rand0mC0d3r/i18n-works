@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import type { PartialTranslationError } from "../../src/errors.js";
-import type { TranslationRequest } from "../../src/types.js";
+import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
@@ -20,12 +20,12 @@ const chatResponse = (content: string, status = 200) =>
   });
 
 describe("OpenAICompatibleProvider", () => {
-  let fetchMock: ReturnType<typeof vi.fn>;
+  let fetchMock: Mock<typeof fetch>;
   const provider = (extra = {}) =>
     new OpenAICompatibleProvider({ apiKey: "sk-test", model: "gpt-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
-    fetchMock = vi.fn();
+    fetchMock = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -106,7 +106,7 @@ describe("OpenAICompatibleProvider", () => {
   });
 
   it("reports the OpenAI provider and token counts to onUsage", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -130,7 +130,7 @@ describe("OpenAICompatibleProvider", () => {
   });
 
   it("reports a custom endpoint as openai-compatible", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
     await provider({ baseURL: "http://localhost:11434/v1" }).translate({ ...input([request("a")]), onUsage });
 
@@ -138,7 +138,7 @@ describe("OpenAICompatibleProvider", () => {
   });
 
   it("treats a null usage block as unreported token counts", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -189,11 +189,11 @@ describe("OpenAICompatibleProvider", () => {
 
   it("returns nothing for an empty choices list", async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ choices: [] }), { status: 200 }));
-    await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow();
+    await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("returned no content");
   });
 
   it("reports usage for a billed reply that fails to parse, before the error is thrown", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({

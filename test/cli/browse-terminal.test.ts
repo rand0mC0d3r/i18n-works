@@ -16,7 +16,7 @@ const languages: Language[] = [
 ];
 
 function streams({ columns, rows, tty = false }: { columns?: number; rows?: number; tty?: boolean } = {}) {
-  const input = Object.assign(new PassThrough(), { isTTY: tty, setRawMode: vi.fn() });
+  const input = Object.assign(new PassThrough(), { isTTY: tty, setRawMode: vi.fn<(mode: boolean) => unknown>() });
   const output = new PassThrough() as PassThrough & { columns?: number; rows?: number };
   if (columns !== undefined) output.columns = columns;
   if (rows !== undefined) output.rows = rows;
@@ -153,7 +153,7 @@ describe("runBrowser", () => {
     };
 
     it("asks before pruning: x opens the question, y prunes and redraws with the new notice", async () => {
-      const prune = vi.fn(() => Promise.resolve(quiet));
+      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.resolve(quiet));
       const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
       const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
@@ -173,7 +173,7 @@ describe("runBrowser", () => {
     });
 
     it("cancels the question on any key other than y", async () => {
-      const prune = vi.fn(() => Promise.resolve(quiet));
+      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.resolve(quiet));
       const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
       const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
@@ -185,7 +185,7 @@ describe("runBrowser", () => {
     });
 
     it("shows why the prune failed and keeps the languages", async () => {
-      const prune = vi.fn(() => Promise.reject(new Error("disk full")));
+      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.reject(new Error("disk full")));
       const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
       const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
       await tick();
@@ -198,7 +198,7 @@ describe("runBrowser", () => {
 
     it("ignores keys while a prune is running", async () => {
       let finish: ((data: BrowserData) => void) | undefined;
-      const prune = vi.fn(
+      const prune = vi.fn<() => Promise<BrowserData>>(
         () =>
           new Promise<BrowserData>((resolve) => {
             finish = resolve;
@@ -230,7 +230,7 @@ describe("runBrowser", () => {
   describe("translate", () => {
     it("runs the translation on t, shows progress, then the result and the reloaded languages", async () => {
       let finish: ((data: BrowserData) => void) | undefined;
-      const translate = vi.fn(
+      const translate = vi.fn<() => Promise<BrowserData>>(
         () =>
           new Promise<BrowserData>((resolve) => {
             finish = resolve;
@@ -263,7 +263,7 @@ describe("runBrowser", () => {
     });
 
     it("shows the failure in the status line and keeps the browser open", async () => {
-      const translate = vi.fn(() => Promise.reject(new Error("provider offline")));
+      const translate = vi.fn<() => Promise<BrowserData>>(() => Promise.reject(new Error("provider offline")));
       const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
       const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, output, translate });
       await tick();
@@ -275,7 +275,7 @@ describe("runBrowser", () => {
     });
 
     it("ignores t when no translate callback is given, and ignores it on the comparison view", async () => {
-      const translate = vi.fn(() =>
+      const translate = vi.fn<() => Promise<BrowserData>>(() =>
         Promise.resolve({ costs: NO_COSTS, inspector: NO_INSPECTOR, languages, notice: undefined, report: undefined }),
       );
       const plain = streams({ columns: 80, rows: 12, tty: true });

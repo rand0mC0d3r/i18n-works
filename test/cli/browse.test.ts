@@ -11,7 +11,9 @@ import { browse, listLanguages } from "../../src/cli/browse.js";
 type BrowserIo = Parameters<typeof runBrowser>[2];
 
 const browser = vi.hoisted(() => ({
-  run: vi.fn((_languages?: unknown, _sourceLocale?: unknown, _io?: BrowserIo): Promise<void> => Promise.resolve()),
+  run: vi.fn<(_languages?: unknown, _sourceLocale?: unknown, _io?: BrowserIo) => Promise<void>>(() =>
+    Promise.resolve(),
+  ),
 }));
 vi.mock("../../src/cli/browse-terminal.js", () => ({ runBrowser: browser.run }));
 
@@ -59,7 +61,7 @@ describe("listLanguages", () => {
 
   it("passes invalid locale file contents to onWarning", async () => {
     await writeFile(path.join(localesDir, "de.json"), JSON.stringify({ messages: { a: 1 }, sources: {} }));
-    const onWarning = vi.fn();
+    const onWarning = vi.fn<(message: string) => void>();
     const { languages } = await listLanguages({ onWarning, root });
     expect(onWarning).toHaveBeenCalled();
     expect(languages.map((language) => language.locale)).toEqual(["de", "en"]);

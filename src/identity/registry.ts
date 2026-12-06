@@ -69,7 +69,7 @@ function sortByKey<T>(items: T[], keyOf: (item: T) => string): void {
  * the rest pair by position. Queues keep the sorted order of `previous`, so the first untaken match is used.
  */
 function pairEntries(current: ExtractedMessage[], previous: RegistryEntry[]): (RegistryEntry | undefined)[] {
-  const pairs = new Array<RegistryEntry | undefined>(current.length);
+  const pairs = Array.from<RegistryEntry | undefined>({ length: current.length });
   const taken = new Set<RegistryEntry>();
   const byComponent = new Map<string, { entries: RegistryEntry[]; next: number }>();
   for (const entry of previous) {

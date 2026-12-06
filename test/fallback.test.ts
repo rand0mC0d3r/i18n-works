@@ -47,7 +47,7 @@ describe("FallbackProvider", () => {
   });
 
   it("falls back to the next provider when the primary throws", async () => {
-    const onFallback = vi.fn();
+    const onFallback = vi.fn<(message: string) => void>();
     const primary = fake(() => Promise.reject(new Error("401 unauthorized")));
     const secondary = fake(() => Promise.resolve({ a: "A", b: "B", c: "C" }));
     const provider = resolveProvider({ anthropic: primary, openai: secondary, primary: "anthropic" }, onFallback);
@@ -58,7 +58,7 @@ describe("FallbackProvider", () => {
   });
 
   it("describes a thrown value that is not an Error by its string form", async () => {
-    const onFallback = vi.fn();
+    const onFallback = vi.fn<(message: string) => void>();
     // Deliberately a non-Error rejection reason: the fallback message must use its string form.
     // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the test needs a non-Error reason
     const primary = fake(() => Promise.reject("quota exhausted"));
@@ -124,7 +124,7 @@ describe("FallbackProvider", () => {
   });
 
   it("counts a provider that throws undefined as a failure and falls back", async () => {
-    const onFallback = vi.fn();
+    const onFallback = vi.fn<(message: string) => void>();
     // Deliberately a non-Error rejection reason: a bare `undefined` must still trigger the fallback.
     // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the test needs an undefined reason
     const primary = fake(() => Promise.reject(undefined));
@@ -142,7 +142,7 @@ describe("FallbackProvider", () => {
   });
 
   it("reports a provider that silently leaves messages out before sending them on", async () => {
-    const onFallback = vi.fn();
+    const onFallback = vi.fn<(message: string) => void>();
     const provider = new FallbackProvider(
       [
         { name: "anthropic", provider: fake(() => Promise.resolve({ a: "A" })) },

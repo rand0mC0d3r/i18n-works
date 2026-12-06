@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { GeminiProvider } from "../../src/ai/gemini.js";
 import type { PartialTranslationError } from "../../src/errors.js";
-import type { TranslationRequest } from "../../src/types.js";
+import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
@@ -20,12 +20,12 @@ const generateResponse = (text: string, status = 200) =>
   );
 
 describe("GeminiProvider", () => {
-  let fetchMock: ReturnType<typeof vi.fn>;
+  let fetchMock: Mock<typeof fetch>;
   const provider = (extra = {}) =>
     new GeminiProvider({ apiKey: "gemini-test-key", model: "gemini-test", retryDelayMs: 0, ...extra });
 
   beforeEach(() => {
-    fetchMock = vi.fn();
+    fetchMock = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -48,7 +48,7 @@ describe("GeminiProvider", () => {
   });
 
   it("reports the Gemini provider and token counts to onUsage", async () => {
-    const onUsage = vi.fn();
+    const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -98,7 +98,7 @@ describe("GeminiProvider", () => {
 
   it("returns nothing for an empty candidate list", async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ candidates: [] }), { status: 200 }));
-    await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow();
+    await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("returned no content");
   });
 
   it("ignores parts that carry no text", async () => {

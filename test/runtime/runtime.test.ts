@@ -23,7 +23,9 @@ describe("resolveLocale", () => {
 
 describe("createLocaleLoader", () => {
   it("loads a catalogue once and serves later requests from the cache", async () => {
-    const loader = vi.fn(() => Promise.resolve({ default: { a: "A" } }));
+    const loader = vi.fn<() => Promise<{ default: Record<string, string> }>>(() =>
+      Promise.resolve({ default: { a: "A" } }),
+    );
     const load = createLocaleLoader({ en: loader });
     expect(await load("en")).toEqual({ a: "A" });
     expect(await load("en")).toEqual({ a: "A" });
@@ -44,7 +46,7 @@ describe("createLocaleLoader", () => {
 
   it("does not cache a failed load, so the next request tries again", async () => {
     const loader = vi
-      .fn()
+      .fn<() => Promise<{ default: Record<string, string> }>>()
       .mockRejectedValueOnce(new Error("network"))
       .mockResolvedValueOnce({ default: { a: "A" } });
     const load = createLocaleLoader({ en: loader });
@@ -54,7 +56,9 @@ describe("createLocaleLoader", () => {
   });
 
   it("serves a primed catalogue without calling the loader", async () => {
-    const loader = vi.fn(() => Promise.resolve({ default: { a: "old" } }));
+    const loader = vi.fn<() => Promise<{ default: Record<string, string> }>>(() =>
+      Promise.resolve({ default: { a: "old" } }),
+    );
     const load = createLocaleLoader({ de: loader });
     load.prime("de", { a: "new" });
     expect(await load("de")).toEqual({ a: "new" });
