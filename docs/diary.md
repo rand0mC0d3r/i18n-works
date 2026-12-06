@@ -4,6 +4,12 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-06: Lint rules left off on purpose
+
+- `func-style` is set to `["error", "declaration", { allowArrowFunctions = true }]` in [bunfig.toml](../bunfig.toml). The default `expression` flags 243 `function` declarations, which is the codebase style. The `declaration` setting flags only `const f = function () {}` and currently has no hits.
+- `no-continue` stays off. Its 16 hits are loop guard clauses, and rewriting them as nested `if`s makes the code harder to read.
+- `n/no-sync` stays off. Its 36 hits are mostly test setup and build-time CLI or config reads, where sync I/O is deliberate. The browser runtime has none.
+
 ## 2026-12-06: Strict lint rules and what was turned off
 
 The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Most were auto-fixable. Three decisions were made on purpose.

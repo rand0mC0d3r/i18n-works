@@ -33,10 +33,6 @@ restriction = "error"
 
 
 [lint.rules]
-"n/no-sync" = "off"
-"func-style" = "off"
-"no-continue" = "off"
-
 "@typescript-eslint/consistent-type-definitions" = "off"
 "@typescript-eslint/consistent-type-imports" = "error"
 "@typescript-eslint/init-declarations" = "off"
@@ -119,7 +115,9 @@ restriction = "error"
 "max-statements" = "off"
 "n/callback-return" = "error"
 "n/no-process-env" = "off"
+"n/no-sync" = "off"
 "n/no-top-level-await" = "off"
+"no-continue" = "off"
 "one-var" = "off"
 "oxc/no-async-await" = "off"
 "oxc/no-optional-chaining" = "off"
@@ -135,6 +133,8 @@ restriction = "error"
 "require-unicode-regexp" = "off"
 "sort-imports" = "off"
 "unused-imports/no-unused-imports" = "error"
+
+"func-style" = ["error", "declaration", { allowArrowFunctions = true }]
 "no-duplicate-imports" = ["error", {
   allowSeparateTypeImports = true,
 }]
