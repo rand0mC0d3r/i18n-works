@@ -15,7 +15,8 @@ import {
 // Node-side validation only. Nothing here may be imported by the runtime module, which is embedded via toString().
 
 /** A key that may be absent or explicitly `undefined`, as in options set from unset environment variables. */
-const optionalUndefined = <T>(schema: Schema<T>) => optional(union(schema, literal(undefined)));
+const optionalUndefined = <T>(schema: Schema<T>): Schema<T | undefined> & { readonly optional: true } =>
+  optional(union(schema, literal(undefined)));
 
 /** A token count that may be absent or null, as some servers send for usage they do not measure. */
 const tokenCount = optional(union(number, literal(null)));

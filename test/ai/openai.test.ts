@@ -5,9 +5,15 @@ import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
-const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+const input = (
+  messages: TranslationRequest[],
+): { messages: TranslationRequest[]; sourceLocale: string; targetLocale: string } => ({
+  messages,
+  sourceLocale: "en",
+  targetLocale: "de",
+});
 
-const provider = (extra = {}) =>
+const provider = (extra = {}): OpenAICompatibleProvider =>
   new OpenAICompatibleProvider({ apiKey: "sk-test", model: "gpt-test", retryDelayMs: 0, ...extra });
 
 type ChatBody = {
@@ -17,7 +23,7 @@ type ChatBody = {
   temperature: number;
 };
 
-const chatResponse = (content: string, status = 200) =>
+const chatResponse = (content: string, status = 200): Response =>
   new Response(JSON.stringify({ choices: [{ finish_reason: "stop", message: { content, role: "assistant" } }] }), {
     status,
   });

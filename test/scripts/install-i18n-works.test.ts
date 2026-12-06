@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const SCRIPT = fileURLToPath(new URL("../../scripts/install-i18n-works.mjs", import.meta.url));
 
-function runInstaller(dir: string, ...args: string[]) {
+function runInstaller(dir: string, ...args: string[]): { output: string; status: null | number } {
   const result = spawnSync(process.execPath, [SCRIPT, "--dir", dir, ...args], { encoding: "utf8" });
   return { output: `${result.stdout}${result.stderr}`, status: result.status };
 }

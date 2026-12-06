@@ -23,12 +23,12 @@ export class FallbackProvider implements TranslationProvider {
    * @param providers Providers in the order they should be tried.
    * @param onFallback Called with a human-readable message each time a provider hands work to the next one.
    */
-  constructor(
+  public constructor(
     private readonly providers: NamedProvider[],
     private readonly onFallback?: (message: string) => void,
   ) {}
 
-  async translate(input: TranslateInput): Promise<Catalog> {
+  public async translate(input: TranslateInput): Promise<Catalog> {
     const result: Catalog = {};
     let remaining = input.messages;
     // Kept as a box so that a provider throwing `undefined` still counts as a failure.

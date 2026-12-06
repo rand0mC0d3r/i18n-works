@@ -63,3 +63,28 @@ export function walk(root: Node, visit: Visitor): void {
   };
   visitNode(root);
 }
+
+const isFunction = (node: Node, parent: Node | undefined): boolean => {
+  if (node.type === "FunctionExpression") {
+    // Methods are not function expressions in Babel, so they are skipped here to keep component names identical.
+    const isMethod =
+      parent?.type === "MethodDefinition" || (parent?.type === "Property" && (parent.method || parent.kind !== "init"));
+    return !isMethod;
+  }
+  return node.type === "FunctionDeclaration" || node.type === "ArrowFunctionExpression";
+};
+
+/**
+ * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
+ * step back. `fallback` names calls outside any function.
+ */
+export function componentName(ancestors: Node[], fallback: string): string {
+  let index = ancestors.length - 1;
+  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
+  if (index < 0) return fallback;
+  const fn = ancestors[index];
+  const parent = index > 0 ? ancestors[index - 1] : undefined;
+  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
+  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
+  return "<anonymous>";
+}

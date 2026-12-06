@@ -6,10 +6,10 @@ const MAX_RETRY_AFTER_MS = 60_000;
  * may succeed; `retryAfterMs` carries the server's Retry-After hint when one was sent.
  */
 export class ProviderError extends Error {
-  constructor(
+  public constructor(
     message: string,
-    readonly retryable: boolean,
-    readonly retryAfterMs?: number,
+    public readonly retryable: boolean,
+    public readonly retryAfterMs?: number,
   ) {
     super(message);
   }

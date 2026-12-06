@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { runBrowser } from "../../src/cli/browse-terminal.js";
 import { browse, listLanguages } from "../../src/cli/browse.js";
+import type { CallCost } from "../../src/types.js";
 
 type BrowserIo = Parameters<typeof runBrowser>[2];
 
@@ -20,9 +21,9 @@ vi.mock("../../src/cli/browse-terminal.js", () => ({ runBrowser: browser.run }))
 const OLD = "2020-01-01T00:00:00.000Z";
 
 /** A stream that reports itself as a terminal, or not, the way `process.stdin` and `process.stdout` do. */
-const stream = (isTTY: boolean) => Object.assign(new PassThrough(), { isTTY });
+const stream = (isTTY: boolean): PassThrough & { isTTY: boolean } => Object.assign(new PassThrough(), { isTTY });
 
-const call = (id: string, at: string, cost?: number) => ({
+const call = (id: string, at: string, cost?: number): CallCost => ({
   at,
   cost,
   id,
@@ -38,7 +39,20 @@ const call = (id: string, at: string, cost?: number) => ({
 let root: string;
 let localesDir: string;
 
-const entry = (id: string, status: string, lastSeen: string) => ({
+const entry = (
+  id: string,
+  status: string,
+  lastSeen: string,
+): {
+  component: string;
+  fingerprint: string;
+  firstSeen: string;
+  id: string;
+  lastSeen: string;
+  location: string;
+  source: string;
+  status: string;
+} => ({
   component: "App",
   fingerprint: id,
   firstSeen: OLD,
@@ -50,7 +64,7 @@ const entry = (id: string, status: string, lastSeen: string) => ({
 });
 
 /** Gives every test in the enclosing describe a fresh project with an English and a German catalogue. */
-function useBrowseProject() {
+function useBrowseProject(): void {
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
     localesDir = path.join(root, ".i18n-works", "locales");

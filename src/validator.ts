@@ -46,7 +46,7 @@ const checkAt = <T>(schema: Schema<T>, value: unknown, key: PathKey, issues: Iss
   return checked;
 };
 
-const mustBe = (expected: string) => `must be ${expected}`;
+const mustBe = (expected: string): string => `must be ${expected}`;
 
 const primitive = <T>(expected: string, accepts: (value: unknown) => value is T): Schema<T> => ({
   expected,
@@ -79,7 +79,7 @@ export function literal<const V extends string | number | boolean | null | undef
 export function narrow<T>(base: Schema<T>, predicate: (value: T) => boolean, expected: string): Schema<T> {
   return {
     expected,
-    check: (value, issues) => {
+    check: (value, issues): Checked<T> => {
       const checked = base.check(value, issues);
       if (checked === FAILED) return FAILED;
       return predicate(checked) ? checked : fail(issues, mustBe(expected));
@@ -92,7 +92,7 @@ export function array<T>(item: Schema<T>, { nonEmpty = false } = {}): Schema<T[]
   const expected = nonEmpty ? "a non-empty array" : "an array";
   return {
     expected,
-    check: (value, issues) => {
+    check: (value, issues): Checked<T[]> => {
       if (!Array.isArray(value) || (nonEmpty && value.length === 0)) return fail(issues, mustBe(expected));
       let failed = false;
       const kept: T[] = [];
@@ -111,7 +111,7 @@ export function union<S extends Schema<unknown>[]>(...options: S): Schema<Infer<
   const expected = options.map((option) => option.expected).join(" or ");
   return {
     expected,
-    check: (value, issues) => {
+    check: (value, issues): Checked<Infer<S[number]>> => {
       for (const option of options) {
         const checked = option.check(value, []);
         if (checked !== FAILED) return checked as Infer<S[number]>;
@@ -142,7 +142,7 @@ export function object<S extends Shape>(shape: S, unknownKeys: "ignore" | "rejec
   const known = new Set(Object.keys(shape));
   return {
     expected: "an object",
-    check: (value, issues) => {
+    check: (value, issues): Checked<ObjectOf<S>> => {
       const input = record.check(value, issues);
       if (input === FAILED) return FAILED;
       let failed = false;

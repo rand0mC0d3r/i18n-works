@@ -10,7 +10,7 @@ import { buildCatalogs } from "./core/engine.js";
 import { debugLog } from "./debug.js";
 import { DEFAULT_ORPHAN_RETENTION_MINUTES } from "./identity/registry.js";
 import { hashContent } from "./io/files.js";
-import { type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
+import { type ExtractionBatch, type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
 import { type LocaleFile, localeFilePath } from "./io/store.js";
 import { pluginMessage } from "./messages.js";
 import type { I18nWorksOptions } from "./options.js";
@@ -50,10 +50,10 @@ async function removeLegacySidecars(outDir: string, locales: string[]): Promise<
  * written to disk. Syncs run one at a time through `runSync`.
  */
 export class Syncer {
-  readonly delivery: "build" | "runtime";
-  readonly locales: string[];
-  readonly sourceLocale: string;
-  readonly state = new IndexState();
+  public readonly delivery: "build" | "runtime";
+  public readonly locales: string[];
+  public readonly sourceLocale: string;
+  public readonly state = new IndexState();
   private activeReport: Reporter | undefined;
   private config!: SyncConfig;
   private readonly costs: boolean;
@@ -66,7 +66,7 @@ export class Syncer {
   private readonly provider: ReturnType<typeof resolveProvider>;
   private queue: Promise<void> = Promise.resolve();
 
-  constructor(private readonly options: I18nWorksOptions) {
+  public constructor(private readonly options: I18nWorksOptions) {
     this.sourceLocale = options.sourceLocale ?? "en";
     this.locales = options.locales;
     this.directory = options.directory ?? ".i18n-works";
@@ -80,21 +80,21 @@ export class Syncer {
   }
 
   /** Called once Vite has resolved the config, before any sync runs. The CLI passes only the root and the command. */
-  attach(config: SyncConfig): void {
+  public attach(config: SyncConfig): void {
     this.config = config;
   }
 
-  explicitLocale(): string | undefined {
+  public explicitLocale(): string | undefined {
     return this.options.locale ?? process.env["I18N_WORKS_LOCALE"];
   }
 
   /** True under the Vite dev server, which renders the source locale and keeps every catalogue. */
-  isServing(): boolean {
+  public isServing(): boolean {
     return this.config.command === "serve";
   }
 
   /** Whether a newly created file matches the configured `include` and `exclude` globs, relative to the Vite root. */
-  isSourceCandidate(file: string): boolean {
+  public isSourceCandidate(file: string): boolean {
     if (!/\.(?:[jt]sx?|svelte|astro)$/u.test(file)) return false;
     const relative = path.relative(this.config.root, file).split(path.sep).join("/");
     return (
@@ -103,12 +103,12 @@ export class Syncer {
     );
   }
 
-  localesDir(): string {
+  public localesDir(): string {
     return path.resolve(this.config.root, this.directory, "locales");
   }
 
   // Runs syncs one after another so overlapping saves cannot interleave writes or API calls.
-  runSync(report: Reporter, changedFile?: string): Promise<string[]> {
+  public runSync(report: Reporter, changedFile?: string): Promise<string[]> {
     const next = this.queue.then(() => this.sync(report, changedFile));
     this.queue = next.then(
       () => undefined,
@@ -117,7 +117,7 @@ export class Syncer {
     return next;
   }
 
-  selectedLocale(): string {
+  public selectedLocale(): string {
     return this.explicitLocale() ?? this.sourceLocale;
   }
 
@@ -126,7 +126,7 @@ export class Syncer {
   // rest reuse their cached extraction, so the project is not scanned on every save. Adding or removing
   // files, and the first build, use a full glob. In-memory state is swapped in before any
   // translation error is rethrown, so a transform never sees a half-updated index.
-  async sync(report: Reporter, changedFile?: string): Promise<string[]> {
+  public async sync(report: Reporter, changedFile?: string): Promise<string[]> {
     this.activeReport = report;
     const incremental = changedFile !== undefined && this.state.extractions.has(changedFile);
     const files = incremental ? [...this.state.extractions.keys()] : await this.collectFiles();
@@ -204,8 +204,7 @@ export class Syncer {
     return { hash, messages: extractMessages(code, file) };
   }
 
-  // Reads and extracts each file, reusing a cached extraction whose content hash is unchanged.
-  private async extractFiles(files: string[], incremental: boolean, changedFile: string | undefined) {
+  private async extractFiles(files: string[], incremental: boolean, changedFile?: string): Promise<ExtractionBatch> {
     const outcomes = await mapWithConcurrency(files, READ_CONCURRENCY, (file) =>
       this.extractFile(file, incremental, changedFile),
     );

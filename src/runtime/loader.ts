@@ -4,6 +4,11 @@
  */
 export type LocaleLoader = () => Promise<Record<string, string> | { default: Record<string, string> }>;
 
+/** A catalogue loader returned by {@link createLocaleLoader}. */
+export type CatalogLoader = ((locale: string) => Promise<Record<string, string>>) & {
+  prime: (locale: string, catalog: Record<string, string>) => void;
+};
+
 /**
  * Returns a cached catalogue loader. Unknown locales load the fallback, and a failed load is not cached. `prime` stores
  * a catalogue that was already fetched, such as one pushed by the dev server. Serialised into the runtime module via
@@ -14,7 +19,7 @@ export type LocaleLoader = () => Promise<Record<string, string> | { default: Rec
  * @param fallback Locale loaded when the requested one has no loader.
  * @returns A function that resolves a locale to its catalogue, with a `prime(locale, catalog)` method.
  */
-export function createLocaleLoader(loaders: Record<string, LocaleLoader>, fallback = "en") {
+export function createLocaleLoader(loaders: Record<string, LocaleLoader>, fallback = "en"): CatalogLoader {
   const cache = new Map<string, Promise<Record<string, string>>>();
   function loadLocale(locale: string): Promise<Record<string, string>> {
     const selected = Object.hasOwn(loaders, locale) ? locale : fallback;

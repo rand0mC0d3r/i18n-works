@@ -9,8 +9,8 @@ import {
 } from "../../src/cli/browse-model.js";
 import { compare, de, language, languages, list, press } from "./browse-model.helpers.js";
 
-const noSource = (state: BrowseState) => reduceKey(state, { name: "return" }, languages, "xx");
-const at = (row: number) => compare(0, 1, row);
+const noSource = (state: BrowseState): BrowseState | null => reduceKey(state, { name: "return" }, languages, "xx");
+const at = (row: number): BrowseState => compare(0, 1, row);
 const ready = (orphanedEntries: number, staleKeys: number, unconfiguredFiles: number): PruneNotice => ({
   status: "ready",
   summary: { orphanedEntries, staleKeys, unconfiguredFiles },

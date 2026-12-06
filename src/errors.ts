@@ -5,10 +5,10 @@ import type { Catalog } from "./types.js";
  * back, so the caller can keep them and report the rest.
  */
 export class PartialTranslationError extends Error {
-  constructor(
+  public constructor(
     message: string,
-    readonly partial: Catalog,
-    readonly failed: number,
+    public readonly partial: Catalog,
+    public readonly failed: number,
   ) {
     super(message);
     this.name = "PartialTranslationError";

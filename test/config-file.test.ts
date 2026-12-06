@@ -11,7 +11,7 @@ const env = { command: "build", mode: "test" } as const;
 
 describe("loadI18nConfig", () => {
   let root: string;
-  const configFile = () => path.join(root, "vite-i18n.config.js");
+  const configFile = (): string => path.join(root, "vite-i18n.config.js");
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-config-"));

@@ -5,7 +5,13 @@ import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
-const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+const input = (
+  messages: TranslationRequest[],
+): { messages: TranslationRequest[]; sourceLocale: string; targetLocale: string } => ({
+  messages,
+  sourceLocale: "en",
+  targetLocale: "de",
+});
 
 type AnthropicBody = {
   max_tokens: number;
@@ -14,10 +20,10 @@ type AnthropicBody = {
   system: string;
 };
 
-const provider = (extra = {}) =>
+const provider = (extra = {}): AnthropicProvider =>
   new AnthropicProvider({ apiKey: "sk-ant-test", model: "claude-test", retryDelayMs: 0, ...extra });
 
-const messageResponse = (text: string, status = 200) =>
+const messageResponse = (text: string, status = 200): Response =>
   new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
 
 let fetchMock: Mock<typeof fetch>;

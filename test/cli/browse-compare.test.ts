@@ -27,7 +27,7 @@ const entryAt = (start: number | string, extra: Partial<RegistryEntry> = {}): Re
   ...extra,
 });
 const pageInspector = inspectorWith(entryAt(13), sourceText);
-const screen = (inspector: Inspector, dims = size, paint = plainPaint, all = languages) =>
+const screen = (inspector: Inspector, dims = size, paint = plainPaint, all = languages): string =>
   renderScreen(compare(0, 1), all, "en", dims, paint, inspector);
 
 describe("details pane", () => {

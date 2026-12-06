@@ -7,7 +7,7 @@ describe("Semaphore", () => {
     const semaphore = new Semaphore(2);
     let running = 0;
     let peak = 0;
-    const task = async () => {
+    const task = async (): Promise<number> => {
       running++;
       peak = Math.max(peak, running);
       await new Promise((resolve) => {

@@ -4,11 +4,18 @@ import { OpenAICompatibleProvider } from "../../src/ai/openai.js";
 import type { TranslationRequest } from "../../src/types.js";
 
 const request = (id: string): TranslationRequest => ({ context: "", id, source: "Save" });
-const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
-const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
-const chat = (content: unknown) =>
+const input = (
+  messages: TranslationRequest[],
+): { messages: TranslationRequest[]; sourceLocale: string; targetLocale: string } => ({
+  messages,
+  sourceLocale: "en",
+  targetLocale: "de",
+});
+const provider = (extra = {}): OpenAICompatibleProvider =>
+  new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
+const chat = (content: unknown): Response =>
   new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }] }), { status: 200 });
-const rateLimited = (retryAfter?: string) =>
+const rateLimited = (retryAfter?: string): Response =>
   new Response("slow down", { headers: retryAfter === undefined ? {} : { "retry-after": retryAfter }, status: 429 });
 
 let fetchMock: Mock<typeof fetch>;

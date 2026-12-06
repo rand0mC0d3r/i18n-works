@@ -67,14 +67,11 @@ describe("buildCatalogs hinted sources", () => {
       provider,
     });
 
-    const hintedId = result.messages.find((message) => message.source === "{count} minutes ago")?.id;
-    const plainId = result.messages.find((message) => message.source === "Save")?.id;
-    expect(hintedId).not.toBeUndefined();
-    expect(result.sourceFile.messages[hintedId as string]).toBe(
+    const ids = Object.fromEntries(result.messages.map((message) => [message.source, message.id]));
+    expect(result.sourceFile.messages[ids["{count} minutes ago"]]).toBe(
       "{count, plural, =0 {Booya} one {# minute ago} other {# minutes ago}}",
     );
-    expect(plainId).not.toBeUndefined();
-    expect(result.sourceFile.messages[plainId as string]).toBe("Save");
+    expect(result.sourceFile.messages[ids["Save"]]).toBe("Save");
   });
 });
 

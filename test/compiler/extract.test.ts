@@ -3,10 +3,11 @@ import { describe, expect, it } from "vitest";
 import { extractMessages } from "../../src/compiler/extract.js";
 import { parseSource } from "../../src/compiler/parse.js";
 import { createFingerprint } from "../../src/identity/fingerprint.js";
+import type { ExtractedMessage } from "../../src/types.js";
 
 const RUNTIME = `import { t } from "virtual:i18n-works";\n`;
-const extract = (code: string) => extractMessages(code, "App.tsx");
-const sources = (code: string) => extract(code).map((message) => message.source);
+const extract = (code: string): ExtractedMessage[] => extractMessages(code, "App.tsx");
+const sources = (code: string): string[] => extract(code).map((message) => message.source);
 
 describe("parsing", () => {
   it("reports a syntax error with the file name", () => {

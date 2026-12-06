@@ -6,12 +6,12 @@ export class Semaphore {
   private available: number;
   private readonly waiters: (() => void)[] = [];
 
-  constructor(limit: number) {
+  public constructor(limit: number) {
     this.available = Math.max(1, Math.floor(limit));
   }
 
   /** Runs `task` once a slot is free, and releases the slot when it settles. */
-  async run<R>(task: () => Promise<R>): Promise<R> {
+  public async run<R>(task: () => Promise<R>): Promise<R> {
     await this.acquire();
     try {
       return await task();

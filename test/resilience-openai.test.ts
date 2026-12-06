@@ -5,8 +5,15 @@ import type { TranslationRequest } from "../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 
-const provider = (extra = {}) => new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
-const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+const provider = (extra = {}): OpenAICompatibleProvider =>
+  new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
+const input = (
+  messages: TranslationRequest[],
+): { messages: TranslationRequest[]; sourceLocale: string; targetLocale: string } => ({
+  messages,
+  sourceLocale: "en",
+  targetLocale: "de",
+});
 
 // Request body sent by OpenAICompatibleProvider; only the fields these tests read.
 type ChatRequest = { messages: { content: string }[] };
@@ -14,7 +21,7 @@ type ChatRequest = { messages: { content: string }[] };
 const chatRequestBody = (init: RequestInit | undefined): ChatRequest =>
   JSON.parse(typeof init?.body === "string" ? init.body : "") as ChatRequest;
 
-const jsonResponse = (content: unknown, status = 200) =>
+const jsonResponse = (content: unknown, status = 200): Response =>
   new Response(
     JSON.stringify({
       choices: [{ message: { content: typeof content === "string" ? content : JSON.stringify(content) } }],

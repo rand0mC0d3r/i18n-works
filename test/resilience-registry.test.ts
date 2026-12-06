@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { extractMessages } from "../src/compiler/extract.js";
 import { pruneOrphans, reconcile } from "../src/identity/registry.js";
-import type { ExtractedMessage, Registry } from "../src/types.js";
+import type { ExtractedMessage, Registry, RegistryEntry } from "../src/types.js";
 
-const requireEntry = (registry: Registry, source: string) => {
+const requireEntry = (registry: Registry, source: string): RegistryEntry => {
   const entry = Object.values(registry.entries).find((e) => e.source === source);
   if (entry === undefined) {
     throw new Error(`Expected a ${source} entry`);
@@ -21,7 +21,8 @@ const message = (start: number, source = "Save", fingerprint = "fp-save"): Extra
   start,
 });
 
-const code = (name: string) => `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
+const code = (name: string): string =>
+  `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
 
 describe("registry identity", () => {
   it("keeps IDs in order when offsets cross a digit boundary", () => {

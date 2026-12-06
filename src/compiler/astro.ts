@@ -38,12 +38,12 @@ function byteIndexMap(code: string): (offset: number) => number {
   if (byteLength === code.length) return (offset) => offset;
   const map = new Uint32Array(byteLength + 1);
   let byte = 0;
-  for (let index = 0; index < code.length;) {
-    const codePoint = code.codePointAt(index) as number;
-    const width = Buffer.byteLength(String.fromCodePoint(codePoint));
+  let index = 0;
+  for (const char of code) {
+    const width = Buffer.byteLength(char);
     map.fill(index, byte, byte + width);
     byte += width;
-    index += codePoint > 0xffff ? 2 : 1;
+    index += char.length;
   }
   map[byte] = code.length;
   return (offset) => map[offset];

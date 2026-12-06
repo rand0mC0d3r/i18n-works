@@ -33,7 +33,8 @@ const costs = summarizeCosts([
     sourceLocale: "en",
   },
 ]);
-const pressCosts = (state: BrowseState, name: string) => reduceKey(state, { name }, languages, "en", false, costs);
+const pressCosts = (state: BrowseState, name: string): BrowseState | null =>
+  reduceKey(state, { name }, languages, "en", false, costs);
 
 describe("costs view", () => {
   it("opens on c from the language list and returns to the same language on escape", () => {

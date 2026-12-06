@@ -85,13 +85,15 @@ type HostedProvider<S extends HostedService> = S extends HostedService.Anthropic
 type OpenAIHostedService = Exclude<HostedService, HostedService.Anthropic | HostedService.Gemini>;
 
 /** Builds the factory for a service that speaks the OpenAI chat completions API, labelling its usage with the service. */
-const openAICompatible = (service: OpenAIHostedService) => (apiKey: string, model?: string) =>
-  new OpenAICompatibleProvider({
-    apiKey,
-    baseURL: HOSTED_PRESETS[service].baseURL,
-    model: model ?? HOSTED_PRESETS[service].model,
-    service,
-  });
+const openAICompatible =
+  (service: OpenAIHostedService) =>
+  (apiKey: string, model?: string): OpenAICompatibleProvider =>
+    new OpenAICompatibleProvider({
+      apiKey,
+      baseURL: HOSTED_PRESETS[service].baseURL,
+      model: model ?? HOSTED_PRESETS[service].model,
+      service,
+    });
 
 const HOSTED_FACTORIES: { [S in HostedService]: (apiKey: string, model?: string) => HostedProvider<S> } = {
   [HostedService.Anthropic]: (apiKey, model) =>

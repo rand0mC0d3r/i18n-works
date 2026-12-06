@@ -208,10 +208,10 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
   } as PluginSession;
 
   return {
-    async buildStart() {
+    async buildStart(): Promise<void> {
       await session.syncer.sync({ error: (m) => this.error(m), info: (m) => this.info(m), warn: (m) => this.warn(m) });
     },
-    closeBundle() {
+    closeBundle(): void {
       clearTimeout(session.watchTimer);
     },
     config: (userConfig, env) => applyConfig(session, loadOptions, userConfig, env),
@@ -221,12 +221,12 @@ export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
     handleHotUpdate: ({ file }) => hotUpdate(session, file),
     load: (id) => loadRuntime(session, id),
     name: "i18n-works",
-    resolveId(id) {
+    resolveId(id): string | undefined {
       if (id === RUNTIME_MODULE) return `\0${RUNTIME_MODULE}`;
       return undefined;
     },
     transform: {
-      handler(code, id) {
+      handler(code, id): Promise<null | TransformOutput> {
         return transformFile(session, code, id, (message) => this.warn(message));
       },
       // Runs before other transforms: Astro compiles .astro files to JS in its own pre transform, and the indexed offsets only fit the source.

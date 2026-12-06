@@ -38,7 +38,8 @@ function setTTY(value: boolean): () => void {
     });
 }
 
-const printed = (spy: { mock: { calls: string[][] } }) => spy.mock.calls.map((call) => String(call[0])).join("\n");
+const printed = (spy: { mock: { calls: string[][] } }): string =>
+  spy.mock.calls.map((call) => String(call[0])).join("\n");
 
 let root: string;
 let outDir: string;

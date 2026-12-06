@@ -286,3 +286,22 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 - Run `bun run typecheck` after any `--fix` run. An autofix can compile to a type error that lint does not report.
 - Keep one class per file under `src/`. Move a helper class into its own module instead of disabling the rule.
+
+## 2026-12-06: Strict lint rules change behaviour, not just style
+
+`--fix-suggestions` rewrote `keys.get(a)!` to `keys.get(a)?.`. That compiles to a type error and also changes behaviour, because `?.` silently skips a missing key where `!` assumed one. [registry.ts](../src/identity/registry.ts) `sortByKey` now pairs each item with its key, sorts the pairs, and writes them back by index. Re-run the tests after any `--fix-suggestions` run.
+
+`as T` turned into `!` under `--fix`, which then trips `no-non-null-assertion`. Narrow with a guard instead.
+
+`Map` iterators return `.next().value` typed `T | undefined`. Narrow on `done !== true`, as in [format.ts](../src/runtime/format.ts). `strict-boolean-expressions` rejects a bare `!done`, because `done` is a nullable boolean.
+
+`vitest/no-conditional-in-test` forbids `??`, `?.` and `if` inside test bodies. Build a lookup with `Object.fromEntries` and index it, as in [engine.test.ts](../test/engine.test.ts). Under `noPropertyAccessFromIndexSignature`, index with `ids["Save"]`, not `ids.Save`.
+
+`explicit-function-return-type` makes signatures longer, and `max-lines` (300) counts them. Give the shape a named interface, such as `ExtractionBatch` in [state.ts](../src/io/state.ts), so the signature fits on one line.
+
+`n/no-process-env` is off globally, because the build and release scripts read configuration from the environment. The release helper is now [release.ts](../.github/scripts/release.ts). Node 26 runs it directly through type stripping, so use only erasable TypeScript syntax there (no `enum` and no parameter properties).
+
+**What to remember**
+
+- Run `bun run typecheck` and the tests after any `--fix-suggestions` run. Check each `?.` rewrite for a missing key that `!` used to report.
+- Under type stripping, avoid `enum`, namespaces and parameter properties in `.github/scripts/*.ts`.

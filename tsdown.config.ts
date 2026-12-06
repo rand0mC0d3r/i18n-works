@@ -1,7 +1,7 @@
-import { visualizer } from "rollup-plugin-visualizer";
+import { visualizer, type VisualizerPlugin } from "rollup-plugin-visualizer";
 import { defineConfig } from "tsdown";
 
-function analyzerPlugins() {
+function analyzerPlugins(): VisualizerPlugin[] {
   return process.env.ANALYZE !== undefined && process.env.ANALYZE !== ""
     ? [
         visualizer({

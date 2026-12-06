@@ -14,7 +14,7 @@ function must<T>(value: T | undefined): T {
   if (value === undefined) throw new Error("expected a provider");
   return value;
 }
-const chatResponse = () =>
+const chatResponse = (): Response =>
   new Response(
     JSON.stringify({
       choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } }],

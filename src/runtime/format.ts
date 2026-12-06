@@ -13,9 +13,9 @@ export type { MessageValues };
 class LruCache<V> {
   private readonly entries = new Map<string, V>();
 
-  constructor(private readonly limit: number) {}
+  public constructor(private readonly limit: number) {}
 
-  get(key: string): undefined | V {
+  public get(key: string): undefined | V {
     const value = this.entries.get(key);
     if (value !== undefined) {
       this.entries.delete(key);
@@ -24,10 +24,13 @@ class LruCache<V> {
     return value;
   }
 
-  set(key: string, value: V): void {
+  public set(key: string, value: V): void {
     this.entries.delete(key);
     // Map iterates in insertion order, so the first key is the least recently used entry.
-    if (this.entries.size >= this.limit) this.entries.delete(this.entries.keys().next().value as string);
+    if (this.entries.size >= this.limit) {
+      const oldest = this.entries.keys().next();
+      if (oldest.done !== true) this.entries.delete(oldest.value);
+    }
     this.entries.set(key, value);
   }
 }

@@ -28,14 +28,14 @@ export class StampCache<T> {
    * True when this process last saved an equal value and the file has not changed since, so saving again would change
    * nothing.
    */
-  async holds(file: string, value: T, same: (a: T, b: T) => boolean): Promise<boolean> {
+  public async holds(file: string, value: T, same: (a: T, b: T) => boolean): Promise<boolean> {
     const cached = this.entries.get(file);
     if (cached?.written !== true || !same(cached.value, value)) return false;
     return (await stampOf(file)) === cached.stamp;
   }
 
   /** Returns the cached value while the file's stamp is unchanged; otherwise loads the file again. */
-  async read(file: string, load: () => Promise<T>): Promise<T> {
+  public async read(file: string, load: () => Promise<T>): Promise<T> {
     const stamp = await stampOf(file);
     const cached = this.entries.get(file);
     if (stamp !== undefined && cached?.stamp === stamp) return cached.value;
@@ -45,7 +45,7 @@ export class StampCache<T> {
   }
 
   /** Saves the file, then caches the value under the stamp the save produced. */
-  async write(file: string, value: T, save: () => Promise<void>): Promise<void> {
+  public async write(file: string, value: T, save: () => Promise<void>): Promise<void> {
     await save();
     const stamp = await stampOf(file);
     if (stamp !== undefined) this.entries.set(file, { stamp, value, written: true });

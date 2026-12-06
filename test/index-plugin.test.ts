@@ -9,7 +9,7 @@ import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 import { SOURCE } from "./index.helpers.js";
 
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
-const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
+const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> => createI18nWorksPlugin(() => options);
 
 // Shape of the generated locale file under .i18n-works/locales.
 type LocaleFile = { messages: Record<string, string>; sources: Record<string, string> };
@@ -18,7 +18,7 @@ function fakeProvider(): TranslationProvider & { calls: TranslationRequest[][] }
   const calls: TranslationRequest[][] = [];
   return {
     calls,
-    translate({ messages }) {
+    translate({ messages }): Promise<Record<string, string>> {
       calls.push(messages);
       return Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `DE:${m.source}`])));
     },
@@ -31,7 +31,7 @@ async function readLocale(file: string): Promise<LocaleFile> {
   return JSON.parse(await readFile(path.join(root, file), "utf8")) as LocaleFile;
 }
 
-async function runBuild(plugin: ReturnType<typeof i18nWorks>) {
+async function runBuild(plugin: ReturnType<typeof i18nWorks>): Promise<void> {
   const hooks = plugin as unknown as {
     buildStart: (this: unknown) => Promise<void>;
     config: (c: { root: string }, env: { command: string; mode: string }) => void;
@@ -119,7 +119,7 @@ describe("i18nWorks hot updates", () => {
     const plugin = i18nWorks({ locales: ["en", "de"], provider });
     const errors: string[] = [];
     const logger = {
-      error: (message: string) => errors.push(message),
+      error: (message: string): number => errors.push(message),
       info: vi.fn<(message: string) => void>(),
       warn: vi.fn<(message: string) => void>(),
     };

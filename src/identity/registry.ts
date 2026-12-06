@@ -59,9 +59,11 @@ function locationKey(location: string): string {
 
 /** Sorts `items` in place by a key computed once per item, rather than once per comparison. */
 function sortByKey<T>(items: T[], keyOf: (item: T) => string): void {
-  if (items.length < 2) return;
-  const keys = new Map(items.map((item) => [item, keyOf(item)]));
-  items.sort((a, b) => (keys.get(a) as string).localeCompare(keys.get(b) as string));
+  const keyed = items.map((item) => ({ item, key: keyOf(item) }));
+  keyed.sort((a, b) => a.key.localeCompare(b.key));
+  keyed.forEach(({ item }, index) => {
+    items[index] = item;
+  });
 }
 
 /**

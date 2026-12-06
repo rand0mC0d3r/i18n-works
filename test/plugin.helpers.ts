@@ -14,7 +14,8 @@ export const TWO_SAVES = `${IMPORT}export function App() { return <div><button>{
 export const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t("Save")}</button></div>; }\n`;
 
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
-export const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
+export const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> =>
+  createI18nWorksPlugin(() => options);
 
 export interface Ctx {
   error: ReturnType<typeof vi.fn>;
@@ -67,7 +68,7 @@ export const fakeProvider = (): TranslationProvider & { calls: TranslationReques
   const calls: TranslationRequest[][] = [];
   return {
     calls,
-    translate({ messages }) {
+    translate({ messages }): Promise<Record<string, string>> {
       calls.push(messages);
       return Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `DE:${m.source}`])));
     },

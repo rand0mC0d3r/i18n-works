@@ -8,6 +8,12 @@ export interface ExtractionCacheEntry {
   messages: ExtractedMessage[];
 }
 
+/** Extractions of the files read in one sync, with the messages in file order and the cache entries to keep. */
+export interface ExtractionBatch {
+  indexed: { file: string; messages: ExtractedMessage[] }[];
+  nextExtractions: Map<string, ExtractionCacheEntry>;
+}
+
 /** Two catalogues are the same when they hold the same keys with the same text. */
 export function sameCatalog(a: Catalog | undefined, b: Catalog): boolean {
   if (!a) return false;
@@ -25,34 +31,34 @@ function sameLocale(a: LocaleFile, b: LocaleFile): boolean {
  * on the next sync.
  */
 export class IndexState {
-  catalogFiles: Record<string, string> = {};
-  catalogs = new Map<string, Catalog>();
-  extractions = new Map<string, ExtractionCacheEntry>();
-  fileMessages = new Map<string, ResolvedMessage[]>();
-  legacySidecarsRemoved = false;
-  readonly warnedFiles = new Set<string>();
+  public catalogFiles: Record<string, string> = {};
+  public catalogs = new Map<string, Catalog>();
+  public extractions = new Map<string, ExtractionCacheEntry>();
+  public fileMessages = new Map<string, ResolvedMessage[]>();
+  public legacySidecarsRemoved = false;
+  public readonly warnedFiles = new Set<string>();
   private readonly locales = new StampCache<LocaleFile>();
   private readonly registries = new StampCache<Registry>();
 
   /** Hash of an indexed file. Derived from `extractions`, so the two cannot diverge. */
-  hashOf(file: string): string | undefined {
+  public hashOf(file: string): string | undefined {
     return this.extractions.get(file)?.hash;
   }
 
-  readLocale(file: string, warn: (message: string) => void): Promise<LocaleFile> {
+  public readLocale(file: string, warn: (message: string) => void): Promise<LocaleFile> {
     return this.locales.read(file, () => readLocaleFile(file, warn));
   }
 
-  readRegistry(file: string, warn: (message: string) => void): Promise<Registry> {
+  public readRegistry(file: string, warn: (message: string) => void): Promise<Registry> {
     return this.registries.read(file, () => loadRegistry(file, warn));
   }
 
-  async writeLocale(file: string, content: LocaleFile): Promise<void> {
+  public async writeLocale(file: string, content: LocaleFile): Promise<void> {
     if (await this.locales.holds(file, content, sameLocale)) return;
     return this.locales.write(file, content, () => writeLocaleFile(file, content));
   }
 
-  writeRegistry(file: string, registry: Registry): Promise<void> {
+  public writeRegistry(file: string, registry: Registry): Promise<void> {
     return this.registries.write(file, registry, () => saveRegistry(file, registry));
   }
 }

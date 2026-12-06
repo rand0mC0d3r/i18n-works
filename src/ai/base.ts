@@ -45,7 +45,7 @@ interface UsageSource<E> {
   tokens: (envelope: E) => Pick<UsageReport, "inputTokens" | "outputTokens">;
 }
 
-const sleep = (ms: number) =>
+const sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
@@ -58,7 +58,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
   // One limiter per provider instance, so concurrent locales share the request budget instead of multiplying it.
   private readonly slots: Semaphore;
 
-  constructor(protected readonly options: O) {
+  public constructor(protected readonly options: O) {
     this.slots = new Semaphore(options.concurrency ?? 4);
   }
 
@@ -66,7 +66,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
    * Translates in parallel batches. If every batch fails, the first error is thrown. If only some fail, a
    * PartialTranslationError carries the translations that succeeded.
    */
-  async translate(input: TranslateInput): Promise<Catalog> {
+  public async translate(input: TranslateInput): Promise<Catalog> {
     const batchSize = Math.max(1, this.options.batchSize ?? 40);
     const batches: TranslationRequest[][] = [];
     for (let start = 0; start < input.messages.length; start += batchSize)

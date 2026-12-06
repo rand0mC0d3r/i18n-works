@@ -76,7 +76,7 @@ jobs:
 
       - name: Compute next version from conventional commits
         id: version
-        run: node .github/scripts/release.mjs next-version >> "$GITHUB_OUTPUT"
+        run: node .github/scripts/release.ts next-version >> "$GITHUB_OUTPUT"
 
   prepare:
     name: Bump version and tag
@@ -161,9 +161,9 @@ jobs:
           PREVIOUS_TAG: ${{ needs.version.outputs.previous_tag }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
-          node .github/scripts/release.mjs changelog "$PREVIOUS_TAG" "$TAG" > release-notes.md
-          node .github/scripts/release.mjs coverage coverage-summary/coverage-summary.json >> release-notes.md
-          node .github/scripts/release.mjs package package-pack/package-pack.json package.json >> release-notes.md
+          node .github/scripts/release.ts changelog "$PREVIOUS_TAG" "$TAG" > release-notes.md
+          node .github/scripts/release.ts coverage coverage-summary/coverage-summary.json >> release-notes.md
+          node .github/scripts/release.ts package package-pack/package-pack.json package.json >> release-notes.md
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

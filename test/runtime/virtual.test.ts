@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { createLocaleLoader } from "../../src/runtime/loader.js";
 import { createRuntimeModule } from "../../src/virtual/runtime.js";
@@ -45,7 +45,10 @@ describe("embedded runtime helpers", () => {
   });
 });
 
-function storage(initial: Record<string, string> = {}) {
+function storage(initial: Record<string, string> = {}): {
+  getItem: Mock<(key: string) => null | string>;
+  setItem: Mock<(key: string, value: string) => void>;
+} {
   const values = new Map(Object.entries(initial));
   return {
     getItem: vi.fn<(key: string) => null | string>((key) => values.get(key) ?? null),

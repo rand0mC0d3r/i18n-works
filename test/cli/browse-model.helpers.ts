@@ -7,7 +7,7 @@ export const language = (
   locale: string,
   messages: Record<string, string> = {},
   sources: Record<string, string> = {},
-) => ({
+): Language => ({
   file: { messages, sources },
   locale,
 });
@@ -30,4 +30,4 @@ export const press = (
   name: string,
   extra: { ctrl?: boolean; shift?: boolean } = {},
   all = languages,
-) => reduceKey(state, { name, ...extra }, all, "en");
+): BrowseState | null => reduceKey(state, { name, ...extra }, all, "en");

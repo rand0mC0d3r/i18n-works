@@ -1,7 +1,15 @@
 import { argumentNames } from "../icu.js";
 import { createFingerprint, normalizeSource } from "../identity/fingerprint.js";
 import type { ExtractedMessage } from "../types.js";
-import { isStringLiteral, type Node, type ParsedSource, type SourceRegion, walk } from "./ast.js";
+import {
+  componentName,
+  isStringLiteral,
+  type Node,
+  type ParsedSource,
+  type SourceRegion,
+  type StringLiteral,
+  walk,
+} from "./ast.js";
 import { parseSource } from "./parse.js";
 import { RUNTIME_MODULE } from "./transform.js";
 
@@ -30,7 +38,7 @@ function checkIcu(source: string, filename: string): void {
  * unrelated `t()` from another library is left alone. Svelte and Astro files import in their script and call in their
  * markup, so the bindings of every region are merged.
  */
-function translateBindings(regions: SourceRegion[]): { t: Set<string>; tauto: Set<string>; tt: Set<string> } {
+function translateBindings(regions: SourceRegion[]): TranslateNames {
   const names = { t: new Set<string>(), tauto: new Set<string>(), tt: new Set<string>() };
   for (const { root } of regions) {
     if (root.type !== "Program") continue;
@@ -48,29 +56,67 @@ function translateBindings(regions: SourceRegion[]): { t: Set<string>; tauto: Se
   return names;
 }
 
-const isFunction = (node: Node, parent: Node | undefined): boolean => {
-  if (node.type === "FunctionExpression") {
-    // Methods are not function expressions in Babel, so they are skipped here to keep component names identical.
-    const isMethod =
-      parent?.type === "MethodDefinition" || (parent?.type === "Property" && (parent.method || parent.kind !== "init"));
-    return !isMethod;
-  }
-  return node.type === "FunctionDeclaration" || node.type === "ArrowFunctionExpression";
-};
+/** Local names bound to the translation functions, as returned by {@link translateBindings}. */
+interface TranslateNames {
+  t: Set<string>;
+  tauto: Set<string>;
+  tt: Set<string>;
+}
+
+/** The arguments of a translation call that the message is built from. */
+interface TranslationCall {
+  argument: StringLiteral;
+  autoPlural: boolean;
+  hintArgument: Node | undefined;
+  values: Node | undefined;
+}
 
 /**
- * `ancestors` runs from the root to the parent of the node being inspected, so the enclosing function's parent is one
- * step back. `fallback` names calls outside any function.
+ * The arguments of a translation call, or `undefined` when the node is not one or its arguments do not fit its shape.
+ * Calls with spread values are skipped rather than reported.
  */
-function componentName(ancestors: Node[], fallback: string): string {
-  let index = ancestors.length - 1;
-  while (index >= 0 && !isFunction(ancestors[index], ancestors[index - 1])) index--;
-  if (index < 0) return fallback;
-  const fn = ancestors[index];
-  const parent = index > 0 ? ancestors[index - 1] : undefined;
-  if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") return parent.id.name;
-  if (fn.type === "FunctionDeclaration" && fn.id) return fn.id.name;
-  return "<anonymous>";
+function translationCall(node: Node, names: TranslateNames): TranslationCall | undefined {
+  if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return undefined;
+  const autoPlural = names.tt.has(node.callee.name);
+  const hinted = autoPlural || names.tauto.has(node.callee.name);
+  if (!hinted && !names.t.has(node.callee.name)) return undefined;
+  // `tauto("...", "hint")` overloads the values argument with a string hint, so the call has no values.
+  const hintOnly = names.tauto.has(node.callee.name) && isStringLiteral(node.arguments.at(1));
+  if (node.arguments.length > (hinted && !hintOnly ? 3 : 2)) return undefined;
+  const [argument] = node.arguments;
+  const values = hintOnly ? undefined : node.arguments.at(1);
+  const hintArgument = hinted ? node.arguments.at(hintOnly ? 1 : 2) : undefined;
+  if (!isStringLiteral(argument) || values?.type === "SpreadElement") return undefined;
+  if (hintArgument !== undefined && !isStringLiteral(hintArgument)) return undefined;
+  return { argument, autoPlural, hintArgument, values };
+}
+
+/** The message a node contributes, or `undefined` when it is not a translation call with a literal source. */
+function messageOf(
+  node: Node,
+  ancestors: Node[],
+  region: SourceRegion,
+  names: TranslateNames,
+  filename: string,
+): ExtractedMessage | undefined {
+  const call = translationCall(node, names);
+  if (call === undefined) return undefined;
+  const { argument, autoPlural, hintArgument, values } = call;
+  const source = normalizeSource(argument.value);
+  if (!source || !hasLetter(source)) return undefined;
+  if (values) checkIcu(source, filename);
+  const hint = isStringLiteral(hintArgument) ? normalizeSource(hintArgument.value) : undefined;
+  return {
+    autoPlural: autoPlural || undefined,
+    component: componentName(ancestors, region.component ?? MODULE_SCOPE),
+    end: region.offset + node.end,
+    file: filename,
+    fingerprint: createFingerprint({ autoPlural, hint, source }),
+    hint: hint !== undefined && hint.length > 0 ? hint : undefined,
+    source,
+    start: region.offset + node.start,
+    valuesStart: values === undefined ? undefined : region.offset + values.start,
+  };
 }
 
 /**
@@ -94,35 +140,9 @@ export function extractMessages(code: string, filename: string, parsed?: ParsedS
   const translateNames = translateBindings(regions);
   const found: ExtractedMessage[] = [];
   for (const region of regions) {
-    const { offset, root } = region;
-    walk(root, (node, ancestors) => {
-      if (node.type !== "CallExpression" || node.callee.type !== "Identifier") return;
-      const autoPlural = translateNames.tt.has(node.callee.name);
-      const hinted = autoPlural || translateNames.tauto.has(node.callee.name);
-      if (!hinted && !translateNames.t.has(node.callee.name)) return;
-      // `tauto("...", "hint")` overloads the values argument with a string hint, so the call has no values.
-      const hintOnly = translateNames.tauto.has(node.callee.name) && isStringLiteral(node.arguments.at(1));
-      if (node.arguments.length > (hinted && !hintOnly ? 3 : 2)) return;
-      const [argument] = node.arguments;
-      const values = hintOnly ? undefined : node.arguments.at(1);
-      const hintArgument = hinted ? node.arguments.at(hintOnly ? 1 : 2) : undefined;
-      if (!isStringLiteral(argument) || values?.type === "SpreadElement") return;
-      if (hintArgument !== undefined && !isStringLiteral(hintArgument)) return;
-      const source = normalizeSource(argument.value);
-      if (!source || !hasLetter(source)) return;
-      if (values) checkIcu(source, filename);
-      const hint = isStringLiteral(hintArgument) ? normalizeSource(hintArgument.value) : undefined;
-      found.push({
-        autoPlural: autoPlural || undefined,
-        component: componentName(ancestors, region.component ?? MODULE_SCOPE),
-        end: offset + node.end,
-        file: filename,
-        fingerprint: createFingerprint({ autoPlural, hint, source }),
-        hint: hint !== undefined && hint.length > 0 ? hint : undefined,
-        source,
-        start: offset + node.start,
-        valuesStart: values === undefined ? undefined : offset + values.start,
-      });
+    walk(region.root, (node, ancestors) => {
+      const message = messageOf(node, ancestors, region, translateNames, filename);
+      if (message) found.push(message);
     });
   }
   return found.toSorted((a, b) => a.start - b.start);

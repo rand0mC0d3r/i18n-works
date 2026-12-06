@@ -5,9 +5,15 @@ import type { PartialTranslationError } from "../../src/errors.js";
 import type { TranslationRequest, UsageReport } from "../../src/types.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
-const input = (messages: TranslationRequest[]) => ({ messages, sourceLocale: "en", targetLocale: "de" });
+const input = (
+  messages: TranslationRequest[],
+): { messages: TranslationRequest[]; sourceLocale: string; targetLocale: string } => ({
+  messages,
+  sourceLocale: "en",
+  targetLocale: "de",
+});
 
-const provider = (extra = {}) =>
+const provider = (extra = {}): GeminiProvider =>
   new GeminiProvider({ apiKey: "gemini-test-key", model: "gemini-test", retryDelayMs: 0, ...extra });
 
 type GeminiBody = {
@@ -16,7 +22,7 @@ type GeminiBody = {
   systemInstruction: { parts: { text: string }[] };
 };
 
-const generateResponse = (text: string, status = 200) =>
+const generateResponse = (text: string, status = 200): Response =>
   new Response(
     JSON.stringify({ candidates: [{ content: { parts: [{ text }], role: "model" }, finishReason: "STOP" }] }),
     { status },

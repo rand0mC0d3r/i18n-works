@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { createI18nWorksPlugin } from "../src/plugin.js";
 
 // Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
-const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
-const configure = (options: unknown) => {
+const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> => createI18nWorksPlugin(() => options);
+const configure = (options: unknown): void => {
   const plugin = i18nWorks(options) as unknown as {
     config: (c: { root: string }, env: { command: string; mode: string }) => void;
   };

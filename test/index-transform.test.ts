@@ -76,7 +76,7 @@ describe("transformSource in runtime mode", () => {
   });
 });
 
-const values = (code: string, filename: string) => {
+const values = (code: string, filename: string): string => {
   const found = withIds(extractMessages(code, filename));
   return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }).code;
 };

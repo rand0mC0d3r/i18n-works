@@ -16,7 +16,7 @@ function server(): FakeServer {
       invalidateModule: vi.fn<(module: unknown) => void>(),
     },
     watcher: {
-      on: (event, handler) => {
+      on: (event, handler): void => {
         handlers[event] = handler;
       },
     },

@@ -20,7 +20,7 @@ export function createInspector(entries: Record<string, RegistryEntry>, root: st
   const sources = new Map<string, string | undefined>();
   return {
     entry: (id) => (Object.hasOwn(entries, id) ? entries[id] : undefined),
-    readSource: (file) => {
+    readSource: (file): string | undefined => {
       if (!sources.has(file)) sources.set(file, readText(path.resolve(root, file)));
       return sources.get(file);
     },

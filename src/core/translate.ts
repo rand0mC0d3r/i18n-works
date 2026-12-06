@@ -92,7 +92,7 @@ async function requestTranslations(
   const calls: UsageReport[] = [];
   const onUsage =
     costs === true
-      ? (report: UsageReport) => {
+      ? (report: UsageReport): void => {
           calls.push(report);
           logUsage(sourceLocale, locale, report);
         }
