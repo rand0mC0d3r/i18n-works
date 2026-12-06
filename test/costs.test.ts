@@ -34,7 +34,7 @@ describe("logUsage", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("logs the locale pair, the message IDs, the provider, the model, the tokens and the cost", () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     logUsage("en", "de", report());
 
     expect(log).toHaveBeenCalledTimes(1);
@@ -46,7 +46,7 @@ describe("logUsage", () => {
   });
 
   it("says the cost is unknown for a model without a price", () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     logUsage("en", "de", report({ model: "unknown-model" }));
 
     const line = String(log.mock.calls[0][0]);
@@ -55,7 +55,7 @@ describe("logUsage", () => {
   });
 
   it("names the service in place of the price family when one is given", () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     logUsage("en", "de", report({ service: "mistral" }));
 
     const line = String(log.mock.calls[0][0]);
@@ -64,7 +64,7 @@ describe("logUsage", () => {
   });
 
   it("says the tokens were not reported when the provider sent no counts", () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     logUsage("en", "de", report({ outputTokens: undefined }));
 
     const line = String(log.mock.calls[0][0]);
@@ -77,7 +77,7 @@ describe("logUnreportedUsage", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("logs the message count and says the cost is unknown", () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
     logUnreportedUsage("en", "fr", 3);
 

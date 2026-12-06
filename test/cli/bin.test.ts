@@ -1,7 +1,7 @@
 import { runCli } from "../../src/cli/run.js";
 
 const cli = vi.hoisted(() => ({ runCli: vi.fn<() => Promise<number>>(() => Promise.resolve(0)) }));
-vi.mock("../../src/cli/run.js", () => ({ runCli: cli.runCli }));
+vi.mock(import("../../src/cli/run.js"), () => ({ runCli: cli.runCli }));
 
 describe("vite-i18n bin", () => {
   afterEach(() => {

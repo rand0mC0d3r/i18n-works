@@ -12,6 +12,7 @@ export class ProviderError extends Error {
     public readonly retryAfterMs?: number,
   ) {
     super(message);
+    this.name = "ProviderError";
   }
 }
 

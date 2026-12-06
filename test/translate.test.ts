@@ -19,7 +19,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("translateLocale cost logging", () => {
   it("logs the usage a provider reports, once per request, when costs is on", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     const p = {
       translate: vi.fn<Translate>((input) => {
         input.onUsage?.({
@@ -40,7 +40,7 @@ describe("translateLocale cost logging", () => {
   });
 
   it("logs unknown cost when a provider that reports no usage translates messages, if costs is on", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     const p = provider({ a: "Speichern", b: "Abbrechen" });
 
     await translateLocale({
@@ -58,7 +58,7 @@ describe("translateLocale cost logging", () => {
 
 describe("translateLocale cost reporting", () => {
   it("neither logs nor passes onUsage when costs is off, and returns no calls", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     const p = provider({ a: "Speichern" });
 
     const result = await translateLocale({
@@ -75,7 +75,7 @@ describe("translateLocale cost reporting", () => {
   });
 
   it("returns each reported request in calls, including those made before a partial failure", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    vi.spyOn(console, "log").mockReturnValue(undefined);
     const report = { ids: ["a"], inputTokens: 10, model: "gpt-4.1-mini", outputTokens: 5, provider: "openai" };
     const p: TranslationProvider = {
       translate: vi.fn<TranslationProvider["translate"]>((input) => {
@@ -267,7 +267,7 @@ describe("translateLocale failures", () => {
 
 describe("translateLocale debug logging", () => {
   it("logs sent and received messages when debug is enabled", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     const p = provider({ a: "Speichern" });
     await translateLocale({
       ...base,
@@ -287,7 +287,7 @@ describe("translateLocale debug logging", () => {
   });
 
   it("does not log anything when debug is disabled", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     await translateLocale({
       ...base,
       previous: emptyLocaleFile(),

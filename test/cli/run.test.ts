@@ -6,7 +6,7 @@ import { runCli } from "../../src/cli/run.js";
 import type { Registry, RegistryEntry } from "../../src/types.js";
 
 const browser = vi.hoisted(() => ({ run: vi.fn<() => Promise<void>>(() => Promise.resolve()) }));
-vi.mock("../../src/cli/browse-terminal.js", () => ({ runBrowser: browser.run }));
+vi.mock(import("../../src/cli/browse-terminal.js"), () => ({ runBrowser: browser.run }));
 
 const OLD = "2020-01-01T00:00:00.000Z";
 
@@ -51,8 +51,8 @@ beforeEach(async () => {
     path.join(root, "vite-i18n.config.js"),
     `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
   );
-  vi.spyOn(console, "log").mockImplementation(() => undefined);
-  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  vi.spyOn(console, "log").mockReturnValue(undefined);
+  vi.spyOn(console, "error").mockReturnValue(undefined);
   browser.run.mockClear();
   restoreTTY = setTTY(false);
 });

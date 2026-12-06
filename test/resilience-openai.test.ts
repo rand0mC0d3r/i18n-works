@@ -22,10 +22,10 @@ const chatRequestBody = (init: RequestInit | undefined): ChatRequest =>
   JSON.parse(typeof init?.body === "string" ? init.body : "") as ChatRequest;
 
 const jsonResponse = (content: unknown, status = 200): Response =>
-  new Response(
-    JSON.stringify({
+  Response.json(
+    {
       choices: [{ message: { content: typeof content === "string" ? content : JSON.stringify(content) } }],
-    }),
+    },
     { status },
   );
 
@@ -90,7 +90,7 @@ describe("OpenAICompatibleProvider errors and retries", () => {
     fetchMock.mockResolvedValue(new Response("invalid key sk-test-SECRET echoing the source text", { status: 401 }));
     const error = await provider()
       .translate(input([request("a")]))
-      .catch((e: unknown) => e as Error);
+      .catch((error: unknown) => error as Error);
     expect(error).toBeInstanceOf(Error);
     expect(error.message).toBe("Translation API failed (401)");
     expect(error.message).not.toContain("sk-test-SECRET");
@@ -103,10 +103,10 @@ describe("OpenAICompatibleProvider errors and retries", () => {
     const result = await provider({ retryDelayMs: 10_000 }).translate(input([request("a")]));
     expect(result).toStrictEqual({ a: "Speichern" });
     expect(fetchMock).toHaveBeenCalledTimes(2);
-  }, 2_000);
+  }, 2000);
 
   it("gives up after maxRetries", async () => {
-    fetchMock.mockImplementation(() => Promise.resolve(new Response("down", { status: 503 })));
+    fetchMock.mockResolvedValue(new Response("down", { status: 503 }));
     await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow(/503/u);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });

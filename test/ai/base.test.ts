@@ -14,7 +14,7 @@ const input = (
 const provider = (extra = {}): OpenAICompatibleProvider =>
   new OpenAICompatibleProvider({ apiKey: "k", model: "m", retryDelayMs: 0, ...extra });
 const chat = (content: unknown): Response =>
-  new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }] }), { status: 200 });
+  Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] }, { status: 200 });
 const rateLimited = (retryAfter?: string): Response =>
   new Response("slow down", { headers: retryAfter === undefined ? {} : { "retry-after": retryAfter }, status: 429 });
 
@@ -41,7 +41,7 @@ describe("BatchedProvider retries", () => {
     vi.useFakeTimers();
     fetchMock.mockResolvedValueOnce(rateLimited("2")).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const pending = provider({ retryDelayMs: 10_000 }).translate(input([request("a")]));
-    await vi.advanceTimersByTimeAsync(1_999);
+    await vi.advanceTimersByTimeAsync(1999);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(1);
     await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
@@ -49,12 +49,12 @@ describe("BatchedProvider retries", () => {
 
   it("honours a Retry-After given as an HTTP date", async () => {
     vi.useFakeTimers();
-    const when = new Date(Date.now() + 3_000).toUTCString();
+    const when = new Date(Date.now() + 3000).toUTCString();
     fetchMock.mockResolvedValueOnce(rateLimited(when)).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const pending = provider({ retryDelayMs: 10_000 }).translate(input([request("a")]));
-    await vi.advanceTimersByTimeAsync(2_000);
+    await vi.advanceTimersByTimeAsync(2000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(2_000);
+    await vi.advanceTimersByTimeAsync(2000);
     await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
   });
 
@@ -98,16 +98,12 @@ describe("BatchedProvider scheduling and failures", () => {
   });
 
   it("fails a batch whose reply is a bare number instead of an object", async () => {
-    fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ choices: [{ message: { content: "42" } }] }), { status: 200 }),
-    );
+    fetchMock.mockResolvedValue(Response.json({ choices: [{ message: { content: "42" } }] }, { status: 200 }));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("non-object");
   });
 
   it("gives up on an empty model reply after the retry budget", async () => {
-    fetchMock.mockImplementation(() =>
-      Promise.resolve(new Response(JSON.stringify({ choices: [{ message: { content: null } }] }), { status: 200 })),
-    );
+    fetchMock.mockResolvedValue(Response.json({ choices: [{ message: { content: null } }] }, { status: 200 }));
     await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow("no content");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });

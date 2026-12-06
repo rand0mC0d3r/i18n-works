@@ -14,7 +14,7 @@ const browser = vi.hoisted(() => ({
     Promise.resolve(),
   ),
 }));
-vi.mock("../../src/cli/browse-terminal.js", () => ({ runBrowser: browser.run }));
+vi.mock(import("../../src/cli/browse-terminal.js"), () => ({ runBrowser: browser.run }));
 
 const OLD = "2020-01-01T00:00:00.000Z";
 

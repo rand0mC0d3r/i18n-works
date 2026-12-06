@@ -15,17 +15,15 @@ function must<T>(value: T | undefined): T {
   return value;
 }
 const chatResponse = (): Response =>
-  new Response(
-    JSON.stringify({
-      choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } }],
-    }),
-  );
+  Response.json({
+    choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } }],
+  });
 
 describe("provider presets", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(chatResponse()));
+    fetchMock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse());
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {
@@ -70,7 +68,7 @@ describe("provider presets for local and hosted services", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(chatResponse()));
+    fetchMock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse());
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {

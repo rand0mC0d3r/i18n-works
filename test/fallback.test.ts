@@ -112,7 +112,7 @@ describe("FallbackProvider exhaustion", () => {
       { name: "openai", provider: fake(() => Promise.reject(new Error("down"))) },
     ]);
 
-    const error: unknown = await provider.translate(input).catch((e: unknown) => e);
+    const error: unknown = await provider.translate(input).catch((error: unknown) => error);
     expect(error).toBeInstanceOf(PartialTranslationError);
     expect((error as PartialTranslationError).partial).toStrictEqual({ a: "A" });
     expect((error as PartialTranslationError).failed).toBe(2);

@@ -127,7 +127,7 @@ describe("generated setLocale switching", () => {
   });
 
   it("returns the source unformatted when a value is missing", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
     const runtime = await load({ en: `{}` });
     expect(runtime.t("Hello {name}", {})).toBe("Hello {name}");
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('could not format "Hello {name}"'), expect.anything());
@@ -138,7 +138,7 @@ describe("generated setLocale fallbacks", () => {
   const load = useRuntimeLoader();
 
   it("falls back to the source locale when the requested catalogue fails", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    vi.spyOn(console, "warn").mockReturnValue(undefined);
     const runtime = await load({ de: null, en: `{ a: "Save" }` });
     await expect(runtime.setLocale("de")).resolves.toBeUndefined();
     expect(runtime.getLocale()).toBe("en");
@@ -146,8 +146,8 @@ describe("generated setLocale fallbacks", () => {
   });
 
   it("does not reject and keeps the current state when the source catalogue fails", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
+    const error = vi.spyOn(console, "error").mockReturnValue(undefined);
     const runtime = await load({ de: null, en: null });
     const before = runtime.getVersion();
     await expect(runtime.setLocale("de")).resolves.toBeUndefined();
@@ -224,7 +224,7 @@ describe("generated setLocale with module-scope messages: saving the choice", ()
   });
 
   it("switches in memory when the choice cannot be saved", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    vi.spyOn(console, "warn").mockReturnValue(undefined);
     const reload = vi.fn<() => void>();
     vi.stubGlobal("localStorage", {
       getItem: () => null,

@@ -131,8 +131,8 @@ function pluralWord(word: string): string {
   // Matching the lowercased word keeps the rules to ASCII letters. The `u` flag alone would make `ſ` match `s`.
   const lower = word.toLowerCase();
   if (/[^aeiou]y$/u.test(lower)) return word.slice(0, -1) + (word.endsWith("Y") ? "IES" : "ies");
-  if (/(s|x|z|ch|sh)$/u.test(lower)) return word + "es";
-  return word + "s";
+  if (/(s|x|z|ch|sh)$/u.test(lower)) return `${word}es`;
+  return `${word}s`;
 }
 
 function singularWord(word: string): string {

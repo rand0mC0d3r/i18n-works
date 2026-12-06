@@ -28,7 +28,7 @@ describe("i18nWorks plugin locale selection", () => {
     await hooks.buildStart.call(context());
     expect(existsSync(localeFile("fr"))).toBeTruthy();
     expect(existsSync(localeFile("de"))).toBeFalsy();
-    expect(provider.calls.length).toBe(1);
+    expect(provider.calls).toHaveLength(1);
   });
 
   it("honours the I18N_WORKS_LOCALE environment variable as the selected locale", async () => {
@@ -138,7 +138,7 @@ describe("i18nWorks plugin orphan removal", () => {
   const { srcFile, start } = fixture;
 
   it("removes orphans past their retention period and logs the removals in debug mode", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     await writeFile(
       srcFile(),
       `${IMPORT}export function App() { return <div><p>{t("Keep")}</p><p>{t("Remove me")}</p></div>; }\n`,
@@ -170,7 +170,7 @@ describe("i18nWorks plugin costs and catalogues", () => {
   const { localeFile, srcFile, start } = fixture;
 
   it("logs translation costs through the plugin when costs is enabled", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     await writeFile(srcFile(), SOURCE);
     await start({ costs: true, locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
 
@@ -181,7 +181,7 @@ describe("i18nWorks plugin costs and catalogues", () => {
   });
 
   it("does not log translation costs by default", async () => {
-    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     await writeFile(srcFile(), SOURCE);
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
 

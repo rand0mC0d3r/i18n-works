@@ -23,10 +23,7 @@ type GeminiBody = {
 };
 
 const generateResponse = (text: string, status = 200): Response =>
-  new Response(
-    JSON.stringify({ candidates: [{ content: { parts: [{ text }], role: "model" }, finishReason: "STOP" }] }),
-    { status },
-  );
+  Response.json({ candidates: [{ content: { parts: [{ text }], role: "model" }, finishReason: "STOP" }] }, { status });
 
 let fetchMock: Mock<typeof fetch>;
 
@@ -57,13 +54,13 @@ describe("GeminiProvider", () => {
   it("reports the Gemini provider and token counts to onUsage", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
+      Response.json(
+        {
           candidates: [
             { content: { parts: [{ text: JSON.stringify({ a: "Speichern" }) }], role: "model" }, finishReason: "STOP" },
           ],
           usageMetadata: { candidatesTokenCount: 40, promptTokenCount: 200 },
-        }),
+        },
         { status: 200 },
       ),
     );
@@ -106,23 +103,21 @@ describe("GeminiProvider response handling", () => {
   });
 
   it("returns nothing for an empty candidate list", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ candidates: [] }), { status: 200 }));
+    fetchMock.mockResolvedValue(Response.json({ candidates: [] }, { status: 200 }));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("returned no content");
   });
 
   it("ignores parts that carry no text", async () => {
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          candidates: [{ content: { parts: [{ text: '{"a":"Speichern"}' }, { inlineData: {} }], role: "model" } }],
-        }),
-      ),
+      Response.json({
+        candidates: [{ content: { parts: [{ text: '{"a":"Speichern"}' }, { inlineData: {} }], role: "model" } }],
+      }),
     );
     await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a candidate without content as an empty reply", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "SAFETY" }] })));
+    fetchMock.mockResolvedValue(Response.json({ candidates: [{ finishReason: "SAFETY" }] }));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("no content");
   });
 });
@@ -130,11 +125,9 @@ describe("GeminiProvider response handling", () => {
 describe("GeminiProvider batching and partial failures", () => {
   it("joins text across all parts of the first candidate", async () => {
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          candidates: [{ content: { parts: [{ text: '{"a":' }, { text: '"Speichern"}' }], role: "model" } }],
-        }),
-      ),
+      Response.json({
+        candidates: [{ content: { parts: [{ text: '{"a":' }, { text: '"Speichern"}' }], role: "model" } }],
+      }),
     );
     await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
@@ -155,7 +148,7 @@ describe("GeminiProvider batching and partial failures", () => {
       .mockResolvedValueOnce(new Response("{}", { status: 400 }));
     const error = await provider({ batchSize: 1, concurrency: 1, maxRetries: 0 })
       .translate(input([request("a"), request("b")]))
-      .catch((e: PartialTranslationError) => e);
+      .catch((error: PartialTranslationError) => error);
     expect(error.name).toBe("PartialTranslationError");
     expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);

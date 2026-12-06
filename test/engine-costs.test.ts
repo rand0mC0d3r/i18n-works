@@ -21,7 +21,7 @@ const files = [{ file: "App.tsx", messages: [message(1)] }];
 
 describe("buildCatalogs costs", () => {
   it("records each AI call with its estimated cost when costs is on", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    vi.spyOn(console, "log").mockReturnValue(undefined);
 
     const result = await buildCatalogs({
       ...baseInput,
@@ -49,7 +49,7 @@ describe("buildCatalogs costs", () => {
   });
 
   it("leaves the cost out of a call whose model has no price", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    vi.spyOn(console, "log").mockReturnValue(undefined);
 
     const result = await buildCatalogs({
       ...baseInput,

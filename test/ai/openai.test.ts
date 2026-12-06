@@ -24,9 +24,7 @@ type ChatBody = {
 };
 
 const chatResponse = (content: string, status = 200): Response =>
-  new Response(JSON.stringify({ choices: [{ finish_reason: "stop", message: { content, role: "assistant" } }] }), {
-    status,
-  });
+  Response.json({ choices: [{ finish_reason: "stop", message: { content, role: "assistant" } }] }, { status });
 
 let fetchMock: Mock<typeof fetch>;
 
@@ -119,13 +117,13 @@ describe("OpenAICompatibleProvider usage reporting", () => {
   it("reports the OpenAI provider and token counts to onUsage", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
+      Response.json(
+        {
           choices: [
             { finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } },
           ],
           usage: { completion_tokens: 20, prompt_tokens: 80 },
-        }),
+        },
         { status: 200 },
       ),
     );
@@ -153,13 +151,13 @@ describe("OpenAICompatibleProvider usage and endpoints", () => {
   it("treats a null usage block as unreported token counts", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
+      Response.json(
+        {
           choices: [
             { finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } },
           ],
           usage: null,
-        }),
+        },
         { status: 200 },
       ),
     );
@@ -203,18 +201,18 @@ describe("OpenAICompatibleProvider retries and failures", () => {
   });
 
   it("returns nothing for an empty choices list", async () => {
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ choices: [] }), { status: 200 }));
+    fetchMock.mockResolvedValue(Response.json({ choices: [] }, { status: 200 }));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("returned no content");
   });
 
   it("reports usage for a billed reply that fails to parse, before the error is thrown", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
+      Response.json(
+        {
           choices: [{ finish_reason: "stop", message: { content: "Sure! Here you go.", role: "assistant" } }],
           usage: { completion_tokens: 20, prompt_tokens: 80 },
-        }),
+        },
         { status: 200 },
       ),
     );
@@ -249,7 +247,7 @@ describe("OpenAICompatibleProvider replies and batching", () => {
       .mockResolvedValueOnce(new Response("denied", { status: 400 }));
     const error = await provider({ batchSize: 1, concurrency: 1, maxRetries: 0 })
       .translate(input([request("a"), request("b")]))
-      .catch((e: PartialTranslationError) => e);
+      .catch((error: PartialTranslationError) => error);
     expect(error.name).toBe("PartialTranslationError");
     expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);

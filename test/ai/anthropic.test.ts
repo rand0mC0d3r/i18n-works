@@ -24,7 +24,7 @@ const provider = (extra = {}): AnthropicProvider =>
   new AnthropicProvider({ apiKey: "sk-ant-test", model: "claude-test", retryDelayMs: 0, ...extra });
 
 const messageResponse = (text: string, status = 200): Response =>
-  new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
+  Response.json({ content: [{ text, type: "text" }], stop_reason: "end_turn" }, { status });
 
 let fetchMock: Mock<typeof fetch>;
 
@@ -57,12 +57,12 @@ describe("AnthropicProvider", () => {
   it("reports the provider, model, token counts and batch IDs to onUsage", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
+      Response.json(
+        {
           content: [{ text: JSON.stringify({ a: "Speichern" }), type: "text" }],
           stop_reason: "end_turn",
           usage: { input_tokens: 120, output_tokens: 30 },
-        }),
+        },
         { status: 200 },
       ),
     );
@@ -99,26 +99,22 @@ describe("AnthropicProvider usage and base URL", () => {
 describe("AnthropicProvider response parsing", () => {
   it("joins text blocks and ignores other block types", async () => {
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          content: [
-            { text: "ignored", type: "thinking" },
-            { text: '{"a":', type: "text" },
-            { text: '"Speichern"}', type: "text" },
-          ],
-        }),
-      ),
+      Response.json({
+        content: [
+          { text: "ignored", type: "thinking" },
+          { text: '{"a":', type: "text" },
+          { text: '"Speichern"}', type: "text" },
+        ],
+      }),
     );
     await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
 
   it("treats a text block without text as empty", async () => {
     fetchMock.mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          content: [{ type: "text" }, { text: '{"a":"Speichern"}', type: "text" }],
-        }),
-      ),
+      Response.json({
+        content: [{ type: "text" }, { text: '{"a":"Speichern"}', type: "text" }],
+      }),
     );
     await expect(provider().translate(input([request("a")]))).resolves.toStrictEqual({ a: "Speichern" });
   });
@@ -155,7 +151,7 @@ describe("AnthropicProvider errors and batching", () => {
       .mockResolvedValueOnce(new Response("denied", { status: 400 }));
     const error = await provider({ batchSize: 1, concurrency: 1, maxRetries: 0 })
       .translate(input([request("a"), request("b")]))
-      .catch((e: PartialTranslationError) => e);
+      .catch((error: PartialTranslationError) => error);
     expect(error.name).toBe("PartialTranslationError");
     expect(error.partial).toStrictEqual({ a: "A" });
     expect(error.failed).toBe(1);

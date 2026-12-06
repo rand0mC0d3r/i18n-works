@@ -172,5 +172,5 @@ export function createRuntimeModule(
     ...localeChoice,
     ...hotUpdateLines(),
   ];
-  return lines.join("\n") + "\n";
+  return `${lines.join("\n")}\n`;
 }

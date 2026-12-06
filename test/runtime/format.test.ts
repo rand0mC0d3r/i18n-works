@@ -103,19 +103,19 @@ describe("formatMessage errors", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("returns the message unformatted and logs when a value is missing", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
     expect(formatMessage("Hello {name}", "en", {})).toBe("Hello {name}");
     expect(warn).toHaveBeenCalledOnce();
   });
 
   it("returns the message unformatted and logs when it is not valid ICU", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
     expect(formatMessage("Use {", "en", { a: 1 })).toBe("Use {");
     expect(warn).toHaveBeenCalledOnce();
   });
 
   it("logs a message that does not parse only once, however often it is rendered", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
     expect(formatMessage("Repeat {again", "en", {})).toBe("Repeat {again");
     expect(formatMessage("Repeat {again", "en", {})).toBe("Repeat {again");
     expect(warn).toHaveBeenCalledOnce();

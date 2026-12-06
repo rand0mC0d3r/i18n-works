@@ -32,8 +32,11 @@ export class Semaphore {
 
   private release(): void {
     const next = this.waiters.shift();
-    if (next) next();
-    else this.available++;
+    if (!next) {
+      this.available++;
+      return;
+    }
+    next();
   }
 }
 
@@ -53,8 +56,8 @@ export async function mapWithConcurrency<T, R>(
       const index = next++;
       try {
         results[index] = { status: "fulfilled", value: await task(items[index]) };
-      } catch (reason) {
-        results[index] = { reason, status: "rejected" };
+      } catch (error) {
+        results[index] = { reason: error, status: "rejected" };
       }
     }
   };
