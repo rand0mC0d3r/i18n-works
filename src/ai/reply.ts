@@ -12,7 +12,7 @@ import { ProviderError } from "./http.js";
  * @throws A retryable {@link ProviderError} when the reply is empty, is not JSON, or is not a JSON object.
  */
 export function parseCatalog(content: string | undefined, messages: TranslationRequest[]): Catalog {
-  const text = content?.trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
+  const text = content?.trim().replaceAll(/^```(?:json)?\s*|\s*```$/g, "");
   if (text === undefined || text === "") throw new ProviderError("Translation provider returned no content", true);
   let parsed: unknown;
   try {

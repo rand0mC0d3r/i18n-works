@@ -1,0 +1,48 @@
+import { describe, expect, it, vi } from "vitest";
+
+import { mapWithConcurrency } from "../src/core/concurrency.js";
+
+describe("mapWithConcurrency", () => {
+  it("runs at most the given number of tasks at once", async () => {
+    let active = 0;
+    let peak = 0;
+    const results = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => {
+      active++;
+      peak = Math.max(peak, active);
+      await new Promise((resolve) => {
+        setTimeout(resolve, 5);
+      });
+      active--;
+      return n * 10;
+    });
+    expect(peak).toBe(2);
+    expect(results).toEqual([
+      { status: "fulfilled", value: 10 },
+      { status: "fulfilled", value: 20 },
+      { status: "fulfilled", value: 30 },
+      { status: "fulfilled", value: 40 },
+      { status: "fulfilled", value: 50 },
+    ]);
+  });
+
+  it("keeps going after a failure and reports it as rejected in place", async () => {
+    const tasks: Record<string, () => Promise<string>> = {
+      a: () => Promise.resolve("A"),
+      b: () => Promise.reject(new Error("nope")),
+      c: () => Promise.resolve("C"),
+    };
+    const results = await mapWithConcurrency(["a", "b", "c"], 1, (item) => tasks[item]());
+    expect(results[0]).toEqual({ status: "fulfilled", value: "A" });
+    expect(results[1]).toMatchObject({ status: "rejected" });
+    expect(results[2]).toEqual({ status: "fulfilled", value: "C" });
+  });
+
+  it("returns an empty result for no items and treats a non-positive limit as one", async () => {
+    expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toEqual([]);
+    const task = vi.fn<(n: number) => Promise<number>>((n) => Promise.resolve(n));
+    expect(await mapWithConcurrency([1, 2], 0, task)).toEqual([
+      { status: "fulfilled", value: 1 },
+      { status: "fulfilled", value: 2 },
+    ]);
+  });
+});

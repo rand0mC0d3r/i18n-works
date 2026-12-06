@@ -239,3 +239,14 @@ AnalogJS was dropped. Its Angular compiler creates the program from disk in `bui
 
 - Lit's `@property` field decorators need `experimentalDecorators: true` and `useDefineForClassFields: false` under TypeScript 7. Without them the build fails before any i18n-works code runs.
 - A plugin that rewrites code in `transform` only works if the framework's compiler emits from the code it received. Frameworks that build their own program from disk, such as AnalogJS (`readFile` override and `buildStart` in `ngtsc-compile-plugin.js`), discard the rewrite. Check this with a build that greps for the translated text before adding a framework.
+
+## 2026-12-06: Lint rules for test size, conditionals and string replacement
+
+Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (counting blank lines and comments), `vitest/no-conditional-in-test`, and `unicorn/prefer-string-replace-all`. The fixes are below.
+
+**What to remember**
+
+- Oversized test files are split by `describe` block, the same way as browse-model. Shared fixtures go in a `*.helpers.ts` module next to them. Vitest's default include only picks up `*.test.ts`, so the helper is not run as a test.
+- `vitest/no-conditional-in-test` flags `if`, ternaries, `&&`, `||` and `??` inside test callbacks. Replace them with a lookup keyed by the input, separate mocks per case, or `toContainEqual(expect.stringContaining(...))`. A guard can move into a module-level helper, because the rule only checks test bodies.
+- `expect.stringMatching` returns `any`. Inside an object literal passed to `toMatchObject`, lint reports `no-unsafe-assignment`. Use `toHaveProperty(key, expect.stringMatching(...))`, where the value parameter is `unknown`.
+- `replace(/…/g, …)` becomes `replaceAll(/…/g, …)`. The regex must keep its `g` flag, so the behaviour is the same.

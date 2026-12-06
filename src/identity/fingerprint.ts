@@ -19,5 +19,5 @@ export function createFingerprint(message: Pick<ExtractedMessage, "autoPlural" |
  * identity.
  */
 export function normalizeSource(value: string): string {
-  return value.replace(/\s+/g, " ").trim();
+  return value.replaceAll(/\s+/g, " ").trim();
 }

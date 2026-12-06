@@ -1,31 +1,10 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { mapWithConcurrency } from "../src/core/concurrency.js";
 import { buildCatalogs } from "../src/core/engine.js";
 import { PartialTranslationError } from "../src/errors.js";
 import { reconcile } from "../src/identity/registry.js";
-import type { ExtractedMessage, Registry, TranslationProvider } from "../src/types.js";
-
-const message = (start: number, source = "Save", file = "App.tsx"): ExtractedMessage => ({
-  component: "App",
-  end: start + source.length,
-  file,
-  fingerprint: `fp-${source}`,
-  source,
-  start,
-});
-
-const emptyRegistry = (): Registry => ({ costs: {}, entries: {}, version: 1 });
-
-const baseInput = {
-  costs: false,
-  debug: false,
-  localeConcurrency: 2,
-  orphanRetentionMinutes: 30 * 24 * 60,
-  previous: new Map(),
-  registry: emptyRegistry(),
-  sourceLocale: "en",
-};
+import type { TranslationProvider } from "../src/types.js";
+import { baseInput, emptyRegistry, message } from "./engine.helpers.js";
 
 describe("buildCatalogs", () => {
   it("passes a free-form hint through translation requests", async () => {
@@ -70,17 +49,12 @@ describe("buildCatalogs", () => {
       hint: "Use Now at zero",
     };
     const plain = message(30, "Save");
+    const translations: Record<string, string> = {
+      Save: "Save",
+      "{count} minutes ago": "{count, plural, =0 {Booya} one {# minute ago} other {# minutes ago}}",
+    };
     const translate = vi.fn<TranslationProvider["translate"]>(({ messages }) =>
-      Promise.resolve(
-        Object.fromEntries(
-          messages.map((message) => [
-            message.id,
-            message.hint === undefined
-              ? "Save"
-              : "{count, plural, =0 {Booya} one {# minute ago} other {# minutes ago}}",
-          ]),
-        ),
-      ),
+      Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, translations[m.source]]))),
     );
     const provider: TranslationProvider = { translate };
 
@@ -103,12 +77,9 @@ describe("buildCatalogs", () => {
 
   it("rewrites the English source of a tauto() hint from its seed", async () => {
     const tauto = { ...message(1, "Hello {name}"), hint: "Be very formal" };
+    const greetings: Record<string, string> = { de: "Hallo {name}", en: "Most gracious greetings, {name}." };
     const translate = vi.fn<TranslationProvider["translate"]>(({ messages, targetLocale }) =>
-      Promise.resolve(
-        Object.fromEntries(
-          messages.map((m) => [m.id, targetLocale === "en" ? "Most gracious greetings, {name}." : "Hallo {name}"]),
-        ),
-      ),
+      Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, greetings[targetLocale]]))),
     );
 
     const result = await buildCatalogs({
@@ -155,10 +126,12 @@ describe("buildCatalogs", () => {
 
   it("keeps the previous file for a locale whose translation threw and reports the error", async () => {
     const error = new Error("quota exceeded");
+    const replies: Record<string, () => Promise<Record<string, string>>> = {
+      de: () => Promise.resolve({}),
+      fr: () => Promise.reject(error),
+    };
     const provider: TranslationProvider = {
-      translate: vi.fn<TranslationProvider["translate"]>(({ targetLocale }) =>
-        targetLocale === "fr" ? Promise.reject(error) : Promise.resolve({}),
-      ),
+      translate: vi.fn<TranslationProvider["translate"]>(({ targetLocale }) => replies[targetLocale]()),
     };
     const result = await buildCatalogs({
       ...baseInput,
@@ -240,115 +213,5 @@ describe("buildCatalogs", () => {
       failed: 1,
       file: { messages: { [result.messages[0].id]: "Speichern" } },
     });
-  });
-});
-
-describe("buildCatalogs costs", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  const reportingProvider = (model: string): TranslationProvider => ({
-    translate: vi.fn<TranslationProvider["translate"]>((input) => {
-      input.onUsage?.({
-        ids: input.messages.map((m) => m.id),
-        inputTokens: 1000,
-        model,
-        outputTokens: 500,
-        provider: "openai",
-      });
-      return Promise.resolve(Object.fromEntries(input.messages.map((m) => [m.id, "Speichern"])));
-    }),
-  });
-  const files = [{ file: "App.tsx", messages: [message(1)] }];
-
-  it("records each AI call with its estimated cost when costs is on", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
-
-    const result = await buildCatalogs({
-      ...baseInput,
-      costs: true,
-      files,
-      locales: ["de"],
-      provider: reportingProvider("gpt-4o-mini"),
-    });
-
-    const calls = Object.values(result.registry.costs);
-    expect(calls).toHaveLength(1);
-    const [call] = calls;
-    expect(call.id).toMatch(/^call_[0-9a-f]{16}$/);
-    expect(Number.isNaN(Date.parse(call.at))).toBe(false);
-    expect(call).toMatchObject({
-      cost: 0.00045,
-      ids: [result.messages[0].id],
-      inputTokens: 1000,
-      locale: "de",
-      model: "gpt-4o-mini",
-      outputTokens: 500,
-      provider: "openai",
-      sourceLocale: "en",
-    });
-  });
-
-  it("leaves the cost out of a call whose model has no price", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
-
-    const result = await buildCatalogs({
-      ...baseInput,
-      costs: true,
-      files,
-      locales: ["de"],
-      provider: reportingProvider("unpriced-model"),
-    });
-
-    const [call] = Object.values(result.registry.costs);
-    expect(call).toMatchObject({ inputTokens: 1000, model: "unpriced-model", outputTokens: 500 });
-    expect(call).not.toHaveProperty("cost");
-  });
-
-  it("records no calls when costs is off", async () => {
-    const result = await buildCatalogs({
-      ...baseInput,
-      files,
-      locales: ["de"],
-      provider: reportingProvider("gpt-4o-mini"),
-    });
-
-    expect(result.registry.costs).toEqual({});
-  });
-});
-
-describe("mapWithConcurrency", () => {
-  it("runs at most the given number of tasks at once", async () => {
-    let active = 0;
-    let peak = 0;
-    const results = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => {
-      active++;
-      peak = Math.max(peak, active);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 5);
-      });
-      active--;
-      return n * 10;
-    });
-    expect(peak).toBe(2);
-    expect(results.map((r) => r.status === "fulfilled" && r.value)).toEqual([10, 20, 30, 40, 50]);
-  });
-
-  it("keeps going after a failure and reports it as rejected in place", async () => {
-    const results = await mapWithConcurrency(["a", "b", "c"], 1, (item) => {
-      if (item === "b") return Promise.reject(new Error("nope"));
-      return Promise.resolve(item.toUpperCase());
-    });
-    expect(results[0]).toEqual({ status: "fulfilled", value: "A" });
-    expect(results[1]).toMatchObject({ status: "rejected" });
-    expect(results[2]).toEqual({ status: "fulfilled", value: "C" });
-  });
-
-  it("returns an empty result for no items and treats a non-positive limit as one", async () => {
-    expect(await mapWithConcurrency([], 4, () => Promise.resolve(1))).toEqual([]);
-    const task = vi.fn<(n: number) => Promise<number>>((n) => Promise.resolve(n));
-    expect(await mapWithConcurrency([1, 2], 0, task)).toEqual([
-      { status: "fulfilled", value: 1 },
-      { status: "fulfilled", value: 2 },
-    ]);
   });
 });

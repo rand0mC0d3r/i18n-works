@@ -158,11 +158,19 @@ correctness = "error"
 "unused-imports/no-unused-imports" = "error"
 "use-isnan" = "error"
 "valid-typeof" = "error"
+"max-lines" = ["error", {
+  max = 300,
+  skipBlankLines = false,
+  skipComments = false,
+}]
+
+"vitest/no-conditional-in-test" = "error"
 
 "unicorn/prefer-node-protocol" = "error"
 "unicorn/prefer-regexp-test" = "error"
 "unicorn/prefer-set-has" = "error"
 "unicorn/prefer-string-starts-ends-with" = "error"
+"unicorn/prefer-string-replace-all" = "error"
 
 "perfectionist/sort-array-includes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-classes" = ["error", { type = "natural", order = "asc" }]

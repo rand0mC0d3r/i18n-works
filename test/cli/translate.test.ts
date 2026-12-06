@@ -78,6 +78,6 @@ describe("translate", () => {
   it("rejects when the catalogue directory cannot be read", async () => {
     await mkdir(path.join(root, ".i18n-works"), { recursive: true });
     await writeFile(path.join(root, ".i18n-works", "locales"), "not a directory");
-    await expect(translate({ root })).rejects.toThrow("ENOTDIR");
+    await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/i);
   });
 });

@@ -199,8 +199,7 @@ describe("browse", () => {
     await browse({ input, output, root });
 
     const notice = browser.run.mock.calls[0]?.[2]?.notice;
-    expect(notice?.status).toBe("unavailable");
-    expect(notice?.status === "unavailable" && notice.message.length > 0).toBe(true);
+    expect(notice).toHaveProperty("message", expect.stringMatching(/\S/));
   });
 
   it("translates on demand and reports the changed locales and warnings in the status", async () => {

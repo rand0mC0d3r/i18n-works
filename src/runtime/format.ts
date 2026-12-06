@@ -136,7 +136,7 @@ function conjugateEnglishPrefix(prefix: string, singular: boolean): string {
   const replacements = singular
     ? { are: "is", do: "does", have: "has", were: "was" }
     : { does: "do", has: "have", is: "are", was: "were" };
-  return prefix.replace(/\b(are|is|have|has|were|was|do|does)\b/gi, (verb) => {
+  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/gi, (verb) => {
     const lower = verb.toLowerCase();
     const replacement = replacements[lower as keyof typeof replacements];
     if (replacement === undefined) return verb;

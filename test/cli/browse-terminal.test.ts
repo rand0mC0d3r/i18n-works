@@ -1,44 +1,9 @@
-import { PassThrough } from "node:stream";
-
 import { describe, expect, it, vi } from "vitest";
 
 import { NO_COSTS } from "../../src/cli/browse-costs.js";
-import { type Language, NO_INSPECTOR, type PruneNotice } from "../../src/cli/browse-model.js";
+import { NO_INSPECTOR } from "../../src/cli/browse-model.js";
 import { type BrowserData, runBrowser } from "../../src/cli/browse-terminal.js";
-
-const ENTER = "\x1b[?1049h\x1b[?25l";
-const LEAVE = "\x1b[?25h\x1b[?1049l";
-const CLEAR = "\x1b[H\x1b[2J";
-
-const languages: Language[] = [
-  { file: { messages: { a: "Hello", b: "Bye" }, sources: {} }, locale: "en" },
-  { file: { messages: { a: "Hallo" }, sources: {} }, locale: "de" },
-];
-
-function streams({ columns, rows, tty = false }: { columns?: number; rows?: number; tty?: boolean } = {}) {
-  const input = Object.assign(new PassThrough(), { isTTY: tty, setRawMode: vi.fn<(mode: boolean) => unknown>() });
-  const output = new PassThrough() as PassThrough & { columns?: number; rows?: number };
-  if (columns !== undefined) output.columns = columns;
-  if (rows !== undefined) output.rows = rows;
-  let written = "";
-  output.on("data", (chunk: Buffer | string) => {
-    written += String(chunk);
-  });
-  return { frames: () => written.split(CLEAR).length - 1, input, output, written: () => written };
-}
-
-/** Lets pending stream events run, so the browser has handled the last key before the next one is sent. */
-const tick = () =>
-  new Promise<void>((resolve) => {
-    setImmediate(resolve);
-  });
-
-async function press(input: PassThrough, ...keys: string[]): Promise<void> {
-  for (const key of keys) {
-    input.write(key);
-    await tick();
-  }
-}
+import { CLEAR, ENTER, languages, LEAVE, press, streams, tick } from "./browse-terminal.helpers.js";
 
 describe("runBrowser", () => {
   it("draws the list, opens a comparison, and restores the terminal on quit", async () => {
@@ -137,94 +102,6 @@ describe("runBrowser", () => {
     expect(written()).toContain("Translation files: 2 languages, source en");
     await press(input, "q");
     await done;
-  });
-
-  describe("prune", () => {
-    const pending: PruneNotice = {
-      status: "ready",
-      summary: { orphanedEntries: 1, staleKeys: 0, unconfiguredFiles: 0 },
-    };
-    const quiet: BrowserData = {
-      costs: NO_COSTS,
-      inspector: NO_INSPECTOR,
-      languages,
-      notice: { status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } },
-      report: undefined,
-    };
-
-    it("asks before pruning: x opens the question, y prunes and redraws with the new notice", async () => {
-      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.resolve(quiet));
-      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
-      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
-      await tick();
-      expect(written()).toContain("Prune: 1 orphaned entry.");
-
-      await press(input, "x");
-      expect(written()).toContain("y prune now · any other key cancel");
-      expect(prune).not.toHaveBeenCalled();
-
-      await press(input, "y");
-      expect(prune).toHaveBeenCalledOnce();
-      expect(written()).toContain("Prune: nothing to remove.");
-      expect(written()).toContain("Enter compare · x prune · t translate · c costs · q quit");
-
-      await press(input, "q");
-      await done;
-    });
-
-    it("cancels the question on any key other than y", async () => {
-      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.resolve(quiet));
-      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
-      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
-      await tick();
-      await press(input, "x", "n");
-      expect(prune).not.toHaveBeenCalled();
-      expect(written().endsWith("Enter compare · x prune · t translate · c costs · q quit")).toBe(true);
-      await press(input, "q");
-      await done;
-    });
-
-    it("shows why the prune failed and keeps the languages", async () => {
-      const prune = vi.fn<() => Promise<BrowserData>>(() => Promise.reject(new Error("disk full")));
-      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
-      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
-      await tick();
-      await press(input, "x", "y");
-      expect(written()).toContain("Prune: unavailable (disk full)");
-      expect(written()).toContain("Translation files: 2 languages, source en");
-      await press(input, "q");
-      await done;
-    });
-
-    it("ignores keys while a prune is running", async () => {
-      let finish: ((data: BrowserData) => void) | undefined;
-      const prune = vi.fn<() => Promise<BrowserData>>(
-        () =>
-          new Promise<BrowserData>((resolve) => {
-            finish = resolve;
-          }),
-      );
-      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
-      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output, prune });
-      await tick();
-      await press(input, "x", "y", "q");
-      expect(written().endsWith(LEAVE)).toBe(false);
-      finish?.(quiet);
-      await tick();
-      expect(written()).toContain("Prune: nothing to remove.");
-      await press(input, "q");
-      await done;
-    });
-
-    it("does not offer the prune question without a prune callback or without work to do", async () => {
-      const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
-      const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input, notice: pending, output });
-      await tick();
-      await press(input, "x");
-      expect(written()).not.toContain("y prune now");
-      await press(input, "q");
-      await done;
-    });
   });
 
   describe("translate", () => {

@@ -7,7 +7,7 @@ import { createLocaleLoader, resolveLocale, unwrapDefault } from "../runtime/loa
  * as unicode escapes so the literal cannot close a surrounding script or line early.
  */
 function toJsStringLiteral(value: string): string {
-  return JSON.stringify(value).replace(
+  return JSON.stringify(value).replaceAll(
     /[<>&\u2028\u2029]/g,
     (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
   );

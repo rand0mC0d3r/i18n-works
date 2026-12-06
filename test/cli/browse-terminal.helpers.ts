@@ -1,0 +1,39 @@
+import { PassThrough } from "node:stream";
+
+import { vi } from "vitest";
+
+import { type Language } from "../../src/cli/browse-model.js";
+
+export const ENTER = "\x1b[?1049h\x1b[?25l";
+export const LEAVE = "\x1b[?25h\x1b[?1049l";
+export const CLEAR = "\x1b[H\x1b[2J";
+
+export const languages: Language[] = [
+  { file: { messages: { a: "Hello", b: "Bye" }, sources: {} }, locale: "en" },
+  { file: { messages: { a: "Hallo" }, sources: {} }, locale: "de" },
+];
+
+export function streams({ columns, rows, tty = false }: { columns?: number; rows?: number; tty?: boolean } = {}) {
+  const input = Object.assign(new PassThrough(), { isTTY: tty, setRawMode: vi.fn<(mode: boolean) => unknown>() });
+  const output = new PassThrough() as PassThrough & { columns?: number; rows?: number };
+  if (columns !== undefined) output.columns = columns;
+  if (rows !== undefined) output.rows = rows;
+  let written = "";
+  output.on("data", (chunk: Buffer | string) => {
+    written += String(chunk);
+  });
+  return { frames: () => written.split(CLEAR).length - 1, input, output, written: () => written };
+}
+
+/** Lets pending stream events run, so the browser has handled the last key before the next one is sent. */
+export const tick = () =>
+  new Promise<void>((resolve) => {
+    setImmediate(resolve);
+  });
+
+export async function press(input: PassThrough, ...keys: string[]): Promise<void> {
+  for (const key of keys) {
+    input.write(key);
+    await tick();
+  }
+}
