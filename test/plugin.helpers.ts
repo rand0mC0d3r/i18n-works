@@ -40,7 +40,7 @@ export interface Hooks {
   transform(this: Ctx, code: string, id: string): Promise<null | { code: string; map: unknown }>;
 }
 
-export interface Logger {
+interface Logger {
   error: ReturnType<typeof vi.fn<(message: string) => void>>;
   info: ReturnType<typeof vi.fn<(message: string) => void>>;
   warn: ReturnType<typeof vi.fn<(message: string) => void>>;

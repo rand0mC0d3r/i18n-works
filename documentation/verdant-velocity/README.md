@@ -33,13 +33,13 @@ The sidebar is written by hand in `astro.config.mjs`, not generated from the fol
 
 Run these from this folder (`documentation/verdant-velocity`):
 
-| Command           | Action                                                  |
-| :---------------- | :------------------------------------------------------ |
-| `npm ci`          | Install the exact versions from `package-lock.json`     |
-| `npm run dev`     | Start the dev server at `http://localhost:4321`         |
-| `npm run build`   | Build the site into `dist/`                             |
-| `npm run preview` | Serve the built `dist/` locally to check it before pushing |
-| `npm run astro -- --help` | List the Astro CLI commands                     |
+| Command                   | Action                                                     |
+| :------------------------ | :--------------------------------------------------------- |
+| `npm ci`                  | Install the exact versions from `package-lock.json`        |
+| `npm run dev`             | Start the dev server at `http://localhost:4321`            |
+| `npm run build`           | Build the site into `dist/`                                |
+| `npm run preview`         | Serve the built `dist/` locally to check it before pushing |
+| `npm run astro -- --help` | List the Astro CLI commands                                |
 
 ## Adding a page
 

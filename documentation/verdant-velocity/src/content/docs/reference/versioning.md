@@ -9,11 +9,11 @@ i18n-works uses [semantic versioning](https://semver.org/). The version number c
 
 Each push to `main` compares the commits since the last `v*` tag with [conventional commits](https://www.conventionalcommits.org/):
 
-| Commit | Release |
-| --- | --- |
-| `!` after the type, or a `BREAKING CHANGE:` footer | Major |
-| `feat`, `fix`, `perf` | Patch |
-| Any other type, such as `docs`, `test` or `chore` | No release |
+| Commit                                             | Release    |
+| -------------------------------------------------- | ---------- |
+| `!` after the type, or a `BREAKING CHANGE:` footer | Major      |
+| `feat`, `fix`, `perf`                              | Patch      |
+| Any other type, such as `docs`, `test` or `chore`  | No release |
 
 When several commits are included, the largest bump wins. The script never bumps the minor version on its own, so a new feature ships as a patch release. A breaking change moves the version to the next major, so a `0.x` release with a breaking change becomes `1.0.0`.
 

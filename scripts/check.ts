@@ -1,4 +1,4 @@
-// Runs typecheck, formatting, lint and the test suite with coverage gates.
+// Runs typecheck, formatting, lint, knip (unused files, exports and dependencies) and the test suite with coverage gates.
 // Every step runs even if an earlier one fails, and the exit code is 1 if any failed.
 // Invoked through the `check` script in package.json: bun run check
 import { spawnSync } from "node:child_process";
@@ -8,6 +8,7 @@ export function runChecks(): number {
     ["typecheck", ["run", "typecheck"]],
     ["format", ["run", "fmt:check"]],
     ["lint", ["run", "lint:check"]],
+    ["knip", ["run", "knip"]],
     ["tests", ["run", "test:coverage"]],
   ];
   const failed: string[] = [];
@@ -21,6 +22,6 @@ export function runChecks(): number {
     console.error(`\ncheck failed: ${failed.join(", ")}`);
     return 1;
   }
-  console.log("\ncheck passed: typecheck, format, lint and tests are all green");
+  console.log("\ncheck passed: typecheck, format, lint, knip and tests are all green");
   return 0;
 }
