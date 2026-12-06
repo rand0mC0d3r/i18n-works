@@ -12,7 +12,7 @@ const HINTED_FN = "tauto";
 /** `component` value for calls outside any function, which run once when the module is imported. */
 export const MODULE_SCOPE = "<module>";
 
-const hasLetter = (text: string): boolean => /[A-Za-z]/.test(text);
+const hasLetter = (text: string): boolean => /[A-Za-z]/u.test(text);
 
 /** Throws when a message with values is not valid ICU, naming the file so the build error points at it. */
 function checkIcu(source: string, filename: string): void {

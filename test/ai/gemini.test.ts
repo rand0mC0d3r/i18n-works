@@ -22,15 +22,15 @@ const generateResponse = (text: string, status = 200) =>
     { status },
   );
 
+let fetchMock: Mock<typeof fetch>;
+
+beforeEach(() => {
+  fetchMock = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => vi.unstubAllGlobals());
+
 describe("GeminiProvider", () => {
-  let fetchMock: Mock<typeof fetch>;
-
-  beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>();
-    vi.stubGlobal("fetch", fetchMock);
-  });
-  afterEach(() => vi.unstubAllGlobals());
-
   it("calls generateContent with the expected headers and body", async () => {
     fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider({ maxOutputTokens: 1000 }).translate(input([request("a")]));
@@ -77,7 +77,9 @@ describe("GeminiProvider", () => {
     await provider({ baseURL: "https://proxy.example/v1beta" }).translate(input([request("a")]));
     expect(fetchMock.mock.calls[0][0]).toBe("https://proxy.example/v1beta/models/gemini-test:generateContent");
   });
+});
 
+describe("GeminiProvider response handling", () => {
   it("strips a Markdown code fence around the JSON", async () => {
     fetchMock.mockResolvedValue(generateResponse('```json\n{"a":"Speichern"}\n```'));
     expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
@@ -117,7 +119,9 @@ describe("GeminiProvider", () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "SAFETY" }] })));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("no content");
   });
+});
 
+describe("GeminiProvider batching and partial failures", () => {
   it("joins text across all parts of the first candidate", async () => {
     fetchMock.mockResolvedValue(
       new Response(

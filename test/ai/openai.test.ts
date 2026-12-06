@@ -22,15 +22,15 @@ const chatResponse = (content: string, status = 200) =>
     status,
   });
 
-describe("OpenAICompatibleProvider", () => {
-  let fetchMock: Mock<typeof fetch>;
+let fetchMock: Mock<typeof fetch>;
 
-  beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>();
-    vi.stubGlobal("fetch", fetchMock);
-  });
-  afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  fetchMock = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => vi.unstubAllGlobals());
 
+describe("OpenAICompatibleProvider requests", () => {
   it("calls chat/completions with the expected headers and body", async () => {
     fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider().translate(input([request("a")]));
@@ -61,7 +61,9 @@ describe("OpenAICompatibleProvider", () => {
     expect(url).toBe("http://localhost:11434/v1/chat/completions");
     expect((init.headers as Record<string, string>)["Authorization"]).toBeUndefined();
   });
+});
 
+describe("OpenAICompatibleProvider auto-plural hints", () => {
   it("marks auto-plural count templates in the provider request", async () => {
     fetchMock.mockResolvedValue(
       chatResponse(
@@ -105,7 +107,9 @@ describe("OpenAICompatibleProvider", () => {
       },
     ]);
   });
+});
 
+describe("OpenAICompatibleProvider usage reporting", () => {
   it("reports the OpenAI provider and token counts to onUsage", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
@@ -137,7 +141,9 @@ describe("OpenAICompatibleProvider", () => {
 
     expect(onUsage.mock.calls[0][0]).toMatchObject({ model: "gpt-test", provider: "openai-compatible" });
   });
+});
 
+describe("OpenAICompatibleProvider usage and endpoints", () => {
   it("treats a null usage block as unreported token counts", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(
@@ -173,7 +179,9 @@ describe("OpenAICompatibleProvider", () => {
       { context: "App", hint: "Be very formal", id: "a", text: "Hello {name}" },
     ]);
   });
+});
 
+describe("OpenAICompatibleProvider retries and failures", () => {
   it("retries a 429 and then succeeds", async () => {
     fetchMock
       .mockResolvedValueOnce(new Response("{}", { status: 429 }))
@@ -216,7 +224,9 @@ describe("OpenAICompatibleProvider", () => {
       provider: "openai",
     });
   });
+});
 
+describe("OpenAICompatibleProvider replies and batching", () => {
   it("fails the batch when the reply is not JSON", async () => {
     fetchMock.mockResolvedValue(chatResponse("Sure! Here you go."));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("invalid JSON");

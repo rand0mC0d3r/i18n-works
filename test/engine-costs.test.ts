@@ -17,11 +17,11 @@ const reportingProvider = (model: string): TranslationProvider => ({
   }),
 });
 
+afterEach(() => vi.restoreAllMocks());
+
+const files = [{ file: "App.tsx", messages: [message(1)] }];
+
 describe("buildCatalogs costs", () => {
-  afterEach(() => vi.restoreAllMocks());
-
-  const files = [{ file: "App.tsx", messages: [message(1)] }];
-
   it("records each AI call with its estimated cost when costs is on", async () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
 
@@ -36,7 +36,7 @@ describe("buildCatalogs costs", () => {
     const calls = Object.values(result.registry.costs);
     expect(calls).toHaveLength(1);
     const [call] = calls;
-    expect(call.id).toMatch(/^call_[0-9a-f]{16}$/);
+    expect(call.id).toMatch(/^call_[0-9a-f]{16}$/u);
     expect(Number.isNaN(Date.parse(call.at))).toBe(false);
     expect(call).toMatchObject({
       cost: 0.00045,
@@ -65,7 +65,9 @@ describe("buildCatalogs costs", () => {
     expect(call).toMatchObject({ inputTokens: 1000, model: "unpriced-model", outputTokens: 500 });
     expect(call).not.toHaveProperty("cost");
   });
+});
 
+describe("buildCatalogs costs when disabled", () => {
   it("records no calls when costs is off", async () => {
     const result = await buildCatalogs({
       ...baseInput,

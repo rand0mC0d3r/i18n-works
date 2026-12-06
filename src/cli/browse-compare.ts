@@ -48,6 +48,21 @@ const MIN_PANE_COLUMN = 12;
 const MISSING = "(missing)";
 const cell = (value: string | undefined): Segment[] =>
   value === undefined ? [{ role: "missing", text: MISSING }] : [{ text: value }];
+const COMPARE_HINTS: [key: string, label: string][] = [
+  ["←/→", " left file"],
+  ["Tab/Shift+Tab", " right file"],
+  ["↑/↓", " row"],
+  ["PgUp/PgDn", " page"],
+  ["Esc", " languages"],
+  ["q", " quit"],
+  ["p", " toggle preview"],
+];
+
+/** Widths of the translation columns and the details pane. */
+interface ColumnLayout {
+  column: number;
+  pane: number;
+}
 
 export function renderComparison(
   state: CompareState,
@@ -60,55 +75,23 @@ export function renderComparison(
   const right = languages[state.right];
   const rows = comparisonRows(left.file, right.file);
   const total = messageTotal(languages);
-  const { column, pane } = columnLayout(size.width, state.preview);
-  const columns = (first: Segment[], second: Segment[]): Segment[] => [
-    ...fit(first, column),
-    { role: "rule", text: SEPARATOR },
-    ...fit(second, column),
-  ];
-  const visible = Math.max(1, size.height - COMPARE_CHROME);
-  const { end, start } = windowAround(state.row, rows.length, visible);
-  const paneLines = pane === 0 ? [] : detailPane(rows.at(state.row), inspector, visible);
-  const paneCell = (line: Segment[]): string =>
-    pane === 0 ? "" : paintSegments([{ role: "rule", text: SEPARATOR }, ...fit(line, pane)], paint);
-  const rowWidth = size.width - (pane === 0 ? 0 : pane + SEPARATOR.length);
-  const rowTexts =
-    rows.length === 0
-      ? [paintSegments(fit([{ role: "hint", text: "no messages in either file." }], rowWidth), paint)]
-      : rows
-          .slice(start, end)
-          .map((row, offset) => listRow(start + offset === state.row, columns(cell(row.left), cell(row.right)), paint));
-  const body = Array.from(
-    { length: visible },
-    (_, index) => (rowTexts.at(index) ?? "") + paneCell(paneLines.at(index) ?? []),
-  );
+  const layout = columnLayout(size.width, state.preview);
   const rule = paint("rule", "─".repeat(size.width));
   return [
     listRow(
       false,
-      columns(
+      columnPair(
         [{ role: "left", text: `${left.locale} (${translatedCount(left)}/${total})` }],
         [{ role: "right", text: `${right.locale} (${translatedCount(right)}/${total})` }],
+        layout.column,
       ),
       paint,
-    ) + paneCell(title("Details")),
+    ) + paneCell(title("Details"), layout.pane, paint),
     rule,
-    ...body,
+    ...comparisonBody(rows, state, size, layout, paint, inspector),
     rule,
     screenLine(sourceLine(rows.at(state.row)), size.width, paint),
-    screenLine(
-      hints([
-        ["←/→", " left file"],
-        ["Tab/Shift+Tab", " right file"],
-        ["↑/↓", " row"],
-        ["PgUp/PgDn", " page"],
-        ["Esc", " languages"],
-        ["q", " quit"],
-        ["p", " toggle preview"],
-      ]),
-      size.width,
-      paint,
-    ),
+    screenLine(hints(COMPARE_HINTS), size.width, paint),
   ].join("\n");
 }
 
@@ -116,12 +99,45 @@ export function renderComparison(
  * Widths of the translation columns and the details pane. The pane is 0 wide, and hidden, when it is switched off or
  * when the terminal is too narrow to fit both translation columns beside it.
  */
-function columnLayout(width: number, preview: boolean): { column: number; pane: number } {
+function columnLayout(width: number, preview: boolean): ColumnLayout {
   const fallback = { column: Math.max(8, Math.floor((width - GUTTER - SEPARATOR.length) / 2)), pane: 0 };
   if (!preview) return fallback;
   const pane = clamp(Math.floor(width * 0.4), PANE_MIN, PANE_MAX);
   const column = Math.floor((width - GUTTER - 2 * SEPARATOR.length - pane) / 2);
   return column >= MIN_PANE_COLUMN ? { column, pane } : fallback;
+}
+
+/** Two cells side by side, each fitted to `column` and divided by the separator. */
+function columnPair(first: Segment[], second: Segment[], column: number): Segment[] {
+  return [...fit(first, column), { role: "rule", text: SEPARATOR }, ...fit(second, column)];
+}
+
+/** The translation rows in view, each with its details-pane cell, padded with blank rows to the height of the screen. */
+function comparisonBody(
+  rows: ComparisonRow[],
+  state: CompareState,
+  size: ScreenSize,
+  layout: ColumnLayout,
+  paint: Paint,
+  inspector: Inspector,
+): string[] {
+  const { column, pane } = layout;
+  const visible = Math.max(1, size.height - COMPARE_CHROME);
+  const { end, start } = windowAround(state.row, rows.length, visible);
+  const paneLines = pane === 0 ? [] : detailPane(rows.at(state.row), inspector, visible);
+  const rowWidth = size.width - (pane === 0 ? 0 : pane + SEPARATOR.length);
+  const rowTexts =
+    rows.length === 0
+      ? [paintSegments(fit([{ role: "hint", text: "no messages in either file." }], rowWidth), paint)]
+      : rows
+          .slice(start, end)
+          .map((row, offset) =>
+            listRow(start + offset === state.row, columnPair(cell(row.left), cell(row.right), column), paint),
+          );
+  return Array.from(
+    { length: visible },
+    (_, index) => (rowTexts.at(index) ?? "") + paneCell(paneLines.at(index) ?? [], pane, paint),
+  );
 }
 
 /** The details pane for the selected row: its registry facts, then the source line its location points at. */
@@ -158,6 +174,11 @@ function lineAt(text: string, offset: number): number | undefined {
   return text.slice(0, offset).split("\n").length;
 }
 
+/** The details-pane cell beside a row, or nothing when the pane is hidden. */
+function paneCell(line: Segment[], pane: number, paint: Paint): string {
+  return pane === 0 ? "" : paintSegments([{ role: "rule", text: SEPARATOR }, ...fit(line, pane)], paint);
+}
+
 /** The lines of the source around `line` (1-based), numbered, with the target line marked. */
 function previewLines(text: string | undefined, line: number | undefined, count: number): Segment[][] {
   if (text === undefined) return [[{ role: "missing", text: "(source file cannot be read)" }]];
@@ -172,7 +193,7 @@ function previewLines(text: string | undefined, line: number | undefined, count:
       current ? { role: "focus", text: CURSOR } : { text: NO_CURSOR },
       { role: "hint", text: String(start + offset + 1).padStart(gutter) },
       { text: " " },
-      { role: current ? "focus" : undefined, text: content.replace(/\r$/, "").replaceAll("\t", "  ") },
+      { role: current ? "focus" : undefined, text: content.replace(/\r$/u, "").replaceAll("\t", "  ") },
     ];
   });
 }

@@ -11,6 +11,9 @@ import { SOURCE } from "./index.helpers.js";
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
 const i18nWorks = (options: unknown) => createI18nWorksPlugin(() => options);
 
+// Shape of the generated locale file under .i18n-works/locales.
+type LocaleFile = { messages: Record<string, string>; sources: Record<string, string> };
+
 function fakeProvider(): TranslationProvider & { calls: TranslationRequest[][] } {
   const calls: TranslationRequest[][] = [];
   return {
@@ -22,9 +25,31 @@ function fakeProvider(): TranslationProvider & { calls: TranslationRequest[][] }
   };
 }
 
-describe("i18nWorks build hook", () => {
-  let root: string;
+let root: string;
 
+async function readLocale(file: string): Promise<LocaleFile> {
+  return JSON.parse(await readFile(path.join(root, file), "utf8")) as LocaleFile;
+}
+
+async function runBuild(plugin: ReturnType<typeof i18nWorks>) {
+  const hooks = plugin as unknown as {
+    buildStart: (this: unknown) => Promise<void>;
+    config: (c: { root: string }, env: { command: string; mode: string }) => void;
+    configResolved: (c: { root: string }) => void;
+  };
+  hooks.config({ root }, { command: "build", mode: "test" });
+  hooks.configResolved({ root });
+  await hooks.buildStart.call({
+    error(message: string) {
+      throw new Error(message);
+    },
+    info() {},
+    warn() {},
+  });
+}
+
+// Gives each test in the enclosing describe a fresh project directory, removed afterwards.
+function useTempRoot(): void {
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-"));
     await mkdir(path.join(root, "src"), { recursive: true });
@@ -33,30 +58,10 @@ describe("i18nWorks build hook", () => {
   afterEach(async () => {
     await rm(root, { force: true, recursive: true });
   });
+}
 
-  // Shape of the generated locale file under .i18n-works/locales.
-  type LocaleFile = { messages: Record<string, string>; sources: Record<string, string> };
-
-  async function readLocale(file: string): Promise<LocaleFile> {
-    return JSON.parse(await readFile(path.join(root, file), "utf8")) as LocaleFile;
-  }
-
-  async function runBuild(plugin: ReturnType<typeof i18nWorks>) {
-    const hooks = plugin as unknown as {
-      buildStart: (this: unknown) => Promise<void>;
-      config: (c: { root: string }, env: { command: string; mode: string }) => void;
-      configResolved: (c: { root: string }) => void;
-    };
-    hooks.config({ root }, { command: "build", mode: "test" });
-    hooks.configResolved({ root });
-    await hooks.buildStart.call({
-      error(message: string) {
-        throw new Error(message);
-      },
-      info() {},
-      warn() {},
-    });
-  }
+describe("i18nWorks build hook", () => {
+  useTempRoot();
 
   it("translates new messages and re-requests those whose source text changed", async () => {
     await writeFile(path.join(root, "src/App.tsx"), SOURCE);
@@ -97,8 +102,12 @@ describe("i18nWorks build hook", () => {
   it("fails when translations are missing and no provider is configured", async () => {
     await writeFile(path.join(root, "src/App.tsx"), SOURCE);
     const plugin = i18nWorks({ failOnMissingProvider: true, locales: ["en", "de"] });
-    await expect(runBuild(plugin)).rejects.toThrow(/no provider is configured/);
+    await expect(runBuild(plugin)).rejects.toThrow(/no provider is configured/u);
   });
+});
+
+describe("i18nWorks hot updates", () => {
+  useTempRoot();
 
   it("re-indexes only the changed file on a hot update and skips the provider when nothing changed", async () => {
     await writeFile(path.join(root, "src/App.tsx"), SOURCE);
@@ -159,7 +168,7 @@ describe("plugin hooks", () => {
   it("names the config file in the error when the options value is not an object", () => {
     const hooks = i18nWorks("nope") as unknown as { config: (c: { root: string }, env: unknown) => void };
     expect(() => hooks.config({ root: process.cwd() }, { command: "build", mode: "test" })).toThrow(
-      /invalid options in vite-i18n\.config\.js/,
+      /invalid options in vite-i18n\.config\.js/u,
     );
   });
 });

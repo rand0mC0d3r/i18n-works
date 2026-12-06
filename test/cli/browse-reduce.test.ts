@@ -16,7 +16,7 @@ const ready = (orphanedEntries: number, staleKeys: number, unconfiguredFiles: nu
   summary: { orphanedEntries, staleKeys, unconfiguredFiles },
 });
 
-describe("reduceKey", () => {
+describe("reduceKey list", () => {
   it("quits on q and Ctrl+C only", () => {
     expect(press(list(0), "q")).toBeNull();
     expect(press(list(0), "c", { ctrl: true })).toBeNull();
@@ -47,7 +47,9 @@ describe("reduceKey", () => {
     expect(reduceKey(asking, { name: "escape" }, languages, "en", true)).toEqual(list(2));
     expect(reduceKey(asking, { name: "q" }, languages, "en", true)).toBeNull();
   });
+});
 
+describe("reduceKey comparison", () => {
   it("opens the comparison with the source language on the right", () => {
     expect(press(list(1), "return")).toEqual(compare(1, 0));
     expect(press(list(2), "enter")).toEqual(compare(2, 0));
@@ -81,7 +83,9 @@ describe("reduceKey", () => {
     expect(press(compare(0, 1), "down", {}, empty)).toEqual(compare(0, 1, 0));
     expect(press(compare(0, 1), "end", {}, empty)).toEqual(compare(0, 1, 0));
   });
+});
 
+describe("reduceKey comparison files and details", () => {
   it("changes the left file with left and right arrows, wrapping at both ends", () => {
     expect(press(compare(0, 1), "right")).toEqual(compare(1, 1));
     expect(press(compare(2, 1), "right")).toEqual(compare(0, 1));

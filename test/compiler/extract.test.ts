@@ -10,7 +10,7 @@ const sources = (code: string) => extract(code).map((message) => message.source)
 
 describe("parsing", () => {
   it("reports a syntax error with the file name", () => {
-    expect(() => parseSource("export const = ;", "Broken.tsx")).toThrow(/^Broken\.tsx: /);
+    expect(() => parseSource("export const = ;", "Broken.tsx")).toThrow(/^Broken\.tsx: /u);
   });
 
   it("skips parsing a module that does not import the runtime module, so its syntax is not checked", () => {
@@ -18,7 +18,7 @@ describe("parsing", () => {
   });
 
   it("still reports a syntax error in a module that imports the runtime module", () => {
-    expect(() => extract(`${RUNTIME}export const = ;`)).toThrow(/App\.tsx/);
+    expect(() => extract(`${RUNTIME}export const = ;`)).toThrow(/App\.tsx/u);
   });
 });
 
@@ -62,7 +62,9 @@ describe("t() calls", () => {
     expect(message.source).toBe("{count, plural, one {# file} other {# files}}");
     expect(message.valuesStart).toBe(code.indexOf("{ count"));
   });
+});
 
+describe("auto-plural and tauto() calls", () => {
   it("extracts aliased tt() calls as auto-plural messages", () => {
     const code = `import { tt as countItems } from "virtual:i18n-works";\nexport const A = () => countItems("{count} items", { count: 5 });`;
     const [message] = extract(code);
@@ -99,14 +101,16 @@ describe("t() calls", () => {
       sources(`import { tauto } from "virtual:i18n-works";\nexport const A = () => tauto("Hello", "a", "b");`),
     ).toEqual([]);
   });
+});
 
+describe("rejected and skipped calls", () => {
   it("skips a call whose values are a spread, since its arguments are not known statically", () => {
     expect(sources(`${RUNTIME}export const A = (v) => t("Hello {name}", ...[v]);`)).toEqual([]);
   });
 
   it("rejects a message with values that is not valid ICU, naming the file", () => {
     expect(() => extract(`${RUNTIME}export const A = () => t("Use {", { a: 1 });`)).toThrow(
-      /App\.tsx: t\(\) message is not valid ICU MessageFormat/,
+      /App\.tsx: t\(\) message is not valid ICU MessageFormat/u,
     );
   });
 
@@ -139,7 +143,7 @@ describe("component names", () => {
   });
 });
 
-describe("Svelte and Astro files", () => {
+describe("Svelte files", () => {
   it("extracts t() calls from a Svelte script and its markup, named after the component", () => {
     const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n  const label = t("Save");\n</script>\n\n<button title={t("Close")}>{t("Open")}</button>\n`;
     const messages = extractMessages(code, "Counter.svelte");
@@ -164,7 +168,9 @@ describe("Svelte and Astro files", () => {
     const [message] = extractMessages(code, "Files.svelte");
     expect(code.slice(message.valuesStart, message.end - 1)).toBe("{ count }");
   });
+});
 
+describe("Astro files", () => {
   it("extracts Astro frontmatter, attributes and expressions with exact source ranges after multibyte text", () => {
     const code = [
       "---",
@@ -185,7 +191,9 @@ describe("Svelte and Astro files", () => {
       ["Émoji 🎉 done", "Page", 't("Émoji 🎉 done")'],
     ]);
   });
+});
 
+describe("Svelte and Astro files without the runtime module", () => {
   it("skips Svelte and Astro files that do not import the runtime module", () => {
     expect(extractMessages('<p>{t("Plain")}</p>', "Plain.svelte")).toEqual([]);
     expect(extractMessages('---\nconst a = t("Plain");\n---\n<p>{a}</p>', "Plain.astro")).toEqual([]);

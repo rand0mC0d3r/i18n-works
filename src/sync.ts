@@ -13,7 +13,8 @@ import { hashContent } from "./io/files.js";
 import { type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
 import { type LocaleFile, localeFilePath } from "./io/store.js";
 import { pluginMessage } from "./messages.js";
-import { CONFIG_FILE_NAME, type I18nWorksOptions } from "./options.js";
+import type { I18nWorksOptions } from "./options.js";
+import { type BuildResult, reportLocales } from "./sync-report.js";
 import type { Catalog, ExtractedMessage } from "./types.js";
 
 /** Default source globs scanned for translatable text. */
@@ -29,7 +30,7 @@ export interface Reporter {
   info: (message: string) => void;
   warn: (message: string) => void;
 }
-type BuildResult = Awaited<ReturnType<typeof buildCatalogs>>;
+
 /** The parts of Vite's resolved config that a sync reads. */
 type SyncConfig = Pick<ResolvedConfig, "command" | "root">;
 
@@ -89,7 +90,7 @@ export class Syncer {
 
   /** Whether a newly created file matches the configured `include` and `exclude` globs, relative to the Vite root. */
   isSourceCandidate(file: string): boolean {
-    if (!/\.(?:[jt]sx?|svelte|astro)$/.test(file)) return false;
+    if (!/\.(?:[jt]sx?|svelte|astro)$/u.test(file)) return false;
     const relative = path.relative(this.config.root, file).split(path.sep).join("/");
     return (
       this.include.some((p) => path.matchesGlob(relative, p)) &&
@@ -121,80 +122,17 @@ export class Syncer {
   // files, and the first build, use a full glob. In-memory state is swapped in before any
   // translation error is rethrown, so a transform never sees a half-updated index.
   async sync(report: Reporter, changedFile?: string): Promise<string[]> {
-    const state = this.state;
-    const sourceLocale = this.sourceLocale;
     this.activeReport = report;
-    const incremental = changedFile !== undefined && state.extractions.has(changedFile);
-    const files = incremental ? [...state.extractions.keys()] : await this.collectFiles();
+    const incremental = changedFile !== undefined && this.state.extractions.has(changedFile);
+    const files = incremental ? [...this.state.extractions.keys()] : await this.collectFiles();
     const { indexed, nextExtractions } = await this.extractFiles(files, incremental, changedFile);
+    const { previous, result } = await this.translate(report, indexed);
 
-    const outDir = this.localesDir();
-    const locales = this.localesToTranslate();
-    const localeIds = [sourceLocale, ...locales];
-    const [registry, ...localeFiles] = await Promise.all([
-      state.readRegistry(this.registryFile(), report.warn),
-      ...localeIds.map((locale) => state.readLocale(localeFilePath(outDir, locale), report.warn)),
-    ]);
-    const previous = new Map<string, LocaleFile>(localeIds.map((locale, index) => [locale, localeFiles[index]]));
+    await this.saveRegistry(report, result);
+    await this.saveLocales(result);
+    const changed = this.commit(indexed, nextExtractions, previous, result);
 
-    const result = await buildCatalogs({
-      costs: this.costs,
-      debug: this.debug,
-      files: indexed,
-      localeConcurrency: Math.max(1, Math.floor(this.options.localeConcurrency ?? 2)),
-      locales,
-      orphanRetentionMinutes: this.orphanRetentionMinutes,
-      previous,
-      provider: this.provider,
-      registry,
-      sourceLocale,
-    });
-
-    if (this.debug)
-      for (const entry of result.pruned)
-        debugLog(`removed ${entry.id} ${JSON.stringify(entry.source)} (last seen ${entry.lastSeen})`);
-    if (result.pruned.length)
-      report.info(pluginMessage(`removed ${result.pruned.length} registry entries no longer in the source.`));
-    await state.writeRegistry(this.registryFile(), result.registry);
-    if (result.ambiguous.length) {
-      const message = pluginMessage(
-        `${result.ambiguous.length} duplicated texts changed occurrence count, so their IDs may have moved (e.g. "${result.ambiguous[0]}").`,
-      );
-      if (this.options.onAmbiguous === "error") report.error(message);
-      else report.warn(message);
-    }
-
-    // The registry is written first: if a catalogue write is interrupted, the IDs it refers to are still stored.
-    await Promise.all([
-      state.writeLocale(localeFilePath(outDir, sourceLocale), result.sourceFile),
-      ...[...result.locales].map(([locale, translation]) =>
-        state.writeLocale(localeFilePath(outDir, locale), translation.file),
-      ),
-    ]);
-    // Sidecars from pre-merge builds only need deleting once; later syncs cannot recreate them.
-    if (!state.legacySidecarsRemoved) {
-      await removeLegacySidecars(outDir, [sourceLocale, ...this.locales]);
-      state.legacySidecarsRemoved = true;
-    }
-    const nextCatalogs = new Map<string, Catalog>([[sourceLocale, result.sourceFile.messages]]);
-    for (const [locale, translation] of result.locales) nextCatalogs.set(locale, translation.file.messages);
-    // A failed locale keeps its previous file on disk, so the build keeps serving the previous text for it.
-    for (const locale of result.failures.keys()) nextCatalogs.set(locale, previous.get(locale)?.messages ?? {});
-    const changed = [...nextCatalogs]
-      .filter(([locale, messages]) => !sameCatalog(state.catalogs.get(locale), messages))
-      .map(([locale]) => locale);
-
-    let offset = 0;
-    state.fileMessages = new Map();
-    for (const { file, messages } of indexed) {
-      state.fileMessages.set(file, result.messages.slice(offset, offset + messages.length));
-      offset += messages.length;
-    }
-    state.extractions = nextExtractions;
-    state.catalogs = nextCatalogs;
-    state.catalogFiles = Object.fromEntries(this.locales.map((locale) => [locale, localeFilePath(outDir, locale)]));
-
-    this.reportLocales(report, result);
+    reportLocales(report, result, Boolean(this.provider), this.options.failOnMissingProvider);
 
     if (result.messages.length)
       report.info(pluginMessage(`indexed ${result.messages.length} messages across ${files.length} files.`));
@@ -216,6 +154,35 @@ export class Syncer {
       found.push(path.resolve(this.config.root, file));
     }
     return found;
+  }
+
+  // Swaps the new index, extractions and catalogues into memory, and returns the locales whose catalogue changed.
+  private commit(
+    indexed: { file: string; messages: ExtractedMessage[] }[],
+    nextExtractions: Map<string, ExtractionCacheEntry>,
+    previous: Map<string, LocaleFile>,
+    result: BuildResult,
+  ): string[] {
+    const state = this.state;
+    const outDir = this.localesDir();
+    const nextCatalogs = new Map<string, Catalog>([[this.sourceLocale, result.sourceFile.messages]]);
+    for (const [locale, translation] of result.locales) nextCatalogs.set(locale, translation.file.messages);
+    // A failed locale keeps its previous file on disk, so the build keeps serving the previous text for it.
+    for (const locale of result.failures.keys()) nextCatalogs.set(locale, previous.get(locale)?.messages ?? {});
+    const changed = [...nextCatalogs]
+      .filter(([locale, messages]) => !sameCatalog(state.catalogs.get(locale), messages))
+      .map(([locale]) => locale);
+
+    let offset = 0;
+    state.fileMessages = new Map();
+    for (const { file, messages } of indexed) {
+      state.fileMessages.set(file, result.messages.slice(offset, offset + messages.length));
+      offset += messages.length;
+    }
+    state.extractions = nextExtractions;
+    state.catalogs = nextCatalogs;
+    state.catalogFiles = Object.fromEntries(this.locales.map((locale) => [locale, localeFilePath(outDir, locale)]));
+    return changed;
   }
 
   // Returns the cached extraction when it is still valid, otherwise reads and extracts the file.
@@ -261,33 +228,69 @@ export class Syncer {
     return path.resolve(this.config.root, this.directory, "registry.json");
   }
 
-  // Logs the per-locale outcome of a build: missing providers, untranslated and failed messages.
-  private reportLocales(report: Reporter, result: BuildResult): void {
-    for (const [locale, translation] of result.locales) {
-      if (translation.requested > 0 && !this.provider && this.options.failOnMissingProvider === true) {
-        report.error(
-          `Missing ${translation.requested} ${locale} translations and no provider is configured. Add a provider to ${CONFIG_FILE_NAME}, for example provider: hosted(HostedService.OpenAI, apiKey), or set failOnMissingProvider to false.`,
-        );
-      }
-      if (translation.untranslated) {
-        const log = this.provider ? report.warn : report.info;
-        const hint = this.provider
-          ? ""
-          : ` No provider is configured; add one to ${CONFIG_FILE_NAME} to translate them.`;
-        log(
-          pluginMessage(
-            `${translation.untranslated} ${locale} messages have no translation and fall back to the source text.${hint}`,
-          ),
-        );
-      }
-      if (translation.failed) {
-        report.warn(
-          pluginMessage(
-            `${translation.failed} ${locale} translation batches failed (${translation.failure}); they will be requested again on the next build.`,
-          ),
-        );
-      }
+  private async saveLocales(result: BuildResult): Promise<void> {
+    const state = this.state;
+    const sourceLocale = this.sourceLocale;
+    const outDir = this.localesDir();
+    // The registry is written first: if a catalogue write is interrupted, the IDs it refers to are still stored.
+    await Promise.all([
+      state.writeLocale(localeFilePath(outDir, sourceLocale), result.sourceFile),
+      ...[...result.locales].map(([locale, translation]) =>
+        state.writeLocale(localeFilePath(outDir, locale), translation.file),
+      ),
+    ]);
+    // Sidecars from pre-merge builds only need deleting once; later syncs cannot recreate them.
+    if (!state.legacySidecarsRemoved) {
+      await removeLegacySidecars(outDir, [sourceLocale, ...this.locales]);
+      state.legacySidecarsRemoved = true;
     }
+  }
+
+  private async saveRegistry(report: Reporter, result: BuildResult): Promise<void> {
+    if (this.debug)
+      for (const entry of result.pruned)
+        debugLog(`removed ${entry.id} ${JSON.stringify(entry.source)} (last seen ${entry.lastSeen})`);
+    if (result.pruned.length)
+      report.info(pluginMessage(`removed ${result.pruned.length} registry entries no longer in the source.`));
+    await this.state.writeRegistry(this.registryFile(), result.registry);
+    if (result.ambiguous.length) {
+      const message = pluginMessage(
+        `${result.ambiguous.length} duplicated texts changed occurrence count, so their IDs may have moved (e.g. "${result.ambiguous[0]}").`,
+      );
+      if (this.options.onAmbiguous === "error") report.error(message);
+      else report.warn(message);
+    }
+  }
+
+  // Reads the stored registry and locale files, then translates the messages that are missing or stale.
+  private async translate(
+    report: Reporter,
+    indexed: { file: string; messages: ExtractedMessage[] }[],
+  ): Promise<{ previous: Map<string, LocaleFile>; result: BuildResult }> {
+    const state = this.state;
+    const sourceLocale = this.sourceLocale;
+    const outDir = this.localesDir();
+    const locales = this.localesToTranslate();
+    const localeIds = [sourceLocale, ...locales];
+    const [registry, ...localeFiles] = await Promise.all([
+      state.readRegistry(this.registryFile(), report.warn),
+      ...localeIds.map((locale) => state.readLocale(localeFilePath(outDir, locale), report.warn)),
+    ]);
+    const previous = new Map<string, LocaleFile>(localeIds.map((locale, index) => [locale, localeFiles[index]]));
+
+    const result = await buildCatalogs({
+      costs: this.costs,
+      debug: this.debug,
+      files: indexed,
+      localeConcurrency: Math.max(1, Math.floor(this.options.localeConcurrency ?? 2)),
+      locales,
+      orphanRetentionMinutes: this.orphanRetentionMinutes,
+      previous,
+      provider: this.provider,
+      registry,
+      sourceLocale,
+    });
+    return { previous, result };
   }
 }
 

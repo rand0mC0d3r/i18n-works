@@ -89,7 +89,7 @@ const nonEmptyString = narrow(string, (value) => value.length > 0, "a non-empty 
  * A simple BCP 47 tag such as `de`, `zh-Hant-TW` or `en-US-u-ca-buddhist`. Locales become file names, so nothing else
  * is allowed.
  */
-export const LOCALE_TAG = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$/;
+export const LOCALE_TAG = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$/u;
 const localeTag = narrow(string, (value) => LOCALE_TAG.test(value), "a locale tag");
 
 /**

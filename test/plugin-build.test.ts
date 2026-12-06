@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { RUNTIME_MODULE } from "../src/compiler/transform.js";
 import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 
-describe("i18nWorks plugin", () => {
+describe("i18nWorks plugin build output", () => {
   const fixture = usePluginFixture();
   const { srcFile, start } = fixture;
 
@@ -48,6 +48,11 @@ describe("i18nWorks plugin", () => {
     const result = await hooks.transform.call(ctx, SOURCE, srcFile());
     expect(result?.map).not.toBeNull();
   });
+});
+
+describe("i18nWorks plugin transform results", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
 
   it("returns null from transform for an indexed file with no messages", async () => {
     await writeFile(srcFile(), SOURCE);
@@ -78,6 +83,11 @@ describe("i18nWorks plugin", () => {
     expect(result?.code).toContain(`from "${RUNTIME_MODULE}"`);
     expect(result?.code).toContain('__i18nWorksT("');
   });
+});
+
+describe("i18nWorks plugin runtime and unindexed files", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
 
   it("persists the locale and reloads on switch only when module-scope messages exist in runtime delivery", async () => {
     await writeFile(srcFile(), `${IMPORT}const title = t("Save");\nexport const App = () => title;\n`);
@@ -107,6 +117,11 @@ describe("i18nWorks plugin", () => {
     const result = await hooks.transform.call(ctx, SOURCE, `${srcFile()}?v=1`);
     expect(result?.code).toContain('"DE:Save"');
   });
+});
+
+describe("i18nWorks plugin edits and the runtime module", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
 
   it("re-indexes a file that changed after the last build before transforming it", async () => {
     await writeFile(srcFile(), SOURCE);
@@ -131,7 +146,7 @@ describe("i18nWorks plugin", () => {
     expect(await hooks.transform.call(ctx, unsaved, srcFile())).toBeNull();
     expect(await hooks.transform.call(ctx, unsaved, srcFile())).toBeNull();
     expect(ctx.warn).toHaveBeenCalledTimes(1);
-    expect(ctx.warn.mock.calls[0][0]).toMatch(/changed while it was being indexed/);
+    expect(ctx.warn.mock.calls[0][0]).toMatch(/changed while it was being indexed/u);
   });
 
   it("resolves and loads the virtual runtime module listing every catalogue", async () => {

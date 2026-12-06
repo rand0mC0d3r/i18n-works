@@ -11,29 +11,29 @@ const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 const SOURCE = `${IMPORT}export function App() { return <button>{t("Save")}</button>; }\n`;
 const PROVIDER = `provider: { translate: async ({ messages }) => Object.fromEntries(messages.map((m) => [m.id, \`DE:\${m.source}\`])) }`;
 
+let root: string;
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-translate-"));
+  await mkdir(path.join(root, "src"), { recursive: true });
+  await writeFile(path.join(root, "src", "App.tsx"), SOURCE);
+  await writeConfig(`export default { locales: ["en", "de"], sourceLocale: "en", ${PROVIDER} };\n`);
+});
+
+afterEach(async () => {
+  await rm(root, { force: true, recursive: true });
+});
+
+async function readLocale(directory: string, locale: string): Promise<{ messages: Record<string, string> }> {
+  const text = await readFile(path.join(root, directory, "locales", `${locale}.json`), "utf8");
+  return JSON.parse(text) as { messages: Record<string, string> };
+}
+
+function writeConfig(source: string): Promise<void> {
+  return writeFile(path.join(root, "vite-i18n.config.js"), source);
+}
+
 describe("translate", () => {
-  let root: string;
-
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-translate-"));
-    await mkdir(path.join(root, "src"), { recursive: true });
-    await writeFile(path.join(root, "src", "App.tsx"), SOURCE);
-    await writeConfig(`export default { locales: ["en", "de"], sourceLocale: "en", ${PROVIDER} };\n`);
-  });
-
-  afterEach(async () => {
-    await rm(root, { force: true, recursive: true });
-  });
-
-  function writeConfig(source: string): Promise<void> {
-    return writeFile(path.join(root, "vite-i18n.config.js"), source);
-  }
-
-  async function readLocale(directory: string, locale: string): Promise<{ messages: Record<string, string> }> {
-    const text = await readFile(path.join(root, directory, "locales", `${locale}.json`), "utf8");
-    return JSON.parse(text) as { messages: Record<string, string> };
-  }
-
   it("translates the missing messages into the catalogues and reports the changed locales", async () => {
     const result = await translate({ root });
     expect(result.changedLocales).toEqual(["de"]);
@@ -53,7 +53,9 @@ describe("translate", () => {
     expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBe(true);
     expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBe(false);
   });
+});
 
+describe("translate failures and edge cases", () => {
   it("rejects when the configuration is invalid", async () => {
     await writeConfig(`export default { locales: "de" };\n`);
     await expect(translate({ root })).rejects.toThrow("locales: must be an array");
@@ -72,12 +74,12 @@ describe("translate", () => {
         `export default { locales: ["en", "de"], sourceLocale: "en", provider: { translate: async () => { throw partial; } } };\n`,
     );
     const result = await translate({ root });
-    expect(result.warnings).toContainEqual(expect.stringMatching(/1 de translation batches failed \(rate limited\)/));
+    expect(result.warnings).toContainEqual(expect.stringMatching(/1 de translation batches failed \(rate limited\)/u));
   });
 
   it("rejects when the catalogue directory cannot be read", async () => {
     await mkdir(path.join(root, ".i18n-works"), { recursive: true });
     await writeFile(path.join(root, ".i18n-works", "locales"), "not a directory");
-    await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/i);
+    await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/iu);
   });
 });

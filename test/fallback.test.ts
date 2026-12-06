@@ -56,7 +56,9 @@ describe("FallbackProvider", () => {
     expect(secondary.translate.mock.calls[0][0].messages).toEqual(messages);
     expect(onFallback).toHaveBeenCalledWith(expect.stringContaining("anthropic failed (401 unauthorized)"));
   });
+});
 
+describe("FallbackProvider ordering and error descriptions", () => {
   it("describes a thrown value that is not an Error by its string form", async () => {
     const onFallback = vi.fn<(message: string) => void>();
     // Deliberately a non-Error rejection reason: the fallback message must use its string form.
@@ -91,7 +93,9 @@ describe("FallbackProvider", () => {
     expect(first.translate).toHaveBeenCalledOnce();
     expect(second.translate).toHaveBeenCalledOnce();
   });
+});
 
+describe("FallbackProvider exhaustion", () => {
   it("rethrows the first error when every provider fails completely", async () => {
     const first = new Error("first");
     const provider = new FallbackProvider([
@@ -122,7 +126,9 @@ describe("FallbackProvider", () => {
 
     await expect(provider.translate(input)).resolves.toEqual({});
   });
+});
 
+describe("FallbackProvider undefined rejections and skipped messages", () => {
   it("counts a provider that throws undefined as a failure and falls back", async () => {
     const onFallback = vi.fn<(message: string) => void>();
     // Deliberately a non-Error rejection reason: a bare `undefined` must still trigger the fallback.

@@ -9,7 +9,7 @@ function withIds(messages: ReturnType<typeof extractMessages>): ResolvedMessage[
   return messages.map((m, i) => ({ ...m, id: `msg_${i}` }));
 }
 
-describe("transformSource", () => {
+describe("transformSource in build mode", () => {
   const messages = withIds(extractMessages(SOURCE, "App.tsx"));
   const catalog = { msg_0: "Datei speichern", msg_1: "Speichern" };
 
@@ -46,6 +46,11 @@ describe("transformSource", () => {
     const { code } = transformSource(SOURCE, "App.tsx", messages, "de", { msg_0: payload });
     expect(code).toContain(JSON.stringify(payload));
   });
+});
+
+describe("transformSource in runtime mode", () => {
+  const messages = withIds(extractMessages(SOURCE, "App.tsx"));
+  const catalog = { msg_0: "Datei speichern", msg_1: "Speichern" };
 
   it("emits runtime lookups with the source as fallback in runtime mode", () => {
     const { code } = transformSource(SOURCE, "App.tsx", messages, "de", catalog, true);
@@ -66,7 +71,7 @@ describe("transformSource", () => {
       const source = prefix + SOURCE;
       const sourceMessages = withIds(extractMessages(source, "App.tsx"));
       const { code } = transformSource(source, "App.tsx", sourceMessages, "de", catalog, true);
-      expect(code.slice(prefix.length)).toMatch(/^import \{ lookup as __i18nWorksT \} from "virtual:i18n-works";\n/);
+      expect(code.slice(prefix.length)).toMatch(/^import \{ lookup as __i18nWorksT \} from "virtual:i18n-works";\n/u);
     }
   });
 });

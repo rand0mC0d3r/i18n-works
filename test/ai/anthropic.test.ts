@@ -20,15 +20,15 @@ const provider = (extra = {}) =>
 const messageResponse = (text: string, status = 200) =>
   new Response(JSON.stringify({ content: [{ text, type: "text" }], stop_reason: "end_turn" }), { status });
 
+let fetchMock: Mock<typeof fetch>;
+
+beforeEach(() => {
+  fetchMock = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => vi.unstubAllGlobals());
+
 describe("AnthropicProvider", () => {
-  let fetchMock: Mock<typeof fetch>;
-
-  beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>();
-    vi.stubGlobal("fetch", fetchMock);
-  });
-  afterEach(() => vi.unstubAllGlobals());
-
   it("calls the Messages API with the expected headers and body", async () => {
     fetchMock.mockResolvedValue(messageResponse(JSON.stringify({ a: "Speichern" })));
     const result = await provider({ maxTokens: 1000 }).translate(input([request("a")]));
@@ -70,7 +70,9 @@ describe("AnthropicProvider", () => {
       provider: "anthropic",
     });
   });
+});
 
+describe("AnthropicProvider usage and base URL", () => {
   it("reports missing token counts as undefined when the response has no usage", async () => {
     const onUsage = vi.fn<(report: UsageReport) => void>();
     fetchMock.mockResolvedValue(messageResponse(JSON.stringify({ a: "Speichern" })));
@@ -86,7 +88,9 @@ describe("AnthropicProvider", () => {
     await provider({ baseURL: "https://proxy.example/v1" }).translate(input([request("a")]));
     expect(fetchMock.mock.calls[0][0]).toBe("https://proxy.example/v1/messages");
   });
+});
 
+describe("AnthropicProvider response parsing", () => {
   it("joins text blocks and ignores other block types", async () => {
     fetchMock.mockResolvedValue(
       new Response(
@@ -117,7 +121,9 @@ describe("AnthropicProvider", () => {
     fetchMock.mockResolvedValue(messageResponse('```json\n{"a": "Speichern"}\n```'));
     expect(await provider().translate(input([request("a")]))).toEqual({ a: "Speichern" });
   });
+});
 
+describe("AnthropicProvider errors and batching", () => {
   it("retries an overloaded (529) response and then succeeds", async () => {
     fetchMock
       .mockResolvedValueOnce(new Response("overloaded", { status: 529 }))

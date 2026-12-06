@@ -17,19 +17,19 @@ function entry(id: string, overrides: Partial<RegistryEntry> = {}): RegistryEntr
   };
 }
 
-describe("computeStats", () => {
-  const registry: Registry = {
-    costs: {},
-    entries: {
-      a: entry("a", { component: "Header" }),
-      b: entry("b", { component: "Header" }),
-      c: entry("c", { component: "Footer" }),
-      old1: entry("old1", { lastSeen: "2021-01-01T00:00:00.000Z", status: "orphaned" }),
-      old2: entry("old2", { lastSeen: "2020-06-01T00:00:00.000Z", status: "orphaned" }),
-    },
-    version: 1,
-  };
+const registry: Registry = {
+  costs: {},
+  entries: {
+    a: entry("a", { component: "Header" }),
+    b: entry("b", { component: "Header" }),
+    c: entry("c", { component: "Footer" }),
+    old1: entry("old1", { lastSeen: "2021-01-01T00:00:00.000Z", status: "orphaned" }),
+    old2: entry("old2", { lastSeen: "2020-06-01T00:00:00.000Z", status: "orphaned" }),
+  },
+  version: 1,
+};
 
+describe("computeStats registry and orphans", () => {
   it("breaks ties between orphans with the same last-seen time by ID", () => {
     const tied: Registry = {
       costs: {},
@@ -50,7 +50,9 @@ describe("computeStats", () => {
     expect(report.registry.byComponent).toEqual({ Footer: 1, Header: 2 });
     expect(report.registry.orphans.map((orphan) => orphan.id)).toEqual(["old2", "old1"]);
   });
+});
 
+describe("computeStats locale coverage", () => {
   it("measures coverage, missing, outdated and orphaned keys per locale", () => {
     const report = computeStats(registry, {
       de: {

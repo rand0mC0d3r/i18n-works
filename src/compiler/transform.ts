@@ -18,7 +18,7 @@ const FORMAT_FN = "__i18nWorksFormat";
 const FORMAT_AUTO_FN = "__i18nWorksFormatAutoPlural";
 /** Matches one leading string-literal statement such as `"use client";`, including its line break. */
 const DIRECTIVE_SOURCE = String.raw`\s*(["'])[^"'\n]*\1[ \t]*;?[ \t]*(?:\r?\n|$)`;
-const DIRECTIVE = new RegExp(DIRECTIVE_SOURCE, "y");
+const DIRECTIVE = new RegExp(DIRECTIVE_SOURCE, "uy");
 
 /**
  * Build mode bakes the catalogue for `locale` into the code. Runtime mode emits `lookup(id, source)` calls that resolve
@@ -65,27 +65,10 @@ export function transformSource(
       s.overwrite(message.start, message.end, replacement);
       continue;
     }
-    let head: string;
-    if (runtime && message.autoPlural === true) {
-      head = `__i18nWorksLookupAutoPlural(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)}, `;
-    } else if (runtime) {
-      head = `${RUNTIME_LOOKUP}(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)}, `;
-    } else if (message.autoPlural === true) {
-      head = `${FORMAT_AUTO_FN}(${JSON.stringify(textFor(message))}, ${JSON.stringify(locale)}, `;
-    } else {
-      head = `${FORMAT_FN}(${JSON.stringify(textFor(message))}, ${JSON.stringify(locale)}, `;
-    }
-    s.overwrite(message.start, message.valuesStart, head);
+    s.overwrite(message.start, message.valuesStart, valuesCallHead(message, runtime, locale, textFor));
   }
 
-  const imports: string[] = [];
-  if (runtime && messages.length) imports.push(`import { lookup as ${RUNTIME_LOOKUP} } from "${RUNTIME_MODULE}";`);
-  if (runtime && messages.some((message) => message.autoPlural === true))
-    imports.push(`import { lookupAutoPlural as __i18nWorksLookupAutoPlural } from "${RUNTIME_MODULE}";`);
-  if (!runtime && messages.some((message) => message.valuesStart !== undefined))
-    imports.push(`import { formatMessage as ${FORMAT_FN} } from "${FORMAT_MODULE}";`);
-  if (!runtime && messages.some((message) => message.autoPlural === true))
-    imports.push(`import { formatAutoPluralMessage as ${FORMAT_AUTO_FN} } from "${FORMAT_MODULE}";`);
+  const imports = importLines(messages, runtime);
   if (imports.length) {
     const slot = importSlot(code, filename);
     s.appendLeft(slot.offset, slot.format(imports.join("\n")));
@@ -111,6 +94,21 @@ function importInsertionOffset(code: string): number {
   for (let match = DIRECTIVE.exec(code); match; match = DIRECTIVE.exec(code)) offset = DIRECTIVE.lastIndex;
   return offset;
 }
+
+/** Import statements that the transformed module needs for the messages it contains. */
+function importLines(messages: ResolvedMessage[], runtime: boolean): string[] {
+  const imports: string[] = [];
+  const hasAutoPlural = messages.some((message) => message.autoPlural === true);
+  if (runtime && messages.length) imports.push(`import { lookup as ${RUNTIME_LOOKUP} } from "${RUNTIME_MODULE}";`);
+  if (runtime && hasAutoPlural)
+    imports.push(`import { lookupAutoPlural as __i18nWorksLookupAutoPlural } from "${RUNTIME_MODULE}";`);
+  if (!runtime && messages.some((message) => message.valuesStart !== undefined))
+    imports.push(`import { formatMessage as ${FORMAT_FN} } from "${FORMAT_MODULE}";`);
+  if (!runtime && hasAutoPlural)
+    imports.push(`import { formatAutoPluralMessage as ${FORMAT_AUTO_FN} } from "${FORMAT_MODULE}";`);
+  return imports;
+}
+
 /**
  * Returns where injected imports go, with the formatting that suits the file. Plain modules take them after an optional
  * hashbang line and any directive prologue, which must stay first in the module. Svelte and Astro take them inside
@@ -125,4 +123,19 @@ function importSlot(code: string, filename: string): { format: (imports: string)
     default:
       return { format: (imports) => `${imports}\n`, offset: importInsertionOffset(code) };
   }
+}
+
+/** Text up to the values argument of a `t(id, values)` call, which the values expression then completes. */
+function valuesCallHead(
+  message: ResolvedMessage,
+  runtime: boolean,
+  locale: string,
+  textFor: (message: ResolvedMessage) => string,
+): string {
+  const id = JSON.stringify(message.id);
+  const source = JSON.stringify(message.source);
+  if (runtime && message.autoPlural === true) return `__i18nWorksLookupAutoPlural(${id}, ${source}, `;
+  if (runtime) return `${RUNTIME_LOOKUP}(${id}, ${source}, `;
+  const fn = message.autoPlural === true ? FORMAT_AUTO_FN : FORMAT_FN;
+  return `${fn}(${JSON.stringify(textFor(message))}, ${JSON.stringify(locale)}, `;
 }

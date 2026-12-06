@@ -9,7 +9,7 @@ const size = { height: 24, width: 80 };
 const notice = (value: PruneNotice | undefined): string | undefined =>
   renderScreen(list(0), languages, "en", size, plainPaint, NO_INSPECTOR, value).split("\n")[1];
 
-describe("renderScreen", () => {
+describe("renderScreen language list", () => {
   it("draws the language list with the cursor on the selected language and the key hints", () => {
     const lines = renderScreen(list(1), languages, "en", size)
       .split("\n")
@@ -53,7 +53,9 @@ describe("renderScreen", () => {
     for (const line of lines) expect(line.length).toBeLessThanOrEqual(30);
     expect(lines.some((line) => line.endsWith("…"))).toBe(true);
   });
+});
 
+describe("renderScreen comparison", () => {
   it("draws two files side by side with translation counts and a marker for missing text", () => {
     const text = renderScreen(compare(0, 1), languages, "en", size);
     const lines = text.split("\n");
@@ -63,26 +65,6 @@ describe("renderScreen", () => {
     expect(text).toContain("Hallo");
     expect(text).toContain("(missing)");
     expect(lines.at(-2)).toBe("source: Hello");
-  });
-
-  it("shows the prune notice above the language list", () => {
-    expect(notice(undefined)).toBe("");
-    expect(notice({ status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
-      "Prune: nothing to remove.",
-    );
-    expect(notice({ status: "ready", summary: { orphanedEntries: 1, staleKeys: 2, unconfiguredFiles: 1 } })).toBe(
-      "Prune: 1 orphaned entry, 2 stale keys, 1 unconfigured locale file.",
-    );
-    expect(notice({ status: "ready", summary: { orphanedEntries: 2, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
-      "Prune: 2 orphaned entries.",
-    );
-    expect(notice({ message: "no config", status: "unavailable" })).toBe("Prune: unavailable (no config)");
-  });
-
-  it("asks for confirmation on the prune view, with the cursor kept on the language", () => {
-    const text = renderScreen({ selected: 1, view: "prune" }, languages, "en", size);
-    expect(text).toContain("› de");
-    expect(text.split("\n").at(-1)).toBe("y prune now · any other key cancel");
   });
 
   it("shows the source of the row under the cursor", () => {
@@ -114,7 +96,31 @@ describe("renderScreen", () => {
     expect(text).toContain("v25");
     expect(text).not.toContain("v0 ");
   });
+});
 
+describe("renderScreen prune view", () => {
+  it("shows the prune notice above the language list", () => {
+    expect(notice(undefined)).toBe("");
+    expect(notice({ status: "ready", summary: { orphanedEntries: 0, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
+      "Prune: nothing to remove.",
+    );
+    expect(notice({ status: "ready", summary: { orphanedEntries: 1, staleKeys: 2, unconfiguredFiles: 1 } })).toBe(
+      "Prune: 1 orphaned entry, 2 stale keys, 1 unconfigured locale file.",
+    );
+    expect(notice({ status: "ready", summary: { orphanedEntries: 2, staleKeys: 0, unconfiguredFiles: 0 } })).toBe(
+      "Prune: 2 orphaned entries.",
+    );
+    expect(notice({ message: "no config", status: "unavailable" })).toBe("Prune: unavailable (no config)");
+  });
+
+  it("asks for confirmation on the prune view, with the cursor kept on the language", () => {
+    const text = renderScreen({ selected: 1, view: "prune" }, languages, "en", size);
+    expect(text).toContain("› de");
+    expect(text.split("\n").at(-1)).toBe("y prune now · any other key cancel");
+  });
+});
+
+describe("renderScreen colours", () => {
   it("colours the screens without changing their plain text, including when truncated", () => {
     const paint = createPaint(true);
     for (const state of [list(1), compare(0, 1, 1)]) {

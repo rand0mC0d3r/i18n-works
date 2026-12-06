@@ -54,21 +54,6 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
     regions.push({ component, offset: start - 1, root: parseScript(`[${text}\n]`, filename) });
   };
 
-  const spanOf = (node: AstroNode): Span | undefined => {
-    if (node.type === "comment") return undefined;
-    if (node.type === "expression") return spanOfChildren(node.children ?? []);
-    const start = toIndex(node.position.start.offset);
-    // Astro's text end positions are not reliable, but the value is the raw source text.
-    if (node.type === "text") return { end: start + node.value.length, start };
-    return { end: toIndex(node.position.end.offset), start };
-  };
-
-  const spanOfChildren = (children: AstroNode[]): Span | undefined => {
-    const spans = children.map(spanOf).filter((span): span is Span => span !== undefined);
-    if (spans.length === 0) return undefined;
-    return { end: spans[spans.length - 1].end, start: spans[0].start };
-  };
-
   const addAttribute = (attribute: AstroNode): void => {
     // The position points at the attribute name, and the value is raw text after `={`.
     const nameStart = toIndex(attribute.position.start.offset);
@@ -83,7 +68,7 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
       return;
     }
     if (node.type === "expression") {
-      const span = spanOf(node);
+      const span = spanOf(node, toIndex);
       if (span) addRegion(span.start, span.end);
       return;
     }
@@ -95,6 +80,23 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
 
   collect(ast as unknown as AstroNode);
   return regions;
+}
+
+/** Source span of a template node, or `undefined` when it has no source text to extract, such as a comment. */
+function spanOf(node: AstroNode, toIndex: (offset: number) => number): Span | undefined {
+  if (node.type === "comment") return undefined;
+  if (node.type === "expression") return spanOfChildren(node.children ?? [], toIndex);
+  const start = toIndex(node.position.start.offset);
+  // Astro's text end positions are not reliable, but the value is the raw source text.
+  if (node.type === "text") return { end: start + node.value.length, start };
+  return { end: toIndex(node.position.end.offset), start };
+}
+
+/** Span from the first child that has text to the last one, so an expression keeps the markup between its ends. */
+function spanOfChildren(children: AstroNode[], toIndex: (offset: number) => number): Span | undefined {
+  const spans = children.map((child) => spanOf(child, toIndex)).filter((span): span is Span => span !== undefined);
+  if (spans.length === 0) return undefined;
+  return { end: spans[spans.length - 1].end, start: spans[0].start };
 }
 
 /**

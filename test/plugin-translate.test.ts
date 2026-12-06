@@ -20,7 +20,7 @@ import {
   usePluginFixture,
 } from "./plugin.helpers.js";
 
-describe("i18nWorks plugin", () => {
+describe("i18nWorks plugin locale selection", () => {
   const fixture = usePluginFixture();
   const { localeFile, srcFile, start } = fixture;
 
@@ -48,14 +48,19 @@ describe("i18nWorks plugin", () => {
     const plugin = i18nWorks({ locales: ["en", "de"] }) as unknown as Hooks;
     plugin.config({ root: fixture.root }, { command: "build", mode: "test" });
     expect(() => plugin.configResolved({ command: "build", logger: fixture.logger, root: fixture.root })).toThrow(
-      /"xx" is not one of the configured locales/,
+      /"xx" is not one of the configured locales/u,
     );
   });
+});
+
+describe("i18nWorks plugin untranslated messages", () => {
+  const fixture = usePluginFixture();
+  const { localeFile, srcFile, start } = fixture;
 
   it("fails the build when a locale needs translation but no provider is configured and failOnMissingProvider is set", async () => {
     await writeFile(srcFile(), SOURCE);
     const hooks = start({ failOnMissingProvider: true, locales: ["en", "de"] });
-    await expect(hooks.buildStart.call(context())).rejects.toThrow(/Missing 2 de translations/);
+    await expect(hooks.buildStart.call(context())).rejects.toThrow(/Missing 2 de translations/u);
   });
 
   it("reports untranslated messages as information when no provider is configured", async () => {
@@ -63,7 +68,7 @@ describe("i18nWorks plugin", () => {
     const hooks = start({ locales: ["en", "de"] });
     const ctx = context();
     await hooks.buildStart.call(ctx);
-    expect(ctx.info).toHaveBeenCalledWith(expect.stringMatching(/2 de messages have no translation/));
+    expect(ctx.info).toHaveBeenCalledWith(expect.stringMatching(/2 de messages have no translation/u));
     expect(ctx.warn).not.toHaveBeenCalled();
   });
 
@@ -73,7 +78,7 @@ describe("i18nWorks plugin", () => {
     const hooks = start({ locales: ["en", "de"], provider: silent });
     const ctx = context();
     await hooks.buildStart.call(ctx);
-    expect(ctx.warn).toHaveBeenCalledWith(expect.stringMatching(/2 de messages have no translation/));
+    expect(ctx.warn).toHaveBeenCalledWith(expect.stringMatching(/2 de messages have no translation/u));
   });
 
   it("throws the first locale failure and warns about the others, keeping the previous file", async () => {
@@ -84,9 +89,14 @@ describe("i18nWorks plugin", () => {
     const hooks = start({ locales: ["en", "de", "fr"], provider: failing });
     const ctx = context();
     await expect(hooks.buildStart.call(ctx)).rejects.toThrow("boom");
-    expect(ctx.warn).toHaveBeenCalledWith(expect.stringMatching(/fr translation failed: boom/));
+    expect(ctx.warn).toHaveBeenCalledWith(expect.stringMatching(/fr translation failed: boom/u));
     expect(existsSync(localeFile("de"))).toBe(false);
   });
+});
+
+describe("i18nWorks plugin batch and ambiguity failures", () => {
+  const fixture = usePluginFixture();
+  const { localeFile, srcFile, start } = fixture;
 
   it("warns about failed batches but still writes the translations that succeeded", async () => {
     await writeFile(srcFile(), SOURCE);
@@ -100,7 +110,7 @@ describe("i18nWorks plugin", () => {
     const ctx = context();
     await hooks.buildStart.call(ctx);
     expect(ctx.warn).toHaveBeenCalledWith(
-      expect.stringMatching(/1 de translation batches failed \(1 messages failed to translate: busy\)/),
+      expect.stringMatching(/1 de translation batches failed \(1 messages failed to translate: busy\)/u),
     );
     const file = await readJson<LocaleFile>(localeFile("de"));
     expect(Object.values(file.messages)).toContain("Speichern");
@@ -113,7 +123,7 @@ describe("i18nWorks plugin", () => {
     await writeFile(srcFile(), ONE_SAVE);
     const warned = context();
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(warned);
-    expect(warned.warn).toHaveBeenCalledWith(expect.stringMatching(/duplicated texts changed occurrence count/));
+    expect(warned.warn).toHaveBeenCalledWith(expect.stringMatching(/duplicated texts changed occurrence count/u));
 
     await writeFile(srcFile(), TWO_SAVES);
     await start({ locales: ["en", "de"], provider: fakeProvider() }).buildStart.call(context());
@@ -122,8 +132,13 @@ describe("i18nWorks plugin", () => {
     const strict = context();
     await expect(
       start({ locales: ["en", "de"], onAmbiguous: "error", provider: fakeProvider() }).buildStart.call(strict),
-    ).rejects.toThrow(/duplicated texts changed occurrence count/);
+    ).rejects.toThrow(/duplicated texts changed occurrence count/u);
   });
+});
+
+describe("i18nWorks plugin orphan removal", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
 
   it("removes orphans past their retention period and logs the removals in debug mode", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
@@ -151,6 +166,11 @@ describe("i18nWorks plugin", () => {
     );
     expect(Object.values(registry.entries).map((e) => e.source)).toEqual(["Keep"]);
   });
+});
+
+describe("i18nWorks plugin costs and catalogues", () => {
+  const fixture = usePluginFixture();
+  const { localeFile, srcFile, start } = fixture;
 
   it("logs translation costs through the plugin when costs is enabled", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);

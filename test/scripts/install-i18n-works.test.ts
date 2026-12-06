@@ -14,17 +14,17 @@ function runInstaller(dir: string, ...args: string[]) {
   return { output: `${result.stdout}${result.stderr}`, status: result.status };
 }
 
-describe("install-i18n-works script", () => {
-  let dir: string;
+let dir: string;
 
-  beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-install-"));
-  });
+beforeEach(async () => {
+  dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-install-"));
+});
 
-  afterEach(async () => {
-    await rm(dir, { force: true, recursive: true });
-  });
+afterEach(async () => {
+  await rm(dir, { force: true, recursive: true });
+});
 
+describe("install-i18n-works config files", () => {
   it("adds .env.local to an existing .gitignore that lacks a trailing newline, and creates the env template", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { vite: "^8.0.0" } }));
     await writeFile(path.join(dir, ".gitignore"), "node_modules");
@@ -46,7 +46,9 @@ describe("install-i18n-works script", () => {
     expect(await readFile(path.join(dir, ".gitignore"), "utf8")).toBe(".env*\n");
     expect(await readFile(path.join(dir, ".env.local"), "utf8")).toBe("OPENAI_API_KEY=keep-me\n");
   });
+});
 
+describe("install-i18n-works framework detection", () => {
   it("wires the Svelte Vite plugin after i18n-works when Svelte is a dependency", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { svelte: "^5.0.0" } }));
 
@@ -84,7 +86,9 @@ describe("install-i18n-works script", () => {
     expect(output).toContain("// astro.config.mjs");
     expect(output).toContain("export default defineConfig({ vite: { plugins: [i18nWorks()] } });");
   });
+});
 
+describe("install-i18n-works fallback and framework configs", () => {
   it("uses the plain Vite config when no supported framework is listed", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ devDependencies: { vite: "^8.0.0" } }));
 
@@ -124,7 +128,9 @@ describe("install-i18n-works script", () => {
     expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), reactRouter()] });");
     expect(output).toContain('include: ["app/**/*.{ts,tsx,js,jsx}"],');
   });
+});
 
+describe("install-i18n-works package manager and guards", () => {
   it("uses the packageManager field over the lockfile, and reports the install command", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));
     await writeFile(path.join(dir, "bun.lock"), "");

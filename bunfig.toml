@@ -155,6 +155,7 @@ correctness = "error"
 "prefer-const" = "error"
 "prefer-object-has-own" = "error"
 "prefer-promise-reject-errors" = "error"
+"require-unicode-regexp" = "error"
 "symbol-description" = "error"
 "unused-imports/no-unused-imports" = "error"
 # "use-isnan" = "error"
@@ -163,6 +164,12 @@ correctness = "error"
   max = 300,
   skipBlankLines = false,
   skipComments = false,
+}]
+"max-lines-per-function" = ["error", {
+  max = 50,
+  skipBlankLines = false,
+  skipComments = false,
+  IIFEs = false,
 }]
 
 "vitest/no-conditional-in-test" = "error"
@@ -174,6 +181,7 @@ correctness = "error"
 "unicorn/prefer-string-replace-all" = "error"
 "unicorn/consistent-function-scoping" = "error"
 "unicorn/no-array-sort" = "error"
+"unicorn/prefer-code-point" = "error"
 
 "perfectionist/sort-array-includes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-classes" = ["error", { type = "natural", order = "asc" }]
@@ -216,7 +224,7 @@ correctness = "error"
 "@typescript-eslint/no-unsafe-type-assertion" = "off"
 "no-param-reassign" = "off"
 "no-shadow" = "off"
-
+"@typescript-eslint/prefer-readonly-parameter-types" = "off"
 
 # These files keep their written order on purpose: key order is saved to disk (registry.json), sent to the LLM (prompt.ts)
 # or printed by --json (stats.ts), and validator.ts reports issues in shape order.

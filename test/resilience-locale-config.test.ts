@@ -22,18 +22,18 @@ describe("locale configuration", () => {
       configResolved: (c: { command: string; root: string }) => void;
     };
     plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
-    expect(() => plugin.configResolved({ command: "build", root: process.cwd() })).toThrow(/"fr"/);
+    expect(() => plugin.configResolved({ command: "build", root: process.cwd() })).toThrow(/"fr"/u);
   });
 
   it("rejects malformed options when the config hook runs", () => {
-    expect(() => configure({ localeConcurrency: NaN, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/);
-    expect(() => configure({ locales: "de" })).toThrow(/invalid options.*locales/);
-    expect(() => configure({ localeConcurrency: 0, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/);
+    expect(() => configure({ localeConcurrency: NaN, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/u);
+    expect(() => configure({ locales: "de" })).toThrow(/invalid options.*locales/u);
+    expect(() => configure({ localeConcurrency: 0, locales: ["de"] })).toThrow(/invalid options.*localeConcurrency/u);
     expect(() => configure({ locales: ["de"], orphanRetentionMinutes: -1 })).toThrow(
-      /invalid options.*orphanRetentionMinutes/,
+      /invalid options.*orphanRetentionMinutes/u,
     );
-    expect(() => configure({ delivry: "build", locales: ["de"] })).toThrow(/invalid options.*delivry/);
-    expect(() => configure({ directory: "", locales: ["en"] })).toThrow(/invalid options.*directory/);
+    expect(() => configure({ delivry: "build", locales: ["de"] })).toThrow(/invalid options.*delivry/u);
+    expect(() => configure({ directory: "", locales: ["en"] })).toThrow(/invalid options.*directory/u);
   });
 
   it("accepts an explicit undefined and an infinite retention for optional options", () => {
@@ -43,8 +43,8 @@ describe("locale configuration", () => {
   });
 
   it("rejects locale values that are not BCP 47 tags, since they become file names", () => {
-    expect(() => configure({ locales: ["../../package"] })).toThrow(/invalid options.*locales/);
-    expect(() => configure({ locales: ["en"], sourceLocale: "../x" })).toThrow(/invalid options.*sourceLocale/);
+    expect(() => configure({ locales: ["../../package"] })).toThrow(/invalid options.*locales/u);
+    expect(() => configure({ locales: ["en"], sourceLocale: "../x" })).toThrow(/invalid options.*sourceLocale/u);
     expect(() => configure({ locales: ["zh-Hant-TW", "en-US-u-ca-buddhist"] })).not.toThrow();
   });
 });

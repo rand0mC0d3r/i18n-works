@@ -24,26 +24,28 @@ function entry(id: string, overrides: Partial<RegistryEntry> = {}): RegistryEntr
   };
 }
 
+let root: string;
+let outDir: string;
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-stats-"));
+  outDir = path.join(root, ".i18n-works");
+  await mkdir(path.join(outDir, "locales"), { recursive: true });
+});
+
+afterEach(async () => {
+  await rm(root, { force: true, recursive: true });
+});
+
 describe("stats", () => {
-  let root: string;
-  let outDir: string;
-
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-stats-"));
-    outDir = path.join(root, ".i18n-works");
-    await mkdir(path.join(outDir, "locales"), { recursive: true });
-  });
-
-  afterEach(async () => {
-    await rm(root, { force: true, recursive: true });
-  });
-
   it("reports no registry and no report when none exists", async () => {
     const result = await stats({ root });
     expect(result.registryFound).toBe(false);
     expect(result.report).toBeUndefined();
   });
+});
 
+describe("stats registry and locale coverage", () => {
   it("computes registry counts, per-locale coverage and orphans", async () => {
     const registry: Registry = {
       costs: {},
@@ -81,7 +83,9 @@ describe("stats", () => {
     ]);
     expect(report?.averageCoverage).toBe(2 / 3);
   });
+});
 
+describe("stats locale files", () => {
   it("skips the source locale, legacy sidecars and non-JSON files", async () => {
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: { a: entry("a") }, version: 1 }));
     await writeFile(path.join(outDir, "locales", "en.json"), JSON.stringify({ messages: {}, sources: {} }));

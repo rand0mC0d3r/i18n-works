@@ -5,8 +5,6 @@ import { formatAutoPluralMessage, formatMessage } from "../../src/runtime/format
 const FILES = "{count, plural, one {# file} other {# files}}";
 
 describe("formatMessage", () => {
-  afterEach(() => vi.restoreAllMocks());
-
   it("picks the plural category for the locale", () => {
     expect(formatMessage(FILES, "en", { count: 1 })).toBe("1 file");
     expect(formatMessage(FILES, "en", { count: 3 })).toBe("3 files");
@@ -39,6 +37,19 @@ describe("formatMessage", () => {
     expect(formatMessage("Price: {price, number, EUR}", "de", { price: 129.99 })).toBe("Price: 129,99 €");
   });
 
+  it("formats number styles that are neither currency nor an ISO code with their default style", () => {
+    expect(formatMessage("Done: {n, number, percent}", "en", { n: 0.5 })).toBe("Done: 50%");
+  });
+
+  it("keeps formatting correct after the formatter cache evicts old entries", () => {
+    for (let i = 0; i < 510; i++) {
+      expect(formatMessage(`Item ${i} {n}`, "en", { n: i })).toBe(`Item ${i} ${i}`);
+    }
+    expect(formatMessage("Item 0 {n}", "en", { n: 0 })).toBe("Item 0 0");
+  });
+});
+
+describe("formatAutoPluralMessage", () => {
   it("creates singular, zero and plural fallbacks for tt() count templates", () => {
     expect(formatAutoPluralMessage("{count} items", "en", { count: 0 })).toBe("No items");
     expect(formatAutoPluralMessage("{count} items", "en", { count: 1 })).toBe("1 item");
@@ -53,18 +64,9 @@ describe("formatMessage", () => {
   it("uses the plain count template when the count is not a number", () => {
     expect(formatAutoPluralMessage("{count} items", "en", { count: "5" })).toBe("5 items");
   });
+});
 
-  it("formats number styles that are neither currency nor an ISO code with their default style", () => {
-    expect(formatMessage("Done: {n, number, percent}", "en", { n: 0.5 })).toBe("Done: 50%");
-  });
-
-  it("keeps formatting correct after the formatter cache evicts old entries", () => {
-    for (let i = 0; i < 510; i++) {
-      expect(formatMessage(`Item ${i} {n}`, "en", { n: i })).toBe(`Item ${i} ${i}`);
-    }
-    expect(formatMessage("Item 0 {n}", "en", { n: 0 })).toBe("Item 0 0");
-  });
-
+describe("formatAutoPluralMessage English wording", () => {
   it("handles irregular English noun fallback patterns", () => {
     expect(formatAutoPluralMessage("{count} categories", "en", { count: 1 })).toBe("1 category");
     expect(formatAutoPluralMessage("{count} classes", "en", { count: 1 })).toBe("1 class");
@@ -96,6 +98,10 @@ describe("formatMessage", () => {
     expect(formatAutoPluralMessage("THERE ARE {count} PEOPLE", "en", { count: 1 })).toBe("THERE IS 1 PERSON");
     expect(formatAutoPluralMessage("There are {count} category", "en", { count: 2 })).toBe("There are 2 categories");
   });
+});
+
+describe("formatMessage errors", () => {
+  afterEach(() => vi.restoreAllMocks());
 
   it("returns the message unformatted and logs when a value is missing", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);

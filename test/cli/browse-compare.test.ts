@@ -12,36 +12,36 @@ const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefine
   readSource: () => text,
 });
 
-describe("details pane", () => {
-  const size = { height: 24, width: 80 };
-  const sourceText = "const a = 1;\nconst b = 2;\nconst c = 3;\n";
-  const pageFile = path.join(import.meta.dirname, "page.ts");
-  const entryAt = (start: number | string, extra: Partial<RegistryEntry> = {}): RegistryEntry => ({
-    component: "Page",
-    fingerprint: "f",
-    firstSeen: "2024-01-02T10:00:00.000Z",
-    id: "a",
-    lastSeen: "2024-03-04T10:00:00.000Z",
-    location: `${pageFile}:${start}`,
-    source: "Hello",
-    status: "active",
-    ...extra,
-  });
-  const pageInspector = inspectorWith(entryAt(13), sourceText);
-  const screen = (inspector: Inspector, dims = size, paint = plainPaint, all = languages) =>
-    renderScreen(compare(0, 1), all, "en", dims, paint, inspector);
+const size = { height: 24, width: 80 };
+const sourceText = "const a = 1;\nconst b = 2;\nconst c = 3;\n";
+const pageFile = path.join(import.meta.dirname, "page.ts");
+const entryAt = (start: number | string, extra: Partial<RegistryEntry> = {}): RegistryEntry => ({
+  component: "Page",
+  fingerprint: "f",
+  firstSeen: "2024-01-02T10:00:00.000Z",
+  id: "a",
+  lastSeen: "2024-03-04T10:00:00.000Z",
+  location: `${pageFile}:${start}`,
+  source: "Hello",
+  status: "active",
+  ...extra,
+});
+const pageInspector = inspectorWith(entryAt(13), sourceText);
+const screen = (inspector: Inspector, dims = size, paint = plainPaint, all = languages) =>
+  renderScreen(compare(0, 1), all, "en", dims, paint, inspector);
 
+describe("details pane", () => {
   it("shows the registry facts of the selected message and the file it sits in", () => {
     const text = screen(inspectorWith(entryAt(13, { autoPlural: true, hint: "Use the count" }), sourceText));
     expect(text.split("\n")[0]).toContain("Details");
-    expect(text).toMatch(/component +Page/);
-    expect(text).toMatch(/status +active/);
-    expect(text).toMatch(/first seen +2024-01-02/);
-    expect(text).toMatch(/last seen +2024-03-04/);
-    expect(text).toMatch(/hint +Use the count/);
-    expect(text).toMatch(/plural +automatic/);
-    expect(text).toMatch(/file +\S*page\.ts/);
-    expect(text).toMatch(/line +2/);
+    expect(text).toMatch(/component +Page/u);
+    expect(text).toMatch(/status +active/u);
+    expect(text).toMatch(/first seen +2024-01-02/u);
+    expect(text).toMatch(/last seen +2024-03-04/u);
+    expect(text).toMatch(/hint +Use the count/u);
+    expect(text).toMatch(/plural +automatic/u);
+    expect(text).toMatch(/file +\S*page\.ts/u);
+    expect(text).toMatch(/line +2/u);
   });
 
   it("previews the source with the line the message sits on numbered and marked", () => {
@@ -61,7 +61,9 @@ describe("details pane", () => {
     expect(coloured).toContain("\x1b[1;33m");
     expect(stripAnsi(coloured)).toBe(screen(pageInspector));
   });
+});
 
+describe("details pane fallbacks", () => {
   it("says when the registry does not list the message", () => {
     expect(screen(NO_INSPECTOR)).toContain("(not in the registry)");
   });
@@ -69,7 +71,7 @@ describe("details pane", () => {
   it("says when the source file cannot be read", () => {
     const text = screen(inspectorWith(entryAt(13), undefined));
     expect(text).toContain("(source file cannot be read)");
-    expect(text).toMatch(/line +unknown/);
+    expect(text).toMatch(/line +unknown/u);
   });
 
   it.each([9999, -1, Number.NaN])("says when the recorded location %s is not inside the file", (start) => {

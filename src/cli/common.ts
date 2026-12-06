@@ -64,5 +64,5 @@ export function resolveCatalogLocation(location: CatalogLocation): {
 }
 
 function toFlagName(key: string): string {
-  return key.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  return key.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
 }

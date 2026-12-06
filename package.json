@@ -68,6 +68,7 @@
     "fmt:check": "bun fmt --check",
     "knip": "knip",
     "lint:check": "bun lint",
+    "lint:fix": "bun lint --fix",
     "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "bun run build",
     "test": "vitest run",

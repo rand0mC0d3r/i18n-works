@@ -2,17 +2,6 @@ import { FORMAT_MODULE } from "../compiler/transform.js";
 import { PLUGIN_PREFIX } from "../messages.js";
 import { createLocaleLoader, resolveLocale, unwrapDefault } from "../runtime/loader.js";
 
-/**
- * Encodes a value as a JavaScript string literal. Besides JSON escaping, `<`, `>`, `&`, U+2028 and U+2029 are written
- * as unicode escapes so the literal cannot close a surrounding script or line early.
- */
-function toJsStringLiteral(value: string): string {
-  return JSON.stringify(value).replaceAll(
-    /[<>&\u2028\u2029]/g,
-    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
-  );
-}
-
 /** LocalStorage key that keeps the locale the user picked, for apps whose module-scope messages need a page reload. */
 const LOCALE_STORAGE_KEY = "i18n-works:locale";
 
@@ -29,29 +18,20 @@ export function createRuntimeModule(
   sourceLocale: string,
   persistLocale = false,
 ): string {
-  const loaders = Object.entries(catalogFiles)
-    .map(
-      ([locale, file]) =>
-        `  ${toJsStringLiteral(locale)}: () => import(${toJsStringLiteral(file)}).then(m => unwrapDefault(m).messages)`,
-    )
-    .join(",\n");
-  const head = [
-    `import { formatAutoPluralMessage, formatMessage } from ${toJsStringLiteral(FORMAT_MODULE)};`,
-    `const unwrapDefault = ${unwrapDefault.toString()};`,
-    `const loaders = {\n${loaders}\n};`,
-    `const sourceLocale = ${toJsStringLiteral(sourceLocale)};`,
-    `const resolveLocale = ${resolveLocale.toString()};`,
-    `const createLocaleLoader = ${createLocaleLoader.toString()};`,
-    `const loadLocale = createLocaleLoader(loaders, sourceLocale);`,
-    `const listeners = new Set();`,
-    `let currentLocale = sourceLocale;`,
-    `let messages = {};`,
-    `let version = 0;`,
-    `let latestRequest = 0;`,
-    `export const locales = Object.keys(loaders);`,
-    `export function getLocale() { return currentLocale; }`,
-    `export function getVersion() { return version; }`,
-    `export function resolveSupported(preferred) { return resolveLocale(preferred, locales, sourceLocale); }`,
+  const localeChoice = persistLocale ? persistedLocaleLines() : [`export { applyLocale as setLocale };`];
+  const lines = [
+    ...stateLines(catalogFiles, sourceLocale),
+    ...applyLocaleLines(),
+    ...translationLines(),
+    ...localeChoice,
+    ...hotUpdateLines(),
+  ];
+  return lines.join("\n") + "\n";
+}
+
+/** Applies a locale by loading its catalogue, then notifies the subscribers. */
+function applyLocaleLines(): string[] {
+  return [
     `async function applyLocale(locale) {`,
     `  const request = ++latestRequest;`,
     `  let selected = loaders[locale] ? locale : sourceLocale;`,
@@ -80,6 +60,99 @@ export function createRuntimeModule(
     `  listeners.forEach(fn => fn(currentLocale));`,
     `}`,
     `export function subscribe(fn) { listeners.add(fn); return () => { listeners.delete(fn); }; }`,
+  ];
+}
+
+/** Lines that apply catalogues the dev server pushes after a source change. */
+function hotUpdateLines(): string[] {
+  return [
+    `// Dev server pushes the catalogues that changed after a source change; no page reload is needed.`,
+    `if (import.meta.hot) {`,
+    `  import.meta.hot.on("i18n-works:update", data => {`,
+    `    for (const [locale, catalog] of Object.entries(data.catalogs)) loadLocale.prime(locale, catalog);`,
+    `    if (!data.catalogs[currentLocale]) return;`,
+    `    messages = data.catalogs[currentLocale];`,
+    `    notify();`,
+    `  });`,
+    `}`,
+  ];
+}
+
+/** Builds the `loaders` table, which maps each locale to a dynamic import of its catalogue. */
+function loaderTableLines(catalogFiles: Record<string, string>): string {
+  const loaders = Object.entries(catalogFiles)
+    .map(
+      ([locale, file]) =>
+        `  ${toJsStringLiteral(locale)}: () => import(${toJsStringLiteral(file)}).then(m => unwrapDefault(m).messages)`,
+    )
+    .join(",\n");
+  return `const loaders = {\n${loaders}\n};`;
+}
+
+/** Startup from the stored locale, and a `setLocale` that stores the choice and reloads the page. */
+function persistedLocaleLines(): string[] {
+  return [
+    `const localeStorageKey = ${toJsStringLiteral(LOCALE_STORAGE_KEY)};`,
+    `function storedLocale() {`,
+    `  try { return localStorage.getItem(localeStorageKey); } catch (error) { return null; }`,
+    `}`,
+    `function startupLocale() {`,
+    `  const stored = storedLocale();`,
+    `  return locales.includes(stored) ? stored : resolveSupported(navigator.languages);`,
+    `}`,
+    `// Module-scope lookups run while importers evaluate, so the chosen locale must be loaded before this module finishes.`,
+    `await applyLocale(startupLocale());`,
+    `// Module-scope messages were translated at import time, so a switch stores the choice and reloads the page.`,
+    `export async function setLocale(locale) {`,
+    `  const selected = locales.includes(locale) ? locale : sourceLocale;`,
+    `  if (selected === currentLocale) return;`,
+    `  try {`,
+    `    localStorage.setItem(localeStorageKey, selected);`,
+    `  } catch (error) {`,
+    `    console.warn('${PLUGIN_PREFIX}: could not save the locale, so module-scope texts keep their current language.', error);`,
+    `    return applyLocale(selected);`,
+    `  }`,
+    `  location.reload();`,
+    `}`,
+  ];
+}
+
+/** Module state and the exported locale accessors. */
+function stateLines(catalogFiles: Record<string, string>, sourceLocale: string): string[] {
+  return [
+    `import { formatAutoPluralMessage, formatMessage } from ${toJsStringLiteral(FORMAT_MODULE)};`,
+    `const unwrapDefault = ${unwrapDefault.toString()};`,
+    loaderTableLines(catalogFiles),
+    `const sourceLocale = ${toJsStringLiteral(sourceLocale)};`,
+    `const resolveLocale = ${resolveLocale.toString()};`,
+    `const createLocaleLoader = ${createLocaleLoader.toString()};`,
+    `const loadLocale = createLocaleLoader(loaders, sourceLocale);`,
+    `const listeners = new Set();`,
+    `let currentLocale = sourceLocale;`,
+    `let messages = {};`,
+    `let version = 0;`,
+    `let latestRequest = 0;`,
+    `export const locales = Object.keys(loaders);`,
+    `export function getLocale() { return currentLocale; }`,
+    `export function getVersion() { return version; }`,
+    `export function resolveSupported(preferred) { return resolveLocale(preferred, locales, sourceLocale); }`,
+  ];
+}
+
+/**
+ * Encodes a value as a JavaScript string literal. Besides JSON escaping, `<`, `>`, `&`, U+2028 and U+2029 are written
+ * as unicode escapes so the literal cannot close a surrounding script or line early.
+ */
+function toJsStringLiteral(value: string): string {
+  return JSON.stringify(value).replaceAll(
+    /[<>&\u2028\u2029]/gu,
+    (c) => `\\u${(c.codePointAt(0) ?? 0).toString(16).padStart(4, "0")}`,
+  );
+}
+
+/** Lookup and translation functions that the generated code calls. */
+function translationLines(): string[] {
+  return [
     `export function lookup(id, source, values) {`,
     `  const text = messages[id] ?? source;`,
     `  return values === undefined ? text : formatMessage(text, currentLocale, values);`,
@@ -100,42 +173,4 @@ export function createRuntimeModule(
     `  return values === undefined ? source : formatAutoPluralMessage(source, currentLocale, values);`,
     `}`,
   ];
-  const localeChoice = persistLocale
-    ? [
-        `const localeStorageKey = ${toJsStringLiteral(LOCALE_STORAGE_KEY)};`,
-        `function storedLocale() {`,
-        `  try { return localStorage.getItem(localeStorageKey); } catch (error) { return null; }`,
-        `}`,
-        `function startupLocale() {`,
-        `  const stored = storedLocale();`,
-        `  return locales.includes(stored) ? stored : resolveSupported(navigator.languages);`,
-        `}`,
-        `// Module-scope lookups run while importers evaluate, so the chosen locale must be loaded before this module finishes.`,
-        `await applyLocale(startupLocale());`,
-        `// Module-scope messages were translated at import time, so a switch stores the choice and reloads the page.`,
-        `export async function setLocale(locale) {`,
-        `  const selected = locales.includes(locale) ? locale : sourceLocale;`,
-        `  if (selected === currentLocale) return;`,
-        `  try {`,
-        `    localStorage.setItem(localeStorageKey, selected);`,
-        `  } catch (error) {`,
-        `    console.warn('${PLUGIN_PREFIX}: could not save the locale, so module-scope texts keep their current language.', error);`,
-        `    return applyLocale(selected);`,
-        `  }`,
-        `  location.reload();`,
-        `}`,
-      ]
-    : [`export { applyLocale as setLocale };`];
-  const hmr = [
-    `// Dev server pushes the catalogues that changed after a source change; no page reload is needed.`,
-    `if (import.meta.hot) {`,
-    `  import.meta.hot.on("i18n-works:update", data => {`,
-    `    for (const [locale, catalog] of Object.entries(data.catalogs)) loadLocale.prime(locale, catalog);`,
-    `    if (!data.catalogs[currentLocale]) return;`,
-    `    messages = data.catalogs[currentLocale];`,
-    `    notify();`,
-    `  });`,
-    `}`,
-  ];
-  return [...head, ...localeChoice, ...hmr].join("\n") + "\n";
 }

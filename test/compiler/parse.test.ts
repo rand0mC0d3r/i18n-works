@@ -25,10 +25,10 @@ describe("parseSource", () => {
   });
 
   it("names the file when a Svelte component is invalid", () => {
-    expect(() => parseSource("<script>const = ;</script>", "Broken.svelte")).toThrow(/^Broken\.svelte: /);
+    expect(() => parseSource("<script>const = ;</script>", "Broken.svelte")).toThrow(/^Broken\.svelte: /u);
   });
 
   it("names the file when an Astro component is invalid", () => {
-    expect(() => parseSource('<p class="x>', "Broken.astro")).toThrow(/^Broken\.astro: /);
+    expect(() => parseSource('<p class="x>', "Broken.astro")).toThrow(/^Broken\.astro: /u);
   });
 });

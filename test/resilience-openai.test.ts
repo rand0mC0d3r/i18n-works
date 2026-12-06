@@ -22,7 +22,7 @@ const jsonResponse = (content: unknown, status = 200) =>
     { status },
   );
 
-describe("OpenAICompatibleProvider", () => {
+describe("OpenAICompatibleProvider responses", () => {
   let fetchMock: Mock<typeof fetch>;
 
   beforeEach(() => {
@@ -57,9 +57,25 @@ describe("OpenAICompatibleProvider", () => {
     expect(result).toEqual({ a: "Speichern" });
   });
 
+  it("retries malformed JSON content", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse("not json")).mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
+    const result = await provider().translate(input([request("a")]));
+    expect(result).toEqual({ a: "Speichern" });
+  });
+});
+
+describe("OpenAICompatibleProvider errors and retries", () => {
+  let fetchMock: Mock<typeof fetch>;
+
+  beforeEach(() => {
+    fetchMock = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it("does not retry client errors", async () => {
     fetchMock.mockResolvedValue(new Response("bad key", { status: 401 }));
-    await expect(provider().translate(input([request("a")]))).rejects.toThrow(/401/);
+    await expect(provider().translate(input([request("a")]))).rejects.toThrow(/401/u);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -82,15 +98,9 @@ describe("OpenAICompatibleProvider", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   }, 2_000);
 
-  it("retries malformed JSON content", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse("not json")).mockResolvedValueOnce(jsonResponse({ a: "Speichern" }));
-    const result = await provider().translate(input([request("a")]));
-    expect(result).toEqual({ a: "Speichern" });
-  });
-
   it("gives up after maxRetries", async () => {
     fetchMock.mockImplementation(() => Promise.resolve(new Response("down", { status: 503 })));
-    await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow(/503/);
+    await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow(/503/u);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

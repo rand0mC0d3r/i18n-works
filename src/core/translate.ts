@@ -42,6 +42,16 @@ export interface LocaleTranslationInput {
   sourceLocale: string;
 }
 
+/** What the provider returned for the missing messages in one run. */
+interface TranslationAttempt {
+  /** Usage of each request that returned translations, when cost logging is enabled. */
+  calls: UsageReport[];
+  failed: number;
+  failure?: string | undefined;
+  /** The translations that came back, keyed by message ID. */
+  translated: Catalog;
+}
+
 /**
  * Brings one locale up to date. Messages are re-requested when they are new or when their source text changed under the
  * same ID. Empty translations, and translations that change the arguments of an ICU source, are dropped so they are
@@ -49,53 +59,36 @@ export interface LocaleTranslationInput {
  * the translations that did succeed.
  */
 export async function translateLocale(input: LocaleTranslationInput): Promise<LocaleTranslation> {
-  const { costs, debug, locale, previous, provider, requests, sourceLocale } = input;
+  const { previous, provider, requests } = input;
   const active = new Set(requests.map((x) => x.id));
-  const { messages: previousMessages, sources: previousSources } = pruneLocaleFile(previous, active).file;
+  const previousFile = pruneLocaleFile(previous, active).file;
 
-  const missing = requests.filter((x) => !Object.hasOwn(previousMessages, x.id) || previousSources[x.id] !== x.source);
-  let translated: Catalog = {};
-  let failed = 0;
-  let failure: string | undefined;
-  const calls: UsageReport[] = [];
-  if (missing.length && provider) {
-    if (debug === true) {
-      for (const m of missing)
-        debugLog(`sent ${sourceLocale} -> ${locale} ${m.id}: ${JSON.stringify(m.source)} (context: ${m.context})`);
-    }
-    const onUsage =
-      costs === true
-        ? (report: UsageReport) => {
-            calls.push(report);
-            logUsage(sourceLocale, locale, report);
-          }
-        : undefined;
-    try {
-      translated = await provider.translate({
-        messages: missing,
-        sourceLocale,
-        targetLocale: locale,
-        ...(onUsage === undefined ? {} : { onUsage }),
-      });
-    } catch (error) {
-      if (!isPartialTranslationError(error)) throw error;
-      translated = error.partial;
-      failed = error.failed;
-      failure = error.message;
-    }
-    if (costs === true && calls.length === 0) logUnreportedUsage(sourceLocale, locale, Object.keys(translated).length);
-    if (debug === true) {
-      for (const m of missing) {
-        const text = translated[m.id];
-        debugLog(
-          `received ${sourceLocale} -> ${locale} ${m.id}: ${typeof text === "string" ? JSON.stringify(text) : "(no translation)"}`,
-        );
-      }
-    }
-  }
+  const missing = requests.filter(
+    (x) => !Object.hasOwn(previousFile.messages, x.id) || previousFile.sources[x.id] !== x.source,
+  );
+  const attempt: TranslationAttempt =
+    missing.length && provider
+      ? await requestTranslations(input, provider, missing)
+      : { calls: [], failed: 0, translated: {} };
+  const file = acceptTranslations(missing, attempt.translated, previousFile);
+  const untranslated = requests.filter((x) => !Object.hasOwn(file.messages, x.id)).length;
+  return {
+    calls: attempt.calls,
+    failed: attempt.failed,
+    failure: attempt.failure,
+    file,
+    requested: missing.length,
+    untranslated,
+  };
+}
 
-  const messages: Catalog = { ...previousMessages };
-  const sources: Catalog = { ...previousSources };
+/**
+ * Keeps the previous translations and adds each new one that passes the checks. A request that fails them is left out,
+ * so it is requested again on a later run.
+ */
+function acceptTranslations(missing: TranslationRequest[], translated: Catalog, previous: LocaleFile): LocaleFile {
+  const messages: Catalog = { ...previous.messages };
+  const sources: Catalog = { ...previous.sources };
   for (const request of missing) {
     delete messages[request.id];
     delete sources[request.id];
@@ -112,6 +105,52 @@ export async function translateLocale(input: LocaleTranslationInput): Promise<Lo
     messages[request.id] = text;
     sources[request.id] = request.source;
   }
-  const untranslated = requests.filter((x) => !Object.hasOwn(messages, x.id)).length;
-  return { calls, failed, failure, file: { messages, sources }, requested: missing.length, untranslated };
+  return { messages, sources };
+}
+
+/** Sends the missing messages to the provider and logs what is sent and received. */
+async function requestTranslations(
+  input: LocaleTranslationInput,
+  provider: TranslationProvider,
+  missing: TranslationRequest[],
+): Promise<TranslationAttempt> {
+  const { costs, debug, locale, sourceLocale } = input;
+  if (debug === true) {
+    for (const m of missing)
+      debugLog(`sent ${sourceLocale} -> ${locale} ${m.id}: ${JSON.stringify(m.source)} (context: ${m.context})`);
+  }
+  const calls: UsageReport[] = [];
+  const onUsage =
+    costs === true
+      ? (report: UsageReport) => {
+          calls.push(report);
+          logUsage(sourceLocale, locale, report);
+        }
+      : undefined;
+  let translated: Catalog;
+  let failed = 0;
+  let failure: string | undefined;
+  try {
+    translated = await provider.translate({
+      messages: missing,
+      sourceLocale,
+      targetLocale: locale,
+      ...(onUsage === undefined ? {} : { onUsage }),
+    });
+  } catch (error) {
+    if (!isPartialTranslationError(error)) throw error;
+    translated = error.partial;
+    failed = error.failed;
+    failure = error.message;
+  }
+  if (costs === true && calls.length === 0) logUnreportedUsage(sourceLocale, locale, Object.keys(translated).length);
+  if (debug === true) {
+    for (const m of missing) {
+      const text = translated[m.id];
+      debugLog(
+        `received ${sourceLocale} -> ${locale} ${m.id}: ${typeof text === "string" ? JSON.stringify(text) : "(no translation)"}`,
+      );
+    }
+  }
+  return { calls, failed, failure, translated };
 }

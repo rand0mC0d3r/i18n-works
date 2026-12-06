@@ -51,15 +51,6 @@ describe("withSourceText", () => {
 });
 
 describe("messageTotal and formatLanguageList", () => {
-  const report: StatsReport = {
-    averageCoverage: 0.75,
-    locales: [
-      { coverage: 0.5, locale: "de", missing: ["b"], orphanedKeys: [], outdated: [], total: 2, translated: 1 },
-      { coverage: 1, locale: "fr", missing: [], orphanedKeys: ["c"], outdated: ["a"], total: 2, translated: 2 },
-    ],
-    registry: { active: 2, byComponent: { Button: 2 }, orphaned: 1, orphans: [], total: 3 },
-  };
-
   it("counts distinct IDs across every language", () => {
     expect(messageTotal(languages)).toBe(3);
     expect(messageTotal([])).toBe(0);
@@ -82,6 +73,17 @@ describe("messageTotal and formatLanguageList", () => {
     expect(coloured[0]).toContain("\x1b[");
     expect(coloured.map(stripAnsi)).toEqual(formatLanguageList(languages, "en"));
   });
+});
+
+describe("formatLanguageList with a stats report", () => {
+  const report: StatsReport = {
+    averageCoverage: 0.75,
+    locales: [
+      { coverage: 0.5, locale: "de", missing: ["b"], orphanedKeys: [], outdated: [], total: 2, translated: 1 },
+      { coverage: 1, locale: "fr", missing: [], orphanedKeys: ["c"], outdated: ["a"], total: 2, translated: 2 },
+    ],
+    registry: { active: 2, byComponent: { Button: 2 }, orphaned: 1, orphans: [], total: 3 },
+  };
 
   it("adds the registry totals, components and per-locale coverage when given a report", () => {
     expect(formatLanguageList(languages, "en", report)).toEqual([

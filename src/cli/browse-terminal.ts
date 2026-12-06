@@ -16,7 +16,7 @@ import {
   type ScreenSize,
   unavailableNotice,
 } from "./browse-model.js";
-import { colorEnabled, createPaint } from "./browse-style.js";
+import { colorEnabled, createPaint, type Paint } from "./browse-style.js";
 
 /** Switches to the alternate screen and hides the cursor, so the terminal is restored on exit. */
 const ENTER_SCREEN = "\x1b[?1049h\x1b[?25l";
@@ -52,6 +52,27 @@ export interface BrowserData {
   status?: string;
 }
 
+/** The streams, options and actions that {@link runBrowser} is given. */
+interface BrowserIo {
+  costs?: CostSummary;
+  env?: Record<string, string | undefined>;
+  input: TerminalInput;
+  inspector?: Inspector;
+  notice?: PruneNotice;
+  output: TerminalOutput;
+  prune?: () => Promise<BrowserData>;
+  report?: StatsReport | undefined;
+  translate?: () => Promise<BrowserData>;
+}
+
+/** Everything a browser session keeps between keypresses. */
+interface Session {
+  /** True while a prune or translation runs, so keys are ignored. */
+  busy: boolean;
+  data: BrowserData;
+  state: BrowseState;
+}
+
 /**
  * Runs the interactive browser on the given streams and resolves when the user quits. Raw mode is enabled on a TTY
  * input and reset on exit. Each keypress redraws the screen, and so does a terminal resize. Colour follows
@@ -61,95 +82,12 @@ export interface BrowserData {
  * missing message. Each returns the data to show afterwards, so the browser reloads its languages and notice. If one
  * throws, the notice or status line says why and the data stays as it was.
  */
-export function runBrowser(
-  languages: Language[],
-  sourceLocale: string,
-  io: {
-    costs?: CostSummary;
-    env?: Record<string, string | undefined>;
-    input: TerminalInput;
-    inspector?: Inspector;
-    notice?: PruneNotice;
-    output: TerminalOutput;
-    prune?: () => Promise<BrowserData>;
-    report?: StatsReport | undefined;
-    translate?: () => Promise<BrowserData>;
-  },
-): Promise<void> {
+export function runBrowser(languages: Language[], sourceLocale: string, io: BrowserIo): Promise<void> {
   const { input, output } = io;
   const paint = createPaint(colorEnabled(output.isTTY, io.env ?? process.env));
   return new Promise((resolve) => {
-    let state: BrowseState = { selected: 0, view: "languages" };
-    let data: BrowserData = {
-      costs: io.costs ?? NO_COSTS,
-      inspector: io.inspector ?? NO_INSPECTOR,
-      languages,
-      notice: io.notice,
-      report: io.report,
-    };
-    let busy = false;
-    const draw = (): void => {
-      output.write(
-        CLEAR +
-          renderScreen(
-            state,
-            data.languages,
-            sourceLocale,
-            screenSize(output),
-            paint,
-            data.inspector,
-            data.notice,
-            data.report,
-            data.status,
-            data.costs,
-          ),
-      );
-    };
-    const runPrune = async (selected: number, prune: () => Promise<BrowserData>): Promise<void> => {
-      busy = true;
-      try {
-        data = await prune();
-      } catch (error) {
-        data = { ...data, notice: unavailableNotice(error) };
-      }
-      busy = false;
-      const last = Math.max(0, data.languages.length - 1);
-      state = { selected: Math.min(selected, last), view: "languages" };
-      draw();
-    };
-    const runTranslate = async (selected: number, translate: () => Promise<BrowserData>): Promise<void> => {
-      busy = true;
-      data = { ...data, status: "Translating every locale..." };
-      draw();
-      try {
-        data = await translate();
-      } catch (error) {
-        data = { ...data, status: `Translation failed: ${error instanceof Error ? error.message : String(error)}` };
-      }
-      busy = false;
-      const last = Math.max(0, data.languages.length - 1);
-      state = { selected: Math.min(selected, last), view: "languages" };
-      draw();
-    };
-    const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
-      if (key === undefined || busy) return;
-      if (state.view === "prune" && key.name === "y" && io.prune !== undefined) {
-        void runPrune(state.selected, io.prune);
-        return;
-      }
-      if (state.view === "languages" && key.name === "t" && io.translate !== undefined) {
-        void runTranslate(state.selected, io.translate);
-        return;
-      }
-      const canPrune = io.prune !== undefined && hasPruneWork(data.notice);
-      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs);
-      if (next === null) {
-        finish();
-        return;
-      }
-      state = next;
-      draw();
-    };
+    const session = createSession(languages, io);
+    const draw = (): void => drawScreen(session, output, sourceLocale, paint);
     const finish = (): void => {
       input.off("keypress", onKeypress);
       output.off("resize", draw);
@@ -157,6 +95,18 @@ export function runBrowser(
       input.pause();
       output.write(LEAVE_SCREEN);
       resolve();
+    };
+    const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
+      if (key === undefined || session.busy || runAction(session, key, io, draw)) return;
+      const canPrune = io.prune !== undefined && hasPruneWork(session.data.notice);
+      const { data, state } = session;
+      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs);
+      if (next === null) {
+        finish();
+        return;
+      }
+      session.state = next;
+      draw();
     };
 
     emitKeypressEvents(input);
@@ -167,6 +117,98 @@ export function runBrowser(
     input.resume();
     draw();
   });
+}
+
+function createSession(languages: Language[], io: BrowserIo): Session {
+  return {
+    busy: false,
+    data: {
+      costs: io.costs ?? NO_COSTS,
+      inspector: io.inspector ?? NO_INSPECTOR,
+      languages,
+      notice: io.notice,
+      report: io.report,
+    },
+    state: { selected: 0, view: "languages" },
+  };
+}
+
+function drawScreen(session: Session, output: TerminalOutput, sourceLocale: string, paint: Paint): void {
+  const { data, state } = session;
+  output.write(
+    CLEAR +
+      renderScreen(
+        state,
+        data.languages,
+        sourceLocale,
+        screenSize(output),
+        paint,
+        data.inspector,
+        data.notice,
+        data.report,
+        data.status,
+        data.costs,
+      ),
+  );
+}
+
+/** Shows the languages view again, keeping the selection in range of the (possibly changed) language list. */
+function returnToLanguages(session: Session, selected: number): void {
+  const last = Math.max(0, session.data.languages.length - 1);
+  session.state = { selected: Math.min(selected, last), view: "languages" };
+}
+
+/** Starts the prune or translation that `key` asks for, if the current view offers one. Returns whether it did. */
+function runAction(session: Session, key: BrowseKey, io: BrowserIo, draw: () => void): boolean {
+  const { state } = session;
+  if (state.view === "prune" && key.name === "y" && io.prune !== undefined) {
+    void runPrune(session, state.selected, io.prune, draw);
+    return true;
+  }
+  if (state.view === "languages" && key.name === "t" && io.translate !== undefined) {
+    void runTranslate(session, state.selected, io.translate, draw);
+    return true;
+  }
+  return false;
+}
+
+async function runPrune(
+  session: Session,
+  selected: number,
+  prune: () => Promise<BrowserData>,
+  draw: () => void,
+): Promise<void> {
+  session.busy = true;
+  try {
+    session.data = await prune();
+  } catch (error) {
+    session.data = { ...session.data, notice: unavailableNotice(error) };
+  }
+  session.busy = false;
+  returnToLanguages(session, selected);
+  draw();
+}
+
+async function runTranslate(
+  session: Session,
+  selected: number,
+  translate: () => Promise<BrowserData>,
+  draw: () => void,
+): Promise<void> {
+  session.busy = true;
+  session.data = { ...session.data, status: "Translating every locale..." };
+  draw();
+  try {
+    session.data = await translate();
+  } catch (error) {
+    session.data = {
+      ...session.data,
+      status: `Translation failed: ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+  session.busy = false;
+  returnToLanguages(session, selected);
+  draw();
 }
 
 const usable = (value: number | undefined, fallback: number): number =>

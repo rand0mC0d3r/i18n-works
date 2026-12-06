@@ -18,6 +18,6 @@ describe("createFingerprint", () => {
   });
 
   it("is a 24 character lowercase hex string", () => {
-    expect(createFingerprint({ source: "Save" })).toMatch(/^[0-9a-f]{24}$/);
+    expect(createFingerprint({ source: "Save" })).toMatch(/^[0-9a-f]{24}$/u);
   });
 });

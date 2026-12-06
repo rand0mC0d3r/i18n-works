@@ -17,7 +17,7 @@ export const CURSOR = "› ";
 export const NO_CURSOR = "  ";
 
 export const clamp = (value: number, min: number, max: number): number => Math.min(Math.max(value, min), max);
-const flatten = (text: string): string => text.replaceAll(/\s*\r?\n\s*/g, " ");
+const flatten = (text: string): string => text.replaceAll(/\s*\r?\n\s*/gu, " ");
 
 /** The `[start, end)` slice of `total` rows that keeps `selected` in view, centred where possible. */
 export function windowAround(selected: number, total: number, visible: number): { end: number; start: number } {

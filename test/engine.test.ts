@@ -6,7 +6,7 @@ import { reconcile } from "../src/identity/registry.js";
 import type { TranslationProvider } from "../src/types.js";
 import { baseInput, emptyRegistry, message } from "./engine.helpers.js";
 
-describe("buildCatalogs", () => {
+describe("buildCatalogs hints", () => {
   it("passes a free-form hint through translation requests", async () => {
     const hinted = {
       ...message(1, "{count} seconds ago"),
@@ -41,7 +41,9 @@ describe("buildCatalogs", () => {
       }),
     );
   });
+});
 
+describe("buildCatalogs hinted sources", () => {
   it("generates a source-locale catalogue for hinted tt() messages only", async () => {
     const hinted = {
       ...message(1, "{count} minutes ago"),
@@ -74,7 +76,9 @@ describe("buildCatalogs", () => {
     expect(plainId).not.toBeUndefined();
     expect(result.sourceFile.messages[plainId as string]).toBe("Save");
   });
+});
 
+describe("buildCatalogs tauto and locales", () => {
   it("rewrites the English source of a tauto() hint from its seed", async () => {
     const tauto = { ...message(1, "Hello {name}"), hint: "Be very formal" };
     const greetings: Record<string, string> = { de: "Hallo {name}", en: "Most gracious greetings, {name}." };
@@ -117,7 +121,9 @@ describe("buildCatalogs", () => {
     expect(result.failures.size).toBe(0);
     expect(result.registry.entries[saveId]).toMatchObject({ source: "Save", status: "active" });
   });
+});
 
+describe("buildCatalogs registry and previous files", () => {
   it("does not mutate the registry it is given", async () => {
     const registry = emptyRegistry();
     await buildCatalogs({ ...baseInput, files: [{ file: "App.tsx", messages: [message(1)] }], locales: [], registry });
@@ -143,7 +149,9 @@ describe("buildCatalogs", () => {
     expect(result.locales.has("fr")).toBe(false);
     expect(result.failures.get("fr")).toBe(error);
   });
+});
 
+describe("buildCatalogs failures and reuse", () => {
   it("uses the previous locale file when one exists and does not translate messages already stored", async () => {
     const translate = vi.fn<TranslationProvider["translate"]>(() => Promise.resolve({}));
     const provider: TranslationProvider = { translate };
@@ -181,7 +189,9 @@ describe("buildCatalogs", () => {
     expect(result.pruned.map((e) => e.source)).toEqual(["Save", "Other"]);
     expect(result.locales.size).toBe(0);
   });
+});
 
+describe("buildCatalogs ordering and partial results", () => {
   it("returns the translation messages in the order the files were given", async () => {
     const result = await buildCatalogs({
       ...baseInput,

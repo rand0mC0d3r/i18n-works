@@ -93,6 +93,69 @@ function pairEntries(current: ExtractedMessage[], previous: RegistryEntry[]): (R
   return pairs;
 }
 
+/** Groups `items` by the key that `keyOf` returns, keeping their order within each group. */
+function groupByFingerprint<T>(items: T[], keyOf: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const list = groups.get(key) ?? [];
+    list.push(item);
+    groups.set(key, list);
+  }
+  return groups;
+}
+
+/**
+ * Pairs the current occurrences of one fingerprint with its active and orphaned entries. A message that finds no active
+ * partner and has come back takes the ID of a retained orphan.
+ */
+function matchOccurrences(
+  current: ExtractedMessage[],
+  active: RegistryEntry[],
+  orphaned: RegistryEntry[],
+): (RegistryEntry | undefined)[] {
+  const pairs = pairEntries(current, active);
+  const returning = current.flatMap((_, index) => (pairs[index] === undefined ? [index] : []));
+  const revived = pairEntries(
+    returning.map((index) => current[index]),
+    orphaned,
+  );
+  returning.forEach((index, k) => {
+    pairs[index] = revived[k];
+  });
+  return pairs;
+}
+
+/** Marks a matched entry active again and refreshes its fields from the message. Returns its ID. */
+function reuseEntry(entry: RegistryEntry, message: ExtractedMessage, now: string): string {
+  entry.status = "active";
+  entry.lastSeen = now;
+  entry.source = message.source;
+  entry.component = message.component;
+  entry.autoPlural = message.autoPlural;
+  entry.hint = message.hint;
+  entry.location = `${message.file}:${message.start}`;
+  return entry.id;
+}
+
+/** Creates a registry entry with a fresh `msg_` ID for a message that matched nothing. Returns the ID. */
+function addEntry(registry: Registry, message: ExtractedMessage, now: string): string {
+  const id = `msg_${randomUUID().replaceAll("-", "").slice(0, 16)}`;
+  registry.entries[id] = {
+    id,
+    source: message.source,
+    component: message.component,
+    fingerprint: message.fingerprint,
+    autoPlural: message.autoPlural,
+    hint: message.hint,
+    location: `${message.file}:${message.start}`,
+    status: "active",
+    firstSeen: now,
+    lastSeen: now,
+  };
+  return id;
+}
+
 /** Outcome of matching freshly extracted messages against the stored registry. */
 export interface ReconcileResult {
   /** The updated registry, mutated in place. Entries not seen this time are marked `orphaned`. */
@@ -116,19 +179,8 @@ export interface ReconcileResult {
  */
 export function reconcile(registry: Registry, messages: ExtractedMessage[]): ReconcileResult {
   const now = new Date().toISOString();
-  const oldEntries = Object.values(registry.entries);
-  const groups = new Map<string, RegistryEntry[]>();
-  for (const entry of oldEntries) {
-    const list = groups.get(entry.fingerprint) ?? [];
-    list.push(entry);
-    groups.set(entry.fingerprint, list);
-  }
-  const incoming = new Map<string, ExtractedMessage[]>();
-  for (const message of messages) {
-    const list = incoming.get(message.fingerprint) ?? [];
-    list.push(message);
-    incoming.set(message.fingerprint, list);
-  }
+  const groups = groupByFingerprint(Object.values(registry.entries), (entry) => entry.fingerprint);
+  const incoming = groupByFingerprint(messages, (message) => message.fingerprint);
 
   const assigned = new Map<ExtractedMessage, string>();
   const seen = new Set<string>();
@@ -146,45 +198,12 @@ export function reconcile(registry: Registry, messages: ExtractedMessage[]): Rec
     if (current.length !== active.length && (current.length > 1 || active.length > 1)) {
       ambiguous.push(current[0].source);
     }
-    const pairs = pairEntries(current, active);
-    // A message that was removed and has come back takes its retained orphan's ID.
-    const returning = current.flatMap((_, index) => (pairs[index] === undefined ? [index] : []));
-    const revived = pairEntries(
-      returning.map((index) => current[index]),
-      orphaned,
-    );
-    returning.forEach((index, k) => {
-      pairs[index] = revived[k];
-    });
+    const pairs = matchOccurrences(current, active, orphaned);
     for (const [index, message] of current.entries()) {
       const candidate = pairs[index];
-      if (candidate) {
-        assigned.set(message, candidate.id);
-        candidate.status = "active";
-        candidate.lastSeen = now;
-        candidate.source = message.source;
-        candidate.component = message.component;
-        candidate.autoPlural = message.autoPlural;
-        candidate.hint = message.hint;
-        candidate.location = `${message.file}:${message.start}`;
-        seen.add(candidate.id);
-      } else {
-        const id = `msg_${randomUUID().replaceAll("-", "").slice(0, 16)}`;
-        assigned.set(message, id);
-        registry.entries[id] = {
-          id,
-          source: message.source,
-          component: message.component,
-          fingerprint: message.fingerprint,
-          autoPlural: message.autoPlural,
-          hint: message.hint,
-          location: `${message.file}:${message.start}`,
-          status: "active",
-          firstSeen: now,
-          lastSeen: now,
-        };
-        seen.add(id);
-      }
+      const id = candidate ? reuseEntry(candidate, message, now) : addEntry(registry, message, now);
+      assigned.set(message, id);
+      seen.add(id);
     }
   }
   for (const entry of Object.values(registry.entries)) if (!seen.has(entry.id)) entry.status = "orphaned";

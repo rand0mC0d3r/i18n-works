@@ -53,7 +53,9 @@ describe("registry identity", () => {
     expect(first.registry.entries[cancelId].status).toBe("active");
     expect(Object.keys(first.registry.entries)).toHaveLength(2);
   });
+});
 
+describe("registry identity across renames and reordering", () => {
   it("keeps a message's ID when its component is renamed and the component order changes", () => {
     const first = reconcile({ costs: {}, entries: {}, version: 1 }, [
       message(1, "Save", "fp-save"),
@@ -87,7 +89,9 @@ describe("registry identity", () => {
     const [after] = extractMessages(code("Submit"), "A.tsx");
     expect(after.fingerprint).toBe(before.fingerprint);
   });
+});
 
+describe("registry pruning", () => {
   it("prunes only orphans that have been missing longer than the retention window", () => {
     const now = Date.parse("2026-11-09T00:00:00.000Z");
     const registry = reconcile({ costs: {}, entries: {}, version: 1 }, [

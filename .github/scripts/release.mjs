@@ -14,9 +14,9 @@ import { readFileSync } from "node:fs";
 
 const FIELD = "\x1f";
 const RECORD = "\x1e";
-const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/;
-const RELEASE_SUBJECT = /^chore\(release\): /;
-const CONVENTIONAL = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/i;
+const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/u;
+const RELEASE_SUBJECT = /^chore\(release\): /u;
+const CONVENTIONAL = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/iu;
 const BUMP_RANK = { major: 3, minor: 2, none: 0, patch: 1 };
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
@@ -110,6 +110,21 @@ function coverageCommand(file) {
   console.log(lines.join("\n"));
 }
 
+function dependencySection(heading, dependencies) {
+  const entries = Object.entries(dependencies ?? {});
+  return [
+    `### ${heading}`,
+    "",
+    ...(entries.length
+      ? table(
+          ["Package", "Range"],
+          entries.map(([name, range]) => [`\`${name}\``, `\`${range}\``]),
+        )
+      : ["None."]),
+    "",
+  ];
+}
+
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   return `${(bytes / 1024).toFixed(1)} KiB`;
@@ -197,38 +212,16 @@ function packageCommand(packFile, packageFile) {
     "",
     "Dependencies are not bundled into `dist/`. Consumers install these alongside the package.",
     "",
+    ...dependencySection("Runtime dependencies", pkg.dependencies),
+    ...dependencySection("Peer dependencies", pkg.peerDependencies),
   ];
-
-  const dependencies = Object.entries(pkg.dependencies ?? {});
-  lines.push("### Runtime dependencies", "");
-  lines.push(
-    ...(dependencies.length
-      ? table(
-          ["Package", "Range"],
-          dependencies.map(([name, range]) => [`\`${name}\``, `\`${range}\``]),
-        )
-      : ["None."]),
-  );
-  lines.push("");
-
-  const peers = Object.entries(pkg.peerDependencies ?? {});
-  lines.push("### Peer dependencies", "");
-  lines.push(
-    ...(peers.length
-      ? table(
-          ["Package", "Range"],
-          peers.map(([name, range]) => [`\`${name}\``, `\`${range}\``]),
-        )
-      : ["None."]),
-  );
-  lines.push("");
 
   console.log(lines.join("\n"));
 }
 
 function parseCommit({ body, sha, subject }) {
   const match = CONVENTIONAL.exec(subject);
-  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/m.test(body);
+  const breaking = Boolean(match?.groups.breaking) || /^BREAKING[ -]CHANGE:/mu.test(body);
   return {
     breaking,
     description: match ? match.groups.description : subject,

@@ -27,17 +27,17 @@ describe("loadI18nConfig", () => {
   });
 
   it("explains how to create the file when it is missing", async () => {
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/vite-i18n\.config\.js was not found.*export default/s);
+    await expect(loadI18nConfig(root, env)).rejects.toThrow(/vite-i18n\.config\.js was not found.*export default/su);
   });
 
   it("says how to fix a file with a syntax error", async () => {
     await writeFile(configFile(), "export default {");
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*syntax errors/s);
+    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*syntax errors/su);
   });
 
   it("rejects a default export that is not an object", async () => {
     await writeFile(configFile(), `export default "en";\n`);
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*default export/s);
+    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*default export/su);
   });
 });
 
@@ -48,7 +48,7 @@ describe("i18nWorks()", () => {
 
   it("throws when it is given options, which now belong in vite-i18n.config.js", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(
-      /no longer takes options.*vite-i18n\.config\.js/s,
+      /no longer takes options.*vite-i18n\.config\.js/su,
     );
   });
 });

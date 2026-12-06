@@ -64,6 +64,19 @@ describe("provider presets", () => {
       expect.objectContaining({ provider: "openai-compatible", service: "ollama" }),
     );
   });
+});
+
+describe("provider presets for local and hosted services", () => {
+  let fetchMock: Mock<typeof fetch>;
+
+  beforeEach(() => {
+    fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(chatResponse()));
+    vi.stubGlobal("fetch", fetchMock);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
 
   it("uses the local runtime's default address, or the given override", async () => {
     await must(local(LocalService.Ollama, "qwen2.5:7b")).translate(input);

@@ -8,15 +8,39 @@ import { readJsonFile } from "../src/io/files.js";
 import { loadRegistry, readLocaleFile } from "../src/io/store.js";
 import type { Registry } from "../src/types.js";
 
-describe("corrupt file handling", () => {
-  let dir: string;
-  beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-io-"));
-  });
-  afterEach(async () => {
-    await rm(dir, { force: true, recursive: true });
-  });
+const validEntry = {
+  component: "App",
+  fingerprint: "fp",
+  firstSeen: "2026-01-01T00:00:00.000Z",
+  id: "msg_a",
+  lastSeen: "2026-01-01T00:00:00.000Z",
+  location: "App.tsx:1",
+  source: "Save",
+  status: "active",
+};
 
+const validCall = {
+  at: "2026-01-01T00:00:00.000Z",
+  cost: 0.00001,
+  id: "call_a",
+  ids: ["msg_a"],
+  inputTokens: 10,
+  locale: "de",
+  model: "gpt-4o-mini",
+  outputTokens: 5,
+  provider: "openai",
+  sourceLocale: "en",
+};
+
+let dir: string;
+beforeEach(async () => {
+  dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-io-"));
+});
+afterEach(async () => {
+  await rm(dir, { force: true, recursive: true });
+});
+
+describe("corrupt JSON file", () => {
   it("returns the fallback and keeps a backup of a corrupt JSON file", async () => {
     const file = path.join(dir, "catalog.json");
     await writeFile(file, "{not json");
@@ -28,7 +52,9 @@ describe("corrupt file handling", () => {
     expect(files.some((f) => f.startsWith("catalog.json.corrupt-"))).toBe(true);
     expect(files).not.toContain("catalog.json");
   });
+});
 
+describe("registry file recovery", () => {
   it("loads an empty registry when the registry file is corrupt", async () => {
     const file = path.join(dir, "registry.json");
     await writeFile(file, "{bad");
@@ -49,17 +75,7 @@ describe("corrupt file handling", () => {
 
   it("keeps valid registry entries and drops invalid ones", async () => {
     const file = path.join(dir, "registry.json");
-    const valid = {
-      component: "App",
-      fingerprint: "fp",
-      firstSeen: "2026-01-01T00:00:00.000Z",
-      id: "msg_a",
-      lastSeen: "2026-01-01T00:00:00.000Z",
-      location: "App.tsx:1",
-      source: "Save",
-      status: "active",
-    };
-    await writeFile(file, JSON.stringify({ entries: { msg_a: valid, msg_b: { id: "msg_b" } }, version: 1 }));
+    await writeFile(file, JSON.stringify({ entries: { msg_a: validEntry, msg_b: { id: "msg_b" } }, version: 1 }));
     const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
     expect(Object.keys(registry.entries)).toEqual(["msg_a"]);
@@ -68,31 +84,21 @@ describe("corrupt file handling", () => {
 
   it("keeps valid cost records, drops invalid ones, and loads registries written before costs existed", async () => {
     const file = path.join(dir, "registry.json");
-    const call = {
-      at: "2026-01-01T00:00:00.000Z",
-      cost: 0.00001,
-      id: "call_a",
-      ids: ["msg_a"],
-      inputTokens: 10,
-      locale: "de",
-      model: "gpt-4o-mini",
-      outputTokens: 5,
-      provider: "openai",
-      sourceLocale: "en",
-    };
     await writeFile(
       file,
-      JSON.stringify({ costs: { call_a: call, call_b: { id: "call_b" } }, entries: {}, version: 1 }),
+      JSON.stringify({ costs: { call_a: validCall, call_b: { id: "call_b" } }, entries: {}, version: 1 }),
     );
     const warn = vi.fn<(message: string) => void>();
     const registry = await loadRegistry(file, warn);
-    expect(registry.costs).toEqual({ call_a: call });
+    expect(registry.costs).toEqual({ call_a: validCall });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("call_b"));
 
     await writeFile(file, JSON.stringify({ entries: {}, version: 1 }));
     expect((await loadRegistry(file)).costs).toEqual({});
   });
+});
 
+describe("corrupt locale file", () => {
   it("drops non-text values from a locale file", async () => {
     const file = path.join(dir, "de.json");
     await writeFile(file, JSON.stringify({ messages: { a: "Speichern", b: 3 }, sources: { a: "Save" } }));

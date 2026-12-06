@@ -9,6 +9,6 @@ describe("validateOptions costs", () => {
   });
 
   it("rejects a non-boolean costs option", () => {
-    expect(() => validateOptions({ costs: "yes", locales: ["de"] })).toThrow(/costs: /);
+    expect(() => validateOptions({ costs: "yes", locales: ["de"] })).toThrow(/costs: /u);
   });
 });

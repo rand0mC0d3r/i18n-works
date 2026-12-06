@@ -15,9 +15,9 @@ const provider = (result: Record<string, string>): { translate: Mock<Translate> 
 
 const base = { locale: "de", sourceLocale: "en" };
 
-describe("translateLocale costs", () => {
-  afterEach(() => vi.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
+describe("translateLocale cost logging", () => {
   it("logs the usage a provider reports, once per request, when costs is on", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const p = {
@@ -54,7 +54,9 @@ describe("translateLocale costs", () => {
     expect(log).toHaveBeenCalledTimes(1);
     expect(String(log.mock.calls[0][0])).toContain("en -> de 2 messages translated, provider reported no usage");
   });
+});
 
+describe("translateLocale cost reporting", () => {
   it("neither logs nor passes onUsage when costs is off, and returns no calls", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const p = provider({ a: "Speichern" });
@@ -96,9 +98,7 @@ describe("translateLocale costs", () => {
   });
 });
 
-describe("translateLocale", () => {
-  afterEach(() => vi.restoreAllMocks());
-
+describe("translateLocale requests", () => {
   it("requests every message when the previous file is empty and stores the results with their sources", async () => {
     const p = provider({ a: "Speichern", b: "Abbrechen" });
     const result = await translateLocale({
@@ -136,7 +136,9 @@ describe("translateLocale", () => {
     expect(result.file.messages).toEqual({ a: "Neu" });
     expect(result.file.sources).toEqual({ a: "Save" });
   });
+});
 
+describe("translateLocale ICU and auto-plural checks", () => {
   it("rejects a translation that drops or renames an ICU argument so it is requested again", async () => {
     const source = "{count, plural, one {# file} other {# files}}";
     const p = provider({ a: "{anzahl, plural, one {# Datei} other {# Dateien}}" });
@@ -180,7 +182,9 @@ describe("translateLocale", () => {
     expect(result.file.messages).toEqual({ a: nobody });
     expect(result.untranslated).toBe(0);
   });
+});
 
+describe("translateLocale hints and pruning", () => {
   it("forwards an auto-plural hint unchanged to the provider", async () => {
     const p = provider({ a: "{count, plural, =0 {Jetzt} one {vor # Sekunde} other {vor # Sekunden}}" });
     const request = {
@@ -220,7 +224,9 @@ describe("translateLocale", () => {
     const result = await translateLocale({ ...base, previous: emptyLocaleFile(), requests: [text("a")] });
     expect(result).toMatchObject({ file: { messages: {}, sources: {} }, requested: 1, untranslated: 1 });
   });
+});
 
+describe("translateLocale failures", () => {
   it("drops blank and non-string translations so they are requested again later", async () => {
     const p = provider({ a: "   ", b: 42 as unknown as string });
     const result = await translateLocale({
@@ -256,7 +262,9 @@ describe("translateLocale", () => {
       translateLocale({ ...base, previous: emptyLocaleFile(), provider: p, requests: [text("a")] }),
     ).rejects.toThrow("offline");
   });
+});
 
+describe("translateLocale debug logging", () => {
   it("logs sent and received messages when debug is enabled", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const p = provider({ a: "Speichern" });
@@ -269,12 +277,12 @@ describe("translateLocale", () => {
     });
     const lines = log.mock.calls.map((call) => String(call[0]));
     expect(lines).toEqual([
-      expect.stringMatching(/sent en -> de a: "Save" \(context: \)$/),
-      expect.stringMatching(/sent en -> de b: "Save" \(context: \)$/),
-      expect.stringMatching(/received en -> de a: "Speichern"$/),
-      expect.stringMatching(/received en -> de b: \(no translation\)$/),
+      expect.stringMatching(/sent en -> de a: "Save" \(context: \)$/u),
+      expect.stringMatching(/sent en -> de b: "Save" \(context: \)$/u),
+      expect.stringMatching(/received en -> de a: "Speichern"$/u),
+      expect.stringMatching(/received en -> de b: \(no translation\)$/u),
     ]);
-    expect(lines[0]).toMatch(/^\[i18n-works debug\] \d{4}-\d{2}-\d{2}T/);
+    expect(lines[0]).toMatch(/^\[i18n-works debug\] \d{4}-\d{2}-\d{2}T/u);
   });
 
   it("does not log anything when debug is disabled", async () => {

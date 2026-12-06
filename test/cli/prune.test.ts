@@ -24,31 +24,33 @@ function entry(id: string, status: RegistryEntry["status"], lastSeen: string): R
   };
 }
 
+let root: string;
+let outDir: string;
+
+beforeEach(async () => {
+  root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-prune-"));
+  outDir = path.join(root, ".i18n-works");
+  await mkdir(path.join(outDir, "locales"), { recursive: true });
+  await writeFile(
+    path.join(root, "vite-i18n.config.js"),
+    `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
+  );
+});
+
+afterEach(async () => {
+  await rm(root, { force: true, recursive: true });
+});
+
 describe("prune", () => {
-  let root: string;
-  let outDir: string;
-
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-prune-"));
-    outDir = path.join(root, ".i18n-works");
-    await mkdir(path.join(outDir, "locales"), { recursive: true });
-    await writeFile(
-      path.join(root, "vite-i18n.config.js"),
-      `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
-    );
-  });
-
-  afterEach(async () => {
-    await rm(root, { force: true, recursive: true });
-  });
-
   it("reports no registry and creates nothing when none exists", async () => {
     const result = await prune({ root });
     expect(result.registryFound).toBe(false);
     expect(result.removedEntries).toEqual([]);
     expect(existsSync(path.join(outDir, "registry.json"))).toBe(false);
   });
+});
 
+describe("prune removals", () => {
   it("removes orphans past retention, keeps active and recent orphans, and strips stale locale keys", async () => {
     const registry: Registry = {
       costs: {},
@@ -85,7 +87,9 @@ describe("prune", () => {
     expect(locale.sources).toEqual({ keep: "A-src" });
     expect(await readFile(path.join(outDir, "locales", "notes.txt"), "utf8")).toBe("ignored");
   });
+});
 
+describe("prune planning", () => {
   it("plans the same removals as prune without writing any file", async () => {
     const registryBefore = JSON.stringify({
       entries: { gone: entry("gone", "orphaned", OLD), keep: entry("keep", "active", RECENT) },
@@ -119,7 +123,9 @@ describe("prune", () => {
       unconfiguredFiles: [],
     });
   });
+});
 
+describe("prune retention and directories", () => {
   it("leaves the registry and locale files alone when nothing is past retention", async () => {
     const registryBefore = JSON.stringify({ entries: { keep: entry("keep", "active", OLD) }, version: 1 });
     const localeBefore = JSON.stringify({ messages: { keep: "A" }, sources: {} });
@@ -151,7 +157,9 @@ describe("prune", () => {
     const saved = JSON.parse(await readFile(path.join(custom, "registry.json"), "utf8")) as Registry;
     expect(saved.entries).toEqual({});
   });
+});
 
+describe("prune locale files", () => {
   it("deletes locale files for locales that are no longer configured and keeps the source locale", async () => {
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
@@ -184,7 +192,9 @@ describe("prune", () => {
     expect(result.removedLocaleFiles).toEqual([path.join(appOut, "locales", "ro.json")]);
     expect(existsSync(path.join(appOut, "locales", "de.json"))).toBe(true);
   });
+});
 
+describe("prune configuration errors", () => {
   it("changes nothing and throws when vite-i18n.config.js is missing", async () => {
     await rm(path.join(root, "vite-i18n.config.js"));
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));

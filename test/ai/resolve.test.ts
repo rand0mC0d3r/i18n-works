@@ -27,13 +27,13 @@ describe("resolveProvider", () => {
 
   it("rejects a primary that is not configured", () => {
     expect(() => resolveProvider({ anthropic: fake(() => Promise.resolve({})), primary: "openai" })).toThrow(
-      /primary provider "openai" is not configured/,
+      /primary provider "openai" is not configured/u,
     );
   });
 
   it("rejects an entry that is not a provider", () => {
     expect(() => resolveProvider({ anthropic: "key" as unknown as TranslationProvider })).toThrow(
-      /provider "anthropic" must be/,
+      /provider "anthropic" must be/u,
     );
   });
 });

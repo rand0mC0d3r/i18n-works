@@ -35,10 +35,43 @@ const call = (id: string, at: string, cost?: number) => ({
   sourceLocale: "en",
 });
 
-describe("listLanguages", () => {
-  let root: string;
-  let localesDir: string;
+let root: string;
+let localesDir: string;
 
+const entry = (id: string, status: string, lastSeen: string) => ({
+  component: "App",
+  fingerprint: id,
+  firstSeen: OLD,
+  id,
+  lastSeen,
+  location: "src/a.tsx:1",
+  source: id,
+  status,
+});
+
+/** Gives every test in the enclosing describe a fresh project with an English and a German catalogue. */
+function useBrowseProject() {
+  beforeEach(async () => {
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
+    localesDir = path.join(root, ".i18n-works", "locales");
+    await mkdir(localesDir, { recursive: true });
+    await writeFile(
+      path.join(localesDir, "en.json"),
+      JSON.stringify({ messages: { a: "Hello" }, sources: { a: "Hello" } }),
+    );
+    await writeFile(
+      path.join(localesDir, "de.json"),
+      JSON.stringify({ messages: { a: "Hallo" }, sources: { a: "Hello" } }),
+    );
+  });
+
+  afterEach(async () => {
+    vi.clearAllMocks();
+    await rm(root, { force: true, recursive: true });
+  });
+}
+
+describe("listLanguages", () => {
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
     localesDir = path.join(root, ".i18n-works", "locales");
@@ -82,27 +115,7 @@ describe("listLanguages", () => {
 });
 
 describe("browse", () => {
-  let root: string;
-  let localesDir: string;
-
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-browse-"));
-    localesDir = path.join(root, ".i18n-works", "locales");
-    await mkdir(localesDir, { recursive: true });
-    await writeFile(
-      path.join(localesDir, "en.json"),
-      JSON.stringify({ messages: { a: "Hello" }, sources: { a: "Hello" } }),
-    );
-    await writeFile(
-      path.join(localesDir, "de.json"),
-      JSON.stringify({ messages: { a: "Hallo" }, sources: { a: "Hello" } }),
-    );
-  });
-
-  afterEach(async () => {
-    vi.clearAllMocks();
-    await rm(root, { force: true, recursive: true });
-  });
+  useBrowseProject();
 
   it("does not open the browser when there are no locale files", async () => {
     await rm(localesDir, { force: true, recursive: true });
@@ -120,6 +133,10 @@ describe("browse", () => {
     );
     expect(browser.run).not.toHaveBeenCalled();
   });
+});
+
+describe("browse prune callback", () => {
+  useBrowseProject();
 
   it("passes the start-up evaluation and a prune callback that reloads the data", async () => {
     await writeFile(
@@ -127,16 +144,6 @@ describe("browse", () => {
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
     await rm(path.join(localesDir, "de.sources.json"), { force: true });
-    const entry = (id: string, status: string, lastSeen: string) => ({
-      component: "App",
-      fingerprint: id,
-      firstSeen: OLD,
-      id,
-      lastSeen,
-      location: "src/a.tsx:1",
-      source: id,
-      status,
-    });
     const entries = {
       a: entry("a", "active", new Date().toISOString()),
       b: entry("b", "active", new Date().toISOString()),
@@ -168,6 +175,10 @@ describe("browse", () => {
     };
     expect(Object.keys(saved.entries)).toEqual(["a", "b"]);
   });
+});
+
+describe("browse costs and prune notice", () => {
+  useBrowseProject();
 
   it("shows the costs recorded in the registry, and reloads them after a prune", async () => {
     const costs = {
@@ -200,8 +211,12 @@ describe("browse", () => {
     await browse({ input, output, root });
 
     const notice = browser.run.mock.calls[0]?.[2]?.notice;
-    expect(notice).toHaveProperty("message", expect.stringMatching(/\S/));
+    expect(notice).toHaveProperty("message", expect.stringMatching(/\S/u));
   });
+});
+
+describe("browse translation", () => {
+  useBrowseProject();
 
   it("translates on demand and reports the changed locales and warnings in the status", async () => {
     await writeFile(
@@ -217,7 +232,7 @@ describe("browse", () => {
     await browse({ input: stream(true), output: stream(true), root });
 
     const data = await browser.run.mock.calls[0]?.[2]?.translate?.();
-    expect(data?.status).toMatch(/^Translated de\. .*no translation/);
+    expect(data?.status).toMatch(/^Translated de\. .*no translation/u);
     expect(data?.languages.map(({ locale }) => locale)).toEqual(["de", "en"]);
   });
 
@@ -233,6 +248,6 @@ describe("browse", () => {
     expect((await translate?.())?.status).toBe("Translations are up to date.");
 
     await writeFile(path.join(root, "vite-i18n.config.js"), `export default { locales: "de" };\n`);
-    expect((await translate?.())?.status).toMatch(/^Translation failed: /);
+    expect((await translate?.())?.status).toMatch(/^Translation failed: /u);
   });
 });

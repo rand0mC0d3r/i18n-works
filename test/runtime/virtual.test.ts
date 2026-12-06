@@ -55,8 +55,8 @@ function storage(initial: Record<string, string> = {}) {
   };
 }
 
-describe("generated setLocale", () => {
-  let dir: string;
+function useRuntimeLoader(): (bodies: Record<string, null | string>, persist?: boolean) => Promise<RuntimeModule> {
+  let dir = "";
   beforeEach(async () => {
     dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-runtime-"));
   });
@@ -65,9 +65,9 @@ describe("generated setLocale", () => {
     await rm(dir, { force: true, recursive: true });
   });
 
-  async function load(catalogs: Record<string, null | string>, persist = false): Promise<RuntimeModule> {
+  return async (bodies, persist = false) => {
     const files: Record<string, string> = {};
-    for (const [locale, body] of Object.entries(catalogs)) {
+    for (const [locale, body] of Object.entries(bodies)) {
       if (body === null) {
         files[locale] = pathToFileURL(path.join(dir, `missing-${locale}.mjs`)).href;
         continue;
@@ -80,7 +80,11 @@ describe("generated setLocale", () => {
     const moduleFile = path.join(dir, `runtime-${Math.random().toString(36).slice(2)}.mjs`);
     await writeFile(moduleFile, code);
     return import(pathToFileURL(moduleFile).href) as Promise<RuntimeModule>;
-  }
+  };
+}
+
+describe("generated setLocale switching", () => {
+  const load = useRuntimeLoader();
 
   it("switches to a locale whose catalogue loads", async () => {
     const runtime = await load({ de: `{ a: "Speichern" }`, en: `{ a: "Save" }` });
@@ -125,6 +129,10 @@ describe("generated setLocale", () => {
     expect(runtime.t("Hello {name}", {})).toBe("Hello {name}");
     expect(warn).toHaveBeenCalled();
   });
+});
+
+describe("generated setLocale fallbacks", () => {
+  const load = useRuntimeLoader();
 
   it("falls back to the source locale when the requested catalogue fails", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
@@ -146,75 +154,81 @@ describe("generated setLocale", () => {
     expect(warn).toHaveBeenCalled();
     expect(error).toHaveBeenCalled();
   });
+});
 
-  describe("with module-scope messages", () => {
-    const catalogs = { de: `{ a: "Speichern" }`, en: `{ a: "Save" }`, fr: `{ a: "Enregistrer" }` };
-    const KEY = "i18n-works:locale";
+const catalogs = { de: `{ a: "Speichern" }`, en: `{ a: "Save" }`, fr: `{ a: "Enregistrer" }` };
+const KEY = "i18n-works:locale";
 
-    afterEach(() => vi.unstubAllGlobals());
+afterEach(() => vi.unstubAllGlobals());
 
-    it("loads the stored locale before the module finishes, so module-scope lookups see it", async () => {
-      vi.stubGlobal("localStorage", storage({ [KEY]: "de" }));
-      vi.stubGlobal("navigator", { languages: ["en-US"] });
-      const runtime = await load(catalogs, true);
-      expect(runtime.getLocale()).toBe("de");
-      expect(runtime.lookup("a", "Save")).toBe("Speichern");
+describe("generated setLocale with module-scope messages: startup", () => {
+  const load = useRuntimeLoader();
+
+  it("loads the stored locale before the module finishes, so module-scope lookups see it", async () => {
+    vi.stubGlobal("localStorage", storage({ [KEY]: "de" }));
+    vi.stubGlobal("navigator", { languages: ["en-US"] });
+    const runtime = await load(catalogs, true);
+    expect(runtime.getLocale()).toBe("de");
+    expect(runtime.lookup("a", "Save")).toBe("Speichern");
+  });
+
+  it("uses the browser language when the stored locale is not configured or storage is unavailable", async () => {
+    vi.stubGlobal("localStorage", storage({ [KEY]: "xx" }));
+    vi.stubGlobal("navigator", { languages: ["fr-CH"] });
+    expect((await load(catalogs, true)).getLocale()).toBe("fr");
+
+    vi.stubGlobal("localStorage", {
+      getItem: () => {
+        throw new Error("blocked");
+      },
     });
+    expect((await load(catalogs, true)).getLocale()).toBe("fr");
+  });
+});
 
-    it("uses the browser language when the stored locale is not configured or storage is unavailable", async () => {
-      vi.stubGlobal("localStorage", storage({ [KEY]: "xx" }));
-      vi.stubGlobal("navigator", { languages: ["fr-CH"] });
-      expect((await load(catalogs, true)).getLocale()).toBe("fr");
+describe("generated setLocale with module-scope messages: saving the choice", () => {
+  const load = useRuntimeLoader();
 
-      vi.stubGlobal("localStorage", {
-        getItem: () => {
-          throw new Error("blocked");
-        },
-      });
-      expect((await load(catalogs, true)).getLocale()).toBe("fr");
+  it("stores the chosen locale and reloads the page instead of switching in memory", async () => {
+    const store = storage();
+    const reload = vi.fn<() => void>();
+    vi.stubGlobal("localStorage", store);
+    vi.stubGlobal("location", { reload });
+    vi.stubGlobal("navigator", { languages: ["en-US"] });
+    const runtime = await load(catalogs, true);
+    await runtime.setLocale("de");
+    expect(store.setItem).toHaveBeenCalledWith(KEY, "de");
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(runtime.getLocale()).toBe("en");
+  });
+
+  it("does not store or reload when the locale is already active", async () => {
+    const store = storage();
+    const reload = vi.fn<() => void>();
+    vi.stubGlobal("localStorage", store);
+    vi.stubGlobal("location", { reload });
+    vi.stubGlobal("navigator", { languages: ["en-US"] });
+    const runtime = await load(catalogs, true);
+    await runtime.setLocale("en");
+    expect(store.setItem).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it("switches in memory when the choice cannot be saved", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const reload = vi.fn<() => void>();
+    vi.stubGlobal("localStorage", {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("quota");
+      },
     });
-
-    it("stores the chosen locale and reloads the page instead of switching in memory", async () => {
-      const store = storage();
-      const reload = vi.fn<() => void>();
-      vi.stubGlobal("localStorage", store);
-      vi.stubGlobal("location", { reload });
-      vi.stubGlobal("navigator", { languages: ["en-US"] });
-      const runtime = await load(catalogs, true);
-      await runtime.setLocale("de");
-      expect(store.setItem).toHaveBeenCalledWith(KEY, "de");
-      expect(reload).toHaveBeenCalledTimes(1);
-      expect(runtime.getLocale()).toBe("en");
-    });
-
-    it("does not store or reload when the locale is already active", async () => {
-      const store = storage();
-      const reload = vi.fn<() => void>();
-      vi.stubGlobal("localStorage", store);
-      vi.stubGlobal("location", { reload });
-      vi.stubGlobal("navigator", { languages: ["en-US"] });
-      const runtime = await load(catalogs, true);
-      await runtime.setLocale("en");
-      expect(store.setItem).not.toHaveBeenCalled();
-      expect(reload).not.toHaveBeenCalled();
-    });
-
-    it("switches in memory when the choice cannot be saved", async () => {
-      vi.spyOn(console, "warn").mockImplementation(() => undefined);
-      const reload = vi.fn<() => void>();
-      vi.stubGlobal("localStorage", {
-        getItem: () => null,
-        setItem: () => {
-          throw new Error("quota");
-        },
-      });
-      vi.stubGlobal("location", { reload });
-      vi.stubGlobal("navigator", { languages: ["en-US"] });
-      const runtime = await load(catalogs, true);
-      await runtime.setLocale("de");
-      expect(reload).not.toHaveBeenCalled();
-      expect(runtime.getLocale()).toBe("de");
-      expect(runtime.lookup("a", "Save")).toBe("Speichern");
-    });
+    vi.stubGlobal("location", { reload });
+    vi.stubGlobal("navigator", { languages: ["en-US"] });
+    const runtime = await load(catalogs, true);
+    await runtime.setLocale("de");
+    expect(reload).not.toHaveBeenCalled();
+    expect(runtime.getLocale()).toBe("de");
+    expect(runtime.lookup("a", "Save")).toBe("Speichern");
   });
 });

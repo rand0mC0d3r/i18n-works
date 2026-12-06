@@ -40,235 +40,232 @@ function setTTY(value: boolean): () => void {
 
 const printed = (spy: { mock: { calls: string[][] } }) => spy.mock.calls.map((call) => String(call[0])).join("\n");
 
-describe("runCli", () => {
-  let root: string;
-  let outDir: string;
-  let restoreTTY: () => void;
+let root: string;
+let outDir: string;
+let restoreTTY: () => void;
 
-  beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-cli-"));
-    outDir = path.join(root, ".i18n-works");
-    await mkdir(path.join(outDir, "locales"), { recursive: true });
+beforeEach(async () => {
+  root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-cli-"));
+  outDir = path.join(root, ".i18n-works");
+  await mkdir(path.join(outDir, "locales"), { recursive: true });
+  await writeFile(
+    path.join(root, "vite-i18n.config.js"),
+    `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
+  );
+  vi.spyOn(console, "log").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  browser.run.mockClear();
+  restoreTTY = setTTY(false);
+});
+
+afterEach(async () => {
+  restoreTTY();
+  vi.restoreAllMocks();
+  await rm(root, { force: true, recursive: true });
+});
+
+describe("help and unknown commands", () => {
+  it.each([[["help"]], [["--help"]], [["-h"]], [["prune", "--help"]], [["browse", "-h"]]])(
+    "prints usage and exits 0 for %j",
+    async (argv) => {
+      expect(await runCli(argv)).toBe(0);
+      expect(printed(vi.mocked(console.log))).toContain("Usage: vite-i18n [command] [options]");
+    },
+  );
+
+  it("prints an error and usage and exits 1 for an unknown command", async () => {
+    expect(await runCli(["bogus"])).toBe(1);
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith('i18n-works: unknown command "bogus"');
+    expect(printed(vi.mocked(console.error))).toContain("Usage: vite-i18n");
+  });
+});
+
+describe("prune", () => {
+  it("reports that there is nothing to prune when no registry exists", async () => {
+    expect(await runCli(["prune", "--root", root])).toBe(0);
+    expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to prune/u);
+  });
+
+  it("prints what it removed", async () => {
+    const registry: Registry = {
+      costs: {},
+      entries: { gone: entry("gone", "orphaned", OLD), keep: entry("keep", "active", OLD) },
+      version: 1,
+    };
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify(registry));
+    await writeFile(
+      path.join(outDir, "locales", "de.json"),
+      JSON.stringify({ messages: { gone: "C", keep: "A" }, sources: {} }),
+    );
+
+    expect(await runCli(["prune", "--root", root])).toBe(0);
+
+    const output = printed(vi.mocked(console.log));
+    expect(output).toContain("i18n-works: removed 1 registry entries orphaned for more than 43200 minutes.");
+    expect(output).toContain("i18n-works: removed stale keys from 1 locale files.");
+    expect(output).not.toContain("locale files for locales not in");
+  });
+});
+
+describe("prune diagnostics", () => {
+  it("logs every removal in debug mode", async () => {
     await writeFile(
       path.join(root, "vite-i18n.config.js"),
-      `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
+      `export default { locales: ["de"], sourceLocale: "en" };\n`,
     );
-    vi.spyOn(console, "log").mockImplementation(() => undefined);
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-    browser.run.mockClear();
-    restoreTTY = setTTY(false);
+    await writeFile(
+      path.join(outDir, "registry.json"),
+      JSON.stringify({ entries: { gone: entry("gone", "orphaned", OLD) }, version: 1 }),
+    );
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: { gone: "C" }, sources: {} }));
+    await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
+
+    expect(await runCli(["prune", "--root", root, "--debug"])).toBe(0);
+
+    const lines = vi
+      .mocked(console.log)
+      .mock.calls.map((call) => String(call[0]))
+      .filter((line) => line.startsWith("[i18n-works debug]"));
+    expect(lines).toEqual([
+      expect.stringMatching(/removed gone "text gone" \(last seen 2020/u),
+      expect.stringMatching(/removed .*ro\.json; its locale is not in vite-i18n\.config\.js$/u),
+      expect.stringMatching(/removed gone from .*de\.json$/u),
+    ]);
+    expect(printed(vi.mocked(console.log))).toContain(
+      "i18n-works: removed 1 locale files for locales not in vite-i18n.config.js.",
+    );
   });
 
-  afterEach(async () => {
+  it("rejects a retention that is not a number of minutes", async () => {
+    expect(await runCli(["prune", "--root", root, "--retention-minutes", "soon"])).toBe(1);
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith(
+      "i18n-works: --retention-minutes must be a number of minutes, 0 or more",
+    );
+  });
+
+  it("reports a missing configuration and exits 1", async () => {
+    await rm(path.join(root, "vite-i18n.config.js"));
+    await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
+
+    expect(await runCli(["prune", "--root", root])).toBe(1);
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("vite-i18n.config.js was not found"));
+  });
+});
+
+describe("browse", () => {
+  it("runs browse when no command is given, or when only options are", async () => {
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+    vi.spyOn(process, "cwd").mockReturnValue(root);
     restoreTTY();
-    vi.restoreAllMocks();
-    await rm(root, { force: true, recursive: true });
+    restoreTTY = setTTY(true);
+
+    expect(await runCli([])).toBe(0);
+    expect(await runCli(["--source-locale", "de"])).toBe(0);
+    expect(browser.run).toHaveBeenCalledTimes(2);
+    expect(browser.run).toHaveBeenLastCalledWith([expect.objectContaining({ locale: "de" })], "de", expect.anything());
   });
 
-  describe("help and unknown commands", () => {
-    it.each([[["help"]], [["--help"]], [["-h"]], [["prune", "--help"]], [["browse", "-h"]]])(
-      "prints usage and exits 0 for %j",
-      async (argv) => {
-        expect(await runCli(argv)).toBe(0);
-        expect(printed(vi.mocked(console.log))).toContain("Usage: vite-i18n [command] [options]");
-      },
+  it("rejects an unknown option given without a command", async () => {
+    expect(await runCli(["--bogus", "--root", root])).toBe(1);
+    expect(printed(vi.mocked(console.error))).toContain("--bogus");
+    expect(browser.run).not.toHaveBeenCalled();
+  });
+});
+
+describe("browse --list output", () => {
+  it("lists the languages with --list without a terminal", async () => {
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+    await writeFile(
+      path.join(outDir, "locales", "en.json"),
+      JSON.stringify({ messages: { a: "Hello" }, sources: { a: "Hello" } }),
     );
 
-    it("prints an error and usage and exits 1 for an unknown command", async () => {
-      expect(await runCli(["bogus"])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith('i18n-works: unknown command "bogus"');
-      expect(printed(vi.mocked(console.error))).toContain("Usage: vite-i18n");
-    });
+    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    expect(printed(vi.mocked(console.log))).toMatch(/de\s+0\/1 translated\n.*en\s+1\/1 translated \(source\)/u);
+    expect(browser.run).not.toHaveBeenCalled();
   });
 
-  describe("prune", () => {
-    it("reports that there is nothing to prune when no registry exists", async () => {
-      expect(await runCli(["prune", "--root", root])).toBe(0);
-      expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to prune/);
-    });
+  it("adds registry coverage to the list when a registry exists", async () => {
+    await writeFile(
+      path.join(outDir, "registry.json"),
+      JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
+    );
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    it("prints what it removed", async () => {
-      const registry: Registry = {
-        costs: {},
-        entries: { gone: entry("gone", "orphaned", OLD), keep: entry("keep", "active", OLD) },
-        version: 1,
-      };
-      await writeFile(path.join(outDir, "registry.json"), JSON.stringify(registry));
-      await writeFile(
-        path.join(outDir, "locales", "de.json"),
-        JSON.stringify({ messages: { gone: "C", keep: "A" }, sources: {} }),
-      );
-
-      expect(await runCli(["prune", "--root", root])).toBe(0);
-
-      const output = printed(vi.mocked(console.log));
-      expect(output).toContain("i18n-works: removed 1 registry entries orphaned for more than 43200 minutes.");
-      expect(output).toContain("i18n-works: removed stale keys from 1 locale files.");
-      expect(output).not.toContain("locale files for locales not in");
-    });
-
-    it("logs every removal in debug mode", async () => {
-      await writeFile(
-        path.join(root, "vite-i18n.config.js"),
-        `export default { locales: ["de"], sourceLocale: "en" };\n`,
-      );
-      await writeFile(
-        path.join(outDir, "registry.json"),
-        JSON.stringify({ entries: { gone: entry("gone", "orphaned", OLD) }, version: 1 }),
-      );
-      await writeFile(
-        path.join(outDir, "locales", "de.json"),
-        JSON.stringify({ messages: { gone: "C" }, sources: {} }),
-      );
-      await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
-
-      expect(await runCli(["prune", "--root", root, "--debug"])).toBe(0);
-
-      const lines = vi
-        .mocked(console.log)
-        .mock.calls.map((call) => String(call[0]))
-        .filter((line) => line.startsWith("[i18n-works debug]"));
-      expect(lines).toEqual([
-        expect.stringMatching(/removed gone "text gone" \(last seen 2020/),
-        expect.stringMatching(/removed .*ro\.json; its locale is not in vite-i18n\.config\.js$/),
-        expect.stringMatching(/removed gone from .*de\.json$/),
-      ]);
-      expect(printed(vi.mocked(console.log))).toContain(
-        "i18n-works: removed 1 locale files for locales not in vite-i18n.config.js.",
-      );
-    });
-
-    it("rejects a retention that is not a number of minutes", async () => {
-      expect(await runCli(["prune", "--root", root, "--retention-minutes", "soon"])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith(
-        "i18n-works: --retention-minutes must be a number of minutes, 0 or more",
-      );
-    });
-
-    it("reports a missing configuration and exits 1", async () => {
-      await rm(path.join(root, "vite-i18n.config.js"));
-      await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
-
-      expect(await runCli(["prune", "--root", root])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith(
-        expect.stringContaining("vite-i18n.config.js was not found"),
-      );
-    });
+    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    const output = printed(vi.mocked(console.log));
+    expect(output).toContain("Registry: 1 entries (1 active, 0 orphaned)");
+    expect(output).toContain("de  0/1 translated (0.0%) · 1 missing · 0 outdated · 0 orphaned");
+    expect(browser.run).not.toHaveBeenCalled();
   });
 
-  describe("browse", () => {
-    it("runs browse when no command is given, or when only options are", async () => {
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
-      vi.spyOn(process, "cwd").mockReturnValue(root);
-      restoreTTY();
-      restoreTTY = setTTY(true);
+  it("prints the stats report as JSON with --list --json", async () => {
+    await writeFile(
+      path.join(outDir, "registry.json"),
+      JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
+    );
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-      expect(await runCli([])).toBe(0);
-      expect(await runCli(["--source-locale", "de"])).toBe(0);
-      expect(browser.run).toHaveBeenCalledTimes(2);
-      expect(browser.run).toHaveBeenLastCalledWith(
-        [expect.objectContaining({ locale: "de" })],
-        "de",
-        expect.anything(),
-      );
-    });
+    expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
+    const report = JSON.parse(printed(vi.mocked(console.log))) as {
+      locales: { locale: string; missing: string[] }[];
+      registry: { total: number };
+    };
+    expect(report.registry.total).toBe(1);
+    expect(report.locales).toEqual([expect.objectContaining({ locale: "de", missing: ["a"] })]);
+  });
+});
 
-    it("rejects an unknown option given without a command", async () => {
-      expect(await runCli(["--bogus", "--root", root])).toBe(1);
-      expect(printed(vi.mocked(console.error))).toContain("--bogus");
-      expect(browser.run).not.toHaveBeenCalled();
-    });
+describe("browse --list errors and empty catalogue", () => {
+  it("reports that there is nothing to report with --list --json when no registry exists", async () => {
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    it("lists the languages with --list without a terminal", async () => {
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
-      await writeFile(
-        path.join(outDir, "locales", "en.json"),
-        JSON.stringify({ messages: { a: "Hello" }, sources: { a: "Hello" } }),
-      );
+    expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
+    expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to report/u);
+  });
 
-      expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
-      expect(printed(vi.mocked(console.log))).toMatch(/de\s+0\/1 translated\n.*en\s+1\/1 translated \(source\)/);
-      expect(browser.run).not.toHaveBeenCalled();
-    });
+  it("rejects an unknown option given with --list", async () => {
+    expect(await runCli(["browse", "--list", "--bogus"])).toBe(1);
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("Unknown option '--bogus'"));
+  });
 
-    it("adds registry coverage to the list when a registry exists", async () => {
-      await writeFile(
-        path.join(outDir, "registry.json"),
-        JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
-      );
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+  it("rejects an option that is missing its value", async () => {
+    expect(await runCli(["browse", "--list", "--directory"])).toBe(1);
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith(
+      expect.stringContaining("Option '--directory <value>' argument missing"),
+    );
+  });
 
-      expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
-      const output = printed(vi.mocked(console.log));
-      expect(output).toContain("Registry: 1 entries (1 active, 0 orphaned)");
-      expect(output).toContain("de  0/1 translated (0.0%) · 1 missing · 0 outdated · 0 orphaned");
-      expect(browser.run).not.toHaveBeenCalled();
-    });
+  it("says there is nothing to list when the catalogue directory is empty", async () => {
+    expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
+    expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
+  });
+});
 
-    it("prints the stats report as JSON with --list --json", async () => {
-      await writeFile(
-        path.join(outDir, "registry.json"),
-        JSON.stringify({ entries: { a: entry("a", "active", OLD) }, version: 1 }),
-      );
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+describe("browse interactive view", () => {
+  it("refuses to open the interactive view without a terminal", async () => {
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-      expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
-      const report = JSON.parse(printed(vi.mocked(console.log))) as {
-        locales: { locale: string; missing: string[] }[];
-        registry: { total: number };
-      };
-      expect(report.registry.total).toBe(1);
-      expect(report.locales).toEqual([expect.objectContaining({ locale: "de", missing: ["a"] })]);
-    });
+    expect(await runCli(["browse", "--root", root])).toBe(1);
+    expect(printed(vi.mocked(console.error))).toContain("interactive terminal");
+    expect(browser.run).not.toHaveBeenCalled();
+  });
 
-    it("reports that there is nothing to report with --list --json when no registry exists", async () => {
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+  it("opens the browser when a terminal is attached", async () => {
+    await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
+    restoreTTY();
+    restoreTTY = setTTY(true);
 
-      expect(await runCli(["browse", "--root", root, "--list", "--json"])).toBe(0);
-      expect(printed(vi.mocked(console.log))).toMatch(/no registry found .*nothing to report/);
-    });
+    expect(await runCli(["browse", "--root", root, "--source-locale", "de"])).toBe(0);
+    expect(browser.run).toHaveBeenCalledWith([expect.objectContaining({ locale: "de" })], "de", expect.anything());
+  });
 
-    it("rejects an unknown option given with --list", async () => {
-      expect(await runCli(["browse", "--list", "--bogus"])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("Unknown option '--bogus'"));
-    });
+  it("reports an empty catalogue instead of opening the browser", async () => {
+    restoreTTY();
+    restoreTTY = setTTY(true);
 
-    it("rejects an option that is missing its value", async () => {
-      expect(await runCli(["browse", "--list", "--directory"])).toBe(1);
-      expect(vi.mocked(console.error)).toHaveBeenCalledWith(
-        expect.stringContaining("Option '--directory <value>' argument missing"),
-      );
-    });
-
-    it("says there is nothing to list when the catalogue directory is empty", async () => {
-      expect(await runCli(["browse", "--root", root, "--list"])).toBe(0);
-      expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
-    });
-
-    it("refuses to open the interactive view without a terminal", async () => {
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
-
-      expect(await runCli(["browse", "--root", root])).toBe(1);
-      expect(printed(vi.mocked(console.error))).toContain("interactive terminal");
-      expect(browser.run).not.toHaveBeenCalled();
-    });
-
-    it("opens the browser when a terminal is attached", async () => {
-      await writeFile(path.join(outDir, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
-      restoreTTY();
-      restoreTTY = setTTY(true);
-
-      expect(await runCli(["browse", "--root", root, "--source-locale", "de"])).toBe(0);
-      expect(browser.run).toHaveBeenCalledWith([expect.objectContaining({ locale: "de" })], "de", expect.anything());
-    });
-
-    it("reports an empty catalogue instead of opening the browser", async () => {
-      restoreTTY();
-      restoreTTY = setTTY(true);
-
-      expect(await runCli(["browse", "--root", root])).toBe(0);
-      expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
-      expect(browser.run).not.toHaveBeenCalled();
-    });
+    expect(await runCli(["browse", "--root", root])).toBe(0);
+    expect(printed(vi.mocked(console.log))).toContain("nothing to browse");
+    expect(browser.run).not.toHaveBeenCalled();
   });
 });

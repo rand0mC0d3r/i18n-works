@@ -11,18 +11,18 @@ const chat = (content: unknown) =>
 const rateLimited = (retryAfter?: string) =>
   new Response("slow down", { headers: retryAfter === undefined ? {} : { "retry-after": retryAfter }, status: 429 });
 
+let fetchMock: Mock<typeof fetch>;
+
+beforeEach(() => {
+  fetchMock = vi.fn<typeof fetch>();
+  vi.stubGlobal("fetch", fetchMock);
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
 describe("BatchedProvider retries", () => {
-  let fetchMock: Mock<typeof fetch>;
-
-  beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>();
-    vi.stubGlobal("fetch", fetchMock);
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.unstubAllGlobals();
-  });
-
   it("retries a network failure thrown by fetch itself", async () => {
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed")).mockResolvedValueOnce(chat({ a: "Speichern" }));
     const result = await provider().translate(input([request("a")]));
@@ -64,7 +64,9 @@ describe("BatchedProvider retries", () => {
     const result = await provider().translate(input([request("a")]));
     expect(result).toEqual({ a: "Speichern" });
   });
+});
 
+describe("BatchedProvider scheduling and failures", () => {
   it("lets another batch send its request while a rate-limited batch waits to retry", async () => {
     vi.useFakeTimers();
     fetchMock

@@ -112,10 +112,10 @@ function autoPluralTemplate(message: string, locale: string): null | string {
 
 function buildAutoPluralTemplate(message: string, locale: string): null | string {
   // The agreement rules below are English-only. Other locales use the plain template until a translation exists.
-  if (locale.split(/[-_]/)[0].toLowerCase() !== "en") return null;
+  if (locale.split(/[-_]/u)[0].toLowerCase() !== "en") return null;
 
   const [prefix, suffix] = message.split("{count}", 2);
-  const word = suffix.match(/[A-Za-z][A-Za-z-]*\w*/)?.[0];
+  const word = suffix.match(/[A-Za-z][A-Za-z-]*\w*/u)?.[0];
   if (word === undefined) return null;
   const singular = singularWord(word);
   const nounPlural = pluralWord(singular);
@@ -132,11 +132,11 @@ function buildAutoPluralTemplate(message: string, locale: string): null | string
 }
 
 function conjugateEnglishPrefix(prefix: string, singular: boolean): string {
-  if (!/^There\s+/i.test(prefix)) return prefix;
+  if (!/^There\s+/iu.test(prefix)) return prefix;
   const replacements = singular
     ? { are: "is", do: "does", have: "has", were: "was" }
     : { does: "do", has: "have", is: "are", was: "were" };
-  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/gi, (verb) => {
+  return prefix.replaceAll(/\b(are|is|have|has|were|was|do|does)\b/giu, (verb) => {
     const lower = verb.toLowerCase();
     const replacement = replacements[lower as keyof typeof replacements];
     if (replacement === undefined) return verb;
@@ -168,11 +168,11 @@ function matchCase(word: string, result: string): string {
 
 function numberFormats(message: string, locale: string): Record<string, Record<string, unknown>> {
   const formats: Record<string, Record<string, unknown>> = {};
-  for (const match of message.matchAll(/\{[^,{}]+,\s*number,\s*([^{}]+)\}/g)) {
+  for (const match of message.matchAll(/\{[^,{}]+,\s*number,\s*([^{}]+)\}/gu)) {
     const style = match[1].trim();
     if (style === "currency") {
       formats["currency"] = { currency: defaultCurrency(locale), style: "currency" };
-    } else if (/^[A-Z]{3}$/.test(style)) formats[style] = { currency: style, style: "currency" };
+    } else if (/^[A-Z]{3}$/u.test(style)) formats[style] = { currency: style, style: "currency" };
   }
   return formats;
 }
@@ -192,8 +192,8 @@ function pluralWord(word: string): string {
     const plural = irregular[word.toLowerCase()];
     return matchCase(word, plural);
   }
-  if (/[^aeiou]y$/i.test(word)) return word.slice(0, -1) + (word.endsWith("Y") ? "IES" : "ies");
-  if (/(s|x|z|ch|sh)$/i.test(word)) return word + "es";
+  if (/[^aeiou]y$/iu.test(word)) return word.slice(0, -1) + (word.endsWith("Y") ? "IES" : "ies");
+  if (/(s|x|z|ch|sh)$/iu.test(word)) return word + "es";
   return word + "s";
 }
 
@@ -212,12 +212,12 @@ function singularWord(word: string): string {
     const singular = irregular[word.toLowerCase()];
     return matchCase(word, singular);
   }
-  if (/[^aeiou]ies$/i.test(word)) return word.slice(0, -3) + (word.endsWith("IES") ? "Y" : "y");
-  if (/sses$/i.test(word)) return word.slice(0, -2);
-  if (/ses$/i.test(word)) {
-    return /(uses|oses|ises|eses)$/i.test(word) ? word.slice(0, -2) : word.slice(0, -1);
+  if (/[^aeiou]ies$/iu.test(word)) return word.slice(0, -3) + (word.endsWith("IES") ? "Y" : "y");
+  if (/sses$/iu.test(word)) return word.slice(0, -2);
+  if (/ses$/iu.test(word)) {
+    return /(uses|oses|ises|eses)$/iu.test(word) ? word.slice(0, -2) : word.slice(0, -1);
   }
-  if (/(xes|zes|ches|shes)$/i.test(word)) return word.slice(0, -2);
-  if (/s$/i.test(word) && !/ss$/i.test(word)) return word.slice(0, -1);
+  if (/(xes|zes|ches|shes)$/iu.test(word)) return word.slice(0, -2);
+  if (/s$/iu.test(word) && !/ss$/iu.test(word)) return word.slice(0, -1);
   return word;
 }

@@ -7,6 +7,7 @@ import type {
   RegistryEntry,
   ResolvedMessage,
   TranslationProvider,
+  TranslationRequest,
 } from "../types.js";
 import { mapWithConcurrency } from "./concurrency.js";
 import { type LocaleTranslation, translateLocale } from "./translate.js";
@@ -68,13 +69,7 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
 
   const sourceCatalog: Catalog = {};
   for (const m of messages) sourceCatalog[m.id] = m.source;
-  const requests = messages.map((m) => ({
-    autoPlural: m.autoPlural,
-    context: m.component,
-    hint: m.hint,
-    id: m.id,
-    source: m.source,
-  }));
+  const requests = toRequests(messages);
 
   const hasHintedRequests = requests.some((m) => m.hint !== undefined);
   const localesToTranslate =
@@ -93,19 +88,13 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
       sourceLocale: input.sourceLocale,
     }),
   );
-
-  const locales = new Map<string, LocaleTranslation>();
-  const failures = new Map<string, unknown>();
-  outcomes.forEach((outcome, index) => {
-    const locale = localesToTranslate[index];
-    if (outcome.status === "fulfilled") {
-      locales.set(locale, outcome.value);
-      for (const call of outcome.value.calls) recordCost(registry, input.sourceLocale, locale, call);
-      if (locale === input.sourceLocale) {
-        for (const [id, text] of Object.entries(outcome.value.file.messages)) sourceCatalog[id] = text;
-      }
-    } else failures.set(locale, outcome.reason);
-  });
+  const { failures, locales } = collectOutcomes(
+    outcomes,
+    localesToTranslate,
+    registry,
+    input.sourceLocale,
+    sourceCatalog,
+  );
 
   return {
     ambiguous,
@@ -119,6 +108,32 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
 }
 
 /**
+ * Records the cost of each successful locale translation in the registry, and copies the source-locale translations
+ * into `sourceCatalog`. Failed locales are returned with their reason.
+ */
+function collectOutcomes(
+  outcomes: PromiseSettledResult<LocaleTranslation>[],
+  localesToTranslate: string[],
+  registry: Registry,
+  sourceLocale: string,
+  sourceCatalog: Catalog,
+): { failures: Map<string, unknown>; locales: Map<string, LocaleTranslation> } {
+  const locales = new Map<string, LocaleTranslation>();
+  const failures = new Map<string, unknown>();
+  outcomes.forEach((outcome, index) => {
+    const locale = localesToTranslate[index];
+    if (outcome.status === "fulfilled") {
+      locales.set(locale, outcome.value);
+      for (const call of outcome.value.calls) recordCost(registry, sourceLocale, locale, call);
+      if (locale === sourceLocale) {
+        for (const [id, text] of Object.entries(outcome.value.file.messages)) sourceCatalog[id] = text;
+      }
+    } else failures.set(locale, outcome.reason);
+  });
+  return { failures, locales };
+}
+
+/**
  * Copies the registry so reconciliation can change entries without touching the caller's object. Records are flat, so a
  * shallow copy per record is enough.
  */
@@ -128,4 +143,14 @@ function copyRegistry(source: Registry): Registry {
   const costs: Registry["costs"] = {};
   for (const [id, cost] of Object.entries(source.costs)) costs[id] = { ...cost, ids: [...cost.ids] };
   return { costs, entries, version: source.version };
+}
+
+function toRequests(messages: ResolvedMessage[]): TranslationRequest[] {
+  return messages.map((m) => ({
+    autoPlural: m.autoPlural,
+    context: m.component,
+    hint: m.hint,
+    id: m.id,
+    source: m.source,
+  }));
 }

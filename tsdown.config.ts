@@ -23,7 +23,7 @@ export default defineConfig({
   format: "esm",
   minify: true,
   plugins: analyzerPlugins(),
-  suppressWarnings: [/TypeScript Go is experimental/],
+  suppressWarnings: [/TypeScript Go is experimental/u],
   target: "node26",
   treeshake: true,
   unbundle: false,
