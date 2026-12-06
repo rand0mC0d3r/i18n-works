@@ -23,6 +23,7 @@ typeAware = true
 ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "examples/**"]
 
 [lint.rules]
+"@typescript-eslint/await-thenable" = "error"
 "@typescript-eslint/consistent-type-imports" = "error"
 "@typescript-eslint/no-base-to-string" = "error"
 "@typescript-eslint/no-explicit-any" = "error"
@@ -33,11 +34,16 @@ ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "example
 "@typescript-eslint/no-unnecessary-qualifier" = "error"
 "@typescript-eslint/no-unnecessary-type-assertion" = "error"
 "@typescript-eslint/no-unnecessary-type-parameters" = "error"
+"@typescript-eslint/no-unsafe-assignment" = "error"
+"@typescript-eslint/no-unsafe-member-access" = "error"
+"@typescript-eslint/no-unsafe-call" = "error"
 "@typescript-eslint/no-unsafe-function-type" = "error"
 "@typescript-eslint/no-wrapper-object-types" = "error"
 "@typescript-eslint/only-throw-error" = "error"
 "@typescript-eslint/prefer-nullish-coalescing" = "error"
 "@typescript-eslint/prefer-optional-chain" = "error"
+"@typescript-eslint/require-await" = "error"
+"@typescript-eslint/return-await" = "error"
 "@typescript-eslint/strict-boolean-expressions" = "error"
 
 "bun/format" = "error"
@@ -99,9 +105,15 @@ ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "example
 "use-isnan" = "error"
 "valid-typeof" = "error"
 
+"unicorn/prefer-regexp-test" = "error"
+"unicorn/prefer-set-has" = "error"
+"unicorn/prefer-string-starts-ends-with" = "error"
+
 "no-return-await" = "off"
 "@typescript-eslint/no-unnecessary-template-expression" = "off"
 "@typescript-eslint/no-confusing-void-expression" = "off"
 "require-atomic-updates" = "off"
 "no-promise-executor-return" = "off"
 "unicorn/no-array-for-each" = "off"
+"no-await-in-loop" = "off"
+"@typescript-eslint/promise-function-async" = "off"
