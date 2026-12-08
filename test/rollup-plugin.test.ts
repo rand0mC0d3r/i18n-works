@@ -81,6 +81,31 @@ describe("rollup plugin", () => {
   });
 });
 
+describe("rollup plugin rebuilds", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createProject();
+    vi.spyOn(process, "cwd").mockReturnValue(root);
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await rm(root, { force: true, recursive: true });
+  });
+
+  it("applies an edited config on the next build and recovers from a broken one without a restart", async () => {
+    const plugin = i18nWorks();
+    await expect(runBuild(root, plugin)).resolves.toContain("Save");
+
+    await writeFile(path.join(root, "i18n-works.config.js"), `export default { locales: "en" };\n`);
+    await expect(runBuild(root, plugin)).rejects.toThrow(/invalid options in i18n-works\.config\.js/u);
+
+    await writeFile(path.join(root, "i18n-works.config.js"), CONFIG);
+    await expect(runBuild(root, plugin)).resolves.toContain("Save");
+  });
+});
+
 describe("loadRollupConfig", () => {
   let root: string;
 

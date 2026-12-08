@@ -1,7 +1,8 @@
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { SourceAdapter } from "@i18n-works/core";
-import { RUNTIME_MODULE } from "@i18n-works/core";
+import { configFilePath, hashContent, RUNTIME_MODULE } from "@i18n-works/core";
 import { createUnplugin } from "unplugin";
 import type { UnpluginInstance, UnpluginOptions } from "unplugin";
 
@@ -43,10 +44,37 @@ interface RollupContext {
   warn(message: string): void;
 }
 
-/** Loads and validates the options for a build. Watch-mode rebuilds await the same promise, so the file is read once. */
-async function prepareBuild(session: PluginSession, loadOptions: OptionsLoader): Promise<void> {
-  await applyConfig(session, loadOptions, session.root, BUILD_ENV);
-  activate(session, { command: "build", root: session.root }, CONSOLE_REPORT, session.sourcemap);
+/**
+ * Hash of the options file's contents, or undefined when there is no file, such as for a loader that builds options in
+ * code.
+ */
+async function optionsFingerprint(root: string): Promise<string | undefined> {
+  try {
+    return hashContent(await readFile(configFilePath(root), "utf8"));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Returns a function that applies the options whenever the file differs from the last version applied. Each build calls
+ * it, so edits to the config take effect on rebuild and a fixed file recovers from a broken one. A failed load is not
+ * remembered, so the next build retries it. Concurrent calls queue, so each change is applied once.
+ */
+function optionsReloader(session: PluginSession, loadOptions: OptionsLoader): () => Promise<void> {
+  let applied: undefined | { fingerprint: string | undefined };
+  let queue: Promise<void> = Promise.resolve();
+  const apply = async (): Promise<void> => {
+    const fingerprint = await optionsFingerprint(session.root);
+    if (applied !== undefined && applied.fingerprint === fingerprint) return;
+    await applyConfig(session, loadOptions, session.root, BUILD_ENV);
+    applied = { fingerprint };
+  };
+  return (): Promise<void> => {
+    const run = queue.then(apply);
+    queue = run.catch(() => undefined);
+    return run;
+  };
 }
 
 /**
@@ -153,11 +181,11 @@ function viteOverrides(
 }
 
 /**
- * Rollup has no config hook, so its options are loaded on the first build, as esbuild's are. Rollup hooks log through
- * their own context, so errors stop the build and messages reach Rollup's log, as they do for Vite.
+ * Rollup has no config hook, so its options are loaded on the first build and reloaded when the file changes, as
+ * esbuild's are. Rollup hooks log through their own context, so errors stop the build and messages reach Rollup's log,
+ * as they do for Vite.
  */
-function rollupOverrides(session: PluginSession, loadOptions: OptionsLoader): NonNullable<UnpluginOptions["rollup"]> {
-  let loaded: Promise<void> | undefined;
+function rollupOverrides(session: PluginSession, reload: () => Promise<void>): NonNullable<UnpluginOptions["rollup"]> {
   return {
     async buildStart(this: RollupContext): Promise<void> {
       const report: Reporter = {
@@ -165,8 +193,7 @@ function rollupOverrides(session: PluginSession, loadOptions: OptionsLoader): No
         info: (m) => this.info(m),
         warn: (m) => this.warn(m),
       };
-      loaded ??= Promise.resolve(applyConfig(session, loadOptions, session.root, BUILD_ENV));
-      await loaded;
+      await reload();
       activate(session, { command: "build", root: session.root }, report, session.sourcemap);
       await session.syncer.sync(report);
     },
@@ -192,15 +219,15 @@ export function createI18nWorksUnplugin(
 ): UnpluginInstance<undefined, false> {
   return createUnplugin<undefined, false>((): UnpluginOptions => {
     const session = createSession(adapters);
-    let buildReady: Promise<void> | undefined;
+    const reload = optionsReloader(session, loadOptions);
     let indexing: Promise<void> | undefined;
     const transformCode = transformHook(session, () => indexing);
 
     return {
       buildStart(): Promise<void> {
         indexing = (async (): Promise<void> => {
-          buildReady ??= prepareBuild(session, loadOptions);
-          await buildReady;
+          await reload();
+          activate(session, { command: "build", root: session.root }, CONSOLE_REPORT, session.sourcemap);
           await session.syncer.sync(session.report);
         })();
         return indexing;
@@ -213,7 +240,7 @@ export function createI18nWorksUnplugin(
       resolveId(id): string | undefined {
         return id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID ? RUNTIME_MODULE_ID : undefined;
       },
-      rollup: rollupOverrides(session, loadOptions),
+      rollup: rollupOverrides(session, reload),
       rspack: compilerOverride(session),
       transform: transformCode,
       vite: viteOverrides(session, loadOptions, transformCode),

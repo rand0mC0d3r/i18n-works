@@ -448,3 +448,13 @@ Tests that check a plugin's shape should use `toHaveProperty("apply")`. `toMatch
 - A `virtual:` module in webpack reaches the resolver through `beforeResolve`, not the unplugin `resolve` hook. Keep the rename in `webpackOverrides`.
 - Any new shared hook that loads modules must wait for `buildStart`'s indexing promise. webpack and rspack run `make` taps in parallel, and a transform that runs early returns null and is not retried.
 - Rebuild `packages/unplugin` (`bun run build`) after changing its source. The examples use `packages/unplugin/dist`, while tests use the source.
+
+## 2026-12-08: Reloading the options file on each rebuild
+
+This supersedes the 2026-12-09 note that esbuild loads the config once per plugin instance. `buildStart` used to cache the first `applyConfig` promise, so a watch rebuild kept the first config, and a bad config stayed broken until restart. `optionsReloader` in [plugin.ts](../packages/unplugin/src/plugin.ts) now hashes `i18n-works.config.js` on each start and reapplies it only when the hash changes. A failed load is not cached, so fixing the file recovers the build.
+
+`loadNativeConfig` adds a unique query to the module URL. Node caches ES modules by URL, so without it webpack and rspack read the first version of the file on every rebuild.
+
+esbuild, Rollup and the other bundlers only see a config edit when a rebuild runs. esbuild does not watch the config file, so an edit alone does not start a rebuild, and the change is picked up on the next rebuild that a source edit triggers.
+
+Tests: the Rollup rebuild test in [rollup-plugin.test.ts](../test/rollup-plugin.test.ts) and the `loadNativeConfig` test in [options-file.test.ts](../test/options-file.test.ts) both fail on the old code and pass now.
