@@ -57,7 +57,7 @@ document.body.textContent = t("Save");
 
 ## Example
 
-The [webpack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/webpack) in the repository builds a small page with this setup.
+The [webpack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) in the repository builds a small page with this setup.
 
 ## Next steps
 

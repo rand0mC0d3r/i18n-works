@@ -7,7 +7,7 @@
       "firstSeen": "2026-12-08T20:31:47.340Z",
       "id": "msg_7e2ec370c3224e43",
       "lastSeen": "2026-12-08T20:42:23.802Z",
-      "location": "/home/bogdan/git/i18n-works/examples/webpack/src/main.js:114",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-webpack/src/main.js:114",
       "source": "Built with {bundler} and i18n-works",
       "status": "active"
     },
@@ -17,7 +17,7 @@
       "firstSeen": "2026-12-08T20:31:47.340Z",
       "id": "msg_a967ef5e82164187",
       "lastSeen": "2026-12-08T20:42:23.802Z",
-      "location": "/home/bogdan/git/i18n-works/examples/webpack/src/main.js:216",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-webpack/src/main.js:216",
       "source": "{count} files translated",
       "status": "active"
     }

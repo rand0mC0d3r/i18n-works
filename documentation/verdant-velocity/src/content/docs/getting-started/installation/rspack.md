@@ -57,7 +57,7 @@ document.body.textContent = t("Save");
 
 ## Example
 
-The [rspack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/rspack) in the repository builds a small page with this setup.
+The [rspack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) in the repository builds a small page with this setup.
 
 ## Next steps
 
