@@ -67,7 +67,7 @@ function writeViteApp(root, spec) {
   const svelteImport = spec.svelte ? `import { svelte } from "@sveltejs/vite-plugin-svelte";\n` : "";
   const sveltePlugin = spec.svelte ? ", svelte()" : "";
 
-  writeText(join(app, "vite-i18n.config.js"), i18nConfig);
+  writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "vite.config.mjs"),
     `import i18nWorks from "i18n-works";\n${svelteImport}import { defineConfig } from "vite";\n\nexport default defineConfig({ plugins: [i18nWorks()${sveltePlugin}] });\n`,
@@ -103,7 +103,7 @@ export function fileSummary(count: number): string {
 
 function writeAstroApp(root) {
   const app = join(root, "apps", "astro");
-  writeText(join(app, "vite-i18n.config.js"), i18nConfig);
+  writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "astro.config.mjs"),
     `import i18nWorks from "i18n-works";\nimport { defineConfig } from "astro/config";\n\nexport default defineConfig({ vite: { plugins: [i18nWorks()] } });\n`,

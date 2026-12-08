@@ -14,7 +14,7 @@ const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`
 async function createProject(): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-esbuild-"));
   await writeFile(path.join(root, "app.js"), ENTRY);
-  await writeFile(path.join(root, "vite-i18n.config.js"), CONFIG);
+  await writeFile(path.join(root, "i18n-works.config.js"), CONFIG);
   return root;
 }
 
@@ -47,15 +47,15 @@ describe("esbuild plugin", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(/no longer takes options/u);
   });
 
-  it("builds an entry that uses the runtime, with options from vite-i18n.config.js", async () => {
+  it("builds an entry that uses the runtime, with options from i18n-works.config.js", async () => {
     const result = await runBuild(root, i18nWorks());
     expect(result.errors).toHaveLength(0);
     expect(result.outputFiles?.[0]?.text).toContain("Save");
   });
 
-  it("fails the build when vite-i18n.config.js is missing", async () => {
-    await rm(path.join(root, "vite-i18n.config.js"));
-    await expect(runBuild(root, i18nWorks())).rejects.toThrow(/vite-i18n\.config\.js was not found/u);
+  it("fails the build when i18n-works.config.js is missing", async () => {
+    await rm(path.join(root, "i18n-works.config.js"));
+    await expect(runBuild(root, i18nWorks())).rejects.toThrow(/i18n-works\.config\.js was not found/u);
   });
 
   it("loads the options once across rebuilds, as watch mode does", async () => {
@@ -87,7 +87,7 @@ describe("loadEsbuildConfig", () => {
     await mkdir(path.join(root, "config"));
     await writeFile(path.join(root, "config", "locales.js"), `export const locales = ["en", "fr"];\n`);
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `import { locales } from "./config/locales.js";\nexport default { locales, sourceLocale: "en" };\n`,
     );
 

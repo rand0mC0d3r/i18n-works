@@ -15,7 +15,7 @@ async function createProject(): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-rollup-"));
   await mkdir(path.join(root, "src"));
   await writeFile(path.join(root, "src", "app.js"), ENTRY);
-  await writeFile(path.join(root, "vite-i18n.config.js"), CONFIG);
+  await writeFile(path.join(root, "i18n-works.config.js"), CONFIG);
   return root;
 }
 
@@ -50,13 +50,13 @@ describe("rollup plugin", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(/no longer takes options/u);
   });
 
-  it("builds an entry that uses the runtime, with options from vite-i18n.config.js", async () => {
+  it("builds an entry that uses the runtime, with options from i18n-works.config.js", async () => {
     await expect(runBuild(root, i18nWorks())).resolves.toContain("Save");
   });
 
-  it("fails the build when vite-i18n.config.js is missing", async () => {
-    await rm(path.join(root, "vite-i18n.config.js"));
-    await expect(runBuild(root, i18nWorks())).rejects.toThrow(/vite-i18n\.config\.js was not found/u);
+  it("fails the build when i18n-works.config.js is missing", async () => {
+    await rm(path.join(root, "i18n-works.config.js"));
+    await expect(runBuild(root, i18nWorks())).rejects.toThrow(/i18n-works\.config\.js was not found/u);
   });
 
   it("sends the sync notices to Rollup's log", async () => {
@@ -96,7 +96,7 @@ describe("loadRollupConfig", () => {
     await mkdir(path.join(root, "config"));
     await writeFile(path.join(root, "config", "locales.js"), `export const locales = ["en", "fr"];\n`);
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `import { locales } from "./config/locales.js";\nexport default { locales, sourceLocale: "en" };\n`,
     );
 

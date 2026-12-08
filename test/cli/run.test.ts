@@ -49,7 +49,7 @@ beforeEach(async () => {
   outDir = path.join(root, ".i18n-works");
   await mkdir(path.join(outDir, "locales"), { recursive: true });
   await writeFile(
-    path.join(root, "vite-i18n.config.js"),
+    path.join(root, "i18n-works.config.js"),
     `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
   );
   vi.spyOn(console, "log").mockReturnValue(undefined);
@@ -110,7 +110,7 @@ describe("prune", () => {
 describe("prune diagnostics", () => {
   it("logs every removal in debug mode", async () => {
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `export default { locales: ["de"], sourceLocale: "en" };\n`,
     );
     await writeFile(
@@ -128,11 +128,11 @@ describe("prune diagnostics", () => {
       .filter((line) => line.startsWith("[i18n-works debug]"));
     expect(lines).toStrictEqual([
       expect.stringMatching(/removed gone "text gone" \(last seen 2020/u),
-      expect.stringMatching(/removed .*ro\.json; its locale is not in vite-i18n\.config\.js$/u),
+      expect.stringMatching(/removed .*ro\.json; its locale is not in i18n-works\.config\.js$/u),
       expect.stringMatching(/removed gone from .*de\.json$/u),
     ]);
     expect(printed(vi.mocked(console.log))).toContain(
-      "i18n-works: removed 1 locale files for locales not in vite-i18n.config.js.",
+      "i18n-works: removed 1 locale files for locales not in i18n-works.config.js.",
     );
   });
 
@@ -144,11 +144,13 @@ describe("prune diagnostics", () => {
   });
 
   it("reports a missing configuration and exits 1", async () => {
-    await rm(path.join(root, "vite-i18n.config.js"));
+    await rm(path.join(root, "i18n-works.config.js"));
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
 
     await expect(runCli(["prune", "--root", root])).resolves.toBe(1);
-    expect(vi.mocked(console.error)).toHaveBeenCalledWith(expect.stringContaining("vite-i18n.config.js was not found"));
+    expect(vi.mocked(console.error)).toHaveBeenCalledWith(
+      expect.stringContaining("i18n-works.config.js was not found"),
+    );
   });
 });
 

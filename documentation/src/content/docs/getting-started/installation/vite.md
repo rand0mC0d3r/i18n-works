@@ -1,6 +1,6 @@
 ---
 title: Install with Vite
-description: Set up i18n-works in a Vite project with only i18nWorks() in vite.config.ts. Read keys with loadEnv in vite-i18n.config.js, then import t from virtual:i18n-works.
+description: Set up i18n-works in a Vite project with only i18nWorks() in vite.config.ts. Read keys with loadEnv in i18n-works.config.js, then import t from virtual:i18n-works.
 ---
 
 Complete [step 2](../#2-add-your-api-key) first. This page covers the Vite bundler setup without a framework plugin. A [framework guide](../react/) adds its own Vite plugin on top of the same setup, so you only need this page for plain Vite projects.
@@ -17,7 +17,7 @@ npm install -D i18n-works vite
 
 Vite loads `.env.local` for you through `loadEnv`, so the options file can read keys from it. The function form receives `mode`, so `vite build --mode staging` reads `.env.staging` as well:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 import { loadEnv } from "vite";
 

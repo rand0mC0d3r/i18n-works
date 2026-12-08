@@ -57,7 +57,7 @@ The plugin extracts the strings passed to the exposed functions (like `t()`, `tt
 **Remember**:
 
 - Life is short, write anywhere, from root context to nested components.
-- Add the plugin for your bundler (Vite shown in `vite.config.ts`), put the options in `vite-i18n.config.js`, add an AI key, configure the target languages and let it happen.
+- Add the plugin for your bundler (Vite shown in `vite.config.ts`), put the options in `i18n-works.config.js`, add an AI key, configure the target languages and let it happen.
 - Wrap your user-facing strings simply with `t()` and don't worry about the rest.
 
 **Imports** - _Use as needed_:

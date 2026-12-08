@@ -6,7 +6,7 @@ description: Ship every locale in one bundle and let users switch language in th
 Use runtime delivery with a switcher component. Configure the plugin so every locale ships in one bundle:
 
 ```js
-// vite-i18n.config.js
+// i18n-works.config.js
 export default { locales: ["en", "de", "fr"], delivery: "runtime" }; // no provider: source text is shown until translations exist
 ```
 

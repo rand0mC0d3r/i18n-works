@@ -106,7 +106,7 @@ TanStack Start, React Router 7, Web Components and plain TypeScript were checked
 
 - React Router 7 keeps code in `app/`, but the default `include` only scans `src/**`. Without `include: ["app/**/*.{ts,tsx,js,jsx}"]` the registry is empty, and nothing is translated.
 - Examples that hard-code `delivery: "build"` cannot run a runtime build. Use `process.env.I18N_DELIVERY ?? "build"`, as the Solid example does.
-- The root [.gitignore](../.gitignore) ignores every `vite-i18n.config.js` (line 154), so no example config is tracked. The `.i18n-works/` catalogues are tracked, but a fresh clone of an example has no config. Fix the ignore rule before the examples can be built from a clone.
+- The root [.gitignore](../.gitignore) ignores every `i18n-works.config.js` (line 154), so no example config is tracked. The `.i18n-works/` catalogues are tracked, but a fresh clone of an example has no config. Fix the ignore rule before the examples can be built from a clone.
 
 ## 2026-12-05: Costs view in browse
 
@@ -401,7 +401,7 @@ knip reports a test import of a workspace package as unlisted unless the root `p
 **What to remember**
 
 - Put bundler-specific behaviour in the wrapper package or in `viteOverrides`. Keep the shared hooks free of Vite or esbuild types.
-- esbuild loads `vite-i18n.config.js` once per plugin instance, on the first `buildStart`. Watch rebuilds reuse the cached result, and esbuild has no HMR.
+- esbuild loads `i18n-works.config.js` once per plugin instance, on the first `buildStart`. Watch rebuilds reuse the cached result, and esbuild has no HMR.
 - Add new workspace packages to `MANIFESTS` in [release.ts](../.github/scripts/release.ts), and to the dry-run pack and publish lists in [release.yml](../.github/workflows/release.yml).
 
 ## 2026-12-09: Adding the Rollup plugin
@@ -439,7 +439,7 @@ Rollup's iife output fails on the example's top-level await and code splitting, 
 
 The examples use `delivery: "runtime"`. With the default `build` delivery, each `build:de` script overwrote the default bundle, so the page never showed both locales.
 
-`loadNativeConfig` loads `vite-i18n.config.js` with Node's `import()` and does not bundle it. Webpack and rspack therefore cannot load TypeScript or extensionless config imports. The package READMEs state this.
+`loadNativeConfig` loads `i18n-works.config.js` with Node's `import()` and does not bundle it. Webpack and rspack therefore cannot load TypeScript or extensionless config imports. The package READMEs state this.
 
 Tests that check a plugin's shape should use `toHaveProperty("apply")`. `toMatchObject({ apply: expect.any(Function) })` trips `no-unsafe-assignment`. `beforeResolve` data is typed `void | false | { request? }`, so guard it with `typeof data === "object"`.
 

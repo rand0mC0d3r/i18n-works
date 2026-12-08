@@ -6,7 +6,7 @@ description: Use ready-made locale lists such as EUROPE, ASIA and AMERICAS in th
 Groups from the `locales` export replace long lists of codes. Spread them into `locales`, and add any extra codes next to them:
 
 ```js
-// vite-i18n.config.js
+// i18n-works.config.js
 import { locales } from "i18n-works";
 
 export default {

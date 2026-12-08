@@ -39,7 +39,7 @@ const LOCKFILES = [
   ["package-lock.json", "npm"],
 ];
 // Checked in order, so Astro wins when it sits next to another framework. `plugins` are the Vite plugins that go
-// after i18n-works, in order. `include` is an extra vite-i18n.config.js option, and `note` is printed after the
+// after i18n-works, in order. `include` is an extra i18n-works.config.js option, and `note` is printed after the
 // snippet. Astro configures Vite through astro.config instead, so it has no plugins. TanStack Start and React Router 7
 // both list React, so they come before the plain React entry. Preact is listed before React for the same reason: a
 // Preact project can also list react (for example through preact/compat aliases).
@@ -119,7 +119,7 @@ function nextSteps(framework) {
   const note = framework?.note === undefined ? "" : `\n\n       Note: ${framework.note}`;
   return `
 Next steps (for you or your AI agent):
-  1. Create vite-i18n.config.js next to vite.config with the plugin options as the default export. Keys are read from .env.local:
+  1. Create i18n-works.config.js next to vite.config with the plugin options as the default export. Keys are read from .env.local:
 
        import { loadEnv } from "vite";
        import { hosted, HostedService } from "${PACKAGE_NAME}";

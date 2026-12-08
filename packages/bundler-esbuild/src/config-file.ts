@@ -21,5 +21,5 @@ async function bundleAndImport(file: string, root: string): Promise<unknown> {
   return importBundledModule(file, output.text);
 }
 
-/** Loads `vite-i18n.config.js` for esbuild, the same file a Vite project uses. */
+/** Loads `i18n-works.config.js` for esbuild, the same file a Vite project uses. */
 export const loadEsbuildConfig: OptionsLoader = (root) => loadOptionsFile(root, (file) => bundleAndImport(file, root));

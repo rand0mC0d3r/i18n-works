@@ -1,7 +1,7 @@
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import type { Plugin } from "vite";
 
-// Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
+// Stands in for i18n-works.config.js. Validation runs in the config hook, so `configure` runs that hook.
 const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 const configure = (options: unknown): void => {
   const plugin = i18nWorks(options) as unknown as {

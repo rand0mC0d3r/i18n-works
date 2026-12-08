@@ -11,8 +11,8 @@ When asked to add translations to a project that uses this plugin, follow these 
 1. Install the dev dependency with the project's package manager:
    - `npm install -D i18n-works`, `pnpm add -D ...`, `yarn add -D ...`, or `bun add -D ...`.
    - Or run `node install-i18n-works.mjs` (copy `scripts/install-i18n-works.mjs` into the project root first). It installs, git-ignores `.env.local`, and creates a template `.env.local`.
-2. Keep API keys out of git. Put them in `.env.local` and make sure `.gitignore` lists it (the install script adds it). Never write a key into `vite-i18n.config.js`, `vite.config.ts`, or any tracked file. Read keys from the environment with `loadEnv`.
-3. Create `vite-i18n.config.js` in the project root with the plugin options as its default export (see Minimal configuration). Add `i18nWorks()` with no arguments to the `plugins` array in `vite.config.ts`. Do not pass options to `i18nWorks()`: it throws if it receives any.
+2. Keep API keys out of git. Put them in `.env.local` and make sure `.gitignore` lists it (the install script adds it). Never write a key into `i18n-works.config.js`, `vite.config.ts`, or any tracked file. Read keys from the environment with `loadEnv`.
+3. Create `i18n-works.config.js` in the project root with the plugin options as its default export (see Minimal configuration). Add `i18nWorks()` with no arguments to the `plugins` array in `vite.config.ts`. Do not pass options to `i18nWorks()`: it throws if it receives any.
 4. Wrap each user-facing string literal in `t("...")`, imported from `virtual:i18n-works`: `t("Save")`. Only these calls are extracted. JSX text and attributes are not translated unless they are wrapped in `t()`.
 5. Run `npx vite build` (or `bun run build`). This creates `.i18n-works/` with `registry.json` and `locales/<locale>.json`. . Commit `.i18n-works/` so later builds reuse existing translations and do not re-request them.
 6. Check progress with `npx vite-i18n browse --list` (add `--json` for a stats report in CI).
@@ -21,10 +21,10 @@ Do not hand-edit `.i18n-works/registry.json`. Do not write runtime `t()` calls y
 
 ## Minimal configuration
 
-All options go in `vite-i18n.config.js`. The default export is an object, or a function that receives `{ mode }` and returns one.
+All options go in `i18n-works.config.js`. The default export is an object, or a function that receives `{ mode }` and returns one.
 
 ```js
-// vite-i18n.config.js
+// i18n-works.config.js
 import { loadEnv } from "vite";
 import { hosted, HostedService } from "i18n-works";
 
@@ -45,11 +45,11 @@ import { defineConfig } from "vite";
 import i18nWorks from "i18n-works";
 
 export default defineConfig({
-  plugins: [i18nWorks(), react()], // no arguments: options come from vite-i18n.config.js
+  plugins: [i18nWorks(), react()], // no arguments: options come from i18n-works.config.js
 });
 ```
 
-`locales` is required. The source locale is never translated, so including it is harmless. A missing or invalid `vite-i18n.config.js` fails the build with a message that says what to add or fix. Unknown option names are rejected.
+`locales` is required. The source locale is never translated, so including it is harmless. A missing or invalid `i18n-works.config.js` fails the build with a message that says what to add or fix. Unknown option names are rejected.
 
 ## Delivery modes
 
@@ -121,7 +121,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 - Not translated: JSX text and attributes, `href`, template literals, unmarked JS strings, Markdown, server-rendered content, rich-text components. Everything not wrapped in `t()` stays in the source language.
 - Runtime delivery: keep `t()` calls inside a component or function, not at module level, so the active locale is known at render time.
 
-## Plugin options (`vite-i18n.config.js`)
+## Plugin options (`i18n-works.config.js`)
 
 | Option                   | Default                                 | Meaning                                                                                                |
 | ------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------ |

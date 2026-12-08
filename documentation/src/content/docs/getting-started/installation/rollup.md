@@ -3,7 +3,7 @@ title: Install with Rollup
 description: Set up i18n-works in a project that builds with Rollup. Add the @i18n-works/bundler-rollup plugin and node-resolve to your build, then import t from virtual:i18n-works.
 ---
 
-Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `vite-i18n.config.js`, and you only need the Rollup-specific steps on this page.
+Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the Rollup-specific steps on this page.
 
 ## Install the Rollup plugin
 
@@ -15,9 +15,9 @@ npm install -D @i18n-works/bundler-rollup rollup i18n-works @rollup/plugin-node-
 
 ## Create the options file
 
-Create `vite-i18n.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with Rollup before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with Rollup before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -29,7 +29,7 @@ export default {
 
 ## Add the plugin to the build
 
-Add `i18nWorks()` to the `plugins` list, before other transforms such as TypeScript. It takes no arguments, and the options come from `vite-i18n.config.js`:
+Add `i18nWorks()` to the `plugins` list, before other transforms such as TypeScript. It takes no arguments, and the options come from `i18n-works.config.js`:
 
 ```js title="rollup.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rollup";
@@ -42,7 +42,7 @@ export default {
 };
 ```
 
-Rollup has no working-directory option, so run the build from the project root. The plugin reads `vite-i18n.config.js` and the `src/` folder from the current directory, as the Rollup CLI does.
+Rollup has no working-directory option, so run the build from the project root. The plugin reads `i18n-works.config.js` and the `src/` folder from the current directory, as the Rollup CLI does.
 
 ## Use t() in your code
 
@@ -70,11 +70,11 @@ Add the build to `package.json`, and read `.env.local` for the keys:
 }
 ```
 
-Run the scripts from the project root, because the plugin reads `vite-i18n.config.js` and `src/` from the current directory.
+Run the scripts from the project root, because the plugin reads `i18n-works.config.js` and `src/` from the current directory.
 
 ## Runtime delivery
 
-To ship every locale and switch in the browser, set `delivery: "runtime"` in `vite-i18n.config.js`. Then import `setLocale` from the same virtual module:
+To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Then import `setLocale` from the same virtual module:
 
 ```js title="src/main.js"
 import { setLocale, t } from "virtual:i18n-works";
@@ -95,7 +95,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rol
 
 ## Watch mode
 
-`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `vite-i18n.config.js`:
+`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
 
 ```sh
 node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs --watch

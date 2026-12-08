@@ -9,7 +9,7 @@ describe("loadOptionsFile", () => {
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-options-"));
-    await writeFile(path.join(root, "vite-i18n.config.js"), "export default {};\n");
+    await writeFile(path.join(root, "i18n-works.config.js"), "export default {};\n");
   });
 
   afterEach(async () => {
@@ -22,6 +22,6 @@ describe("loadOptionsFile", () => {
       loadOptionsFile(root, () => {
         throw reason;
       }),
-    ).rejects.toThrow(/could not load vite-i18n\.config\.js: loader exploded/u);
+    ).rejects.toThrow(/could not load i18n-works\.config\.js: loader exploded/u);
   });
 });

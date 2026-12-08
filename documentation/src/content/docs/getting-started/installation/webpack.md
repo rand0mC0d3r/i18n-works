@@ -3,7 +3,7 @@ title: Install with webpack
 description: Set up i18n-works in a project that builds with webpack. Add the @i18n-works/bundler-webpack plugin to your webpack config, then import t from virtual:i18n-works.
 ---
 
-Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `vite-i18n.config.js`, and you only need the webpack-specific steps on this page.
+Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the webpack-specific steps on this page.
 
 ## Install the webpack plugin
 
@@ -15,9 +15,9 @@ npm install -D @i18n-works/bundler-webpack webpack webpack-cli i18n-works
 
 ## Create the options file
 
-Create `vite-i18n.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). webpack has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). webpack has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -29,7 +29,7 @@ export default {
 
 ## Add the plugin to the build
 
-Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `vite-i18n.config.js`:
+Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `i18n-works.config.js`:
 
 ```js title="webpack.config.mjs"
 import { fileURLToPath } from "node:url";
@@ -48,7 +48,7 @@ export default {
 };
 ```
 
-The plugin takes the webpack `context` as the project root and reads `vite-i18n.config.js` from there. Without a `context`, it uses the current working directory, so set `context` when you run webpack from another folder.
+The plugin takes the webpack `context` as the project root and reads `i18n-works.config.js` from there. Without a `context`, it uses the current working directory, so set `context` when you run webpack from another folder.
 
 ## Use t() in your code
 
@@ -78,7 +78,7 @@ Add the build to `package.json`, and read `.env.local` for the keys:
 
 ## Runtime delivery
 
-To ship every locale and switch in the browser, set `delivery: "runtime"` in `vite-i18n.config.js`. Then import `setLocale` from the same virtual module:
+To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Then import `setLocale` from the same virtual module:
 
 ```js title="src/main.js"
 import { setLocale, t } from "virtual:i18n-works";
@@ -99,7 +99,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/webpack-cli/bin/cli
 
 ## Watch mode
 
-`webpack --watch` rebuilds on file changes, and each rebuild syncs the source files again. Options are loaded once, so restart the watcher after you change `vite-i18n.config.js`:
+`webpack --watch` rebuilds on file changes, and each rebuild syncs the source files again. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
 
 ```sh
 node --env-file=.env.local node_modules/webpack-cli/bin/cli.js --config webpack.config.mjs --watch

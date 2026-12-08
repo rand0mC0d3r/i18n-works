@@ -25,5 +25,5 @@ async function bundleAndImport(file: string): Promise<unknown> {
   }
 }
 
-/** Loads `vite-i18n.config.js` for Rollup, the same file a Vite project uses. */
+/** Loads `i18n-works.config.js` for Rollup, the same file a Vite project uses. */
 export const loadRollupConfig: OptionsLoader = (root) => loadOptionsFile(root, bundleAndImport);

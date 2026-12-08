@@ -31,7 +31,7 @@ beforeEach(async () => {
   outDir = path.join(root, ".i18n-works");
   await mkdir(path.join(outDir, "locales"), { recursive: true });
   await writeFile(
-    path.join(root, "vite-i18n.config.js"),
+    path.join(root, "i18n-works.config.js"),
     `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
   );
 });
@@ -161,7 +161,7 @@ describe("prune retention and directories", () => {
 describe("prune locale files", () => {
   it("deletes locale files for locales that are no longer configured and keeps the source locale", async () => {
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `export default { locales: ["de"], sourceLocale: "en" };\n`,
     );
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
@@ -181,7 +181,10 @@ describe("prune locale files", () => {
     const app = path.join(root, "app");
     const appOut = path.join(app, ".i18n-works");
     await mkdir(path.join(appOut, "locales"), { recursive: true });
-    await writeFile(path.join(app, "vite-i18n.config.js"), `export default { locales: ["de"], sourceLocale: "en" };\n`);
+    await writeFile(
+      path.join(app, "i18n-works.config.js"),
+      `export default { locales: ["de"], sourceLocale: "en" };\n`,
+    );
     await writeFile(path.join(appOut, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     await writeFile(path.join(appOut, "locales", "de.json"), JSON.stringify({ messages: {}, sources: {} }));
     await writeFile(path.join(appOut, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
@@ -194,12 +197,12 @@ describe("prune locale files", () => {
 });
 
 describe("prune configuration errors", () => {
-  it("changes nothing and throws when vite-i18n.config.js is missing", async () => {
-    await rm(path.join(root, "vite-i18n.config.js"));
+  it("changes nothing and throws when i18n-works.config.js is missing", async () => {
+    await rm(path.join(root, "i18n-works.config.js"));
     await writeFile(path.join(outDir, "registry.json"), JSON.stringify({ entries: {}, version: 1 }));
     await writeFile(path.join(outDir, "locales", "ro.json"), JSON.stringify({ messages: {}, sources: {} }));
 
-    await expect(prune({ root })).rejects.toThrow("vite-i18n.config.js was not found");
+    await expect(prune({ root })).rejects.toThrow("i18n-works.config.js was not found");
     expect(existsSync(path.join(outDir, "locales", "ro.json"))).toBeTruthy();
   });
 

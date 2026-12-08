@@ -8,7 +8,7 @@ import type { Plugin } from "vite";
 
 import { SOURCE } from "./index.helpers.js";
 
-// Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
+// Stands in for i18n-works.config.js. Validation runs in the config hook, so `configure` runs that hook.
 const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 
 // Shape of the generated locale file under .i18n-works/locales.
@@ -172,7 +172,7 @@ describe("plugin hooks", () => {
   it("names the config file in the error when the options value is not an object", () => {
     const hooks = i18nWorks("nope") as unknown as { config: (c: { root: string }, env: unknown) => void };
     expect(() => hooks.config({ root: process.cwd() }, { command: "build", mode: "test" })).toThrow(
-      /invalid options in vite-i18n\.config\.js/u,
+      /invalid options in i18n-works\.config\.js/u,
     );
   });
 });

@@ -13,7 +13,7 @@ export const SOURCE = `${IMPORT}export function App() { return <button title={t(
 export const TWO_SAVES = `${IMPORT}export function App() { return <div><button>{t("Save")}</button><button>{t("Save")}</button></div>; }\n`;
 export const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t("Save")}</button></div>; }\n`;
 
-// Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
+// Stands in for i18n-works.config.js: the options are handed straight to the plugin's config hook.
 export const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 
 export interface Ctx {

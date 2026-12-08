@@ -63,12 +63,12 @@ Put the key in `.env.local` and keep that file out of git:
 
 ## 3. Create the options file
 
-All plugin options go in a `vite-i18n.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack or rspack. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
+All plugin options go in an `i18n-works.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack or rspack. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
 
 The example below reads keys from the environment. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach the process:
 
 ```js
-// vite-i18n.config.js
+// i18n-works.config.js
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -86,7 +86,7 @@ export default {
 
 With Vite, the config file can use `loadEnv` instead, which reads `.env.local` for you. The [Install with Vite](../installation/vite/) page shows that form.
 
-If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
+If `i18n-works.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 
 See [Plugin options](../../configuration/plugin-options/) for every option, and [Configuration examples](../../configuration/examples/) for complete setups.
 

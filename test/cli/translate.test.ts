@@ -12,7 +12,7 @@ const PROVIDER = `provider: { translate: async ({ messages }) => Object.fromEntr
 let root: string;
 
 function writeConfig(source: string): Promise<void> {
-  return writeFile(path.join(root, "vite-i18n.config.js"), source);
+  return writeFile(path.join(root, "i18n-works.config.js"), source);
 }
 
 beforeEach(async () => {

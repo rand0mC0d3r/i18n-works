@@ -153,7 +153,7 @@ describe("browse prune callback", () => {
 
   it("passes the start-up evaluation and a prune callback that reloads the data", async () => {
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
     await rm(path.join(localesDir, "de.sources.json"), { force: true });
@@ -201,7 +201,7 @@ describe("browse costs and prune notice", () => {
     const registryFile = path.join(root, ".i18n-works", "registry.json");
     await writeFile(registryFile, JSON.stringify({ costs, entries: {}, version: 1 }));
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
 
@@ -233,7 +233,7 @@ describe("browse translation", () => {
 
   it("translates on demand and reports the changed locales and warnings in the status", async () => {
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `const partial = Object.assign(new Error("rate limited"), { name: "PartialTranslationError", partial: {}, failed: 1 });\n` +
         `export default { locales: ["en", "de"], sourceLocale: "en", provider: { translate: async () => { throw partial; } } };\n`,
     );
@@ -251,7 +251,7 @@ describe("browse translation", () => {
 
   it("reports an up-to-date run, then a run whose configuration is invalid, in the status", async () => {
     await writeFile(
-      path.join(root, "vite-i18n.config.js"),
+      path.join(root, "i18n-works.config.js"),
       `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
     );
     await browse({ input: stream(true), output: stream(true), root });
@@ -260,7 +260,7 @@ describe("browse translation", () => {
     await translate?.();
     expect((await translate?.())?.status).toBe("Translations are up to date.");
 
-    await writeFile(path.join(root, "vite-i18n.config.js"), `export default { locales: "de" };\n`);
+    await writeFile(path.join(root, "i18n-works.config.js"), `export default { locales: "de" };\n`);
     expect((await translate?.())?.status).toMatch(/^Translation failed: /u);
   });
 });

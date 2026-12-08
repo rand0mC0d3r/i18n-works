@@ -2,7 +2,7 @@
 
 The Rollup plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to Rollup builds.
 
-Use this package when your project builds with Rollup instead of Vite. It reads the same `vite-i18n.config.js` as the Vite plugin, so the options do not change.
+Use this package when your project builds with Rollup instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin, so the options do not change.
 
 ```sh
 npm install -D @i18n-works/bundler-rollup rollup i18n-works @rollup/plugin-node-resolve
@@ -33,17 +33,17 @@ console.log(t("Save"));
 
 ## Options
 
-The plugin takes no arguments. Put every option in `vite-i18n.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
+The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
 
 The config file is bundled with Rollup before it is loaded, so it can import sibling modules. It is loaded once for each plugin instance, when the first build starts.
 
 ## Working directory
 
-Rollup has no working-directory option. The plugin reads `vite-i18n.config.js` and scans the `src/` folder from the current working directory, so run the build from the project root.
+Rollup has no working-directory option. The plugin reads `i18n-works.config.js` and scans the `src/` folder from the current working directory, so run the build from the project root.
 
 ## Watch mode
 
-`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Watch rebuilds reuse the loaded options, so restart the watcher after changing `vite-i18n.config.js`.
+`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Watch rebuilds reuse the loaded options, so restart the watcher after changing `i18n-works.config.js`.
 
 ## Dependencies
 

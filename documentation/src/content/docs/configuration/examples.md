@@ -3,13 +3,13 @@ title: Configuration examples
 description: Copy-pasteable options files for common setups, from a single hosted provider to multiple providers with fallback, runtime delivery, CI per-locale builds, and strict production settings.
 ---
 
-Each example is a complete `vite-i18n.config.js` (or `.ts`) file. Put it in the project root and adjust it to your project. The options are described in [Plugin options](../plugin-options/). Every example works with any bundler in the [installation guides](../../getting-started/installation/). The examples that use `loadEnv` need Vite. The others read `process.env`, so run them with `node --env-file=.env.local` when you use a bundler other than Vite.
+Each example is a complete `i18n-works.config.js` (or `.ts`) file. Put it in the project root and adjust it to your project. The options are described in [Plugin options](../plugin-options/). Every example works with any bundler in the [installation guides](../../getting-started/installation/). The examples that use `loadEnv` need Vite. The others read `process.env`, so run them with `node --env-file=.env.local` when you use a bundler other than Vite.
 
 ## Single hosted provider
 
 The smallest useful file. It translates into three locales with Claude, and the source text is used as the fallback when a translation is missing.
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -25,7 +25,7 @@ export default {
 
 Each named entry is optional. Set `PRIMARY_PROVIDER` to choose which one is tried first. Without a `primary`, providers are tried in declaration order. See [Multiple providers and fallback](../../providers/multiple-providers/) for how fallback works.
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, hostedFromEnv, HostedService, local, LocalService } from "i18n-works";
 
 export default {
@@ -45,7 +45,7 @@ A local model is a useful last resort: when hosted providers are rate-limited, t
 
 To use your own provider class, pass an instance directly. Pass `undefined` to skip it. Leave out `primary` here, because a `primary` that is not configured fails the build:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { AnthropicProvider, GeminiProvider } from "i18n-works";
 
 export default {
@@ -65,7 +65,7 @@ export default {
 
 Use this when translations are already in the repository and the app should not call a provider. `delivery: "runtime"` ships every locale catalogue in the bundle, and `setLocale()` switches between them in the browser. See [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 export default {
   locales: ["en", "de", "fr", "ja"],
   sourceLocale: "en",
@@ -77,7 +77,7 @@ export default {
 
 With `delivery: "build"`, which is the default, each build compiles a single locale. Set `I18N_WORKS_LOCALE` in each job. The option `locale` wins when both are set, so only set it when the config should always build one locale. See [CI builds](../../guides/ci-builds/) for a full workflow.
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -96,7 +96,7 @@ I18N_WORKS_LOCALE=de npx vite build --outDir dist/de
 
 `include` and `exclude` are glob patterns, relative to the project root. The default `include` covers `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. Change it when your strings live somewhere else, such as a React Router app that uses `app/`:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 export default {
   locales: ["en", "de"],
   include: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}"],
@@ -111,7 +111,7 @@ export default {
 
 For a release build where a silent fallback to the source text is a bug. These settings make the build fail when a translation is missing, when two identical strings become ambiguous, or when a provider is not configured:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -132,7 +132,7 @@ export default {
 
 Turn on `debug` while you are tuning prompts, and `costs` to record each AI request in `registry.json`. Both are off by default. Use them in development, not in every CI run, because they add output and write to the registry.
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -149,7 +149,7 @@ See [Debugging](../../debugging/) for what the logs show.
 
 The `locales` export has ready-made lists by region or organization. Spread a group into the array and add the extra locales you need:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { locales } from "i18n-works";
 
 export default {

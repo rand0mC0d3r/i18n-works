@@ -20,7 +20,7 @@ By default the example keeps the source text, since no provider is configured. T
 OLLAMA_MODEL=llama3.2 OLLAMA_BASE_URL=http://127.0.0.1:11434/v1 npm run build
 ```
 
-`vite-i18n.config.js` uses `delivery: "runtime"`, so one build serves every locale. With the default `delivery: "build"`, each bundle would contain only one locale.
+`i18n-works.config.js` uses `delivery: "runtime"`, so one build serves every locale. With the default `delivery: "build"`, each bundle would contain only one locale.
 
 ## Notes
 

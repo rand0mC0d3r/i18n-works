@@ -8,8 +8,8 @@ export { loadViteConfig } from "./config-file.js";
 
 /**
  * Vite plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes no
- * arguments: the options live in `vite-i18n.config.js` in the Vite root. The options are validated when Vite starts, so
- * a bad configuration fails before the build.
+ * arguments: the options live in `i18n-works.config.js` in the Vite root. The options are validated when Vite starts,
+ * so a bad configuration fails before the build.
  *
  * @example
  *   // vite.config.ts

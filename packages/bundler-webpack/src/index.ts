@@ -4,7 +4,7 @@ import type { WebpackPluginInstance } from "webpack";
 
 /**
  * Webpack plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes
- * no arguments: the options live in `vite-i18n.config.js` in the project root. They are read on the first build, and a
+ * no arguments: the options live in `i18n-works.config.js` in the project root. They are read on the first build, and a
  * bad configuration fails that build.
  *
  * @example

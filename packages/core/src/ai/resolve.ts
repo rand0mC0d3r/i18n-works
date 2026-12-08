@@ -37,7 +37,7 @@ export function resolveProvider(
     const index = named.findIndex((entry) => entry.name === primary);
     if (index < 0)
       throw pluginError(
-        `primary provider "${primary}" is not configured. Add it under provider in vite-i18n.config.js, or change primary to one of: ${named.map((entry) => entry.name).join(", ") || "none"}.`,
+        `primary provider "${primary}" is not configured. Add it under provider in i18n-works.config.js, or change primary to one of: ${named.map((entry) => entry.name).join(", ") || "none"}.`,
       );
     named.unshift(...named.splice(index, 1));
   }

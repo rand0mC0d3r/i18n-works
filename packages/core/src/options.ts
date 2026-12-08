@@ -6,7 +6,7 @@ import type { ProviderConfig } from "./types.js";
 import { safeParse } from "./validator.js";
 
 /** File in the Vite root that holds every plugin option. `vite.config` only calls `i18nWorks()`. */
-export const CONFIG_FILE_NAME = "vite-i18n.config.js";
+export const CONFIG_FILE_NAME = "i18n-works.config.js";
 
 export interface I18nWorksOptions {
   /**

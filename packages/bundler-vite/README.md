@@ -17,7 +17,7 @@ export default defineConfig({
 });
 ```
 
-The plugin takes no arguments. Put every option in `vite-i18n.config.js` at the project root, as a default export. Passing an object to `i18nWorks()` throws an error that says to move it to the config file.
+The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. Passing an object to `i18nWorks()` throws an error that says to move it to the config file.
 
 ## Peer dependencies
 

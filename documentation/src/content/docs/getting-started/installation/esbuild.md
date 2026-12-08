@@ -3,7 +3,7 @@ title: Install with esbuild
 description: Set up i18n-works in a project that builds with esbuild. Add the @i18n-works/bundler-esbuild plugin to your build, then import t from virtual:i18n-works.
 ---
 
-Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `vite-i18n.config.js`, and you only need the esbuild-specific steps on this page.
+Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the esbuild-specific steps on this page.
 
 ## Install the esbuild plugin
 
@@ -15,9 +15,9 @@ npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
 
 ## Create the options file
 
-Create `vite-i18n.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with esbuild before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with esbuild before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
 
 export default {
@@ -29,7 +29,7 @@ export default {
 
 ## Add the plugin to the build
 
-Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `vite-i18n.config.js`:
+Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `i18n-works.config.js`:
 
 ```js title="build.mjs"
 import i18nWorks from "@i18n-works/bundler-esbuild";
@@ -75,7 +75,7 @@ Then run `npm run build`. The output is in `dist/`.
 
 ## Runtime delivery
 
-To ship every locale and switch in the browser, set `delivery: "runtime"` in `vite-i18n.config.js`. Then import `setLocale` from the same virtual module:
+To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Then import `setLocale` from the same virtual module:
 
 ```js title="src/main.js"
 import { setLocale, t } from "virtual:i18n-works";
@@ -98,7 +98,7 @@ Change the `outfile` in `build.mjs` to a locale-specific path, such as `dist/${p
 
 ## Watch mode
 
-`esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `vite-i18n.config.js`:
+`esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
 
 ```js title="watch.mjs"
 import i18nWorks from "@i18n-works/bundler-esbuild";

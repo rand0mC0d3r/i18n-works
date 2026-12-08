@@ -12,7 +12,7 @@ Keep the version the same as the other `@i18n-works/*` packages in the same proj
 
 ## Usage
 
-`createI18nWorksUnplugin` takes a loader that returns the plugin options. The loader receives the project root and the command, and returns the value of `vite-i18n.config.js`, or a promise of it. Use `loadOptionsFile` to read that file with your bundler's own loader.
+`createI18nWorksUnplugin` takes a loader that returns the plugin options. The loader receives the project root and the command, and returns the value of `i18n-works.config.js`, or a promise of it. Use `loadOptionsFile` to read that file with your bundler's own loader.
 
 ```ts
 import { pathToFileURL } from "node:url";
@@ -34,7 +34,7 @@ Vite-only behaviour, such as the dev server and HMR, is added on top of the shar
 | ------------------------------ | --------------------------------------------------------------------------------- |
 | `createI18nWorksUnplugin`      | Builds the unplugin instance from a loader and a list of source adapters.         |
 | `DEFAULT_ADAPTERS`             | The Svelte and Astro source adapters, registered by default.                      |
-| `loadOptionsFile`              | Reads `vite-i18n.config.js` through a bundler-specific import function.           |
+| `loadOptionsFile`              | Reads `i18n-works.config.js` through a bundler-specific import function.          |
 | `createRuntimeModule`          | Returns the code of the `virtual:i18n-works` module.                              |
 | `reporterFor`, `reportLocales` | Prints sync results through a `Reporter` with `error`, `info` and `warn` methods. |
 

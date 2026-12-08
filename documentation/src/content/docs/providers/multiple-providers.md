@@ -18,7 +18,7 @@ The `*FromEnv` helpers are `hosted` and `local` with the values passed as an obj
 
 ```js
 import { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "i18n-works";
-// vite-i18n.config.js
+// i18n-works.config.js
 import { loadEnv } from "vite";
 
 export default ({ mode }) => {

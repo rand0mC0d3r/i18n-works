@@ -2,7 +2,7 @@
 
 The esbuild plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to esbuild builds.
 
-Use this package when your project builds with esbuild instead of Vite. It reads the same `vite-i18n.config.js` as the Vite plugin. The file name is the same in both cases, so the options do not change.
+Use this package when your project builds with esbuild instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin. The file name is the same in both cases, so the options do not change.
 
 ```sh
 npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
@@ -32,9 +32,9 @@ console.log(t("Save"));
 
 ## Options
 
-The plugin takes no arguments. Put every option in `vite-i18n.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
+The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
 
-The config file is bundled with esbuild before it is loaded, so it can import sibling modules. It is loaded once for each plugin instance, when the first build starts. Watch rebuilds reuse the loaded options, so restart the watcher after changing `vite-i18n.config.js`.
+The config file is bundled with esbuild before it is loaded, so it can import sibling modules. It is loaded once for each plugin instance, when the first build starts. Watch rebuilds reuse the loaded options, so restart the watcher after changing `i18n-works.config.js`.
 
 ## Watch mode
 

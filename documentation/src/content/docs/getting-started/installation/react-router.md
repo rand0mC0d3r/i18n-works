@@ -30,9 +30,9 @@ export default defineConfig({
 
 ## Scan the app/ folder
 
-React Router keeps route code in `app/`, but the default `include` only scans `src/`. Set `include` in `vite-i18n.config.js`, or the registry stays empty:
+React Router keeps route code in `app/`, but the default `include` only scans `src/`. Set `include` in `i18n-works.config.js`, or the registry stays empty:
 
-```js title="vite-i18n.config.js"
+```js title="i18n-works.config.js"
 export default {
   locales: ["en", "de"],
   sourceLocale: "en",

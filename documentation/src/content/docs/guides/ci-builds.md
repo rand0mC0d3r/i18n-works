@@ -6,7 +6,7 @@ description: Build one bundle per locale in a CI matrix by setting the locale or
 Set `locale` or the `I18N_WORKS_LOCALE` variable. Only that locale is translated and compiled:
 
 ```js
-// vite-i18n.config.js
+// i18n-works.config.js
 import { OpenAICompatibleProvider } from "i18n-works";
 
 export default {

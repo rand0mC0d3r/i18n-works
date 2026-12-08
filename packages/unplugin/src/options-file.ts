@@ -35,7 +35,7 @@ export async function importBundledModule(file: string, code: string): Promise<u
 }
 
 /**
- * Reads `vite-i18n.config.js` from `root`, using `importFile` to evaluate it with the bundler's own loader. A missing
+ * Reads `i18n-works.config.js` from `root`, using `importFile` to evaluate it with the bundler's own loader. A missing
  * or unloadable file throws an error that says how to fix it.
  */
 export async function loadOptionsFile(root: string, importFile: (file: string) => Promise<unknown>): Promise<unknown> {
@@ -56,7 +56,7 @@ export async function loadOptionsFile(root: string, importFile: (file: string) =
 }
 
 /**
- * Loads `vite-i18n.config.js` with Node's own module loader, for bundlers that have no loader of their own, such as
+ * Loads `i18n-works.config.js` with Node's own module loader, for bundlers that have no loader of their own, such as
  * webpack and rspack. Node runs the file as it is, so it must be plain ES module code: TypeScript and extensionless
  * sibling imports are not bundled.
  */

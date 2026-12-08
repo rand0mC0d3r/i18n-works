@@ -17,7 +17,7 @@ async function createProject(): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-rspack-"));
   await mkdir(path.join(root, "src"));
   await writeFile(path.join(root, "src", "app.js"), ENTRY);
-  await writeFile(path.join(root, "vite-i18n.config.js"), CONFIG);
+  await writeFile(path.join(root, "i18n-works.config.js"), CONFIG);
   await writeFile(path.join(root, "runtime-stub.js"), RUNTIME_STUB);
   return root;
 }
@@ -90,13 +90,13 @@ describe("rspack plugin", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(/no longer takes options/u);
   });
 
-  it("builds an entry that uses the runtime, with options from vite-i18n.config.js", async () => {
+  it("builds an entry that uses the runtime, with options from i18n-works.config.js", async () => {
     await expect(runBuild(root, [i18nWorks()])).resolves.toContain("Save");
   });
 
-  it("fails the build when vite-i18n.config.js is missing", async () => {
-    await rm(path.join(root, "vite-i18n.config.js"));
-    await expect(runBuild(root, [i18nWorks()])).rejects.toThrow(/vite-i18n\.config\.js was not found/u);
+  it("fails the build when i18n-works.config.js is missing", async () => {
+    await rm(path.join(root, "i18n-works.config.js"));
+    await expect(runBuild(root, [i18nWorks()])).rejects.toThrow(/i18n-works\.config\.js was not found/u);
   });
 
   it("loads the options once across rebuilds, as watch mode does", async () => {

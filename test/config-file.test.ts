@@ -10,7 +10,7 @@ const env = { command: "build", mode: "test" } as const;
 
 describe("loadViteConfig", () => {
   let root: string;
-  const configFile = (): string => path.join(root, "vite-i18n.config.js");
+  const configFile = (): string => path.join(root, "i18n-works.config.js");
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-config-"));
@@ -20,23 +20,23 @@ describe("loadViteConfig", () => {
     await rm(root, { force: true, recursive: true });
   });
 
-  it("loads the default export of vite-i18n.config.js from the Vite root", async () => {
+  it("loads the default export of i18n-works.config.js from the Vite root", async () => {
     await writeFile(configFile(), `export default { locales: ["en", "de"], sourceLocale: "en" };\n`);
     await expect(loadViteConfig(root, env)).resolves.toStrictEqual({ locales: ["en", "de"], sourceLocale: "en" });
   });
 
   it("explains how to create the file when it is missing", async () => {
-    await expect(loadViteConfig(root, env)).rejects.toThrow(/vite-i18n\.config\.js was not found.*export default/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/i18n-works\.config\.js was not found.*export default/su);
   });
 
   it("says how to fix a file with a syntax error", async () => {
     await writeFile(configFile(), "export default {");
-    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*syntax errors/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load i18n-works\.config\.js.*syntax errors/su);
   });
 
   it("rejects a default export that is not an object", async () => {
     await writeFile(configFile(), `export default "en";\n`);
-    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*default export/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load i18n-works\.config\.js.*default export/su);
   });
 });
 
@@ -45,9 +45,9 @@ describe("i18nWorks()", () => {
     expect(i18nWorks()).toMatchObject({ name: "i18n-works" });
   });
 
-  it("throws when it is given options, which now belong in vite-i18n.config.js", () => {
+  it("throws when it is given options, which now belong in i18n-works.config.js", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(
-      /no longer takes options.*vite-i18n\.config\.js/su,
+      /no longer takes options.*i18n-works\.config\.js/su,
     );
   });
 });

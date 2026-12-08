@@ -34,7 +34,7 @@ i18n-works
 @i18n-works/bundler-rollup  ──> @i18n-works/core, @i18n-works/unplugin
 ```
 
-`i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`vite-i18n.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
+`i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
 
 All eight packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 

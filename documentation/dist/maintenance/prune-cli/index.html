@@ -70,7 +70,7 @@
 <tr>
 <td><code dir="auto">--root</code></td>
 <td>current directory</td>
-<td>Vite root. <code dir="auto">vite-i18n.config.js</code> is read from here, and <code dir="auto">--directory</code> is relative to it.</td>
+<td>Vite root. <code dir="auto">i18n-works.config.js</code> is read from here, and <code dir="auto">--directory</code> is relative to it.</td>
 </tr>
 <tr>
 <td><code dir="auto">--directory</code></td>
@@ -92,8 +92,8 @@
 <ul>
 <li>In <code dir="auto">examples/framework-react/</code>, <code dir="auto">npx vite-i18n prune --retention-minutes 0</code> runs the CLI on the example app’s <code dir="auto">.i18n-works/</code>, so every orphan is removed.</li>
 <li>The CLI also removes any key from the <code dir="auto">messages</code> and <code dir="auto">sources</code> maps of <code dir="auto">locales/*.json</code> that is no longer an active registry entry, so the catalogues match the registry.</li>
-<li>The CLI deletes every <code dir="auto">locales/*.json</code> file whose locale is not in the configuration: the <code dir="auto">sourceLocale</code> (default <code dir="auto">en</code>) and the <code dir="auto">locales</code> list in <code dir="auto">vite-i18n.config.js</code>. For example, removing <code dir="auto">"ro"</code> from <code dir="auto">locales</code> deletes <code dir="auto">locales/ro.json</code> on the next prune.</li>
-<li>The configuration must load. If <code dir="auto">vite-i18n.config.js</code> is missing or invalid, the CLI reports the error and changes nothing.</li>
+<li>The CLI deletes every <code dir="auto">locales/*.json</code> file whose locale is not in the configuration: the <code dir="auto">sourceLocale</code> (default <code dir="auto">en</code>) and the <code dir="auto">locales</code> list in <code dir="auto">i18n-works.config.js</code>. For example, removing <code dir="auto">"ro"</code> from <code dir="auto">locales</code> deletes <code dir="auto">locales/ro.json</code> on the next prune.</li>
+<li>The configuration must load. If <code dir="auto">i18n-works.config.js</code> is missing or invalid, the CLI reports the error and changes nothing.</li>
 <li>If no registry exists at that path, the CLI says so and changes nothing.</li>
 <li>Installed packages run <code dir="auto">npx vite-i18n prune</code> with the same options.</li>
 </ul>

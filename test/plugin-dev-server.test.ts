@@ -28,7 +28,7 @@ describe("i18nWorks plugin dev server config", () => {
   const fixture = usePluginFixture();
   const { srcFile, start } = fixture;
 
-  it("restarts the dev server when vite-i18n.config.js changes, and ignores other files", () => {
+  it("restarts the dev server when i18n-works.config.js changes, and ignores other files", () => {
     const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
     const restart = vi.fn<() => Promise<void>>(() => Promise.resolve());
     const dev = { ...server(), restart };
@@ -37,7 +37,7 @@ describe("i18nWorks plugin dev server config", () => {
     dev.handlers["change"](srcFile());
     expect(restart).not.toHaveBeenCalled();
 
-    dev.handlers["change"](path.join(fixture.root, "vite-i18n.config.js"));
+    dev.handlers["change"](path.join(fixture.root, "i18n-works.config.js"));
     expect(restart).toHaveBeenCalledTimes(1);
   });
 
@@ -47,10 +47,10 @@ describe("i18nWorks plugin dev server config", () => {
     const dev = { ...server(), restart };
     hooks.configureServer(dev);
 
-    dev.handlers["change"](path.join(fixture.root, "vite-i18n.config.js"));
+    dev.handlers["change"](path.join(fixture.root, "i18n-works.config.js"));
     await vi.waitFor(() =>
       expect(fixture.logger.error).toHaveBeenCalledWith(
-        expect.stringContaining("could not restart after vite-i18n.config.js"),
+        expect.stringContaining("could not restart after i18n-works.config.js"),
       ),
     );
     expect(fixture.logger.error).toHaveBeenCalledWith(expect.stringContaining("port in use"));

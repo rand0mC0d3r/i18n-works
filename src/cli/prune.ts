@@ -88,7 +88,7 @@ export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> 
 
 /**
  * Removes orphaned registry entries past the retention window, drops their keys from every locale file, and deletes
- * locale files for locales that are not in the plugin configuration (`vite-i18n.config.js` in `root`). The
+ * locale files for locales that are not in the plugin configuration (`i18n-works.config.js` in `root`). The
  * configuration must load, or nothing is changed. Does nothing if no registry exists yet.
  *
  * @throws If the configuration is missing or invalid, or the retention is not a number of minutes, 0 or more.
