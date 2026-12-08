@@ -48,6 +48,25 @@ function App() {
 render(() => <App />, document.getElementById("root")!);
 ```
 
+## Values and plurals
+
+Pass values as the second argument. `tt()` chooses the plural form from `count`:
+
+```tsx title="src/Inbox.tsx"
+import { t, tt } from "virtual:i18n-works";
+
+export function Inbox(props: { name: string; count: number }) {
+  return (
+    <>
+      <p>{t("Hello {name}", { name: props.name })}</p>
+      <p>{tt("{count} files", { count: props.count })}</p>
+    </>
+  );
+}
+```
+
+For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

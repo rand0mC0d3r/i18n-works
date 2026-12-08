@@ -7,6 +7,8 @@ Set `locale` or the `I18N_WORKS_LOCALE` variable. Only that locale is translated
 
 ```js
 // vite-i18n.config.js
+import { OpenAICompatibleProvider } from "i18n-works";
+
 export default {
   locales: ["en", "de", "fr"],
   locale: process.env.I18N_WORKS_LOCALE, // undefined = all locales

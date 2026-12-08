@@ -1,13 +1,15 @@
 ---
 title: Installation
-description: Install i18n-works with your package manager, add your API key, configure Vite, then follow the guide for your framework (React, Preact, Svelte, Solid, TanStack Start, React Router 8, Astro, Web Components or plain TypeScript).
+description: Install i18n-works with your package manager, add your API key, create the options file, then follow the guide for your framework or your bundler (Vite, esbuild, Rollup, webpack or rspack).
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 
+Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, or a bundler guide. Each framework runs on Vite, so its guide adds `i18nWorks()` to the Vite plugins. A bundler guide adds the plugin for that bundler.
+
 ## 1. Install the package
 
-In your Vite project, run the command for your package manager:
+In your project, run the command for your package manager:
 
 <Tabs>
   <TabItem label="npm">
@@ -42,9 +44,9 @@ bun add -D i18n-works
 
 You only install `i18n-works`. It brings in the `@i18n-works/*` packages. See [Packages](../../reference/packages/) for what each one holds.
 
-- Requires **Vite 4.4 or later** and **rolldown 1.0.0-rc.4 or later** as peer dependencies. Your package manager normally installs rolldown for you. Vite 8 is the most tested.
+- Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.0 or later** or **rspack 2.0 or later**. Vite and rolldown are peer dependencies for the Vite path, and your package manager normally installs rolldown for you. Vite 8 is the most tested.
 - Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
-- Your framework's Vite plugin, and any compiler it needs, are installed in the guide for your framework in step 4.
+- Your framework's Vite plugin, and any compiler it needs, are installed in the guide for your framework in step 4. Bundler guides install their own bundler plugin.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
@@ -59,45 +61,40 @@ Put the key in `.env.local` and keep that file out of git:
 | Gemini                              | `GEMINI_API_KEY`                                                |
 | Other services                      | See [Choosing a provider](../../providers/choosing-a-provider/) |
 
-## 3. Configure Vite
+## 3. Create the options file
 
-All plugin options go in a `vite-i18n.config.js` file next to `vite.config.ts`. `vite.config.ts` only calls `i18nWorks()`, with no arguments. The config file can export an object, or a function that receives `{ mode }` and returns one. `loadEnv` reads `.env.local` for the config file:
+All plugin options go in a `vite-i18n.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack or rspack. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
+
+The example below reads keys from the environment. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach the process:
 
 ```js
 // vite-i18n.config.js
-import { AnthropicProvider, OpenAICompatibleProvider } from "i18n-works";
-import { loadEnv } from "vite";
+import { hosted, HostedService } from "i18n-works";
 
-export default ({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
-
-  return {
-    locales: ["en", "de", "fr"],
-    sourceLocale: "en",
-    provider: {
-      primary: "anthropic",
-      anthropic: new AnthropicProvider({
-        apiKey: env.ANTHROPIC_API_KEY,
-        model: "claude-haiku-5-5",
-      }),
-      openai: new OpenAICompatibleProvider({
-        apiKey: env.OPENAI_API_KEY,
-        model: "gpt-4.1-mini",
-      }),
-    },
-  };
+export default {
+  locales: ["en", "de", "fr"],
+  sourceLocale: "en",
+  provider: {
+    primary: process.env.PRIMARY_PROVIDER || undefined,
+    anthropic: hosted(HostedService.Anthropic, process.env.ANTHROPIC_API_KEY, "claude-haiku-5-5"),
+    openai: hosted(HostedService.OpenAI, process.env.OPENAI_API_KEY, "gpt-4.1-mini"),
+  },
 };
 ```
 
-Step 4 links to the guide for your framework, which shows where `i18nWorks()` goes.
+`hosted()` returns `undefined` when its key is missing, so an unset provider is skipped instead of failing the build.
+
+With Vite, the config file can use `loadEnv` instead, which reads `.env.local` for you. The [Install with Vite](../installation/vite/) page shows that form.
 
 If `vite-i18n.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
 
-See [Plugin options](../../configuration/plugin-options/) for every option.
+See [Plugin options](../../configuration/plugin-options/) for every option, and [Configuration examples](../../configuration/examples/) for complete setups.
 
-## 4. Set up your framework
+## 4. Choose a framework or a bundler
 
-Add `i18nWorks()` to the Vite plugins before your framework's plugin, then import `t` from `virtual:i18n-works` in your components. The install commands use npm, so use your package manager's equivalent. Each guide covers one setup:
+Pick the guide that matches your project. Frameworks and bundlers are separate choices: a framework guide adds its own Vite plugin to the Vite build, and a bundler guide adds the plugin for that bundler. Each guide covers one setup.
+
+### Install by framework
 
 | Framework        | Guide                               |
 | ---------------- | ----------------------------------- |
@@ -110,6 +107,20 @@ Add `i18nWorks()` to the Vite plugins before your framework's plugin, then impor
 | Web Components   | [Web Components](./web-components/) |
 | Plain TypeScript | [Plain TypeScript](./typescript/)   |
 | Astro            | [Astro](./astro/)                   |
+
+Each framework guide adds `i18nWorks()` to the Vite plugins before the framework's plugin, then imports `t` from `virtual:i18n-works` in your components.
+
+### Install by bundler
+
+| Bundler | Guide                 | Use it when                                                          |
+| ------- | --------------------- | -------------------------------------------------------------------- |
+| Vite    | [Vite](./vite/)       | You want the default bundler, or no framework plugin.                |
+| esbuild | [esbuild](./esbuild/) | You build with esbuild, for example a script or a small bundle.      |
+| Rollup  | [Rollup](./rollup/)   | You build a library or an app with a Rollup config.                  |
+| webpack | [webpack](./webpack/) | Your project already has a webpack config.                           |
+| rspack  | [rspack](./rspack/)   | You build with rspack, a webpack-compatible bundler written in Rust. |
+
+Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.
 
 If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/framework-react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
@@ -145,4 +156,4 @@ bun run build    # production build into examples/framework-react/dist
 
 The example reads provider keys from `examples/framework-react/.env.local`.
 
-The other framework examples, and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).
+The other framework examples, the bundler examples (`examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/` and `examples/bundler-rspack/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).

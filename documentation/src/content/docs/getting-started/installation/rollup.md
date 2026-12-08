@@ -3,7 +3,7 @@ title: Install with Rollup
 description: Set up i18n-works in a project that builds with Rollup. Add the @i18n-works/bundler-rollup plugin and node-resolve to your build, then import t from virtual:i18n-works.
 ---
 
-Get an API key as described in [step 2](../#2-add-your-api-key). Then follow the steps below instead of steps 1, 3 and 4, which assume Vite. The options file is the same `vite-i18n.config.js` for every bundler.
+Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `vite-i18n.config.js`, and you only need the Rollup-specific steps on this page.
 
 ## Install the Rollup plugin
 
@@ -15,27 +15,30 @@ npm install -D @i18n-works/bundler-rollup rollup i18n-works @rollup/plugin-node-
 
 ## Create the options file
 
-Create `vite-i18n.config.js` in the project root, as described in [step 3](../#3-configure-vite). The file is bundled with Rollup before it is loaded, so it can import other modules.
+Create `vite-i18n.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with Rollup before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
 
 ```js title="vite-i18n.config.js"
+import { hosted, HostedService } from "i18n-works";
+
 export default {
-  locales: ["en", "de"],
+  locales: ["en", "de", "fr"],
   sourceLocale: "en",
+  provider: hosted(HostedService.Anthropic, process.env.ANTHROPIC_API_KEY, "claude-haiku-5-5"),
 };
 ```
 
 ## Add the plugin to the build
 
-Add `i18nWorks()` to the `plugins` list, before other transforms such as TypeScript. It takes no arguments:
+Add `i18nWorks()` to the `plugins` list, before other transforms such as TypeScript. It takes no arguments, and the options come from `vite-i18n.config.js`:
 
 ```js title="rollup.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rollup";
-import { nodeResolve } from "@rollup/plugin-node-resolve";
+import resolve from "@rollup/plugin-node-resolve";
 
 export default {
-  input: "src/main.ts",
-  output: { file: "dist/main.js", format: "es" },
-  plugins: [i18nWorks(), nodeResolve()],
+  input: "src/main.js",
+  output: { file: "dist/main.js", format: "es", inlineDynamicImports: true },
+  plugins: [i18nWorks(), resolve()],
 };
 ```
 
@@ -43,15 +46,60 @@ Rollup has no working-directory option, so run the build from the project root. 
 
 ## Use t() in your code
 
-```ts title="src/main.ts"
-import { t } from "virtual:i18n-works";
+```js title="src/main.js"
+import { t, tt } from "virtual:i18n-works";
 
+const name = "Ada";
+const count = 3;
+
+document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt("{count} files", { count })}`;
+```
+
+Keep each `t()` call to one string literal. See [Writing strings](../../../how-it-works/writing-strings/) for the rest of the helpers.
+
+## Scripts
+
+Add the build to `package.json`, and read `.env.local` for the keys:
+
+```json title="package.json"
+{
+  "scripts": {
+    "build": "node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs",
+    "build:staging": "node --env-file=.env.staging node_modules/rollup/dist/bin/rollup -c rollup.config.mjs"
+  }
+}
+```
+
+Run the scripts from the project root, because the plugin reads `vite-i18n.config.js` and `src/` from the current directory.
+
+## Runtime delivery
+
+To ship every locale and switch in the browser, set `delivery: "runtime"` in `vite-i18n.config.js`. Then import `setLocale` from the same virtual module:
+
+```js title="src/main.js"
+import { setLocale, t } from "virtual:i18n-works";
+
+document.querySelector("#de").addEventListener("click", () => setLocale("de"));
 document.body.textContent = t("Save");
+```
+
+See [Runtime locale switcher](../../../guides/runtime-locale-switcher/) for a full switcher.
+
+## One locale per CI job
+
+With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and change the `file` in `rollup.config.mjs` to a locale-specific path, such as `dist/${process.env.I18N_WORKS_LOCALE}/main.js`. See [CI builds per locale](../../../guides/ci-builds/):
+
+```sh
+I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs
 ```
 
 ## Watch mode
 
-`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `vite-i18n.config.js`.
+`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `vite-i18n.config.js`:
+
+```sh
+node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs --watch
+```
 
 ## Next steps
 

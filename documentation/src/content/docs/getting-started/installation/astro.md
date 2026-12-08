@@ -46,6 +46,24 @@ import { t } from "virtual:i18n-works";
 
 Build with `astro build` (or run `astro dev`). Do not run `vite build` on an Astro project, because it cannot find the page entry.
 
+## Values and plurals
+
+Pass values as the second argument. `tt()` chooses the plural form from `count`:
+
+```astro title="src/pages/inbox.astro"
+---
+import { t, tt } from "virtual:i18n-works";
+
+const name = "Ana";
+const count = 3;
+---
+
+<p>{t("Hello {name}", { name })}</p>
+<p>{tt("{count} files", { count })}</p>
+```
+
+For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

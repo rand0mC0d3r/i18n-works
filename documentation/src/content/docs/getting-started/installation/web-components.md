@@ -32,6 +32,26 @@ class GreetingCard extends HTMLElement {
 customElements.define("greeting-card", GreetingCard);
 ```
 
+## Values and plurals
+
+Pass values as the second argument. `tt()` chooses the plural form from `count`:
+
+```ts title="src/inbox-element.ts"
+import { t, tt } from "virtual:i18n-works";
+
+class InboxElement extends HTMLElement {
+  connectedCallback() {
+    const name = this.getAttribute("name") ?? "";
+    const count = Number(this.getAttribute("count") ?? 0);
+    this.textContent = `${t("Hello {name}", { name })} ${tt("{count} files", { count })}`;
+  }
+}
+
+customElements.define("inbox-element", InboxElement);
+```
+
+For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

@@ -28,10 +28,16 @@ export default defineConfig({
                 { label: "Solid", slug: "getting-started/installation/solid" },
                 { label: "Preact", slug: "getting-started/installation/preact" },
                 { label: "TanStack Start", slug: "getting-started/installation/tanstack-start" },
-                { label: "React Router 7", slug: "getting-started/installation/react-router" },
+                { label: "React Router 8", slug: "getting-started/installation/react-router" },
                 { label: "Web Components", slug: "getting-started/installation/web-components" },
                 { label: "Plain TypeScript", slug: "getting-started/installation/typescript" },
                 { label: "Astro", slug: "getting-started/installation/astro" },
+              ],
+            },
+            {
+              label: "Install by bundler",
+              items: [
+                { label: "Vite", slug: "getting-started/installation/vite" },
                 { label: "esbuild", slug: "getting-started/installation/esbuild" },
                 { label: "Rollup", slug: "getting-started/installation/rollup" },
                 { label: "webpack", slug: "getting-started/installation/webpack" },
@@ -63,7 +69,10 @@ export default defineConfig({
         },
         {
           label: "Configuration",
-          items: [{ label: "Plugin options", slug: "configuration/plugin-options" }],
+          items: [
+            { label: "Plugin options", slug: "configuration/plugin-options" },
+            { label: "Configuration examples", slug: "configuration/examples" },
+          ],
         },
         {
           label: "Providers",

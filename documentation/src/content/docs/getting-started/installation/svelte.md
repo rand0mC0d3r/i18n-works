@@ -52,6 +52,22 @@ mount(App, { target: document.getElementById("root") });
 <h1>{t("Save")}</h1>
 ```
 
+## Values and plurals
+
+Pass values as the second argument. `tt()` chooses the plural form from `count`:
+
+```svelte title="src/Inbox.svelte"
+<script>
+  import { t, tt } from "virtual:i18n-works";
+
+  let { name, count } = $props();
+</script>
+
+<p>{t("Hello {name}", { name })}</p><p>{tt("{count} files", { count })}</p>
+```
+
+For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
