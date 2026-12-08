@@ -1,10 +1,11 @@
 import { argumentNames } from "../icu.js";
 import { createFingerprint, normalizeSource } from "../identity/fingerprint.js";
 import type { ExtractedMessage } from "../types.js";
+import type { SourceAdapter } from "./adapter.js";
 import { componentName, isStringLiteral, walk } from "./ast.js";
 import type { Node, ParsedSource, SourceRegion, StringLiteral } from "./ast.js";
+import { RUNTIME_MODULE } from "./modules.js";
 import { parseSource } from "./parse.js";
-import { RUNTIME_MODULE } from "./transform.js";
 
 // `t("...")`, `tt("...", values)`, `tauto("...", values, hint)` and `tauto("...", hint)` imported from the runtime module mark strings for translation.
 const TRANSLATE_FN = "t";
@@ -123,13 +124,19 @@ function messageOf(
  * @param code Source text of the module.
  * @param filename Used for parsing and recorded on each message.
  * @param parsed The module's AST, when the caller already has it.
+ * @param adapters Source adapters used to split files they handle, such as Svelte components, into script and markup.
  * @returns The extracted messages, sorted by their start offset in `code`. A module that does not mention the runtime
  *   module cannot import `t`, so it returns no messages without being parsed.
  * @throws SyntaxError if `code` cannot be parsed, or a message with values is not valid ICU.
  */
-export function extractMessages(code: string, filename: string, parsed?: ParsedSource): ExtractedMessage[] {
+export function extractMessages(
+  code: string,
+  filename: string,
+  parsed?: ParsedSource,
+  adapters: readonly SourceAdapter[] = [],
+): ExtractedMessage[] {
   if (parsed === undefined && !code.includes(RUNTIME_MODULE)) return [];
-  const { regions } = parsed ?? parseSource(code, filename);
+  const { regions } = parsed ?? parseSource(code, filename, adapters);
   const translateNames = translateBindings(regions);
   const found: ExtractedMessage[] = [];
   for (const region of regions) {

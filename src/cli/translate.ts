@@ -1,6 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { DEFAULT_ADAPTERS } from "../adapters.js";
+import type { SourceAdapter } from "../compiler/adapter.js";
 import { loadI18nConfig } from "../config-file.js";
 import { validateOptions } from "../options.js";
 import { Syncer } from "../sync.js";
@@ -8,7 +10,10 @@ import type { Reporter } from "../sync.js";
 import { resolveCatalogLocation } from "./common.js";
 import type { CatalogLocation } from "./common.js";
 
-export type TranslateOptions = CatalogLocation;
+export interface TranslateOptions extends CatalogLocation {
+  /** Source adapters for framework files, such as Svelte components, whose messages are translated. */
+  adapters?: readonly SourceAdapter[];
+}
 
 export interface TranslateResult {
   /** Target locales whose translated text changed. Empty when every message was already translated. */
@@ -45,7 +50,10 @@ export async function translate(options: TranslateOptions = {}): Promise<Transla
   const { root } = resolveCatalogLocation(options);
   const config: unknown = await loadI18nConfig(root, { command: "build", mode: "production" });
   validateOptions(config);
-  const syncer = new Syncer(options.directory === undefined ? config : { ...config, directory: options.directory });
+  const syncer = new Syncer(
+    options.directory === undefined ? config : { ...config, directory: options.directory },
+    options.adapters ?? DEFAULT_ADAPTERS,
+  );
   syncer.attach({ command: "build", root });
   const localesDir = syncer.localesDir();
   const before = await readCatalogs(localesDir);

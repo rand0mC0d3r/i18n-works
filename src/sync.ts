@@ -4,6 +4,7 @@ import path from "node:path";
 import type { Logger, ResolvedConfig } from "vite";
 
 import { resolveProvider } from "./ai/resolve.js";
+import type { SourceAdapter } from "./compiler/adapter.js";
 import { extractMessages } from "./compiler/extract.js";
 import { mapWithConcurrency } from "./core/concurrency.js";
 import { buildCatalogs } from "./core/engine.js";
@@ -70,7 +71,10 @@ export class Syncer {
   private queue: Promise<void> = Promise.resolve();
   private readonly validation: boolean;
 
-  public constructor(private readonly options: I18nWorksOptions) {
+  public constructor(
+    private readonly options: I18nWorksOptions,
+    private readonly adapters: readonly SourceAdapter[] = [],
+  ) {
     this.sourceLocale = options.sourceLocale ?? "en";
     this.locales = options.locales;
     this.directory = options.directory ?? ".i18n-works";
@@ -206,7 +210,7 @@ export class Syncer {
     const code = await readFile(file, "utf8");
     const hash = hashContent(code);
     if (cached?.hash === hash) return cached;
-    return { hash, messages: extractMessages(code, file) };
+    return { hash, messages: extractMessages(code, file, undefined, this.adapters) };
   }
 
   private async extractFiles(files: string[], incremental: boolean, changedFile?: string): Promise<ExtractionBatch> {

@@ -2,8 +2,10 @@ import path from "node:path";
 
 import type { ConfigEnv, Plugin, ResolvedConfig, ViteDevServer } from "vite";
 
+import type { SourceAdapter } from "./compiler/adapter.js";
 import { MODULE_SCOPE } from "./compiler/extract.js";
-import { RUNTIME_MODULE, transformSource } from "./compiler/transform.js";
+import { RUNTIME_MODULE } from "./compiler/modules.js";
+import { transformSource } from "./compiler/transform.js";
 import type { OptionsLoader } from "./config-file.js";
 import { hashContent } from "./io/files.js";
 import { pluginError, pluginMessage } from "./messages.js";
@@ -20,6 +22,8 @@ const RUNTIME_MODULE_ID = `\0${RUNTIME_MODULE}`;
 
 /** State shared by the hooks of one plugin instance. */
 interface PluginSession {
+  /** Source adapters for files that are not plain JavaScript, such as Svelte or Astro components. */
+  adapters: readonly SourceAdapter[];
   config: ResolvedConfig;
   configPath: string;
   /** Whether the runtime module last handed to Vite was built with page reloads on locale switch. */
@@ -33,7 +37,7 @@ type TransformOutput = ReturnType<typeof transformSource>;
 
 function applyOptions(session: PluginSession, root: string, options: unknown): void {
   validateOptions(options);
-  session.syncer = new Syncer(options);
+  session.syncer = new Syncer(options, session.adapters);
   session.configPath = configFilePath(root);
 }
 
@@ -192,19 +196,22 @@ async function transformFile(
     syncer.delivery === "runtime",
     syncer.sourceLocale,
     withMap,
+    session.adapters,
   );
   return { code: result.code, map: result.map };
 }
 
 /**
  * Builds the Vite plugin. The options come from `loadOptions`, which `i18nWorks()` points at `vite-i18n.config.js`.
- * Tests pass their own loader so they can use provider objects that a config file cannot hold.
+ * Tests pass their own loader so they can use provider objects that a config file cannot hold. `adapters` parse the
+ * framework files, such as Svelte or Astro components, that the plugin translates.
  *
  * Options are loaded and validated in the `config` hook, so a bad configuration stops Vite before the build starts.
  */
-export function createI18nWorksPlugin(loadOptions: OptionsLoader): Plugin {
+export function createI18nWorksPlugin(loadOptions: OptionsLoader, adapters: readonly SourceAdapter[] = []): Plugin {
   // `config` and `configResolved` fill in `syncer` and `config`, and Vite runs them before any other hook.
   const session = {
+    adapters,
     configPath: "",
     servedReloadOnSwitch: false,
     server: undefined,

@@ -1,16 +1,11 @@
-import { extname } from "node:path";
-
 import { MagicString } from "magic-string";
 import type { SourceMap } from "magic-string";
 
 import type { Catalog, ResolvedMessage } from "../types.js";
-import { ASTRO_IMPORT_OFFSET } from "./astro.js";
-import { svelteImportOffset } from "./svelte.js";
+import { findAdapter } from "./adapter.js";
+import type { ImportSlot, SourceAdapter } from "./adapter.js";
+import { FORMAT_MODULE, RUNTIME_MODULE } from "./modules.js";
 
-/** Virtual module id that exposes the runtime `setLocale()` and catalogues. */
-export const RUNTIME_MODULE = "virtual:i18n-works";
-/** Package subpath that exports the ICU formatter used by build output. */
-export const FORMAT_MODULE = "i18n-works/runtime";
 /** Global name of the translation lookup function injected into transformed code. */
 const RUNTIME_LOOKUP = "__i18nWorksT";
 /** Global name of the ICU formatter injected into build output for calls with values. */
@@ -51,19 +46,14 @@ function importLines(messages: ResolvedMessage[], runtime: boolean): string[] {
 }
 
 /**
- * Returns where injected imports go, with the formatting that suits the file. Plain modules take them after an optional
- * hashbang line and any directive prologue, which must stay first in the module. Svelte and Astro take them inside
- * their script or frontmatter, where the markup cannot hold statements.
+ * Returns where injected imports go. Plain modules take them after an optional hashbang line and any directive
+ * prologue, which must stay first in the module. A file that an adapter handles, such as a Svelte component, asks the
+ * adapter, which places them inside the script or frontmatter where the markup cannot hold statements.
  */
-function importSlot(code: string, filename: string): { format: (imports: string) => string; offset: number } {
-  switch (extname(filename)) {
-    case ".astro":
-      return { format: (imports) => `\n${imports}`, offset: ASTRO_IMPORT_OFFSET };
-    case ".svelte":
-      return { format: (imports) => `\n${imports}`, offset: svelteImportOffset(code, filename) };
-    default:
-      return { format: (imports) => `${imports}\n`, offset: importInsertionOffset(code) };
-  }
+function importSlot(code: string, filename: string, adapters: readonly SourceAdapter[]): ImportSlot {
+  const adapter = findAdapter(adapters, filename);
+  if (adapter) return adapter.importSlot(code, filename);
+  return { format: (imports) => `${imports}\n`, offset: importInsertionOffset(code) };
 }
 
 /** Text up to the values argument of a `t(id, values)` call, which the values expression then completes. */
@@ -101,6 +91,7 @@ function valuesCallHead(
  * @param runtime When true, emit runtime lookups instead of baked-in text.
  * @param sourceLocale Locale the source code is written in. Its messages are never looked up.
  * @param withMap When false, skip building the source map, which callers pass when no map is written.
+ * @param adapters Source adapters that decide where imports go in files they handle, such as Svelte components.
  * @returns The transformed code and its source map, or `null` for the map when `withMap` is false.
  */
 export function transformSource(
@@ -112,6 +103,7 @@ export function transformSource(
   runtime = false,
   sourceLocale = "en",
   withMap = true,
+  adapters: readonly SourceAdapter[] = [],
 ): { code: string; map: null | SourceMap } {
   const s = new MagicString(code);
 
@@ -131,7 +123,7 @@ export function transformSource(
 
   const imports = importLines(messages, runtime);
   if (imports.length > 0) {
-    const slot = importSlot(code, filename);
+    const slot = importSlot(code, filename, adapters);
     s.appendLeft(slot.offset, slot.format(imports.join("\n")));
   }
 

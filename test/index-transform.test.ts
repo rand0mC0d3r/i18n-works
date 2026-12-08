@@ -1,7 +1,11 @@
+import { astroAdapter } from "../src/compiler/astro.js";
 import { extractMessages } from "../src/compiler/extract.js";
+import { svelteAdapter } from "../src/compiler/svelte.js";
 import { transformSource } from "../src/compiler/transform.js";
 import type { ResolvedMessage } from "../src/types.js";
 import { SOURCE } from "./index.helpers.js";
+
+const ADAPTERS = [svelteAdapter, astroAdapter];
 
 function withIds(messages: ReturnType<typeof extractMessages>): ResolvedMessage[] {
   return messages.map((m, i) => ({ ...m, id: `msg_${i}` }));
@@ -75,8 +79,8 @@ describe("transformSource in runtime mode", () => {
 });
 
 const values = (code: string, filename: string): string => {
-  const found = withIds(extractMessages(code, filename));
-  return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }).code;
+  const found = withIds(extractMessages(code, filename, undefined, ADAPTERS));
+  return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }, false, "en", true, ADAPTERS).code;
 };
 
 describe("transformSource in Svelte and Astro files", () => {
@@ -100,8 +104,8 @@ describe("transformSource in Svelte and Astro files", () => {
 
   it("injects runtime lookups into a Svelte script that uses the runtime", () => {
     const code = `<script>\n  import { t } from "virtual:i18n-works";\n  const label = t("Save");\n</script>\n<p>{label}</p>\n`;
-    const found = withIds(extractMessages(code, "Save.svelte"));
-    const { code: out } = transformSource(code, "Save.svelte", found, "de", {}, true);
+    const found = withIds(extractMessages(code, "Save.svelte", undefined, ADAPTERS));
+    const { code: out } = transformSource(code, "Save.svelte", found, "de", {}, true, "en", true, ADAPTERS);
     expect(out).toContain('import { lookup as __i18nWorksT } from "virtual:i18n-works";');
     expect(out.indexOf("import { lookup")).toBeLessThan(out.indexOf("const label"));
   });

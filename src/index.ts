@@ -1,5 +1,6 @@
 import type { Plugin } from "vite";
 
+import { DEFAULT_ADAPTERS } from "./adapters.js";
 import { loadI18nConfig } from "./config-file.js";
 import { pluginError } from "./messages.js";
 import { CONFIG_FILE_NAME } from "./options.js";
@@ -24,7 +25,7 @@ export default function i18nWorks(...legacyOptions: never[]): Plugin {
       `i18nWorks() no longer takes options. Move them to ${CONFIG_FILE_NAME} as the default export, then call i18nWorks() with no arguments in vite.config.`,
     );
   }
-  return createI18nWorksPlugin(loadI18nConfig);
+  return createI18nWorksPlugin(loadI18nConfig, DEFAULT_ADAPTERS);
 }
 
 export type { AnthropicOptions } from "./ai/anthropic.js";

@@ -1,3 +1,5 @@
+import { DEFAULT_ADAPTERS } from "../adapters.js";
+import type { SourceAdapter } from "../compiler/adapter.js";
 import { debugLog } from "../debug.js";
 import { DEFAULT_ORPHAN_RETENTION_MINUTES } from "../identity/registry.js";
 import { pluginMessage } from "../messages.js";
@@ -34,7 +36,7 @@ browse:
   --json                    With --list, print the registry statistics as JSON, including the missing, outdated and
                             orphaned IDs of each locale`;
 
-async function runBrowse(args: string[]): Promise<void> {
+async function runBrowse(args: string[], adapters: readonly SourceAdapter[]): Promise<void> {
   const options = parseCliArgs<{
     directory: string;
     json: boolean;
@@ -69,7 +71,7 @@ async function runBrowse(args: string[]): Promise<void> {
     console.log(formatLanguageList(languages, options.sourceLocale, report, paint).join("\n"));
     return;
   }
-  const result = await browse(options);
+  const result = await browse({ ...options, adapters });
   if (!result.opened) console.log(pluginMessage(`no locale files found in ${result.localesDir}; nothing to browse.`));
 }
 
@@ -110,9 +112,10 @@ async function runPrune(args: string[]): Promise<void> {
 
 /**
  * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
- * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
+ * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`. `adapters`
+ * are the framework adapters that `browse` uses when it translates messages in framework files.
  */
-export async function runCli(argv: string[]): Promise<number> {
+export async function runCli(argv: string[], adapters: readonly SourceAdapter[] = DEFAULT_ADAPTERS): Promise<number> {
   const [first = "", ...rest] = argv;
   const implicit = first === "" || first.startsWith("-");
   const command = implicit ? DEFAULT_COMMAND : first;
@@ -124,7 +127,7 @@ export async function runCli(argv: string[]): Promise<number> {
   try {
     switch (command) {
       case "browse":
-        await runBrowse(args);
+        await runBrowse(args, adapters);
         return 0;
       case "prune":
         await runPrune(args);

@@ -1,4 +1,4 @@
-import { FORMAT_MODULE } from "../compiler/transform.js";
+import { FORMAT_MODULE } from "../compiler/modules.js";
 import { PLUGIN_PREFIX } from "../messages.js";
 import { createLocaleLoader, resolveLocale, unwrapDefault } from "../runtime/loader.js";
 

@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import type { SourceAdapter } from "../compiler/adapter.js";
 import { loadRegistry, readLocaleFile } from "../io/store.js";
 import { summarizeCosts } from "./browse-costs.js";
 import type { CostSummary } from "./browse-costs.js";
@@ -15,6 +16,8 @@ import { stats } from "./stats.js";
 import { translate } from "./translate.js";
 
 export interface BrowseOptions extends LanguageOptions {
+  /** Source adapters used when `t` translates messages in framework files, such as Svelte components. */
+  adapters?: readonly SourceAdapter[];
   /** The terminal to read keys from. Defaults to `process.stdin`. */
   input?: TerminalInput;
   /** The terminal to draw on. Defaults to `process.stdout`. */

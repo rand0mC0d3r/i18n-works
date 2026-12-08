@@ -51,6 +51,16 @@ describe("translate", () => {
     expect(existsSync(path.join(root, "i18n-out", "locales", "de.json"))).toBeTruthy();
     expect(existsSync(path.join(root, ".i18n-works", "locales", "de.json"))).toBeFalsy();
   });
+
+  it("translates messages in Svelte components with the default framework adapters", async () => {
+    await writeFile(
+      path.join(root, "src", "Close.svelte"),
+      `<script>\n  import { t } from "virtual:i18n-works";\n</script>\n<button>{t("Close")}</button>\n`,
+    );
+    await translate({ root });
+    const de = await readLocale(".i18n-works", "de");
+    expect(Object.values(de.messages)).toContain("DE:Close");
+  });
 });
 
 describe("translate failures and edge cases", () => {

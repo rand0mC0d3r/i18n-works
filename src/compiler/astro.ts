@@ -3,6 +3,7 @@ import { basename, extname } from "node:path";
 import type * as AstroCompiler from "@astrojs/compiler/sync";
 import type { DiagnosticSeverity } from "@astrojs/compiler/types";
 
+import type { SourceAdapter } from "./adapter.js";
 import { parseScript } from "./ast.js";
 import type { SourceRegion } from "./ast.js";
 import { loadPeer } from "./peer.js";
@@ -127,4 +128,11 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
  * Where `import` statements go in an Astro file: just after the opening fence of the frontmatter. Imports are only
  * injected for files that import `t()`, and those always have frontmatter.
  */
-export const ASTRO_IMPORT_OFFSET = FENCE_LENGTH;
+const ASTRO_IMPORT_OFFSET = FENCE_LENGTH;
+
+/** Handles `.astro` components: frontmatter and markup expressions are searched, and imports go after the opening fence. */
+export const astroAdapter: SourceAdapter = {
+  extensions: [".astro"],
+  importSlot: () => ({ format: (imports) => `\n${imports}`, offset: ASTRO_IMPORT_OFFSET }),
+  parse: parseAstro,
+};

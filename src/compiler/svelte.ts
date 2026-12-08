@@ -2,6 +2,7 @@ import { basename, extname } from "node:path";
 
 import type * as SvelteCompiler from "svelte/compiler";
 
+import type { SourceAdapter } from "./adapter.js";
 import type { Node, SourceRegion } from "./ast.js";
 import { loadPeer } from "./peer.js";
 
@@ -22,7 +23,7 @@ function parseSvelteRoot(code: string, filename: string): SvelteCompiler.AST.Roo
  * programs, so only these three are walked. Component-level code is named after the file, and module-level code is
  * not.
  */
-export function parseSvelte(code: string, filename: string): SourceRegion[] {
+function parseSvelte(code: string, filename: string): SourceRegion[] {
   const root = parseSvelteRoot(code, filename);
   const component = basename(filename, extname(filename));
   const regions: SourceRegion[] = [];
@@ -39,3 +40,13 @@ export function svelteImportOffset(code: string, filename: string): number {
   const script = root.instance ?? root.module;
   return script ? (script.content as Node).start : 0;
 }
+
+/** Handles `.svelte` components: their scripts and markup are both searched, and imports go inside the script. */
+export const svelteAdapter: SourceAdapter = {
+  extensions: [".svelte"],
+  importSlot: (code, filename) => ({
+    format: (imports) => `\n${imports}`,
+    offset: svelteImportOffset(code, filename),
+  }),
+  parse: parseSvelte,
+};

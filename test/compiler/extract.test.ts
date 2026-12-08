@@ -1,9 +1,12 @@
+import { astroAdapter } from "../../src/compiler/astro.js";
 import { extractMessages } from "../../src/compiler/extract.js";
 import { parseSource } from "../../src/compiler/parse.js";
+import { svelteAdapter } from "../../src/compiler/svelte.js";
 import { createFingerprint } from "../../src/identity/fingerprint.js";
 import type { ExtractedMessage } from "../../src/types.js";
 
 const RUNTIME = `import { t } from "virtual:i18n-works";\n`;
+const ADAPTERS = [svelteAdapter, astroAdapter];
 const extract = (code: string): ExtractedMessage[] => extractMessages(code, "App.tsx");
 const sources = (code: string): string[] => extract(code).map((message) => message.source);
 
@@ -145,7 +148,7 @@ describe("component names", () => {
 describe("Svelte files", () => {
   it("extracts t() calls from a Svelte script and its markup, named after the component", () => {
     const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n  const label = t("Save");\n</script>\n\n<button title={t("Close")}>{t("Open")}</button>\n`;
-    const messages = extractMessages(code, "Counter.svelte");
+    const messages = extractMessages(code, "Counter.svelte", undefined, ADAPTERS);
     expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toStrictEqual([
       ["Save", "Counter", 't("Save")'],
       ["Close", "Counter", 't("Close")'],
@@ -155,7 +158,7 @@ describe("Svelte files", () => {
 
   it("names module script code by the module scope and markup by the component", () => {
     const code = `<script context="module">\n  import { t } from "virtual:i18n-works";\n  export const title = t("Module");\n</script>\n<p>{t("Markup")}</p>\n`;
-    const messages = extractMessages(code, "Mod.svelte");
+    const messages = extractMessages(code, "Mod.svelte", undefined, ADAPTERS);
     expect(messages.map((m) => [m.source, m.component])).toStrictEqual([
       ["Module", "<module>"],
       ["Markup", "Mod"],
@@ -164,7 +167,7 @@ describe("Svelte files", () => {
 
   it("reports the values of a Svelte markup call with their exact range", () => {
     const code = `<script>\n  import { t } from "virtual:i18n-works";\n</script>\n<p>{t("{count} files", { count })}</p>\n`;
-    const [message] = extractMessages(code, "Files.svelte");
+    const [message] = extractMessages(code, "Files.svelte", undefined, ADAPTERS);
     expect(code.slice(message.valuesStart, message.end - 1)).toBe("{ count }");
   });
 });
@@ -181,7 +184,7 @@ describe("Astro files", () => {
       '<b class={t("Cls")} data-x="plain">{"é"} {t("Émoji 🎉 done")}</b>',
       "",
     ].join("\n");
-    const messages = extractMessages(code, "Page.astro");
+    const messages = extractMessages(code, "Page.astro", undefined, ADAPTERS);
     expect(messages.map((m) => [m.source, m.component, code.slice(m.start, m.end)])).toStrictEqual([
       ["Welcome", "Page", 't("Welcome")'],
       ["Hover", "Page", 't("Hover")'],
@@ -194,7 +197,9 @@ describe("Astro files", () => {
 
 describe("Svelte and Astro files without the runtime module", () => {
   it("skips Svelte and Astro files that do not import the runtime module", () => {
-    expect(extractMessages('<p>{t("Plain")}</p>', "Plain.svelte")).toStrictEqual([]);
-    expect(extractMessages('---\nconst a = t("Plain");\n---\n<p>{a}</p>', "Plain.astro")).toStrictEqual([]);
+    expect(extractMessages('<p>{t("Plain")}</p>', "Plain.svelte", undefined, ADAPTERS)).toStrictEqual([]);
+    expect(
+      extractMessages('---\nconst a = t("Plain");\n---\n<p>{a}</p>', "Plain.astro", undefined, ADAPTERS),
+    ).toStrictEqual([]);
   });
 });
