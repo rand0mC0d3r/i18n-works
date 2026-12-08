@@ -7,7 +7,7 @@
     "build": "rspack build"
   },
   "dependencies": {
-    "@i18n-works/rspack": "file:../../packages/rspack",
+    "@i18n-works/bundler-rspack": "file:../../packages/bundler-rspack",
     "i18n-works": "file:../.."
   },
   "devDependencies": {

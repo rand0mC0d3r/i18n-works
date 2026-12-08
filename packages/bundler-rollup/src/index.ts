@@ -13,7 +13,7 @@ export { loadRollupConfig } from "./config-file.js";
  *
  * @example
  *   // rollup.config.mjs
- *   import i18nWorks from "@i18n-works/rollup";
+ *   import i18nWorks from "@i18n-works/bundler-rollup";
  *   export default { input: "src/main.js", output: { file: "dist/main.js", format: "es" }, plugins: [i18nWorks()] };
  */
 export default function i18nWorks(...legacyOptions: never[]): Plugin {

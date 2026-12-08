@@ -1,4 +1,4 @@
-import i18nWorks from "@i18n-works/rollup";
+import i18nWorks from "@i18n-works/bundler-rollup";
 import resolve from "@rollup/plugin-node-resolve";
 
 export default {

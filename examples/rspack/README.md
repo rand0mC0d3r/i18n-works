@@ -1,6 +1,6 @@
 # rspack example
 
-Bundles `src/main.js` with [rspack](https://rspack.rs/) and the `@i18n-works/rspack` plugin. The page shows two translated strings that follow the browser's language.
+Bundles `src/main.js` with [rspack](https://rspack.rs/) and the `@i18n-works/bundler-rspack` plugin. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

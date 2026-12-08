@@ -7,7 +7,7 @@
     "build": "rollup --config rollup.config.mjs"
   },
   "dependencies": {
-    "@i18n-works/rollup": "file:../../packages/rollup",
+    "@i18n-works/bundler-rollup": "file:../../packages/bundler-rollup",
     "i18n-works": "file:../.."
   },
   "devDependencies": {

@@ -86,9 +86,9 @@
     "@i18n-works/vite": "0.1.44"
   },
   "devDependencies": {
+    "@i18n-works/bundler-rollup": "0.1.44",
+    "@i18n-works/bundler-rspack": "0.1.44",
     "@i18n-works/esbuild": "0.1.44",
-    "@i18n-works/rollup": "0.1.44",
-    "@i18n-works/rspack": "0.1.44",
     "@i18n-works/webpack": "0.1.44",
     "@rspack/core": "2.3.7",
     "@types/node": "26.6.11",

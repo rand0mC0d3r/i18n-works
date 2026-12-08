@@ -40,16 +40,16 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/esbuild/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/rollup$/u,
-        replacement: fileURLToPath(new URL("./packages/rollup/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/bundler-rollup$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-rollup/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/webpack$/u,
         replacement: fileURLToPath(new URL("./packages/webpack/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/rspack$/u,
-        replacement: fileURLToPath(new URL("./packages/rspack/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/bundler-rspack$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-rspack/src/index.ts", import.meta.url)),
       },
     ],
   },

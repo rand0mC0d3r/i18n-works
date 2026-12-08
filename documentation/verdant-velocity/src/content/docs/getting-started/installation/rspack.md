@@ -1,6 +1,6 @@
 ---
 title: Install with rspack
-description: Set up i18n-works in a project that builds with rspack. Add the @i18n-works/rspack plugin to your rspack config, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with rspack. Add the @i18n-works/bundler-rspack plugin to your rspack config, then import t from virtual:i18n-works.
 ---
 
 Get an API key as described in [step 2](../#2-add-your-api-key). Then follow the steps below instead of steps 1, 3 and 4, which assume Vite. The options file is the same `vite-i18n.config.js` for every bundler.
@@ -10,7 +10,7 @@ Get an API key as described in [step 2](../#2-add-your-api-key). Then follow the
 Install the plugin, `@rspack/core` and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
 
 ```sh
-npm install -D @i18n-works/rspack @rspack/core i18n-works
+npm install -D @i18n-works/bundler-rspack @rspack/core i18n-works
 ```
 
 ## Create the options file
@@ -31,7 +31,7 @@ Add `i18nWorks()` to the `plugins` list. It takes no arguments:
 ```js title="rspack.config.mjs"
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "@i18n-works/rspack";
+import i18nWorks from "@i18n-works/bundler-rspack";
 
 export default {
   mode: "production",

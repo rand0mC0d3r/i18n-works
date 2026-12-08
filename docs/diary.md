@@ -406,7 +406,7 @@ knip reports a test import of a workspace package as unlisted unless the root `p
 
 ## 2026-12-09: Adding the Rollup plugin
 
-`@i18n-works/rollup` is another thin wrapper over `@i18n-works/unplugin`. It shares the config loader code with esbuild through `importBundledModule` in [options-file.ts](../packages/unplugin/src/options-file.ts), so the temporary-file import is written once.
+`@i18n-works/bundler-rollup` is another thin wrapper over `@i18n-works/unplugin`. It shares the config loader code with esbuild through `importBundledModule` in [options-file.ts](../packages/unplugin/src/options-file.ts), so the temporary-file import is written once.
 
 unplugin's Rollup adapter spreads `unplugin.rollup` over the plugin, the same as the Vite one. A `rollup:` key therefore replaces the shared `load` hook. `rollupOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts) must call `loadRuntime` itself and fall back to `loadCatalogue` for catalogue files, or the runtime module is lost.
 
@@ -425,7 +425,7 @@ ESLint flags `vi.fn()` without type parameters, and flags a `vi.fn()` passed whe
 
 ## 2026-12-09: Adding the webpack and rspack plugins
 
-`@i18n-works/webpack` and `@i18n-works/rspack` are thin wrappers over `@i18n-works/unplugin`. webpack uses `webpackOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts). rspack uses `compilerOverride` there, because it does not need the webpack-only hooks below.
+`@i18n-works/webpack` and `@i18n-works/bundler-rspack` are thin wrappers over `@i18n-works/unplugin`. webpack uses `webpackOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts). rspack uses `compilerOverride` there, because it does not need the webpack-only hooks below.
 
 Webpack treats `virtual:` as a URI scheme, so unplugin's `resolve` hook never runs for `virtual:i18n-works`. The `beforeResolve` tap renames the request to the resolvable runtime id first. The rspack tests import `virtual:i18n-works` with no rename and pass, so rspack resolves it through the normal hook.
 

@@ -1,6 +1,6 @@
 # Rollup example
 
-Bundles `src/main.js` with [Rollup](https://rollupjs.org/) and the `@i18n-works/rollup` plugin. The page shows two translated strings that follow the browser's language.
+Bundles `src/main.js` with [Rollup](https://rollupjs.org/) and the `@i18n-works/bundler-rollup` plugin. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

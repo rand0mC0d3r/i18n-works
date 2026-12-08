@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p compat-pack
           npm pack --pack-destination compat-pack
-          for dir in packages/core packages/framework-svelte packages/framework-astro packages/unplugin packages/vite packages/esbuild packages/rollup packages/webpack packages/rspack; do
+          for dir in packages/core packages/framework-svelte packages/framework-astro packages/unplugin packages/vite packages/esbuild packages/bundler-rollup packages/webpack packages/bundler-rspack; do
             (cd "$dir" && npm pack --pack-destination "$GITHUB_WORKSPACE/compat-pack")
           done
 

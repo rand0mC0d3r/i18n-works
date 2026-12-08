@@ -56,6 +56,6 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 
 ## Related
 
-- [`@i18n-works/rspack`](../rspack/README.md) provides the same plugin for rspack.
-- [`@i18n-works/rollup`](../rollup/README.md) and [`@i18n-works/esbuild`](../esbuild/README.md) provide the same plugin for Rollup and esbuild.
+- [`@i18n-works/bundler-rspack`](../bundler-rspack/README.md) provides the same plugin for rspack.
+- [`@i18n-works/bundler-rollup`](../bundler-rollup/README.md) and [`@i18n-works/esbuild`](../esbuild/README.md) provide the same plugin for Rollup and esbuild.
 - [`@i18n-works/vite`](../vite/README.md) provides the same plugin for Vite.

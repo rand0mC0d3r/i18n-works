@@ -9,7 +9,7 @@ import type { RspackPluginInstance } from "@rspack/core";
  *
  * @example
  *   // rspack.config.mjs
- *   import i18nWorks from "@i18n-works/rspack";
+ *   import i18nWorks from "@i18n-works/bundler-rspack";
  *   export default { entry: "./src/main.js", output: { path: "dist" }, plugins: [i18nWorks()] };
  */
 export default function i18nWorks(...legacyOptions: never[]): RspackPluginInstance {

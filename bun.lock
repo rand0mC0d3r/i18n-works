@@ -12,9 +12,9 @@
         "@i18n-works/vite": "0.1.44",
       },
       "devDependencies": {
+        "@i18n-works/bundler-rollup": "0.1.44",
+        "@i18n-works/bundler-rspack": "0.1.44",
         "@i18n-works/esbuild": "0.1.44",
-        "@i18n-works/rollup": "0.1.44",
-        "@i18n-works/rspack": "0.1.44",
         "@i18n-works/webpack": "0.1.44",
         "@rspack/core": "2.3.7",
         "@types/node": "26.6.11",
@@ -44,6 +44,36 @@
         "@astrojs/compiler",
         "svelte",
       ],
+    },
+    "packages/bundler-rollup": {
+      "name": "@i18n-works/bundler-rollup",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+        "@i18n-works/unplugin": "0.1.44",
+      },
+      "devDependencies": {
+        "rollup": "4.70.1",
+        "tsdown": "0.23.9",
+      },
+      "peerDependencies": {
+        "rollup": ">=4.0.0",
+      },
+    },
+    "packages/bundler-rspack": {
+      "name": "@i18n-works/bundler-rspack",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+        "@i18n-works/unplugin": "0.1.44",
+      },
+      "devDependencies": {
+        "@rspack/core": "2.3.7",
+        "tsdown": "0.23.9",
+      },
+      "peerDependencies": {
+        "@rspack/core": ">=2.0.0",
+      },
     },
     "packages/core": {
       "name": "@i18n-works/core",
@@ -108,36 +138,6 @@
       "optionalPeers": [
         "svelte",
       ],
-    },
-    "packages/rollup": {
-      "name": "@i18n-works/rollup",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-        "@i18n-works/unplugin": "0.1.44",
-      },
-      "devDependencies": {
-        "rollup": "4.70.1",
-        "tsdown": "0.23.9",
-      },
-      "peerDependencies": {
-        "rollup": ">=4.0.0",
-      },
-    },
-    "packages/rspack": {
-      "name": "@i18n-works/rspack",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-        "@i18n-works/unplugin": "0.1.44",
-      },
-      "devDependencies": {
-        "@rspack/core": "2.3.7",
-        "tsdown": "0.23.9",
-      },
-      "peerDependencies": {
-        "@rspack/core": ">=2.0.0",
-      },
     },
     "packages/unplugin": {
       "name": "@i18n-works/unplugin",
@@ -288,6 +288,10 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
+    "@i18n-works/bundler-rollup": ["@i18n-works/bundler-rollup@workspace:packages/bundler-rollup"],
+
+    "@i18n-works/bundler-rspack": ["@i18n-works/bundler-rspack@workspace:packages/bundler-rspack"],
+
     "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
 
     "@i18n-works/esbuild": ["@i18n-works/esbuild@workspace:packages/esbuild"],
@@ -295,10 +299,6 @@
     "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
 
     "@i18n-works/framework-svelte": ["@i18n-works/framework-svelte@workspace:packages/framework-svelte"],
-
-    "@i18n-works/rollup": ["@i18n-works/rollup@workspace:packages/rollup"],
-
-    "@i18n-works/rspack": ["@i18n-works/rspack@workspace:packages/rspack"],
 
     "@i18n-works/unplugin": ["@i18n-works/unplugin@workspace:packages/unplugin"],
 

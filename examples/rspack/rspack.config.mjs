@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "@i18n-works/rspack";
+import i18nWorks from "@i18n-works/bundler-rspack";
 
 export default {
   mode: "production",

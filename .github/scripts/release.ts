@@ -194,9 +194,9 @@ const MANIFESTS = [
   "packages/unplugin/package.json",
   "packages/vite/package.json",
   "packages/esbuild/package.json",
-  "packages/rollup/package.json",
+  "packages/bundler-rollup/package.json",
   "packages/webpack/package.json",
-  "packages/rspack/package.json",
+  "packages/bundler-rspack/package.json",
 ];
 const INTERNAL_SCOPE = "@i18n-works/";
 

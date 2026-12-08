@@ -26,8 +26,8 @@
       "@i18n-works/unplugin": ["./packages/unplugin/src/index.ts"],
       "@i18n-works/vite": ["./packages/vite/src/index.ts"],
       "@i18n-works/esbuild": ["./packages/esbuild/src/index.ts"],
-      "@i18n-works/rollup": ["./packages/rollup/src/index.ts"],
-      "@i18n-works/rspack": ["./packages/rspack/src/index.ts"],
+      "@i18n-works/bundler-rollup": ["./packages/bundler-rollup/src/index.ts"],
+      "@i18n-works/bundler-rspack": ["./packages/bundler-rspack/src/index.ts"],
       "@i18n-works/webpack": ["./packages/webpack/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]

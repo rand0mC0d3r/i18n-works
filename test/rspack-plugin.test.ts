@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks from "@i18n-works/rspack";
+import i18nWorks from "@i18n-works/bundler-rspack";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { rspack } from "@rspack/core";
 import type { Compiler, RspackPluginInstance } from "@rspack/core";
