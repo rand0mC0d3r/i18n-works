@@ -80,11 +80,11 @@
 </tr>
 <tr>
 <td>Platforms</td>
-<td>React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Vue is not supported.</td>
+<td>React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Vue is not supported.</td>
 </tr>
 <tr>
 <td>Server rendering</td>
-<td>TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.</td>
+<td>TanStack Start and React Router 8 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.</td>
 </tr>
 </tbody>
 </table>
@@ -110,56 +110,56 @@
 <tr>
 <td>Svelte</td>
 <td><code dir="auto">svelte</code> 5.46.4, <code dir="auto">@sveltejs/vite-plugin-svelte</code> 7.0.0, <code dir="auto">vite</code> 8.0.0</td>
-<td><code dir="auto">svelte</code> 5.60.2, <code dir="auto">@sveltejs/vite-plugin-svelte</code> 7.3.3, <code dir="auto">vite</code> 8.4.1</td>
+<td><code dir="auto">svelte</code> 5.60.2, <code dir="auto">@sveltejs/vite-plugin-svelte</code> 7.3.3, <code dir="auto">vite</code> 8.4.2</td>
 <td>Passes (minimal and latest)</td>
 <td>Builds (minimal and latest)</td>
 </tr>
 <tr>
 <td>Solid</td>
 <td><code dir="auto">solid-js</code> 1.9.16, <code dir="auto">vite-plugin-solid</code> 2.11.17, <code dir="auto">vite</code> 8.0.0</td>
-<td><code dir="auto">solid-js</code> 1.9.20, <code dir="auto">vite-plugin-solid</code> 2.11.17, <code dir="auto">vite</code> 8.4.1</td>
+<td><code dir="auto">solid-js</code> 1.9.20, <code dir="auto">vite-plugin-solid</code> 2.11.17, <code dir="auto">vite</code> 8.4.2</td>
 <td>Passes (minimal and latest)</td>
 <td>Builds (minimal and latest)</td>
 </tr>
 <tr>
 <td>Preact</td>
 <td><code dir="auto">preact</code> 10.5.2, <code dir="auto">@preact/preset-vite</code> 2.5.0, <code dir="auto">vite</code> 4.4.0</td>
-<td><code dir="auto">preact</code> 11.3.0, <code dir="auto">@preact/preset-vite</code> 2.10.6, <code dir="auto">vite</code> 8.4.1</td>
+<td><code dir="auto">preact</code> 11.3.0, <code dir="auto">@preact/preset-vite</code> 2.10.6, <code dir="auto">vite</code> 8.4.2</td>
 <td>Passes (minimal and latest)</td>
 <td>Builds (minimal and latest)</td>
 </tr>
 <tr>
 <td>TanStack Start</td>
 <td>Not tested</td>
-<td><code dir="auto">@tanstack/react-start</code> 1.170.1, <code dir="auto">@tanstack/react-router</code> 1.171.0, <code dir="auto">react</code> 19.3.1, <code dir="auto">@vitejs/plugin-react</code> 6.3.1, <code dir="auto">vite</code> 8.4.1</td>
+<td><code dir="auto">@tanstack/react-start</code> 1.170.1, <code dir="auto">@tanstack/react-router</code> 1.171.0, <code dir="auto">react</code> 19.3.1, <code dir="auto">@vitejs/plugin-react</code> 6.3.1, <code dir="auto">vite</code> 8.4.2</td>
 <td>Passes (latest)</td>
 <td>Builds (latest)</td>
 </tr>
 <tr>
-<td>React Router 7</td>
+<td>React Router 8</td>
 <td>Not tested</td>
-<td><code dir="auto">react-router</code> 7.18.7, <code dir="auto">@react-router/dev</code> 7.18.7, <code dir="auto">react</code> 19.3.1, <code dir="auto">vite</code> 8.4.1</td>
+<td><code dir="auto">react-router</code> 8.5.3, <code dir="auto">@react-router/dev</code> 8.5.3, <code dir="auto">react</code> 19.3.1, <code dir="auto">vite</code> 8.4.2</td>
 <td>Passes (latest)</td>
 <td>Builds (latest)</td>
 </tr>
 <tr>
 <td>Lit</td>
 <td>Not tested</td>
-<td><code dir="auto">lit</code> 3.3.3, <code dir="auto">vite</code> 8.4.1, <code dir="auto">typescript</code> 7.0.2</td>
+<td><code dir="auto">lit</code> 3.3.3, <code dir="auto">vite</code> 8.4.2, <code dir="auto">typescript</code> 7.0.2</td>
 <td>Passes (latest)</td>
 <td>Builds (latest)</td>
 </tr>
 <tr>
 <td>Web Components</td>
 <td>Not tested</td>
-<td><code dir="auto">vite</code> 8.4.1, <code dir="auto">typescript</code> 7.0.2</td>
+<td><code dir="auto">vite</code> 8.4.2, <code dir="auto">typescript</code> 7.0.2</td>
 <td>Passes (latest)</td>
 <td>Builds (latest)</td>
 </tr>
 <tr>
 <td>Plain TypeScript</td>
 <td>Not tested</td>
-<td><code dir="auto">vite</code> 8.4.1, <code dir="auto">typescript</code> 7.0.2</td>
+<td><code dir="auto">vite</code> 8.4.2, <code dir="auto">typescript</code> 7.0.2</td>
 <td>Passes (latest)</td>
 <td>Builds (latest)</td>
 </tr>
@@ -173,13 +173,13 @@
 </tbody>
 </table>
 <p>Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher was opened in a browser only for Preact, at its minimal and latest versions. For the other frameworks, check it in your own app before relying on it.</p>
-<p>Node.js 22.18, 24 and 26 are the tested versions. The <a href="../../contributing/test-coverage-and-release/#compatibility-matrix">compatibility matrix</a> lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the TypeScript build config (<code dir="auto">tsdown.config.ts</code>), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor.</p>
+<p>Node.js 22.18, 24 and 26 are the tested versions. The <a href="../../contributing/test-coverage-and-release/#compatibility-matrix">compatibility matrix</a> lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the TypeScript build config (<code dir="auto">tsdown.config.ts</code>), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor. The React Router 8 example needs Node.js 22.22 or later.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="combinations-that-are-not-tested">Combinations that are not tested</h2><a class="sl-anchor-link" href="#combinations-that-are-not-tested"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Combinations that are not tested”</span></a></div>
 <p>For why each minimum version is the lowest that works, and which releases fail, see <a href="../version-notes/">Version notes</a>.</p>
 <ul>
 <li>Two frameworks in one project, such as React and Svelte together.</li>
 <li>Runtime delivery in Astro. Astro components render on the server, so runtime switching needs a client island, which has not been built.</li>
-<li>Minimal versions of TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Only the latest versions in the table were tested.</li>
+<li>Minimal versions of TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions in the table were tested.</li>
 <li>Vue. The plugin does not read <code dir="auto">.vue</code> files, so <code dir="auto">t()</code> calls in Vue components are not extracted.</li>
 <li>Frameworks and bundlers not listed above, such as Qwik and Next.js.</li>
 </ul>
@@ -214,7 +214,7 @@
 <td><a href="https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start"><code dir="auto">examples/framework-tanstack-start/</code></a> (committed translations, no API key)</td>
 </tr>
 <tr>
-<td>React Router 7</td>
+<td>React Router 8</td>
 <td><a href="https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router"><code dir="auto">examples/framework-react-router/</code></a> (committed translations, no API key)</td>
 </tr>
 <tr>
@@ -235,5 +235,5 @@
 </tr>
 </tbody>
 </table>
-<p>The Svelte, Solid, Preact, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript examples have <code dir="auto">build:de</code> and <code dir="auto">build:runtime</code> scripts. The Astro example has only build scripts, and the React example has neither.</p>
+<p>The Svelte, Solid, Preact, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript examples have <code dir="auto">build:de</code> and <code dir="auto">build:runtime</code> scripts. The Astro example has only build scripts, and the React example has neither.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/i18n-works/reference/versioning/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Versioning and releases</span></span></a><a href="/i18n-works/reference/adapters/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Adapters</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

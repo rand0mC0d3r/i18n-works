@@ -1,13 +1,13 @@
 ---
-title: Install in React Router 7
-description: Set up i18n-works in a React Router 7 project. Add i18nWorks() before reactRouter() and set include so the app/ folder is scanned.
+title: Install in React Router 8
+description: Set up i18n-works in a React Router 8 project. Add i18nWorks() before reactRouter() and set include so the app/ folder is scanned.
 ---
 
-Complete [steps 1 to 3](../) first. This page covers the React Router 7 part of step 4.
+Complete [steps 1 to 3](../) first. This page covers the React Router 8 part of step 4.
 
-## Install React Router 7 and its Vite plugin
+## Install React Router 8 and its Vite plugin
 
-The example pins `react-router` 7.18.7 with React 19.3.1.
+The example pins `react-router` 8.5.3 with React 19.3.1. React Router 8 needs Node.js 22.22 or later, which is higher than the 22.18 floor for i18n-works itself.
 
 ```sh
 npm install react-router @react-router/node

@@ -7,7 +7,7 @@ Complete [steps 1 to 3](../) first. This page covers the Preact part of step 4.
 
 ## Install Preact and its Vite preset
 
-`preact` 10.5.2 with `@preact/preset-vite` 2.5.0 and Vite 4.4.0 is the minimum tested combination. `preact` 10.5.0 and 10.5.1 do not build, because their `preact/jsx-runtime` export points to a file that is not in the package. Preact 11.3.0 with `@preact/preset-vite` 2.10.6 and Vite 8.4.1 is the latest tested.
+`preact` 10.5.2 with `@preact/preset-vite` 2.5.0 and Vite 4.4.0 is the minimum tested combination. `preact` 10.5.0 and 10.5.1 do not build, because their `preact/jsx-runtime` export points to a file that is not in the package. Preact 11.3.0 with `@preact/preset-vite` 2.10.6 and Vite 8.4.2 is the latest tested.
 
 ```sh
 npm install preact

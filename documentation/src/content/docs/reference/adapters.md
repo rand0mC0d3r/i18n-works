@@ -68,7 +68,7 @@ Only Svelte and Astro need a source adapter. The other platforms use ordinary Ja
 | Svelte           | `.svelte` and JavaScript     | `svelteAdapter` | Passes | Builds                |
 | Astro            | `.astro`                     | `astroAdapter`  | Passes | Not verified          |
 | TanStack Start   | JavaScript and TypeScript    | None            | Passes | Builds                |
-| React Router 7   | JavaScript and TypeScript    | None            | Passes | Builds                |
+| React Router 8   | JavaScript and TypeScript    | None            | Passes | Builds                |
 | Lit              | JavaScript and TypeScript    | None            | Passes | Builds                |
 | Web Components   | JavaScript and TypeScript    | None            | Passes | Builds                |
 | Plain TypeScript | JavaScript and TypeScript    | None            | Passes | Builds                |
@@ -96,7 +96,7 @@ These are documented as unsupported or untested. The repository has no roadmap, 
 - **Astro runtime delivery.** Needs a client island, which has not been built.
 - **Server-side runtime switching.** Not tested.
 - **Two frameworks in one project.** Not tested.
-- **Minimal versions** of TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Only the latest versions are tested.
+- **Minimal versions** of TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions are tested.
 - **Extraction beyond `t()`.** JSX text and attributes, template literals, Markdown and rich-text components are not extracted.
 - **Output formats.** `.po` and XLIFF catalogues are not produced. See [Comparison](../comparison/).
 - **Custom source adapters in the Vite plugin.** The plugin has no option to add them. See [Packages](../packages/).
