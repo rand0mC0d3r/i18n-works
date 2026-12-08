@@ -87,6 +87,7 @@
   },
   "devDependencies": {
     "@i18n-works/esbuild": "0.1.44",
+    "@i18n-works/rollup": "0.1.44",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "esbuild": "0.28.2",
@@ -95,6 +96,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.53.0",
     "rolldown": "1.4.0",
+    "rollup": "4.70.1",
     "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.60.2",
     "tsdown": "0.23.9",

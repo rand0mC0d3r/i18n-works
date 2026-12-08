@@ -8,13 +8,22 @@ import type { UnpluginInstance, UnpluginOptions } from "unplugin";
 import { configureDevServer, hotUpdate } from "./dev-server.js";
 import type { LoadEnv, OptionsLoader } from "./options-file.js";
 import type { PluginSession } from "./session.js";
-import { activate, applyConfig, createSession, ESBUILD_REPORT, loadRuntime, RUNTIME_MODULE_ID } from "./session.js";
+import {
+  activate,
+  applyConfig,
+  createSession,
+  ESBUILD_REPORT,
+  loadCatalogue,
+  loadRuntime,
+  RUNTIME_MODULE_ID,
+} from "./session.js";
 import { reporterFor } from "./sync-report.js";
+import type { Reporter } from "./sync-report.js";
 import { transformFile } from "./transform.js";
 import type { TransformOutput } from "./transform.js";
 
-/** Esbuild has no mode, so its options are loaded as the CLI loads them: a production build. */
-const ESBUILD_ENV: LoadEnv = { command: "build", mode: "production" };
+/** Esbuild and Rollup have no mode, so their options are loaded as the CLI loads them: a production build. */
+const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
 
 type TransformCode = (
   this: { warn(message: string): void },
@@ -22,9 +31,16 @@ type TransformCode = (
   id: string,
 ) => Promise<null | TransformOutput>;
 
+/** The parts of Rollup's hook context that the plugin logs through. */
+interface RollupContext {
+  error(message: string): never;
+  info(message: string): void;
+  warn(message: string): void;
+}
+
 /** Loads and validates the options for esbuild. Watch-mode rebuilds await the same promise, so the file is read once. */
 async function prepareEsbuild(session: PluginSession, loadOptions: OptionsLoader): Promise<void> {
-  await applyConfig(session, loadOptions, session.root, ESBUILD_ENV);
+  await applyConfig(session, loadOptions, session.root, BUILD_ENV);
   activate(session, { command: "build", root: session.root }, ESBUILD_REPORT, session.sourcemap);
 }
 
@@ -89,12 +105,38 @@ function viteOverrides(
 }
 
 /**
- * Builds the i18n-works plugin for Vite and esbuild. The options come from `loadOptions`, which each bundler entry
- * point points at its config file. Tests pass their own loader so they can use provider objects that a config file
- * cannot hold. `adapters` parse the framework files, such as Svelte or Astro components, that the plugin translates.
+ * Rollup has no config hook, so its options are loaded on the first build, as esbuild's are. Rollup hooks log through
+ * their own context, so errors stop the build and messages reach Rollup's log, as they do for Vite.
+ */
+function rollupOverrides(session: PluginSession, loadOptions: OptionsLoader): NonNullable<UnpluginOptions["rollup"]> {
+  let loaded: Promise<void> | undefined;
+  return {
+    async buildStart(this: RollupContext): Promise<void> {
+      const report: Reporter = {
+        error: (m) => this.error(m),
+        info: (m) => this.info(m),
+        warn: (m) => this.warn(m),
+      };
+      loaded ??= Promise.resolve(applyConfig(session, loadOptions, session.root, BUILD_ENV));
+      await loaded;
+      activate(session, { command: "build", root: session.root }, report, session.sourcemap);
+      await session.syncer.sync(report);
+    },
+    // Rollup has no JSON loader, so catalogues are served here. Replacing `load` drops the shared hook, so it is kept.
+    async load(id: string): Promise<string | undefined> {
+      return loadRuntime(session, id) ?? (await loadCatalogue(session, id));
+    },
+  };
+}
+
+/**
+ * Builds the i18n-works plugin for Vite, esbuild and Rollup. The options come from `loadOptions`, which each bundler
+ * entry point points at its config file. Tests pass their own loader so they can use provider objects that a config
+ * file cannot hold. `adapters` parse the framework files, such as Svelte or Astro components, that the plugin
+ * translates.
  *
  * Vite loads and validates the options in its `config` hook, so a bad configuration stops Vite before the build starts.
- * esbuild has no hook that runs before setup, so its options are loaded on the first build.
+ * esbuild and Rollup have no hook that runs before setup, so their options are loaded on the first build.
  */
 export function createI18nWorksUnplugin(
   loadOptions: OptionsLoader,
@@ -118,6 +160,7 @@ export function createI18nWorksUnplugin(
       resolveId(id): string | undefined {
         return id === RUNTIME_MODULE ? RUNTIME_MODULE_ID : undefined;
       },
+      rollup: rollupOverrides(session, loadOptions),
       transform: transformCode,
       vite: viteOverrides(session, loadOptions, transformCode),
     };

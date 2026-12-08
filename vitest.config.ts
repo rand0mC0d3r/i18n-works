@@ -39,6 +39,10 @@ export default defineConfig({
         find: /^@i18n-works\/esbuild$/u,
         replacement: fileURLToPath(new URL("./packages/esbuild/src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@i18n-works\/rollup$/u,
+        replacement: fileURLToPath(new URL("./packages/rollup/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {

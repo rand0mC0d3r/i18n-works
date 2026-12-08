@@ -1,5 +1,5 @@
 export { DEFAULT_ADAPTERS } from "./adapters.js";
-export { loadOptionsFile } from "./options-file.js";
+export { importBundledModule, loadOptionsFile } from "./options-file.js";
 export type { LoadEnv, OptionsLoader } from "./options-file.js";
 export { createI18nWorksUnplugin } from "./plugin.js";
 export { reporterFor, reportLocales } from "./sync-report.js";

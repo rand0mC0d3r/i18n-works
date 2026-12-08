@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import {
   CONFIG_FILE_NAME,
   configFilePath,
@@ -129,4 +131,10 @@ export function loadRuntime(session: PluginSession, id: string): string | undefi
     session.syncer.sourceLocale,
     session.servedReloadOnSwitch,
   );
+}
+
+/** Serves a catalogue JSON file as a JavaScript module, for bundlers that cannot parse JSON without a plugin. */
+export async function loadCatalogue(session: PluginSession, id: string): Promise<string | undefined> {
+  if (!Object.values(session.syncer.state.catalogFiles).includes(id)) return undefined;
+  return `export default ${await readFile(id, "utf8")};`;
 }

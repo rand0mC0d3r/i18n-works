@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
+import { rm, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 import { CONFIG_FILE_NAME, configFilePath, pluginError } from "@i18n-works/core";
 
@@ -15,6 +18,21 @@ const EXAMPLE = `export default {
     locales: ["en", "de"],
     sourceLocale: "en",
   };`;
+
+/**
+ * Evaluates bundled ES module code and returns its default export. The code is written beside `file` so relative paths
+ * in it resolve the same way, then removed once it has been imported.
+ */
+export async function importBundledModule(file: string, code: string): Promise<unknown> {
+  const bundled = `${file}.${randomUUID()}.mjs`;
+  await writeFile(bundled, code);
+  try {
+    const mod = (await import(pathToFileURL(bundled).href)) as { default?: unknown };
+    return mod.default;
+  } finally {
+    await rm(bundled, { force: true });
+  }
+}
 
 /**
  * Reads `vite-i18n.config.js` from `root`, using `importFile` to evaluate it with the bundler's own loader. A missing

@@ -33,6 +33,7 @@ export default defineConfig({
                 { label: "Plain TypeScript", slug: "getting-started/installation/typescript" },
                 { label: "Astro", slug: "getting-started/installation/astro" },
                 { label: "esbuild", slug: "getting-started/installation/esbuild" },
+                { label: "Rollup", slug: "getting-started/installation/rollup" },
               ],
             },
             { label: "Installation with AI", slug: "getting-started/installation-with-ai" },

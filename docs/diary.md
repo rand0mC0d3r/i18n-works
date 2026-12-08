@@ -403,3 +403,22 @@ knip reports a test import of a workspace package as unlisted unless the root `p
 - Put bundler-specific behaviour in the wrapper package or in `viteOverrides`. Keep the shared hooks free of Vite or esbuild types.
 - esbuild loads `vite-i18n.config.js` once per plugin instance, on the first `buildStart`. Watch rebuilds reuse the cached result, and esbuild has no HMR.
 - Add new workspace packages to `MANIFESTS` in [release.ts](../.github/scripts/release.ts), and to the dry-run pack and publish lists in [release.yml](../.github/workflows/release.yml).
+
+## 2026-12-09: Adding the Rollup plugin
+
+`@i18n-works/rollup` is another thin wrapper over `@i18n-works/unplugin`. It shares the config loader code with esbuild through `importBundledModule` in [options-file.ts](../packages/unplugin/src/options-file.ts), so the temporary-file import is written once.
+
+unplugin's Rollup adapter spreads `unplugin.rollup` over the plugin, the same as the Vite one. A `rollup:` key therefore replaces the shared `load` hook. `rollupOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts) must call `loadRuntime` itself and fall back to `loadCatalogue` for catalogue files, or the runtime module is lost.
+
+Rollup cannot parse JSON without `@rollup/plugin-json`. The runtime loads catalogues with dynamic `import()`, so `loadCatalogue` in [session.ts](../packages/unplugin/src/session.ts) serves each catalogue file as `export default <json>`. esbuild and Vite read JSON natively, so they do not need this.
+
+Rollup has no working-directory option. The config and the `src/` scan use `process.cwd()`, as the Rollup CLI does. Tests in [rollup-plugin.test.ts](../test/rollup-plugin.test.ts) spy on `process.cwd`.
+
+Rollup leaves the bare `i18n-works/runtime` import external. The docs therefore require `@rollup/plugin-node-resolve` in the build.
+
+ESLint flags `vi.fn()` without type parameters, and flags a `vi.fn()` passed where a `void` callback is expected. Type the mock as `vi.fn<(...) => void>()`. `max-lines-per-function` counts the whole `describe` callback, so move setup into a helper when a suite grows past 50 lines.
+
+**What to remember**
+
+- Rollup has no working-directory option, so run Rollup builds from the project root. The plugin reads the config from `process.cwd()`.
+- Any `rollup:` override in `unplugin` must also keep the shared hooks it replaces, such as `load`.

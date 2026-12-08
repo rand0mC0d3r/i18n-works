@@ -3,7 +3,7 @@ title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
-i18n-works is published as seven npm packages. Most projects install only the first one.
+i18n-works is published as eight npm packages. Most projects install only the first one.
 
 ## The packages
 
@@ -12,6 +12,7 @@ i18n-works is published as seven npm packages. Most projects install only the fi
 | `i18n-works`           | Your project uses Vite. This is the plugin and the CLI.          | The `i18nWorks()` plugin (re-exported from `@i18n-works/vite`), the `vite-i18n` CLI and the runtime entry points. |
 | `@i18n-works/vite`     | You want the Vite plugin without the CLI.                        | The `i18nWorks()` Vite plugin.                                                                                    |
 | `@i18n-works/esbuild`  | Your project builds with esbuild.                                | The `i18nWorks()` esbuild plugin.                                                                                 |
+| `@i18n-works/rollup`   | Your project builds with Rollup.                                 | The `i18nWorks()` Rollup plugin.                                                                                  |
 | `@i18n-works/unplugin` | You write an integration for another bundler.                    | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                |
 | `@i18n-works/core`     | You write your own tool on the engine, without a bundler plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime.                      |
 | `@i18n-works/svelte`   | Your own tool must extract `t()` calls from `.svelte` files.     | The Svelte source adapter.                                                                                        |
@@ -28,11 +29,12 @@ i18n-works
 └── @i18n-works/astro  ──> @i18n-works/core
 
 @i18n-works/esbuild ──> @i18n-works/core, @i18n-works/unplugin
+@i18n-works/rollup  ──> @i18n-works/core, @i18n-works/unplugin
 ```
 
 `i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`vite-i18n.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
 
-All seven packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All eight packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
@@ -46,6 +48,7 @@ Peer dependencies are not installed as part of i18n-works. Your package manager 
 | `i18n-works`          | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
 | `@i18n-works/vite`    | `vite` `>=4.4.0`              | Yes      | Running the build.                            |
 | `@i18n-works/esbuild` | `esbuild` `>=0.17.0`          | Yes      | Running the build.                            |
+| `@i18n-works/rollup`  | `rollup` `>=4.0.0`            | Yes      | Running the build.                            |
 | `@i18n-works/core`    | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
 | `@i18n-works/svelte`  | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
 | `@i18n-works/astro`   | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
@@ -73,6 +76,16 @@ npm install -D @i18n-works/esbuild esbuild i18n-works
 ```
 
 Add the plugin to your esbuild build. The [esbuild guide](../../getting-started/installation/esbuild/) has the full setup.
+
+### A Rollup project
+
+Install `@i18n-works/rollup`, `rollup`, `i18n-works` and `@rollup/plugin-node-resolve`. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. Rollup leaves that bare import external, so node-resolve must be listed in the build:
+
+```sh
+npm install -D @i18n-works/rollup rollup i18n-works @rollup/plugin-node-resolve
+```
+
+Add the plugin to your Rollup build. The [Rollup guide](../../getting-started/installation/rollup/) has the full setup.
 
 ### Your own tool on the engine
 

@@ -1,8 +1,8 @@
 # @i18n-works/unplugin
 
-The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It is built on [unplugin](https://github.com/unjs/unplugin), so one implementation serves Vite and esbuild.
+The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It is built on [unplugin](https://github.com/unjs/unplugin), so one implementation serves Vite, esbuild and Rollup.
 
-Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) for Vite, or [`@i18n-works/esbuild`](https://www.npmjs.com/package/@i18n-works/esbuild) for esbuild. Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
+Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) for Vite, [`@i18n-works/esbuild`](https://www.npmjs.com/package/@i18n-works/esbuild) for esbuild, or [`@i18n-works/rollup`](https://www.npmjs.com/package/@i18n-works/rollup) for Rollup. Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
 
 ```sh
 npm install @i18n-works/unplugin

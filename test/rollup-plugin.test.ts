@@ -1,0 +1,108 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
+import i18nWorks, { loadRollupConfig } from "@i18n-works/rollup";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import { rollup } from "rollup";
+import type { OutputChunk, Plugin } from "rollup";
+
+const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
+const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;
+const OPTIONS = { locales: ["en", "de"], sourceLocale: "en" };
+
+async function createProject(): Promise<string> {
+  const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-rollup-"));
+  await mkdir(path.join(root, "src"));
+  await writeFile(path.join(root, "src", "app.js"), ENTRY);
+  await writeFile(path.join(root, "vite-i18n.config.js"), CONFIG);
+  return root;
+}
+
+/** Bundles the entry with the plugin and returns the code of the output chunk. */
+async function runBuild(root: string, plugin: Plugin): Promise<string> {
+  const bundle = await rollup({ input: path.join(root, "src", "app.js"), logLevel: "silent", plugins: [plugin] });
+  try {
+    const { output } = await bundle.generate({ format: "es" });
+    const [entry] = output as [OutputChunk];
+    return entry.code;
+  } finally {
+    await bundle.close();
+  }
+}
+
+describe("rollup plugin", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createProject();
+    // Rollup has no working-directory option, so the config is read from the current directory, as the Rollup CLI does.
+    vi.spyOn(process, "cwd").mockReturnValue(root);
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await rm(root, { force: true, recursive: true });
+  });
+
+  it("returns a plugin named i18n-works that takes no options", () => {
+    expect(i18nWorks()).toMatchObject({ name: "i18n-works" });
+    expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(/no longer takes options/u);
+  });
+
+  it("builds an entry that uses the runtime, with options from vite-i18n.config.js", async () => {
+    await expect(runBuild(root, i18nWorks())).resolves.toContain("Save");
+  });
+
+  it("fails the build when vite-i18n.config.js is missing", async () => {
+    await rm(path.join(root, "vite-i18n.config.js"));
+    await expect(runBuild(root, i18nWorks())).rejects.toThrow(/vite-i18n\.config\.js was not found/u);
+  });
+
+  it("sends the sync notices to Rollup's log", async () => {
+    const onLog = vi.fn<(level: string, log: { message: string }) => void>();
+    const bundle = await rollup({ input: path.join(root, "src", "app.js"), onLog, plugins: [i18nWorks()] });
+    await bundle.close();
+
+    expect(onLog.mock.calls.map(([level, log]) => [level, log.message])).toContainEqual([
+      "info",
+      expect.stringContaining("no translation"),
+    ]);
+  });
+
+  it("loads the options once across rebuilds, as watch mode does", async () => {
+    const loadOptions = vi.fn<() => typeof OPTIONS>(() => OPTIONS);
+    const plugin = createI18nWorksUnplugin(loadOptions).rollup();
+
+    await runBuild(root, plugin);
+    await runBuild(root, plugin);
+
+    expect(loadOptions).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("loadRollupConfig", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createProject();
+  });
+
+  afterEach(async () => {
+    await rm(root, { force: true, recursive: true });
+  });
+
+  it("bundles the config file so it can import sibling modules", async () => {
+    await mkdir(path.join(root, "config"));
+    await writeFile(path.join(root, "config", "locales.js"), `export const locales = ["en", "fr"];\n`);
+    await writeFile(
+      path.join(root, "vite-i18n.config.js"),
+      `import { locales } from "./config/locales.js";\nexport default { locales, sourceLocale: "en" };\n`,
+    );
+
+    await expect(loadRollupConfig(root, { command: "build", mode: "production" })).resolves.toStrictEqual({
+      locales: ["en", "fr"],
+      sourceLocale: "en",
+    });
+  });
+});
