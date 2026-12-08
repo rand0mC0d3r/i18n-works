@@ -489,3 +489,11 @@ Vite 8 lists esbuild as an optional peer, so an npm install of the floor rows fa
 **What to remember**
 
 - Check a runtime fix in the built output (`dist/`) and in a real consumer, not only in unit tests. The consumer smoke found the listener problem and the webpack floor.
+
+## 2026-12-09: The release bump must pin devDependencies too
+
+`set-version` in [release.ts](../.github/scripts/release.ts) pins `@i18n-works/*` entries under `dependencies` only. The root `devDependencies` kept `0.1.44`, so `bun install --lockfile-only` in the `prepare` job of [release.yml](../.github/workflows/release.yml) could not match the workspace packages at the new version and asked the registry for `@i18n-works/bundler-*@0.1.44`, which returned 404. The script now pins both fields.
+
+**What to remember**
+
+- Any `@i18n-works/*` pin must move with the version bump, in `dependencies` and `devDependencies`. Run `bun install --lockfile-only` against a copy of the repo after changing the release script, because CI runs it without `node_modules`.

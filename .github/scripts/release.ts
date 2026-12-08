@@ -44,6 +44,7 @@ interface CoverageSummary {
 }
 interface PackageJson {
   dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
   version?: string;
 }
@@ -205,9 +206,10 @@ function setVersionCommand(version: string): void {
   for (const file of MANIFESTS) {
     const manifest = JSON.parse(readFileSync(file, "utf8")) as PackageJson;
     manifest.version = version;
-    const dependencies = manifest.dependencies ?? {};
-    for (const name of Object.keys(dependencies)) {
-      if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;
+    for (const dependencies of [manifest.dependencies ?? {}, manifest.devDependencies ?? {}]) {
+      for (const name of Object.keys(dependencies)) {
+        if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;
+      }
     }
     writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
   }
