@@ -40,6 +40,7 @@ async function runBuild(plugin: ReturnType<typeof i18nWorks>): Promise<void> {
   hooks.config({ root }, { command: "build", mode: "test" });
   hooks.configResolved({ build: { sourcemap: false }, root });
   await hooks.buildStart.call({
+    addWatchFile: vi.fn<(file: string) => void>(),
     error(message: string) {
       throw new Error(message);
     },
@@ -132,6 +133,7 @@ describe("i18nWorks hot updates", () => {
     hooks.config({ root }, { command: "build", mode: "test" });
     hooks.configResolved({ build: { sourcemap: false }, logger, root });
     await hooks.buildStart.call({
+      addWatchFile: vi.fn<(file: string) => void>(),
       error(message: string) {
         throw new Error(message);
       },
@@ -155,6 +157,7 @@ describe("i18nWorks hot updates", () => {
 describe("plugin hooks", () => {
   type Hooks = {
     config: (this: unknown, userConfig: { root: string }, env: { command: string; mode: string }) => void;
+    configResolved: (config: { build: { sourcemap: boolean }; command: string; root: string }) => void;
     load: (this: unknown, id: string) => unknown;
     resolveId: (this: unknown, id: string) => unknown;
   };
@@ -163,6 +166,7 @@ describe("plugin hooks", () => {
   it("resolves and loads the runtime module, and leaves other ids alone", () => {
     const hooks = i18nWorks({ locales: ["en", "de"], provider: noopProvider }) as unknown as Hooks;
     hooks.config({ root: process.cwd() }, { command: "build", mode: "test" });
+    hooks.configResolved({ build: { sourcemap: false }, command: "build", root: process.cwd() });
     expect(hooks.resolveId.call({}, "virtual:i18n-works")).toBe("\0virtual:i18n-works");
     expect(hooks.resolveId.call({}, "/app/src/App.tsx")).toBeUndefined();
     expect(hooks.load.call({}, "\0virtual:i18n-works")).toContain("export");

@@ -34,7 +34,7 @@ The plugin takes no arguments. Passing options throws an error that points to `i
 
 Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
 
-webpack has no config loader for this file, so the plugin loads it with Node's own module loader. Node runs the file as it is: it must be plain ES module code, and TypeScript or extensionless sibling imports are not bundled. The file is loaded once, on the first build.
+webpack has no config loader for this file, so the plugin loads it with Node's own module loader. Node runs the file as it is: it must be plain ES module code, and TypeScript or extensionless sibling imports are not bundled. The file is loaded on the first build, and reloaded when it changes.
 
 ## Working directory
 
@@ -42,7 +42,7 @@ The plugin takes the webpack `context` as the project root and reads `i18n-works
 
 ## Watch mode
 
-`webpack --watch` and `webpack serve` rebuild when source files change, and each rebuild syncs the source files again. Watch rebuilds reuse the loaded options, so restart the watcher after changing `i18n-works.config.js`.
+`webpack --watch` and `webpack serve` rebuild when source files change, and each rebuild syncs the source files again. In watch mode, a change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher.
 
 ## Dependencies
 
@@ -50,9 +50,9 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 
 ## Peer dependencies
 
-| Peer dependency | Version   | Notes                                  |
-| --------------- | --------- | -------------------------------------- |
-| `webpack`       | `>=5.0.0` | The tests run against webpack 5.113.0. |
+| Peer dependency | Version    | Notes                                                                                                                  |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `webpack`       | `>=5.61.0` | The tests run against webpack 5.113.0. Earlier 5.x releases hash modules with MD4, which Node 17+ (OpenSSL 3) rejects. |
 
 ## Related
 

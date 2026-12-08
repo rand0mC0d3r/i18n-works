@@ -134,3 +134,26 @@ describe("webpack plugin", () => {
     expect(loadOptions).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("webpack plugin watch mode", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createProject();
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await rm(root, { force: true, recursive: true });
+  });
+
+  it("watches every catalogue, so a hand edit triggers a rebuild", async () => {
+    const compiler = createCompiler(root, [i18nWorks()]);
+    let built: undefined | { fileDependencies: { has(file: string): boolean } };
+    compiler.hooks.done.tap("test", ({ compilation }) => {
+      built = compilation;
+    });
+    await buildWith(root, compiler);
+    expect(built?.fileDependencies.has(path.join(root, ".i18n-works", "locales", "de.json"))).toBeTruthy();
+  });
+});

@@ -49,6 +49,40 @@ describe("i18nWorks plugin build output", () => {
   });
 });
 
+describe("i18nWorks plugin watch files", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
+
+  it("watches every catalogue and the options file at build start, so an edit triggers a rebuild", async () => {
+    await writeFile(srcFile(), SOURCE);
+    const hooks = start({ locales: ["en", "de"], provider: fakeProvider() });
+    const ctx = context();
+    await hooks.buildStart.call(ctx);
+    expect(ctx.addWatchFile).toHaveBeenCalledWith(fixture.localeFile("en"));
+    expect(ctx.addWatchFile).toHaveBeenCalledWith(fixture.localeFile("de"));
+    expect(ctx.addWatchFile).toHaveBeenCalledWith(path.join(fixture.root, "i18n-works.config.js"));
+  });
+
+  it("still watches the catalogues when the sync fails", async () => {
+    await writeFile(srcFile(), SOURCE);
+    const provider = { translate: vi.fn<() => Promise<never>>(() => Promise.reject(new Error("offline"))) };
+    const hooks = start({ locales: ["en", "de"], provider });
+    const ctx = context();
+    await expect(hooks.buildStart.call(ctx)).rejects.toThrow(/offline/u);
+    expect(ctx.addWatchFile).toHaveBeenCalledWith(fixture.localeFile("de"));
+  });
+
+  it("registers the catalogues again on each transform, which is where esbuild collects watch files", async () => {
+    await writeFile(srcFile(), SOURCE);
+    const hooks = start({ locales: ["en", "de"], provider: fakeProvider() });
+    const ctx = context();
+    await hooks.buildStart.call(ctx);
+    ctx.addWatchFile.mockClear();
+    await hooks.transform.call(ctx, SOURCE, srcFile());
+    expect(ctx.addWatchFile).toHaveBeenCalledWith(fixture.localeFile("de"));
+  });
+});
+
 describe("i18nWorks plugin transform results", () => {
   const fixture = usePluginFixture();
   const { srcFile, start } = fixture;
@@ -98,6 +132,16 @@ describe("i18nWorks plugin runtime and unindexed files", () => {
     const componentOnly = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() });
     await componentOnly.buildStart.call(context());
     expect(componentOnly.load(`\0${RUNTIME_MODULE}`)).not.toContain("location.reload()");
+  });
+
+  it("serves the Vite hot-update listener only from the dev server, not in builds", async () => {
+    const dev = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() }, "serve");
+    await dev.buildStart.call(context());
+    expect(dev.load(`\0${RUNTIME_MODULE}`)).toContain("import.meta.hot");
+
+    const build = start({ delivery: "runtime", locales: ["en", "de"], provider: fakeProvider() });
+    await build.buildStart.call(context());
+    expect(build.load(`\0${RUNTIME_MODULE}`)).not.toContain("import.meta.hot");
   });
 
   it("returns null from transform for files that are not indexed", async () => {

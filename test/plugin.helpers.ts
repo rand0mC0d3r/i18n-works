@@ -17,6 +17,7 @@ export const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t
 export const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 
 export interface Ctx {
+  addWatchFile: ReturnType<typeof vi.fn>;
   error: ReturnType<typeof vi.fn>;
   info: ReturnType<typeof vi.fn>;
   warn: ReturnType<typeof vi.fn>;
@@ -56,6 +57,7 @@ export interface PluginFixture {
 }
 
 export const context = (): Ctx => ({
+  addWatchFile: vi.fn<(file: string) => void>(),
   error: vi.fn<(message: string) => never>((message) => {
     throw new Error(message);
   }),

@@ -28,20 +28,39 @@ const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
 
 /** The parts of a webpack or rspack compiler that the plugin reads. Both expose them under `options`. */
 interface CompilerLike {
+  hooks: {
+    afterCompile: { tap(name: string, hook: (compilation: WatchedCompilation) => void): void };
+  };
   options: { context?: string; devtool?: unknown };
 }
 
+/** The part of a webpack or rspack compilation that records the files a build depends on. */
+interface WatchedCompilation {
+  fileDependencies: { add(file: string): unknown };
+}
+
 type TransformCode = (
-  this: { warn(message: string): void },
+  this: { addWatchFile(file: string): void; warn(message: string): void },
   code: string,
   id: string,
 ) => Promise<null | TransformOutput>;
 
-/** The parts of Rollup's hook context that the plugin logs through. */
+/** The parts of Rollup's hook context that the plugin logs through and registers watched files with. */
 interface RollupContext {
+  addWatchFile(file: string): void;
   error(message: string): never;
   info(message: string): void;
   warn(message: string): void;
+}
+
+/**
+ * Catalogues are build inputs: a rebuild reads them back as the previous translations, so a hand edit is kept on the
+ * next sync. The options file is read on each rebuild, so editing it also needs one. Watching both makes the bundler
+ * rebuild when either changes.
+ */
+function watchedFiles(session: PluginSession): string[] {
+  const config = session.configPath === "" ? [] : [session.configPath];
+  return [...Object.values(session.syncer.state.catalogFiles), ...config];
 }
 
 /**
@@ -83,11 +102,13 @@ function optionsReloader(session: PluginSession, loadOptions: OptionsLoader): ()
  */
 function transformHook(session: PluginSession, indexing: () => Promise<void> | undefined): TransformCode {
   return async function transformCode(
-    this: { warn(message: string): void },
+    this: { addWatchFile(file: string): void; warn(message: string): void },
     code: string,
     id: string,
   ): Promise<null | TransformOutput> {
     await indexing()?.catch(() => undefined);
+    // Each module records the watch files here, because esbuild cannot add them in `buildStart`.
+    for (const file of watchedFiles(session)) this.addWatchFile(file);
     return transformFile(session, code, id, (message) => {
       this.warn(message);
     });
@@ -111,12 +132,16 @@ function compilerOverride(session: PluginSession): (compiler: CompilerLike) => v
   return (compiler): void => {
     session.root = path.resolve(compiler.options.context ?? process.cwd());
     session.sourcemap = Boolean(compiler.options.devtool);
+    // Each compilation starts with an empty dependency list, so the catalogues are added to every one.
+    compiler.hooks.afterCompile.tap("i18n-works", (compilation) => {
+      for (const file of watchedFiles(session)) compilation.fileDependencies.add(file);
+    });
   };
 }
 
 /** The parts of webpack's normal module factory that the runtime request is renamed through. */
 interface WebpackCompilerLike extends CompilerLike {
-  hooks: {
+  hooks: CompilerLike["hooks"] & {
     normalModuleFactory: {
       tap(name: string, hook: (factory: { hooks: { beforeResolve: BeforeResolveHook } }) => void): void;
     };
@@ -149,11 +174,15 @@ function viteOverrides(
 ): NonNullable<UnpluginOptions["vite"]> {
   return {
     async buildStart(): Promise<void> {
-      await session.syncer.sync({
-        error: (m) => this.error(m),
-        info: (m) => this.info(m),
-        warn: (m) => this.warn(m),
-      });
+      try {
+        await session.syncer.sync({
+          error: (m) => this.error(m),
+          info: (m) => this.info(m),
+          warn: (m) => this.warn(m),
+        });
+      } finally {
+        for (const file of watchedFiles(session)) this.addWatchFile(file);
+      }
     },
     closeBundle(): void {
       clearTimeout(session.watchTimer);
@@ -195,7 +224,11 @@ function rollupOverrides(session: PluginSession, reload: () => Promise<void>): N
       };
       await reload();
       activate(session, { command: "build", root: session.root }, report, session.sourcemap);
-      await session.syncer.sync(report);
+      try {
+        await session.syncer.sync(report);
+      } finally {
+        for (const file of watchedFiles(session)) this.addWatchFile(file);
+      }
     },
     // Rollup has no JSON loader, so catalogues are served here. Replacing `load` drops the shared hook, so it is kept.
     async load(id: string): Promise<string | undefined> {

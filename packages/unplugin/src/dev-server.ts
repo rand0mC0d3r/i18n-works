@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { CONFIG_FILE_NAME, pluginMessage } from "@i18n-works/core";
+import { CONFIG_FILE_NAME, pluginMessage, readLocaleFile, sameCatalog } from "@i18n-works/core";
 
 import { needsReloadOnSwitch, RUNTIME_MODULE_ID, UPDATE_EVENT, WATCH_DEBOUNCE_MS } from "./session.js";
 import type { DevServer, PluginSession } from "./session.js";
@@ -68,9 +68,25 @@ export function configureDevServer(session: PluginSession, devServer: DevServer)
   devServer.watcher.on("change", (file): void => void restartForConfigChange(session, devServer, file));
 }
 
+/**
+ * True when a catalogue on disk differs from the one in memory. The plugin's own writes match memory, so they are
+ * skipped.
+ */
+async function isHandEditedCatalogue(session: PluginSession, file: string): Promise<boolean> {
+  const { catalogFiles, catalogs } = session.syncer.state;
+  const locale = Object.keys(catalogFiles).find((name) => catalogFiles[name] === file);
+  if (locale === undefined) return false;
+  const onDisk = await readLocaleFile(file);
+  return !sameCatalog(catalogs.get(locale), onDisk.messages);
+}
+
 export async function hotUpdate(session: PluginSession, file: string): Promise<[] | undefined> {
   // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
-  if (file.startsWith(session.syncer.localesDir() + path.sep)) return [];
+  // A hand edit that differs from memory is re-synced, so it is read back as the translation, as other bundlers do on rebuild.
+  if (file.startsWith(session.syncer.localesDir() + path.sep)) {
+    if (await isHandEditedCatalogue(session, file)) scheduleRetranslate(session);
+    return [];
+  }
   if (!session.syncer.state.fileMessages.has(file)) return undefined;
   await retranslate(session, file);
   return undefined;

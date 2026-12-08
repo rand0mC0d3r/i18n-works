@@ -34,7 +34,7 @@ console.log(t("Save"));
 
 The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
 
-The config file is bundled with esbuild before it is loaded, so it can import sibling modules. It is loaded once for each plugin instance, when the first build starts. Watch rebuilds reuse the loaded options, so restart the watcher after changing `i18n-works.config.js`.
+The config file is bundled with esbuild before it is loaded, so it can import sibling modules. It is loaded when the first build starts. In watch mode, a change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher.
 
 ## Watch mode
 

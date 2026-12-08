@@ -101,6 +101,7 @@ export default defineConfig({
             { label: "Packages", slug: "reference/packages" },
             { label: "Versioning and releases", slug: "reference/versioning" },
             { label: "Framework support", slug: "reference/framework-support" },
+            { label: "Bundler matrix", slug: "reference/bundler-matrix" },
             { label: "Adapters", slug: "reference/adapters" },
             { label: "Version notes", slug: "reference/version-notes" },
             { label: "Known limitations", slug: "reference/known-limitations" },

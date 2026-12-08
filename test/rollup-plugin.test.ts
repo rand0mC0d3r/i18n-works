@@ -69,16 +69,6 @@ describe("rollup plugin", () => {
       expect.stringContaining("no translation"),
     ]);
   });
-
-  it("loads the options once across rebuilds, as watch mode does", async () => {
-    const loadOptions = vi.fn<() => typeof OPTIONS>(() => OPTIONS);
-    const plugin = createI18nWorksUnplugin(loadOptions).rollup();
-
-    await runBuild(root, plugin);
-    await runBuild(root, plugin);
-
-    expect(loadOptions).toHaveBeenCalledTimes(1);
-  });
 });
 
 describe("rollup plugin rebuilds", () => {
@@ -92,6 +82,29 @@ describe("rollup plugin rebuilds", () => {
   afterEach(async () => {
     vi.restoreAllMocks();
     await rm(root, { force: true, recursive: true });
+  });
+
+  it("watches every catalogue, so a hand edit triggers a rebuild", async () => {
+    const bundle = await rollup({
+      input: path.join(root, "src", "app.js"),
+      logLevel: "silent",
+      plugins: [i18nWorks()],
+    });
+    try {
+      expect(bundle.watchFiles).toContain(path.join(root, ".i18n-works", "locales", "de.json"));
+    } finally {
+      await bundle.close();
+    }
+  });
+
+  it("loads the options once across rebuilds, as watch mode does", async () => {
+    const loadOptions = vi.fn<() => typeof OPTIONS>(() => OPTIONS);
+    const plugin = createI18nWorksUnplugin(loadOptions).rollup();
+
+    await runBuild(root, plugin);
+    await runBuild(root, plugin);
+
+    expect(loadOptions).toHaveBeenCalledTimes(1);
   });
 
   it("applies an edited config on the next build and recovers from a broken one without a restart", async () => {

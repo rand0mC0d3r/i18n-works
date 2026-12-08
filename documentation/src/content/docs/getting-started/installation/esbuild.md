@@ -98,7 +98,7 @@ Change the `outfile` in `build.mjs` to a locale-specific path, such as `dist/${p
 
 ## Watch mode
 
-`esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
+`esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
 
 ```js title="watch.mjs"
 import i18nWorks from "@i18n-works/bundler-esbuild";

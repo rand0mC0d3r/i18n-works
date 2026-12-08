@@ -51,7 +51,7 @@ Peer dependencies are not installed as part of i18n-works. Your package manager 
 | `@i18n-works/bundler-vite`     | `vite` `>=4.4.0`              | Yes      | Running the build.                            |
 | `@i18n-works/bundler-esbuild`  | `esbuild` `>=0.17.0`          | Yes      | Running the build.                            |
 | `@i18n-works/bundler-rollup`   | `rollup` `>=4.0.0`            | Yes      | Running the build.                            |
-| `@i18n-works/bundler-webpack`  | `webpack` `>=5.0.0`           | Yes      | Running the build.                            |
+| `@i18n-works/bundler-webpack`  | `webpack` `>=5.61.0`          | Yes      | Running the build.                            |
 | `@i18n-works/bundler-rspack`   | `@rspack/core` `>=2.0.0`      | Yes      | Running the build.                            |
 | `@i18n-works/core`             | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
 | `@i18n-works/framework-svelte` | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |

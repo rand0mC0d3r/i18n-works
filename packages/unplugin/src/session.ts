@@ -130,6 +130,7 @@ export function loadRuntime(session: PluginSession, id: string): string | undefi
     session.syncer.state.catalogFiles,
     session.syncer.sourceLocale,
     session.servedReloadOnSwitch,
+    session.syncer.isServing(),
   );
 }
 

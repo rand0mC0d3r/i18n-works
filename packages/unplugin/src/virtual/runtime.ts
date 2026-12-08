@@ -157,11 +157,15 @@ function translationLines(): string[] {
  *
  * With `persistLocale`, the chosen locale is stored and applied before any importer evaluates, and switching reloads
  * the page. This is needed when `t()` runs at module scope, because that text is only translated once at import time.
+ *
+ * With `hotUpdates`, the module listens for catalogue pushes from the Vite dev server. Production builds leave it out,
+ * because no dev server pushes updates there and bundlers other than Vite keep the unused listener otherwise.
  */
 export function createRuntimeModule(
   catalogFiles: Record<string, string>,
   sourceLocale: string,
   persistLocale = false,
+  hotUpdates = true,
 ): string {
   const localeChoice = persistLocale ? persistedLocaleLines() : [`export { applyLocale as setLocale };`];
   const lines = [
@@ -169,7 +173,7 @@ export function createRuntimeModule(
     ...applyLocaleLines(),
     ...translationLines(),
     ...localeChoice,
-    ...hotUpdateLines(),
+    ...(hotUpdates ? hotUpdateLines() : []),
   ];
   return `${lines.join("\n")}\n`;
 }

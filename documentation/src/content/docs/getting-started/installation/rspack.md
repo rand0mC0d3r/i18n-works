@@ -99,7 +99,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/@rspack/cli/bin/rsp
 
 ## Watch mode
 
-`rspack build --watch` rebuilds on file changes, and each rebuild syncs the source files again. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
+`rspack build --watch` rebuilds on file changes, and each rebuild syncs the source files again. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
 
 ```sh
 node --env-file=.env.local node_modules/@rspack/cli/bin/rspack.js build --watch

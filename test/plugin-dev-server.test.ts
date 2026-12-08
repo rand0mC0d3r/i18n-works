@@ -1,4 +1,4 @@
-import { rm, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { RUNTIME_MODULE } from "@i18n-works/core";
@@ -131,29 +131,32 @@ describe("i18nWorks plugin dev server hot updates", () => {
   const fixture = usePluginFixture();
   const { srcFile, start } = fixture;
 
-  it("ignores HMR updates to catalogue files and to unindexed files", async () => {
+  it("ignores the plugin's own catalogue writes and unindexed files", async () => {
     await writeFile(srcFile(), SOURCE);
     const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
     await hooks.buildStart.call(context());
     const dev = server();
     hooks.configureServer(dev);
-    await expect(
-      hooks.handleHotUpdate({ file: path.join(fixture.root, ".i18n-works/locales/de.json") }),
-    ).resolves.toStrictEqual([]);
+    await expect(hooks.handleHotUpdate({ file: fixture.localeFile("de") })).resolves.toStrictEqual([]);
     await expect(hooks.handleHotUpdate({ file: path.join(fixture.root, "src", "other.tsx") })).resolves.toBeUndefined();
+    await new Promise((resolve) => {
+      setTimeout(resolve, 250);
+    });
     expect(dev.ws.send).not.toHaveBeenCalled();
   });
 
-  it("re-translates and pushes catalogues when an indexed source file is edited", async () => {
+  it("re-syncs and pushes a hand-edited catalogue, so the edit is kept as the translation", async () => {
     await writeFile(srcFile(), SOURCE);
     const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
     await hooks.buildStart.call(context());
     const dev = server();
     hooks.configureServer(dev);
-    await writeFile(srcFile(), SOURCE.replace("Save the file", "Save the note"));
-    await hooks.handleHotUpdate({ file: srcFile() });
-    const payloads = dev.ws.send.mock.calls.map((call) => call[0] as { data?: { catalogs?: Record<string, unknown> } });
-    expect(payloads.some((p) => typeof p.data?.catalogs?.["de"] === "object")).toBeTruthy();
+    const original = await readFile(fixture.localeFile("de"), "utf8");
+    await writeFile(fixture.localeFile("de"), original.replace('"DE:Save"', '"Handmade"'));
+    await expect(hooks.handleHotUpdate({ file: fixture.localeFile("de") })).resolves.toStrictEqual([]);
+    await vi.waitFor(() => expect(dev.ws.send.mock.calls.length).toBeGreaterThan(0), { timeout: 2000 });
+    const payload = dev.ws.send.mock.calls[0]?.[0] as { data: { catalogs: Record<string, Record<string, string>> } };
+    expect(Object.values(payload.data.catalogs["de"])).toContain("Handmade");
   });
 
   it("logs an error instead of rejecting when a dev re-translation fails", async () => {
@@ -169,6 +172,23 @@ describe("i18nWorks plugin dev server hot updates", () => {
     await hooks.handleHotUpdate({ file: srcFile() });
     expect(fixture.logger.error).toHaveBeenCalledWith(expect.stringMatching(/re-translation failed: offline/u));
     expect(dev.ws.send).not.toHaveBeenCalled();
+  });
+});
+
+describe("i18nWorks plugin dev server source re-translation", () => {
+  const fixture = usePluginFixture();
+  const { srcFile, start } = fixture;
+
+  it("re-translates and pushes catalogues when an indexed source file is edited", async () => {
+    await writeFile(srcFile(), SOURCE);
+    const hooks = start({ locales: ["en", "de"], provider: fakeProvider() }, "serve");
+    await hooks.buildStart.call(context());
+    const dev = server();
+    hooks.configureServer(dev);
+    await writeFile(srcFile(), SOURCE.replace("Save the file", "Save the note"));
+    await hooks.handleHotUpdate({ file: srcFile() });
+    const payloads = dev.ws.send.mock.calls.map((call) => call[0] as { data?: { catalogs?: Record<string, unknown> } });
+    expect(payloads.some((p) => typeof p.data?.catalogs?.["de"] === "object")).toBeTruthy();
   });
 });
 

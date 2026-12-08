@@ -34,7 +34,7 @@ The plugin takes no arguments. Passing options throws an error that points to `i
 
 Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
 
-rspack has no config loader for this file, so the plugin loads it with Node's own module loader. Node runs the file as it is: it must be plain ES module code, and TypeScript or extensionless sibling imports are not bundled. The file is loaded once, on the first build.
+rspack has no config loader for this file, so the plugin loads it with Node's own module loader. Node runs the file as it is: it must be plain ES module code, and TypeScript or extensionless sibling imports are not bundled. The file is loaded on the first build, and reloaded when it changes.
 
 ## Working directory
 
@@ -42,7 +42,7 @@ The plugin takes the rspack `context` as the project root and reads `i18n-works.
 
 ## Watch mode
 
-`rspack --watch` and `rspack serve` rebuild when source files change, and each rebuild syncs the source files again. Watch rebuilds reuse the loaded options, so restart the watcher after changing `i18n-works.config.js`.
+`rspack --watch` and `rspack serve` rebuild when source files change, and each rebuild syncs the source files again. In watch mode, a change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher.
 
 ## Dependencies
 

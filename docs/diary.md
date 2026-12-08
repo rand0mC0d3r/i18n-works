@@ -458,3 +458,34 @@ This supersedes the 2026-12-09 note that esbuild loads the config once per plugi
 esbuild, Rollup and the other bundlers only see a config edit when a rebuild runs. esbuild does not watch the config file, so an edit alone does not start a rebuild, and the change is picked up on the next rebuild that a source edit triggers.
 
 Tests: the Rollup rebuild test in [rollup-plugin.test.ts](../test/rollup-plugin.test.ts) and the `loadNativeConfig` test in [options-file.test.ts](../test/options-file.test.ts) both fail on the old code and pass now.
+
+## 2026-12-09: Watch files differ per bundler, and the config must be one of them
+
+unplugin 3.7.0 adapters disagree on `addWatchFile`. esbuild throws when it is called in `buildStart`, so esbuild adds watch files per module in `transform`. Rollup and Vite accept it in `buildStart`. webpack and rspack take `compilation.fileDependencies`, which the plugin fills in an `afterCompile` tap. `watchedFiles(session)` in [plugin.ts](../packages/unplugin/src/plugin.ts) returns the catalogues and `i18n-works.config.js`, and every bundler path uses it.
+
+Before this change, editing `.i18n-works/locales/de.json` did not rebuild Rollup, and a config edit only took effect on the next source change. The fix is covered by the real-build watch tests in [rollup-plugin.test.ts](../test/rollup-plugin.test.ts), [webpack-plugin.test.ts](../test/webpack-plugin.test.ts) and [rspack-plugin.test.ts](../test/rspack-plugin.test.ts). Config registration alone is unit-tested in [plugin-build.test.ts](../test/plugin-build.test.ts).
+
+A hand edit to a catalogue is a translation override. `sync.ts` passes the file on disk as `previous`, so the next build keeps the edited text while the source is unchanged. The `dev-server.ts` `hotUpdate` path skips the plugin's own writes, so the output does not loop.
+
+**What to remember**
+
+- Register a watch file where the adapter accepts it, and test each path. A test that mocks `addWatchFile` cannot show that a real watch run rebuilds.
+- A hand edit is a translation override, not a source change. Document it as such.
+
+## 2026-12-09: The Vite hot-update listener must not reach production builds
+
+`createRuntimeModule` always emitted `if (import.meta.hot) { ... }`. webpack and rspack strip it because `import.meta.hot` is undefined in their production output, but esbuild and Rollup kept the dead code. `createRuntimeModule` now takes `hotUpdates`, and [session.ts](../packages/unplugin/src/session.ts) passes `session.syncer.isServing()`. Built output for esbuild and Rollup no longer contains `import.meta.hot`.
+
+`isServing()` reads `this.config.command`, and `config` is set only by `attach`. `attach` runs from `configResolved` or `buildStart`. Vite calls `configResolved` before `load`, so the runtime is safe there. A test that calls `load` directly must call `configResolved` first, as the runtime test in [index-plugin.test.ts](../test/index-plugin.test.ts) now does. `transform.ts` already depends on the same order.
+
+## 2026-12-09: webpack needs 5.61 and fails on earlier releases with a misleading error
+
+webpack before 5.61 hashes modules with MD4. Node 17 and later use OpenSSL 3, which rejects MD4 with `error:0308010C:digital envelope routines::unsupported`. `output.hashFunction` does not avoid it. The unplugin loader hides the cause, because it calls `callback` in both `try` and `catch`, and the user sees `callback(): The callback was already called`. That loader bug is not fixed yet, so the message stays misleading until it is. The `@i18n-works/bundler-webpack` peer is now `>=5.61.0`, and [the webpack README](../packages/bundler-webpack/README.md) documents it.
+
+## 2026-12-09: Floor installs of the tarballs need Vite pinned and a repacked lockfile
+
+Vite 8 lists esbuild as an optional peer, so an npm install of the floor rows fails with ERESOLVE unless `vite` is pinned. Vite 4.4 bundles its own esbuild. `@i18n-works/*` overrides conflict with direct dependencies at the same file path, so [compat-smoke.mjs](../scripts/compat-smoke.mjs) builds the overrides from the tarball names. After repacking a tarball, delete `node_modules` and the lockfile first, or npm keeps the old copy.
+
+**What to remember**
+
+- Check a runtime fix in the built output (`dist/`) and in a real consumer, not only in unit tests. The consumer smoke found the listener problem and the webpack floor.

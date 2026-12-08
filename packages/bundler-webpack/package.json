@@ -48,7 +48,7 @@
     "webpack": "5.113.0"
   },
   "peerDependencies": {
-    "webpack": ">=5.0.0"
+    "webpack": ">=5.61.0"
   },
   "engines": {
     "node": ">=22.18.0"

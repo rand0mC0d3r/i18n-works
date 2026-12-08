@@ -95,7 +95,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rol
 
 ## Watch mode
 
-`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. Options are loaded once, so restart the watcher after you change `i18n-works.config.js`:
+`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
 
 ```sh
 node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs --watch

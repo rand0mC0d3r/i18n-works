@@ -10,6 +10,12 @@ describe("runtime module", () => {
     expect(code).toContain("export function lookup(id, source, values)");
     expect(code).toContain("export function t(source, values)");
   });
+
+  it("keeps the Vite hot-update listener only when requested", () => {
+    const files = { en: "/x/en.json" };
+    expect(createRuntimeModule(files, "en")).toContain('import.meta.hot.on("i18n-works:update"');
+    expect(createRuntimeModule(files, "en", false, false)).not.toContain("import.meta.hot");
+  });
 });
 
 describe("runtime loader", () => {
