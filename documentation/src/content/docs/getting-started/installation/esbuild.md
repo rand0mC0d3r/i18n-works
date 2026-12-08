@@ -115,6 +115,10 @@ const context = await esbuild.context({
 await context.watch();
 ```
 
+## Example
+
+The [esbuild example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild) in the repository uses this setup. It keeps the source text unless you set `OLLAMA_MODEL` to translate with a local Ollama server.
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

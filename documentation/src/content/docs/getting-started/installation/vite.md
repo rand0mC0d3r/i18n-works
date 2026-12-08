@@ -81,6 +81,10 @@ Set `I18N_WORKS_LOCALE` to build a single locale into its own folder. Only that 
 I18N_WORKS_LOCALE=de npx vite build --outDir dist/de
 ```
 
+## Example
+
+The [Vite example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite) in the repository uses this setup. It keeps the source text unless you set `OLLAMA_MODEL` to translate with a local Ollama server.
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files). For more option sets, see [Configuration examples](../../../configuration/examples/).

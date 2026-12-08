@@ -68,6 +68,10 @@ Pass values as the second argument. `tt()` chooses the plural form from `count`:
 
 For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
 
+## Example
+
+The [Svelte example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-svelte) in the repository uses this setup. It uses an offline fake provider, so it builds without an API key.
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

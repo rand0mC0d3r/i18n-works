@@ -66,6 +66,10 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 
 For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
 
+## Example
+
+The [React example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react) in the repository uses this setup. It uses hosted providers, so it needs API keys in `.env.local`.
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

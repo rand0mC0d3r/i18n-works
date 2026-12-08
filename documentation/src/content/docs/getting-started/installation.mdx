@@ -96,29 +96,29 @@ Pick the guide that matches your project. Frameworks and bundlers are separate c
 
 ### Install by framework
 
-| Framework        | Guide                               |
-| ---------------- | ----------------------------------- |
-| React            | [React](./react/)                   |
-| Svelte           | [Svelte](./svelte/)                 |
-| Solid            | [Solid](./solid/)                   |
-| Preact           | [Preact](./preact/)                 |
-| TanStack Start   | [TanStack Start](./tanstack-start/) |
-| React Router 8   | [React Router 8](./react-router/)   |
-| Web Components   | [Web Components](./web-components/) |
-| Plain TypeScript | [Plain TypeScript](./typescript/)   |
-| Astro            | [Astro](./astro/)                   |
+| Framework        | Guide                               | Example                                                                                                                       |
+| ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| React            | [React](./react/)                   | [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react)                   |
+| Svelte           | [Svelte](./svelte/)                 | [`examples/framework-svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-svelte)                 |
+| Solid            | [Solid](./solid/)                   | [`examples/framework-solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-solid)                   |
+| Preact           | [Preact](./preact/)                 | [`examples/framework-preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact)                 |
+| TanStack Start   | [TanStack Start](./tanstack-start/) | [`examples/framework-tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) |
+| React Router 8   | [React Router 8](./react-router/)   | [`examples/framework-react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router)     |
+| Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
+| Plain TypeScript | [Plain TypeScript](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
+| Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
 
 Each framework guide adds `i18nWorks()` to the Vite plugins before the framework's plugin, then imports `t` from `virtual:i18n-works` in your components.
 
 ### Install by bundler
 
-| Bundler | Guide                 | Use it when                                                          |
-| ------- | --------------------- | -------------------------------------------------------------------- |
-| Vite    | [Vite](./vite/)       | You want the default bundler, or no framework plugin.                |
-| esbuild | [esbuild](./esbuild/) | You build with esbuild, for example a script or a small bundle.      |
-| Rollup  | [Rollup](./rollup/)   | You build a library or an app with a Rollup config.                  |
-| webpack | [webpack](./webpack/) | Your project already has a webpack config.                           |
-| rspack  | [rspack](./rspack/)   | You build with rspack, a webpack-compatible bundler written in Rust. |
+| Bundler | Guide                 | Use it when                                                          | Example                                                                                                     |
+| ------- | --------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Vite    | [Vite](./vite/)       | You want the default bundler, or no framework plugin.                | [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite)       |
+| esbuild | [esbuild](./esbuild/) | You build with esbuild, for example a script or a small bundle.      | [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild) |
+| Rollup  | [Rollup](./rollup/)   | You build a library or an app with a Rollup config.                  | [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup)   |
+| webpack | [webpack](./webpack/) | Your project already has a webpack config.                           | [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) |
+| rspack  | [rspack](./rspack/)   | You build with rspack, a webpack-compatible bundler written in Rust. | [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack)   |
 
 Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.
 
@@ -156,4 +156,4 @@ bun run build    # production build into examples/framework-react/dist
 
 The example reads provider keys from `examples/framework-react/.env.local`.
 
-The other framework examples, the bundler examples (`examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/` and `examples/bundler-rspack/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).
+The other framework examples, the bundler examples (`examples/bundler-vite/`, `examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/` and `examples/bundler-rspack/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).

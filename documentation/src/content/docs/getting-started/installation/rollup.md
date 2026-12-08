@@ -101,6 +101,10 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rol
 node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs --watch
 ```
 
+## Example
+
+The [Rollup example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup) in the repository uses this setup. It keeps the source text unless you set `OLLAMA_MODEL` to translate with a local Ollama server.
+
 ## Next steps
 
 Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

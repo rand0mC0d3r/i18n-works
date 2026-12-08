@@ -229,3 +229,4 @@ npx vite-i18n browse --directory .i18n-works --list --json   # stats report for 
 - Repository and full documentation: https://github.com/rand0mC0d3r/i18n-works
 - Install script: https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/install-i18n-works.mjs
 - Example app: https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react
+- Vite bundler example: https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite

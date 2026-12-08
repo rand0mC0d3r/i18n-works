@@ -63,4 +63,6 @@ The repository contains one example per framework or platform. Each one installs
 | Plain TypeScript | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript) (committed translations, no API key)         |
 | Astro            | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro) (offline fake provider)                                |
 
+The bundler examples are [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite), [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild), [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup), [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) and [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack).
+
 The Svelte, Solid, Preact, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript examples have `build:de` and `build:runtime` scripts. The Astro example has only build scripts, and the React example has neither.
