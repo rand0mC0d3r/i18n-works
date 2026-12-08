@@ -85,6 +85,7 @@ export default defineConfig({
           items: [
             { label: "Reliability", slug: "reliability" },
             { label: "Upgrading", slug: "upgrading" },
+            { label: "Packages", slug: "reference/packages" },
             { label: "Versioning and releases", slug: "reference/versioning" },
             { label: "Framework support", slug: "reference/framework-support" },
             { label: "Version notes", slug: "reference/version-notes" },

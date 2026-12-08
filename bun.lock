@@ -46,7 +46,7 @@
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
-        "@astrojs/compiler": "*",
+        "@astrojs/compiler": ">=2.4.0",
       },
       "optionalPeers": [
         "@astrojs/compiler",

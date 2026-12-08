@@ -40,7 +40,10 @@ bun add -D i18n-works
   </TabItem>
 </Tabs>
 
-- Requires **Vite 4.4 or later** (peer dependency; Vite 8 is the most tested) and **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
+You only install `i18n-works`. It brings in the `@i18n-works/*` packages. See [Packages](../../reference/packages/) for what each one holds.
+
+- Requires **Vite 4.4 or later** and **rolldown 1.0.0-rc.4 or later** as peer dependencies. Your package manager normally installs rolldown for you. Vite 8 is the most tested.
+- Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
 - Your framework's Vite plugin, and any compiler it needs, are installed in the guide for your framework in step 4.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
@@ -130,9 +133,10 @@ To let an AI coding agent or a bundled install script do steps 1 to 3, see [Inst
 
 ## Try the bundled examples
 
-The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), is a separate project with its own `package.json`. It uses the published `i18n-works` package rather than this repository's source:
+The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), is a separate project with its own `package.json`. It installs `i18n-works` from this repository with `file:../..`, so build the repository root first:
 
 ```sh
+bun run build                 # in the repository root
 cd examples/react
 bun install
 bun run dev      # dev server
