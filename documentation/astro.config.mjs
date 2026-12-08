@@ -42,6 +42,7 @@ export default defineConfig({
                 { label: "Rollup", slug: "getting-started/installation/rollup" },
                 { label: "webpack", slug: "getting-started/installation/webpack" },
                 { label: "rspack", slug: "getting-started/installation/rspack" },
+                { label: "Bun", slug: "getting-started/installation/bun" },
               ],
             },
             { label: "Installation with AI", slug: "getting-started/installation-with-ai" },

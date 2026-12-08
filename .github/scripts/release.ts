@@ -194,6 +194,7 @@ const MANIFESTS = [
   "packages/framework-astro/package.json",
   "packages/unplugin/package.json",
   "packages/bundler-vite/package.json",
+  "packages/bundler-bun/package.json",
   "packages/bundler-esbuild/package.json",
   "packages/bundler-rollup/package.json",
   "packages/bundler-webpack/package.json",

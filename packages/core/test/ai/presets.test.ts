@@ -19,11 +19,14 @@ const chatResponse = (): Response =>
     choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ a: "Speichern" }), role: "assistant" } }],
   });
 
+/** The fetch shape these tests stub. The global type also includes Bun's `preconnect`, which the stub does not need. */
+type FetchStub = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+
 describe("provider presets", () => {
-  let fetchMock: Mock<typeof fetch>;
+  let fetchMock: Mock<FetchStub>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(chatResponse()));
+    fetchMock = vi.fn<FetchStub>(() => Promise.resolve(chatResponse()));
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {
@@ -65,10 +68,10 @@ describe("provider presets", () => {
 });
 
 describe("provider presets for local and hosted services", () => {
-  let fetchMock: Mock<typeof fetch>;
+  let fetchMock: Mock<FetchStub>;
 
   beforeEach(() => {
-    fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(chatResponse()));
+    fetchMock = vi.fn<FetchStub>(() => Promise.resolve(chatResponse()));
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => {

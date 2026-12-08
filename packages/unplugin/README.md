@@ -1,8 +1,8 @@
 # @i18n-works/unplugin
 
-The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It is built on [unplugin](https://github.com/unjs/unplugin), so one implementation serves Vite, esbuild, Rollup, webpack and rspack.
+The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It is built on [unplugin](https://github.com/unjs/unplugin), so one implementation serves Vite, esbuild, Rollup, webpack, rspack and Bun.
 
-Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) for Vite, [`@i18n-works/bundler-esbuild`](https://www.npmjs.com/package/@i18n-works/bundler-esbuild) for esbuild, [`@i18n-works/bundler-rollup`](https://www.npmjs.com/package/@i18n-works/bundler-rollup) for Rollup, [`@i18n-works/bundler-webpack`](https://www.npmjs.com/package/@i18n-works/bundler-webpack) for webpack, or [`@i18n-works/bundler-rspack`](https://www.npmjs.com/package/@i18n-works/bundler-rspack) for rspack. Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
+Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) for Vite, [`@i18n-works/bundler-esbuild`](https://www.npmjs.com/package/@i18n-works/bundler-esbuild) for esbuild, [`@i18n-works/bundler-rollup`](https://www.npmjs.com/package/@i18n-works/bundler-rollup) for Rollup, [`@i18n-works/bundler-webpack`](https://www.npmjs.com/package/@i18n-works/bundler-webpack) for webpack, or [`@i18n-works/bundler-rspack`](https://www.npmjs.com/package/@i18n-works/bundler-rspack) for rspack, or [`@i18n-works/bundler-bun`](https://www.npmjs.com/package/@i18n-works/bundler-bun) for Bun. Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
 
 ```sh
 npm install @i18n-works/unplugin

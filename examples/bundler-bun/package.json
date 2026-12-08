@@ -1,0 +1,28 @@
+{
+  "name": "bun-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts"
+  },
+  "dependencies": {
+    "@i18n-works/bundler-bun": "file:../../packages/bundler-bun",
+    "i18n-works": "file:../.."
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  },
+  "overrides": {
+    "@i18n-works/bundler-bun": "file:../../packages/bundler-bun",
+    "@i18n-works/bundler-esbuild": "file:../../packages/bundler-esbuild",
+    "@i18n-works/bundler-rollup": "file:../../packages/bundler-rollup",
+    "@i18n-works/bundler-rspack": "file:../../packages/bundler-rspack",
+    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
+    "@i18n-works/bundler-webpack": "file:../../packages/bundler-webpack",
+    "@i18n-works/core": "file:../../packages/core",
+    "@i18n-works/framework-astro": "file:../../packages/framework-astro",
+    "@i18n-works/framework-svelte": "file:../../packages/framework-svelte",
+    "@i18n-works/unplugin": "file:../../packages/unplugin"
+  }
+}

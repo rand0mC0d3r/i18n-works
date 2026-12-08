@@ -15,6 +15,7 @@ i18n-works is published as eight npm packages. Most projects install only the fi
 | `@i18n-works/bundler-rollup`   | Your project builds with Rollup.                                 | The `i18nWorks()` Rollup plugin.                                                                                          |
 | `@i18n-works/bundler-webpack`  | Your project builds with webpack.                                | The `i18nWorks()` webpack plugin.                                                                                         |
 | `@i18n-works/bundler-rspack`   | Your project builds with rspack.                                 | The `i18nWorks()` rspack plugin.                                                                                          |
+| `@i18n-works/bundler-bun`      | Your project builds with `Bun.build`.                            | The `i18nWorks()` Bun plugin.                                                                                             |
 | `@i18n-works/unplugin`         | You write an integration for another bundler.                    | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                        |
 | `@i18n-works/core`             | You write your own tool on the engine, without a bundler plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime.                              |
 | `@i18n-works/framework-svelte` | Your own tool must extract `t()` calls from `.svelte` files.     | The Svelte source adapter.                                                                                                |
@@ -32,6 +33,7 @@ i18n-works
 
 @i18n-works/bundler-esbuild ──> @i18n-works/core, @i18n-works/unplugin
 @i18n-works/bundler-rollup  ──> @i18n-works/core, @i18n-works/unplugin
+@i18n-works/bundler-bun     ──> @i18n-works/core, @i18n-works/unplugin
 ```
 
 `i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
@@ -53,6 +55,7 @@ Peer dependencies are not installed as part of i18n-works. Your package manager 
 | `@i18n-works/bundler-rollup`   | `rollup` `>=4.0.0`            | Yes      | Running the build.                            |
 | `@i18n-works/bundler-webpack`  | `webpack` `>=5.61.0`          | Yes      | Running the build.                            |
 | `@i18n-works/bundler-rspack`   | `@rspack/core` `>=2.0.0`      | Yes      | Running the build.                            |
+| `@i18n-works/bundler-bun`      | `bun` `>=1.2.22`              | Yes      | Running the build.                            |
 | `@i18n-works/core`             | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
 | `@i18n-works/framework-svelte` | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
 | `@i18n-works/framework-astro`  | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
@@ -110,6 +113,16 @@ npm install -D @i18n-works/bundler-rspack @rspack/core i18n-works
 ```
 
 Add the plugin to your rspack config. The [rspack guide](../../getting-started/installation/rspack/) has the full setup.
+
+### A Bun project
+
+Install `@i18n-works/bundler-bun` and `i18n-works`. Bun has its own bundler, so no separate bundler package is needed. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
+
+```sh
+bun add -d @i18n-works/bundler-bun i18n-works
+```
+
+Add the plugin to your `Bun.build` call. The [Bun guide](../../getting-started/installation/bun/) has the full setup.
 
 ### Your own tool on the engine
 

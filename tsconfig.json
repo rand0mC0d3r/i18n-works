@@ -25,6 +25,7 @@
       "@i18n-works/framework-astro": ["./packages/framework-astro/src/index.ts"],
       "@i18n-works/unplugin": ["./packages/unplugin/src/index.ts"],
       "@i18n-works/bundler-vite": ["./packages/bundler-vite/src/index.ts"],
+      "@i18n-works/bundler-bun": ["./packages/bundler-bun/src/index.ts"],
       "@i18n-works/bundler-esbuild": ["./packages/bundler-esbuild/src/index.ts"],
       "@i18n-works/bundler-rollup": ["./packages/bundler-rollup/src/index.ts"],
       "@i18n-works/bundler-rspack": ["./packages/bundler-rspack/src/index.ts"],

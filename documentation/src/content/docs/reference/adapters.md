@@ -53,6 +53,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 | Rollup  | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.70  |
 | webpack | `@i18n-works/bundler-webpack`              | `webpack` `>=5.61.0`     | Supported, tested against 5.113 |
 | rspack  | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7 |
+| Bun     | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                       |
 
 `@i18n-works/unplugin` holds the bundler-neutral build logic that the five plugins share. `@i18n-works/core` is the framework-neutral engine for your own tools. See [Packages](../packages/).
 

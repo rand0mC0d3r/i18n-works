@@ -497,3 +497,14 @@ Vite 8 lists esbuild as an optional peer, so an npm install of the floor rows fa
 **What to remember**
 
 - Any `@i18n-works/*` pin must move with the version bump, in `dependencies` and `devDependencies`. Run `bun install --lockfile-only` against a copy of the repo after changing the release script, because CI runs it without `node_modules`.
+
+## 2026-12-09: The Bun bundler package needs neverBundle for "bun" and example overrides
+
+`@types/bun` only triple-slash references `bun-types`, so rolldown cannot resolve `BunPlugin` from `"bun"` when it bundles the `.d.ts`, and the build fails with `MISSING_EXPORT`. [tsdown.config.ts](../packages/bundler-bun/tsdown.config.ts) sets `deps: { neverBundle: ["bun"] }`. The older `external` option is deprecated in tsdown 0.23.9 and fails under `failOnWarn`.
+
+The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n-works` as `file:../..`, so Bun installs the root devDependencies too. Those include the unpublished 0.1.45 bundler packages, and the install fails with "No version matching". The example pins every `@i18n-works/bundler-*` package, plus `core`, `unplugin` and the framework packages, to `file:` paths in `overrides`, the same way the Vite example does.
+
+**What to remember**
+
+- Check a new bundler package's `.d.ts` output after the build, because a type package that only re-exports through a triple-slash reference breaks the bundled declarations.
+- An example that depends on the root through `file:../..` inherits the root devDependencies. Pin the workspace packages in `overrides`.

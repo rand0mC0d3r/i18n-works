@@ -125,6 +125,20 @@ function esbuildOptions(session: PluginSession): NonNullable<UnpluginOptions["es
 }
 
 /**
+ * Bun hands the plugin its build config in `setup`, before `buildStart`, which is where the root and sourcemap come
+ * from. Bun's `sourcemap` is `"none"` when maps are off, so only the other values turn them on.
+ */
+function bunOverrides(session: PluginSession): NonNullable<UnpluginOptions["bun"]> {
+  return {
+    setup(build): void {
+      session.root = path.resolve(build.config.root ?? process.cwd());
+      const { sourcemap } = build.config;
+      session.sourcemap = sourcemap !== undefined && sourcemap !== false && sourcemap !== "none";
+    },
+  };
+}
+
+/**
  * Webpack and rspack hand the plugin its compiler before the build starts, which is where the root and sourcemap come
  * from.
  */
@@ -265,6 +279,7 @@ export function createI18nWorksUnplugin(
         })();
         return indexing;
       },
+      bun: bunOverrides(session),
       enforce: "pre",
       esbuild: esbuildOptions(session),
       load: (id): string | undefined => loadRuntime(session, id),

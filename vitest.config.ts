@@ -36,6 +36,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/bundler-vite/src/index.ts", import.meta.url)),
       },
       {
+        find: /^@i18n-works\/bundler-bun$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-bun/src/index.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/bundler-esbuild$/u,
         replacement: fileURLToPath(new URL("./packages/bundler-esbuild/src/index.ts", import.meta.url)),
       },

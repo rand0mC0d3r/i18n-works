@@ -1,0 +1,53 @@
+{
+  "name": "@i18n-works/bundler-bun",
+  "version": "0.1.45",
+  "description": "Bun bundler plugin for i18n-works: extracts, translates and serves UI strings from source files",
+  "keywords": [
+    "bun",
+    "bun-plugin",
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/bundler-bun#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/bundler-bun"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/core": "0.1.45",
+    "@i18n-works/unplugin": "0.1.45"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "tsdown": "0.23.9"
+  },
+  "engines": {
+    "bun": ">=1.2.22"
+  }
+}

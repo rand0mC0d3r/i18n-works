@@ -3,19 +3,20 @@ title: Bundler matrix
 description: What each of the five bundler integrations supports, how each is tested, and the lowest and latest versions covered by CI.
 ---
 
-i18n-works supports five bundlers. This page lists what each one supports, how each behaviour is checked, and which versions CI covers. For the frameworks that run on top of Vite, see [Framework support](../framework-support/).
+i18n-works supports six bundler integrations. This page lists what each one supports, how each behaviour is checked, and which versions CI covers. For the frameworks that run on top of Vite, see [Framework support](../framework-support/).
 
 ## Setup and versions
 
-| Bundler | Install                                | Peer range             | Lowest tested (CI)   | Latest tested (CI)    | Config file loaded by                              |
-| ------- | -------------------------------------- | ---------------------- | -------------------- | --------------------- | -------------------------------------------------- |
-| Vite    | `i18n-works` (plugin in `vite.config`) | `vite` >=4.4.0         | `vite` 4.4.0         | `vite` ^8.4.0         | Vite's own config loader                           |
-| esbuild | `@i18n-works/bundler-esbuild`          | `esbuild` >=0.17.0     | `esbuild` 0.17.0     | `esbuild` ^0.28.0     | esbuild, which bundles the file first              |
-| Rollup  | `@i18n-works/bundler-rollup`           | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.70.0      | Rollup, which bundles the file first               |
-| rspack  | `@i18n-works/bundler-rspack`           | `@rspack/core` >=2.0.0 | `@rspack/core` 2.0.0 | `@rspack/core` ^2.3.0 | Node's module loader, so plain ES module code only |
-| webpack | `@i18n-works/bundler-webpack`          | `webpack` >=5.61.0     | `webpack` 5.61.0     | `webpack` ^5.113.0    | Node's module loader, so plain ES module code only |
+| Bundler | Install                                | Peer range             | Lowest tested (CI)   | Latest tested (CI)    | Config file loaded by                                           |
+| ------- | -------------------------------------- | ---------------------- | -------------------- | --------------------- | --------------------------------------------------------------- |
+| Vite    | `i18n-works` (plugin in `vite.config`) | `vite` >=4.4.0         | `vite` 4.4.0         | `vite` ^8.4.0         | Vite's own config loader                                        |
+| esbuild | `@i18n-works/bundler-esbuild`          | `esbuild` >=0.17.0     | `esbuild` 0.17.0     | `esbuild` ^0.28.0     | esbuild, which bundles the file first                           |
+| Rollup  | `@i18n-works/bundler-rollup`           | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.70.0      | Rollup, which bundles the file first                            |
+| rspack  | `@i18n-works/bundler-rspack`           | `@rspack/core` >=2.0.0 | `@rspack/core` 2.0.0 | `@rspack/core` ^2.3.0 | Node's module loader, so plain ES module code only              |
+| webpack | `@i18n-works/bundler-webpack`          | `webpack` >=5.61.0     | `webpack` 5.61.0     | `webpack` ^5.113.0    | Node's module loader, so plain ES module code only              |
+| Bun     | `@i18n-works/bundler-bun`              | `bun` >=1.2.22         | Not in CI yet        | Not in CI yet         | Bun's own loader, which runs TypeScript and ES modules natively |
 
-All five need Node.js 22.18 or later. The lowest row is a fresh install of the packed tarballs with the lowest peer versions, and the latest row uses the current release of each bundler.
+All five Node-based bundlers need Node.js 22.18 or later. Bun needs Bun 1.2.22 or later and runs without Node.js. The lowest row is a fresh install of the packed tarballs with the lowest peer versions, and the latest row uses the current release of each bundler.
 
 webpack 5.61.0 is the lowest version that works on Node 17 and later. Earlier 5.x releases hash modules with MD4, which OpenSSL 3 rejects. See [Version notes](../version-notes/).
 
@@ -39,6 +40,7 @@ Each row shows what happens. The last column names how the behaviour is checked.
 
 - **Vite** runs the plugin in the dev server. When a catalogue changes, the plugin sends an update to the page. Changes to the config file restart the dev server, because Vite loads the config only once.
 - **esbuild, Rollup, rspack and webpack** register the source files, the catalogues and `i18n-works.config.js` as watch files. A change to any of them triggers a rebuild, and the next rebuild uses the new options. The page is not updated in place, so reload it after each rebuild.
+- **Bun** has no watch mode in `Bun.build`. Run the build script with `bun --watch`, which restarts the process on a change, so the options are read again. The Bun plugin is not in the CI consumer rows, so it is covered by the unit tests in `test/bun-plugin.test.ts` and by the example build.
 - **Hand edits.** A hand edit to a catalogue is kept as that locale's translation on the next rebuild, as long as the source text does not change. See [Known limitations](../known-limitations/).
 
 ## Production builds

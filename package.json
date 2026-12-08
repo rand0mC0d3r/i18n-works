@@ -1,10 +1,11 @@
 {
   "name": "i18n-works",
-  "version": "0.1.46",
-  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, esbuild, Rollup, webpack and rspack, with adapters for Svelte and Astro sources",
+  "version": "0.1.45",
+  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Rollup, webpack and rspack, with adapters for Svelte and Astro sources",
   "keywords": [
     "ai",
     "astro",
+    "bun",
     "bundler",
     "esbuild",
     "i18n",
@@ -91,11 +92,13 @@
     "@i18n-works/unplugin": "0.1.46"
   },
   "devDependencies": {
-    "@i18n-works/bundler-esbuild": "0.1.46",
-    "@i18n-works/bundler-rollup": "0.1.46",
-    "@i18n-works/bundler-rspack": "0.1.46",
-    "@i18n-works/bundler-webpack": "0.1.46",
+    "@i18n-works/bundler-bun": "0.1.45",
+    "@i18n-works/bundler-esbuild": "0.1.45",
+    "@i18n-works/bundler-rollup": "0.1.45",
+    "@i18n-works/bundler-rspack": "0.1.45",
+    "@i18n-works/bundler-webpack": "0.1.45",
     "@rspack/core": "2.3.7",
+    "@types/bun": "1.4.5",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "esbuild": "0.28.2",

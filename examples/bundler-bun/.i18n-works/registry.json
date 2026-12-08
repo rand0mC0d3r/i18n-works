@@ -1,0 +1,26 @@
+{
+  "costs": {},
+  "entries": {
+    "msg_2c9e4bcecead4e2d": {
+      "component": "<module>",
+      "fingerprint": "c17597742ab59e9531c05060",
+      "firstSeen": "2026-12-08T23:44:25.112Z",
+      "id": "msg_2c9e4bcecead4e2d",
+      "lastSeen": "2026-12-08T23:44:25.112Z",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-bun/src/main.js:110",
+      "source": "Built with {bundler} and i18n-works",
+      "status": "active"
+    },
+    "msg_ef8bb005678a471b": {
+      "component": "<module>",
+      "fingerprint": "012bbf1a011d972939ea2b9c",
+      "firstSeen": "2026-12-08T23:44:25.112Z",
+      "id": "msg_ef8bb005678a471b",
+      "lastSeen": "2026-12-08T23:44:25.112Z",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-bun/src/main.js:212",
+      "source": "{count} files translated",
+      "status": "active"
+    }
+  },
+  "version": 1
+}

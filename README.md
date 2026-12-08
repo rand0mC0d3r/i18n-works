@@ -14,9 +14,9 @@
 
 ![i18n-works](images/banner.png)
 
-A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack and rspack connect it to your build, and framework adapters handle framework-specific source files.
+A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
 
-- Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack and rspack.
+- Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack and Bun.
 - Works with React, Preact, Solid, Svelte, Astro, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Vue is not supported.
 - Supports multiple AI providers for translation, including OpenAI and others.
 - Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.
@@ -39,6 +39,7 @@ The engine lives in `@i18n-works/core`. It is bundler-independent: each bundler 
 | Rollup  | `@i18n-works/bundler-rollup`                                                         |
 | webpack | `@i18n-works/bundler-webpack`                                                        |
 | rspack  | `@i18n-works/bundler-rspack`                                                         |
+| Bun     | `@i18n-works/bundler-bun`                                                            |
 
 Next.js is not supported.
 
@@ -103,7 +104,7 @@ tpick(
 ## Known Limitations
 
 - The project is currently in beta, so some configuration options and file formats may change.
-- Bundlers: only Vite, esbuild, Rollup, webpack and rspack are supported. Next.js is not.
+- Bundlers: only Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js is not.
 - Frameworks: Vue (`.vue` files) is not supported. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
