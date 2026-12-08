@@ -1,0 +1,104 @@
+---
+title: Adapters
+description: Every translation provider, source adapter, bundler adapter, framework platform, delivery mode and planned or unsupported target in i18n-works, in one list.
+---
+
+This page lists everything i18n-works can plug into, in one place. Each section names the source it was checked against. For the versions tested, see [Framework support](../framework-support/).
+
+## Translation providers
+
+Providers translate new or changed messages. They are configured in the plugin options. See [Choosing a provider](../../providers/choosing-a-provider/) for the key variables and base URLs.
+
+**Native APIs**
+
+- Anthropic (`AnthropicProvider`, `ANTHROPIC_API_KEY`)
+- Gemini (`GeminiProvider`, `GEMINI_API_KEY`)
+
+**Hosted, OpenAI-compatible** (`OpenAICompatibleProvider`)
+
+- OpenAI, Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras, Perplexity, Together AI, Fireworks AI, Hugging Face, DeepInfra, SambaNova, Moonshot (Kimi)
+
+**Local, no key** (`OpenAICompatibleProvider`, enabled by the name of the model you have loaded)
+
+- Ollama, LM Studio, llama.cpp `llama-server`, vLLM, LocalAI, Docker Model Runner
+
+The hosted services other than OpenAI, and the local runtimes, were checked against their documentation and with stubbed HTTP responses only. See [Choosing a provider](../../providers/choosing-a-provider/).
+
+**Other**
+
+- Custom providers: any object with a `translate` method. See [Custom providers](../../providers/custom-providers/).
+- Fallback: several providers combined in one named map. See [Multiple providers](../../providers/multiple-providers/).
+
+Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/ai/presets.ts) and [fallback.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/ai/fallback.ts).
+
+## Source adapters
+
+A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
+
+| Adapter | Extensions | Optional peer dependency | Package | Registered by default |
+| ------- | ---------- | ------------------------ | ------- | --------------------- |
+| Svelte  | `.svelte`  | `svelte` `>=5.0.0`       | `@i18n-works/svelte` | Yes |
+| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/astro` | Yes |
+
+The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/core`. See [Packages](../packages/).
+
+Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/compiler/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
+
+## Bundler adapters
+
+| Bundler | Package | Peer dependency | Status |
+| ------- | ------- | --------------- | ------ |
+| Vite    | `i18n-works` or `@i18n-works/vite` | `vite` `>=4.4.0` | Supported, tested 4.4 to 8.x |
+| esbuild | `@i18n-works/esbuild` | `esbuild` `>=0.17.0` | Supported |
+| Rollup  | `@i18n-works/rollup` | `rollup` `>=4.0.0` | Supported, tested against 4.70 |
+
+`@i18n-works/unplugin` holds the bundler-neutral build logic that the three plugins share. `@i18n-works/core` is the framework-neutral engine for your own tools. See [Packages](../packages/).
+
+## Framework platforms
+
+Only Svelte and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
+
+| Platform         | Source files            | Extra adapter   | Build  | Runtime                 |
+| ---------------- | ----------------------- | --------------- | ------ | ----------------------- |
+| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds (minimal only)   |
+| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds                  |
+| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds                  |
+| Svelte           | `.svelte` and JavaScript | `svelteAdapter` | Passes | Builds                  |
+| Astro            | `.astro`                | `astroAdapter`  | Passes | Not verified            |
+| TanStack Start   | JavaScript and TypeScript | None          | Passes | Builds                  |
+| React Router 7   | JavaScript and TypeScript | None          | Passes | Builds                  |
+| Lit              | JavaScript and TypeScript | None          | Passes | Builds                  |
+| Web Components   | JavaScript and TypeScript | None          | Passes | Builds                  |
+| Plain TypeScript | JavaScript and TypeScript | None          | Passes | Builds                  |
+
+Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.0.0-rc.4`).
+
+## Delivery modes and tools
+
+- **Build delivery (default).** One bundle per locale, with the text baked in. Choose the locale with the `locale` option or `I18N_WORKS_LOCALE`. An unknown locale fails the build. See [Delivery modes](../../guides/delivery-modes/).
+- **Runtime delivery.** Each `t()` becomes a `lookup` call, catalogues load on demand, and the locale is switched with `setLocale()` from `virtual:i18n-works`. See [Delivery modes](../../guides/delivery-modes/) and [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+- **Module-level translations.** Top-level `t()` calls store the locale under the `localStorage` key `i18n-works:locale`, and `setLocale()` reloads the page. See [Delivery modes](../../guides/delivery-modes/#module-level-translations).
+- **CI builds per locale.** A build matrix that runs one locale per job. See [CI builds](../../guides/ci-builds/).
+- **Dev server.** See [Dev server](../../how-it-works/dev-server/).
+- **`vite-i18n` CLI.** The `translate`, `prune`, `stats` and `browse` commands. See [CLI](../../maintenance/cli/), [Prune command](../../maintenance/prune-cli/) and [Browse command](../../maintenance/browse-cli/).
+
+Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/verdant-velocity/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/src/cli) sources.
+
+## Planned or unsupported
+
+These are documented as unsupported or untested. The repository has no roadmap, so this list reflects only what the docs state. See [Known limitations](../known-limitations/).
+
+- **Vue.** `.vue` files are not read, so `t()` calls in Vue components are not extracted.
+- **Webpack, Rspack and Next.js.** Not supported. `@i18n-works/unplugin` is the likely route to Webpack and Rspack, but nothing is built or tested yet.
+- **Qwik.** Not tested.
+- **Astro runtime delivery.** Needs a client island, which has not been built.
+- **Server-side runtime switching.** Not tested.
+- **Two frameworks in one project.** Not tested.
+- **Minimal versions** of TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Only the latest versions are tested.
+- **Extraction beyond `t()`.** JSX text and attributes, template literals, Markdown and rich-text components are not extracted.
+- **Output formats.** `.po` and XLIFF catalogues are not produced. See [Comparison](../comparison/).
+- **Custom source adapters in the Vite plugin.** The plugin has no option to add them. See [Packages](../packages/).
+
+## Compared, not integrated
+
+[Comparison](../comparison/) covers these libraries. They have no adapter in i18n-works: i18next, react-intl, vue-i18n, Lingui, next-intl and Paraglide JS.
