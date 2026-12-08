@@ -3,7 +3,7 @@ title: Framework support
 description: Which frameworks, Vite versions and delivery modes i18n-works supports, and the minimal and latest versions it was tested with.
 ---
 
-Each row below is a real project that installs a packed copy of this package, runs `vite build` or `astro build`, and checks the output for translated text. Only the combinations listed here were tested. Anything else is untested, even when the peer ranges allow it.
+Each row below is a real project that installs packed copies of the packages in this release, runs `vite build` or `astro build`, and checks the output for translated text. Only the combinations listed here were tested. Anything else is untested, even when the peer ranges allow it.
 
 ## Where it runs
 
@@ -46,7 +46,7 @@ For why each minimum version is the lowest that works, and which releases fail, 
 
 ## Examples
 
-The repository contains one example per framework or platform. Each one installs the local package with `file:../..`, so run `bun run build` in the repository root first.
+The repository contains one example per framework or platform. Each one installs the local `i18n-works` package with `file:../..`, so run `bun run build` in the repository root first. The package's `@i18n-works/*` dependencies come from npm at the same version, so the examples need that version to be published.
 
 | Framework        | Example                                                                                                                                        |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |

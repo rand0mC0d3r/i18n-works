@@ -14,9 +14,9 @@ Keep this diary updated as you work. Add a dated entry for each new lesson, and 
 
 The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Most were auto-fixable. Three decisions were made on purpose.
 
-- `unicorn/no-null` and `vitest/require-hook` are off. `null` is a real wire value in [schemas.ts](../src/schemas.ts), and top-level `vi.fn` setup in tests is intentional.
-- `sort-keys` is off for the five files in the `[[lint.overrides]]` block: [validator.ts](../src/validator.ts), [stats.ts](../src/core/stats.ts), [store.ts](../src/io/store.ts), [registry.ts](../src/identity/registry.ts) and [prompt.ts](../src/ai/prompt.ts). Their key order is persisted to `registry.json`, sent to the LLM, or printed by `--json`. Reordering them changes output.
-- `sort-keys` uses `caseSensitive = false`, so it agrees with `perfectionist/sort-objects` on keys such as `SOUTH_AMERICA` and `SOUTHEAST_ASIA` in [locales.ts](../src/locales.ts).
+- `unicorn/no-null` and `vitest/require-hook` are off. `null` is a real wire value in [schemas.ts](../packages/core/src/schemas.ts), and top-level `vi.fn` setup in tests is intentional.
+- `sort-keys` is off for the five files in the `[[lint.overrides]]` block: [validator.ts](../packages/core/src/validator.ts), [stats.ts](../packages/core/src/core/stats.ts), [store.ts](../packages/core/src/io/store.ts), [registry.ts](../packages/core/src/identity/registry.ts) and [prompt.ts](../packages/core/src/ai/prompt.ts). Override paths must follow the files when they move, or the rules silently apply again. Their key order is persisted to `registry.json`, sent to the LLM, or printed by `--json`. Reordering them changes output.
+- `sort-keys` uses `caseSensitive = false`, so it agrees with `perfectionist/sort-objects` on keys such as `SOUTH_AMERICA` and `SOUTHEAST_ASIA` in [locales.ts](../packages/core/src/locales.ts).
 
 **What to remember**
 
@@ -40,9 +40,9 @@ The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Mos
 
 `onUsage` now runs after the HTTP call succeeds and before the reply is parsed. A billed reply that fails to parse is logged, with token counts from the envelope when it is valid and `undefined` otherwise. The cost log now counts requests the provider answered, not requests that produced translations.
 
-`UsageReport.service` carries the configured name, such as `mistral` or `ollama`, and is shown in the cost log. `provider` stays the family, because the price table in [costs.ts](../src/costs.ts) is keyed by it.
+`UsageReport.service` carries the configured name, such as `mistral` or `ollama`, and is shown in the cost log. `provider` stays the family, because the price table in [costs.ts](../packages/core/src/costs.ts) is keyed by it.
 
-`src/ai` is split into [http.ts](../src/ai/http.ts) (`ProviderError`, `postJson`), [prompt.ts](../src/ai/prompt.ts), [reply.ts](../src/ai/reply.ts) (`parseCatalog`) and [resolve.ts](../src/ai/resolve.ts) (`resolveProvider`, moved out of `fallback.ts`). `BatchedProvider.complete` takes one request object instead of seven positional parameters.
+`src/ai` is split into [http.ts](../packages/core/src/ai/http.ts) (`ProviderError`, `postJson`), [prompt.ts](../packages/core/src/ai/prompt.ts), [reply.ts](../packages/core/src/ai/reply.ts) (`parseCatalog`) and [resolve.ts](../packages/core/src/ai/resolve.ts) (`resolveProvider`, moved out of `fallback.ts`). `BatchedProvider.complete` takes one request object instead of seven positional parameters.
 
 **What to remember**
 
@@ -80,7 +80,7 @@ The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0
 
 - Vite 4.0 to 4.3 build, but the dev server fails on start with `this.info is not a function`. [plugin.ts](../src/plugin.ts) calls `this.info` inside `buildStart`. Rollup 3.30 provides `info` on the build context, but Vite 4.0 to 4.3 does not provide it on the dev-server plugin context. Vite 3 fails to build, because Rollup 2 has no `info`.
 - Vite 7 was rejected earlier only because of the old `>=8.0.0` peer. With the new range, a plain `npm install` of Vite 7.3.8 and Vite 4.4.0 installs and builds the typescript example. npm 7 and later install `rolldown` as a peer automatically. Under `--legacy-peer-deps` npm does not, so add it to the project.
-- rolldown rc.1 to rc.3 lack `parseSync` in `rolldown/utils`, which [ast.ts](../src/compiler/ast.ts) imports. rc.4 has it. rc.4 and rc.5 do not export the `ESTree` type, so `tsc` fails at those versions. rc.6 exports it. The runtime floor is rc.4, and the repo's own typecheck needs rc.6.
+- rolldown rc.1 to rc.3 lack `parseSync` in `rolldown/utils`, which [ast.ts](../packages/core/src/compiler/ast.ts) imports. rc.4 has it. rc.4 and rc.5 do not export the `ESTree` type, so `tsc` fails at those versions. rc.6 exports it. The runtime floor is rc.4, and the repo's own typecheck needs rc.6.
 - The typecheck of [plugin.ts](../src/plugin.ts) line 150 (the `transform` return type) fails on Vite 8.0.0 and 8.1.0, and passes from 8.2.0. Vite 7.3.8 also passes.
 - Svelte 4 returns the legacy AST from `parse(code, { modern: true })`, so its files are not read. Svelte 5.0.0 returns the modern AST, and the full suite passes on it. The old `>=5.46.4` floor came from the example's `@sveltejs/vite-plugin-svelte` 7.0.0, not from the plugin.
 - `@astrojs/compiler` 2.0.0 to 2.3.x report template errors without the file name, which fails two tests. 2.4.0 passes. 1.x does not export `@astrojs/compiler/sync`. The old `^4.0.0` range was too strict.
@@ -149,11 +149,11 @@ The comparison's bottom bar is one line, cut to the terminal width by `screenLin
 
 ## 2026-12-05: `costs` option for logging translation usage
 
-Added `costs: boolean` (default `false`). When `true`, each AI request that produced translations logs one line with the time, locale pair, message IDs, provider and model, input and output tokens, and estimated USD cost. The feature is in [costs.ts](../src/costs.ts), with usage reported through the optional `onUsage` callback in [translate.ts](../src/core/translate.ts).
+Added `costs: boolean` (default `false`). When `true`, each AI request that produced translations logs one line with the time, locale pair, message IDs, provider and model, input and output tokens, and estimated USD cost. The feature is in [costs.ts](../packages/core/src/costs.ts), with usage reported through the optional `onUsage` callback in [translate.ts](../packages/core/src/core/translate.ts).
 
 **What to remember**
 
-- A new option has to be added in four places: `optionsSchema` in [schemas.ts](../src/schemas.ts), the `I18nWorksOptions` type in [options.ts](../src/options.ts), the README options table, and the `llms.txt` options table. The schema rejects unknown keys, so a type-only addition fails validation at startup.
+- A new option has to be added in four places: `optionsSchema` in [schemas.ts](../packages/core/src/schemas.ts), the `I18nWorksOptions` type in [options.ts](../packages/core/src/options.ts), the README options table, and the `llms.txt` options table. The schema rejects unknown keys, so a type-only addition fails validation at startup.
 - The project uses `exactOptionalPropertyTypes`. Pass optional callbacks with a conditional spread (`...(onUsage === undefined ? {} : { onUsage })`) rather than assigning `undefined`.
 - Lint flags a `let` that a closure sets. TypeScript narrows it to the initial literal, so a later `!reported` check looks always true. Use a mutable object such as `usage = { reported: false }` instead.
 - With a literal price table, lint flags `?.` and `=== undefined` as unnecessary. Type the table as `Partial<Record<...>>` so missing models are allowed.
@@ -186,8 +186,8 @@ The `stats` subcommand is gone. Its figures are now in the language list: when a
 **What to remember**
 
 - `runSync`'s return value compares against in-memory state. A fresh `Syncer` has none, so every locale looks changed. `translate()` therefore compares the catalogue files on disk before and after. Use the same approach anywhere a new `Syncer` is created for a one-off run.
-- The warning reporter collects `warn` and `error` and drops `info`. A failed batch is a warning, from `PartialTranslationError` or a catch in [translate.ts](../src/core/translate.ts). A failed locale throws after the other locales are written.
-- A corrupt catalogue is moved aside by `readJsonFile` in [files.ts](../src/io/files.ts) with `pluginMessage`, which logs to the console. It is not a `Reporter` warning, so it does not appear in `warnings`.
+- The warning reporter collects `warn` and `error` and drops `info`. A failed batch is a warning, from `PartialTranslationError` or a catch in [translate.ts](../packages/core/src/core/translate.ts). A failed locale throws after the other locales are written.
+- A corrupt catalogue is moved aside by `readJsonFile` in [files.ts](../packages/core/src/io/files.ts) with `pluginMessage`, which logs to the console. It is not a `Reporter` warning, so it does not appear in `warnings`.
 - `browse` ignores every key while a translation runs, including `q` and Ctrl+C. The run cannot be cancelled.
 - Info-level messages are dropped, so the status can say "up to date" while messages remain untranslated when no provider is configured.
 
@@ -197,26 +197,26 @@ The `stats` subcommand is gone. Its figures are now in the language list: when a
 
 ## 2026-12-05: Storing AI call costs in the registry
 
-Each AI call's cost used to be logged only. `registry.json` now has a `costs` object next to `entries`, keyed by a `call_` ID. A record holds the same fields the console line prints: time, locale pair, provider, model, message IDs, tokens and the estimated USD `cost`, taken from `estimateCost` in [costs.ts](../src/costs.ts). No migration is needed, because the old cost logic was never used.
+Each AI call's cost used to be logged only. `registry.json` now has a `costs` object next to `entries`, keyed by a `call_` ID. A record holds the same fields the console line prints: time, locale pair, provider, model, message IDs, tokens and the estimated USD `cost`, taken from `estimateCost` in [costs.ts](../packages/core/src/costs.ts). No migration is needed, because the old cost logic was never used.
 
 **What to remember**
 
 - Recording is gated by the `costs` option. Without it, `costs` stays `{}` and `registry.json` changes only as before. This was a deliberate choice, so the file does not grow for users who did not ask for cost data.
-- `translateLocale` in [translate.ts](../src/core/translate.ts) collects the `UsageReport`s into `calls`. `buildCatalogs` in [engine.ts](../src/core/engine.ts) turns them into records with `recordCost` in [registry.ts](../src/identity/registry.ts). Calls from a locale that fails outright are not recorded, because the provider reported no usage for them.
+- `translateLocale` in [translate.ts](../packages/core/src/core/translate.ts) collects the `UsageReport`s into `calls`. `buildCatalogs` in [engine.ts](../packages/core/src/core/engine.ts) turns them into records with `recordCost` in [registry.ts](../packages/core/src/identity/registry.ts). Calls from a locale that fails outright are not recorded, because the provider reported no usage for them.
 - Calls from providers that do not report token counts are logged but not stored. `translateLocale` does not know the provider or model at that point, so it cannot build a record. The built-in providers all report counts, including Gemini, so this applies only to custom providers.
 - `costs` grows without bound. Nothing prunes it, unlike `orphanRetentionMinutes` for `entries`. Add a retention rule before this is enabled on large projects.
 - Test edits can leave duplicate or missing lines. After editing several fixtures or describe blocks, re-grep the file and check that each `describe` header is still present. A missing header caused a parse error during this change.
 
 ## 2026-12-05: Svelte and Astro support through framework compilers
 
-Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files failed. [parse.ts](../src/compiler/parse.ts) now dispatches on the extension. `.svelte` uses the Svelte modern AST and `.astro` uses `@astrojs/compiler`. Both are optional peer dependencies, loaded by [peer.ts](../src/compiler/peer.ts), which throws a clear install hint when one is missing. Everything else still goes through Oxc.
+Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files failed. [parse.ts](../packages/core/src/compiler/parse.ts) now dispatches on the extension. `.svelte` uses the Svelte modern AST and `.astro` uses `@astrojs/compiler`. Both are optional peer dependencies, loaded by [peer.ts](../packages/core/src/compiler/peer.ts), which throws a clear install hint when one is missing. Everything else still goes through Oxc.
 
 **What to remember**
 
-- Astro offsets are UTF-8 byte offsets, not string indexes. [astro.ts](../src/compiler/astro.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
+- Astro offsets are UTF-8 byte offsets, not string indexes. [the Astro adapter](../packages/adapter-astro/src/index.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
 - An Astro expression that holds only a comment, such as `{/* c */}`, parses as a text child. Wrap the expression in `[...]` instead of parentheses, because parentheses fail on empty content.
 - Astro's text node `end` is unreliable. Compute it as `start + value.length`.
-- Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
+- Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../packages/core/src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
 - The test edits again lost an anchor line when `edit` replaced a `describe` header with `new_str` that did not repeat it. Always include the anchor in `new_str` and re-grep the header afterwards.
 - Astro rejects a void tag inside a `{...}` expression, for example `<br>`. Write `<br />` or move the element out. This is a known limitation in the docs.
 
@@ -254,7 +254,7 @@ The browse screen lived in one 748-line file. It is now split by job. `browse-mo
 
 ## 2026-12-06: Generic loaders flagged by no-unnecessary-type-parameters
 
-`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../src/compiler/peer.ts) now returns `unknown`, and the callers in [svelte.ts](../src/compiler/svelte.ts) and [astro.ts](../src/compiler/astro.ts) cast the result to the compiler type.
+`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../packages/core/src/compiler/peer.ts) now returns `unknown`, and the callers in the [Svelte adapter](../packages/adapter-svelte/src/index.ts) and the [Astro adapter](../packages/adapter-astro/src/index.ts) cast the result to the compiler type.
 
 **What to remember**
 
@@ -319,11 +319,11 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 ## 2026-12-06: `.at()` is typed `T | undefined`, and `max-classes-per-file` moves a class out
 
-`unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in [astro.ts](../src/compiler/astro.ts).
+`unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in the [Astro adapter](../packages/adapter-astro/src/index.ts).
 
 `@typescript-eslint/strict-void-return` rejects an arrow such as `(m) => list.push(m)` when the target type returns `void`. Use a block body, as in [translate.ts](../src/cli/translate.ts).
 
-`max-classes-per-file` allows one class per file. [stamp-cache.ts](../src/io/stamp-cache.ts) holds `StampCache`, and [state.ts](../src/io/state.ts) keeps `IndexState`.
+`max-classes-per-file` allows one class per file. [stamp-cache.ts](../packages/core/src/io/stamp-cache.ts) holds `StampCache`, and [state.ts](../packages/core/src/io/state.ts) keeps `IndexState`.
 
 **What to remember**
 
@@ -332,15 +332,15 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 ## 2026-12-06: Strict lint rules change behaviour, not just style
 
-`--fix-suggestions` rewrote `keys.get(a)!` to `keys.get(a)?.`. That compiles to a type error and also changes behaviour, because `?.` silently skips a missing key where `!` assumed one. [registry.ts](../src/identity/registry.ts) `sortByKey` now pairs each item with its key, sorts the pairs, and writes them back by index. Re-run the tests after any `--fix-suggestions` run.
+`--fix-suggestions` rewrote `keys.get(a)!` to `keys.get(a)?.`. That compiles to a type error and also changes behaviour, because `?.` silently skips a missing key where `!` assumed one. [registry.ts](../packages/core/src/identity/registry.ts) `sortByKey` now pairs each item with its key, sorts the pairs, and writes them back by index. Re-run the tests after any `--fix-suggestions` run.
 
 `as T` turned into `!` under `--fix`, which then trips `no-non-null-assertion`. Narrow with a guard instead.
 
-`Map` iterators return `.next().value` typed `T | undefined`. Narrow on `done !== true`, as in [format.ts](../src/runtime/format.ts). `strict-boolean-expressions` rejects a bare `!done`, because `done` is a nullable boolean.
+`Map` iterators return `.next().value` typed `T | undefined`. Narrow on `done !== true`, as in [format.ts](../packages/core/src/runtime/format.ts). `strict-boolean-expressions` rejects a bare `!done`, because `done` is a nullable boolean.
 
-`vitest/no-conditional-in-test` forbids `??`, `?.` and `if` inside test bodies. Build a lookup with `Object.fromEntries` and index it, as in [engine.test.ts](../test/engine.test.ts). Under `noPropertyAccessFromIndexSignature`, index with `ids["Save"]`, not `ids.Save`.
+`vitest/no-conditional-in-test` forbids `??`, `?.` and `if` inside test bodies. Build a lookup with `Object.fromEntries` and index it, as in [engine.test.ts](../packages/core/test/engine.test.ts). Under `noPropertyAccessFromIndexSignature`, index with `ids["Save"]`, not `ids.Save`.
 
-`explicit-function-return-type` makes signatures longer, and `max-lines` (300) counts them. Give the shape a named interface, such as `ExtractionBatch` in [state.ts](../src/io/state.ts), so the signature fits on one line.
+`explicit-function-return-type` makes signatures longer, and `max-lines` (300) counts them. Give the shape a named interface, such as `ExtractionBatch` in [state.ts](../packages/core/src/io/state.ts), so the signature fits on one line.
 
 `n/no-process-env` is off globally, because the build and release scripts read configuration from the environment. The release helper is now [release.ts](../.github/scripts/release.ts). Node 26 runs it directly through type stripping, so use only erasable TypeScript syntax there (no `enum` and no parameter properties).
 
@@ -351,11 +351,11 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 ## 2026-12-06: Translation validation rejects by reason, and heuristics are opt-in
 
-Placeholder, ICU and empty checks always run and reject. `argumentProblems` in [icu.ts](../src/icu.ts) names each dropped or unexpected `{name}`, and the build report shows those reasons. The source-leakage and length checks sit behind `validation` in [review.ts](../src/core/review.ts), because an unchanged brand name or a short label can be correct. Duplicate outputs are only flagged, since two sources can share one correct translation.
+Placeholder, ICU and empty checks always run and reject. `argumentProblems` in [icu.ts](../packages/core/src/icu.ts) names each dropped or unexpected `{name}`, and the build report shows those reasons. The source-leakage and length checks sit behind `validation` in [review.ts](../packages/core/src/core/review.ts), because an unchanged brand name or a short label can be correct. Duplicate outputs are only flagged, since two sources can share one correct translation.
 
 A rejected message is requested again on every build until the output changes. Each new rejection therefore costs an AI call per build, so keep the heuristics narrow. A source with no values argument skips extraction's ICU check, so `argumentProblems` falls back to plain `{name}` tokens when the source is not valid ICU.
 
-Lint splits the work. `max-lines` (310) stopped new cases going into [translate.test.ts](../test/translate.test.ts), so the review cases live in [review.test.ts](../test/core/review.test.ts). `--fix` also sorts object keys in fixtures, so an expected string may need its order updated.
+Lint splits the work. `max-lines` (310) stopped new cases going into [translate.test.ts](../packages/core/test/translate.test.ts), so the review cases live in [review.test.ts](../packages/core/test/core/review.test.ts). `--fix` also sorts object keys in fixtures, so an expected string may need its order updated.
 
 **What to remember**
 

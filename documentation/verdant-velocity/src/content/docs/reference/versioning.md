@@ -33,6 +33,19 @@ The notes also include the test coverage, the package size and the dependencies 
 
 Releases run one at a time, so a later push waits for the earlier release to finish.
 
+## Packages
+
+The release publishes four packages, and they always share one version number:
+
+| Package              | What it holds                                                                     |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `i18n-works`         | The Vite plugin, the CLI, the `vite-i18n` command and the runtime entry points.   |
+| `@i18n-works/core`   | The framework-neutral engine: extraction, transforms, catalogues and translation. |
+| `@i18n-works/svelte` | The Svelte source adapter. It is used when `.svelte` files are scanned.           |
+| `@i18n-works/astro`  | The Astro source adapter. It is used when `.astro` files are scanned.             |
+
+`i18n-works` pins the three `@i18n-works/*` packages to that exact version, so installing one version of `i18n-works` always installs matching adapters.
+
 ## Upgrading between releases
 
 Read the **BREAKING CHANGES** section of the GitHub Release before you upgrade, and follow the steps in [Upgrading](../../upgrading/). That page covers the changes that need action in your project.

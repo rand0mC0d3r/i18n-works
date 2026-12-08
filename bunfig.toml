@@ -229,7 +229,13 @@ restriction = "error"
 # These files keep their written order on purpose: key order is saved to disk (registry.json), sent to the LLM (prompt.ts)
 # or printed by --json (stats.ts), and validator.ts reports issues in shape order.
 [[lint.overrides]]
-files = ["src/validator.ts", "src/core/stats.ts", "src/io/store.ts", "src/identity/registry.ts", "src/ai/prompt.ts"]
+files = [
+  "packages/core/src/validator.ts",
+  "packages/core/src/core/stats.ts",
+  "packages/core/src/io/store.ts",
+  "packages/core/src/identity/registry.ts",
+  "packages/core/src/ai/prompt.ts",
+]
 
 [lint.overrides.rules]
 "perfectionist/sort-interfaces" = "off"
