@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_a229e8fe13f447ac": {
+      "id": "msg_a229e8fe13f447ac",
+      "source": "Save",
+      "component": "App",
+      "fingerprint": "334906c15c1e6ae3b5214e1d",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-preact/src/App.tsx:98",
+      "status": "active",
+      "firstSeen": "2026-12-06T01:22:02.083Z",
+      "lastSeen": "2026-12-06T01:26:57.950Z"
+    },
+    "msg_952e4e2602144794": {
+      "id": "msg_952e4e2602144794",
+      "source": "Save the current document",
+      "component": "App",
+      "fingerprint": "76e204f397b86dae495053ce",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-preact/src/App.tsx:130",
+      "status": "active",
+      "firstSeen": "2026-12-06T01:22:02.083Z",
+      "lastSeen": "2026-12-06T01:26:57.950Z"
+    },
+    "msg_4dc7f1d790064ab5": {
+      "id": "msg_4dc7f1d790064ab5",
+      "source": "Hello {name}",
+      "component": "App",
+      "fingerprint": "a0edd07f68b11dbac2ba3da6",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-preact/src/App.tsx:163",
+      "status": "active",
+      "firstSeen": "2026-12-06T01:22:02.083Z",
+      "lastSeen": "2026-12-06T01:26:57.950Z"
+    }
+  },
+  "costs": {}
+}

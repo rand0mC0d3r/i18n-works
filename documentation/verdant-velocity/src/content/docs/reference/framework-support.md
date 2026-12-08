@@ -48,17 +48,17 @@ For why each minimum version is the lowest that works, and which releases fail, 
 
 The repository contains one example per framework or platform. Each one installs the local `i18n-works` package with `file:../..`, so run `bun run build` in the repository root first. The package's `@i18n-works/*` dependencies come from npm at the same version, so the examples need that version to be published.
 
-| Framework        | Example                                                                                                                                        |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| React            | [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react) (uses hosted providers)                                |
-| Svelte           | [`examples/svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/svelte) (offline fake provider)                              |
-| Solid            | [`examples/solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/solid) (offline fake provider)                                |
-| Preact           | [`examples/preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/preact) (offline fake provider)                              |
-| TanStack Start   | [`examples/tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/tanstack-start) (committed translations, no API key) |
-| React Router 7   | [`examples/react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react-router) (committed translations, no API key)     |
-| Lit              | [`examples/lit/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/lit) (committed translations, no API key)                       |
-| Web Components   | [`examples/web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/web-components) (committed translations, no API key) |
-| Plain TypeScript | [`examples/typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/typescript) (committed translations, no API key)         |
-| Astro            | [`examples/astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/astro) (offline fake provider)                                |
+| Framework        | Example                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| React            | [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react) (uses hosted providers)                                |
+| Svelte           | [`examples/framework-svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-svelte) (offline fake provider)                              |
+| Solid            | [`examples/framework-solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-solid) (offline fake provider)                                |
+| Preact           | [`examples/framework-preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact) (offline fake provider)                              |
+| TanStack Start   | [`examples/framework-tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) (committed translations, no API key) |
+| React Router 7   | [`examples/framework-react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router) (committed translations, no API key)     |
+| Lit              | [`examples/framework-lit/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-lit) (committed translations, no API key)                       |
+| Web Components   | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) (committed translations, no API key) |
+| Plain TypeScript | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript) (committed translations, no API key)         |
+| Astro            | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro) (offline fake provider)                                |
 
 The Svelte, Solid, Preact, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript examples have `build:de` and `build:runtime` scripts. The Astro example has only build scripts, and the React example has neither.

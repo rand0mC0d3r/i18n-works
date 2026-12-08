@@ -96,7 +96,7 @@ The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0
 - Node 22.12 prints `ExperimentalWarning: glob is an experimental feature` on every run. Node 26.7 did not show it in the runs checked.
 - [tsdown.config.ts](../tsdown.config.ts) needs TypeScript support. On 22.12, tsdown fails with `Failed to import module "unrun"`, because `unrun` is an optional peer and is not installed. Node 22.18 runs TypeScript natively, so the build works without it.
 - A failed `bun run build` keeps the old `dist`. Examples then fail with the glob error even after the source is fixed, so rebuild before testing examples.
-- Running `examples/typescript` rewrites its tracked `.i18n-works/registry.json`. Revert it after a verification run.
+- Running `examples/framework-typescript` rewrites its tracked `.i18n-works/registry.json`. Revert it after a verification run.
 
 ## 2026-12-05: Platform compatibility matrix
 
@@ -267,14 +267,14 @@ Preact and Qwik were added as examples. The Preact floor was found by building e
 **What to remember**
 
 - `preact` 10.5.0 and 10.5.1 export `./jsx-runtime` as `jsx-runtime.mjs`, but the package ships `jsxRuntime.mjs`, so `preact/jsx-runtime` does not resolve. When you pick a floor for a package, check its export targets against the tarball contents, not only the install and build.
-- Preact re-renders only the component that holds the state. A subscription in a child switcher leaves the translated text stale. Subscribe in the root component that renders the whole page, as in [runtime.tsx](../examples/preact/src/runtime.tsx).
+- Preact re-renders only the component that holds the state. A subscription in a child switcher leaves the translated text stale. Subscribe in the root component that renders the whole page, as in [runtime.tsx](../examples/framework-preact/src/runtime.tsx).
 - `useState` and `useEffect` work on Preact 10.5.2. `useSyncExternalStore` needs Preact 10.11 or later, so the runtime pattern avoids it.
 - `@preact/preset-vite` 2.5.0 is the lowest preset whose peer range includes Vite 4. Preset 2.0.0 peers only Vite 2.
 - Qwik's client `render()` pushes `on*$` props into the element context and does not write `on:click` or `on:change` attributes. Only the SSR pause step writes them, and qwikloader needs them. In client-only mode, handlers never fire and the text never changes, even when the render target is `document.body`. Qwik needs server rendering before it can support a runtime switcher.
 
 ## 2026-12-06: Lit needs legacy decorators under TypeScript 7, and AnalogJS drops the transform
 
-Lit was added as an example. Its `@property` field decorators are the legacy form, so TypeScript 7 rejects them with TS1240 and TS1270 under standard decorator rules. [tsconfig.json](../examples/lit/tsconfig.json) sets `experimentalDecorators` to `true` and `useDefineForClassFields` to `false`, as Lit's own docs advise.
+Lit was added as an example. Its `@property` field decorators are the legacy form, so TypeScript 7 rejects them with TS1240 and TS1270 under standard decorator rules. [tsconfig.json](../examples/framework-lit/tsconfig.json) sets `experimentalDecorators` to `true` and `useDefineForClassFields` to `false`, as Lit's own docs advise.
 
 AnalogJS was dropped. Its Angular compiler creates the program from disk in `buildStart` and emits from that program, so the rewrite from our `transform` hook never reaches the output. Setting `ngp` or the compilation-api mode did not change this. It needs a change in AnalogJS, not in this plugin.
 

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_db79bd0781194e67": {
+      "id": "msg_db79bd0781194e67",
+      "source": "Hello {name}, welcome to plain TypeScript",
+      "component": "greeting",
+      "fingerprint": "1725601f12cba492eb7cdb22",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-typescript/src/messages.ts:99",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:16:24.702Z",
+      "lastSeen": "2026-12-05T22:26:52.560Z"
+    },
+    "msg_3ac6934dcfcf4ecd": {
+      "id": "msg_3ac6934dcfcf4ecd",
+      "source": "{count} files",
+      "component": "fileSummary",
+      "fingerprint": "7a6b6c152692bfd27bd3544f",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-typescript/src/messages.ts:222",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:16:24.702Z",
+      "lastSeen": "2026-12-05T22:26:52.560Z"
+    }
+  },
+  "costs": {}
+}

@@ -79,7 +79,7 @@ useSyncExternalStore(subscribe, getVersion, getVersion);
 - `setLocale(code)` is async and loads the catalogue for that code.
 - If the build has module-level `t()` calls (outside any function), the locale is stored in `localStorage` (`i18n-works:locale`) and applied before any module runs (top-level await). `setLocale(code)` then saves the choice and reloads the page. Do not call `setLocale` at startup in that case, because it overwrites the saved choice. The build target must support top-level await.
 - React memoized components (`memo`) must subscribe themselves, or they keep old text until their props change.
-- Add a type declaration for `virtual:i18n-works` in a `.d.ts` file if TypeScript reports it missing. The React example has one at `examples/react/src/i18n-works-virtual.d.ts`.
+- Add a type declaration for `virtual:i18n-works` in a `.d.ts` file if TypeScript reports it missing. The React example has one at `examples/framework-react/src/i18n-works-virtual.d.ts`.
 - `tpick`, `createLocaleLoader` and `resolveLocale` are also exported from the `i18n-works/tools` subpath, which holds only the browser-safe runtime helpers, so plugin code stays out of client bundles. Import `tpick` from there in client code. `tpick(variable, options, fallback = "other")` returns the option whose key equals the value of a single variable, for example `tpick({ status }, { online: t("Online"), other: t("Unknown") })`.
 
 ## Frameworks
@@ -227,4 +227,4 @@ npx vite-i18n browse --directory .i18n-works --list --json   # stats report for 
 
 - Repository and full documentation: https://github.com/rand0mC0d3r/i18n-works
 - Install script: https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/install-i18n-works.mjs
-- Example app: https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react
+- Example app: https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react

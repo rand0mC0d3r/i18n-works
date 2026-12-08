@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_b86a5f43c9f34d36": {
+      "id": "msg_b86a5f43c9f34d36",
+      "source": "Welcome to React Router",
+      "component": "meta",
+      "fingerprint": "e475ab78ee382f229f0b8da2",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-react-router/app/routes/home.tsx:148",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:06:13.543Z",
+      "lastSeen": "2026-12-05T22:26:51.309Z"
+    },
+    "msg_7927bd49353a45c4": {
+      "id": "msg_7927bd49353a45c4",
+      "source": "Welcome to React Router",
+      "component": "Home",
+      "fingerprint": "e475ab78ee382f229f0b8da2",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-react-router/app/routes/home.tsx:250",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:06:13.543Z",
+      "lastSeen": "2026-12-05T22:26:51.309Z"
+    },
+    "msg_d133a7c71dc84180": {
+      "id": "msg_d133a7c71dc84180",
+      "source": "{count} files",
+      "component": "Home",
+      "fingerprint": "7a6b6c152692bfd27bd3544f",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-react-router/app/routes/home.tsx:295",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:06:13.543Z",
+      "lastSeen": "2026-12-05T22:26:51.309Z"
+    }
+  },
+  "costs": {}
+}

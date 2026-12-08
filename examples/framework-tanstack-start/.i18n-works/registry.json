@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "msg_e3d1dc2dfecd4bb0": {
+      "id": "msg_e3d1dc2dfecd4bb0",
+      "source": "Welcome to TanStack Start",
+      "component": "Home",
+      "fingerprint": "10fdc4311596e11f7e232f46",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-tanstack-start/src/routes/index.tsx:215",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:04:12.121Z",
+      "lastSeen": "2026-12-05T22:26:49.114Z"
+    },
+    "msg_3489281596304709": {
+      "id": "msg_3489281596304709",
+      "source": "{count} files",
+      "component": "Home",
+      "fingerprint": "7a6b6c152692bfd27bd3544f",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-tanstack-start/src/routes/index.tsx:262",
+      "status": "active",
+      "firstSeen": "2026-12-05T22:04:12.121Z",
+      "lastSeen": "2026-12-05T22:26:49.114Z"
+    }
+  },
+  "costs": {}
+}

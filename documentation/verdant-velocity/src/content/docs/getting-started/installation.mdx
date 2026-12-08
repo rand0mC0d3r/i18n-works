@@ -111,7 +111,7 @@ Add `i18nWorks()` to the Vite plugins before your framework's plugin, then impor
 | Plain TypeScript | [Plain TypeScript](./typescript/)   |
 | Astro            | [Astro](./astro/)                   |
 
-If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/framework-react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
 ## 5. Commit the generated files
 
@@ -133,16 +133,16 @@ To let an AI coding agent or a bundled install script do steps 1 to 3, see [Inst
 
 ## Try the bundled examples
 
-The React example, [`examples/react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/react), is a separate project with its own `package.json`. It installs `i18n-works` from this repository with `file:../..`, so build the repository root first:
+The React example, [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react), is a separate project with its own `package.json`. It installs `i18n-works` from this repository with `file:../..`, so build the repository root first:
 
 ```sh
 bun run build                 # in the repository root
-cd examples/react
+cd examples/framework-react
 bun install
 bun run dev      # dev server
-bun run build    # production build into examples/react/dist
+bun run build    # production build into examples/framework-react/dist
 ```
 
-The example reads provider keys from `examples/react/.env.local`.
+The example reads provider keys from `examples/framework-react/.env.local`.
 
 The other framework examples, and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).
