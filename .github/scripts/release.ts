@@ -2,15 +2,15 @@
 // Usage:
 //   Node .github/scripts/release.ts next-version
 //     Prints key=value lines (previous_tag, bump, version, tag) for $GITHUB_OUTPUT.
+//   Node .github/scripts/release.ts set-version <MAJOR.MINOR.PATCH>
+//     Sets the version of the root package and every packages/* manifest, and pins @i18n-works/* dependencies to it.
 //   Node .github/scripts/release.ts changelog <from-ref> <to-ref>
 //     Prints Markdown release notes for the commits in <from-ref>..<to-ref>.
 //   Node .github/scripts/release.ts coverage <coverage-summary.json>
 //     Prints a Markdown coverage table from a Vitest json-summary report.
-//   Node .github/scripts/release.ts package <npm-pack-report.json> <package.json>
-//     Prints Markdown package size, distribution, and dependency tables.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const FIELD = "\u001F";
 const RECORD = "\u001E";
@@ -42,19 +42,10 @@ interface CoverageMetric {
 interface CoverageSummary {
   total: Record<"branches" | "functions" | "lines" | "statements", CoverageMetric>;
 }
-interface PackFile {
-  path: string;
-  size: number;
-}
-interface PackEntry {
-  entryCount: number;
-  files: PackFile[];
-  size: number;
-  unpackedSize: number;
-}
 interface PackageJson {
   dependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
+  version?: string;
 }
 
 const BUMP_RANK: Record<Bump, number> = { major: 3, minor: 2, none: 0, patch: 1 };
@@ -158,35 +149,12 @@ function coverageCommand(file: string): void {
   console.log(lines.join("\n"));
 }
 
-const table = (headers: string[], rows: string[][]): string[] => [
-  `| ${headers.join(" | ")} |`,
-  `|${headers.map(() => "---").join("|")}|`,
-  ...rows.map((row) => `| ${row.join(" | ")} |`),
-];
-
-function dependencySection(heading: string, dependencies: Record<string, string> | undefined): string[] {
-  const rows = Object.entries(dependencies ?? {}).map(([name, range]) => [`\`${name}\``, `\`${range}\``]);
-  return [`### ${heading}`, "", ...(rows.length > 0 ? table(["Package", "Range"], rows) : ["None."]), ""];
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  return `${(bytes / 1024).toFixed(1)} KiB`;
-}
-
 function latestReleaseTag(): null | string {
   try {
     return git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*.[0-9]*.[0-9]*", "HEAD");
   } catch {
     return null;
   }
-}
-
-function locationOf(path: string): string {
-  const parts = path.split("/");
-  if (parts.length > 2) return `${parts[0]}/${parts[1]}/`;
-  if (parts.length === 2) return `${parts[0]}/`;
-  return "./";
 }
 
 function nextVersion(tag: string, bump: Bump): string {
@@ -217,62 +185,26 @@ function nextVersionCommand(): void {
   console.log(`tag=${version ? `v${version}` : ""}`);
 }
 
-function tally(files: PackFile[], keyOf: (path: string) => string): [string, { bytes: number; files: number }][] {
-  const totals = new Map<string, { bytes: number; files: number }>();
-  for (const file of files) {
-    const key = keyOf(file.path);
-    const entry = totals.get(key) ?? { bytes: 0, files: 0 };
-    entry.files += 1;
-    entry.bytes += file.size;
-    totals.set(key, entry);
+// Every package in the repo ships at the same version. Internal @i18n-works/* dependencies are pinned exactly to it.
+const MANIFESTS = [
+  "package.json",
+  "packages/core/package.json",
+  "packages/adapter-svelte/package.json",
+  "packages/adapter-astro/package.json",
+];
+const INTERNAL_SCOPE = "@i18n-works/";
+
+function setVersionCommand(version: string): void {
+  if (!/^\d+\.\d+\.\d+$/u.test(version)) fail(`"${version}" is not a plain semver version (MAJOR.MINOR.PATCH).`);
+  for (const file of MANIFESTS) {
+    const manifest = JSON.parse(readFileSync(file, "utf8")) as PackageJson;
+    manifest.version = version;
+    const dependencies = manifest.dependencies ?? {};
+    for (const name of Object.keys(dependencies)) {
+      if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;
+    }
+    writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
   }
-  return [...totals.entries()].toSorted((a, b) => b[1].bytes - a[1].bytes);
-}
-
-function typeOf(path: string): string {
-  if (path.endsWith(".d.ts")) return "Declarations (.d.ts)";
-  if (path.endsWith(".js")) return "JavaScript (.js)";
-  return "Other";
-}
-
-function packageCommand(packFile: string, packageFile: string): void {
-  const [pack] = JSON.parse(readFileSync(packFile, "utf8")) as PackEntry[];
-  const pkg = JSON.parse(readFileSync(packageFile, "utf8")) as PackageJson;
-  const lines = [
-    "## Package",
-    "",
-    ...table(
-      ["Metric", "Value"],
-      [
-        ["Tarball size (compressed)", formatBytes(pack.size)],
-        ["Unpacked size", formatBytes(pack.unpackedSize)],
-        ["Files", String(pack.entryCount)],
-      ],
-    ),
-    "",
-    "### Distribution by location",
-    "",
-    ...table(
-      ["Location", "Files", "Unpacked size"],
-      tally(pack.files, locationOf).map(([key, v]) => [`\`${key}\``, String(v.files), formatBytes(v.bytes)]),
-    ),
-    "",
-    "### Distribution by type",
-    "",
-    ...table(
-      ["Type", "Files", "Unpacked size"],
-      tally(pack.files, typeOf).map(([key, v]) => [key, String(v.files), formatBytes(v.bytes)]),
-    ),
-    "",
-    "## Dependencies",
-    "",
-    "Dependencies are not bundled into `dist/`. Consumers install these alongside the package.",
-    "",
-    ...dependencySection("Runtime dependencies", pkg.dependencies),
-    ...dependencySection("Peer dependencies", pkg.peerDependencies),
-  ];
-
-  console.log(lines.join("\n"));
 }
 
 /* eslint-disable bun/no-side-effects-on-import -- script entry point: the switch dispatches the requested command */
@@ -290,10 +222,10 @@ switch (command) {
   case "next-version":
     nextVersionCommand();
     break;
-  case "package":
-    if (args.length !== 2) fail("Usage: release.ts package <npm-pack-report.json> <package.json>");
-    packageCommand(args[0], args[1]);
+  case "set-version":
+    if (args.length !== 1) fail("Usage: release.ts set-version <MAJOR.MINOR.PATCH>");
+    setVersionCommand(args[0]);
     break;
   default:
-    fail("Usage: release.ts next-version | changelog <from> <to> | coverage <file> | package <pack> <package.json>");
+    fail("Usage: release.ts next-version | set-version <version> | changelog <from> <to> | coverage <file>");
 }

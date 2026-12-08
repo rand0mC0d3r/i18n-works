@@ -1,7 +1,8 @@
 import path from "node:path";
 
-import { parseLocation } from "../identity/registry.js";
-import type { RegistryEntry } from "../types.js";
+import { parseLocation } from "@i18n-works/core";
+import type { RegistryEntry } from "@i18n-works/core";
+
 import { comparisonRows, messageTotal, translatedCount } from "./browse-data.js";
 import type { ComparisonRow, Language } from "./browse-data.js";
 import {

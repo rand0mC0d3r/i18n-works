@@ -1,9 +1,21 @@
-import type { buildCatalogs } from "./core/engine.js";
-import { pluginMessage } from "./messages.js";
-import { CONFIG_FILE_NAME } from "./options.js";
-import type { Reporter } from "./sync.js";
+import { CONFIG_FILE_NAME, pluginMessage } from "@i18n-works/core";
+import type { buildCatalogs } from "@i18n-works/core";
+import type { Logger } from "vite";
 
 export type BuildResult = Awaited<ReturnType<typeof buildCatalogs>>;
+
+/** Sink for build-time messages. Vite's logger and the plugin context's `info`/`warn`/`error` both satisfy this shape. */
+export interface Reporter {
+  error: (message: string) => void;
+  info: (message: string) => void;
+  warn: (message: string) => void;
+}
+
+export const reporterFor = (logger: Logger): Reporter => ({
+  error: (m) => logger.error(m),
+  info: (m) => logger.info(m),
+  warn: (m) => logger.warn(m),
+});
 
 /** Logs the per-locale outcome of a build: missing providers, untranslated and failed messages. */
 export function reportLocales(

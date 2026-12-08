@@ -1,10 +1,8 @@
 import { existsSync } from "node:fs";
 
+import { CONFIG_FILE_NAME, configFilePath, pluginError } from "@i18n-works/core";
 import { loadConfigFromFile } from "vite";
 import type { ConfigEnv } from "vite";
-
-import { pluginError } from "./messages.js";
-import { CONFIG_FILE_NAME, configFilePath } from "./options.js";
 
 /** Returns the raw plugin options for a Vite root, or a promise of them. Validation happens in the plugin. */
 export type OptionsLoader = (root: string, env: ConfigEnv) => unknown;

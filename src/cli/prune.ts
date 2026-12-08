@@ -2,12 +2,19 @@ import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 
+import {
+  DEFAULT_ORPHAN_RETENTION_MINUTES,
+  loadRegistry,
+  pruneLocaleFile,
+  pruneOrphans,
+  readLocaleFile,
+  saveRegistry,
+  validateOptions,
+  writeLocaleFile,
+} from "@i18n-works/core";
+import type { LocaleFile, Registry, RegistryEntry } from "@i18n-works/core";
+
 import { loadI18nConfig } from "../config-file.js";
-import { DEFAULT_ORPHAN_RETENTION_MINUTES, pruneOrphans } from "../identity/registry.js";
-import { loadRegistry, pruneLocaleFile, readLocaleFile, saveRegistry, writeLocaleFile } from "../io/store.js";
-import type { LocaleFile } from "../io/store.js";
-import { validateOptions } from "../options.js";
-import type { Registry, RegistryEntry } from "../types.js";
 import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
 import type { CatalogOptions } from "./common.js";
 

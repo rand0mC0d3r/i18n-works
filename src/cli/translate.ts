@@ -1,12 +1,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { validateOptions } from "@i18n-works/core";
+import type { SourceAdapter } from "@i18n-works/core";
+
 import { DEFAULT_ADAPTERS } from "../adapters.js";
-import type { SourceAdapter } from "../compiler/adapter.js";
 import { loadI18nConfig } from "../config-file.js";
-import { validateOptions } from "../options.js";
+import type { Reporter } from "../sync-report.js";
 import { Syncer } from "../sync.js";
-import type { Reporter } from "../sync.js";
 import { resolveCatalogLocation } from "./common.js";
 import type { CatalogLocation } from "./common.js";
 

@@ -3,8 +3,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import type { Registry, RegistryEntry } from "@i18n-works/core";
+
 import { planPrune, prune } from "../../src/cli/prune.js";
-import type { Registry, RegistryEntry } from "../../src/types.js";
 
 const OLD = "2020-01-01T00:00:00.000Z";
 const RECENT = new Date().toISOString();

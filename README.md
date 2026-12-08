@@ -27,6 +27,8 @@ A Vite plugin and CLI tools for AI-powered internationalization (i18n) and local
 
 ![i18n-works](images/frameworks.png)
 
+The engine lives in `@i18n-works/core`. The framework adapters are separate packages, `@i18n-works/svelte` and `@i18n-works/astro`. `i18n-works` depends on all three and registers Svelte and Astro by default, so most projects only install `i18n-works`.
+
 ---
 
 ## TL;DR / Crash Course for impatient developers

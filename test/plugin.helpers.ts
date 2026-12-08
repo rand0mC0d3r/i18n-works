@@ -2,9 +2,10 @@ import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import type { TranslationProvider, TranslationRequest } from "@i18n-works/core";
+
 import type { I18nWorksOptions } from "../src/index.js";
 import { createI18nWorksPlugin } from "../src/plugin.js";
-import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 
 export const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 export const SOURCE = `${IMPORT}export function App() { return <button title={t("Save the file")}>{t("Save")}</button>; }\n`;

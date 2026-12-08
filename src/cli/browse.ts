@@ -1,7 +1,8 @@
 import path from "node:path";
 
-import type { SourceAdapter } from "../compiler/adapter.js";
-import { loadRegistry, readLocaleFile } from "../io/store.js";
+import { loadRegistry, readLocaleFile } from "@i18n-works/core";
+import type { SourceAdapter } from "@i18n-works/core";
+
 import { summarizeCosts } from "./browse-costs.js";
 import type { CostSummary } from "./browse-costs.js";
 import { createInspector } from "./browse-inspect.js";

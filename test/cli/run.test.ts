@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import type { Registry, RegistryEntry } from "@i18n-works/core";
+
 import { runCli } from "../../src/cli/run.js";
-import type { Registry, RegistryEntry } from "../../src/types.js";
 
 const browser = vi.hoisted(() => ({ run: vi.fn<() => Promise<void>>(() => Promise.resolve()) }));
 vi.mock(import("../../src/cli/browse-terminal.js"), () => ({ runBrowser: browser.run }));

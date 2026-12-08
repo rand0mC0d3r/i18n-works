@@ -1,4 +1,5 @@
-import type { CallCost } from "../types.js";
+import type { CallCost } from "@i18n-works/core";
+
 import { hints, labelled, plain, screenLine, title, windowAround } from "./browse-layout.js";
 import type { ScreenSize, Segment } from "./browse-layout.js";
 import type { Paint } from "./browse-style.js";

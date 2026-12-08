@@ -1,4 +1,3 @@
-export type { StatsReport } from "../core/stats.js";
 export type { Language } from "./browse-model.js";
 export {
   browse,
@@ -13,3 +12,4 @@ export { prune, type PruneOptions, type PruneResult } from "./prune.js";
 export { runCli } from "./run.js";
 export { stats, type StatsOptions, type StatsResult } from "./stats.js";
 export { translate, type TranslateOptions, type TranslateResult } from "./translate.js";
+export type { StatsReport } from "@i18n-works/core";

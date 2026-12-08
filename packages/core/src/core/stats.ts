@@ -3,38 +3,38 @@ import type { Registry, RegistryEntry } from "../types.js";
 
 /** Translation progress for one locale, measured against the active registry entries. */
 export interface LocaleStats {
-  locale: string;
-  /** Active messages that have a translation. */
-  translated: number;
-  /** Active messages in the registry. Same for every locale. */
-  total: number;
   /** `translated / total` from 0 to 1. A project with no active messages counts as fully covered. */
   coverage: number;
+  locale: string;
   /** IDs of active messages with no translation yet. */
   missing: string[];
-  /** IDs of translated active messages whose stored source differs from the current source, so they need re-translating. */
-  outdated: string[];
   /** Keys in `messages` or `sources` that are no longer active. `vite-i18n prune` removes these. */
   orphanedKeys: string[];
+  /** IDs of translated active messages whose stored source differs from the current source, so they need re-translating. */
+  outdated: string[];
+  /** Active messages in the registry. Same for every locale. */
+  total: number;
+  /** Active messages that have a translation. */
+  translated: number;
 }
 
 /** Registry-level counts and the orphaned entries that are waiting for pruning. */
 interface RegistryStats {
-  total: number;
   active: number;
-  orphaned: number;
   byComponent: Record<string, number>;
+  orphaned: number;
   /** Orphaned entries, least recently seen first. */
   orphans: RegistryEntry[];
+  total: number;
 }
 
 /** The full statistics report. */
 export interface StatsReport {
-  registry: RegistryStats;
+  /** Mean coverage across locales, or `null` when there are no locale files. */
+  averageCoverage: null | number;
   /** One entry per locale file, sorted by locale. */
   locales: LocaleStats[];
-  /** Mean coverage across locales, or `null` when there are no locale files. */
-  averageCoverage: number | null;
+  registry: RegistryStats;
 }
 
 const countBy = (values: string[]): Record<string, number> => {
@@ -69,13 +69,13 @@ export function computeStats(registry: Registry, locales: Record<string, LocaleF
       const total = active.length;
       const translated = total - missing.length;
       return {
-        locale,
-        translated,
-        total,
         coverage: total === 0 ? 1 : translated / total,
+        locale,
         missing: missing.toSorted(),
-        outdated: outdated.toSorted(),
         orphanedKeys: orphanedKeys.toSorted(),
+        outdated: outdated.toSorted(),
+        total,
+        translated,
       };
     });
 
@@ -83,14 +83,14 @@ export function computeStats(registry: Registry, locales: Record<string, LocaleF
     localeStats.length === 0 ? null : localeStats.reduce((sum, stats) => sum + stats.coverage, 0) / localeStats.length;
 
   return {
-    registry: {
-      total: entries.length,
-      active: active.length,
-      orphaned: orphans.length,
-      byComponent: countBy(active.map((entry) => entry.component)),
-      orphans,
-    },
-    locales: localeStats,
     averageCoverage,
+    locales: localeStats,
+    registry: {
+      active: active.length,
+      byComponent: countBy(active.map((entry) => entry.component)),
+      orphaned: orphans.length,
+      orphans,
+      total: entries.length,
+    },
   };
 }

@@ -1,6 +1,5 @@
-import { FORMAT_MODULE } from "../compiler/modules.js";
-import { PLUGIN_PREFIX } from "../messages.js";
-import { createLocaleLoader, resolveLocale, unwrapDefault } from "../runtime/loader.js";
+import { FORMAT_MODULE, PLUGIN_PREFIX } from "@i18n-works/core";
+import { createLocaleLoader, resolveLocale, unwrapDefault } from "@i18n-works/core/runtime";
 
 /** LocalStorage key that keeps the locale the user picked, for apps whose module-scope messages need a page reload. */
 const LOCALE_STORAGE_KEY = "i18n-works:locale";

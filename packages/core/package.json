@@ -1,0 +1,59 @@
+{
+  "name": "@i18n-works/core",
+  "version": "0.1.44",
+  "description": "Framework-agnostic engine behind i18n-works: extraction, AI translation, locale files and the browser runtime",
+  "keywords": [
+    "ai",
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/core"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "^3.5.23",
+    "intl-messageformat": "12.2.1",
+    "magic-string": "^1.4.5"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.9"
+  },
+  "peerDependencies": {
+    "rolldown": ">=1.0.0-rc.4"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

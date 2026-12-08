@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import type { TranslationProvider, TranslationRequest } from "@i18n-works/core";
+
 import { createI18nWorksPlugin } from "../src/plugin.js";
-import type { TranslationProvider, TranslationRequest } from "../src/types.js";
 import { SOURCE } from "./index.helpers.js";
 
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.

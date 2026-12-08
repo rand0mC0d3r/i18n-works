@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import type { RegistryEntry } from "../types.js";
+import type { RegistryEntry } from "@i18n-works/core";
+
 import type { Inspector } from "./browse-model.js";
 
 function readText(file: string): string | undefined {

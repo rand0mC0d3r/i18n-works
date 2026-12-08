@@ -1,8 +1,9 @@
 import { rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { RUNTIME_MODULE } from "../src/compiler/modules.js";
-import type { TranslationProvider } from "../src/types.js";
+import { RUNTIME_MODULE } from "@i18n-works/core";
+import type { TranslationProvider } from "@i18n-works/core";
+
 import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 import type { FakeServer } from "./plugin.helpers.js";
 

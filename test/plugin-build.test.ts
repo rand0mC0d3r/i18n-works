@@ -1,7 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { RUNTIME_MODULE } from "../src/compiler/modules.js";
+import { RUNTIME_MODULE } from "@i18n-works/core";
+
 import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 
 describe("i18nWorks plugin build output", () => {

@@ -1,8 +1,8 @@
-import { createRequire } from "node:module";
+import type { createRequire } from "node:module";
 
 import { pluginError } from "../messages.js";
 
-const requireFrom = createRequire(import.meta.url);
+type RequireFn = ReturnType<typeof createRequire>;
 
 /**
  * Loads a framework compiler from the project, so the plugin parses with the same version the framework builds with.
@@ -11,8 +11,9 @@ const requireFrom = createRequire(import.meta.url);
  * @param specifier Module to load, such as `svelte/compiler`.
  * @param packageName Package to install, named in the error when the module is missing.
  * @param kind Human-readable file kind, such as `Svelte`.
+ * @param requireFrom Require function of the adapter package, so the peer resolves from the project it runs in.
  */
-export function loadPeer(specifier: string, packageName: string, kind: string): unknown {
+export function loadPeer(specifier: string, packageName: string, kind: string, requireFrom: RequireFn): unknown {
   try {
     return requireFrom(specifier);
   } catch {

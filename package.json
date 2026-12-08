@@ -29,6 +29,9 @@
   "bin": {
     "vite-i18n": "./dist/cli/bin.js"
   },
+  "workspaces": [
+    "packages/*"
+  ],
   "files": [
     "dist",
     "llms.txt"
@@ -63,7 +66,7 @@
   },
   "scripts": {
     "analyze": "ANALYZE=1 tsdown",
-    "build": "tsdown",
+    "build": "bun --filter './packages/*' build && tsdown",
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
     "fmt:check": "bun fmt --check",
     "knip": "knip",
@@ -72,16 +75,15 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "bun run build",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage --coverage.include='src/**' --coverage.reporter=text --coverage.reporter=json-summary",
+    "test:coverage": "vitest run --coverage --coverage.include='src/**' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@formatjs/icu-messageformat-parser": "^3.5.23",
-    "intl-messageformat": "12.2.1",
-    "magic-string": "^1.4.5"
+    "@i18n-works/astro": "0.1.44",
+    "@i18n-works/core": "0.1.44",
+    "@i18n-works/svelte": "0.1.44"
   },
   "devDependencies": {
-    "@astrojs/compiler": "4.0.0",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint-plugin-import": "^2.32.0",
@@ -92,7 +94,7 @@
     "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.60.2",
     "tsdown": "0.23.9",
-    "typescript": "^7.1.0-beta",
+    "typescript": "^7.1.0-dev.20261202.1",
     "vite": "8.4.2",
     "vitest": "5.1.2"
   },

@@ -11,6 +11,22 @@ export default defineConfig({
         find: /^i18n-works\/runtime$/u,
         replacement: fileURLToPath(new URL("./src/runtime/index.ts", import.meta.url)),
       },
+      {
+        find: /^@i18n-works\/core$/u,
+        replacement: fileURLToPath(new URL("./packages/core/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/core\/runtime$/u,
+        replacement: fileURLToPath(new URL("./packages/core/src/runtime/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/svelte$/u,
+        replacement: fileURLToPath(new URL("./packages/adapter-svelte/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/astro$/u,
+        replacement: fileURLToPath(new URL("./packages/adapter-astro/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {

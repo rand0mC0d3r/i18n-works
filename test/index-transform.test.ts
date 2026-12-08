@@ -1,8 +1,8 @@
-import { astroAdapter } from "../src/compiler/astro.js";
-import { extractMessages } from "../src/compiler/extract.js";
-import { svelteAdapter } from "../src/compiler/svelte.js";
-import { transformSource } from "../src/compiler/transform.js";
-import type { ResolvedMessage } from "../src/types.js";
+import { astroAdapter } from "@i18n-works/astro";
+import { extractMessages, transformSource } from "@i18n-works/core";
+import type { ResolvedMessage } from "@i18n-works/core";
+import { svelteAdapter } from "@i18n-works/svelte";
+
 import { SOURCE } from "./index.helpers.js";
 
 const ADAPTERS = [svelteAdapter, astroAdapter];

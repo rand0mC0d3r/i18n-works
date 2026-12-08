@@ -1,5 +1,4 @@
-import type { LocaleFile } from "../io/store.js";
-import type { Catalog } from "../types.js";
+import type { Catalog, LocaleFile } from "@i18n-works/core";
 
 /** One message in the side-by-side view. `left` and `right` are `undefined` where that language has no translation. */
 export interface ComparisonRow {

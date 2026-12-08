@@ -1,0 +1,57 @@
+{
+  "name": "@i18n-works/astro",
+  "version": "0.1.44",
+  "description": "Astro source adapter for i18n-works: extracts t() calls from .astro components",
+  "keywords": [
+    "astro",
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/adapter-astro#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/adapter-astro"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/core": "0.1.44"
+  },
+  "devDependencies": {
+    "@astrojs/compiler": "4.0.0",
+    "tsdown": "0.23.9"
+  },
+  "peerDependencies": {},
+  "peerDependenciesMeta": {
+    "@astrojs/compiler": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

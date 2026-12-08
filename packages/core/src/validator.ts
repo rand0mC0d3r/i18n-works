@@ -2,35 +2,35 @@
 // Module, which is embedded via toString().
 
 /** One step in the path to a value: an object key or an array index. */
-type PathKey = string | number;
+type PathKey = number | string;
 
 /** A problem found while checking a value. `path` is empty when the root value itself is wrong. */
 interface Issue {
-  readonly path: readonly PathKey[];
   readonly message: string;
+  readonly path: readonly PathKey[];
 }
 
 export type Result<T> =
-  { readonly ok: true; readonly value: T } | { readonly ok: false; readonly issues: readonly Issue[] };
+  { readonly issues: readonly Issue[]; readonly ok: false } | { readonly ok: true; readonly value: T };
 
 // Returned by a failed check. A separate marker keeps `undefined` usable as a valid value.
 const FAILED: unique symbol = Symbol("failed");
 type Checked<T> = T | typeof FAILED;
 
 export interface Schema<T> {
-  /** Completes the sentence "must be ..." in issue messages. */
-  readonly expected: string;
   /**
    * Returns the value to keep, or appends issues and returns `FAILED`. Issue paths are relative to `value`; the parent
    * adds its key to them only when a child fails, so passing values does not allocate.
    */
   readonly check: (value: unknown, issues: Issue[]) => Checked<T>;
+  /** Completes the sentence "must be ..." in issue messages. */
+  readonly expected: string;
   /** Set by `optional` on object keys that may be absent. A present key is still checked. */
   readonly optional?: boolean;
 }
 
 const fail = (issues: Issue[], message: string): typeof FAILED => {
-  issues.push({ path: [], message });
+  issues.push({ message, path: [] });
   return FAILED;
 };
 
@@ -40,7 +40,7 @@ const checkAt = <T>(schema: Schema<T>, value: unknown, key: PathKey, issues: Iss
   const checked = schema.check(value, issues);
   if (checked === FAILED) {
     for (let i = start; i < issues.length; i++) {
-      issues[i] = { path: [key, ...issues[i].path], message: issues[i].message };
+      issues[i] = { message: issues[i].message, path: [key, ...issues[i].path] };
     }
   }
   return checked;
@@ -49,8 +49,8 @@ const checkAt = <T>(schema: Schema<T>, value: unknown, key: PathKey, issues: Iss
 const mustBe = (expected: string): string => `must be ${expected}`;
 
 const primitive = <T>(expected: string, accepts: (value: unknown) => value is T): Schema<T> => ({
-  expected,
   check: (value, issues) => (accepts(value) ? value : fail(issues, mustBe(expected))),
+  expected,
 });
 
 export const string = primitive("a string", (value): value is string => typeof value === "string");
@@ -70,7 +70,7 @@ export const record = primitive(
     (typeof value === "object" && value !== null) || typeof value === "function",
 );
 
-export function literal<const V extends string | number | boolean | null | undefined>(expected: V): Schema<V> {
+export function literal<const V extends boolean | null | number | string | undefined>(expected: V): Schema<V> {
   const label = typeof expected === "string" ? JSON.stringify(expected) : String(expected);
   return primitive(label, (value): value is V => value === expected);
 }
@@ -78,12 +78,12 @@ export function literal<const V extends string | number | boolean | null | undef
 /** Applies `base`, then `predicate` to the value it kept. */
 export function narrow<T>(base: Schema<T>, predicate: (value: T) => boolean, expected: string): Schema<T> {
   return {
-    expected,
     check: (value, issues): Checked<T> => {
       const checked = base.check(value, issues);
       if (checked === FAILED) return FAILED;
       return predicate(checked) ? checked : fail(issues, mustBe(expected));
     },
+    expected,
   };
 }
 
@@ -91,7 +91,6 @@ export function narrow<T>(base: Schema<T>, predicate: (value: T) => boolean, exp
 export function array<T>(item: Schema<T>, { nonEmpty = false } = {}): Schema<T[]> {
   const expected = nonEmpty ? "a non-empty array" : "an array";
   return {
-    expected,
     check: (value, issues): Checked<T[]> => {
       if (!Array.isArray(value) || (nonEmpty && value.length === 0)) return fail(issues, mustBe(expected));
       let failed = false;
@@ -103,6 +102,7 @@ export function array<T>(item: Schema<T>, { nonEmpty = false } = {}): Schema<T[]
       }
       return failed ? FAILED : kept;
     },
+    expected,
   };
 }
 
@@ -110,7 +110,6 @@ export function array<T>(item: Schema<T>, { nonEmpty = false } = {}): Schema<T[]
 export function union<S extends Schema<unknown>[]>(...options: S): Schema<Infer<S[number]>> {
   const expected = options.map((option) => option.expected).join(" or ");
   return {
-    expected,
     check: (value, issues): Checked<Infer<S[number]>> => {
       for (const option of options) {
         const checked = option.check(value, []);
@@ -118,6 +117,7 @@ export function union<S extends Schema<unknown>[]>(...options: S): Schema<Infer<
       }
       return fail(issues, mustBe(expected));
     },
+    expected,
   };
 }
 
@@ -141,7 +141,6 @@ export function object<S extends Shape>(shape: S, unknownKeys: "ignore" | "rejec
   const fields = Object.entries(shape);
   const known = new Set(Object.keys(shape));
   return {
-    expected: "an object",
     check: (value, issues): Checked<ObjectOf<S>> => {
       const input = record.check(value, issues);
       if (input === FAILED) return FAILED;
@@ -150,7 +149,7 @@ export function object<S extends Shape>(shape: S, unknownKeys: "ignore" | "rejec
       for (const [key, field] of fields) {
         if (!Object.hasOwn(input, key)) {
           if (field.optional !== true) {
-            issues.push({ path: [key], message: "is required" });
+            issues.push({ message: "is required", path: [key] });
             failed = true;
           }
           continue;
@@ -162,12 +161,13 @@ export function object<S extends Shape>(shape: S, unknownKeys: "ignore" | "rejec
       if (unknownKeys === "reject") {
         for (const key of Object.keys(input)) {
           if (known.has(key)) continue;
-          issues.push({ path: [key], message: "is not a known key" });
+          issues.push({ message: "is not a known key", path: [key] });
           failed = true;
         }
       }
       return failed ? FAILED : (kept as ObjectOf<S>);
     },
+    expected: "an object",
   };
 }
 
@@ -175,5 +175,5 @@ export function object<S extends Shape>(shape: S, unknownKeys: "ignore" | "rejec
 export function safeParse<T>(schema: Schema<T>, value: unknown): Result<T> {
   const issues: Issue[] = [];
   const checked = schema.check(value, issues);
-  return checked === FAILED ? { ok: false, issues } : { ok: true, value: checked };
+  return checked === FAILED ? { issues, ok: false } : { ok: true, value: checked };
 }

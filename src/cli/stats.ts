@@ -1,10 +1,9 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-import { computeStats } from "../core/stats.js";
-import type { StatsReport } from "../core/stats.js";
-import { loadRegistry, readLocaleFile } from "../io/store.js";
-import type { LocaleFile } from "../io/store.js";
+import { computeStats, loadRegistry, readLocaleFile } from "@i18n-works/core";
+import type { LocaleFile, StatsReport } from "@i18n-works/core";
+
 import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
 import type { CatalogOptions } from "./common.js";
 

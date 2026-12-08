@@ -1,7 +1,8 @@
-// Installs the packed i18n-works tarball into a throwaway consumer project with the given peer ranges.
+// Installs the packed i18n-works tarballs into a throwaway consumer project with the given peer ranges.
 // Builds a small Vite app, plus an Astro app when the spec includes astro.
 // Checks that German translations reach the output. Invoked by the compatibility workflow with
 // `node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; ..."`.
+// Pass the umbrella tarball and the @i18n-works/* tarballs together, so the consumer never resolves them from the registry.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,6 +10,8 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 const translationPrefix = "[de] ";
+const umbrellaName = "i18n-works";
+const internalScope = "@i18n-works/";
 
 function writeText(path, content) {
   mkdirSync(dirname(path), { recursive: true });
@@ -19,8 +22,22 @@ function run(command, args, cwd, env = {}) {
   execFileSync(command, args, { cwd, env: { ...process.env, ...env }, stdio: "inherit" });
 }
 
-function installDependencies(root, spec, tarball) {
-  const dependencies = { "i18n-works": `file:${tarball}` };
+function packageNameOf(tarball) {
+  const manifest = execFileSync("tar", ["-xzOf", tarball, "package/package.json"], { encoding: "utf8" });
+  return JSON.parse(manifest).name;
+}
+
+function installDependencies(root, spec, tarballs) {
+  const packed = tarballs.map((path) => ({ name: packageNameOf(path), path: resolve(path) }));
+  const umbrella = packed.find((entry) => entry.name === umbrellaName);
+  if (!umbrella) {
+    throw new Error(`no ${umbrellaName} tarball among ${tarballs.join(", ")}`);
+  }
+  const overrides = Object.fromEntries(
+    packed.filter((entry) => entry.name.startsWith(internalScope)).map((entry) => [entry.name, `file:${entry.path}`]),
+  );
+
+  const dependencies = { [umbrellaName]: `file:${umbrella.path}` };
   const add = (name, range) => {
     if (range) dependencies[name] = range;
   };
@@ -33,7 +50,7 @@ function installDependencies(root, spec, tarball) {
 
   writeText(
     join(root, "package.json"),
-    JSON.stringify({ dependencies, name: "i18n-works-compat", private: true, type: "module" }, null, 2),
+    JSON.stringify({ dependencies, name: "i18n-works-compat", overrides, private: true, type: "module" }, null, 2),
   );
   run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], root);
 }
@@ -152,24 +169,23 @@ function buildAndVerify(root, app, binName) {
 }
 
 export function main(args) {
-  const { values } = parseArgs({
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
     args,
     options: {
       spec: { type: "string" },
-      tarball: { type: "string" },
     },
   });
 
-  if (!values.tarball || !values.spec) {
-    console.error("Usage: compat-smoke.mjs --tarball <file.tgz> --spec '<json peer ranges>'");
+  if (positionals.length === 0 || !values.spec) {
+    console.error("Usage: compat-smoke.mjs <file.tgz> [<file.tgz> ...] --spec '<json peer ranges>'");
     return 2;
   }
 
   const spec = JSON.parse(values.spec);
-  const tarball = resolve(values.tarball);
   const root = mkdtempSync(join(tmpdir(), "i18n-works-compat-"));
   try {
-    installDependencies(root, spec, tarball);
+    installDependencies(root, spec, positionals);
     buildAndVerify(root, writeViteApp(root, spec), "vite");
     if (spec.astro) {
       buildAndVerify(root, writeAstroApp(root), "astro");

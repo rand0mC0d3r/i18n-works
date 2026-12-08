@@ -1,12 +1,12 @@
+import { createRequire } from "node:module";
 import { basename, extname } from "node:path";
 
 import type * as AstroCompiler from "@astrojs/compiler/sync";
 import type { DiagnosticSeverity } from "@astrojs/compiler/types";
+import { loadPeer, parseScript } from "@i18n-works/core";
+import type { SourceAdapter, SourceRegion } from "@i18n-works/core";
 
-import type { SourceAdapter } from "./adapter.js";
-import { parseScript } from "./ast.js";
-import type { SourceRegion } from "./ast.js";
-import { loadPeer } from "./peer.js";
+const requireFrom = createRequire(import.meta.url);
 
 /** The subset of Astro's AST that extraction reads. Each field is only present on the node kinds that use it. */
 interface AstroNode {
@@ -79,7 +79,7 @@ function spanOf(node: AstroNode, toIndex: (offset: number) => number): Span | un
  * @throws SyntaxError if Astro reports an error, or a frontmatter or expression is not valid JavaScript.
  */
 export function parseAstro(code: string, filename: string): SourceRegion[] {
-  compiler ??= loadPeer("@astrojs/compiler/sync", "@astrojs/compiler", "Astro") as typeof AstroCompiler;
+  compiler ??= loadPeer("@astrojs/compiler/sync", "@astrojs/compiler", "Astro", requireFrom) as typeof AstroCompiler;
   const { ast, diagnostics } = compiler.parse(code, { position: true });
   const error = diagnostics.find((diagnostic) => diagnostic.severity === ERROR_SEVERITY);
   if (error) throw new SyntaxError(`${filename}: ${error.text}`);

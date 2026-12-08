@@ -1,16 +1,22 @@
 import path from "node:path";
 
+import {
+  CONFIG_FILE_NAME,
+  configFilePath,
+  hashContent,
+  MODULE_SCOPE,
+  pluginError,
+  pluginMessage,
+  RUNTIME_MODULE,
+  transformSource,
+  validateOptions,
+} from "@i18n-works/core";
+import type { SourceAdapter } from "@i18n-works/core";
 import type { ConfigEnv, Plugin, ResolvedConfig, ViteDevServer } from "vite";
 
-import type { SourceAdapter } from "./compiler/adapter.js";
-import { MODULE_SCOPE } from "./compiler/extract.js";
-import { RUNTIME_MODULE } from "./compiler/modules.js";
-import { transformSource } from "./compiler/transform.js";
 import type { OptionsLoader } from "./config-file.js";
-import { hashContent } from "./io/files.js";
-import { pluginError, pluginMessage } from "./messages.js";
-import { CONFIG_FILE_NAME, configFilePath, validateOptions } from "./options.js";
-import { reporterFor, Syncer } from "./sync.js";
+import { reporterFor } from "./sync-report.js";
+import { Syncer } from "./sync.js";
 import { createRuntimeModule } from "./virtual/runtime.js";
 
 /** HMR event name that carries updated catalogues to the browser in dev. */

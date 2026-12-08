@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import type { TranslationProvider } from "@i18n-works/core";
+
 import { PartialTranslationError } from "../src/index.js";
-import type { TranslationProvider } from "../src/types.js";
 import {
   context,
   fakeProvider,

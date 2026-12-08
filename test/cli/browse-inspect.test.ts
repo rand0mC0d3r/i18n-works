@@ -2,8 +2,9 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import type { RegistryEntry } from "@i18n-works/core";
+
 import { createInspector } from "../../src/cli/browse-inspect.js";
-import type { RegistryEntry } from "../../src/types.js";
 
 describe("createInspector", () => {
   let dir: string;

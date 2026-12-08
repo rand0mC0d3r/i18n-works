@@ -361,3 +361,23 @@ Lint splits the work. `max-lines` (310) stopped new cases going into [translate.
 
 - Add a heuristic check behind `validation` unless it is always safe. Reject only when a wrong translation is more likely than a correct one.
 - Keep translate-level tests under the 310-line `max-lines` limit. Put checks for a new module in its mirror test file, such as `test/core/review.test.ts`.
+
+## 2026-12-08: Splitting the compiler into core and adapter packages
+
+The engine moved to `@i18n-works/core`, and the Svelte and Astro adapters moved to `@i18n-works/svelte` and `@i18n-works/astro`. All four packages release in lock-step. Internal dependencies are pinned exactly, so `bun install --lockfile-only` must run after every version bump, or `bun install --frozen-lockfile` fails in CI.
+
+`@i18n-works/core/runtime` ships to browsers, and `unwrapDefault`, `resolveLocale` and `createLocaleLoader` are embedded through `.toString()`. They must stay self-contained, with no imports or closures over module state.
+
+Each adapter passes its own `createRequire` to `loadPeer`, so optional peers such as `svelte` and `@astrojs/compiler` resolve from the adapter package, not from core.
+
+`import/extensions` rejects `./x.ts` imports, and Node 26 needs the extension to resolve a sibling file. Put each `.github/scripts` helper in its own standalone script instead of importing one from another, as [release-package.ts](../.github/scripts/release-package.ts) does.
+
+`perfectionist/sort-switch-case` requires alphabetical case order, and `capitalized-comments` rejects a wrapped comment line that starts lowercase.
+
+`parseArgs` with `multiple: true` takes one value per flag. A shell glob expands into separate arguments, so the compatibility smoke script takes tarballs as positionals, as in [compat-smoke.mjs](../scripts/compat-smoke.mjs).
+
+**What to remember**
+
+- Bump all four manifests with `node .github/scripts/release.ts set-version <version>`, then run `bun install --lockfile-only`.
+- Keep `@i18n-works/core/runtime` free of imports, because `toString()` drops closures.
+- Per-directory branch coverage can sit below 95% while `src/**` passes. The gate is on the aggregate, so check the aggregate line.

@@ -1,6 +1,13 @@
 {
-  "entry": ["scripts/check.ts"],
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/check.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "*.ts"]
+    },
+    "packages/*": {
+      "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
+    }
+  },
   "ignoreBinaries": ["lint"],
-  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-perfectionist", "eslint-plugin-unused-imports"],
-  "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "*.ts"]
+  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-perfectionist", "eslint-plugin-unused-imports"]
 }

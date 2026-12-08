@@ -98,7 +98,7 @@ export async function loadRegistry(file: string, warn?: (message: string) => voi
     if (call.ok) costs[key] = call.value;
     else warn?.(pluginMessage(`dropped invalid cost record "${key}" in ${file}.`));
   }
-  return { version: 1, entries, costs };
+  return { costs, entries, version: 1 };
 }
 
 /** Writes the registry to `file`, skipping the write when the content has not changed. */

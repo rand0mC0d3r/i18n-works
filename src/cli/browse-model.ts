@@ -1,4 +1,5 @@
-import type { LocaleStats, StatsReport } from "../core/stats.js";
+import type { LocaleStats, StatsReport } from "@i18n-works/core";
+
 import { NO_INSPECTOR, renderComparison } from "./browse-compare.js";
 import type { Inspector } from "./browse-compare.js";
 import { NO_COSTS, renderCosts } from "./browse-costs.js";

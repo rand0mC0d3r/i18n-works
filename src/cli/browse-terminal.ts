@@ -1,7 +1,8 @@
 import { emitKeypressEvents } from "node:readline";
 import type { Readable, Writable } from "node:stream";
 
-import type { StatsReport } from "../core/stats.js";
+import type { StatsReport } from "@i18n-works/core";
+
 import { NO_COSTS } from "./browse-costs.js";
 import type { CostSummary } from "./browse-costs.js";
 import { hasPruneWork, NO_INSPECTOR, reduceKey, renderScreen, unavailableNotice } from "./browse-model.js";

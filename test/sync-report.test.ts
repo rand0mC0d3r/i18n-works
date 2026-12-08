@@ -1,10 +1,9 @@
+import { emptyLocaleFile } from "@i18n-works/core";
+import type { LocaleTranslation } from "@i18n-works/core";
 import type { Mock } from "vitest";
 
-import type { LocaleTranslation } from "../src/core/translate.js";
-import { emptyLocaleFile } from "../src/io/store.js";
-import type { BuildResult } from "../src/sync-report.js";
+import type { BuildResult, Reporter } from "../src/sync-report.js";
 import { reportLocales } from "../src/sync-report.js";
-import type { Reporter } from "../src/sync.js";
 
 const translation = (overrides: Partial<LocaleTranslation>): LocaleTranslation => ({
   calls: [],

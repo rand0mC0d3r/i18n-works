@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import type { Registry, RegistryEntry } from "@i18n-works/core";
+
 import { stats } from "../../src/cli/stats.js";
-import type { Registry, RegistryEntry } from "../../src/types.js";
 
 const OLD = "2020-01-01T00:00:00.000Z";
 const OLDER = "2019-01-01T00:00:00.000Z";

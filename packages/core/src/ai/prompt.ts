@@ -15,9 +15,9 @@ export function systemPrompt(input: TranslateInput): string {
 export function userContent(messages: TranslationRequest[]): string {
   return JSON.stringify(
     messages.map((m) => ({
+      context: m.context,
       id: m.id,
       text: m.source,
-      context: m.context,
       ...(m.autoPlural === true ? { autoPlural: true } : {}),
       ...(m.hint !== undefined && m.hint.length > 0 ? { hint: m.hint } : {}),
     })),

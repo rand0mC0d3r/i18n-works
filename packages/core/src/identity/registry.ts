@@ -10,7 +10,7 @@ const MINUTE_MS = 60 * 1000;
 export const DEFAULT_ORPHAN_RETENTION_MINUTES = 30 * 24 * 60;
 
 /** A registry with no entries or costs, used when no usable file exists yet. */
-export const emptyRegistry = (): Registry => ({ version: 1, entries: {}, costs: {} });
+export const emptyRegistry = (): Registry => ({ costs: {}, entries: {}, version: 1 });
 
 /**
  * Appends one completed AI request to the registry's `costs`, using the same fields as the console log, and returns its
@@ -26,13 +26,13 @@ export function recordCost(
   const id = `call_${randomUUID().replaceAll("-", "").slice(0, 16)}`;
   const cost = estimateCost(report);
   registry.costs[id] = {
-    id,
     at,
-    sourceLocale,
-    locale,
-    provider: report.provider,
-    model: report.model,
+    id,
     ids: report.ids,
+    locale,
+    model: report.model,
+    provider: report.provider,
+    sourceLocale,
     ...(report.inputTokens === undefined ? {} : { inputTokens: report.inputTokens }),
     ...(report.outputTokens === undefined ? {} : { outputTokens: report.outputTokens }),
     ...(cost === undefined ? {} : { cost }),
@@ -144,28 +144,28 @@ function reuseEntry(entry: RegistryEntry, message: ExtractedMessage, now: string
 function addEntry(registry: Registry, message: ExtractedMessage, now: string): string {
   const id = `msg_${randomUUID().replaceAll("-", "").slice(0, 16)}`;
   registry.entries[id] = {
-    id,
-    source: message.source,
+    autoPlural: message.autoPlural,
     component: message.component,
     fingerprint: message.fingerprint,
-    autoPlural: message.autoPlural,
-    hint: message.hint,
-    location: `${message.file}:${message.start}`,
-    status: "active",
     firstSeen: now,
+    hint: message.hint,
+    id,
     lastSeen: now,
+    location: `${message.file}:${message.start}`,
+    source: message.source,
+    status: "active",
   };
   return id;
 }
 
 /** Outcome of matching freshly extracted messages against the stored registry. */
 export interface ReconcileResult {
-  /** The updated registry, mutated in place. Entries not seen this time are marked `orphaned`. */
-  registry: Registry;
   /** Sources whose duplicate count changed; their IDs may have moved between occurrences. */
   ambiguous: string[];
   /** The input messages in their original order, each with the ID assigned to it. */
   messages: ResolvedMessage[];
+  /** The updated registry, mutated in place. Entries not seen this time are marked `orphaned`. */
+  registry: Registry;
 }
 
 /**
@@ -214,7 +214,7 @@ export function reconcile(registry: Registry, messages: ExtractedMessage[]): Rec
     if (id === undefined) throw pluginError(`no message ID was assigned to ${message.file}:${message.start}`);
     return { ...message, id };
   });
-  return { registry, ambiguous, messages: resolved };
+  return { ambiguous, messages: resolved, registry };
 }
 
 /**

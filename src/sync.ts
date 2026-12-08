@@ -1,25 +1,32 @@
 import { glob, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 
-import type { Logger, ResolvedConfig } from "vite";
+import {
+  buildCatalogs,
+  debugLog,
+  DEFAULT_ORPHAN_RETENTION_MINUTES,
+  extractMessages,
+  hashContent,
+  IndexState,
+  localeFilePath,
+  mapWithConcurrency,
+  pluginMessage,
+  resolveProvider,
+  sameCatalog,
+} from "@i18n-works/core";
+import type {
+  Catalog,
+  ExtractedMessage,
+  ExtractionBatch,
+  ExtractionCacheEntry,
+  I18nWorksOptions,
+  LocaleFile,
+  SourceAdapter,
+} from "@i18n-works/core";
+import type { ResolvedConfig } from "vite";
 
-import { resolveProvider } from "./ai/resolve.js";
-import type { SourceAdapter } from "./compiler/adapter.js";
-import { extractMessages } from "./compiler/extract.js";
-import { mapWithConcurrency } from "./core/concurrency.js";
-import { buildCatalogs } from "./core/engine.js";
-import { debugLog } from "./debug.js";
-import { DEFAULT_ORPHAN_RETENTION_MINUTES } from "./identity/registry.js";
-import { hashContent } from "./io/files.js";
-import { IndexState, sameCatalog } from "./io/state.js";
-import type { ExtractionBatch, ExtractionCacheEntry } from "./io/state.js";
-import { localeFilePath } from "./io/store.js";
-import type { LocaleFile } from "./io/store.js";
-import { pluginMessage } from "./messages.js";
-import type { I18nWorksOptions } from "./options.js";
 import { reportLocales } from "./sync-report.js";
-import type { BuildResult } from "./sync-report.js";
-import type { Catalog, ExtractedMessage } from "./types.js";
+import type { BuildResult, Reporter } from "./sync-report.js";
 
 /** Default source globs scanned for translatable text. */
 const DEFAULT_INCLUDE = ["src/**/*.{tsx,jsx,ts,js,svelte,astro}"];
@@ -28,21 +35,8 @@ const DEFAULT_EXCLUDE = ["**/*.test.*", "**/node_modules/**"];
 /** Source files read at once while indexing, so large projects do not open every file together. */
 const READ_CONCURRENCY = 16;
 
-/** Sink for build-time messages. Vite's logger and the plugin context's `info`/`warn`/`error` both satisfy this shape. */
-export interface Reporter {
-  error: (message: string) => void;
-  info: (message: string) => void;
-  warn: (message: string) => void;
-}
-
 /** The parts of Vite's resolved config that a sync reads. */
 type SyncConfig = Pick<ResolvedConfig, "command" | "root">;
-
-export const reporterFor = (logger: Logger): Reporter => ({
-  error: (m) => logger.error(m),
-  info: (m) => logger.info(m),
-  warn: (m) => logger.warn(m),
-});
 
 // Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
 async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {

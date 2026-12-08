@@ -1,12 +1,11 @@
+import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
 import type { Plugin } from "vite";
 
 import { DEFAULT_ADAPTERS } from "./adapters.js";
 import { loadI18nConfig } from "./config-file.js";
-import { pluginError } from "./messages.js";
-import { CONFIG_FILE_NAME } from "./options.js";
 import { createI18nWorksPlugin } from "./plugin.js";
 
-export { AnthropicProvider } from "./ai/anthropic.js";
+export { AnthropicProvider } from "@i18n-works/core";
 
 /**
  * Vite plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes no
@@ -28,16 +27,29 @@ export default function i18nWorks(...legacyOptions: never[]): Plugin {
   return createI18nWorksPlugin(loadI18nConfig, DEFAULT_ADAPTERS);
 }
 
-export type { AnthropicOptions } from "./ai/anthropic.js";
-export { FallbackProvider } from "./ai/fallback.js";
-export { GeminiProvider } from "./ai/gemini.js";
-export type { GeminiOptions } from "./ai/gemini.js";
-export { OpenAICompatibleProvider } from "./ai/openai.js";
-export type { OpenAICompatibleOptions } from "./ai/openai.js";
-export { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "./ai/presets.js";
-export { resolveProvider } from "./ai/resolve.js";
-export { PartialTranslationError } from "./errors.js";
-export * from "./locales.js";
-export type { I18nWorksOptions } from "./options.js";
-export { tpick } from "./runtime/pick.js";
-export type * from "./types.js";
+export type { AnthropicOptions } from "@i18n-works/core";
+export { FallbackProvider } from "@i18n-works/core";
+export { GeminiProvider } from "@i18n-works/core";
+export type { GeminiOptions } from "@i18n-works/core";
+export { OpenAICompatibleProvider } from "@i18n-works/core";
+export type { OpenAICompatibleOptions } from "@i18n-works/core";
+export { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "@i18n-works/core";
+export { resolveProvider } from "@i18n-works/core";
+export { PartialTranslationError } from "@i18n-works/core";
+export { locales } from "@i18n-works/core";
+export type { I18nWorksOptions } from "@i18n-works/core";
+export { tpick } from "@i18n-works/core";
+export type {
+  CallCost,
+  Catalog,
+  ExtractedMessage,
+  NamedProviders,
+  ProviderConfig,
+  Registry,
+  RegistryEntry,
+  ResolvedMessage,
+  TranslateInput,
+  TranslationProvider,
+  TranslationRequest,
+  UsageReport,
+} from "@i18n-works/core";
