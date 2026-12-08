@@ -1,21 +1,26 @@
 {
   "name": "i18n-works",
   "version": "0.1.44",
-  "description": "Build-time AI localization for strings marked with t() in React, Preact, Solid, Svelte and Astro applications",
+  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, esbuild, Rollup, webpack and rspack, with adapters for Svelte and Astro sources",
   "keywords": [
     "ai",
     "astro",
+    "bundler",
+    "esbuild",
     "i18n",
     "internationalization",
     "localization",
     "preact",
     "react",
     "rolldown",
+    "rollup",
+    "rspack",
     "solid",
     "svelte",
     "translation",
     "vite",
-    "vite-plugin"
+    "vite-plugin",
+    "webpack"
   ],
   "homepage": "https://github.com/rand0mC0d3r/i18n-works#readme",
   "bugs": {

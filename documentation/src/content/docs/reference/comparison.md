@@ -26,7 +26,7 @@ The libraries solve different parts of the problem. Most handle lookup and forma
 - **What is extracted.** i18n-works extracts only string literals passed to `t("...")`. JSX text and attributes are not extracted. Lingui's `<Trans>` and react-intl's `<FormattedMessage>` take JSX content as messages, so they fit better when your copy lives in JSX.
 - **When messages are loaded.** i18n-works can bundle translations into the build or load one catalogue per locale at runtime. Until a runtime catalogue has loaded, the source text is shown. The other libraries load their messages at runtime, or compile them at build time with Lingui's and Paraglide's compilers.
 - **Format checks.** i18n-works validates ICU messages at build time, so an invalid message fails the build and names the file. Lingui's CLI also validates catalogs. The other libraries check messages only at runtime, or leave checks to their tooling.
-- **Maturity and reach.** i18n-works is a beta Vite plugin. The other libraries are more mature and support more frameworks. For details, see [known limitations](../known-limitations/).
+- **Maturity and reach.** i18n-works is a beta, bundler-independent engine with plugins for Vite, esbuild, Rollup, webpack and rspack. The other libraries are more mature and support more frameworks. For details, see [known limitations](../known-limitations/).
 
 ## Choosing a library
 

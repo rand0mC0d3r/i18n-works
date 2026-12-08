@@ -1,13 +1,19 @@
 {
   "name": "@i18n-works/unplugin",
   "version": "0.1.44",
-  "description": "Bundler-neutral i18n-works plugin built on unplugin, shared by the Vite and esbuild packages",
+  "description": "Bundler-neutral i18n-works build logic built on unplugin, shared by the Vite, esbuild, Rollup, webpack and rspack plugins",
   "keywords": [
+    "bundler",
+    "esbuild",
     "i18n",
     "internationalization",
     "localization",
+    "rollup",
+    "rspack",
     "translation",
-    "unplugin"
+    "unplugin",
+    "vite",
+    "webpack"
   ],
   "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/unplugin#readme",
   "bugs": {

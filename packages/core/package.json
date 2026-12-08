@@ -1,7 +1,7 @@
 {
   "name": "@i18n-works/core",
   "version": "0.1.44",
-  "description": "Framework-agnostic engine behind i18n-works: extraction, AI translation, locale files and the browser runtime",
+  "description": "Framework- and bundler-agnostic engine behind i18n-works: extraction, AI translation, locale files and the browser runtime",
   "keywords": [
     "ai",
     "i18n",

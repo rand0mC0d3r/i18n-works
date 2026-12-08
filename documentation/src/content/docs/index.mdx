@@ -3,7 +3,7 @@ title: i18n-works
 description: Build and run-time localization for t() strings, translated by AI providers.
 template: splash
 hero:
-  tagline: Build and run-time localization for t() strings, translated by AI providers. Wrap user-facing copy in t(), and let the plugin extract, identify and translate it.
+  tagline: A bundler-independent i18n engine for t() strings, translated by AI providers, with build and run-time localization. Wrap user-facing copy in t(), and let the engine extract, identify and translate it.
   image:
     file: ../../assets/i18n-works/logoTransparent.png
   actions:
@@ -22,11 +22,30 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](./reference/known-limitations/) before shipping to production. Pin the version while in beta.
 :::
 
-## Plays nicely with
+## Bundlers
 
-```sh
-bun add -D i18n-works
-```
+Each bundler has its own plugin, and all of them share the same engine. Pick the one that matches your build.
+
+<CardGrid>
+  <Card title="Vite">
+    Tested with Vite 4.4.0 to 8.4.2. Install with `bun add -D i18n-works`, which also includes the Svelte and Astro
+    adapters.
+  </Card>
+  <Card title="esbuild">Requires esbuild 0.17.0 or later, through `@i18n-works/bundler-esbuild`.</Card>
+  <Card title="Rollup">Requires Rollup 4.0.0 or later, through `@i18n-works/bundler-rollup`. Tested against 4.70.</Card>
+  <Card title="webpack">
+    Requires webpack 5.0.0 or later, through `@i18n-works/bundler-webpack`. Tested against 5.113.
+  </Card>
+  <Card title="rspack">
+    Requires rspack 2.0.0 or later, through `@i18n-works/bundler-rspack`. Tested against 2.3.7.
+  </Card>
+</CardGrid>
+
+Next.js is not supported.
+
+## Frameworks
+
+Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue is not supported.
 
 <CardGrid>
   <Card title="React" icon="seti:react">
