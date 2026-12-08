@@ -5,17 +5,17 @@
     "": {
       "name": "i18n-works",
       "dependencies": {
-        "@i18n-works/bundler-vite": "0.1.45",
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/framework-astro": "0.1.45",
-        "@i18n-works/framework-svelte": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/bundler-vite": "0.1.46",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/framework-astro": "0.1.46",
+        "@i18n-works/framework-svelte": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
-        "@i18n-works/bundler-esbuild": "0.1.45",
-        "@i18n-works/bundler-rollup": "0.1.45",
-        "@i18n-works/bundler-rspack": "0.1.45",
-        "@i18n-works/bundler-webpack": "0.1.45",
+        "@i18n-works/bundler-esbuild": "0.1.46",
+        "@i18n-works/bundler-rollup": "0.1.46",
+        "@i18n-works/bundler-rspack": "0.1.46",
+        "@i18n-works/bundler-webpack": "0.1.46",
         "@rspack/core": "2.3.7",
         "@types/node": "26.6.11",
         "@vitest/coverage-v8": "5.1.2",
@@ -47,10 +47,10 @@
     },
     "packages/bundler-esbuild": {
       "name": "@i18n-works/bundler-esbuild",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
         "esbuild": "0.28.2",
@@ -62,10 +62,10 @@
     },
     "packages/bundler-rollup": {
       "name": "@i18n-works/bundler-rollup",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
         "rollup": "4.70.1",
@@ -77,10 +77,10 @@
     },
     "packages/bundler-rspack": {
       "name": "@i18n-works/bundler-rspack",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
         "@rspack/core": "2.3.7",
@@ -92,10 +92,10 @@
     },
     "packages/bundler-vite": {
       "name": "@i18n-works/bundler-vite",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
         "tsdown": "0.23.9",
@@ -107,10 +107,10 @@
     },
     "packages/bundler-webpack": {
       "name": "@i18n-works/bundler-webpack",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/unplugin": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/unplugin": "0.1.46",
       },
       "devDependencies": {
         "tsdown": "0.23.9",
@@ -122,7 +122,7 @@
     },
     "packages/core": {
       "name": "@i18n-works/core",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
         "@formatjs/icu-messageformat-parser": "^3.5.23",
         "intl-messageformat": "12.2.1",
@@ -137,9 +137,9 @@
     },
     "packages/framework-astro": {
       "name": "@i18n-works/framework-astro",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
+        "@i18n-works/core": "0.1.46",
       },
       "devDependencies": {
         "@astrojs/compiler": "4.0.0",
@@ -154,9 +154,9 @@
     },
     "packages/framework-svelte": {
       "name": "@i18n-works/framework-svelte",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
+        "@i18n-works/core": "0.1.46",
       },
       "devDependencies": {
         "svelte": "5.60.2",
@@ -171,11 +171,11 @@
     },
     "packages/unplugin": {
       "name": "@i18n-works/unplugin",
-      "version": "0.1.45",
+      "version": "0.1.46",
       "dependencies": {
-        "@i18n-works/core": "0.1.45",
-        "@i18n-works/framework-astro": "0.1.45",
-        "@i18n-works/framework-svelte": "0.1.45",
+        "@i18n-works/core": "0.1.46",
+        "@i18n-works/framework-astro": "0.1.46",
+        "@i18n-works/framework-svelte": "0.1.46",
         "unplugin": "3.7.0",
       },
       "devDependencies": {
