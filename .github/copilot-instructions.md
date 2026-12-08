@@ -18,6 +18,14 @@ Always run `bun run check` before finishing any change, and keep it at 0 errors 
 - If a failure is in code you did not change, still fix it, because the goal is 0 errors.
 - Report the result of the check in your summary to the user.
 
+## Documentation
+
+Always keep the documentation up to date with every change, without waiting to be asked.
+
+- Update the affected pages in [documentation/verdant-velocity/src/content/docs](../documentation/verdant-velocity/src/content/docs) when behaviour, options, commands, packages, install steps or requirements change. Also update [llms.txt](../llms.txt) and the package READMEs under `packages/` when they are affected.
+- Follow [documentation/verdant-velocity/AGENTS.md](../documentation/verdant-velocity/AGENTS.md) for the site: use npm there, run `npm run build`, and check internal links in the built `dist/`.
+- Report which documentation pages you changed in your summary to the user.
+
 ## Performance work
 
 Before changing caches, the registry, extraction, the transform hook or the benchmark setup, read [docs/performance-diary.md](../docs/performance-diary.md). It records what worked, what regressed (for example, `Intl.Collator` in registry sorts), and the measurement pitfalls. Add a dated entry there when you learn something new.
