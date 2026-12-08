@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/framework-astro",
-  "version": "0.1.46",
+  "version": "0.1.47",
   "description": "Astro source adapter for i18n-works: extracts t() calls from .astro components",
   "keywords": [
     "astro",
@@ -39,7 +39,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.46"
+    "@i18n-works/core": "0.1.47"
   },
   "devDependencies": {
     "@astrojs/compiler": "4.0.0",

@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/bundler-esbuild",
-  "version": "0.1.46",
+  "version": "0.1.47",
   "description": "esbuild plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
     "esbuild",
@@ -40,8 +40,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.46",
-    "@i18n-works/unplugin": "0.1.46"
+    "@i18n-works/core": "0.1.47",
+    "@i18n-works/unplugin": "0.1.47"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

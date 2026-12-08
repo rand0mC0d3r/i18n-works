@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/bundler-rollup",
-  "version": "0.1.46",
+  "version": "0.1.47",
   "description": "Rollup plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
     "i18n",
@@ -40,8 +40,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.46",
-    "@i18n-works/unplugin": "0.1.46"
+    "@i18n-works/core": "0.1.47",
+    "@i18n-works/unplugin": "0.1.47"
   },
   "devDependencies": {
     "rollup": "4.70.1",
