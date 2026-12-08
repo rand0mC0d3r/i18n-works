@@ -3,12 +3,13 @@ import os from "node:os";
 import path from "node:path";
 
 import type { TranslationProvider, TranslationRequest } from "@i18n-works/core";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import type { Plugin } from "vite";
 
-import { createI18nWorksPlugin } from "../src/plugin.js";
 import { SOURCE } from "./index.helpers.js";
 
-// Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
-const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> => createI18nWorksPlugin(() => options);
+// Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
+const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 
 // Shape of the generated locale file under .i18n-works/locales.
 type LocaleFile = { messages: Record<string, string>; sources: Record<string, string> };
@@ -34,10 +35,10 @@ async function runBuild(plugin: ReturnType<typeof i18nWorks>): Promise<void> {
   const hooks = plugin as unknown as {
     buildStart: (this: unknown) => Promise<void>;
     config: (c: { root: string }, env: { command: string; mode: string }) => void;
-    configResolved: (c: { root: string }) => void;
+    configResolved: (c: { build: { sourcemap: boolean }; root: string }) => void;
   };
   hooks.config({ root }, { command: "build", mode: "test" });
-  hooks.configResolved({ root });
+  hooks.configResolved({ build: { sourcemap: false }, root });
   await hooks.buildStart.call({
     error(message: string) {
       throw new Error(message);
@@ -125,11 +126,11 @@ describe("i18nWorks hot updates", () => {
     const hooks = plugin as unknown as {
       buildStart: (this: unknown) => Promise<void>;
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
-      configResolved: (c: { logger: unknown; root: string }) => void;
+      configResolved: (c: { build: { sourcemap: boolean }; logger: unknown; root: string }) => void;
       handleHotUpdate: (context: { file: string }) => Promise<unknown>;
     };
     hooks.config({ root }, { command: "build", mode: "test" });
-    hooks.configResolved({ logger, root });
+    hooks.configResolved({ build: { sourcemap: false }, logger, root });
     await hooks.buildStart.call({
       error(message: string) {
         throw new Error(message);

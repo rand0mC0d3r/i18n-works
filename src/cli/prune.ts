@@ -13,8 +13,8 @@ import {
   writeLocaleFile,
 } from "@i18n-works/core";
 import type { LocaleFile, Registry, RegistryEntry } from "@i18n-works/core";
+import { loadViteConfig } from "@i18n-works/vite";
 
-import { loadI18nConfig } from "../config-file.js";
 import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
 import type { CatalogOptions } from "./common.js";
 
@@ -62,7 +62,7 @@ export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> 
   }
   const retentionMinutes = options.retentionMinutes ?? DEFAULT_ORPHAN_RETENTION_MINUTES;
   if (!(retentionMinutes >= 0)) throw new Error("retentionMinutes must be a number of minutes, 0 or more");
-  const config = await loadI18nConfig(root, { command: "build", mode: "production" });
+  const config = await loadViteConfig(root, { command: "build", mode: "production" });
   validateOptions(config);
   const configuredLocales = new Set([config.sourceLocale ?? "en", ...config.locales]);
   const registry = await loadRegistry(registryFile, onWarning);

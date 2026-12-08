@@ -9,7 +9,7 @@ Each row below is a real project that installs packed copies of the packages in 
 
 | Requirement      | Supported                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x). Only Vite is supported. Webpack, Rspack, Rollup, esbuild and Next.js are not.                                                                             |
+| Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x), or esbuild 0.17.0 or later through `@i18n-works/esbuild`. Webpack, Rspack, Rollup and Next.js are not supported.                                          |
 | Node.js          | 22.18 or later. CI runs the tests on 22.18, 24 and 26, and builds consumer apps on each of them.                                                                                                   |
 | Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read. |
 | Platforms        | React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Vue is not supported.                                                               |

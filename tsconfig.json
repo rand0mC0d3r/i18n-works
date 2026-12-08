@@ -22,7 +22,10 @@
       "@i18n-works/core": ["./packages/core/src/index.ts"],
       "@i18n-works/core/runtime": ["./packages/core/src/runtime/index.ts"],
       "@i18n-works/svelte": ["./packages/adapter-svelte/src/index.ts"],
-      "@i18n-works/astro": ["./packages/adapter-astro/src/index.ts"]
+      "@i18n-works/astro": ["./packages/adapter-astro/src/index.ts"],
+      "@i18n-works/unplugin": ["./packages/unplugin/src/index.ts"],
+      "@i18n-works/vite": ["./packages/vite/src/index.ts"],
+      "@i18n-works/esbuild": ["./packages/esbuild/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   }

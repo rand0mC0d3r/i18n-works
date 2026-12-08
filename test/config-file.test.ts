@@ -2,12 +2,13 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { loadI18nConfig } from "../src/config-file.js";
+import { loadViteConfig } from "@i18n-works/vite";
+
 import i18nWorks from "../src/index.js";
 
 const env = { command: "build", mode: "test" } as const;
 
-describe("loadI18nConfig", () => {
+describe("loadViteConfig", () => {
   let root: string;
   const configFile = (): string => path.join(root, "vite-i18n.config.js");
 
@@ -21,21 +22,21 @@ describe("loadI18nConfig", () => {
 
   it("loads the default export of vite-i18n.config.js from the Vite root", async () => {
     await writeFile(configFile(), `export default { locales: ["en", "de"], sourceLocale: "en" };\n`);
-    await expect(loadI18nConfig(root, env)).resolves.toStrictEqual({ locales: ["en", "de"], sourceLocale: "en" });
+    await expect(loadViteConfig(root, env)).resolves.toStrictEqual({ locales: ["en", "de"], sourceLocale: "en" });
   });
 
   it("explains how to create the file when it is missing", async () => {
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/vite-i18n\.config\.js was not found.*export default/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/vite-i18n\.config\.js was not found.*export default/su);
   });
 
   it("says how to fix a file with a syntax error", async () => {
     await writeFile(configFile(), "export default {");
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*syntax errors/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*syntax errors/su);
   });
 
   it("rejects a default export that is not an object", async () => {
     await writeFile(configFile(), `export default "en";\n`);
-    await expect(loadI18nConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*default export/su);
+    await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load vite-i18n\.config\.js.*default export/su);
   });
 });
 

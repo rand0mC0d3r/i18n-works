@@ -1,5 +1,6 @@
+import { createRuntimeModule } from "@i18n-works/unplugin";
+
 import { createLocaleLoader, resolveLocale } from "../src/runtime/index.js";
-import { createRuntimeModule } from "../src/virtual/runtime.js";
 
 describe("runtime module", () => {
   it("lists every catalogue and resolves unknown locales to the source", () => {

@@ -14,7 +14,7 @@
 
 ![i18n-works](images/banner.png)
 
-A Vite plugin and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The plugin supports both build-time and run-time localization, making it easy to manage translations in your project.
+A Vite plugin, an esbuild plugin and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The plugin supports both build-time and run-time localization, making it easy to manage translations in your project.
 
 - Framework-agnostic, works with any frontend framework that uses Vite.
 - Supports multiple AI providers for translation, including OpenAI and others.
@@ -27,7 +27,7 @@ A Vite plugin and CLI tools for AI-powered internationalization (i18n) and local
 
 ![i18n-works](images/frameworks.png)
 
-The engine lives in `@i18n-works/core`. The framework adapters are separate packages, `@i18n-works/svelte` and `@i18n-works/astro`. `i18n-works` depends on all three and registers Svelte and Astro by default, so most projects only install `i18n-works`.
+The engine lives in `@i18n-works/core`. The framework adapters are separate packages, `@i18n-works/svelte` and `@i18n-works/astro`. The bundler-neutral build logic lives in `@i18n-works/unplugin`, which the Vite plugin (`i18n-works`, or `@i18n-works/vite`) and the esbuild plugin (`@i18n-works/esbuild`) both use. `i18n-works` depends on all of them and registers Svelte and Astro by default, so most Vite projects only install `i18n-works`.
 
 ---
 
@@ -84,7 +84,7 @@ tpick(
 ## Known Limitations
 
 - The plugin is currently in beta, so some configuration options and file formats may change.
-- Only Vite is officially supported as a bundler. Vue (`.vue` files) is not supported. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the platforms that were tested.
+- Only Vite and esbuild are supported as bundlers. Webpack, Rspack, Rollup and Next.js are not. Vue (`.vue` files) is not supported. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the platforms that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
 - Review the [documentation](https://rand0mc0d3r.github.io/i18n-works/) for the latest updates and limitations.

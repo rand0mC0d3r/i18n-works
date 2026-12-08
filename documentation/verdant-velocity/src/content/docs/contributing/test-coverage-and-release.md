@@ -29,13 +29,13 @@ bun run test:coverage
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
-To run one row locally, build and pack the four packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root, and the `i18n-works-*.tgz` glob matches all four tarballs:
+To run one row locally, build and pack the seven packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root, and the `i18n-works-*.tgz` glob matches all seven tarballs:
 
 ```bash
 bun run build
 ROOT=$PWD
 mkdir -p compat-pack && npm pack --pack-destination compat-pack
-for dir in packages/core packages/adapter-svelte packages/adapter-astro; do
+for dir in packages/core packages/adapter-svelte packages/adapter-astro packages/unplugin packages/vite packages/esbuild; do
   (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
 done
 node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","rolldown":"^1.3.4","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
@@ -47,8 +47,8 @@ Every push to `main` runs [.github/workflows/release.yml](https://github.com/ran
 
 1. **Checks.** `typecheck`, `test` (with coverage) and `build` run in parallel with the version calculation. The release continues only when all three pass.
 2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `feat`, `fix` and `perf` each bump the patch version. A `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. The script never bumps the minor version on its own. See [Versioning and releases](../../reference/versioning/) for what this means for users.
-3. **Set the version and tag.** `set-version` writes the new version to all four `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
-4. **Publish** the four packages to npm in dependency order: `@i18n-works/core`, `@i18n-works/svelte`, `@i18n-works/astro`, then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
+3. **Set the version and tag.** `set-version` writes the new version to all seven `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
+4. **Publish** the seven packages to npm in dependency order: `@i18n-works/core`, `@i18n-works/svelte`, `@i18n-works/astro`, `@i18n-works/unplugin`, `@i18n-works/vite`, `@i18n-works/esbuild`, then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
 5. **Create a GitHub Release** whose notes list the changes since the previous tag, followed by the coverage and package sections.
 
 Pushes without a releasable commit do nothing.

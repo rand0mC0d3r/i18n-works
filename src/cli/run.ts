@@ -1,7 +1,7 @@
 import { CONFIG_FILE_NAME, debugLog, DEFAULT_ORPHAN_RETENTION_MINUTES, pluginMessage } from "@i18n-works/core";
 import type { SourceAdapter } from "@i18n-works/core";
+import { DEFAULT_ADAPTERS } from "@i18n-works/unplugin";
 
-import { DEFAULT_ADAPTERS } from "../adapters.js";
 import { formatLanguageList } from "./browse-model.js";
 import { colorEnabled, createPaint } from "./browse-style.js";
 import { browse, listLanguages } from "./browse.js";

@@ -45,9 +45,14 @@ describe("i18nWorks plugin locale selection", () => {
     process.env["I18N_WORKS_LOCALE"] = "xx";
     const plugin = i18nWorks({ locales: ["en", "de"] }) as unknown as Hooks;
     plugin.config({ root: fixture.root }, { command: "build", mode: "test" });
-    expect(() => plugin.configResolved({ command: "build", logger: fixture.logger, root: fixture.root })).toThrow(
-      /"xx" is not one of the configured locales/u,
-    );
+    expect(() =>
+      plugin.configResolved({
+        build: { sourcemap: false },
+        command: "build",
+        logger: fixture.logger,
+        root: fixture.root,
+      }),
+    ).toThrow(/"xx" is not one of the configured locales/u);
   });
 });
 

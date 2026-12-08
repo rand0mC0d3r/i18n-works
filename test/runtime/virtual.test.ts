@@ -4,9 +4,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { createLocaleLoader } from "@i18n-works/core/runtime";
+import { createRuntimeModule } from "@i18n-works/unplugin";
 import type { Mock } from "vitest";
-
-import { createRuntimeModule } from "../../src/virtual/runtime.js";
 
 type RuntimeModule = {
   getLocale(): string;

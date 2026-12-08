@@ -1,0 +1,125 @@
+import path from "node:path";
+
+import type { SourceAdapter } from "@i18n-works/core";
+import { RUNTIME_MODULE } from "@i18n-works/core";
+import { createUnplugin } from "unplugin";
+import type { UnpluginInstance, UnpluginOptions } from "unplugin";
+
+import { configureDevServer, hotUpdate } from "./dev-server.js";
+import type { LoadEnv, OptionsLoader } from "./options-file.js";
+import type { PluginSession } from "./session.js";
+import { activate, applyConfig, createSession, ESBUILD_REPORT, loadRuntime, RUNTIME_MODULE_ID } from "./session.js";
+import { reporterFor } from "./sync-report.js";
+import { transformFile } from "./transform.js";
+import type { TransformOutput } from "./transform.js";
+
+/** Esbuild has no mode, so its options are loaded as the CLI loads them: a production build. */
+const ESBUILD_ENV: LoadEnv = { command: "build", mode: "production" };
+
+type TransformCode = (
+  this: { warn(message: string): void },
+  code: string,
+  id: string,
+) => Promise<null | TransformOutput>;
+
+/** Loads and validates the options for esbuild. Watch-mode rebuilds await the same promise, so the file is read once. */
+async function prepareEsbuild(session: PluginSession, loadOptions: OptionsLoader): Promise<void> {
+  await applyConfig(session, loadOptions, session.root, ESBUILD_ENV);
+  activate(session, { command: "build", root: session.root }, ESBUILD_REPORT, session.sourcemap);
+}
+
+function transformHook(session: PluginSession): TransformCode {
+  return function transformCode(
+    this: { warn(message: string): void },
+    code: string,
+    id: string,
+  ): Promise<null | TransformOutput> {
+    return transformFile(session, code, id, (message) => {
+      this.warn(message);
+    });
+  };
+}
+
+function esbuildOptions(session: PluginSession): NonNullable<UnpluginOptions["esbuild"]> {
+  return {
+    config(initialOptions): void {
+      session.root = path.resolve(initialOptions.absWorkingDir ?? process.cwd());
+      session.sourcemap = Boolean(initialOptions.sourcemap);
+    },
+  };
+}
+
+/** Vite overrides replace the shared hooks, so each one here sets its own Rollup-style context. */
+function viteOverrides(
+  session: PluginSession,
+  loadOptions: OptionsLoader,
+  transformCode: TransformCode,
+): NonNullable<UnpluginOptions["vite"]> {
+  return {
+    async buildStart(): Promise<void> {
+      await session.syncer.sync({
+        error: (m) => this.error(m),
+        info: (m) => this.info(m),
+        warn: (m) => this.warn(m),
+      });
+    },
+    closeBundle(): void {
+      clearTimeout(session.watchTimer);
+    },
+    config: (userConfig, env): Promise<void> | void =>
+      applyConfig(session, loadOptions, path.resolve(userConfig.root ?? process.cwd()), env),
+    configResolved(resolved): void {
+      activate(
+        session,
+        { command: resolved.command, root: resolved.root },
+        reporterFor(resolved.logger),
+        Boolean(resolved.build.sourcemap),
+      );
+    },
+    configureServer: (devServer): void => {
+      configureDevServer(session, devServer);
+    },
+    handleHotUpdate: ({ file }): Promise<[] | undefined> => hotUpdate(session, file),
+    transform: {
+      handler: transformCode,
+      // Runs before other transforms, so the offsets from indexing still fit the source.
+      order: "pre",
+    },
+  };
+}
+
+/**
+ * Builds the i18n-works plugin for Vite and esbuild. The options come from `loadOptions`, which each bundler entry
+ * point points at its config file. Tests pass their own loader so they can use provider objects that a config file
+ * cannot hold. `adapters` parse the framework files, such as Svelte or Astro components, that the plugin translates.
+ *
+ * Vite loads and validates the options in its `config` hook, so a bad configuration stops Vite before the build starts.
+ * esbuild has no hook that runs before setup, so its options are loaded on the first build.
+ */
+export function createI18nWorksUnplugin(
+  loadOptions: OptionsLoader,
+  adapters: readonly SourceAdapter[] = [],
+): UnpluginInstance<undefined, false> {
+  return createUnplugin<undefined, false>((): UnpluginOptions => {
+    const session = createSession(adapters);
+    const transformCode = transformHook(session);
+    let esbuildReady: Promise<void> | undefined;
+
+    return {
+      async buildStart(): Promise<void> {
+        esbuildReady ??= prepareEsbuild(session, loadOptions);
+        await esbuildReady;
+        await session.syncer.sync(session.report);
+      },
+      enforce: "pre",
+      esbuild: esbuildOptions(session),
+      load: (id): string | undefined => loadRuntime(session, id),
+      name: "i18n-works",
+      resolveId(id): string | undefined {
+        return id === RUNTIME_MODULE ? RUNTIME_MODULE_ID : undefined;
+      },
+      transform: transformCode,
+      vite: viteOverrides(session, loadOptions, transformCode),
+    };
+  });
+}

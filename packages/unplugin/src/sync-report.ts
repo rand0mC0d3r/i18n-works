@@ -1,6 +1,5 @@
 import { CONFIG_FILE_NAME, pluginMessage } from "@i18n-works/core";
 import type { buildCatalogs } from "@i18n-works/core";
-import type { Logger } from "vite";
 
 export type BuildResult = Awaited<ReturnType<typeof buildCatalogs>>;
 
@@ -11,7 +10,8 @@ export interface Reporter {
   warn: (message: string) => void;
 }
 
-export const reporterFor = (logger: Logger): Reporter => ({
+/** Builds a reporter from any logger with `error`, `info` and `warn`, such as Vite's logger. */
+export const reporterFor = (logger: Reporter): Reporter => ({
   error: (m) => logger.error(m),
   info: (m) => logger.info(m),
   warn: (m) => logger.warn(m),

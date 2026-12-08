@@ -3,9 +3,10 @@ import os from "node:os";
 import path from "node:path";
 
 import type { TranslationProvider, TranslationRequest } from "@i18n-works/core";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import type { Plugin } from "vite";
 
 import type { I18nWorksOptions } from "../src/index.js";
-import { createI18nWorksPlugin } from "../src/plugin.js";
 
 export const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 export const SOURCE = `${IMPORT}export function App() { return <button title={t("Save the file")}>{t("Save")}</button>; }\n`;
@@ -13,8 +14,7 @@ export const TWO_SAVES = `${IMPORT}export function App() { return <div><button>{
 export const ONE_SAVE = `${IMPORT}export function App() { return <div><button>{t("Save")}</button></div>; }\n`;
 
 // Stands in for vite-i18n.config.js: the options are handed straight to the plugin's config hook.
-export const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> =>
-  createI18nWorksPlugin(() => options);
+export const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 
 export interface Ctx {
   error: ReturnType<typeof vi.fn>;

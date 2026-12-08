@@ -1,0 +1,56 @@
+{
+  "name": "@i18n-works/vite",
+  "version": "0.1.44",
+  "description": "Vite plugin for i18n-works: extracts, translates and serves UI strings from source files",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation",
+    "vite",
+    "vite-plugin"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/vite#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/vite"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/core": "0.1.44",
+    "@i18n-works/unplugin": "0.1.44"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.9",
+    "vite": "8.4.2"
+  },
+  "peerDependencies": {
+    "vite": ">=4.4.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

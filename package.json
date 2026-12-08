@@ -81,11 +81,15 @@
   "dependencies": {
     "@i18n-works/astro": "0.1.44",
     "@i18n-works/core": "0.1.44",
-    "@i18n-works/svelte": "0.1.44"
+    "@i18n-works/svelte": "0.1.44",
+    "@i18n-works/unplugin": "0.1.44",
+    "@i18n-works/vite": "0.1.44"
   },
   "devDependencies": {
+    "@i18n-works/esbuild": "0.1.44",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",

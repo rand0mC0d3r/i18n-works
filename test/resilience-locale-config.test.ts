@@ -1,7 +1,8 @@
-import { createI18nWorksPlugin } from "../src/plugin.js";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import type { Plugin } from "vite";
 
 // Stands in for vite-i18n.config.js. Validation runs in the config hook, so `configure` runs that hook.
-const i18nWorks = (options: unknown): ReturnType<typeof createI18nWorksPlugin> => createI18nWorksPlugin(() => options);
+const i18nWorks = (options: unknown): Plugin => createI18nWorksUnplugin(() => options).vite();
 const configure = (options: unknown): void => {
   const plugin = i18nWorks(options) as unknown as {
     config: (c: { root: string }, env: { command: string; mode: string }) => void;
@@ -17,10 +18,12 @@ describe("locale configuration", () => {
       provider: { translate: () => Promise.resolve({}) },
     }) as unknown as {
       config: (c: { root: string }, env: { command: string; mode: string }) => void;
-      configResolved: (c: { command: string; root: string }) => void;
+      configResolved: (c: { build: { sourcemap: boolean }; command: string; root: string }) => void;
     };
     plugin.config({ root: process.cwd() }, { command: "build", mode: "test" });
-    expect(() => plugin.configResolved({ command: "build", root: process.cwd() })).toThrow(/"fr"/u);
+    expect(() => plugin.configResolved({ build: { sourcemap: false }, command: "build", root: process.cwd() })).toThrow(
+      /"fr"/u,
+    );
   });
 
   it("rejects malformed options when the config hook runs", () => {

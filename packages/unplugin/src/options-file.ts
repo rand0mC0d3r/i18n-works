@@ -1,0 +1,38 @@
+import { existsSync } from "node:fs";
+
+import { CONFIG_FILE_NAME, configFilePath, pluginError } from "@i18n-works/core";
+
+/** The command and mode that the options file is loaded for. Vite passes the same shape to its config hook. */
+export interface LoadEnv {
+  command: "build" | "serve";
+  mode: string;
+}
+
+/** Returns the raw plugin options for a project root, or a promise of them. Validation happens in the plugin. */
+export type OptionsLoader = (root: string, env: LoadEnv) => unknown;
+
+const EXAMPLE = `export default {
+    locales: ["en", "de"],
+    sourceLocale: "en",
+  };`;
+
+/**
+ * Reads `vite-i18n.config.js` from `root`, using `importFile` to evaluate it with the bundler's own loader. A missing
+ * or unloadable file throws an error that says how to fix it.
+ */
+export async function loadOptionsFile(root: string, importFile: (file: string) => Promise<unknown>): Promise<unknown> {
+  const file = configFilePath(root);
+  if (!existsSync(file)) {
+    throw pluginError(
+      `${CONFIG_FILE_NAME} was not found in ${root}. Create it in the project root with the plugin options as the default export, for example:\n\n  ${EXAMPLE}\n\nThe README lists every option.`,
+    );
+  }
+  try {
+    return await importFile(file);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw pluginError(
+      `could not load ${CONFIG_FILE_NAME}: ${reason}. Check the file for syntax errors and make sure it has a default export that is an object.`,
+    );
+  }
+}

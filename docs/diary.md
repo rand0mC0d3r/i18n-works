@@ -381,3 +381,25 @@ Each adapter passes its own `createRequire` to `loadPeer`, so optional peers suc
 - Bump all four manifests with `node .github/scripts/release.ts set-version <version>`, then run `bun install --lockfile-only`.
 - Keep `@i18n-works/core/runtime` free of imports, because `toString()` drops closures.
 - Per-directory branch coverage can sit below 95% while `src/**` passes. The gate is on the aggregate, so check the aggregate line.
+
+## 2026-12-09: Extracting the bundler-neutral plugin with unplugin
+
+The plugin moved to `@i18n-works/unplugin`, built on [unplugin](https://github.com/unjs/unplugin). `@i18n-works/vite` and `@i18n-works/esbuild` are thin wrappers that pass their config loader to the shared factory. The root `i18n-works` package re-exports the Vite plugin, so existing `import i18nWorks from "i18n-works"` code is unchanged.
+
+unplugin's Vite adapter spreads `unplugin.vite` over the plugin. A `vite:` override therefore replaces the shared hook of the same name, so Vite-only behaviour belongs in `viteOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts), not in a second copy of the hook.
+
+The esbuild `buildStart` context has no `error`, `warn` or `info`. The shared reporter in [session.ts](../packages/unplugin/src/session.ts) therefore uses console output for those, and throws for errors. Do not call the Rollup context methods from shared hooks.
+
+`createUnplugin<undefined, false>` makes `.vite()` return one `Plugin`. Without the second generic it returns `Plugin | Plugin[]`, which does not satisfy the Vite plugin array type.
+
+Vite reads `build.sourcemap` in `configResolved`, so test fixtures for that hook need a `build` object. Fix the fixture, not the production code.
+
+Tests must import from the package name, for example `@i18n-works/unplugin`. `eslint --fix` rewrites relative imports into `@i18n-works/<pkg>/src/...`, which does not resolve. Export any symbol a test needs from the package `src/index.ts`.
+
+knip reports a test import of a workspace package as unlisted unless the root `package.json` lists it, so add it as a root devDependency.
+
+**What to remember**
+
+- Put bundler-specific behaviour in the wrapper package or in `viteOverrides`. Keep the shared hooks free of Vite or esbuild types.
+- esbuild loads `vite-i18n.config.js` once per plugin instance, on the first `buildStart`. Watch rebuilds reuse the cached result, and esbuild has no HMR.
+- Add new workspace packages to `MANIFESTS` in [release.ts](../.github/scripts/release.ts), and to the dry-run pack and publish lists in [release.yml](../.github/workflows/release.yml).

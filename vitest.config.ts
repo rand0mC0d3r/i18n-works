@@ -27,6 +27,18 @@ export default defineConfig({
         find: /^@i18n-works\/astro$/u,
         replacement: fileURLToPath(new URL("./packages/adapter-astro/src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@i18n-works\/unplugin$/u,
+        replacement: fileURLToPath(new URL("./packages/unplugin/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/vite$/u,
+        replacement: fileURLToPath(new URL("./packages/vite/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/esbuild$/u,
+        replacement: fileURLToPath(new URL("./packages/esbuild/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {

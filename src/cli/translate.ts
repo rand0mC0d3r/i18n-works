@@ -3,11 +3,10 @@ import path from "node:path";
 
 import { validateOptions } from "@i18n-works/core";
 import type { SourceAdapter } from "@i18n-works/core";
+import { DEFAULT_ADAPTERS, Syncer } from "@i18n-works/unplugin";
+import type { Reporter } from "@i18n-works/unplugin";
+import { loadViteConfig } from "@i18n-works/vite";
 
-import { DEFAULT_ADAPTERS } from "../adapters.js";
-import { loadI18nConfig } from "../config-file.js";
-import type { Reporter } from "../sync-report.js";
-import { Syncer } from "../sync.js";
 import { resolveCatalogLocation } from "./common.js";
 import type { CatalogLocation } from "./common.js";
 
@@ -49,7 +48,7 @@ async function readCatalogs(localesDir: string): Promise<Map<string, string>> {
  */
 export async function translate(options: TranslateOptions = {}): Promise<TranslateResult> {
   const { root } = resolveCatalogLocation(options);
-  const config: unknown = await loadI18nConfig(root, { command: "build", mode: "production" });
+  const config: unknown = await loadViteConfig(root, { command: "build", mode: "production" });
   validateOptions(config);
   const syncer = new Syncer(
     options.directory === undefined ? config : { ...config, directory: options.directory },

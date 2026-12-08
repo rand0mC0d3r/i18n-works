@@ -1,0 +1,43 @@
+# @i18n-works/unplugin
+
+The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It is built on [unplugin](https://github.com/unjs/unplugin), so one implementation serves Vite and esbuild.
+
+Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) for Vite, or [`@i18n-works/esbuild`](https://www.npmjs.com/package/@i18n-works/esbuild) for esbuild. Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
+
+```sh
+npm install @i18n-works/unplugin
+```
+
+Keep the version the same as the other `@i18n-works/*` packages in the same project. They are released together.
+
+## Usage
+
+`createI18nWorksUnplugin` takes a loader that returns the plugin options. The loader receives the project root and the command, and returns the value of `vite-i18n.config.js`, or a promise of it. Use `loadOptionsFile` to read that file with your bundler's own loader.
+
+```ts
+import { pathToFileURL } from "node:url";
+
+import { createI18nWorksUnplugin, loadOptionsFile } from "@i18n-works/unplugin";
+
+const plugin = createI18nWorksUnplugin((root) =>
+  loadOptionsFile(root, async (file) => (await import(pathToFileURL(file).href)).default),
+);
+
+// plugin.vite(), plugin.esbuild(), plugin.rollup() and the other unplugin targets
+```
+
+Vite-only behaviour, such as the dev server and HMR, is added on top of the shared hooks. The shared hooks run for every target.
+
+## Exports
+
+| Export                         | What it does                                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| `createI18nWorksUnplugin`      | Builds the unplugin instance from a loader and a list of source adapters.         |
+| `DEFAULT_ADAPTERS`             | The Svelte and Astro source adapters, registered by default.                      |
+| `loadOptionsFile`              | Reads `vite-i18n.config.js` through a bundler-specific import function.           |
+| `createRuntimeModule`          | Returns the code of the `virtual:i18n-works` module.                              |
+| `reporterFor`, `reportLocales` | Prints sync results through a `Reporter` with `error`, `info` and `warn` methods. |
+
+## Dependencies
+
+It depends on `@i18n-works/core`, the Svelte and Astro adapters, and `unplugin`. It has no peer dependencies of its own. Install the bundler you use alongside it.

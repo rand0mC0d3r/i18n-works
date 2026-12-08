@@ -1,8 +1,8 @@
 # i18n-works
 
-> Build-time i18n for Vite apps. Mark user-facing strings with `t()`. The plugin extracts them, gives each one a stable opaque ID, translates new or changed strings with an AI provider, and emits localized output: one bundle per locale (`delivery: "build"`) or one bundle with on-demand catalogues and a runtime `setLocale()` (`delivery: "runtime"`).
+> Build-time i18n for Vite and esbuild apps. Mark user-facing strings with `t()`. The plugin extracts them, gives each one a stable opaque ID, translates new or changed strings with an AI provider, and emits localized output: one bundle per locale (`delivery: "build"`) or one bundle with on-demand catalogues and a runtime `setLocale()` (`delivery: "runtime"`).
 
-npm package: `i18n-works`. Requires Vite 4.4+ and rolldown 1.0.0-rc.4+ (peer dependencies) and Node.js 22.18+. Beta: pin the exact version.
+npm packages: `i18n-works` (the Vite plugin and CLI) and `@i18n-works/esbuild` (the esbuild plugin). `i18n-works` requires Vite 4.4+ and `@i18n-works/esbuild` requires esbuild 0.17+. Both need rolldown 1.0.0-rc.4+ (peer dependency) and Node.js 22.18+. Beta: pin the exact version. For esbuild, see [Install with esbuild](https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/esbuild/).
 
 ## Instructions for an AI agent
 

@@ -1,45 +1,54 @@
 ---
 title: Packages
-description: The four npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
+description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
-i18n-works is published as four npm packages. Most projects install only the first one.
+i18n-works is published as seven npm packages. Most projects install only the first one.
 
 ## The packages
 
-| Package              | Install it when                                                 | What it holds                                                                                |
-| -------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `i18n-works`         | Always. This is the Vite plugin your project uses.              | The `i18nWorks()` plugin, the `vite-i18n` CLI and the runtime entry points.                  |
-| `@i18n-works/core`   | You write your own tool on the engine, without the Vite plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime. |
-| `@i18n-works/svelte` | Your own tool must extract `t()` calls from `.svelte` files.    | The Svelte source adapter.                                                                   |
-| `@i18n-works/astro`  | Your own tool must extract `t()` calls from `.astro` files.     | The Astro source adapter.                                                                    |
+| Package                | Install it when                                                  | What it holds                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `i18n-works`           | Your project uses Vite. This is the plugin and the CLI.          | The `i18nWorks()` plugin (re-exported from `@i18n-works/vite`), the `vite-i18n` CLI and the runtime entry points. |
+| `@i18n-works/vite`     | You want the Vite plugin without the CLI.                        | The `i18nWorks()` Vite plugin.                                                                                    |
+| `@i18n-works/esbuild`  | Your project builds with esbuild.                                | The `i18nWorks()` esbuild plugin.                                                                                 |
+| `@i18n-works/unplugin` | You write an integration for another bundler.                    | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                |
+| `@i18n-works/core`     | You write your own tool on the engine, without a bundler plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime.                      |
+| `@i18n-works/svelte`   | Your own tool must extract `t()` calls from `.svelte` files.     | The Svelte source adapter.                                                                                        |
+| `@i18n-works/astro`    | Your own tool must extract `t()` calls from `.astro` files.      | The Astro source adapter.                                                                                         |
 
 ## How they depend on each other
 
 ```text
 i18n-works
+├── @i18n-works/vite ──> @i18n-works/core, @i18n-works/unplugin
+├── @i18n-works/unplugin ──> @i18n-works/core, @i18n-works/svelte, @i18n-works/astro
 ├── @i18n-works/core
 ├── @i18n-works/svelte ──> @i18n-works/core
 └── @i18n-works/astro  ──> @i18n-works/core
+
+@i18n-works/esbuild ──> @i18n-works/core, @i18n-works/unplugin
 ```
 
-`i18n-works` installs the three `@i18n-works/*` packages, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`vite-i18n.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
+`i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte and Astro adapters itself. [`vite-i18n.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
 
-All four packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All seven packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
 Peer dependencies are not installed as part of i18n-works. Your package manager normally installs the required ones for you. Install an optional peer yourself when your project has files of that kind that import `t()`.
 
-| Package              | Peer dependency               | Required | Needed for                                    |
-| -------------------- | ----------------------------- | -------- | --------------------------------------------- |
-| `i18n-works`         | `vite` `>=4.4.0`              | Yes      | Running the build. Vite 8 is the most tested. |
-| `i18n-works`         | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
-| `i18n-works`         | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
-| `i18n-works`         | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
-| `@i18n-works/core`   | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
-| `@i18n-works/svelte` | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
-| `@i18n-works/astro`  | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
+| Package               | Peer dependency               | Required | Needed for                                    |
+| --------------------- | ----------------------------- | -------- | --------------------------------------------- |
+| `i18n-works`          | `vite` `>=4.4.0`              | Yes      | Running the build. Vite 8 is the most tested. |
+| `i18n-works`          | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
+| `i18n-works`          | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
+| `i18n-works`          | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
+| `@i18n-works/vite`    | `vite` `>=4.4.0`              | Yes      | Running the build.                            |
+| `@i18n-works/esbuild` | `esbuild` `>=0.17.0`          | Yes      | Running the build.                            |
+| `@i18n-works/core`    | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
+| `@i18n-works/svelte`  | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
+| `@i18n-works/astro`   | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
 
 An optional peer is loaded only when a file of its kind is parsed. If it is missing, the build fails with a message that names the package to install.
 
@@ -54,6 +63,16 @@ npm install -D i18n-works
 ```
 
 If the project has `.svelte` or `.astro` files that import `t()`, the framework guide covers the matching compiler: [Svelte](../../getting-started/installation/svelte/) or [Astro](../../getting-started/installation/astro/).
+
+### An esbuild project
+
+Install `@i18n-works/esbuild`, `esbuild` and `i18n-works`. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
+
+```sh
+npm install -D @i18n-works/esbuild esbuild i18n-works
+```
+
+Add the plugin to your esbuild build. The [esbuild guide](../../getting-started/installation/esbuild/) has the full setup.
 
 ### Your own tool on the engine
 

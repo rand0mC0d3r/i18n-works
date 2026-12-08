@@ -23,7 +23,6 @@ import type {
   LocaleFile,
   SourceAdapter,
 } from "@i18n-works/core";
-import type { ResolvedConfig } from "vite";
 
 import { reportLocales } from "./sync-report.js";
 import type { BuildResult, Reporter } from "./sync-report.js";
@@ -35,8 +34,11 @@ const DEFAULT_EXCLUDE = ["**/*.test.*", "**/node_modules/**"];
 /** Source files read at once while indexing, so large projects do not open every file together. */
 const READ_CONCURRENCY = 16;
 
-/** The parts of Vite's resolved config that a sync reads. */
-type SyncConfig = Pick<ResolvedConfig, "command" | "root">;
+/** What a sync reads from the build: `serve` under a dev server, and the project root. */
+export interface SyncConfig {
+  command: "build" | "serve";
+  root: string;
+}
 
 // Pre-merge builds wrote `<locale>.sources.json` next to `<locale>.json`. Nothing reads those files any more.
 async function removeLegacySidecars(outDir: string, locales: string[]): Promise<void> {
@@ -82,7 +84,10 @@ export class Syncer {
     this.validation = options.validation ?? false;
   }
 
-  /** Called once Vite has resolved the config, before any sync runs. The CLI passes only the root and the command. */
+  /**
+   * Called once the bundler has resolved its config, before any sync runs. The CLI passes only the root and the
+   * command.
+   */
   public attach(config: SyncConfig): void {
     this.config = config;
   }

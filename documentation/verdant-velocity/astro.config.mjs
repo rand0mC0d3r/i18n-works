@@ -32,6 +32,7 @@ export default defineConfig({
                 { label: "Web Components", slug: "getting-started/installation/web-components" },
                 { label: "Plain TypeScript", slug: "getting-started/installation/typescript" },
                 { label: "Astro", slug: "getting-started/installation/astro" },
+                { label: "esbuild", slug: "getting-started/installation/esbuild" },
               ],
             },
             { label: "Installation with AI", slug: "getting-started/installation-with-ai" },
