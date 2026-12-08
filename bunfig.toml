@@ -3,7 +3,7 @@ printWidth = 120
 tabWidth = 2
 useTabs = false
 semi = true
-ignorePatterns = ["documentation/verdant-velocity/dist/**"]
+ignorePatterns = ["documentation/dist/**"]
 singleQuote = false
 trailingComma = "all"
 

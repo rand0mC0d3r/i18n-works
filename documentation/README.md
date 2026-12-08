@@ -31,7 +31,7 @@ The sidebar is written by hand in `astro.config.mjs`, not generated from the fol
 
 ## Commands
 
-Run these from this folder (`documentation/verdant-velocity`):
+Run these from this folder (`documentation`):
 
 | Command                   | Action                                                     |
 | :------------------------ | :--------------------------------------------------------- |
@@ -54,9 +54,9 @@ When a page moves or is renamed, update its sidebar entry and every link to it. 
 
 `dist/` is committed to git, because the GitHub Pages workflow uploads it without building the site. Two pieces keep it in sync with the sources:
 
-- The pre-commit hook in [.githooks/pre-commit](../../.githooks/pre-commit) runs `npm run build` when a commit changes files in this folder outside `dist/`, then stages the new `dist/`. It stops the commit if `node_modules` is missing, so run `npm ci` here first.
+- The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) runs `npm run build` when a commit changes files in this folder outside `dist/`, then stages the new `dist/`. It stops the commit if `node_modules` is missing, so run `npm ci` here first.
 - The root `prepare` script sets `core.hooksPath` to `.githooks`. Run `bun install` in the repository root once so git uses the hook.
 
-The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../../.github/workflows/deploy-docs.yml) runs when `dist/` changes. It uploads `dist/` to GitHub Pages and does not rebuild it. If you commit with the hook disabled (`--no-verify`), run `npm run build` yourself and commit `dist/` in the same commit, or the published site will not match the sources.
+The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml) runs when `dist/` changes. It uploads `dist/` to GitHub Pages and does not rebuild it. If you commit with the hook disabled (`--no-verify`), run `npm run build` yourself and commit `dist/` in the same commit, or the published site will not match the sources.
 
 Do not edit files in `dist/` by hand. They are overwritten by the next build.

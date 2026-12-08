@@ -2,7 +2,7 @@
 # Rebuilds the docs site and stages its committed dist/ when docs sources are part of this commit.
 set -eu
 
-DOCS=documentation/verdant-velocity
+DOCS=documentation
 
 changed=$(git diff --cached --name-only -- "$DOCS" | grep -v "^$DOCS/dist/" || true)
 if [ -z "$changed" ]; then

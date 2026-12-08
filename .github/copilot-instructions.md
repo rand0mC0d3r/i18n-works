@@ -22,8 +22,8 @@ Always run `bun run check` before finishing any change, and keep it at 0 errors 
 
 Always keep the documentation up to date with every change, without waiting to be asked.
 
-- Update the affected pages in [documentation/verdant-velocity/src/content/docs](../documentation/verdant-velocity/src/content/docs) when behaviour, options, commands, packages, install steps or requirements change. Also update [llms.txt](../llms.txt) and the package READMEs under `packages/` when they are affected.
-- Follow [documentation/verdant-velocity/AGENTS.md](../documentation/verdant-velocity/AGENTS.md) for the site: use npm there, run `npm run build`, and check internal links in the built `dist/`.
+- Update the affected pages in [documentation/src/content/docs](../documentation/src/content/docs) when behaviour, options, commands, packages, install steps or requirements change. Also update [llms.txt](../llms.txt) and the package READMEs under `packages/` when they are affected.
+- Follow [documentation/AGENTS.md](../documentation/AGENTS.md) for the site: use npm there, run `npm run build`, and check internal links in the built `dist/`.
 - Report which documentation pages you changed in your summary to the user.
 
 ## Performance work

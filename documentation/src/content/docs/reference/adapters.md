@@ -84,7 +84,7 @@ Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.
 - **Dev server.** See [Dev server](../../how-it-works/dev-server/).
 - **`vite-i18n` CLI.** The `translate`, `prune`, `stats` and `browse` commands. See [CLI](../../maintenance/cli/), [Prune command](../../maintenance/prune-cli/) and [Browse command](../../maintenance/browse-cli/).
 
-Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/verdant-velocity/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/src/cli) sources.
+Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/src/cli) sources.
 
 ## Planned or unsupported
 

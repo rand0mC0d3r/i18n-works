@@ -52,7 +52,7 @@ The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Mos
 
 ## 2026-12-06: Docs dist is committed and built by a pre-commit hook
 
-The docs site output in `documentation/verdant-velocity/dist` is tracked. The root `.gitignore` has a bare `dist` rule that also matches that folder, so it needs the `!documentation/verdant-velocity/dist/` negation. The nested `.gitignore` no longer ignores `dist/`. The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) rebuilds and stages `dist/` only when a commit touches the docs. Build output takes about 5 seconds. The Deploy docs workflow uploads the committed `dist/` and does not rebuild it.
+The docs site output in `documentation/dist` is tracked. The root `.gitignore` has a bare `dist` rule that also matches that folder, so it needs the `!documentation/dist/` negation. The nested `.gitignore` no longer ignores `dist/`. The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) rebuilds and stages `dist/` only when a commit touches the docs. Build output takes about 5 seconds. The Deploy docs workflow uploads the committed `dist/` and does not rebuild it.
 
 **What to remember**
 
@@ -234,7 +234,7 @@ Astro compiles `.astro` files in its own `enforce: "pre"` transform. Our plugin 
 
 ## 2026-12-05: Install snippets in the docs must be built from scratch
 
-The framework tabs in [installation.mdx](../documentation/verdant-velocity/src/content/docs/getting-started/installation.mdx) were checked by building each snippet in a fresh project. Two things broke that the matrix did not catch.
+The framework tabs in [installation.mdx](../documentation/src/content/docs/getting-started/installation.mdx) were checked by building each snippet in a fresh project. Two things broke that the matrix did not catch.
 
 **What to remember**
 
