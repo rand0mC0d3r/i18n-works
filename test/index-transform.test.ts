@@ -1,7 +1,7 @@
-import { astroAdapter } from "@i18n-works/astro";
 import { extractMessages, transformSource } from "@i18n-works/core";
 import type { ResolvedMessage } from "@i18n-works/core";
-import { svelteAdapter } from "@i18n-works/svelte";
+import { astroAdapter } from "@i18n-works/framework-astro";
+import { svelteAdapter } from "@i18n-works/framework-svelte";
 
 import { SOURCE } from "./index.helpers.js";
 

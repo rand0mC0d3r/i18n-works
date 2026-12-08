@@ -35,10 +35,10 @@ Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
 
-| Adapter | Extensions | Optional peer dependency      | Package              | Registered by default |
-| ------- | ---------- | ----------------------------- | -------------------- | --------------------- |
-| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/svelte` | Yes                   |
-| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/astro`  | Yes                   |
+| Adapter | Extensions | Optional peer dependency      | Package                        | Registered by default |
+| ------- | ---------- | ----------------------------- | ------------------------------ | --------------------- |
+| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/framework-svelte` | Yes                   |
+| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Yes                   |
 
 The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/core`. See [Packages](../packages/).
 

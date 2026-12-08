@@ -39,9 +39,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/astro": "0.1.44",
     "@i18n-works/core": "0.1.44",
-    "@i18n-works/svelte": "0.1.44",
+    "@i18n-works/framework-astro": "0.1.44",
+    "@i18n-works/framework-svelte": "0.1.44",
     "unplugin": "3.7.0"
   },
   "devDependencies": {

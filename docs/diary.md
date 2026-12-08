@@ -213,7 +213,7 @@ Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files fail
 
 **What to remember**
 
-- Astro offsets are UTF-8 byte offsets, not string indexes. [the Astro adapter](../packages/adapter-astro/src/index.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
+- Astro offsets are UTF-8 byte offsets, not string indexes. [the Astro adapter](../packages/framework-astro/src/index.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
 - An Astro expression that holds only a comment, such as `{/* c */}`, parses as a text child. Wrap the expression in `[...]` instead of parentheses, because parentheses fail on empty content.
 - Astro's text node `end` is unreliable. Compute it as `start + value.length`.
 - Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../packages/core/src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
@@ -254,7 +254,7 @@ The browse screen lived in one 748-line file. It is now split by job. `browse-mo
 
 ## 2026-12-06: Generic loaders flagged by no-unnecessary-type-parameters
 
-`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../packages/core/src/compiler/peer.ts) now returns `unknown`, and the callers in the [Svelte adapter](../packages/adapter-svelte/src/index.ts) and the [Astro adapter](../packages/adapter-astro/src/index.ts) cast the result to the compiler type.
+`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../packages/core/src/compiler/peer.ts) now returns `unknown`, and the callers in the [Svelte adapter](../packages/framework-svelte/src/index.ts) and the [Astro adapter](../packages/framework-astro/src/index.ts) cast the result to the compiler type.
 
 **What to remember**
 
@@ -319,7 +319,7 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 ## 2026-12-06: `.at()` is typed `T | undefined`, and `max-classes-per-file` moves a class out
 
-`unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in the [Astro adapter](../packages/adapter-astro/src/index.ts).
+`unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in the [Astro adapter](../packages/framework-astro/src/index.ts).
 
 `@typescript-eslint/strict-void-return` rejects an arrow such as `(m) => list.push(m)` when the target type returns `void`. Use a block body, as in [translate.ts](../src/cli/translate.ts).
 

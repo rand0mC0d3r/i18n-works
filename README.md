@@ -27,7 +27,7 @@ A Vite plugin, plugins for esbuild, Rollup, webpack and rspack, and CLI tools fo
 
 ![i18n-works](images/frameworks.png)
 
-The engine lives in `@i18n-works/core`. The framework adapters are separate packages, `@i18n-works/svelte` and `@i18n-works/astro`. The bundler-neutral build logic lives in `@i18n-works/unplugin`, which the Vite plugin (`i18n-works`, or `@i18n-works/vite`), the esbuild plugin (`@i18n-works/esbuild`) and the Rollup plugin (`@i18n-works/rollup`), the webpack plugin (`@i18n-works/webpack`) and the rspack plugin (`@i18n-works/rspack`) all use. `i18n-works` depends on all of them and registers Svelte and Astro by default, so most Vite projects only install `i18n-works`.
+The engine lives in `@i18n-works/core`. The framework adapters are separate packages, `@i18n-works/framework-svelte` and `@i18n-works/framework-astro`. The bundler-neutral build logic lives in `@i18n-works/unplugin`, which the Vite plugin (`i18n-works`, or `@i18n-works/vite`), the esbuild plugin (`@i18n-works/esbuild`) and the Rollup plugin (`@i18n-works/rollup`), the webpack plugin (`@i18n-works/webpack`) and the rspack plugin (`@i18n-works/rspack`) all use. `i18n-works` depends on all of them and registers Svelte and Astro by default, so most Vite projects only install `i18n-works`.
 
 ---
 

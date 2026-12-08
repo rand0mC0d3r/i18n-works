@@ -20,12 +20,12 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/core/src/runtime/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/svelte$/u,
-        replacement: fileURLToPath(new URL("./packages/adapter-svelte/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/framework-svelte$/u,
+        replacement: fileURLToPath(new URL("./packages/framework-svelte/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/astro$/u,
-        replacement: fileURLToPath(new URL("./packages/adapter-astro/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/framework-astro$/u,
+        replacement: fileURLToPath(new URL("./packages/framework-astro/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/unplugin$/u,

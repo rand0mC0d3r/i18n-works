@@ -189,8 +189,8 @@ function nextVersionCommand(): void {
 const MANIFESTS = [
   "package.json",
   "packages/core/package.json",
-  "packages/adapter-svelte/package.json",
-  "packages/adapter-astro/package.json",
+  "packages/framework-svelte/package.json",
+  "packages/framework-astro/package.json",
   "packages/unplugin/package.json",
   "packages/vite/package.json",
   "packages/esbuild/package.json",

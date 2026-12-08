@@ -5,9 +5,9 @@
     "": {
       "name": "i18n-works",
       "dependencies": {
-        "@i18n-works/astro": "0.1.44",
         "@i18n-works/core": "0.1.44",
-        "@i18n-works/svelte": "0.1.44",
+        "@i18n-works/framework-astro": "0.1.44",
+        "@i18n-works/framework-svelte": "0.1.44",
         "@i18n-works/unplugin": "0.1.44",
         "@i18n-works/vite": "0.1.44",
       },
@@ -45,40 +45,6 @@
         "svelte",
       ],
     },
-    "packages/adapter-astro": {
-      "name": "@i18n-works/astro",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-      },
-      "devDependencies": {
-        "@astrojs/compiler": "4.0.0",
-        "tsdown": "0.23.9",
-      },
-      "peerDependencies": {
-        "@astrojs/compiler": ">=2.4.0",
-      },
-      "optionalPeers": [
-        "@astrojs/compiler",
-      ],
-    },
-    "packages/adapter-svelte": {
-      "name": "@i18n-works/svelte",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-      },
-      "devDependencies": {
-        "svelte": "5.60.2",
-        "tsdown": "0.23.9",
-      },
-      "peerDependencies": {
-        "svelte": ">=5.0.0",
-      },
-      "optionalPeers": [
-        "svelte",
-      ],
-    },
     "packages/core": {
       "name": "@i18n-works/core",
       "version": "0.1.44",
@@ -108,6 +74,40 @@
       "peerDependencies": {
         "esbuild": ">=0.17.0",
       },
+    },
+    "packages/framework-astro": {
+      "name": "@i18n-works/framework-astro",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+      },
+      "devDependencies": {
+        "@astrojs/compiler": "4.0.0",
+        "tsdown": "0.23.9",
+      },
+      "peerDependencies": {
+        "@astrojs/compiler": ">=2.4.0",
+      },
+      "optionalPeers": [
+        "@astrojs/compiler",
+      ],
+    },
+    "packages/framework-svelte": {
+      "name": "@i18n-works/framework-svelte",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+      },
+      "devDependencies": {
+        "svelte": "5.60.2",
+        "tsdown": "0.23.9",
+      },
+      "peerDependencies": {
+        "svelte": ">=5.0.0",
+      },
+      "optionalPeers": [
+        "svelte",
+      ],
     },
     "packages/rollup": {
       "name": "@i18n-works/rollup",
@@ -143,9 +143,9 @@
       "name": "@i18n-works/unplugin",
       "version": "0.1.44",
       "dependencies": {
-        "@i18n-works/astro": "0.1.44",
         "@i18n-works/core": "0.1.44",
-        "@i18n-works/svelte": "0.1.44",
+        "@i18n-works/framework-astro": "0.1.44",
+        "@i18n-works/framework-svelte": "0.1.44",
         "unplugin": "3.7.0",
       },
       "devDependencies": {
@@ -288,17 +288,17 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
-    "@i18n-works/astro": ["@i18n-works/astro@workspace:packages/adapter-astro"],
-
     "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
 
     "@i18n-works/esbuild": ["@i18n-works/esbuild@workspace:packages/esbuild"],
 
+    "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
+
+    "@i18n-works/framework-svelte": ["@i18n-works/framework-svelte@workspace:packages/framework-svelte"],
+
     "@i18n-works/rollup": ["@i18n-works/rollup@workspace:packages/rollup"],
 
     "@i18n-works/rspack": ["@i18n-works/rspack@workspace:packages/rspack"],
-
-    "@i18n-works/svelte": ["@i18n-works/svelte@workspace:packages/adapter-svelte"],
 
     "@i18n-works/unplugin": ["@i18n-works/unplugin@workspace:packages/unplugin"],
 

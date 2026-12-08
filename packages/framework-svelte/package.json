@@ -1,5 +1,5 @@
 {
-  "name": "@i18n-works/svelte",
+  "name": "@i18n-works/framework-svelte",
   "version": "0.1.44",
   "description": "Svelte source adapter for i18n-works: extracts t() calls from .svelte components",
   "keywords": [
@@ -9,7 +9,7 @@
     "svelte",
     "translation"
   ],
-  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/adapter-svelte#readme",
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/framework-svelte#readme",
   "bugs": {
     "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
   },
@@ -17,7 +17,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/adapter-svelte"
+    "directory": "packages/framework-svelte"
   },
   "files": [
     "dist"
