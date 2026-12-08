@@ -1,5 +1,14 @@
 # Copilot instructions
 
+## Dependencies
+
+Keep every entry in `dependencies` and `devDependencies` in [package.json](../package.json) on its latest version.
+
+- Check for updates with `bun outdated` before starting new work, and update any package that has a newer version.
+- If an update needs code changes or migrations (breaking API changes, config changes, renamed exports), stop all other active tasks and focus on the update first, with priority, until it is done.
+- Do not start other work until all new packages are installed and the project runs on the latest versions. Then run `bun run check`.
+- Report which packages were updated, and their old and new versions, in your summary to the user.
+
 ## Checks
 
 Always run `bun run check` before finishing any change, and keep it at 0 errors with all tests green.
