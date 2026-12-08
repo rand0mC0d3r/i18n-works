@@ -1,17 +1,17 @@
-# @i18n-works/esbuild
+# @i18n-works/bundler-esbuild
 
 The esbuild plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to esbuild builds.
 
 Use this package when your project builds with esbuild instead of Vite. It reads the same `vite-i18n.config.js` as the Vite plugin. The file name is the same in both cases, so the options do not change.
 
 ```sh
-npm install -D @i18n-works/esbuild esbuild i18n-works
+npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
 ```
 
 The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. The package also lists Vite as a peer dependency, which npm installs automatically. An esbuild build does not use Vite.
 
 ```js title="build.mjs"
-import i18nWorks from "@i18n-works/esbuild";
+import i18nWorks from "@i18n-works/bundler-esbuild";
 import { build } from "esbuild";
 
 await build({
@@ -52,4 +52,4 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 
 ## Related
 
-- [`@i18n-works/vite`](../vite/README.md) provides the same plugin for Vite.
+- [`@i18n-works/bundler-vite`](../bundler-vite/README.md) provides the same plugin for Vite.

@@ -192,10 +192,10 @@ const MANIFESTS = [
   "packages/framework-svelte/package.json",
   "packages/framework-astro/package.json",
   "packages/unplugin/package.json",
-  "packages/vite/package.json",
-  "packages/esbuild/package.json",
+  "packages/bundler-vite/package.json",
+  "packages/bundler-esbuild/package.json",
   "packages/bundler-rollup/package.json",
-  "packages/webpack/package.json",
+  "packages/bundler-webpack/package.json",
   "packages/bundler-rspack/package.json",
 ];
 const INTERNAL_SCOPE = "@i18n-works/";

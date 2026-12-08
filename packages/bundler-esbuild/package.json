@@ -1,5 +1,5 @@
 {
-  "name": "@i18n-works/esbuild",
+  "name": "@i18n-works/bundler-esbuild",
   "version": "0.1.44",
   "description": "esbuild plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
@@ -10,7 +10,7 @@
     "localization",
     "translation"
   ],
-  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/esbuild#readme",
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/bundler-esbuild#readme",
   "bugs": {
     "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
   },
@@ -18,7 +18,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/esbuild"
+    "directory": "packages/bundler-esbuild"
   },
   "files": [
     "dist"

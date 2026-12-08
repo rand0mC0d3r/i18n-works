@@ -79,17 +79,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@i18n-works/bundler-vite": "0.1.44",
     "@i18n-works/core": "0.1.44",
     "@i18n-works/framework-astro": "0.1.44",
     "@i18n-works/framework-svelte": "0.1.44",
-    "@i18n-works/unplugin": "0.1.44",
-    "@i18n-works/vite": "0.1.44"
+    "@i18n-works/unplugin": "0.1.44"
   },
   "devDependencies": {
+    "@i18n-works/bundler-esbuild": "0.1.44",
     "@i18n-works/bundler-rollup": "0.1.44",
     "@i18n-works/bundler-rspack": "0.1.44",
-    "@i18n-works/esbuild": "0.1.44",
-    "@i18n-works/webpack": "0.1.44",
+    "@i18n-works/bundler-webpack": "0.1.44",
     "@rspack/core": "2.3.7",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",

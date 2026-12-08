@@ -5,17 +5,17 @@
     "": {
       "name": "i18n-works",
       "dependencies": {
+        "@i18n-works/bundler-vite": "0.1.44",
         "@i18n-works/core": "0.1.44",
         "@i18n-works/framework-astro": "0.1.44",
         "@i18n-works/framework-svelte": "0.1.44",
         "@i18n-works/unplugin": "0.1.44",
-        "@i18n-works/vite": "0.1.44",
       },
       "devDependencies": {
+        "@i18n-works/bundler-esbuild": "0.1.44",
         "@i18n-works/bundler-rollup": "0.1.44",
         "@i18n-works/bundler-rspack": "0.1.44",
-        "@i18n-works/esbuild": "0.1.44",
-        "@i18n-works/webpack": "0.1.44",
+        "@i18n-works/bundler-webpack": "0.1.44",
         "@rspack/core": "2.3.7",
         "@types/node": "26.6.11",
         "@vitest/coverage-v8": "5.1.2",
@@ -44,6 +44,21 @@
         "@astrojs/compiler",
         "svelte",
       ],
+    },
+    "packages/bundler-esbuild": {
+      "name": "@i18n-works/bundler-esbuild",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+        "@i18n-works/unplugin": "0.1.44",
+      },
+      "devDependencies": {
+        "esbuild": "0.28.2",
+        "tsdown": "0.23.9",
+      },
+      "peerDependencies": {
+        "esbuild": ">=0.17.0",
+      },
     },
     "packages/bundler-rollup": {
       "name": "@i18n-works/bundler-rollup",
@@ -75,6 +90,36 @@
         "@rspack/core": ">=2.0.0",
       },
     },
+    "packages/bundler-vite": {
+      "name": "@i18n-works/bundler-vite",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+        "@i18n-works/unplugin": "0.1.44",
+      },
+      "devDependencies": {
+        "tsdown": "0.23.9",
+        "vite": "8.4.2",
+      },
+      "peerDependencies": {
+        "vite": ">=4.4.0",
+      },
+    },
+    "packages/bundler-webpack": {
+      "name": "@i18n-works/bundler-webpack",
+      "version": "0.1.44",
+      "dependencies": {
+        "@i18n-works/core": "0.1.44",
+        "@i18n-works/unplugin": "0.1.44",
+      },
+      "devDependencies": {
+        "tsdown": "0.23.9",
+        "webpack": "5.113.0",
+      },
+      "peerDependencies": {
+        "webpack": ">=5.0.0",
+      },
+    },
     "packages/core": {
       "name": "@i18n-works/core",
       "version": "0.1.44",
@@ -88,21 +133,6 @@
       },
       "peerDependencies": {
         "rolldown": ">=1.0.0-rc.4",
-      },
-    },
-    "packages/esbuild": {
-      "name": "@i18n-works/esbuild",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-        "@i18n-works/unplugin": "0.1.44",
-      },
-      "devDependencies": {
-        "esbuild": "0.28.2",
-        "tsdown": "0.23.9",
-      },
-      "peerDependencies": {
-        "esbuild": ">=0.17.0",
       },
     },
     "packages/framework-astro": {
@@ -150,36 +180,6 @@
       },
       "devDependencies": {
         "tsdown": "0.23.9",
-      },
-    },
-    "packages/vite": {
-      "name": "@i18n-works/vite",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-        "@i18n-works/unplugin": "0.1.44",
-      },
-      "devDependencies": {
-        "tsdown": "0.23.9",
-        "vite": "8.4.2",
-      },
-      "peerDependencies": {
-        "vite": ">=4.4.0",
-      },
-    },
-    "packages/webpack": {
-      "name": "@i18n-works/webpack",
-      "version": "0.1.44",
-      "dependencies": {
-        "@i18n-works/core": "0.1.44",
-        "@i18n-works/unplugin": "0.1.44",
-      },
-      "devDependencies": {
-        "tsdown": "0.23.9",
-        "webpack": "5.113.0",
-      },
-      "peerDependencies": {
-        "webpack": ">=5.0.0",
       },
     },
   },
@@ -288,23 +288,23 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
+    "@i18n-works/bundler-esbuild": ["@i18n-works/bundler-esbuild@workspace:packages/bundler-esbuild"],
+
     "@i18n-works/bundler-rollup": ["@i18n-works/bundler-rollup@workspace:packages/bundler-rollup"],
 
     "@i18n-works/bundler-rspack": ["@i18n-works/bundler-rspack@workspace:packages/bundler-rspack"],
 
-    "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
+    "@i18n-works/bundler-vite": ["@i18n-works/bundler-vite@workspace:packages/bundler-vite"],
 
-    "@i18n-works/esbuild": ["@i18n-works/esbuild@workspace:packages/esbuild"],
+    "@i18n-works/bundler-webpack": ["@i18n-works/bundler-webpack@workspace:packages/bundler-webpack"],
+
+    "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
 
     "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
 
     "@i18n-works/framework-svelte": ["@i18n-works/framework-svelte@workspace:packages/framework-svelte"],
 
     "@i18n-works/unplugin": ["@i18n-works/unplugin@workspace:packages/unplugin"],
-
-    "@i18n-works/vite": ["@i18n-works/vite@workspace:packages/vite"],
-
-    "@i18n-works/webpack": ["@i18n-works/webpack@workspace:packages/webpack"],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
 

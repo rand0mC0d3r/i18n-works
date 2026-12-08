@@ -1,17 +1,17 @@
-# @i18n-works/webpack
+# @i18n-works/bundler-webpack
 
 The webpack plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to webpack builds.
 
 Use this package when your project builds with webpack instead of Vite. It reads the same `vite-i18n.config.js` as the Vite plugin, so the options do not change.
 
 ```sh
-npm install -D @i18n-works/webpack webpack i18n-works
+npm install -D @i18n-works/bundler-webpack webpack i18n-works
 ```
 
 The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. Resolve `i18n-works/runtime` from `node_modules` as usual; webpack needs no extra resolver for it.
 
 ```js title="webpack.config.mjs"
-import i18nWorks from "@i18n-works/webpack";
+import i18nWorks from "@i18n-works/bundler-webpack";
 
 export default {
   entry: "./src/main.js",
@@ -57,5 +57,5 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 ## Related
 
 - [`@i18n-works/bundler-rspack`](../bundler-rspack/README.md) provides the same plugin for rspack.
-- [`@i18n-works/bundler-rollup`](../bundler-rollup/README.md) and [`@i18n-works/esbuild`](../esbuild/README.md) provide the same plugin for Rollup and esbuild.
-- [`@i18n-works/vite`](../vite/README.md) provides the same plugin for Vite.
+- [`@i18n-works/bundler-rollup`](../bundler-rollup/README.md) and [`@i18n-works/bundler-esbuild`](../bundler-esbuild/README.md) provide the same plugin for Rollup and esbuild.
+- [`@i18n-works/bundler-vite`](../bundler-vite/README.md) provides the same plugin for Vite.

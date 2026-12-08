@@ -13,7 +13,7 @@ export { loadEsbuildConfig } from "./config-file.js";
  *
  * @example
  *   // build.mjs
- *   import i18nWorks from "@i18n-works/esbuild";
+ *   import i18nWorks from "@i18n-works/bundler-esbuild";
  *   await esbuild.build({ plugins: [i18nWorks()], ... });
  */
 export default function i18nWorks(...legacyOptions: never[]): Plugin {

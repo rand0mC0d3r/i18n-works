@@ -13,7 +13,7 @@ export { loadViteConfig } from "./config-file.js";
  *
  * @example
  *   // vite.config.ts
- *   import i18nWorks from "@i18n-works/vite";
+ *   import i18nWorks from "@i18n-works/bundler-vite";
  *   export default defineConfig({ plugins: [i18nWorks()] });
  */
 export default function i18nWorks(...legacyOptions: never[]): Plugin {

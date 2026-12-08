@@ -32,20 +32,20 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/unplugin/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/vite$/u,
-        replacement: fileURLToPath(new URL("./packages/vite/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/bundler-vite$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-vite/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/esbuild$/u,
-        replacement: fileURLToPath(new URL("./packages/esbuild/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/bundler-esbuild$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-esbuild/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/bundler-rollup$/u,
         replacement: fileURLToPath(new URL("./packages/bundler-rollup/src/index.ts", import.meta.url)),
       },
       {
-        find: /^@i18n-works\/webpack$/u,
-        replacement: fileURLToPath(new URL("./packages/webpack/src/index.ts", import.meta.url)),
+        find: /^@i18n-works\/bundler-webpack$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-webpack/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/bundler-rspack$/u,

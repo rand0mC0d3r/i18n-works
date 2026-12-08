@@ -1,6 +1,6 @@
 # esbuild example
 
-Bundles `src/main.js` with [esbuild](https://esbuild.github.io/) and the `@i18n-works/esbuild` plugin. The page shows two translated strings that follow the browser's language.
+Bundles `src/main.js` with [esbuild](https://esbuild.github.io/) and the `@i18n-works/bundler-esbuild` plugin. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

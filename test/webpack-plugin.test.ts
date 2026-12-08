@@ -2,8 +2,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import i18nWorks from "@i18n-works/bundler-webpack";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
-import i18nWorks from "@i18n-works/webpack";
 import { webpack } from "webpack";
 import type { Compiler, WebpackPluginInstance } from "webpack";
 

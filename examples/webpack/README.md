@@ -1,6 +1,6 @@
 # webpack example
 
-Bundles `src/main.js` with [webpack](https://webpack.js.org/) and the `@i18n-works/webpack` plugin. The page shows two translated strings that follow the browser's language.
+Bundles `src/main.js` with [webpack](https://webpack.js.org/) and the `@i18n-works/bundler-webpack` plugin. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

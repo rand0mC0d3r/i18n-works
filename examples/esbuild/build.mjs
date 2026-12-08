@@ -1,4 +1,4 @@
-import i18nWorks from "@i18n-works/esbuild";
+import i18nWorks from "@i18n-works/bundler-esbuild";
 import * as esbuild from "esbuild";
 
 await esbuild.build({

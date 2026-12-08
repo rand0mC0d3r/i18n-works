@@ -57,5 +57,5 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 
 ## Related
 
-- [`@i18n-works/esbuild`](../esbuild/README.md) provides the same plugin for esbuild.
-- [`@i18n-works/vite`](../vite/README.md) provides the same plugin for Vite.
+- [`@i18n-works/bundler-esbuild`](../bundler-esbuild/README.md) provides the same plugin for esbuild.
+- [`@i18n-works/bundler-vite`](../bundler-vite/README.md) provides the same plugin for Vite.

@@ -1,3 +1,4 @@
+export { default } from "@i18n-works/bundler-vite";
 export { AnthropicProvider } from "@i18n-works/core";
 
 export type { AnthropicOptions } from "@i18n-works/core";
@@ -26,4 +27,3 @@ export type {
   TranslationRequest,
   UsageReport,
 } from "@i18n-works/core";
-export { default } from "@i18n-works/vite";

@@ -1,6 +1,6 @@
 ---
 title: Install with esbuild
-description: Set up i18n-works in a project that builds with esbuild. Add the @i18n-works/esbuild plugin to your build, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with esbuild. Add the @i18n-works/bundler-esbuild plugin to your build, then import t from virtual:i18n-works.
 ---
 
 Get an API key as described in [step 2](../#2-add-your-api-key). Then follow the steps below instead of steps 1, 3 and 4, which assume Vite. The options file is the same `vite-i18n.config.js` for both bundlers.
@@ -10,7 +10,7 @@ Get an API key as described in [step 2](../#2-add-your-api-key). Then follow the
 Install the plugin, esbuild, and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
 
 ```sh
-npm install -D @i18n-works/esbuild esbuild i18n-works
+npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
 ```
 
 ## Create the options file
@@ -29,7 +29,7 @@ export default {
 Add `i18nWorks()` to the `plugins` list. It takes no arguments:
 
 ```js title="build.mjs"
-import i18nWorks from "@i18n-works/esbuild";
+import i18nWorks from "@i18n-works/bundler-esbuild";
 import { build } from "esbuild";
 
 await build({

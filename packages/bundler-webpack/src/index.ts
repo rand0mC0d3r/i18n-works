@@ -9,7 +9,7 @@ import type { WebpackPluginInstance } from "webpack";
  *
  * @example
  *   // webpack.config.mjs
- *   import i18nWorks from "@i18n-works/webpack";
+ *   import i18nWorks from "@i18n-works/bundler-webpack";
  *   export default { entry: "./src/main.js", output: { path: "dist" }, plugins: [i18nWorks()] };
  */
 export default function i18nWorks(...legacyOptions: never[]): WebpackPluginInstance {

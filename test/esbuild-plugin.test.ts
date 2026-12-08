@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import i18nWorks, { loadEsbuildConfig } from "@i18n-works/esbuild";
+import i18nWorks, { loadEsbuildConfig } from "@i18n-works/bundler-esbuild";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { build } from "esbuild";
 import type { BuildResult, Plugin } from "esbuild";

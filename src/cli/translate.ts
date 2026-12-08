@@ -1,11 +1,11 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { loadViteConfig } from "@i18n-works/bundler-vite";
 import { validateOptions } from "@i18n-works/core";
 import type { SourceAdapter } from "@i18n-works/core";
 import { DEFAULT_ADAPTERS, Syncer } from "@i18n-works/unplugin";
 import type { Reporter } from "@i18n-works/unplugin";
-import { loadViteConfig } from "@i18n-works/vite";
 
 import { resolveCatalogLocation } from "./common.js";
 import type { CatalogLocation } from "./common.js";

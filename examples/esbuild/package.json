@@ -7,17 +7,17 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@i18n-works/esbuild": "file:../../packages/esbuild",
+    "@i18n-works/bundler-esbuild": "file:../../packages/bundler-esbuild",
     "i18n-works": "file:../.."
   },
   "devDependencies": {
     "esbuild": "0.28.2"
   },
   "overrides": {
+    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
     "@i18n-works/core": "file:../../packages/core",
     "@i18n-works/framework-astro": "file:../../packages/framework-astro",
     "@i18n-works/framework-svelte": "file:../../packages/framework-svelte",
-    "@i18n-works/unplugin": "file:../../packages/unplugin",
-    "@i18n-works/vite": "file:../../packages/vite"
+    "@i18n-works/unplugin": "file:../../packages/unplugin"
   }
 }

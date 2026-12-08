@@ -1,15 +1,15 @@
-# @i18n-works/vite
+# @i18n-works/bundler-vite
 
 The Vite plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module in dev and build.
 
-Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) instead, which re-exports this plugin as its default export and also ships the `vite-i18n` CLI. Install `@i18n-works/vite` directly only when you do not need the CLI.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) instead, which re-exports this plugin as its default export and also ships the `vite-i18n` CLI. Install `@i18n-works/bundler-vite` directly only when you do not need the CLI.
 
 ```sh
-npm install -D @i18n-works/vite vite
+npm install -D @i18n-works/bundler-vite vite
 ```
 
 ```ts title="vite.config.ts"
-import i18nWorks from "@i18n-works/vite";
+import i18nWorks from "@i18n-works/bundler-vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -31,5 +31,5 @@ It depends on `@i18n-works/core` and [`@i18n-works/unplugin`](../unplugin/README
 
 ## Related
 
-- [`@i18n-works/esbuild`](../esbuild/README.md) provides the same plugin for esbuild.
+- [`@i18n-works/bundler-esbuild`](../bundler-esbuild/README.md) provides the same plugin for esbuild.
 - [`i18n-works`](https://www.npmjs.com/package/i18n-works) is the umbrella package with the CLI.

@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "@i18n-works/webpack";
+import i18nWorks from "@i18n-works/bundler-webpack";
 
 export default {
   // The workspace packages keep their src/ folders beside dist/, and webpack's built-in TypeScript resolution would

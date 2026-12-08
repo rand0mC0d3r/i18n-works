@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { loadViteConfig } from "@i18n-works/vite";
+import { loadViteConfig } from "@i18n-works/bundler-vite";
 
 import i18nWorks from "../src/index.js";
 

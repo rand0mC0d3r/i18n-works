@@ -384,7 +384,7 @@ Each adapter passes its own `createRequire` to `loadPeer`, so optional peers suc
 
 ## 2026-12-09: Extracting the bundler-neutral plugin with unplugin
 
-The plugin moved to `@i18n-works/unplugin`, built on [unplugin](https://github.com/unjs/unplugin). `@i18n-works/vite` and `@i18n-works/esbuild` are thin wrappers that pass their config loader to the shared factory. The root `i18n-works` package re-exports the Vite plugin, so existing `import i18nWorks from "i18n-works"` code is unchanged.
+The plugin moved to `@i18n-works/unplugin`, built on [unplugin](https://github.com/unjs/unplugin). `@i18n-works/bundler-vite` and `@i18n-works/bundler-esbuild` are thin wrappers that pass their config loader to the shared factory. The root `i18n-works` package re-exports the Vite plugin, so existing `import i18nWorks from "i18n-works"` code is unchanged.
 
 unplugin's Vite adapter spreads `unplugin.vite` over the plugin. A `vite:` override therefore replaces the shared hook of the same name, so Vite-only behaviour belongs in `viteOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts), not in a second copy of the hook.
 
@@ -425,7 +425,7 @@ ESLint flags `vi.fn()` without type parameters, and flags a `vi.fn()` passed whe
 
 ## 2026-12-09: Adding the webpack and rspack plugins
 
-`@i18n-works/webpack` and `@i18n-works/bundler-rspack` are thin wrappers over `@i18n-works/unplugin`. webpack uses `webpackOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts). rspack uses `compilerOverride` there, because it does not need the webpack-only hooks below.
+`@i18n-works/bundler-webpack` and `@i18n-works/bundler-rspack` are thin wrappers over `@i18n-works/unplugin`. webpack uses `webpackOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts). rspack uses `compilerOverride` there, because it does not need the webpack-only hooks below.
 
 Webpack treats `virtual:` as a URI scheme, so unplugin's `resolve` hook never runs for `virtual:i18n-works`. The `beforeResolve` tap renames the request to the resolvable runtime id first. The rspack tests import `virtual:i18n-works` with no rename and pass, so rspack resolves it through the normal hook.
 
