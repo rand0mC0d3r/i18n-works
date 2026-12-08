@@ -1,0 +1,26 @@
+{
+  "costs": {},
+  "entries": {
+    "msg_e2b678eabda64455": {
+      "component": "<module>",
+      "fingerprint": "c17597742ab59e9531c05060",
+      "firstSeen": "2026-12-08T20:31:46.878Z",
+      "id": "msg_e2b678eabda64455",
+      "lastSeen": "2026-12-08T20:42:23.342Z",
+      "location": "/home/bogdan/git/i18n-works/examples/rollup/src/main.js:113",
+      "source": "Built with {bundler} and i18n-works",
+      "status": "active"
+    },
+    "msg_109c473df2f5498a": {
+      "component": "<module>",
+      "fingerprint": "012bbf1a011d972939ea2b9c",
+      "firstSeen": "2026-12-08T20:31:46.878Z",
+      "id": "msg_109c473df2f5498a",
+      "lastSeen": "2026-12-08T20:42:23.342Z",
+      "location": "/home/bogdan/git/i18n-works/examples/rollup/src/main.js:215",
+      "source": "{count} files translated",
+      "status": "active"
+    }
+  },
+  "version": 1
+}

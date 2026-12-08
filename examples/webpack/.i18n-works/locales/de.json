@@ -1,0 +1,10 @@
+{
+  "messages": {
+    "msg_7e2ec370c3224e43": "DE Built with {bundler} and i18n-works",
+    "msg_a967ef5e82164187": "DE {count} files translated"
+  },
+  "sources": {
+    "msg_7e2ec370c3224e43": "Built with {bundler} and i18n-works",
+    "msg_a967ef5e82164187": "{count} files translated"
+  }
+}

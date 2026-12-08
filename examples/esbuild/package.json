@@ -1,0 +1,23 @@
+{
+  "name": "esbuild-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@i18n-works/esbuild": "file:../../packages/esbuild",
+    "i18n-works": "file:../.."
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "@i18n-works/astro": "file:../../packages/adapter-astro",
+    "@i18n-works/core": "file:../../packages/core",
+    "@i18n-works/svelte": "file:../../packages/adapter-svelte",
+    "@i18n-works/unplugin": "file:../../packages/unplugin",
+    "@i18n-works/vite": "file:../../packages/vite"
+  }
+}

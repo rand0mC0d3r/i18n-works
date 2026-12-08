@@ -88,6 +88,9 @@
   "devDependencies": {
     "@i18n-works/esbuild": "0.1.44",
     "@i18n-works/rollup": "0.1.44",
+    "@i18n-works/rspack": "0.1.44",
+    "@i18n-works/webpack": "0.1.44",
+    "@rspack/core": "2.3.7",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "esbuild": "0.28.2",
@@ -102,7 +105,8 @@
     "tsdown": "0.23.9",
     "typescript": "^7.1.0-dev.20261202.1",
     "vite": "8.4.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "webpack": "5.113.0"
   },
   "peerDependencies": {
     "@astrojs/compiler": ">=2.4.0",

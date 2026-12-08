@@ -3,7 +3,7 @@ title: Plugin options
 description: Every option in vite-i18n.config.js, with its type, default and meaning.
 ---
 
-Every option is set in `vite-i18n.config.js`. `i18nWorks()` takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild plugin (`@i18n-works/esbuild`) and the Rollup plugin (`@i18n-works/rollup`) read the same file, and their `i18nWorks()` also takes no arguments.
+Every option is set in `vite-i18n.config.js`. `i18nWorks()` takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild, Rollup, webpack and rspack plugins (`@i18n-works/esbuild`, `@i18n-works/rollup`, `@i18n-works/webpack` and `@i18n-works/rspack`) read the same file, and their `i18nWorks()` also takes no arguments.
 
 If you upgrade from a version that took options in `vite.config.ts` (`i18nWorks({...})`), move that object into `vite-i18n.config.js` as its default export and call `i18nWorks()` with no arguments.
 

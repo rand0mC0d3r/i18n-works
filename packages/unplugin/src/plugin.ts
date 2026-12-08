@@ -11,8 +11,8 @@ import type { PluginSession } from "./session.js";
 import {
   activate,
   applyConfig,
+  CONSOLE_REPORT,
   createSession,
-  ESBUILD_REPORT,
   loadCatalogue,
   loadRuntime,
   RUNTIME_MODULE_ID,
@@ -22,8 +22,13 @@ import type { Reporter } from "./sync-report.js";
 import { transformFile } from "./transform.js";
 import type { TransformOutput } from "./transform.js";
 
-/** Esbuild and Rollup have no mode, so their options are loaded as the CLI loads them: a production build. */
+/** Bundlers without a config hook load their options as the CLI loads them: a production build. */
 const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
+
+/** The parts of a webpack or rspack compiler that the plugin reads. Both expose them under `options`. */
+interface CompilerLike {
+  options: { context?: string; devtool?: unknown };
+}
 
 type TransformCode = (
   this: { warn(message: string): void },
@@ -38,18 +43,23 @@ interface RollupContext {
   warn(message: string): void;
 }
 
-/** Loads and validates the options for esbuild. Watch-mode rebuilds await the same promise, so the file is read once. */
-async function prepareEsbuild(session: PluginSession, loadOptions: OptionsLoader): Promise<void> {
+/** Loads and validates the options for a build. Watch-mode rebuilds await the same promise, so the file is read once. */
+async function prepareBuild(session: PluginSession, loadOptions: OptionsLoader): Promise<void> {
   await applyConfig(session, loadOptions, session.root, BUILD_ENV);
-  activate(session, { command: "build", root: session.root }, ESBUILD_REPORT, session.sourcemap);
+  activate(session, { command: "build", root: session.root }, CONSOLE_REPORT, session.sourcemap);
 }
 
-function transformHook(session: PluginSession): TransformCode {
-  return function transformCode(
+/**
+ * Webpack and rspack run module transforms in parallel with `buildStart`, so a module can arrive before the index that
+ * covers it. The transform waits for the current indexing run first; Vite and Rollup already await `buildStart`.
+ */
+function transformHook(session: PluginSession, indexing: () => Promise<void> | undefined): TransformCode {
+  return async function transformCode(
     this: { warn(message: string): void },
     code: string,
     id: string,
   ): Promise<null | TransformOutput> {
+    await indexing()?.catch(() => undefined);
     return transformFile(session, code, id, (message) => {
       this.warn(message);
     });
@@ -62,6 +72,44 @@ function esbuildOptions(session: PluginSession): NonNullable<UnpluginOptions["es
       session.root = path.resolve(initialOptions.absWorkingDir ?? process.cwd());
       session.sourcemap = Boolean(initialOptions.sourcemap);
     },
+  };
+}
+
+/**
+ * Webpack and rspack hand the plugin its compiler before the build starts, which is where the root and sourcemap come
+ * from.
+ */
+function compilerOverride(session: PluginSession): (compiler: CompilerLike) => void {
+  return (compiler): void => {
+    session.root = path.resolve(compiler.options.context ?? process.cwd());
+    session.sourcemap = Boolean(compiler.options.devtool);
+  };
+}
+
+/** The parts of webpack's normal module factory that the runtime request is renamed through. */
+interface WebpackCompilerLike extends CompilerLike {
+  hooks: {
+    normalModuleFactory: {
+      tap(name: string, hook: (factory: { hooks: { beforeResolve: BeforeResolveHook } }) => void): void;
+    };
+  };
+}
+
+type BeforeResolveHook = { tap(name: string, hook: (data: false | void | { request?: string }) => void): void };
+
+/**
+ * Webpack treats `virtual:` requests as URLs with a scheme and skips the resolve hook that unplugin uses. Renaming the
+ * runtime request to its resolvable id before resolution lets that hook handle it.
+ */
+function webpackOverrides(session: PluginSession): (compiler: WebpackCompilerLike) => void {
+  const setContext = compilerOverride(session);
+  return (compiler): void => {
+    setContext(compiler);
+    compiler.hooks.normalModuleFactory.tap("i18n-works", (factory) => {
+      factory.hooks.beforeResolve.tap("i18n-works", (data) => {
+        if (typeof data === "object" && data.request === RUNTIME_MODULE) data.request = RUNTIME_MODULE_ID;
+      });
+    });
   };
 }
 
@@ -130,13 +178,13 @@ function rollupOverrides(session: PluginSession, loadOptions: OptionsLoader): No
 }
 
 /**
- * Builds the i18n-works plugin for Vite, esbuild and Rollup. The options come from `loadOptions`, which each bundler
- * entry point points at its config file. Tests pass their own loader so they can use provider objects that a config
- * file cannot hold. `adapters` parse the framework files, such as Svelte or Astro components, that the plugin
- * translates.
+ * Builds the i18n-works plugin for Vite, esbuild, Rollup, webpack and rspack. The options come from `loadOptions`,
+ * which each bundler entry point points at its config file. Tests pass their own loader so they can use provider
+ * objects that a config file cannot hold. `adapters` parse the framework files, such as Svelte or Astro components,
+ * that the plugin translates.
  *
  * Vite loads and validates the options in its `config` hook, so a bad configuration stops Vite before the build starts.
- * esbuild and Rollup have no hook that runs before setup, so their options are loaded on the first build.
+ * The other bundlers have no hook that runs before setup, so their options are loaded on the first build.
  */
 export function createI18nWorksUnplugin(
   loadOptions: OptionsLoader,
@@ -144,25 +192,32 @@ export function createI18nWorksUnplugin(
 ): UnpluginInstance<undefined, false> {
   return createUnplugin<undefined, false>((): UnpluginOptions => {
     const session = createSession(adapters);
-    const transformCode = transformHook(session);
-    let esbuildReady: Promise<void> | undefined;
+    let buildReady: Promise<void> | undefined;
+    let indexing: Promise<void> | undefined;
+    const transformCode = transformHook(session, () => indexing);
 
     return {
-      async buildStart(): Promise<void> {
-        esbuildReady ??= prepareEsbuild(session, loadOptions);
-        await esbuildReady;
-        await session.syncer.sync(session.report);
+      buildStart(): Promise<void> {
+        indexing = (async (): Promise<void> => {
+          buildReady ??= prepareBuild(session, loadOptions);
+          await buildReady;
+          await session.syncer.sync(session.report);
+        })();
+        return indexing;
       },
       enforce: "pre",
       esbuild: esbuildOptions(session),
       load: (id): string | undefined => loadRuntime(session, id),
+      loadInclude: (id): boolean => id === RUNTIME_MODULE_ID,
       name: "i18n-works",
       resolveId(id): string | undefined {
-        return id === RUNTIME_MODULE ? RUNTIME_MODULE_ID : undefined;
+        return id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID ? RUNTIME_MODULE_ID : undefined;
       },
       rollup: rollupOverrides(session, loadOptions),
+      rspack: compilerOverride(session),
       transform: transformCode,
       vite: viteOverrides(session, loadOptions, transformCode),
+      webpack: webpackOverrides(session),
     };
   });
 }

@@ -1,0 +1,24 @@
+{
+  "name": "rspack-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rspack build"
+  },
+  "dependencies": {
+    "@i18n-works/rspack": "file:../../packages/rspack",
+    "i18n-works": "file:../.."
+  },
+  "devDependencies": {
+    "@rspack/cli": "2.3.7",
+    "@rspack/core": "2.3.7"
+  },
+  "overrides": {
+    "@i18n-works/astro": "file:../../packages/adapter-astro",
+    "@i18n-works/core": "file:../../packages/core",
+    "@i18n-works/svelte": "file:../../packages/adapter-svelte",
+    "@i18n-works/unplugin": "file:../../packages/unplugin",
+    "@i18n-works/vite": "file:../../packages/vite"
+  }
+}

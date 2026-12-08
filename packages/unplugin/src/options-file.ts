@@ -54,3 +54,14 @@ export async function loadOptionsFile(root: string, importFile: (file: string) =
     );
   }
 }
+
+/**
+ * Loads `vite-i18n.config.js` with Node's own module loader, for bundlers that have no loader of their own, such as
+ * webpack and rspack. Node runs the file as it is, so it must be plain ES module code: TypeScript and extensionless
+ * sibling imports are not bundled.
+ */
+export const loadNativeConfig: OptionsLoader = (root) =>
+  loadOptionsFile(root, async (file) => {
+    const mod = (await import(pathToFileURL(file).href)) as { default?: unknown };
+    return mod.default;
+  });

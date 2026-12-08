@@ -53,10 +53,10 @@ export interface DevServer {
 }
 
 /**
- * Reports through esbuild's log. Errors throw, because esbuild has no non-fatal error channel from a load or start
- * hook.
+ * Reports through the console for bundlers whose start hooks have no error channel, such as esbuild, webpack and
+ * rspack. Errors throw, which fails the build.
  */
-export const ESBUILD_REPORT: Reporter = {
+export const CONSOLE_REPORT: Reporter = {
   error: (message) => {
     throw pluginError(message);
   },
@@ -69,7 +69,7 @@ export function createSession(adapters: readonly SourceAdapter[]): PluginSession
   return {
     adapters,
     configPath: "",
-    report: ESBUILD_REPORT,
+    report: CONSOLE_REPORT,
     root: process.cwd(),
     servedReloadOnSwitch: false,
     server: undefined,

@@ -43,6 +43,14 @@ export default defineConfig({
         find: /^@i18n-works\/rollup$/u,
         replacement: fileURLToPath(new URL("./packages/rollup/src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@i18n-works\/webpack$/u,
+        replacement: fileURLToPath(new URL("./packages/webpack/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/rspack$/u,
+        replacement: fileURLToPath(new URL("./packages/rspack/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {

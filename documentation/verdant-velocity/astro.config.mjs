@@ -34,6 +34,8 @@ export default defineConfig({
                 { label: "Astro", slug: "getting-started/installation/astro" },
                 { label: "esbuild", slug: "getting-started/installation/esbuild" },
                 { label: "Rollup", slug: "getting-started/installation/rollup" },
+                { label: "webpack", slug: "getting-started/installation/webpack" },
+                { label: "rspack", slug: "getting-started/installation/rspack" },
               ],
             },
             { label: "Installation with AI", slug: "getting-started/installation-with-ai" },

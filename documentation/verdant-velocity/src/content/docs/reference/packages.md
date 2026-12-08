@@ -13,6 +13,8 @@ i18n-works is published as eight npm packages. Most projects install only the fi
 | `@i18n-works/vite`     | You want the Vite plugin without the CLI.                        | The `i18nWorks()` Vite plugin.                                                                                    |
 | `@i18n-works/esbuild`  | Your project builds with esbuild.                                | The `i18nWorks()` esbuild plugin.                                                                                 |
 | `@i18n-works/rollup`   | Your project builds with Rollup.                                 | The `i18nWorks()` Rollup plugin.                                                                                  |
+| `@i18n-works/webpack`  | Your project builds with webpack.                                | The `i18nWorks()` webpack plugin.                                                                                 |
+| `@i18n-works/rspack`   | Your project builds with rspack.                                 | The `i18nWorks()` rspack plugin.                                                                                  |
 | `@i18n-works/unplugin` | You write an integration for another bundler.                    | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                |
 | `@i18n-works/core`     | You write your own tool on the engine, without a bundler plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime.                      |
 | `@i18n-works/svelte`   | Your own tool must extract `t()` calls from `.svelte` files.     | The Svelte source adapter.                                                                                        |
@@ -49,6 +51,8 @@ Peer dependencies are not installed as part of i18n-works. Your package manager 
 | `@i18n-works/vite`    | `vite` `>=4.4.0`              | Yes      | Running the build.                            |
 | `@i18n-works/esbuild` | `esbuild` `>=0.17.0`          | Yes      | Running the build.                            |
 | `@i18n-works/rollup`  | `rollup` `>=4.0.0`            | Yes      | Running the build.                            |
+| `@i18n-works/webpack` | `webpack` `>=5.0.0`           | Yes      | Running the build.                            |
+| `@i18n-works/rspack`  | `@rspack/core` `>=2.0.0`      | Yes      | Running the build.                            |
 | `@i18n-works/core`    | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
 | `@i18n-works/svelte`  | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
 | `@i18n-works/astro`   | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
@@ -86,6 +90,26 @@ npm install -D @i18n-works/rollup rollup i18n-works @rollup/plugin-node-resolve
 ```
 
 Add the plugin to your Rollup build. The [Rollup guide](../../getting-started/installation/rollup/) has the full setup.
+
+### A webpack project
+
+Install `@i18n-works/webpack`, `webpack` and `i18n-works`. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
+
+```sh
+npm install -D @i18n-works/webpack webpack i18n-works
+```
+
+Add the plugin to your webpack config. The [webpack guide](../../getting-started/installation/webpack/) has the full setup.
+
+### An rspack project
+
+Install `@i18n-works/rspack`, `@rspack/core` and `i18n-works`. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
+
+```sh
+npm install -D @i18n-works/rspack @rspack/core i18n-works
+```
+
+Add the plugin to your rspack config. The [rspack guide](../../getting-started/installation/rspack/) has the full setup.
 
 ### Your own tool on the engine
 

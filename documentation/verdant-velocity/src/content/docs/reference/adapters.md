@@ -35,10 +35,10 @@ Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
 
-| Adapter | Extensions | Optional peer dependency | Package | Registered by default |
-| ------- | ---------- | ------------------------ | ------- | --------------------- |
-| Svelte  | `.svelte`  | `svelte` `>=5.0.0`       | `@i18n-works/svelte` | Yes |
-| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/astro` | Yes |
+| Adapter | Extensions | Optional peer dependency      | Package              | Registered by default |
+| ------- | ---------- | ----------------------------- | -------------------- | --------------------- |
+| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/svelte` | Yes                   |
+| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/astro`  | Yes                   |
 
 The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/core`. See [Packages](../packages/).
 
@@ -46,30 +46,32 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Bundler adapters
 
-| Bundler | Package | Peer dependency | Status |
-| ------- | ------- | --------------- | ------ |
-| Vite    | `i18n-works` or `@i18n-works/vite` | `vite` `>=4.4.0` | Supported, tested 4.4 to 8.x |
-| esbuild | `@i18n-works/esbuild` | `esbuild` `>=0.17.0` | Supported |
-| Rollup  | `@i18n-works/rollup` | `rollup` `>=4.0.0` | Supported, tested against 4.70 |
+| Bundler | Package                            | Peer dependency          | Status                          |
+| ------- | ---------------------------------- | ------------------------ | ------------------------------- |
+| Vite    | `i18n-works` or `@i18n-works/vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x    |
+| esbuild | `@i18n-works/esbuild`              | `esbuild` `>=0.17.0`     | Supported                       |
+| Rollup  | `@i18n-works/rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.70  |
+| webpack | `@i18n-works/webpack`              | `webpack` `>=5.0.0`      | Supported, tested against 5.113 |
+| rspack  | `@i18n-works/rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7 |
 
-`@i18n-works/unplugin` holds the bundler-neutral build logic that the three plugins share. `@i18n-works/core` is the framework-neutral engine for your own tools. See [Packages](../packages/).
+`@i18n-works/unplugin` holds the bundler-neutral build logic that the five plugins share. `@i18n-works/core` is the framework-neutral engine for your own tools. See [Packages](../packages/).
 
 ## Framework platforms
 
 Only Svelte and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
 
-| Platform         | Source files            | Extra adapter   | Build  | Runtime                 |
-| ---------------- | ----------------------- | --------------- | ------ | ----------------------- |
-| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds (minimal only)   |
-| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds                  |
-| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None       | Passes | Builds                  |
-| Svelte           | `.svelte` and JavaScript | `svelteAdapter` | Passes | Builds                  |
-| Astro            | `.astro`                | `astroAdapter`  | Passes | Not verified            |
-| TanStack Start   | JavaScript and TypeScript | None          | Passes | Builds                  |
-| React Router 7   | JavaScript and TypeScript | None          | Passes | Builds                  |
-| Lit              | JavaScript and TypeScript | None          | Passes | Builds                  |
-| Web Components   | JavaScript and TypeScript | None          | Passes | Builds                  |
-| Plain TypeScript | JavaScript and TypeScript | None          | Passes | Builds                  |
+| Platform         | Source files                 | Extra adapter   | Build  | Runtime               |
+| ---------------- | ---------------------------- | --------------- | ------ | --------------------- |
+| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes | Builds (minimal only) |
+| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes | Builds                |
+| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes | Builds                |
+| Svelte           | `.svelte` and JavaScript     | `svelteAdapter` | Passes | Builds                |
+| Astro            | `.astro`                     | `astroAdapter`  | Passes | Not verified          |
+| TanStack Start   | JavaScript and TypeScript    | None            | Passes | Builds                |
+| React Router 7   | JavaScript and TypeScript    | None            | Passes | Builds                |
+| Lit              | JavaScript and TypeScript    | None            | Passes | Builds                |
+| Web Components   | JavaScript and TypeScript    | None            | Passes | Builds                |
+| Plain TypeScript | JavaScript and TypeScript    | None            | Passes | Builds                |
 
 Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.0.0-rc.4`).
 
@@ -89,7 +91,7 @@ Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/
 These are documented as unsupported or untested. The repository has no roadmap, so this list reflects only what the docs state. See [Known limitations](../known-limitations/).
 
 - **Vue.** `.vue` files are not read, so `t()` calls in Vue components are not extracted.
-- **Webpack, Rspack and Next.js.** Not supported. `@i18n-works/unplugin` is the likely route to Webpack and Rspack, but nothing is built or tested yet.
+- **Next.js.** Not supported and not tested.
 - **Qwik.** Not tested.
 - **Astro runtime delivery.** Needs a client island, which has not been built.
 - **Server-side runtime switching.** Not tested.

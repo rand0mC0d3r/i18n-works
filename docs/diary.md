@@ -422,3 +422,29 @@ ESLint flags `vi.fn()` without type parameters, and flags a `vi.fn()` passed whe
 
 - Rollup has no working-directory option, so run Rollup builds from the project root. The plugin reads the config from `process.cwd()`.
 - Any `rollup:` override in `unplugin` must also keep the shared hooks it replaces, such as `load`.
+
+## 2026-12-09: Adding the webpack and rspack plugins
+
+`@i18n-works/webpack` and `@i18n-works/rspack` are thin wrappers over `@i18n-works/unplugin`. webpack uses `webpackOverrides` in [plugin.ts](../packages/unplugin/src/plugin.ts). rspack uses `compilerOverride` there, because it does not need the webpack-only hooks below.
+
+Webpack treats `virtual:` as a URI scheme, so unplugin's `resolve` hook never runs for `virtual:i18n-works`. The `beforeResolve` tap renames the request to the resolvable runtime id first. The rspack tests import `virtual:i18n-works` with no rename and pass, so rspack resolves it through the normal hook.
+
+unplugin's `load` hook makes webpack treat JSON as `javascript/auto`, which breaks catalogue imports. `loadInclude` limits that rule to the runtime module.
+
+Webpack's `buildStart` runs in parallel with module transforms, because unplugin attaches it to `make`. An entry can therefore be transformed before `commit()` fills `fileMessages`, and webpack never runs the transform again. `transformHook` now awaits the indexing promise before transforming. The regression test in [webpack-plugin.test.ts](../test/webpack-plugin.test.ts) uses slow options to reproduce the race. Vite, Rollup and esbuild await `buildStart`, so only the make-based bundlers were affected.
+
+Webpack 5.113 turns on `experiments.typescript` by default. In this monorepo it resolves `dist/*.js` to the sibling `src/*.ts`, so the webpack example sets it to `false`. Published tarballs ship only `dist/`.
+
+Rollup's iife output fails on the example's top-level await and code splitting, so it uses `format: "es"` with `inlineDynamicImports`. esbuild's iife output rejects `import.meta`, so it uses `format: "esm"`. Both examples load through a module script tag, so they must be served over HTTP.
+
+The examples use `delivery: "runtime"`. With the default `build` delivery, each `build:de` script overwrote the default bundle, so the page never showed both locales.
+
+`loadNativeConfig` loads `vite-i18n.config.js` with Node's `import()` and does not bundle it. Webpack and rspack therefore cannot load TypeScript or extensionless config imports. The package READMEs state this.
+
+Tests that check a plugin's shape should use `toHaveProperty("apply")`. `toMatchObject({ apply: expect.any(Function) })` trips `no-unsafe-assignment`. `beforeResolve` data is typed `void | false | { request? }`, so guard it with `typeof data === "object"`.
+
+**What to remember**
+
+- A `virtual:` module in webpack reaches the resolver through `beforeResolve`, not the unplugin `resolve` hook. Keep the rename in `webpackOverrides`.
+- Any new shared hook that loads modules must wait for `buildStart`'s indexing promise. webpack and rspack run `make` taps in parallel, and a transform that runs early returns null and is not retried.
+- Rebuild `packages/unplugin` (`bun run build`) after changing its source. The examples use `packages/unplugin/dist`, while tests use the source.

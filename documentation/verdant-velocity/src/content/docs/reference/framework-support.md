@@ -7,13 +7,13 @@ Each row below is a real project that installs packed copies of the packages in 
 
 ## Where it runs
 
-| Requirement      | Supported                                                                                                                                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x), esbuild 0.17.0 or later through `@i18n-works/esbuild`, or Rollup 4.0.0 or later through `@i18n-works/rollup` (tested against 4.70). Webpack, Rspack and Next.js are not supported. |
-| Node.js          | 22.18 or later. CI runs the tests on 22.18, 24 and 26, and builds consumer apps on each of them.                                                                                                                            |
-| Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read.                          |
-| Platforms        | React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Vue is not supported.                                                                                        |
-| Server rendering | TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.                                                             |
+| Requirement      | Supported                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bundler          | Vite 4.4.0 or later (tested 4.4 to 8.x), esbuild 0.17.0 or later through `@i18n-works/esbuild`, Rollup 4.0.0 or later through `@i18n-works/rollup` (tested against 4.70), webpack 5.0.0 or later through `@i18n-works/webpack` (tested against 5.113), or rspack 2.0.0 or later through `@i18n-works/rspack` (tested against 2.3.7). Next.js is not supported. |
+| Node.js          | 22.18 or later. CI runs the tests on 22.18, 24 and 26, and builds consumer apps on each of them.                                                                                                                                                                                                                                                               |
+| Source files     | `.tsx`, `.jsx`, `.ts` and `.js` for every platform, plus `.svelte` and `.astro` for those frameworks. The default `include` is `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. `.vue` files are not read.                                                                                                                                                             |
+| Platforms        | React, Preact, Svelte, Solid, Astro, TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Vue is not supported.                                                                                                                                                                                                                           |
+| Server rendering | TanStack Start and React Router 7 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.                                                                                                                                                                                                |
 
 ## Tested combinations
 
@@ -42,7 +42,7 @@ For why each minimum version is the lowest that works, and which releases fail, 
 - Runtime delivery in Astro. Astro components render on the server, so runtime switching needs a client island, which has not been built.
 - Minimal versions of TanStack Start, React Router 7, Lit, Web Components and plain TypeScript. Only the latest versions in the table were tested.
 - Vue. The plugin does not read `.vue` files, so `t()` calls in Vue components are not extracted.
-- Frameworks and bundlers not listed above, such as Qwik, Next.js, Webpack and Rspack.
+- Frameworks and bundlers not listed above, such as Qwik and Next.js.
 
 ## Examples
 
