@@ -5,6 +5,8 @@ description: Run the test suite with coverage, and how the release pipeline veri
 
 ## Test coverage
 
+From the repository root, `bun run check:all` runs the full repository check, documentation build and every example build/typecheck. Use `bun run check:docs` or `bun run check:examples` for one of the aggregate targets.
+
 Run the suite with coverage. The command covers `src/**` and each package's `packages/*/src/**`, with the V8 provider:
 
 ```bash

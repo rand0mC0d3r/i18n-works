@@ -14,7 +14,7 @@
     "i18n-works": "file:../.."
   },
   "devDependencies": {
-    "typescript": "~7.0.2",
+    "typescript": "7.1.1-rc",
     "vite": "^8.4.2"
   }
 }
