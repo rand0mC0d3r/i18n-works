@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/providers",
-  "version": "0.1.48",
+  "version": "0.1.49",
   "description": "AI translation providers for i18n-works",
   "keywords": [
     "ai",
@@ -30,7 +30,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.48"
+    "@i18n-works/core": "0.1.49"
   },
   "devDependencies": {
     "tsdown": "0.23.9"
