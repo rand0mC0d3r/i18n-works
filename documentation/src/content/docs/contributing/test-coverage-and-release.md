@@ -18,7 +18,7 @@ bun run test:coverage
 [.github/workflows/compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml) runs on pull requests, on pushes to `main` and on manual runs. It is separate from the release pipeline, so it does not gate releases. It has three jobs:
 
 - **node-tests:** runs `bun run test` on Node 22.18, 24 and 26.
-- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports `dist/index.js` and `dist/runtime/index.js`, and packs five tarballs: the umbrella `i18n-works` package and the four split packages, `@i18n-works/core`, `@i18n-works/framework-svelte`, `@i18n-works/framework-vue` and `@i18n-works/framework-astro`. The build target is `node22.18` in [tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
+- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs the umbrella package plus all split packages. The build target is `node22.18` in [tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
 - **consumer:** installs the four tarballs into a new app with each row below. The split packages are pinned to each other through npm `overrides`, so the app resolves the packed copies rather than the registry. It builds the app with [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), then builds again with a seeded German catalogue and checks that the output contains the translated text.
 
 | Row                             | Node  | Vite   | Rolldown   | Svelte                | Astro                   |
@@ -31,7 +31,7 @@ bun run test:coverage
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
-To run one row locally, build and pack the eight packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root, and the `i18n-works-*.tgz` glob matches all eight tarballs:
+To run one row locally, build and pack all fifteen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
 
 ```bash
 bun run build
@@ -50,7 +50,7 @@ Every push to `main` runs [.github/workflows/release.yml](https://github.com/ran
 1. **Checks.** `typecheck`, `test` (with coverage) and `build` run in parallel with the version calculation. The release continues only when all three pass.
 2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `feat`, `fix` and `perf` each bump the patch version. A `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. The script never bumps the minor version on its own. See [Versioning and releases](../../reference/versioning/) for what this means for users.
 3. **Set the version and tag.** `set-version` writes the new version to all eight `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
-4. **Publish** the twelve packages to npm in dependency order: `@i18n-works/core`, `@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/unplugin`, `@i18n-works/bundler-vite`, `@i18n-works/bundler-esbuild`, `@i18n-works/bundler-rollup`, `@i18n-works/bundler-webpack`, `@i18n-works/bundler-rspack`, `@i18n-works/bundler-bun`, then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
+4. **Publish** all fifteen packages to npm in dependency order: core, runtime, compiler and providers; framework adapters; unplugin; bundler adapters; then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
 5. **Create a GitHub Release** whose notes list the changes since the previous tag, followed by the coverage and package sections.
 
 Pushes without a releasable commit do nothing.

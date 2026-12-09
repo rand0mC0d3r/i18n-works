@@ -1,1 +1,1 @@
-export * from "@i18n-works/core/runtime";
+export * from "@i18n-works/runtime";

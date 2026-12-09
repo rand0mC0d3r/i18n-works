@@ -30,7 +30,7 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 ### Bundlers
 
-The engine lives in `@i18n-works/core`. It is bundler-independent: each bundler has its own plugin package, and all of them share the `@i18n-works/unplugin` build logic.
+The shared engine lives in `@i18n-works/core`; source compilation, AI providers and browser runtime code are separate `@i18n-works/compiler`, `@i18n-works/providers` and `@i18n-works/runtime` packages. Each bundler has its own plugin package, and all of them share `@i18n-works/unplugin`.
 
 | Bundler | Plugin package                                                                            |
 | ------- | ----------------------------------------------------------------------------------------- |

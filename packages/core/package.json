@@ -44,14 +44,12 @@
   },
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "^3.5.23",
-    "intl-messageformat": "12.2.1",
-    "magic-string": "^1.4.5"
+    "@i18n-works/runtime": "0.1.48"
   },
   "devDependencies": {
+    "@i18n-works/compiler": "0.1.48",
+    "@i18n-works/providers": "0.1.48",
     "tsdown": "0.23.9"
-  },
-  "peerDependencies": {
-    "rolldown": ">=1.0.0-rc.4"
   },
   "engines": {
     "node": ">=22.18.0"

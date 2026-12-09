@@ -92,10 +92,13 @@
   },
   "dependencies": {
     "@i18n-works/bundler-vite": "0.1.48",
+    "@i18n-works/compiler": "0.1.48",
     "@i18n-works/core": "0.1.48",
     "@i18n-works/framework-astro": "0.1.48",
     "@i18n-works/framework-svelte": "0.1.48",
     "@i18n-works/framework-vue": "0.1.48",
+    "@i18n-works/providers": "0.1.48",
+    "@i18n-works/runtime": "0.1.48",
     "@i18n-works/unplugin": "0.1.48"
   },
   "devDependencies": {

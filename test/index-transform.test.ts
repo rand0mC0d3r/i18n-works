@@ -1,4 +1,4 @@
-import { extractMessages, transformSource } from "@i18n-works/core";
+import { extractMessages, transformSource } from "@i18n-works/compiler";
 import type { ResolvedMessage } from "@i18n-works/core";
 import { astroAdapter } from "@i18n-works/framework-astro";
 import { svelteAdapter } from "@i18n-works/framework-svelte";

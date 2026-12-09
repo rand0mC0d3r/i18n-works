@@ -21,7 +21,7 @@ async function createProject(): Promise<string> {
 function runBuild(root: string, plugin: Plugin): Promise<BuildResult> {
   return build({
     absWorkingDir: root,
-    alias: { "i18n-works/runtime": fileURLToPath(new URL("../src/runtime/index.ts", import.meta.url)) },
+    alias: { "i18n-works/runtime": fileURLToPath(new URL("../packages/runtime/src/index.ts", import.meta.url)) },
     bundle: true,
     entryPoints: [path.join(root, "app.js")],
     logLevel: "silent",

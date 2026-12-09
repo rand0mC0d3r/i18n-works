@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { SourceAdapter } from "@i18n-works/core";
-import { configFilePath, hashContent, RUNTIME_MODULE } from "@i18n-works/core";
+import { RUNTIME_MODULE } from "@i18n-works/compiler";
+import type { SourceAdapter } from "@i18n-works/compiler";
+import { configFilePath, hashContent } from "@i18n-works/core";
 import { createUnplugin } from "unplugin";
 import type { UnpluginInstance, UnpluginOptions } from "unplugin";
 

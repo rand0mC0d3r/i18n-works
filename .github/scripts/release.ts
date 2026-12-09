@@ -190,6 +190,9 @@ function nextVersionCommand(): void {
 const MANIFESTS = [
   "package.json",
   "packages/core/package.json",
+  "packages/runtime/package.json",
+  "packages/compiler/package.json",
+  "packages/providers/package.json",
   "packages/framework-svelte/package.json",
   "packages/framework-vue/package.json",
   "packages/framework-astro/package.json",

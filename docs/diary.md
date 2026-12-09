@@ -409,6 +409,12 @@ knip reports a test import of a workspace package as unlisted unless the root `p
 - esbuild loads `i18n-works.config.js` once per plugin instance, on the first `buildStart`. Watch rebuilds reuse the cached result, and esbuild has no HMR.
 - Add new workspace packages to `MANIFESTS` in [release.ts](../.github/scripts/release.ts), and to the dry-run pack and publish lists in [release.yml](../.github/workflows/release.yml).
 
+## 2026-12-09: Extracting runtime, compiler and provider packages
+
+The runtime, compiler and AI providers were moved out of `@i18n-works/core`. The runtime remains browser-oriented and must stay free of Node modules; the compiler depends on core for shared types and ICU helpers; providers depend on core schemas, types and errors.
+
+`@i18n-works/core` keeps compatibility for its existing top-level exports and `./runtime`, while framework adapters and bundler-neutral code import compiler, provider and runtime packages directly.
+
 ## 2026-12-09: Adding the Rollup plugin
 
 `@i18n-works/bundler-rollup` is another thin wrapper over `@i18n-works/unplugin`. It shares the config loader code with esbuild through `importBundledModule` in [options-file.ts](../packages/unplugin/src/options-file.ts), so the temporary-file import is written once.

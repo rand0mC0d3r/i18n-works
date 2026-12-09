@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
 import { basename, extname } from "node:path";
 
-import { loadPeer, parseScript } from "@i18n-works/core";
-import type { SourceAdapter, SourceRegion } from "@i18n-works/core";
+import { loadPeer, parseScript } from "@i18n-works/compiler";
+import type { SourceAdapter, SourceRegion } from "@i18n-works/compiler";
 import type * as VueCompiler from "vue/compiler-sfc";
 
 const requireFrom = createRequire(import.meta.url);

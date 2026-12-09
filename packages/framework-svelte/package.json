@@ -39,7 +39,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.48"
+    "@i18n-works/compiler": "0.1.48"
   },
   "devDependencies": {
     "svelte": "5.60.2",

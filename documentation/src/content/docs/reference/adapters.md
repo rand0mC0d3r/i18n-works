@@ -41,7 +41,7 @@ A source adapter parses a single-file format into the regions that hold JavaScri
 | Vue     | `.vue`     | `vue` `>=3.0.0`               | `@i18n-works/framework-vue`    | Yes                   |
 | Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Yes                   |
 
-The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/core`. See [Packages](../packages/).
+The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
 
 Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/compiler/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
 

@@ -1,7 +1,6 @@
+import { FallbackProvider, resolveProvider } from "@i18n-works/providers";
 import type { Mock } from "vitest";
 
-import { FallbackProvider } from "../src/ai/fallback.js";
-import { resolveProvider } from "../src/ai/resolve.js";
 import { PartialTranslationError } from "../src/errors.js";
 import type { Catalog, NamedProviders, TranslationProvider, TranslationRequest } from "../src/types.js";
 

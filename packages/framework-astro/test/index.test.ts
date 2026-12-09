@@ -1,4 +1,4 @@
-import { extractMessages, parseSource } from "@i18n-works/core";
+import { extractMessages, parseSource } from "@i18n-works/compiler";
 
 import { astroAdapter, parseAstro } from "../src/index.js";
 

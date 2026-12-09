@@ -6,10 +6,13 @@
       "name": "i18n-works",
       "dependencies": {
         "@i18n-works/bundler-vite": "0.1.48",
+        "@i18n-works/compiler": "0.1.48",
         "@i18n-works/core": "0.1.48",
         "@i18n-works/framework-astro": "0.1.48",
         "@i18n-works/framework-svelte": "0.1.48",
         "@i18n-works/framework-vue": "0.1.48",
+        "@i18n-works/providers": "0.1.48",
+        "@i18n-works/runtime": "0.1.48",
         "@i18n-works/unplugin": "0.1.48",
       },
       "devDependencies": {
@@ -138,12 +141,11 @@
         "webpack": ">=5.61.0",
       },
     },
-    "packages/core": {
-      "name": "@i18n-works/core",
+    "packages/compiler": {
+      "name": "@i18n-works/compiler",
       "version": "0.1.48",
       "dependencies": {
-        "@formatjs/icu-messageformat-parser": "^3.5.23",
-        "intl-messageformat": "12.2.1",
+        "@i18n-works/core": "0.1.48",
         "magic-string": "^1.4.5",
       },
       "devDependencies": {
@@ -153,11 +155,24 @@
         "rolldown": ">=1.0.0-rc.4",
       },
     },
+    "packages/core": {
+      "name": "@i18n-works/core",
+      "version": "0.1.48",
+      "dependencies": {
+        "@formatjs/icu-messageformat-parser": "^3.5.23",
+        "@i18n-works/runtime": "0.1.48",
+      },
+      "devDependencies": {
+        "@i18n-works/compiler": "0.1.48",
+        "@i18n-works/providers": "0.1.48",
+        "tsdown": "0.23.9",
+      },
+    },
     "packages/framework-astro": {
       "name": "@i18n-works/framework-astro",
       "version": "0.1.48",
       "dependencies": {
-        "@i18n-works/core": "0.1.48",
+        "@i18n-works/compiler": "0.1.48",
       },
       "devDependencies": {
         "@astrojs/compiler": "4.0.0",
@@ -174,7 +189,7 @@
       "name": "@i18n-works/framework-svelte",
       "version": "0.1.48",
       "dependencies": {
-        "@i18n-works/core": "0.1.48",
+        "@i18n-works/compiler": "0.1.48",
       },
       "devDependencies": {
         "svelte": "5.60.2",
@@ -191,7 +206,7 @@
       "name": "@i18n-works/framework-vue",
       "version": "0.1.48",
       "dependencies": {
-        "@i18n-works/core": "0.1.48",
+        "@i18n-works/compiler": "0.1.48",
       },
       "devDependencies": {
         "tsdown": "0.23.9",
@@ -204,14 +219,37 @@
         "vue",
       ],
     },
+    "packages/providers": {
+      "name": "@i18n-works/providers",
+      "version": "0.1.48",
+      "dependencies": {
+        "@i18n-works/core": "0.1.48",
+      },
+      "devDependencies": {
+        "tsdown": "0.23.9",
+      },
+    },
+    "packages/runtime": {
+      "name": "@i18n-works/runtime",
+      "version": "0.1.48",
+      "dependencies": {
+        "intl-messageformat": "12.2.1",
+      },
+      "devDependencies": {
+        "tsdown": "0.23.9",
+      },
+    },
     "packages/unplugin": {
       "name": "@i18n-works/unplugin",
       "version": "0.1.48",
       "dependencies": {
+        "@i18n-works/compiler": "0.1.48",
         "@i18n-works/core": "0.1.48",
         "@i18n-works/framework-astro": "0.1.48",
         "@i18n-works/framework-svelte": "0.1.48",
         "@i18n-works/framework-vue": "0.1.48",
+        "@i18n-works/providers": "0.1.48",
+        "@i18n-works/runtime": "0.1.48",
         "unplugin": "3.7.0",
       },
       "devDependencies": {
@@ -336,6 +374,8 @@
 
     "@i18n-works/bundler-webpack": ["@i18n-works/bundler-webpack@workspace:packages/bundler-webpack"],
 
+    "@i18n-works/compiler": ["@i18n-works/compiler@workspace:packages/compiler"],
+
     "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
 
     "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
@@ -343,6 +383,10 @@
     "@i18n-works/framework-svelte": ["@i18n-works/framework-svelte@workspace:packages/framework-svelte"],
 
     "@i18n-works/framework-vue": ["@i18n-works/framework-vue@workspace:packages/framework-vue"],
+
+    "@i18n-works/providers": ["@i18n-works/providers@workspace:packages/providers"],
+
+    "@i18n-works/runtime": ["@i18n-works/runtime@workspace:packages/runtime"],
 
     "@i18n-works/unplugin": ["@i18n-works/unplugin@workspace:packages/unplugin"],
 

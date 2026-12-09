@@ -1,17 +1,17 @@
 import { glob, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 
+import { extractMessages } from "@i18n-works/compiler";
+import type { SourceAdapter } from "@i18n-works/compiler";
 import {
   buildCatalogs,
   debugLog,
   DEFAULT_ORPHAN_RETENTION_MINUTES,
-  extractMessages,
   hashContent,
   IndexState,
   localeFilePath,
   mapWithConcurrency,
   pluginMessage,
-  resolveProvider,
   sameCatalog,
 } from "@i18n-works/core";
 import type {
@@ -21,8 +21,8 @@ import type {
   ExtractionCacheEntry,
   I18nWorksOptions,
   LocaleFile,
-  SourceAdapter,
 } from "@i18n-works/core";
+import { resolveProvider } from "@i18n-works/providers";
 
 import { reportLocales } from "./sync-report.js";
 import type { BuildResult, Reporter } from "./sync-report.js";

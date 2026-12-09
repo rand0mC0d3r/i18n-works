@@ -9,7 +9,7 @@ export default defineConfig({
     alias: [
       {
         find: /^i18n-works\/runtime$/u,
-        replacement: fileURLToPath(new URL("./src/runtime/index.ts", import.meta.url)),
+        replacement: fileURLToPath(new URL("./packages/runtime/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/core$/u,
@@ -18,6 +18,18 @@ export default defineConfig({
       {
         find: /^@i18n-works\/core\/runtime$/u,
         replacement: fileURLToPath(new URL("./packages/core/src/runtime/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/runtime$/u,
+        replacement: fileURLToPath(new URL("./packages/runtime/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/compiler$/u,
+        replacement: fileURLToPath(new URL("./packages/compiler/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/providers$/u,
+        replacement: fileURLToPath(new URL("./packages/providers/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/framework-svelte$/u,

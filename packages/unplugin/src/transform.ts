@@ -1,4 +1,5 @@
-import { hashContent, pluginMessage, transformSource } from "@i18n-works/core";
+import { transformSource } from "@i18n-works/compiler";
+import { hashContent, pluginMessage } from "@i18n-works/core";
 
 import type { PluginSession } from "./session.js";
 

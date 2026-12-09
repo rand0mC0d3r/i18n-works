@@ -3,8 +3,8 @@ import { basename, extname } from "node:path";
 
 import type * as AstroCompiler from "@astrojs/compiler/sync";
 import type { DiagnosticSeverity } from "@astrojs/compiler/types";
-import { loadPeer, parseScript } from "@i18n-works/core";
-import type { SourceAdapter, SourceRegion } from "@i18n-works/core";
+import { loadPeer, parseScript } from "@i18n-works/compiler";
+import type { SourceAdapter, SourceRegion } from "@i18n-works/compiler";
 
 const requireFrom = createRequire(import.meta.url);
 

@@ -53,7 +53,7 @@ jobs:
 
       - name: Dry-run pack each split package
         run: |
-          for dir in packages/core packages/framework-svelte packages/framework-vue packages/framework-astro packages/unplugin packages/bundler-vite packages/bundler-bun packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack; do
+          for dir in packages/core packages/runtime packages/compiler packages/providers packages/framework-svelte packages/framework-vue packages/framework-astro packages/unplugin packages/bundler-vite packages/bundler-bun packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack; do
             (cd "$dir" && npm pack --dry-run)
           done
 
@@ -141,7 +141,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          for dir in packages/core packages/framework-svelte packages/framework-vue packages/framework-astro packages/unplugin packages/bundler-vite packages/bundler-bun packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack .; do
+          for dir in packages/core packages/runtime packages/compiler packages/providers packages/framework-svelte packages/framework-vue packages/framework-astro packages/unplugin packages/bundler-vite packages/bundler-bun packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack .; do
             name=$(node -p "require('./$dir/package.json').name")
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then
               echo "$name@$VERSION is already published, skipping"

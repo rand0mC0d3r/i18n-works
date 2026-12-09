@@ -1,4 +1,5 @@
-import { extractMessages } from "../src/compiler/extract.js";
+import { extractMessages } from "@i18n-works/compiler";
+
 import { pruneOrphans, reconcile } from "../src/identity/registry.js";
 import type { ExtractedMessage, Registry, RegistryEntry } from "../src/types.js";
 

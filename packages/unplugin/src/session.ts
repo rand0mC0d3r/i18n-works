@@ -1,14 +1,8 @@
 import { readFile } from "node:fs/promises";
 
-import {
-  CONFIG_FILE_NAME,
-  configFilePath,
-  MODULE_SCOPE,
-  pluginError,
-  RUNTIME_MODULE,
-  validateOptions,
-} from "@i18n-works/core";
-import type { SourceAdapter } from "@i18n-works/core";
+import { MODULE_SCOPE, RUNTIME_MODULE } from "@i18n-works/compiler";
+import type { SourceAdapter } from "@i18n-works/compiler";
+import { CONFIG_FILE_NAME, configFilePath, pluginError, validateOptions } from "@i18n-works/core";
 
 import type { LoadEnv, OptionsLoader } from "./options-file.js";
 import type { Reporter } from "./sync-report.js";

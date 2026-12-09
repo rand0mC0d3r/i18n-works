@@ -3,35 +3,41 @@ title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
-i18n-works is published as eight npm packages. Most projects install only the first one.
+i18n-works is published as fifteen npm packages. Most projects install only the umbrella package.
 
 ## The packages
 
-| Package                        | Install it when                                                  | What it holds                                                                                                             |
-| ------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `i18n-works`                   | Your project uses Vite. This is the plugin and the CLI.          | The `i18nWorks()` plugin (re-exported from `@i18n-works/bundler-vite`), the `vite-i18n` CLI and the runtime entry points. |
-| `@i18n-works/bundler-vite`     | You want the Vite plugin without the CLI.                        | The `i18nWorks()` Vite plugin.                                                                                            |
-| `@i18n-works/bundler-esbuild`  | Your project builds with esbuild.                                | The `i18nWorks()` esbuild plugin.                                                                                         |
-| `@i18n-works/bundler-rollup`   | Your project builds with Rollup.                                 | The `i18nWorks()` Rollup plugin.                                                                                          |
-| `@i18n-works/bundler-webpack`  | Your project builds with webpack.                                | The `i18nWorks()` webpack plugin.                                                                                         |
-| `@i18n-works/bundler-rspack`   | Your project builds with rspack.                                 | The `i18nWorks()` rspack plugin.                                                                                          |
-| `@i18n-works/bundler-bun`      | Your project builds with `Bun.build`.                            | The `i18nWorks()` Bun plugin.                                                                                             |
-| `@i18n-works/unplugin`         | You write an integration for another bundler.                    | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                        |
-| `@i18n-works/core`             | You write your own tool on the engine, without a bundler plugin. | The framework-neutral engine: extraction, transforms, catalogues, providers and the runtime.                              |
-| `@i18n-works/framework-svelte` | Your own tool must extract `t()` calls from `.svelte` files.     | The Svelte source adapter.                                                                                                |
-| `@i18n-works/framework-vue`    | Your own tool must extract `t()` calls from `.vue` files.        | The Vue source adapter.                                                                                                   |
-| `@i18n-works/framework-astro`  | Your own tool must extract `t()` calls from `.astro` files.      | The Astro source adapter.                                                                                                 |
+| Package                        | Install it when                                                         | What it holds                                                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `i18n-works`                   | Your project uses Vite. This is the plugin and the CLI.                 | The `i18nWorks()` plugin (re-exported from `@i18n-works/bundler-vite`), the `vite-i18n` CLI and the runtime entry points. |
+| `@i18n-works/bundler-vite`     | You want the Vite plugin without the CLI.                               | The `i18nWorks()` Vite plugin.                                                                                            |
+| `@i18n-works/bundler-esbuild`  | Your project builds with esbuild.                                       | The `i18nWorks()` esbuild plugin.                                                                                         |
+| `@i18n-works/bundler-rollup`   | Your project builds with Rollup.                                        | The `i18nWorks()` Rollup plugin.                                                                                          |
+| `@i18n-works/bundler-webpack`  | Your project builds with webpack.                                       | The `i18nWorks()` webpack plugin.                                                                                         |
+| `@i18n-works/bundler-rspack`   | Your project builds with rspack.                                        | The `i18nWorks()` rspack plugin.                                                                                          |
+| `@i18n-works/bundler-bun`      | Your project builds with `Bun.build`.                                   | The `i18nWorks()` Bun plugin.                                                                                             |
+| `@i18n-works/unplugin`         | You write an integration for another bundler.                           | The bundler-neutral plugin, built on [unplugin](https://github.com/unjs/unplugin).                                        |
+| `@i18n-works/core`             | You write a tool on the shared catalogue engine.                        | The framework-neutral engine: catalogues, registries, locale files, options and shared types.                             |
+| `@i18n-works/runtime`          | You need browser locale loading or formatting without the build engine. | The browser runtime: locale loaders, ICU formatting and message lookup.                                                   |
+| `@i18n-works/compiler`         | You build a source extractor or transform.                              | Source parsing, extraction, source adapters and source rewrites.                                                          |
+| `@i18n-works/providers`        | You configure or implement AI translation providers.                    | Anthropic, Gemini, OpenAI-compatible and fallback provider implementations.                                               |
+| `@i18n-works/framework-svelte` | Your own tool must extract `t()` calls from `.svelte` files.            | The Svelte source adapter.                                                                                                |
+| `@i18n-works/framework-vue`    | Your own tool must extract `t()` calls from `.vue` files.               | The Vue source adapter.                                                                                                   |
+| `@i18n-works/framework-astro`  | Your own tool must extract `t()` calls from `.astro` files.             | The Astro source adapter.                                                                                                 |
 
 ## How they depend on each other
 
 ```text
 i18n-works
 ├── @i18n-works/bundler-vite ──> @i18n-works/core, @i18n-works/unplugin
-├── @i18n-works/unplugin ──> @i18n-works/core, @i18n-works/framework-svelte, @i18n-works/framework-vue, @i18n-works/framework-astro
+├── @i18n-works/unplugin ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/providers, @i18n-works/runtime, @i18n-works/framework-svelte, @i18n-works/framework-vue, @i18n-works/framework-astro
 ├── @i18n-works/core
-├── @i18n-works/framework-svelte ──> @i18n-works/core
-├── @i18n-works/framework-vue    ──> @i18n-works/core
-└── @i18n-works/framework-astro  ──> @i18n-works/core
+├── @i18n-works/runtime
+├── @i18n-works/compiler ──> @i18n-works/core
+├── @i18n-works/providers ──> @i18n-works/core
+├── @i18n-works/framework-svelte ──> @i18n-works/compiler
+├── @i18n-works/framework-vue    ──> @i18n-works/compiler
+└── @i18n-works/framework-astro  ──> @i18n-works/compiler
 
 @i18n-works/bundler-esbuild ──> @i18n-works/core, @i18n-works/unplugin
 @i18n-works/bundler-rollup  ──> @i18n-works/core, @i18n-works/unplugin
@@ -40,7 +46,7 @@ i18n-works
 
 `i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte, Vue and Astro adapters itself. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
 
-All eight packages share one version number, and each one pins the others to that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All fifteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
@@ -58,7 +64,7 @@ Peer dependencies are not installed as part of i18n-works. Your package manager 
 | `@i18n-works/bundler-webpack`  | `webpack` `>=5.61.0`          | Yes      | Running the build.                            |
 | `@i18n-works/bundler-rspack`   | `@rspack/core` `>=2.0.0`      | Yes      | Running the build.                            |
 | `@i18n-works/bundler-bun`      | `bun` `>=1.2.22`              | Yes      | Running the build.                            |
-| `@i18n-works/core`             | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
+| `@i18n-works/compiler`         | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
 | `@i18n-works/framework-svelte` | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
 | `@i18n-works/framework-vue`    | `vue` `>=3.0.0`               | No       | `.vue` files that import `t()`.               |
 | `@i18n-works/framework-astro`  | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
@@ -129,10 +135,10 @@ Add the plugin to your `Bun.build` call. The [Bun guide](../../getting-started/i
 
 ### Your own tool on the engine
 
-Install `@i18n-works/core`. Add `rolldown` if your package manager does not install peer dependencies automatically:
+Install `@i18n-works/core` for catalogues and shared types. Add `@i18n-works/compiler` and `rolldown` for source extraction:
 
 ```sh
-npm install @i18n-works/core rolldown
+npm install @i18n-works/core @i18n-works/compiler rolldown
 ```
 
 The engine exports the functions the plugin uses, such as `extractMessages`, `transformSource` and `buildCatalogs`. To extract from `.svelte` files, add the adapter and pass it to `extractMessages` as the fourth argument:
@@ -142,7 +148,7 @@ npm install @i18n-works/framework-svelte svelte
 ```
 
 ```js
-import { extractMessages } from "@i18n-works/core";
+import { extractMessages } from "@i18n-works/compiler";
 import { svelteAdapter } from "@i18n-works/framework-svelte";
 
 const messages = extractMessages(source, "Button.svelte", undefined, [svelteAdapter]);

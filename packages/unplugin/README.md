@@ -40,4 +40,4 @@ Vite-only behaviour, such as the dev server and HMR, is added on top of the shar
 
 ## Dependencies
 
-It depends on `@i18n-works/core`, the Svelte, Vue and Astro adapters, and `unplugin`. It has no peer dependencies of its own. Install the bundler you use alongside it.
+It depends on `@i18n-works/core`, `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, the Svelte, Vue and Astro adapters, and `unplugin`. It has no peer dependencies of its own. Install the bundler you use alongside it.

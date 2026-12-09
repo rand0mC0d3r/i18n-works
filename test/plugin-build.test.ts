@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { RUNTIME_MODULE } from "@i18n-works/core";
+import { RUNTIME_MODULE } from "@i18n-works/compiler";
 
 import { context, fakeProvider, IMPORT, SOURCE, usePluginFixture } from "./plugin.helpers.js";
 

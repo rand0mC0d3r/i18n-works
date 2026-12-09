@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
 import { basename, extname } from "node:path";
 
-import { loadPeer } from "@i18n-works/core";
-import type { Node, SourceAdapter, SourceRegion } from "@i18n-works/core";
+import { loadPeer } from "@i18n-works/compiler";
+import type { Node, SourceAdapter, SourceRegion } from "@i18n-works/compiler";
 import type * as SvelteCompiler from "svelte/compiler";
 
 const requireFrom = createRequire(import.meta.url);

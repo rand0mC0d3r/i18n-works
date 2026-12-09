@@ -1,0 +1,41 @@
+{
+  "name": "@i18n-works/providers",
+  "version": "0.1.48",
+  "description": "AI translation providers for i18n-works",
+  "keywords": [
+    "ai",
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/core": "0.1.48"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.9"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
