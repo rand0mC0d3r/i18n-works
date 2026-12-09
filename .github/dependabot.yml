@@ -5,12 +5,41 @@
 
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: "bun"
     directories:
       - "/"
+      - "/examples/bundler-bun"
+      - "/examples/framework-react"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 2
+    allow:
+      - dependency-type: "all"
+    groups:
+      dependencies:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 100
+
+  - package-ecosystem: "npm"
+    directories:
       - "/documentation"
-      - "/packages/*"
-      - "/examples/*"
+      - "/examples/bundler-esbuild"
+      - "/examples/bundler-rollup"
+      - "/examples/bundler-rspack"
+      - "/examples/bundler-vite"
+      - "/examples/bundler-webpack"
+      - "/examples/framework-astro"
+      - "/examples/framework-lit"
+      - "/examples/framework-preact"
+      - "/examples/framework-react-router"
+      - "/examples/framework-solid"
+      - "/examples/framework-svelte"
+      - "/examples/framework-tanstack-start"
+      - "/examples/framework-typescript"
+      - "/examples/framework-vue"
+      - "/examples/framework-web-components"
     schedule:
       interval: "daily"
     cooldown:
