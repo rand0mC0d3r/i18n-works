@@ -1,5 +1,10 @@
 # Development diary
 
+## 2026-12-09: Native config reload and workspace versions
+
+- Native config reload cannot rely on a dynamic import URL alone to bypass Bun's module cache. Copy the config contents beside the original file under a random `.mjs` filename and import that URL; relative sibling imports keep resolving beside the config, and the temporary file is removed afterward.
+- Workspace package versions must stay aligned when publishing. The root and every `@i18n-works/*` package should use the same release version and internal dependency pins.
+
 Lessons from feature work on the plugin: what to remember, which checks caught real problems, and what still needs attention. For performance work, see [performance-diary.md](../docs/performance-diary.md).
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { rm, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 import { CONFIG_FILE_NAME, configFilePath, pluginError } from "@i18n-works/core";
@@ -63,7 +63,6 @@ export async function loadOptionsFile(root: string, importFile: (file: string) =
  */
 export const loadNativeConfig: OptionsLoader = (root) =>
   loadOptionsFile(root, async (file) => {
-    const url = `${pathToFileURL(file).href}?reload=${randomUUID()}`;
-    const mod = (await import(url)) as { default?: unknown };
-    return mod.default;
+    const code = await readFile(file, "utf8");
+    return importBundledModule(file, code);
   });

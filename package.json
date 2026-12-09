@@ -1,6 +1,6 @@
 {
   "name": "i18n-works",
-  "version": "0.1.45",
+  "version": "0.1.47",
   "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Rollup, webpack and rspack, with adapters for Svelte, Vue and Astro sources",
   "keywords": [
     "ai",
@@ -86,12 +86,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.46",
-    "@i18n-works/core": "0.1.46",
-    "@i18n-works/framework-astro": "0.1.46",
-    "@i18n-works/framework-svelte": "0.1.46",
-    "@i18n-works/framework-vue": "0.1.46",
-    "@i18n-works/unplugin": "0.1.46"
+    "@i18n-works/bundler-vite": "0.1.47",
+    "@i18n-works/core": "0.1.47",
+    "@i18n-works/framework-astro": "0.1.47",
+    "@i18n-works/framework-svelte": "0.1.47",
+    "@i18n-works/framework-vue": "0.1.47",
+    "@i18n-works/unplugin": "0.1.47"
   },
   "devDependencies": {
     "@i18n-works/bundler-bun": "0.1.47",
@@ -109,7 +109,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.54.0",
     "rolldown": "1.4.0",
-    "rollup": "4.70.1",
+    "rollup": "4.70.2",
     "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.60.2",
     "tsdown": "0.23.9",

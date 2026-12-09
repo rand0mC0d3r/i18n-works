@@ -3,7 +3,7 @@ printWidth = 120
 tabWidth = 2
 useTabs = false
 semi = true
-ignorePatterns = ["documentation/dist/**"]
+ignorePatterns = ["documentation/dist/**", ".agents/**"]
 singleQuote = false
 trailingComma = "all"
 
@@ -88,6 +88,17 @@ restriction = "error"
 "import/no-relative-parent-imports" = "off"
 "import/no-unresolved" = "error"
 "import/prefer-default-export" = "off"
+"import/no-restricted-paths" = [
+  "error",
+  { zones = [
+    { target = "./packages/bundler-bun", from = ["./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-esbuild", from = ["./packages/bundler-bun", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-rollup", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-rspack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-vite", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-webpack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite"], message = "Bundler packages must not import other bundler packages." },
+  ] },
+]
 
 "no-await-in-loop" = "off"
 "no-console" = "off"
