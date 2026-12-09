@@ -1,0 +1,14 @@
+{
+  "messages": {
+    "msg_6c9dbb3bf0da48b0": "DE <Language>",
+    "msg_bff41014cbd74f6c": "DE <Save>",
+    "msg_7f8d42ef77214aa6": "DE <Save the current document>",
+    "msg_2a567d35eebb403f": "DE <Hello {name}>"
+  },
+  "sources": {
+    "msg_6c9dbb3bf0da48b0": "Language",
+    "msg_bff41014cbd74f6c": "Save",
+    "msg_7f8d42ef77214aa6": "Save the current document",
+    "msg_2a567d35eebb403f": "Hello {name}"
+  }
+}

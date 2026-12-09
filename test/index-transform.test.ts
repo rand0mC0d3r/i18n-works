@@ -2,10 +2,12 @@ import { extractMessages, transformSource } from "@i18n-works/core";
 import type { ResolvedMessage } from "@i18n-works/core";
 import { astroAdapter } from "@i18n-works/framework-astro";
 import { svelteAdapter } from "@i18n-works/framework-svelte";
+import { vueAdapter } from "@i18n-works/framework-vue";
+import { parse } from "vue/compiler-sfc";
 
 import { SOURCE } from "./index.helpers.js";
 
-const ADAPTERS = [svelteAdapter, astroAdapter];
+const ADAPTERS = [svelteAdapter, vueAdapter, astroAdapter];
 
 function withIds(messages: ReturnType<typeof extractMessages>): ResolvedMessage[] {
   return messages.map((m, i) => ({ ...m, id: `msg_${i}` }));
@@ -78,12 +80,25 @@ describe("transformSource in runtime mode", () => {
   });
 });
 
+interface AstProp {
+  arg?: { content: string };
+  children?: AstProp[];
+  exp?: { content: string };
+  name?: string;
+  props?: AstProp[];
+}
+
+const boundExpressions = (node: AstProp | undefined, arg: string): string[] => {
+  const own = (node?.props ?? []).filter((prop) => prop.arg?.content === arg).map((prop) => prop.exp?.content ?? "");
+  return [...own, ...(node?.children ?? []).flatMap((child) => boundExpressions(child, arg))];
+};
+
 const values = (code: string, filename: string): string => {
   const found = withIds(extractMessages(code, filename, undefined, ADAPTERS));
   return transformSource(code, filename, found, "de", { msg_0: "{count} Dateien" }, false, "en", true, ADAPTERS).code;
 };
 
-describe("transformSource in Svelte and Astro files", () => {
+describe("transformSource in Svelte files", () => {
   it("injects the format import inside the Svelte instance script", () => {
     const code = `<script lang="ts">\n  import { t } from "virtual:i18n-works";\n</script>\n<p>{t("{count} files", { count: 2 })}</p>\n`;
     const out = values(code, "Files.svelte");
@@ -92,7 +107,41 @@ describe("transformSource in Svelte and Astro files", () => {
     expect(injected).toBeLessThan(out.indexOf("</script>"));
     expect(out).toContain('"{count} Dateien"');
   });
+});
 
+describe("transformSource in Vue files", () => {
+  it("injects the format import inside the Vue setup script", () => {
+    const code = `<script setup lang="ts">\n  import { t } from "virtual:i18n-works";\n</script>\n<template><p>{{ t("{count} files", { count: 2 }) }}</p></template>\n`;
+    const out = values(code, "Files.vue");
+    const injected = out.indexOf("import { formatMessage");
+    expect(injected).toBeGreaterThan(out.indexOf("<script"));
+    expect(injected).toBeLessThan(out.indexOf("</script>"));
+    expect(out).toContain('"{count} Dateien"');
+  });
+
+  it("keeps a translation with quotes intact inside a quoted Vue attribute", () => {
+    const code = `<script setup>\n  import { t } from "virtual:i18n-works";\n</script>\n<template><p :title="t('Save')">x</p></template>\n`;
+    const found = withIds(extractMessages(code, "Save.vue", undefined, ADAPTERS));
+    const { code: out } = transformSource(
+      code,
+      "Save.vue",
+      found,
+      "de",
+      { msg_0: 'Sichern "jetzt"' },
+      false,
+      "en",
+      true,
+      ADAPTERS,
+    );
+    const { descriptor, errors } = parse(out, { filename: "Save.vue" });
+    expect(errors).toStrictEqual([]);
+    expect(boundExpressions(descriptor.template?.ast as unknown as AstProp, "title")).toStrictEqual([
+      '"Sichern \\"jetzt\\""',
+    ]);
+  });
+});
+
+describe("transformSource in Astro and Svelte files", () => {
   it("injects the format import inside the Astro frontmatter", () => {
     const code = `---\nimport { t } from "virtual:i18n-works";\n---\n<p>{t("{count} files", { count: 2 })}</p>\n`;
     const out = values(code, "Files.astro");

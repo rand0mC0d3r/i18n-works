@@ -191,6 +191,7 @@ const MANIFESTS = [
   "package.json",
   "packages/core/package.json",
   "packages/framework-svelte/package.json",
+  "packages/framework-vue/package.json",
   "packages/framework-astro/package.json",
   "packages/unplugin/package.json",
   "packages/bundler-vite/package.json",

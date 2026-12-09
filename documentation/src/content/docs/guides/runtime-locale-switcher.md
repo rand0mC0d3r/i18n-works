@@ -42,7 +42,7 @@ export function LocaleSwitcher() {
 }
 ```
 
-Solid, Svelte and Preact use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
+Solid, Svelte, Vue and Preact use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
 
 ```tsx
 // Solid: src/LocaleSwitcher.tsx
@@ -121,6 +121,29 @@ export function Switcher() {
     </select>
   );
 }
+```
+
+Vue uses the same pattern in `<script setup>`. The ref it updates is read in the template, so the component re-renders when the catalogue changes:
+
+```vue
+<!-- src/LocaleSwitcher.vue -->
+<script setup lang="ts">
+import { ref, onUnmounted } from "vue";
+import { getLocale, getVersion, locales, setLocale, subscribe } from "virtual:i18n-works";
+
+// Updates on any locale or catalogue change
+const version = ref(getVersion());
+const unsubscribe = subscribe(() => {
+  version.value = getVersion();
+});
+onUnmounted(unsubscribe);
+</script>
+
+<template>
+  <select :value="getLocale()" @change="setLocale(($event.target as HTMLSelectElement).value)">
+    <option v-for="code in locales" :key="code" :value="code" translate="no">{{ code }}</option>
+  </select>
+</template>
 ```
 
 Astro components run on the server, so a switcher only works as a client-side island. Use build delivery for Astro until runtime delivery is verified there.

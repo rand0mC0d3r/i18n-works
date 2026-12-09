@@ -28,7 +28,7 @@ import { reportLocales } from "./sync-report.js";
 import type { BuildResult, Reporter } from "./sync-report.js";
 
 /** Default source globs scanned for translatable text. */
-const DEFAULT_INCLUDE = ["src/**/*.{tsx,jsx,ts,js,svelte,astro}"];
+const DEFAULT_INCLUDE = ["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"];
 /** Default globs skipped during scanning: tests and dependencies. */
 const DEFAULT_EXCLUDE = ["**/*.test.*", "**/node_modules/**"];
 /** Source files read at once while indexing, so large projects do not open every file together. */
@@ -103,7 +103,7 @@ export class Syncer {
 
   /** Whether a newly created file matches the configured `include` and `exclude` globs, relative to the Vite root. */
   public isSourceCandidate(file: string): boolean {
-    if (!/\.(?:[jt]sx?|svelte|astro)$/u.test(file)) return false;
+    if (!/\.(?:[jt]sx?|svelte|vue|astro)$/u.test(file)) return false;
     const relative = path.relative(this.config.root, file).split(path.sep).join("/");
     return (
       this.include.some((p) => path.matchesGlob(relative, p)) &&

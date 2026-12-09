@@ -17,6 +17,11 @@ export interface ImportSlot {
 export interface SourceAdapter {
   /** File extensions this adapter handles, with the leading dot, such as `.svelte`. */
   readonly extensions: readonly string[];
+  /**
+   * Rewrites a JavaScript expression that replaces the source at `offset`, so it stays valid where it lands. Omit it
+   * when the syntax around a call accepts JavaScript as written, as in `{t("Save")}`.
+   */
+  fitExpression?(code: string, filename: string, offset: number, expression: string): string;
   /** Returns where injected imports go in the file. */
   importSlot(code: string, filename: string): ImportSlot;
   /**

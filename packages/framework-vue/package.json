@@ -1,0 +1,59 @@
+{
+  "name": "@i18n-works/framework-vue",
+  "version": "0.1.46",
+  "description": "Vue 3 source adapter for i18n-works: extracts t() calls from .vue single-file components",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation",
+    "vue"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/framework-vue#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/framework-vue"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/core": "0.1.46"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.9",
+    "vue": "3.5.47"
+  },
+  "peerDependencies": {
+    "vue": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

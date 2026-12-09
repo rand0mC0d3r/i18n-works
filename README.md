@@ -17,7 +17,7 @@
 A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
 
 - Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack and Bun.
-- Works with React, Preact, Solid, Svelte, Astro, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Vue is not supported.
+- Works with React, Preact, Solid, Svelte, Vue, Astro, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
 - Supports multiple AI providers for translation, including OpenAI and others.
 - Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.
 - Offers a CLI tool for managing translations, generating translation files, and integrating with your build process.
@@ -32,14 +32,14 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 The engine lives in `@i18n-works/core`. It is bundler-independent: each bundler has its own plugin package, and all of them share the `@i18n-works/unplugin` build logic.
 
-| Bundler | Plugin package                                                                       |
-| ------- | ------------------------------------------------------------------------------------ |
-| Vite    | `i18n-works` (includes the Svelte and Astro adapters), or `@i18n-works/bundler-vite` |
-| esbuild | `@i18n-works/bundler-esbuild`                                                        |
-| Rollup  | `@i18n-works/bundler-rollup`                                                         |
-| webpack | `@i18n-works/bundler-webpack`                                                        |
-| rspack  | `@i18n-works/bundler-rspack`                                                         |
-| Bun     | `@i18n-works/bundler-bun`                                                            |
+| Bundler | Plugin package                                                                            |
+| ------- | ----------------------------------------------------------------------------------------- |
+| Vite    | `i18n-works` (includes the Svelte, Vue and Astro adapters), or `@i18n-works/bundler-vite` |
+| esbuild | `@i18n-works/bundler-esbuild`                                                             |
+| Rollup  | `@i18n-works/bundler-rollup`                                                              |
+| webpack | `@i18n-works/bundler-webpack`                                                             |
+| rspack  | `@i18n-works/bundler-rspack`                                                              |
+| Bun     | `@i18n-works/bundler-bun`                                                                 |
 
 Next.js is not supported.
 
@@ -47,7 +47,7 @@ Next.js is not supported.
 
 ![i18n-works](images/frameworks.png)
 
-The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate packages: `@i18n-works/framework-svelte` reads `.svelte` files and `@i18n-works/framework-astro` reads `.astro` files. Vue (`.vue` files) is not supported.
+The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate packages: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files and `@i18n-works/framework-astro` reads `.astro` files.
 
 ---
 
@@ -105,7 +105,7 @@ tpick(
 
 - The project is currently in beta, so some configuration options and file formats may change.
 - Bundlers: only Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js is not.
-- Frameworks: Vue (`.vue` files) is not supported. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the frameworks that were tested.
+- Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
 - Review the [documentation](https://rand0mc0d3r.github.io/i18n-works/) for the latest updates and limitations.

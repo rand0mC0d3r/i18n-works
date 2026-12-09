@@ -33,11 +33,11 @@ Vite-only behaviour, such as the dev server and HMR, is added on top of the shar
 | Export                         | What it does                                                                      |
 | ------------------------------ | --------------------------------------------------------------------------------- |
 | `createI18nWorksUnplugin`      | Builds the unplugin instance from a loader and a list of source adapters.         |
-| `DEFAULT_ADAPTERS`             | The Svelte and Astro source adapters, registered by default.                      |
+| `DEFAULT_ADAPTERS`             | The Svelte, Vue and Astro source adapters, registered by default.                 |
 | `loadOptionsFile`              | Reads `i18n-works.config.js` through a bundler-specific import function.          |
 | `createRuntimeModule`          | Returns the code of the `virtual:i18n-works` module.                              |
 | `reporterFor`, `reportLocales` | Prints sync results through a `Reporter` with `error`, `info` and `warn` methods. |
 
 ## Dependencies
 
-It depends on `@i18n-works/core`, the Svelte and Astro adapters, and `unplugin`. It has no peer dependencies of its own. Install the bundler you use alongside it.
+It depends on `@i18n-works/core`, the Svelte, Vue and Astro adapters, and `unplugin`. It has no peer dependencies of its own. Install the bundler you use alongside it.

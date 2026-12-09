@@ -38,6 +38,7 @@ A source adapter parses a single-file format into the regions that hold JavaScri
 | Adapter | Extensions | Optional peer dependency      | Package                        | Registered by default |
 | ------- | ---------- | ----------------------------- | ------------------------------ | --------------------- |
 | Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/framework-svelte` | Yes                   |
+| Vue     | `.vue`     | `vue` `>=3.0.0`               | `@i18n-works/framework-vue`    | Yes                   |
 | Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Yes                   |
 
 The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/core`. See [Packages](../packages/).
@@ -59,7 +60,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Framework platforms
 
-Only Svelte and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
+Only Svelte, Vue and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
 
 | Platform         | Source files                 | Extra adapter   | Build  | Runtime               |
 | ---------------- | ---------------------------- | --------------- | ------ | --------------------- |
@@ -67,6 +68,7 @@ Only Svelte and Astro need a source adapter. The other platforms use ordinary Ja
 | Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes | Builds                |
 | Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes | Builds                |
 | Svelte           | `.svelte` and JavaScript     | `svelteAdapter` | Passes | Builds                |
+| Vue              | `.vue` and JavaScript        | `vueAdapter`    | Passes | Builds                |
 | Astro            | `.astro`                     | `astroAdapter`  | Passes | Not verified          |
 | TanStack Start   | JavaScript and TypeScript    | None            | Passes | Builds                |
 | React Router 8   | JavaScript and TypeScript    | None            | Passes | Builds                |
@@ -91,7 +93,6 @@ Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/
 
 These are documented as unsupported or untested. The repository has no roadmap, so this list reflects only what the docs state. See [Known limitations](../known-limitations/).
 
-- **Vue.** `.vue` files are not read, so `t()` calls in Vue components are not extracted.
 - **Next.js.** Not supported and not tested.
 - **Qwik.** Not tested.
 - **Astro runtime delivery.** Needs a client island, which has not been built.

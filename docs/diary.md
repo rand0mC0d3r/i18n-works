@@ -508,3 +508,13 @@ The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n
 
 - Check a new bundler package's `.d.ts` output after the build, because a type package that only re-exports through a triple-slash reference breaks the bundled declarations.
 - An example that depends on the root through `file:../..` inherits the root devDependencies. Pin the workspace packages in `overrides`.
+
+## 2026-12-09: Vue attributes need their own quoting, so the adapter needed a hook
+
+`transformSource` replaces each `t()` call with a double-quoted JavaScript string. That is safe inside a Svelte or Astro `{...}` expression, but a Vue quoted attribute such as `:title="t('Save the current document')"` turns into `:title=""Save the current document""` and the build fails with `Attribute name cannot contain U+0022`. The fix is an optional `SourceAdapter.fitExpression` hook in [adapter.ts](../packages/core/src/compiler/adapter.ts). The Vue adapter uses it to escape `&` and the enclosing quote only when the offset is inside a quoted attribute, and adapters without the hook keep the old output.
+
+**What to remember**
+
+- The example imports `i18n-works` from the root `dist/`. After you change `packages/*/src`, run `bun run build` at the root before rebuilding an example. A stale `dist/` gives empty catalogues (`messages = {}`) with no error.
+- Vue parses the raw attribute text. An entity inside a `t()` string is kept literally (`'Tom &amp; Jerry'` becomes that message), and an entity that stands in for a quote fails with a parse error. The tests in [index.test.ts](../packages/framework-vue/test/index.test.ts) cover quoted attributes.
+- Vue component names differ from Svelte. A `<script setup>` or template call is named after the file, and a plain `<script>` next to `<script setup>` is named `<module>`.

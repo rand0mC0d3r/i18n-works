@@ -29,8 +29,8 @@ function checkIcu(source: string, filename: string): void {
 
 /**
  * Local names bound to `t` by imports from the runtime module. Only calls through these bindings are extracted, so an
- * unrelated `t()` from another library is left alone. Svelte and Astro files import in their script and call in their
- * markup, so the bindings of every region are merged.
+ * unrelated `t()` from another library is left alone. Svelte, Vue and Astro files import in their script and call in
+ * their markup, so the bindings of every region are merged.
  */
 function translateBindings(regions: SourceRegion[]): TranslateNames {
   const names = { t: new Set<string>(), tauto: new Set<string>(), tt: new Set<string>() };

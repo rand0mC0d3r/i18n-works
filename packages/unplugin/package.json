@@ -45,9 +45,10 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.47",
-    "@i18n-works/framework-astro": "0.1.47",
-    "@i18n-works/framework-svelte": "0.1.47",
+    "@i18n-works/core": "0.1.46",
+    "@i18n-works/framework-astro": "0.1.46",
+    "@i18n-works/framework-svelte": "0.1.46",
+    "@i18n-works/framework-vue": "0.1.46",
     "unplugin": "3.7.0"
   },
   "devDependencies": {

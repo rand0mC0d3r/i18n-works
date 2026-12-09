@@ -25,6 +25,7 @@ export default defineConfig({
               items: [
                 { label: "React", slug: "getting-started/installation/react" },
                 { label: "Svelte", slug: "getting-started/installation/svelte" },
+                { label: "Vue", slug: "getting-started/installation/vue" },
                 { label: "Solid", slug: "getting-started/installation/solid" },
                 { label: "Preact", slug: "getting-started/installation/preact" },
                 { label: "TanStack Start", slug: "getting-started/installation/tanstack-start" },

@@ -22,6 +22,7 @@
       "@i18n-works/core": ["./packages/core/src/index.ts"],
       "@i18n-works/core/runtime": ["./packages/core/src/runtime/index.ts"],
       "@i18n-works/framework-svelte": ["./packages/framework-svelte/src/index.ts"],
+      "@i18n-works/framework-vue": ["./packages/framework-vue/src/index.ts"],
       "@i18n-works/framework-astro": ["./packages/framework-astro/src/index.ts"],
       "@i18n-works/unplugin": ["./packages/unplugin/src/index.ts"],
       "@i18n-works/bundler-vite": ["./packages/bundler-vite/src/index.ts"],

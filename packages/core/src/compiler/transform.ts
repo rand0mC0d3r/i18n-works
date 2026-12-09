@@ -80,8 +80,8 @@ function valuesCallHead(
  * translation with FORMAT_MODULE; runtime mode passes the values to `lookup`, which formats them.
  *
  * Each `t("...")` call is replaced in place with MagicString, so the returned source map points back to the original
- * file. The matching imports are inserted after any hashbang and directive prologue, such as `"use client"`. In Svelte
- * and Astro files they go inside the script or frontmatter instead.
+ * file. The matching imports are inserted after any hashbang and directive prologue, such as `"use client"`. In Svelte,
+ * Vue and Astro files they go inside the script or frontmatter instead.
  *
  * @param code Source text of the module to transform.
  * @param filename Used as the source name in the source map.
@@ -109,16 +109,23 @@ export function transformSource(
 
   const textFor = (message: ResolvedMessage): string =>
     locale === sourceLocale && message.hint === undefined ? message.source : (catalog[message.id] ?? message.source);
+  const adapter = findAdapter(adapters, filename);
+  const fit = (offset: number, expression: string): string =>
+    adapter?.fitExpression?.(code, filename, offset, expression) ?? expression;
 
   for (const message of messages) {
     if (message.valuesStart === undefined) {
       const replacement = runtime
         ? `${RUNTIME_LOOKUP}(${JSON.stringify(message.id)}, ${JSON.stringify(message.source)})`
         : JSON.stringify(textFor(message));
-      s.overwrite(message.start, message.end, replacement);
+      s.overwrite(message.start, message.end, fit(message.start, replacement));
       continue;
     }
-    s.overwrite(message.start, message.valuesStart, valuesCallHead(message, runtime, locale, textFor));
+    s.overwrite(
+      message.start,
+      message.valuesStart,
+      fit(message.start, valuesCallHead(message, runtime, locale, textFor)),
+    );
   }
 
   const imports = importLines(messages, runtime);

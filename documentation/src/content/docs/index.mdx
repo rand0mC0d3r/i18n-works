@@ -27,56 +27,60 @@ Configuration options and `.i18n-works/` file formats are meant to stay stable, 
 Each bundler has its own plugin, and all of them share the same engine. Pick the one that matches your build.
 
 <CardGrid>
-  <Card title="Vite">
-    Tested with Vite 4.4.0 to 8.4.2. Install with `bun add -D i18n-works`, which also includes the Svelte and Astro
-    adapters.
-  </Card>
+  <Card title="Bun" icon="bun">Requires Bun 1.2.22 or later, through `@i18n-works/bundler-bun`, with `Bun.build`.</Card>
   <Card title="esbuild">Requires esbuild 0.17.0 or later, through `@i18n-works/bundler-esbuild`.</Card>
-  <Card title="Rollup">Requires Rollup 4.0.0 or later, through `@i18n-works/bundler-rollup`. Tested against 4.70.</Card>
-  <Card title="webpack">
-    Requires webpack 5.61.0 or later, through `@i18n-works/bundler-webpack`. Tested against 5.113.
-  </Card>
+  <Card title="Rollup" icon="seti:rollup">Requires Rollup 4.0.0 or later, through `@i18n-works/bundler-rollup`. Tested against 4.70.</Card>
   <Card title="rspack">
     Requires rspack 2.0.0 or later, through `@i18n-works/bundler-rspack`. Tested against 2.3.7.
   </Card>
-  <Card title="Bun">Requires Bun 1.2.22 or later, through `@i18n-works/bundler-bun`, with `Bun.build`.</Card>
+  <Card title="Vite" icon="seti:vite">
+    Tested with Vite 4.4.0 to 8.4.2. Install with `bun add -D i18n-works`, which also includes the Svelte, Vue and Astro
+    adapters.
+  </Card>
+  <Card title="webpack" icon="seti:webpack">
+    Requires webpack 5.61.0 or later, through `@i18n-works/bundler-webpack`. Tested against 5.113.
+  </Card>
 </CardGrid>
 
 Next.js is not supported.
 
 ## Frameworks
 
-Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue is not supported.
+Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue is supported through the Vue adapter.
 
 <CardGrid>
-  <Card title="React" icon="seti:react">
-    Tested with React 19.0.0 to 19.3.1
-  </Card>
-  <Card title="Preact" icon="seti:react">Tested with Preact 10.5.2 to 11.3.0</Card>
-  <Card title="Svelte" icon="seti:svelte">
-    Tested with Svelte 5.0.0 to 5.60.2
-  </Card>
   <Card title="Astro" icon="astro">
     Tested with Astro 7.0.0 to 7.4.14
-  </Card>
-  <Card title="Solid" icon="solidjs">
-    Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.
-  </Card>
-
-  <Card title="TanStack Start" icon="seti:react">
-    Tested with TanStack Start 1.170.1
-  </Card>
-  <Card title="React Router 8" icon="seti:react">
-    Tested with React Router 8.5.3
-  </Card>
-  <Card title="Web Components" icon="seti:html">
-    Tested with Vite, no framework plugin needed
   </Card>
   <Card title="Lit" icon="seti:html">
     Tested with Vite, no framework plugin needed
   </Card>
   <Card title="Plain TypeScript" icon="seti:typescript">
     Tested with Vite and TypeScript 7.0.2
+  </Card>
+  <Card title="Preact" icon="seti:react">
+    Tested with Preact 10.5.2 to 11.3.0
+  </Card>
+  <Card title="React" icon="seti:react">
+    Tested with React 19.0.0 to 19.3.1
+  </Card>
+  <Card title="React Router 8" icon="seti:react">
+    Tested with React Router 8.5.3
+  </Card>
+  <Card title="Solid" icon="solidjs">
+    Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.
+  </Card>
+  <Card title="Svelte" icon="seti:svelte">
+    Tested with Svelte 5.0.0 to 5.60.2
+  </Card>
+  <Card title="TanStack Start" icon="seti:react">
+    Tested with TanStack Start 1.170.1
+  </Card>
+  <Card title="Vue" icon="seti:vue">
+    Tested with Vue 3.5.47 and @vitejs/plugin-vue 6.1.1
+  </Card>
+  <Card title="Web Components" icon="seti:html">
+    Tested with Vite, no framework plugin needed
   </Card>
 </CardGrid>
 

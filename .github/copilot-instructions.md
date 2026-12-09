@@ -9,6 +9,7 @@ Keep every entry in `dependencies` and `devDependencies` in [package.json](../pa
 - If an update needs code changes or migrations (breaking API changes, config changes, renamed exports), stop all other active tasks and focus on the update first, with priority, until it is done.
 - Do not start other work until all new packages are installed and the project runs on the latest versions. Then run `bun run check`.
 - Report which packages were updated, and their old and new versions, in your summary to the user.
+- Do not attempt to update `solid` to `solid2`. Leave that package out of every update, migration, and `outdated` follow-up.
 
 ## Checks
 
@@ -24,6 +25,7 @@ Always run `bun run check` before finishing any change, and keep it at 0 errors 
 Always keep the documentation up to date with every change, without waiting to be asked.
 
 - Update the affected pages in [documentation/src/content/docs](../documentation/src/content/docs) when behaviour, options, commands, packages, install steps or requirements change. Also update [llms.txt](../llms.txt) and the package READMEs under `packages/` when they are affected.
+- When a framework is added, removed, or its tested versions change, also update the "Frameworks" cards in [documentation/src/content/docs/index.mdx](../documentation/src/content/docs/index.mdx) so they match the tested versions in `reference/framework-support.md`.
 - Follow [documentation/AGENTS.md](../documentation/AGENTS.md) for the site: use npm there, run `npm run build`, and check internal links in the built `dist/`.
 - Report which documentation pages you changed in your summary to the user.
 

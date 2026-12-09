@@ -24,6 +24,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/framework-svelte/src/index.ts", import.meta.url)),
       },
       {
+        find: /^@i18n-works\/framework-vue$/u,
+        replacement: fileURLToPath(new URL("./packages/framework-vue/src/index.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/framework-astro$/u,
         replacement: fileURLToPath(new URL("./packages/framework-astro/src/index.ts", import.meta.url)),
       },
