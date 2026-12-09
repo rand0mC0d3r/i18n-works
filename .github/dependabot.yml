@@ -5,7 +5,32 @@
 
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/documentation"
+      - "/packages/*"
+      - "/examples/*"
     schedule:
-      interval: "weekly"
+      interval: "daily"
+    cooldown:
+      default-days: 2
+    allow:
+      - dependency-type: "all"
+    groups:
+      dependencies:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 100
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 2
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 100
