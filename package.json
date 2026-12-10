@@ -67,8 +67,8 @@
       "import": "./dist/runtime/index.js"
     },
     "./cli": {
-      "types": "./dist/cli/index.d.ts",
-      "import": "./dist/cli/index.js"
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
     }
   },
   "scripts": {
@@ -86,20 +86,21 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "bun run build",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage --coverage.include='src/**' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
+    "test:coverage": "vitest run --coverage --coverage.include='index.ts' --coverage.include='runtime.ts' --coverage.include='cli.ts' --coverage.include='cli/**/*.ts' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
     "typecheck": "tsc --noEmit",
     "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.49",
-    "@i18n-works/compiler": "0.1.49",
-    "@i18n-works/core": "0.1.49",
-    "@i18n-works/framework-astro": "0.1.49",
-    "@i18n-works/framework-svelte": "0.1.49",
-    "@i18n-works/framework-vue": "0.1.49",
-    "@i18n-works/providers": "0.1.49",
-    "@i18n-works/runtime": "0.1.49",
-    "@i18n-works/unplugin": "0.1.49"
+    "@i18n-works/bundler-vite": "0.1.48",
+    "@i18n-works/cli": "0.1.48",
+    "@i18n-works/compiler": "0.1.48",
+    "@i18n-works/core": "0.1.48",
+    "@i18n-works/framework-astro": "0.1.48",
+    "@i18n-works/framework-svelte": "0.1.48",
+    "@i18n-works/framework-vue": "0.1.48",
+    "@i18n-works/providers": "0.1.48",
+    "@i18n-works/runtime": "0.1.48",
+    "@i18n-works/unplugin": "0.1.48"
   },
   "devDependencies": {
     "@i18n-works/bundler-bun": "0.1.49",

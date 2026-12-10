@@ -1,4 +1,4 @@
-import { colorEnabled, createPaint, plainPaint } from "../../src/cli/browse-style.js";
+import { colorEnabled, createPaint, plainPaint } from "../src/browse-style.js";
 
 describe("createPaint", () => {
   it("returns the text unchanged when colour is off", () => {

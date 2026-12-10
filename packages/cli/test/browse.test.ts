@@ -5,8 +5,8 @@ import { PassThrough } from "node:stream";
 
 import type { CallCost } from "@i18n-works/core";
 
-import type { runBrowser } from "../../src/cli/browse-terminal.js";
-import { browse, listLanguages } from "../../src/cli/browse.js";
+import type { runBrowser } from "../src/browse-terminal.js";
+import { browse, listLanguages } from "../src/browse.js";
 
 type BrowserIo = Parameters<typeof runBrowser>[2];
 
@@ -15,7 +15,7 @@ const browser = vi.hoisted(() => ({
     Promise.resolve(),
   ),
 }));
-vi.mock(import("../../src/cli/browse-terminal.js"), () => ({ runBrowser: browser.run }));
+vi.mock(import("../src/browse-terminal.js"), () => ({ runBrowser: browser.run }));
 
 const OLD = "2020-01-01T00:00:00.000Z";
 

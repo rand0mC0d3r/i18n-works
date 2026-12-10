@@ -2,7 +2,7 @@ import { PassThrough } from "node:stream";
 
 import type { Mock } from "vitest";
 
-import type { Language } from "../../src/cli/browse-model.js";
+import type { Language } from "../src/browse-model.js";
 
 export const ENTER = "\u001B[?1049h\u001B[?25l";
 export const LEAVE = "\u001B[?25h\u001B[?1049l";

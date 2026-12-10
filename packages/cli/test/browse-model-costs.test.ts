@@ -1,7 +1,7 @@
-import { NO_COSTS, summarizeCosts } from "../../src/cli/browse-costs.js";
-import { NO_INSPECTOR, reduceKey, renderScreen } from "../../src/cli/browse-model.js";
-import type { BrowseState } from "../../src/cli/browse-model.js";
-import { plainPaint } from "../../src/cli/browse-style.js";
+import { NO_COSTS, summarizeCosts } from "../src/browse-costs.js";
+import { NO_INSPECTOR, reduceKey, renderScreen } from "../src/browse-model.js";
+import type { BrowseState } from "../src/browse-model.js";
+import { plainPaint } from "../src/browse-style.js";
 import { languages, list, press, stripAnsi } from "./browse-model.helpers.js";
 
 const costsState = (row = 0): BrowseState => ({ row, selected: 2, view: "costs" });

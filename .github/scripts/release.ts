@@ -137,7 +137,7 @@ function coverageCommand(file: string): void {
   const lines = [
     "## Test coverage",
     "",
-    "Measured on `src/**` (V8) for the commit in this release.",
+    "Measured on root entries and `packages/*/src/**` (V8) for the commit in this release.",
     "",
     "| Metric | Coverage | Covered / Total |",
     "|---|---|---|",
@@ -193,6 +193,7 @@ const MANIFESTS = [
   "packages/runtime/package.json",
   "packages/compiler/package.json",
   "packages/providers/package.json",
+  "packages/cli/package.json",
   "packages/framework-svelte/package.json",
   "packages/framework-vue/package.json",
   "packages/framework-astro/package.json",

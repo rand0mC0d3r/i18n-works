@@ -5,7 +5,7 @@ import path from "node:path";
 
 import type { Registry, RegistryEntry } from "@i18n-works/core";
 
-import { planPrune, prune } from "../../src/cli/prune.js";
+import { planPrune, prune } from "../src/prune.js";
 
 const OLD = "2020-01-01T00:00:00.000Z";
 const RECENT = new Date().toISOString();

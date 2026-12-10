@@ -4,10 +4,10 @@ import path from "node:path";
 
 import type { Registry, RegistryEntry } from "@i18n-works/core";
 
-import { runCli } from "../../src/cli/run.js";
+import { runCli } from "../src/run.js";
 
 const browser = vi.hoisted(() => ({ run: vi.fn<() => Promise<void>>(() => Promise.resolve()) }));
-vi.mock(import("../../src/cli/browse-terminal.js"), () => ({ runBrowser: browser.run }));
+vi.mock(import("../src/browse-terminal.js"), () => ({ runBrowser: browser.run }));
 
 const OLD = "2020-01-01T00:00:00.000Z";
 

@@ -1,5 +1,5 @@
-import { reduceKey } from "../../src/cli/browse-model.js";
-import type { BrowseState, Language } from "../../src/cli/browse-model.js";
+import { reduceKey } from "../src/browse-model.js";
+import type { BrowseState, Language } from "../src/browse-model.js";
 
 export const stripAnsi = (text: string): string =>
   text.replaceAll(new RegExp(`${String.fromCodePoint(27)}\\[[\\d;]*m`, "gu"), "");

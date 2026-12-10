@@ -4,7 +4,7 @@ import path from "node:path";
 
 import type { TranslationProvider } from "@i18n-works/core";
 
-import { PartialTranslationError } from "../src/index.js";
+import { PartialTranslationError } from "../index.js";
 import {
   context,
   fakeProvider,

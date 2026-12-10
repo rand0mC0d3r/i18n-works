@@ -29,7 +29,7 @@ The hosted services other than OpenAI, and the local runtimes, were checked agai
 - Custom providers: any object with a `translate` method. See [Custom providers](../../providers/custom-providers/).
 - Fallback: several providers combined in one named map. See [Multiple providers](../../providers/multiple-providers/).
 
-Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/ai/presets.ts) and [fallback.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/ai/fallback.ts).
+Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/presets.ts) and [fallback.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/fallback.ts).
 
 ## Source adapters
 
@@ -43,7 +43,7 @@ A source adapter parses a single-file format into the regions that hold JavaScri
 
 The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
 
-Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/core/src/compiler/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
+Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
 
 ## Bundler adapters
 
@@ -56,7 +56,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 | rspack  | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7 |
 | Bun     | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                       |
 
-`@i18n-works/unplugin` holds the bundler-neutral build logic that the five plugins share. `@i18n-works/core` is the framework-neutral engine for your own tools. See [Packages](../packages/).
+`@i18n-works/unplugin` holds the bundler-neutral build logic that the bundler plugins share. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
 
 ## Framework platforms
 
@@ -87,7 +87,7 @@ Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.
 - **Dev server.** See [Dev server](../../how-it-works/dev-server/).
 - **`vite-i18n` CLI.** The `translate`, `prune`, `stats` and `browse` commands. See [CLI](../../maintenance/cli/), [Prune command](../../maintenance/prune-cli/) and [Browse command](../../maintenance/browse-cli/).
 
-Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/src/cli) sources.
+Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cli/src) sources.
 
 ## Planned or unsupported
 

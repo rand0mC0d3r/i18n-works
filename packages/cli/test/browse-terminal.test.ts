@@ -1,7 +1,7 @@
-import { NO_COSTS } from "../../src/cli/browse-costs.js";
-import { NO_INSPECTOR } from "../../src/cli/browse-model.js";
-import { runBrowser } from "../../src/cli/browse-terminal.js";
-import type { BrowserData } from "../../src/cli/browse-terminal.js";
+import { NO_COSTS } from "../src/browse-costs.js";
+import { NO_INSPECTOR } from "../src/browse-model.js";
+import { runBrowser } from "../src/browse-terminal.js";
+import type { BrowserData } from "../src/browse-terminal.js";
 import { CLEAR, ENTER, languages, LEAVE, press, streams, tick } from "./browse-terminal.helpers.js";
 
 describe("runBrowser lifecycle", () => {

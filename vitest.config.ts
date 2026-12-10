@@ -32,6 +32,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/providers/src/index.ts", import.meta.url)),
       },
       {
+        find: /^@i18n-works\/cli$/u,
+        replacement: fileURLToPath(new URL("./packages/cli/src/index.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/framework-svelte$/u,
         replacement: fileURLToPath(new URL("./packages/framework-svelte/src/index.ts", import.meta.url)),
       },

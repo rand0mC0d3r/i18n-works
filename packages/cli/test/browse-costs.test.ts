@@ -1,6 +1,6 @@
 import type { CallCost } from "@i18n-works/core";
 
-import { NO_COSTS, summarizeCosts } from "../../src/cli/browse-costs.js";
+import { NO_COSTS, summarizeCosts } from "../src/browse-costs.js";
 
 const call = (overrides: Partial<CallCost>): CallCost => ({
   at: "2026-11-03T10:00:00.000Z",

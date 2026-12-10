@@ -1,5 +1,5 @@
-import { hasPruneWork, reduceKey, unavailableNotice } from "../../src/cli/browse-model.js";
-import type { BrowseState, PruneNotice } from "../../src/cli/browse-model.js";
+import { hasPruneWork, reduceKey, unavailableNotice } from "../src/browse-model.js";
+import type { BrowseState, PruneNotice } from "../src/browse-model.js";
 import { compare, de, language, languages, list, press } from "./browse-model.helpers.js";
 
 const noSource = (state: BrowseState): BrowseState | null => reduceKey(state, { name: "return" }, languages, "xx");

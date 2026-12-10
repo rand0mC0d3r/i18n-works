@@ -20,7 +20,7 @@ Keep this diary updated as you work. Add a dated entry for each new lesson, and 
 The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Most were auto-fixable. Three decisions were made on purpose.
 
 - `unicorn/no-null` and `vitest/require-hook` are off. `null` is a real wire value in [schemas.ts](../packages/core/src/schemas.ts), and top-level `vi.fn` setup in tests is intentional.
-- `sort-keys` is off for the five files in the `[[lint.overrides]]` block: [validator.ts](../packages/core/src/validator.ts), [stats.ts](../packages/core/src/core/stats.ts), [store.ts](../packages/core/src/io/store.ts), [registry.ts](../packages/core/src/identity/registry.ts) and [prompt.ts](../packages/core/src/ai/prompt.ts). Override paths must follow the files when they move, or the rules silently apply again. Their key order is persisted to `registry.json`, sent to the LLM, or printed by `--json`. Reordering them changes output.
+- `sort-keys` is off for the four core files in the `[[lint.overrides]]` block: [validator.ts](../packages/core/src/validator.ts), [stats.ts](../packages/core/src/core/stats.ts), [store.ts](../packages/core/src/io/store.ts), and [registry.ts](../packages/core/src/identity/registry.ts). Provider prompts live in [prompt.ts](../packages/providers/src/prompt.ts). Override paths must follow the files when they move, or the rules silently apply again. Their key order is persisted to `registry.json`, sent to the LLM, or printed by `--json`. Reordering them changes output.
 - `sort-keys` uses `caseSensitive = false`, so it agrees with `perfectionist/sort-objects` on keys such as `SOUTH_AMERICA` and `SOUTHEAST_ASIA` in [locales.ts](../packages/core/src/locales.ts).
 
 **What to remember**
@@ -47,7 +47,7 @@ The uncommitted lint rules in [bunfig.toml](../bunfig.toml) gave 142 errors. Mos
 
 `UsageReport.service` carries the configured name, such as `mistral` or `ollama`, and is shown in the cost log. `provider` stays the family, because the price table in [costs.ts](../packages/core/src/costs.ts) is keyed by it.
 
-`src/ai` is split into [http.ts](../packages/core/src/ai/http.ts) (`ProviderError`, `postJson`), [prompt.ts](../packages/core/src/ai/prompt.ts), [reply.ts](../packages/core/src/ai/reply.ts) (`parseCatalog`) and [resolve.ts](../packages/core/src/ai/resolve.ts) (`resolveProvider`, moved out of `fallback.ts`). `BatchedProvider.complete` takes one request object instead of seven positional parameters.
+`src/ai` moved to [packages/providers](../packages/providers). [http.ts](../packages/providers/src/http.ts) holds `ProviderError` and `postJson`; [prompt.ts](../packages/providers/src/prompt.ts), [reply.ts](../packages/providers/src/reply.ts) and [resolve.ts](../packages/providers/src/resolve.ts) hold prompting, parsing and provider resolution. `BatchedProvider.complete` takes one request object instead of seven positional parameters.
 
 **What to remember**
 
@@ -85,7 +85,7 @@ The peers are now `vite` `>=4.4.0`, `rolldown` `>=1.0.0-rc.4`, `svelte` `>=5.0.0
 
 - Vite 4.0 to 4.3 build, but the dev server fails on start with `this.info is not a function`. [plugin.ts](../src/plugin.ts) calls `this.info` inside `buildStart`. Rollup 3.30 provides `info` on the build context, but Vite 4.0 to 4.3 does not provide it on the dev-server plugin context. Vite 3 fails to build, because Rollup 2 has no `info`.
 - Vite 7 was rejected earlier only because of the old `>=8.0.0` peer. With the new range, a plain `npm install` of Vite 7.3.8 and Vite 4.4.0 installs and builds the typescript example. npm 7 and later install `rolldown` as a peer automatically. Under `--legacy-peer-deps` npm does not, so add it to the project.
-- rolldown rc.1 to rc.3 lack `parseSync` in `rolldown/utils`, which [ast.ts](../packages/core/src/compiler/ast.ts) imports. rc.4 has it. rc.4 and rc.5 do not export the `ESTree` type, so `tsc` fails at those versions. rc.6 exports it. The runtime floor is rc.4, and the repo's own typecheck needs rc.6.
+- rolldown rc.1 to rc.3 lack `parseSync` in `rolldown/utils`, which [ast.ts](../packages/compiler/src/ast.ts) imports. rc.4 has it. rc.4 and rc.5 do not export the `ESTree` type, so `tsc` fails at those versions. rc.6 exports it. The runtime floor is rc.4, and the repo's own typecheck needs rc.6.
 - The typecheck of [plugin.ts](../src/plugin.ts) line 150 (the `transform` return type) fails on Vite 8.0.0 and 8.1.0, and passes from 8.2.0. Vite 7.3.8 also passes.
 - Svelte 4 returns the legacy AST from `parse(code, { modern: true })`, so its files are not read. Svelte 5.0.0 returns the modern AST, and the full suite passes on it. The old `>=5.46.4` floor came from the example's `@sveltejs/vite-plugin-svelte` 7.0.0, not from the plugin.
 - `@astrojs/compiler` 2.0.0 to 2.3.x report template errors without the file name, which fails two tests. 2.4.0 passes. 1.x does not export `@astrojs/compiler/sync`. The old `^4.0.0` range was too strict.
@@ -115,7 +115,7 @@ TanStack Start, React Router 7, Web Components and plain TypeScript were checked
 
 ## 2026-12-05: Costs view in browse
 
-`c` in the language list opens a read-only view of the `costs` object: totals, a table per model and a table per month. The aggregation is the pure `summarizeCosts` in [browse-costs.ts](../src/cli/browse-costs.ts). `browse()` loads the registry once through `readRegistryView`, which returns the inspector and the costs together.
+`c` in the language list opens a read-only view of the `costs` object: totals, a table per model and a table per month. The aggregation is the pure `summarizeCosts` in [browse-costs.ts](../packages/cli/src/browse-costs.ts). `browse()` loads the registry once through `readRegistryView`, which returns the inspector and the costs together.
 
 **What to remember**
 
@@ -131,7 +131,7 @@ The comparison's bottom bar is one line, cut to the terminal width by `screenLin
 
 ## 2026-12-05: Start-up prune summary and `x` prune in browse
 
-`browse` runs the prune evaluation in parallel with the inspector read and shows the result above the language list. `x` opens a confirmation view, `y` runs the prune and reloads the data, and any other key cancels. The shared logic is `planPrune` in [prune.ts](../src/cli/prune.ts), which writes nothing. `prune()` applies the same plan, so the preview and the action always agree.
+`browse` runs the prune evaluation in parallel with the inspector read and shows the result above the language list. `x` opens a confirmation view, `y` runs the prune and reloads the data, and any other key cancels. The shared logic is `planPrune` in [prune.ts](../packages/cli/src/prune.ts), which writes nothing. `prune()` applies the same plan, so the preview and the action always agree.
 
 **What to remember**
 
@@ -145,7 +145,7 @@ The comparison's bottom bar is one line, cut to the terminal width by `screenLin
 
 - `x` works in the language list only. It does not work in the comparison view, and the notice is not shown there either.
 
-`vite-i18n` with no command, or with options only (for example `--source-locale de`), runs `browse`. `help`, `--help` and `-h` still print usage, and unknown named commands still fail. The default is decided in `runCli` in [run.ts](../src/cli/run.ts), where an argument list that is empty or starts with `-` means the implicit command.
+`vite-i18n` with no command, or with options only (for example `--source-locale de`), runs `browse`. `help`, `--help` and `-h` still print usage, and unknown named commands still fail. The default is decided in `runCli` in [run.ts](../packages/cli/src/run.ts), where an argument list that is empty or starts with `-` means the implicit command.
 
 **What to remember**
 
@@ -174,7 +174,7 @@ Added `costs: boolean` (default `false`). When `true`, each AI request that prod
 
 ## 2026-12-06: Stats folded into `browse --list`
 
-The `stats` subcommand is gone. Its figures are now in the language list: when a registry exists, the list shows the registry totals, the components, and each translated language's coverage with its missing, outdated and orphaned counts. `browse --list --json` prints the full `StatsReport`, which replaces `stats --json`. The text formatter `formatStatsReport` and the `--verbose` flag were removed. The programmatic `stats()` export stays. The stats are formatted in [browse-model.ts](../src/cli/browse-model.ts), and [run.ts](../src/cli/run.ts) prints them for `--list`.
+The `stats` subcommand is gone. Its figures are now in the language list: when a registry exists, the list shows the registry totals, the components, and each translated language's coverage with its missing, outdated and orphaned counts. `browse --list --json` prints the full `StatsReport`, which replaces `stats --json`. The text formatter `formatStatsReport` and the `--verbose` flag were removed. The programmatic `stats()` export stays. The stats are formatted in [browse-model.ts](../packages/cli/src/browse-model.ts), and [run.ts](../packages/cli/src/run.ts) prints them for `--list`.
 
 **What to remember**
 
@@ -186,7 +186,7 @@ The `stats` subcommand is gone. Its figures are now in the language list: when a
 
 ## 2026-12-05: On-demand translate from the language list
 
-`translate()` in [translate.ts](../src/cli/translate.ts) translates every missing or stale message in every locale, through the same `Syncer.runSync` path a build uses. The browser runs it when `t` is pressed in the language list. It returns the locales whose catalogue text changed and the warnings the build would log. Nothing is printed, so it does not disturb the terminal view.
+`translate()` in [translate.ts](../packages/cli/src/translate.ts) translates every missing or stale message in every locale, through the same `Syncer.runSync` path a build uses. The browser runs it when `t` is pressed in the language list. It returns the locales whose catalogue text changed and the warnings the build would log. Nothing is printed, so it does not disturb the terminal view.
 
 **What to remember**
 
@@ -214,14 +214,14 @@ Each AI call's cost used to be logged only. `registry.json` now has a `costs` ob
 
 ## 2026-12-05: Svelte and Astro support through framework compilers
 
-Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files failed. [parse.ts](../packages/core/src/compiler/parse.ts) now dispatches on the extension. `.svelte` uses the Svelte modern AST and `.astro` uses `@astrojs/compiler`. Both are optional peer dependencies, loaded by [peer.ts](../packages/core/src/compiler/peer.ts), which throws a clear install hint when one is missing. Everything else still goes through Oxc.
+Source parsing used to be hardcoded to TSX, so `.svelte` and `.astro` files failed. [parse.ts](../packages/compiler/src/parse.ts) now dispatches on the extension. `.svelte` uses the Svelte modern AST and `.astro` uses `@astrojs/compiler`. Both are optional peer dependencies, loaded by [peer.ts](../packages/compiler/src/peer.ts), which throws a clear install hint when one is missing. Everything else still goes through Oxc.
 
 **What to remember**
 
 - Astro offsets are UTF-8 byte offsets, not string indexes. [the Astro adapter](../packages/framework-astro/src/index.ts) maps them with `byteIndexMap`, with an identity fast path for ASCII-only source. Multibyte text such as `é` or emoji gives wrong spans if the offsets are used as-is.
 - An Astro expression that holds only a comment, such as `{/* c */}`, parses as a text child. Wrap the expression in `[...]` instead of parentheses, because parentheses fail on empty content.
 - Astro's text node `end` is unreliable. Compute it as `start + value.length`.
-- Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../packages/core/src/compiler/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
+- Svelte imports go after the instance script's opening tag, and Astro imports go inside the frontmatter. [transform.ts](../packages/compiler/src/transform.ts) `importSlot` picks the offset per format. - Extraction returns early unless the file contains `virtual:i18n-works`, so an SFC without the import is never parsed. Import injection only runs when a `t` import already exists.
 - The test edits again lost an anchor line when `edit` replaced a `describe` header with `new_str` that did not repeat it. Always include the anchor in `new_str` and re-grep the header afterwards.
 - Astro rejects a void tag inside a `{...}` expression, for example `<br>`. Write `<br />` or move the element out. This is a known limitation in the docs.
 
@@ -252,14 +252,14 @@ The browse screen lived in one 748-line file. It is now split by job. `browse-mo
 
 **What to remember**
 
-- Layout: [browse-layout.ts](../src/cli/browse-layout.ts) has segments, clipping, list rows, hints and the shared width constants. [browse-data.ts](../src/cli/browse-data.ts) has `Language`, comparison rows and message totals. [browse-reduce.ts](../src/cli/browse-reduce.ts) has `BrowseState`, `BrowseKey` and the keypress reducers. [browse-compare.ts](../src/cli/browse-compare.ts) renders the comparison view and details pane. Cost rendering is in [browse-costs.ts](../src/cli/browse-costs.ts).
+- Layout: [browse-layout.ts](../src/cli/browse-layout.ts) has segments, clipping, list rows, hints and the shared width constants. [browse-data.ts](../src/cli/browse-data.ts) has `Language`, comparison rows and message totals. [browse-reduce.ts](../src/cli/browse-reduce.ts) has `BrowseState`, `BrowseKey` and the keypress reducers. [browse-compare.ts](../src/cli/browse-compare.ts) renders the comparison view and details pane. Cost rendering is in [browse-costs.ts](../packages/cli/src/browse-costs.ts).
 - Import direction: data and layout are the base. Reduce imports costs, data and layout. Compare imports reduce for types only. Model imports everything. Nothing imports back up, so there are no cycles.
 - `renderCosts` takes the row number, not `CostsState`. Taking the state would create a cycle between costs and reduce.
 - `browse-model.ts` still exports every name it exported before, including `renderScreen`, `reduceKey`, `formatLanguageList` and `comparisonRows`. Keep new browse code in the matching module and re-export from `browse-model.ts` only when an importer needs it.
 
 ## 2026-12-06: Generic loaders flagged by no-unnecessary-type-parameters
 
-`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../packages/core/src/compiler/peer.ts) now returns `unknown`, and the callers in the [Svelte adapter](../packages/framework-svelte/src/index.ts) and the [Astro adapter](../packages/framework-astro/src/index.ts) cast the result to the compiler type.
+`@typescript-eslint/no-unnecessary-type-parameters` is enabled in [bunfig.toml](../bunfig.toml). It rejects a type parameter that appears only once in the signature, and `loadPeer<T>` did, because `T` was only the return type. [peer.ts](../packages/compiler/src/peer.ts) now returns `unknown`, and the callers in the [Svelte adapter](../packages/framework-svelte/src/index.ts) and the [Astro adapter](../packages/framework-astro/src/index.ts) cast the result to the compiler type.
 
 **What to remember**
 
@@ -326,7 +326,7 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 `unicorn/prefer-at` rewrites `arr[arr.length - 1]` to `arr.at(-1)`, and the result is typed `T | undefined`. Reading `.end` straight off it fails typecheck, so narrow it first. Bind the result, return early when it is `undefined`, then read the other element by index, as in the [Astro adapter](../packages/framework-astro/src/index.ts).
 
-`@typescript-eslint/strict-void-return` rejects an arrow such as `(m) => list.push(m)` when the target type returns `void`. Use a block body, as in [translate.ts](../src/cli/translate.ts).
+`@typescript-eslint/strict-void-return` rejects an arrow such as `(m) => list.push(m)` when the target type returns `void`. Use a block body, as in [translate.ts](../packages/cli/src/translate.ts).
 
 `max-classes-per-file` allows one class per file. [stamp-cache.ts](../packages/core/src/io/stamp-cache.ts) holds `StampCache`, and [state.ts](../packages/core/src/io/state.ts) keeps `IndexState`.
 
@@ -341,7 +341,7 @@ Three rules were enabled in [bunfig.toml](../bunfig.toml): `max-lines` at 300 (c
 
 `as T` turned into `!` under `--fix`, which then trips `no-non-null-assertion`. Narrow with a guard instead.
 
-`Map` iterators return `.next().value` typed `T | undefined`. Narrow on `done !== true`, as in [format.ts](../packages/core/src/runtime/format.ts). `strict-boolean-expressions` rejects a bare `!done`, because `done` is a nullable boolean.
+`Map` iterators return `.next().value` typed `T | undefined`. Narrow on `done !== true`, as in [format.ts](../packages/runtime/src/format.ts). `strict-boolean-expressions` rejects a bare `!done`, because `done` is a nullable boolean.
 
 `vitest/no-conditional-in-test` forbids `??`, `?.` and `if` inside test bodies. Build a lookup with `Object.fromEntries` and index it, as in [engine.test.ts](../packages/core/test/engine.test.ts). Under `noPropertyAccessFromIndexSignature`, index with `ids["Save"]`, not `ids.Save`.
 
@@ -371,7 +371,7 @@ Lint splits the work. `max-lines` (310) stopped new cases going into [translate.
 
 The engine moved to `@i18n-works/core`, and the Svelte and Astro adapters moved to `@i18n-works/svelte` and `@i18n-works/astro`. All four packages release in lock-step. Internal dependencies are pinned exactly, so `bun install --lockfile-only` must run after every version bump, or `bun install --frozen-lockfile` fails in CI.
 
-`@i18n-works/core/runtime` ships to browsers, and `unwrapDefault`, `resolveLocale` and `createLocaleLoader` are embedded through `.toString()`. They must stay self-contained, with no imports or closures over module state.
+`@i18n-works/runtime` ships to browsers, and `unwrapDefault`, `resolveLocale` and `createLocaleLoader` are embedded through `.toString()`. They must stay self-contained, with no imports or closures over module state.
 
 Each adapter passes its own `createRequire` to `loadPeer`, so optional peers such as `svelte` and `@astrojs/compiler` resolve from the adapter package, not from core.
 
@@ -384,8 +384,8 @@ Each adapter passes its own `createRequire` to `loadPeer`, so optional peers suc
 **What to remember**
 
 - Bump all four manifests with `node .github/scripts/release.ts set-version <version>`, then run `bun install --lockfile-only`.
-- Keep `@i18n-works/core/runtime` free of imports, because `toString()` drops closures.
-- Per-directory branch coverage can sit below 95% while `src/**` passes. The gate is on the aggregate, so check the aggregate line.
+- Keep `@i18n-works/runtime` free of imports, because `toString()` drops closures.
+- Per-directory branch coverage can sit below 95% while aggregate source coverage passes. The gate is on the aggregate, so check the aggregate line.
 
 ## 2026-12-09: Extracting the bundler-neutral plugin with unplugin
 
@@ -522,7 +522,7 @@ The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n
 
 ## 2026-12-09: Vue attributes need their own quoting, so the adapter needed a hook
 
-`transformSource` replaces each `t()` call with a double-quoted JavaScript string. That is safe inside a Svelte or Astro `{...}` expression, but a Vue quoted attribute such as `:title="t('Save the current document')"` turns into `:title=""Save the current document""` and the build fails with `Attribute name cannot contain U+0022`. The fix is an optional `SourceAdapter.fitExpression` hook in [adapter.ts](../packages/core/src/compiler/adapter.ts). The Vue adapter uses it to escape `&` and the enclosing quote only when the offset is inside a quoted attribute, and adapters without the hook keep the old output.
+`transformSource` replaces each `t()` call with a double-quoted JavaScript string. That is safe inside a Svelte or Astro `{...}` expression, but a Vue quoted attribute such as `:title="t('Save the current document')"` turns into `:title=""Save the current document""` and the build fails with `Attribute name cannot contain U+0022`. The fix is an optional `SourceAdapter.fitExpression` hook in [adapter.ts](../packages/compiler/src/adapter.ts). The Vue adapter uses it to escape `&` and the enclosing quote only when the offset is inside a quoted attribute, and adapters without the hook keep the old output.
 
 **What to remember**
 

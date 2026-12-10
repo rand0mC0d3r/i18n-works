@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { loadViteConfig } from "@i18n-works/bundler-vite";
 
-import i18nWorks from "../src/index.js";
+import i18nWorks from "../index.js";
 
 const env = { command: "build", mode: "test" } as const;
 

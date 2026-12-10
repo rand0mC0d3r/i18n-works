@@ -1,4 +1,4 @@
-import { OpenAICompatibleProvider } from "../src/index.js";
+import { OpenAICompatibleProvider } from "../index.js";
 
 describe("OpenAICompatibleProvider", () => {
   afterEach(() => vi.unstubAllGlobals());

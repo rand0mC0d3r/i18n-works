@@ -2,7 +2,7 @@
 
 Lessons from performance work on the plugin: what helped, what regressed, and what to check first. Read this before changing caches, the registry, extraction, the transform hook, or the benchmark setup.
 
-Standing rules still apply: `bun run check` must be green and `src/**` coverage must stay at or above 95% on all four metrics.
+Standing rules still apply: `bun run check` must be green and package/source coverage must stay at or above 95% on all four metrics.
 
 ## 2026-12-05: hand-rolled validator in place of arktype
 
@@ -22,16 +22,16 @@ Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/s
 
 **What worked**
 
-- Hoisting the import-offset directive regex out of `importInsertionOffset` ([transform.ts](../packages/core/src/compiler/transform.ts) lines 16–17). It is safe because the sticky `lastIndex` is set before each loop and the loop ends at `null`, which resets it. The `transformSource` no-map scenario fell from 8.5 ms to 6.2 ms wall and from 17.6 ms to 12.1 ms CPU.
+- Hoisting the import-offset directive regex out of `importInsertionOffset` ([transform.ts](../packages/compiler/src/transform.ts) lines 16–17). It is safe because the sticky `lastIndex` is set before each loop and the loop ends at `null`, which resets it. The `transformSource` no-map scenario fell from 8.5 ms to 6.2 ms wall and from 17.6 ms to 12.1 ms CPU.
 - Computing each sort key once in `reconcile` ([registry.ts](../packages/core/src/identity/registry.ts) `sortByKey`). It keeps `localeCompare` and the same order. The gain is within noise on its own (save p50 43.1 ms → 41.8 ms).
 
 **What did not work**
 
 - **Caching resolved messages in the extraction cache instead of drafts plus a second copy.** Removing `fileMessages` in favour of `extractions` saved no time and raised the cold live heap from about 2.1 MB to about 6.5 MB, in 3 of 3 runs. Transform needs resolved IDs from the cache, so storing drafts is not an option. Reverted. Check the cold live heap before changing what the cache holds.
 - **Measuring heap with the wrong metric.** `heapStats().heapSize` after `Bun.gc(true)` and the `objectCount` disagreed on the same change. Use the same read before and after in one process, and repeat runs before trusting a delta.
-- **Dropping `sourcesContent` from build maps** (`includeContent: false`): about 31% smaller maps, no measurable time change. Applied in [transform.ts](../packages/core/src/compiler/transform.ts). Vite fills `sourcesContent` for the app's own files from disk, so production maps still embed them.
+- **Dropping `sourcesContent` from build maps** (`includeContent: false`): about 31% smaller maps, no measurable time change. Applied in [transform.ts](../packages/compiler/src/transform.ts). Vite fills `sourcesContent` for the app's own files from disk, so production maps still embed them.
 - **`hires: "boundary"`**: about 10% smaller maps, no measurable time change, and coarser mappings. Not applied.
-- **Walking AST nodes with a per-type key cache** instead of `Object.keys` per node ([ast.ts](../packages/core/src/compiler/ast.ts) `walk`): 0.5% to 9% across repeated runs, which is within noise. Not applied.
+- **Walking AST nodes with a per-type key cache** instead of `Object.keys` per node ([ast.ts](../packages/compiler/src/ast.ts) `walk`): 0.5% to 9% across repeated runs, which is within noise. Not applied.
 - **`sideEffects` in `package.json`**: the runtime entry bundles to 1,075 bytes (605 gzip) with or without it. Kept, limited to `./dist/cli/bin.js`, because that entry point calls `runCli` at top level. The other `dist/cli/*.js` files are side-effect free. Checked in a packed consumer app on Vite 8.4.1: production bundles and the dev pre-bundle of `i18n-works` are byte-identical with and without the field, and `tpick` runs from the pre-bundle. It is correct but not a size win.
 - **Skipping the registry write when nothing changed** is not safe. `reconcile` sets `lastSeen = now` on every active entry, so the registry bytes differ on almost every sync. Comparing against the cached object does not help either, because `StampCache.read` returns the same object reference that `reconcile` mutates.
 
@@ -66,7 +66,7 @@ Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/s
 - **Skipping `reconcile` on dev saves.** Not done. `reconcile` sets `lastSeen = now` on every active entry ([registry.ts](../packages/core/src/identity/registry.ts) line 120), and orphan pruning reads that value ([registry.ts](../packages/core/src/identity/registry.ts) around lines 156–163). Skipping it moves pruning earlier, so it is a behaviour change, not a free win.
 - **Dropping the object copies in `translateLocale`.** Reverted. Mutating `previous` in place gave no measurable CPU gain (about 2.4 ms both ways), retained about 190 KB more heap, and changed the engine's state. The engine passes `previous` straight from its state map ([engine.ts](../packages/core/src/core/engine.ts) around line 84). A provider error midway would leave the previous catalog partly deleted. Keep the copies.
 - **Claiming a formatter win without a matching workload.** The earlier "14x" result was measured on a pattern the benchmark no longer reproduces. A cyclic set of 600 keys misses on every call under both the old FIFO eviction and the new LRU, so the two trees ran at the same speed (about 18 ms per 20 cycles). The LRU only helps when a stable hot set under 500 keys is reused while fresh messages arrive (see the results below).
-- **Reading new config in a hook without updating the test harness.** The `start` helper in [plugin.helpers.ts](../test/plugin.helpers.ts) (line 104) must pass `build` to `configResolved`, because the transform reads `config.build.sourcemap` ([index.ts](../src/index.ts) line 149). Without it, four tests fail with a TypeError. When a hook reads new config, update the harness in the same change.
+- **Reading new config in a hook without updating the test harness.** The `start` helper in [plugin.helpers.ts](../test/plugin.helpers.ts) (line 104) must pass `build` to `configResolved`, because the transform reads `config.build.sourcemap` ([index.ts](../index.ts) line 149). Without it, four tests fail with a TypeError. When a hook reads new config, update the harness in the same change.
 
 **Measurement pitfalls**
 
@@ -76,7 +76,7 @@ Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/s
 
 **Open trade-offs (ask before deciding)**
 
-- Formatter `CACHE_LIMIT` is 500 ([format.ts](../packages/core/src/runtime/format.ts) line 35), shared by the formatter and plural caches. A working set above 500 keys that is cycled in full still misses on every call, under LRU or FIFO. Raising the limit costs memory.
+- Formatter `CACHE_LIMIT` is 500 ([format.ts](../packages/runtime/src/format.ts) line 35), shared by the formatter and plural caches. A working set above 500 keys that is cycled in full still misses on every call, under LRU or FIFO. Raising the limit costs memory.
 - Escaped specifiers such as `"virtual:i18n-work\x73"` bypass the plugin-free pre-check. Rare, but a miss.
 - A syntax error in a file that does not import the runtime now surfaces at transform time instead of at `buildStart`.
 
@@ -98,12 +98,12 @@ Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/s
 | `translateLocale`, 5,000 cached (current with the copy restored) | 2.4 ms → 2.7 ms (noise)   | 3.3 ms → 3.6 ms (noise)          | 1.7 MB both                    |
 
 - Earlier single-process numbers were also in this run: `reconcile` at 5,000 messages about 5 ms to 4 ms. The matrix shows no change, so the earlier number is within run-to-run noise.
-- The `transformSource` source-map-off win depends on the new `withMap` parameter, which `b5a689e` lacks, so only the current tree has that path. The plugin's `transform` hook turns the map off unless serving or `build.sourcemap` is set ([index.ts](../src/index.ts) lines 148–149).
+- The `transformSource` source-map-off win depends on the new `withMap` parameter, which `b5a689e` lacks, so only the current tree has that path. The plugin's `transform` hook turns the map off unless serving or `build.sourcemap` is set ([index.ts](../index.ts) lines 148–149).
 - About 3.7 KB of source-map JSON per 40-line module when the map is on.
 
 ## 2026-12-05: Svelte files are parsed twice in transform
 
-[transform.ts](../packages/core/src/compiler/transform.ts) `importSlot` re-parses a `.svelte` file to find the instance script's offset, after `extractMessages` has already parsed it. The cost applies only to Svelte files that have messages and need an import added. Astro and JS files use one parse. Before caching the parse, measure this on a large Svelte project. Do not optimize without numbers, because the extra parse is limited to files that have messages.
+[transform.ts](../packages/compiler/src/transform.ts) `importSlot` re-parses a `.svelte` file to find the instance script's offset, after `extractMessages` has already parsed it. The cost applies only to Svelte files that have messages and need an import added. Astro and JS files use one parse. Before caching the parse, measure this on a large Svelte project. Do not optimize without numbers, because the extra parse is limited to files that have messages.
 
 ## 2026-12-06: Registry copy, pairing cursor and the Svelte parse, measured
 

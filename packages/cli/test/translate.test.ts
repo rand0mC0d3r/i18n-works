@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { translate } from "../../src/cli/translate.js";
+import { translate } from "../src/translate.js";
 
 const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 const SOURCE = `${IMPORT}export function App() { return <button>{t("Save")}</button>; }\n`;

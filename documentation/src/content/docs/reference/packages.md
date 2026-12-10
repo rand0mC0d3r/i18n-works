@@ -3,7 +3,7 @@ title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
-i18n-works is published as fifteen npm packages. Most projects install only the umbrella package.
+i18n-works is published as sixteen npm packages. Most projects install only the umbrella package.
 
 ## The packages
 
@@ -21,6 +21,7 @@ i18n-works is published as fifteen npm packages. Most projects install only the 
 | `@i18n-works/runtime`          | You need browser locale loading or formatting without the build engine. | The browser runtime: locale loaders, ICU formatting and message lookup.                                                   |
 | `@i18n-works/compiler`         | You build a source extractor or transform.                              | Source parsing, extraction, source adapters and source rewrites.                                                          |
 | `@i18n-works/providers`        | You configure or implement AI translation providers.                    | Anthropic, Gemini, OpenAI-compatible and fallback provider implementations.                                               |
+| `@i18n-works/cli`              | You use or embed the `vite-i18n` command-line tools.                    | Browse, translate, prune and report commands.                                                                             |
 | `@i18n-works/framework-svelte` | Your own tool must extract `t()` calls from `.svelte` files.            | The Svelte source adapter.                                                                                                |
 | `@i18n-works/framework-vue`    | Your own tool must extract `t()` calls from `.vue` files.               | The Vue source adapter.                                                                                                   |
 | `@i18n-works/framework-astro`  | Your own tool must extract `t()` calls from `.astro` files.             | The Astro source adapter.                                                                                                 |
@@ -35,6 +36,7 @@ i18n-works
 ├── @i18n-works/runtime
 ├── @i18n-works/compiler ──> @i18n-works/core
 ├── @i18n-works/providers ──> @i18n-works/core
+├── @i18n-works/cli ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/unplugin
 ├── @i18n-works/framework-svelte ──> @i18n-works/compiler
 ├── @i18n-works/framework-vue    ──> @i18n-works/compiler
 └── @i18n-works/framework-astro  ──> @i18n-works/compiler
@@ -46,7 +48,7 @@ i18n-works
 
 `i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte, Vue and Astro adapters itself. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
 
-All fifteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All sixteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
@@ -141,7 +143,7 @@ Install `@i18n-works/core` for catalogues and shared types. Add `@i18n-works/com
 npm install @i18n-works/core @i18n-works/compiler rolldown
 ```
 
-The engine exports the functions the plugin uses, such as `extractMessages`, `transformSource` and `buildCatalogs`. To extract from `.svelte` files, add the adapter and pass it to `extractMessages` as the fourth argument:
+The shared core exports catalogue building and registry functions such as `buildCatalogs`; `@i18n-works/compiler` exports `extractMessages` and `transformSource`. To extract from `.svelte` files, add the adapter and pass it to `extractMessages` as the fourth argument:
 
 ```sh
 npm install @i18n-works/framework-svelte svelte

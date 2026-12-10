@@ -4,7 +4,7 @@ import path from "node:path";
 
 import type { RegistryEntry } from "@i18n-works/core";
 
-import { createInspector } from "../../src/cli/browse-inspect.js";
+import { createInspector } from "../src/browse-inspect.js";
 
 describe("createInspector", () => {
   let dir: string;

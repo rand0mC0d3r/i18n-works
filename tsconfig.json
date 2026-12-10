@@ -1,5 +1,5 @@
 {
-  "include": ["src", "test", "packages", ".github/scripts"],
+  "include": ["index.ts", "runtime.ts", "cli.ts", "cli", "test", "packages", ".github/scripts"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
@@ -24,6 +24,7 @@
       "@i18n-works/runtime": ["./packages/runtime/src/index.ts"],
       "@i18n-works/compiler": ["./packages/compiler/src/index.ts"],
       "@i18n-works/providers": ["./packages/providers/src/index.ts"],
+      "@i18n-works/cli": ["./packages/cli/src/index.ts"],
       "@i18n-works/framework-svelte": ["./packages/framework-svelte/src/index.ts"],
       "@i18n-works/framework-vue": ["./packages/framework-vue/src/index.ts"],
       "@i18n-works/framework-astro": ["./packages/framework-astro/src/index.ts"],

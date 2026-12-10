@@ -1,7 +1,7 @@
 import type { StatsReport } from "@i18n-works/core";
 
-import { comparisonRows, formatLanguageList, messageTotal, withSourceText } from "../../src/cli/browse-model.js";
-import { createPaint } from "../../src/cli/browse-style.js";
+import { comparisonRows, formatLanguageList, messageTotal, withSourceText } from "../src/browse-model.js";
+import { createPaint } from "../src/browse-style.js";
 import { de, en, fr, language, languages, stripAnsi } from "./browse-model.helpers.js";
 
 describe("comparisonRows", () => {

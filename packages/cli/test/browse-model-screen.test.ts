@@ -1,6 +1,6 @@
-import { NO_INSPECTOR, renderScreen } from "../../src/cli/browse-model.js";
-import type { PruneNotice } from "../../src/cli/browse-model.js";
-import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
+import { NO_INSPECTOR, renderScreen } from "../src/browse-model.js";
+import type { PruneNotice } from "../src/browse-model.js";
+import { createPaint, plainPaint } from "../src/browse-style.js";
 import { compare, de, en, language, languages, list, stripAnsi } from "./browse-model.helpers.js";
 
 const size = { height: 24, width: 80 };

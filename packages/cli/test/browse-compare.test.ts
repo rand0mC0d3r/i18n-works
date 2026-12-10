@@ -1,10 +1,8 @@
-import path from "node:path";
-
 import type { RegistryEntry } from "@i18n-works/core";
 
-import { NO_INSPECTOR, renderScreen } from "../../src/cli/browse-model.js";
-import type { Inspector } from "../../src/cli/browse-model.js";
-import { createPaint, plainPaint } from "../../src/cli/browse-style.js";
+import { NO_INSPECTOR, renderScreen } from "../src/browse-model.js";
+import type { Inspector } from "../src/browse-model.js";
+import { createPaint, plainPaint } from "../src/browse-style.js";
 import { compare, language, languages, stripAnsi } from "./browse-model.helpers.js";
 
 const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefined): Inspector => ({
@@ -14,7 +12,7 @@ const inspectorWith = (entry: RegistryEntry | undefined, text: string | undefine
 
 const size = { height: 24, width: 80 };
 const sourceText = "const a = 1;\nconst b = 2;\nconst c = 3;\n";
-const pageFile = path.join(import.meta.dirname, "page.ts");
+const pageFile = "page.ts";
 const entryAt = (start: number | string, extra: Partial<RegistryEntry> = {}): RegistryEntry => ({
   component: "Page",
   fingerprint: "f",
