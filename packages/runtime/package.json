@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/runtime",
-  "version": "0.1.50",
+  "version": "0.1.51",
   "description": "Browser runtime and locale formatting for i18n-works",
   "keywords": [
     "i18n",
@@ -10,9 +10,9 @@
   ],
   "license": "MIT",
   "repository": {
+    "directory": "packages/runtime",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/runtime"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"

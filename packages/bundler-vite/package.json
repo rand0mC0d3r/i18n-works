@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/bundler-vite",
-  "version": "0.1.50",
+  "version": "0.1.51",
   "description": "Vite plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
     "i18n",
@@ -16,9 +16,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/bundler-vite",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/bundler-vite"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -40,8 +40,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.50",
-    "@i18n-works/unplugin": "0.1.50"
+    "@i18n-works/core": "0.1.51",
+    "@i18n-works/unplugin": "0.1.51"
   },
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",
