@@ -48,6 +48,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/framework-astro/src/index.ts", import.meta.url)),
       },
       {
+        find: /^@i18n-works\/framework-next$/u,
+        replacement: fileURLToPath(new URL("./packages/framework-next/src/index.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/unplugin$/u,
         replacement: fileURLToPath(new URL("./packages/unplugin/src/index.ts", import.meta.url)),
       },
