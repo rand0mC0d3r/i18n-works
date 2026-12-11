@@ -1,0 +1,60 @@
+{
+  "name": "@i18n-works/framework-next",
+  "version": "0.1.49",
+  "description": "Next.js configuration adapter for i18n-works: adds the webpack integration to next.config",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "next",
+    "nextjs",
+    "translation",
+    "webpack"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/framework-next",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/framework-next"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/bundler-webpack": "0.1.49"
+  },
+  "devDependencies": {
+    "tsdown": "0.23.10"
+  },
+  "peerDependencies": {
+    "next": ">=15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

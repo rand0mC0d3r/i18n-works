@@ -31,13 +31,13 @@ bun run test:coverage
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
-To run one row locally, build and pack all sixteen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
+To run one row locally, build and pack all seventeen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
 
 ```bash
 bun run build
 ROOT=$PWD
 mkdir -p compat-pack && npm pack --pack-destination compat-pack
-for dir in packages/core packages/runtime packages/compiler packages/providers packages/cli packages/framework-svelte packages/framework-vue packages/framework-astro packages/unplugin packages/bundler-vite packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack packages/bundler-bun; do
+for dir in packages/core packages/runtime packages/compiler packages/providers packages/cli packages/framework-svelte packages/framework-vue packages/framework-astro packages/framework-next packages/unplugin packages/bundler-vite packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack packages/bundler-bun; do
   (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
 done
 node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","rolldown":"^1.3.4","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'

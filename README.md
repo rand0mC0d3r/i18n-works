@@ -41,7 +41,7 @@ The shared engine lives in `@i18n-works/core`; source compilation, AI providers,
 | rspack  | `@i18n-works/bundler-rspack`                                                              |
 | Bun     | `@i18n-works/bundler-bun`                                                                 |
 
-Next.js is not supported.
+Next.js is supported through the webpack bundler adapter. Turbopack builds are not supported.
 
 ### Frameworks
 
@@ -104,7 +104,7 @@ tpick(
 ## Known Limitations
 
 - The project is currently in beta, so some configuration options and file formats may change.
-- Bundlers: only Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js is not.
+- Bundlers: Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js uses `@i18n-works/framework-next` with webpack.
 - Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.

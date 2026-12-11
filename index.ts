@@ -27,6 +27,7 @@ export type {
   TranslationRequest,
   UsageReport,
 } from "@i18n-works/core";
+export { withI18nWorks } from "@i18n-works/framework-next";
 export { AnthropicProvider } from "@i18n-works/providers";
 export type { AnthropicOptions } from "@i18n-works/providers";
 export { FallbackProvider } from "@i18n-works/providers";

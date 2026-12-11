@@ -1,0 +1,38 @@
+import i18nWorks from "@i18n-works/bundler-webpack";
+
+export interface NextWebpackConfig {
+  [key: string]: unknown;
+  plugins?: unknown[];
+}
+
+export interface NextWebpackContext {
+  buildId: string;
+  dev: boolean;
+  isServer: boolean;
+  nextRuntime?: string;
+  webpack: unknown;
+}
+
+export interface NextConfig {
+  [key: string]: unknown;
+  webpack?: (config: NextWebpackConfig, context: NextWebpackContext) => NextWebpackConfig;
+}
+
+/**
+ * Adds i18n-works to a Next.js webpack configuration while preserving an existing webpack hook.
+ *
+ * Next.js Turbopack does not execute webpack plugins. Build with `next build --webpack` (and run the dev server with
+ * `next dev --webpack`) when using this adapter.
+ */
+export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
+  const previousWebpack = nextConfig.webpack;
+
+  return {
+    ...nextConfig,
+    webpack(config, context): NextWebpackConfig {
+      const resolved = previousWebpack?.(config, context) ?? config;
+      resolved.plugins = [...(resolved.plugins ?? []), i18nWorks()];
+      return resolved;
+    },
+  };
+}
