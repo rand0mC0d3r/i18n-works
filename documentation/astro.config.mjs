@@ -24,6 +24,7 @@ export default defineConfig({
               label: "Install by framework",
               items: [
                 { label: "React", slug: "getting-started/installation/react" },
+                { label: "Next.js", slug: "getting-started/installation/next" },
                 { label: "Svelte", slug: "getting-started/installation/svelte" },
                 { label: "Vue", slug: "getting-started/installation/vue" },
                 { label: "Solid", slug: "getting-started/installation/solid" },

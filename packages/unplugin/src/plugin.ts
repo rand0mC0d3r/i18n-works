@@ -292,6 +292,9 @@ export function createI18nWorksUnplugin(
       rollup: rollupOverrides(session, reload),
       rspack: compilerOverride(session),
       transform: transformCode,
+      transformInclude(id): boolean {
+        return session.syncer.state.fileMessages.has(id.split("?")[0]);
+      },
       vite: viteOverrides(session, loadOptions, transformCode),
       webpack: webpackOverrides(session),
     };

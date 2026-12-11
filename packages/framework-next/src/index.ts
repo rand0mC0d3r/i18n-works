@@ -1,7 +1,13 @@
+import { fileURLToPath } from "node:url";
+
 import i18nWorks from "@i18n-works/bundler-webpack";
 
 export interface NextWebpackConfig {
   [key: string]: unknown;
+  module?: {
+    [key: string]: unknown;
+    rules?: unknown[];
+  };
   plugins?: unknown[];
 }
 
@@ -31,6 +37,18 @@ export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
     ...nextConfig,
     webpack(config, context): NextWebpackConfig {
       const resolved = previousWebpack?.(config, context) ?? config;
+      const loader = fileURLToPath(new URL("./next-loader.js", import.meta.url));
+      resolved.module = {
+        ...resolved.module,
+        rules: [
+          ...(resolved.module?.rules ?? []),
+          {
+            enforce: "pre",
+            test: /\.[cm]?[jt]sx?$/u,
+            use: [{ loader }],
+          },
+        ],
+      };
       resolved.plugins = [...(resolved.plugins ?? []), i18nWorks()];
       return resolved;
     },

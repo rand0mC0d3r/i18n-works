@@ -1,0 +1,25 @@
+{
+  "name": "i18n-works-example-next",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "build:de": "I18N_WORKS_LOCALE=de next build --webpack",
+    "dev": "next dev --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@i18n-works/framework-next": "file:../../packages/framework-next",
+    "i18n-works": "file:../..",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.1-rc"
+  }
+}

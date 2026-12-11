@@ -80,6 +80,8 @@
     "check:docs": "npm --prefix documentation run build",
     "check:examples": "bun run build:examples && bun run typecheck:examples",
     "fmt:check": "bun fmt --check",
+    "install:all": "bun install && bun run install:examples",
+    "install:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"install\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run install) || exit 1; fi; done",
     "knip": "knip",
     "lint:check": "bun lint",
     "lint:fix": "bun lint --fix",
