@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
+    "rollup-plugin-visualizer": "7.3.0",
     "tsdown": "0.23.9"
   },
   "engines": {

@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "rollup": "4.70.2",
+    "rollup-plugin-visualizer": "7.3.0",
     "tsdown": "0.23.9"
   },
   "peerDependencies": {

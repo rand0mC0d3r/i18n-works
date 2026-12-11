@@ -34,7 +34,6 @@
         "knip": "^6.54.0",
         "rolldown": "1.5.0",
         "rollup": "4.70.2",
-        "rollup-plugin-visualizer": "7.3.0",
         "svelte": "5.60.2",
         "tsdown": "0.23.10",
         "typescript": "7.1.1-rc",
@@ -65,6 +64,7 @@
       },
       "devDependencies": {
         "@types/bun": "1.4.5",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },
@@ -77,6 +77,7 @@
       },
       "devDependencies": {
         "esbuild": "0.28.2",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
@@ -92,6 +93,7 @@
       },
       "devDependencies": {
         "rollup": "4.70.2",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
@@ -107,6 +109,7 @@
       },
       "devDependencies": {
         "@rspack/core": "2.3.7",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
@@ -121,6 +124,7 @@
         "@i18n-works/unplugin": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
         "vite": "8.4.2",
       },
@@ -136,6 +140,7 @@
         "@i18n-works/unplugin": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
         "webpack": "5.113.0",
       },
@@ -156,6 +161,7 @@
         "@i18n-works/unplugin": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },
@@ -167,6 +173,7 @@
         "magic-string": "^1.4.5",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
@@ -183,6 +190,7 @@
       "devDependencies": {
         "@i18n-works/compiler": "0.1.49",
         "@i18n-works/providers": "0.1.49",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },
@@ -194,6 +202,7 @@
       },
       "devDependencies": {
         "@astrojs/compiler": "4.0.0",
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
       "peerDependencies": {
@@ -211,6 +220,7 @@
         "@i18n-works/runtime": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.10",
       },
       "peerDependencies": {
@@ -227,6 +237,7 @@
         "@i18n-works/compiler": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "svelte": "5.60.2",
         "tsdown": "0.23.9",
       },
@@ -244,6 +255,7 @@
         "@i18n-works/compiler": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
         "vue": "3.5.47",
       },
@@ -261,6 +273,7 @@
         "@i18n-works/core": "0.1.49",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },
@@ -271,6 +284,7 @@
         "intl-messageformat": "12.2.1",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },
@@ -288,6 +302,7 @@
         "unplugin": "3.7.0",
       },
       "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.9",
       },
     },

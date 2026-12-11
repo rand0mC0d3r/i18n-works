@@ -72,7 +72,7 @@
     }
   },
   "scripts": {
-    "analyze": "ANALYZE=1 tsdown",
+    "analyze": "ANALYZE=1 bun run build",
     "build": "bun --filter './packages/*' build && tsdown",
     "build:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"build\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run build) || exit 1; fi; done",
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
@@ -122,7 +122,6 @@
     "knip": "^6.54.0",
     "rolldown": "1.5.0",
     "rollup": "4.70.2",
-    "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.60.2",
     "tsdown": "0.23.10",
     "typescript": "7.1.1-rc",

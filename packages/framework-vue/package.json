@@ -42,6 +42,7 @@
     "@i18n-works/compiler": "0.1.49"
   },
   "devDependencies": {
+    "rollup-plugin-visualizer": "7.3.0",
     "tsdown": "0.23.9",
     "vue": "3.5.47"
   },
