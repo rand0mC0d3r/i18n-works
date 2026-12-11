@@ -41,7 +41,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/bundler-webpack": "0.1.49"
+    "@i18n-works/bundler-webpack": "0.1.49",
+    "@i18n-works/runtime": "0.1.49"
   },
   "devDependencies": {
     "tsdown": "0.23.10"

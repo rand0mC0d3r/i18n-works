@@ -21,6 +21,7 @@ import {
 } from "./session.js";
 import { reporterFor } from "./sync-report.js";
 import type { Reporter } from "./sync-report.js";
+import type { Syncer } from "./sync.js";
 import { transformFile } from "./transform.js";
 import type { TransformOutput } from "./transform.js";
 
@@ -293,7 +294,9 @@ export function createI18nWorksUnplugin(
       rspack: compilerOverride(session),
       transform: transformCode,
       transformInclude(id): boolean {
-        return session.syncer.state.fileMessages.has(id.split("?")[0]);
+        if (process.env["I18N_WORKS_NEXT"] !== "1") return true;
+        const syncer = Reflect.get(session, "syncer") as Syncer | undefined;
+        return syncer?.state.fileMessages.has(id.split("?")[0]) ?? false;
       },
       vite: viteOverrides(session, loadOptions, transformCode),
       webpack: webpackOverrides(session),

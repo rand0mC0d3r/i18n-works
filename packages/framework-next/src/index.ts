@@ -9,6 +9,10 @@ export interface NextWebpackConfig {
     rules?: unknown[];
   };
   plugins?: unknown[];
+  resolve?: {
+    [key: string]: unknown;
+    alias?: Record<string, string>;
+  };
 }
 
 export interface NextWebpackContext {
@@ -36,6 +40,7 @@ export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
   return {
     ...nextConfig,
     webpack(config, context): NextWebpackConfig {
+      process.env["I18N_WORKS_NEXT"] = "1";
       const resolved = previousWebpack?.(config, context) ?? config;
       const loader = fileURLToPath(new URL("./next-loader.js", import.meta.url));
       resolved.module = {
@@ -48,6 +53,14 @@ export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
             use: [{ loader }],
           },
         ],
+      };
+      const runtime = fileURLToPath(import.meta.resolve("@i18n-works/runtime"));
+      resolved.resolve = {
+        ...resolved.resolve,
+        alias: {
+          ...resolved.resolve?.alias,
+          "i18n-works/runtime": runtime,
+        },
       };
       resolved.plugins = [...(resolved.plugins ?? []), i18nWorks()];
       return resolved;

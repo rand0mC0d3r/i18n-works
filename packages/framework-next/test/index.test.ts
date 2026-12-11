@@ -1,6 +1,7 @@
 import i18nWorks from "@i18n-works/bundler-webpack";
 
 import { withI18nWorks } from "../src/index.js";
+import nextLoader from "../src/next-loader.js";
 
 vi.mock(import("@i18n-works/bundler-webpack"), () => ({
   default: vi.fn<() => { apply: () => void }>((): { apply: () => void } => ({ apply: (): void => undefined })),
@@ -39,5 +40,33 @@ describe("withI18nWorks", () => {
 
   it("preserves other Next.js config properties", () => {
     expect(withI18nWorks({ reactStrictMode: true })).toMatchObject({ reactStrictMode: true });
+  });
+
+  it("adds the resource pre-loader and runtime alias", () => {
+    const nextConfig = withI18nWorks();
+    const webpackConfig = nextConfig.webpack?.({ plugins: [] }, context);
+    const rules = webpackConfig?.module?.rules;
+
+    expect(Array.isArray(rules)).toBeTruthy();
+    expect(rules).toHaveLength(1);
+    expect(webpackConfig?.resolve?.alias?.["i18n-works/runtime"]).toBeTypeOf("string");
+  });
+});
+
+describe("nextLoader", () => {
+  it("restores the resource path and forwards source", () => {
+    let result: Buffer | string | undefined;
+    const context = {
+      callback: (_error: Error | null, content?: Buffer | string): void => {
+        result = content;
+      },
+      resource: "",
+      resourcePath: "/app/page.tsx",
+    };
+
+    nextLoader.call(context, "export default function Page() {}");
+
+    expect(context.resource).toBe("/app/page.tsx");
+    expect(result).toBe("export default function Page() {}");
   });
 });

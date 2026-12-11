@@ -1,4 +1,10 @@
 {
-  "messages": {},
-  "sources": {}
+  "messages": {
+    "msg_539cf099d7284a2b": "Willkommen bei Next.js",
+    "msg_d0676d94c89c406a": "{count} Dateien"
+  },
+  "sources": {
+    "msg_539cf099d7284a2b": "Welcome to Next.js",
+    "msg_d0676d94c89c406a": "{count} files"
+  }
 }
