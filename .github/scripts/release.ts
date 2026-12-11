@@ -47,6 +47,7 @@ interface PackageJson {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
+  repository?: { directory?: string; type: string; url: string };
   version?: string;
 }
 
@@ -211,6 +212,14 @@ function setVersionCommand(version: string): void {
   for (const file of MANIFESTS) {
     const manifest = JSON.parse(readFileSync(file, "utf8")) as PackageJson;
     manifest.version = version;
+    if (file !== join(REPOSITORY_ROOT, "package.json")) {
+      const directory = file.slice(join(REPOSITORY_ROOT, "packages").length + 1, -"/package.json".length);
+      manifest.repository = {
+        directory: join("packages", directory),
+        type: "git",
+        url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
+      };
+    }
     for (const dependencies of [manifest.dependencies ?? {}, manifest.devDependencies ?? {}]) {
       for (const name of Object.keys(dependencies)) {
         if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;

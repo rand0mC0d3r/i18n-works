@@ -30,8 +30,16 @@ async function writePackageFixture(dir: string): Promise<void> {
   );
 }
 
-async function readManifest(file: string): Promise<{ dependencies: Record<string, string>; version: string }> {
-  return JSON.parse(await readFile(file, "utf8")) as { dependencies: Record<string, string>; version: string };
+async function readManifest(file: string): Promise<{
+  dependencies: Record<string, string>;
+  repository?: { directory?: string; type: string; url: string };
+  version: string;
+}> {
+  return JSON.parse(await readFile(file, "utf8")) as {
+    dependencies: Record<string, string>;
+    repository?: { directory?: string; type: string; url: string };
+    version: string;
+  };
 }
 
 beforeEach(async () => {
@@ -67,6 +75,11 @@ describe("release set-version", () => {
     expect(frameworkNext.dependencies).toStrictEqual({
       "@i18n-works/bundler-webpack": "0.1.50",
       "@i18n-works/runtime": "0.1.50",
+    });
+    expect(frameworkNext.repository).toStrictEqual({
+      directory: "packages/framework-next",
+      type: "git",
+      url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
     });
   });
 });
