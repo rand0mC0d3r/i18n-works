@@ -10,7 +10,8 @@
 //     Prints a Markdown coverage table from a Vitest json-summary report.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const FIELD = "\u001F";
 const RECORD = "\u001E";
@@ -187,23 +188,21 @@ function nextVersionCommand(): void {
 }
 
 // Every package in the repo ships at the same version. Internal @i18n-works/* dependencies are pinned exactly to it.
+const REPOSITORY_ROOT = join(import.meta.dirname, "../..");
 const MANIFESTS = [
-  "package.json",
-  "packages/core/package.json",
-  "packages/runtime/package.json",
-  "packages/compiler/package.json",
-  "packages/providers/package.json",
-  "packages/cli/package.json",
-  "packages/framework-svelte/package.json",
-  "packages/framework-vue/package.json",
-  "packages/framework-astro/package.json",
-  "packages/unplugin/package.json",
-  "packages/bundler-vite/package.json",
-  "packages/bundler-bun/package.json",
-  "packages/bundler-esbuild/package.json",
-  "packages/bundler-rollup/package.json",
-  "packages/bundler-webpack/package.json",
-  "packages/bundler-rspack/package.json",
+  join(REPOSITORY_ROOT, "package.json"),
+  ...readdirSync(join(REPOSITORY_ROOT, "packages"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .toSorted((a, b) => a.name.localeCompare(b.name))
+    .map((entry) => join(REPOSITORY_ROOT, "packages", entry.name, "package.json"))
+    .filter((file) => {
+      try {
+        readFileSync(file);
+        return true;
+      } catch {
+        return false;
+      }
+    }),
 ];
 const INTERNAL_SCOPE = "@i18n-works/";
 
