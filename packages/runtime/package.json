@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/runtime",
-  "version": "0.1.53",
+  "version": "0.1.54",
   "description": "Browser runtime and locale formatting for i18n-works",
   "keywords": [
     "i18n",
