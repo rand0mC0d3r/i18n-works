@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/framework-astro",
-  "version": "0.1.52",
+  "version": "0.1.53",
   "description": "Astro source adapter for i18n-works: extracts t() calls from .astro components",
   "keywords": [
     "astro",
@@ -15,9 +15,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/framework-astro",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/framework-astro"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -39,7 +39,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "0.1.52"
+    "@i18n-works/compiler": "0.1.53"
   },
   "devDependencies": {
     "@astrojs/compiler": "4.0.0",
