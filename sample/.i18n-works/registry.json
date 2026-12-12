@@ -1,0 +1,16 @@
+{
+  "costs": {},
+  "entries": {
+    "msg_c919d763fd5f4a4a": {
+      "component": "App",
+      "fingerprint": "71d566f4ab3a6b0a4824fc48",
+      "firstSeen": "2026-12-12T19:08:48.429Z",
+      "id": "msg_c919d763fd5f4a4a",
+      "lastSeen": "2026-12-12T19:08:48.429Z",
+      "location": "/home/bogdan/git/i18n-works/sample/src/main.tsx:119",
+      "source": "Hello React",
+      "status": "active"
+    }
+  },
+  "version": 1
+}
