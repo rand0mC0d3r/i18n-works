@@ -10,6 +10,7 @@ Standing rules still apply: `bun run check` must be green and package/source cov
 - Run it with `bun run benchmark`; use `--iterations`, `--warmup`, `--fixture-size`, `--json`, and `--markdown` for reproducible reports.
 - The harness compares runtime formatting for i18n-works, i18next, react-intl, vue-i18n and Lingui. It includes next-intl and Paraglide JS as compare-only projects because their application-generated runtimes require framework-specific fixtures.
 - Always compare median and p95 across at least 10 iterations. Installed package directory sizes are package sizes, not production bundle sizes.
+- Package-size collection treats a missing `dist/` directory as zero bytes, so the benchmark test is valid in source-only checkouts and CI jobs before the build step.
 
 ## 2026-12-05: hand-rolled validator in place of arktype
 
