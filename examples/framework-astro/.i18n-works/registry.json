@@ -6,7 +6,7 @@
       "fingerprint": "334906c15c1e6ae3b5214e1d",
       "firstSeen": "2026-12-05T21:29:12.761Z",
       "id": "msg_affa50ce99a44294",
-      "lastSeen": "2026-12-12T10:01:04.156Z",
+      "lastSeen": "2026-12-12T10:42:30.085Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-astro/src/pages/index.astro:97",
       "source": "Save",
       "status": "active"
@@ -16,7 +16,7 @@
       "fingerprint": "76e204f397b86dae495053ce",
       "firstSeen": "2026-12-05T21:29:12.761Z",
       "id": "msg_aa9e4a4781014553",
-      "lastSeen": "2026-12-12T10:01:04.156Z",
+      "lastSeen": "2026-12-12T10:42:30.085Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-astro/src/pages/index.astro:129",
       "source": "Save the current document",
       "status": "active"
@@ -26,7 +26,7 @@
       "fingerprint": "a0edd07f68b11dbac2ba3da6",
       "firstSeen": "2026-12-05T21:29:12.761Z",
       "id": "msg_c0632ec37b8248d9",
-      "lastSeen": "2026-12-12T10:01:04.156Z",
+      "lastSeen": "2026-12-12T10:42:30.085Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-astro/src/pages/index.astro:162",
       "source": "Hello {name}",
       "status": "active"

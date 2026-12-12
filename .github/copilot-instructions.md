@@ -4,6 +4,8 @@
 
 Keep every entry in `dependencies` and `devDependencies` in [package.json](../package.json), in [documentation/package.json](../documentation/package.json), and in every `package.json` under [examples/](../examples) on its latest version.
 
+- Perform this dependency audit at the start of every working day and keep all package manifests and lockfiles up to date on the latest available versions.
+- Run `bun outdated` at the repository root and in `examples/framework-react`, run `npm outdated` in `documentation/` and every other example with a `package-lock.json`, and compare the results before starting other work.
 - Check for updates before starting new work, and update any package that has a newer version. Use the package manager of each directory: `bun outdated` at the root and in `examples/framework-react` (bun.lock), and `npm outdated` in `documentation/` and the other examples (package-lock.json).
 - Update the examples and documentation together with the root packages, not as a separate task, so the whole repository stays on the latest versions.
 - If an update needs code changes or migrations (breaking API changes, config changes, renamed exports), stop all other active tasks and focus on the update first, with priority, until it is done.

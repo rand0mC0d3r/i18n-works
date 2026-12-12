@@ -44,7 +44,7 @@
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.60.2",
-    "tsdown": "0.23.9"
+    "tsdown": "0.23.10"
   },
   "peerDependencies": {
     "svelte": ">=5.0.0"

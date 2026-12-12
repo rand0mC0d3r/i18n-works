@@ -44,7 +44,7 @@
   "devDependencies": {
     "@astrojs/compiler": "4.0.0",
     "rollup-plugin-visualizer": "7.3.0",
-    "tsdown": "0.23.9"
+    "tsdown": "0.23.10"
   },
   "peerDependencies": {
     "@astrojs/compiler": ">=2.4.0"

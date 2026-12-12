@@ -6,7 +6,7 @@
       "fingerprint": "c17597742ab59e9531c05060",
       "firstSeen": "2026-12-08T20:31:48.159Z",
       "id": "msg_24b284d4c40642d5",
-      "lastSeen": "2026-12-12T10:01:00.583Z",
+      "lastSeen": "2026-12-12T10:42:27.263Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-rspack/src/main.js:113",
       "source": "Built with {bundler} and i18n-works",
       "status": "active"
@@ -16,7 +16,7 @@
       "fingerprint": "012bbf1a011d972939ea2b9c",
       "firstSeen": "2026-12-08T20:31:48.159Z",
       "id": "msg_828ad20c2de44cd3",
-      "lastSeen": "2026-12-12T10:01:00.583Z",
+      "lastSeen": "2026-12-12T10:42:27.263Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-rspack/src/main.js:215",
       "source": "{count} files translated",
       "status": "active"

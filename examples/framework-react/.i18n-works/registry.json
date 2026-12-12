@@ -112,6 +112,25 @@
       "outputTokens": 1583,
       "provider": "anthropic",
       "sourceLocale": "en"
+    },
+    "call_384fd2b71566401b": {
+      "at": "2026-12-12T10:42:42.759Z",
+      "id": "call_384fd2b71566401b",
+      "ids": [
+        "msg_f355c3f7c00743bd",
+        "msg_4018e567cbe446b1",
+        "msg_e9fd23bd43754fb5",
+        "msg_d0854e07549f46bf",
+        "msg_a5e186ee88524ed0",
+        "msg_d35a7c066f234410"
+      ],
+      "locale": "en",
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "sourceLocale": "en",
+      "inputTokens": 982,
+      "outputTokens": 1131,
+      "cost": 0.0006637
     }
   },
   "entries": {
@@ -120,7 +139,7 @@
       "fingerprint": "07d063673ec09451f1364e37",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_8da6c62a9b6c404a",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/main.tsx:653",
       "source": "Language",
       "status": "active"
@@ -130,7 +149,7 @@
       "fingerprint": "c09c9958e7bf1061064b999b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_3e0f6720ad674ecc",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:253",
       "source": "Welcome back, {firstName} {lastName}",
       "status": "active"
@@ -140,7 +159,7 @@
       "fingerprint": "c09c9958e7bf1061064b999b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_a33b20de3efe4e3d",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3195",
       "source": "Welcome back, {firstName} {lastName}",
       "status": "active"
@@ -150,7 +169,7 @@
       "fingerprint": "2269ab472153e1cc43fc8eaf",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_e8a35b0ad5c44b20",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:944",
       "source": "{gender, select, male {He} female {She} other {They}}",
       "status": "active"
@@ -160,7 +179,7 @@
       "fingerprint": "7912acb862b06a19e6e6595a",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_923318e749b24471",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1105",
       "source": "Online",
       "status": "active"
@@ -170,7 +189,7 @@
       "fingerprint": "267c143ff40c44057705ac71",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_aa998498e3f34042",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1139",
       "source": "Offline",
       "status": "active"
@@ -180,7 +199,7 @@
       "fingerprint": "72929b5cd5830d3f24b73bb4",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_0b9c61aa92284ebe",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1171",
       "source": "Busy",
       "status": "active"
@@ -190,7 +209,7 @@
       "fingerprint": "54cec7d9284a080602ad51d7",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_07e8680677044205",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1201",
       "source": "Unknown",
       "status": "active"
@@ -200,7 +219,7 @@
       "fingerprint": "00ba3e2450fb2bd5146eebd4",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_466162dd47aa422d",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1332",
       "source": "Administrator",
       "status": "active"
@@ -210,7 +229,7 @@
       "fingerprint": "f468381fe74beef6535cde33",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_02c446f9b48344e4",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1372",
       "source": "Editor",
       "status": "active"
@@ -220,7 +239,7 @@
       "fingerprint": "a229372041edd7d8cda0c9c6",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_b2d10d6412b7468f",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1405",
       "source": "Viewer",
       "status": "active"
@@ -230,7 +249,7 @@
       "fingerprint": "0a451b42503e84b7d070f4d0",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_71be891a2c254792",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1437",
       "source": "User",
       "status": "active"
@@ -240,7 +259,7 @@
       "fingerprint": "814729fa4c1f5cf02f3e035c",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_ea354074c68e4d24",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1498",
       "source": "{platform, select, ios {iOS} android {Android} web {Web} other {Unknown platform}}",
       "status": "active"
@@ -250,7 +269,7 @@
       "fingerprint": "043af0928b3e4cd6ca875d61",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_ce2ee8a852a84ff2",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:1620",
       "source": "{theme, select, dark {Dark mode} light {Light mode} other {System default}}",
       "status": "active"
@@ -260,7 +279,7 @@
       "fingerprint": "db840709dd6e9017c17423f5",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_65d9b4c1af4e4c2e",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:2461",
       "source": "Hello",
       "status": "active"
@@ -270,7 +289,7 @@
       "fingerprint": "a0edd07f68b11dbac2ba3da6",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_12c7a243b3cf4fb8",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:2495",
       "source": "Hello {name}",
       "status": "active"
@@ -281,7 +300,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "Be very formal. This is for royalties. Fell free to add royal words",
       "id": "msg_f355c3f7c00743bd",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:2567",
       "source": "Hello {name}",
       "status": "active"
@@ -292,7 +311,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "Speak like with a friend you are very close to, using casual and familiar language",
       "id": "msg_4018e567cbe446b1",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:2782",
       "source": "Hello {name}",
       "status": "active"
@@ -303,7 +322,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "Speak like in the army, using strict and disciplined language",
       "id": "msg_e9fd23bd43754fb5",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3012",
       "source": "Hello {name}",
       "status": "active"
@@ -315,7 +334,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "Use 'Meeting' when count = 0",
       "id": "msg_d0854e07549f46bf",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3394",
       "source": "{count} hours",
       "status": "active"
@@ -326,7 +345,7 @@
       "fingerprint": "f5c0ffe545d23b0dc53ea73b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_fd87c7b108f94044",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3487",
       "source": "{count} items",
       "status": "active"
@@ -337,7 +356,7 @@
       "fingerprint": "f5c0ffe545d23b0dc53ea73b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_0a0a75ad396f4689",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3552",
       "source": "{count} items",
       "status": "active"
@@ -348,7 +367,7 @@
       "fingerprint": "f5c0ffe545d23b0dc53ea73b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_f751fde5a6c74241",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3609",
       "source": "{count} items",
       "status": "active"
@@ -359,7 +378,7 @@
       "fingerprint": "f5c0ffe545d23b0dc53ea73b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_f38512041e1b430c",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3666",
       "source": "{count} items",
       "status": "active"
@@ -369,7 +388,7 @@
       "fingerprint": "9aa66d497104168bf82f8b20",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_6bf4bc3fbe0f4c67",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3774",
       "source": "{count, plural, =0 {Empty} =1 {Just one} =2 {A pair} other {# items}}",
       "status": "active"
@@ -379,7 +398,7 @@
       "fingerprint": "24e643a7bb99e1b20fd780ea",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_1faa3b385e0e4c18",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:3896",
       "source": "{count, plural, offset:1 =0 {Nobody} =1 {Only you} one {You and one other} other {You and # others}}",
       "status": "active"
@@ -389,7 +408,7 @@
       "fingerprint": "e70f2183dc8dcf79f715fcf4",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_f96e16d4f8934f2e",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:4087",
       "source": "{position, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
       "status": "active"
@@ -399,7 +418,7 @@
       "fingerprint": "a5cb894a816e0a855ac80028",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_02ed95942490425f",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:4397",
       "source": "{gender, select, male {He has {count, plural, one {# file} other {# files}}} female {She has {count, plural, one {# file} other {# files}}} other {They have {count, plural, one {# file} other {# files}}}}",
       "status": "active"
@@ -409,7 +428,7 @@
       "fingerprint": "391d24a46768f981c41625d9",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_330dbac675fe4592",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:4818",
       "source": "{count, plural, one {{gender, select, male {He has one file} female {She has one file} other {They have one file}}} other {{gender, select, male {He has # files} female {She has # files} other {They have # files}}}}",
       "status": "active"
@@ -419,7 +438,7 @@
       "fingerprint": "5ce618724f61e4790b42f45d",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_3b10fdc7c6c94f37",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:5206",
       "source": "{user} uploaded {count, plural, one {# file} other {# files}} to {folder}",
       "status": "active"
@@ -429,7 +448,7 @@
       "fingerprint": "e686e1f3a35def801b3e39e2",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_43fc525f2aa048d5",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:5436",
       "source": "{name} has {unread, plural, =0 {no unread messages} one {# unread message} other {# unread messages}} and {total} total messages",
       "status": "active"
@@ -439,7 +458,7 @@
       "fingerprint": "605f2d8815182f30439f0ede",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_46c9782e5ff54693",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:5763",
       "source": "{count, plural, one {# item costs {price} EUR} other {# items cost {price} EUR each}}",
       "status": "active"
@@ -449,7 +468,7 @@
       "fingerprint": "06cedc2dc733de866332fc05",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_759b94a68d3e4aff",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:5998",
       "source": "Balance: {amount, number}",
       "status": "active"
@@ -459,7 +478,7 @@
       "fingerprint": "97a552b4d05dc44df9f07648",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_8cded6c2bdb14402",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6077",
       "source": "Balance: {amount, number, integer}",
       "status": "active"
@@ -469,7 +488,7 @@
       "fingerprint": "72620678cd34442192863f08",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_7ebf76e9e1a0469d",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6165",
       "source": "Discount: {discount, number, percent}",
       "status": "active"
@@ -479,7 +498,7 @@
       "fingerprint": "f19a2ff959f768a4facbf577",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_52f533aba020424d",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6252",
       "source": "Price: {price, number, currency}",
       "status": "active"
@@ -489,7 +508,7 @@
       "fingerprint": "a966828a9a87068e9a7ac9e2",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_b5e45dbd863d4297",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6333",
       "source": "Price: {price, number, EUR}",
       "status": "active"
@@ -499,7 +518,7 @@
       "fingerprint": "41c8f868bb6b72e810ae371f",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_0ab43b4b422d4b98",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6409",
       "source": "Price: {price, number, GBP}",
       "status": "active"
@@ -509,7 +528,7 @@
       "fingerprint": "b08d47923bd90a2ffba3d05e",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_378817ec47d64fdb",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6485",
       "source": "Scientific: {value, number, scientific}",
       "status": "active"
@@ -519,7 +538,7 @@
       "fingerprint": "14916a771ec9b36051ff1a12",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_29945d14c7564613",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6614",
       "source": "Today is {date, date}",
       "status": "active"
@@ -529,7 +548,7 @@
       "fingerprint": "2f779e190602b2e60e2a8994",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_1e84572d15ed4653",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6687",
       "source": "Date: {date, date, short}",
       "status": "active"
@@ -539,7 +558,7 @@
       "fingerprint": "983566c4a4751c581ff8243f",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_ce269ab2819044b4",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6764",
       "source": "Date: {date, date, medium}",
       "status": "active"
@@ -549,7 +568,7 @@
       "fingerprint": "ab45f78bbf3a33dd293b0966",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_9fef960321b541f1",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6842",
       "source": "Date: {date, date, long}",
       "status": "active"
@@ -559,7 +578,7 @@
       "fingerprint": "950c2fbf650958b22ded2d5e",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_f051f34e5bca4561",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6918",
       "source": "Date: {date, date, full}",
       "status": "active"
@@ -569,7 +588,7 @@
       "fingerprint": "78184c5430c675b7dbd6635e",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_b987df134b6b4e56",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:6994",
       "source": "Time: {time, time, short}",
       "status": "active"
@@ -579,7 +598,7 @@
       "fingerprint": "81c43f23ecec092295674eea",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_69eae53921074fe9",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7084",
       "source": "Updated {date, date, short} at {time, time, short}",
       "status": "active"
@@ -589,7 +608,7 @@
       "fingerprint": "c54e95b7bcdc09e46b55ca4b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_9caf4f0deb8c4c3e",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7297",
       "source": "{count, plural, one {# second ago} other {# seconds ago}}",
       "status": "active"
@@ -599,7 +618,7 @@
       "fingerprint": "c8d25940e5b3a70333d2ae7d",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_15b48e3248394ba0",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7394",
       "source": "{count, plural, =0 {Now} one {# second ago} other {# seconds ago}}",
       "status": "active"
@@ -611,7 +630,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "Use word 'Now' when count = 0",
       "id": "msg_a5e186ee88524ed0",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7500",
       "source": "{count} minutes ago",
       "status": "active"
@@ -622,7 +641,7 @@
       "fingerprint": "bff9b86a1dd0dde35e7c2088",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_0f68d3a24148442f",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7594",
       "source": "{count} seconds ago",
       "status": "active"
@@ -632,7 +651,7 @@
       "fingerprint": "d5868456357b49e3c76df441",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_8b396f4b652d451d",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7666",
       "source": "{count, plural, one {# minute remaining} other {# minutes remaining}}",
       "status": "active"
@@ -642,7 +661,7 @@
       "fingerprint": "23415ffa2a2f03f83c37c197",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_7c655383a51f4a59",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7775",
       "source": "{count, plural, =0 {Never} one {Once} other {# times}}",
       "status": "active"
@@ -652,7 +671,7 @@
       "fingerprint": "4afdbfff2df505018557b249",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_55697ab807244688",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:7869",
       "source": "{count, plural, one {# person online} other {# people online}}",
       "status": "active"
@@ -662,7 +681,7 @@
       "fingerprint": "0f4b26a07e97e00c5d17eb66",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_a6a5b2c1a9be4b99",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8013",
       "source": "This is '{not a variable}'",
       "status": "active"
@@ -673,7 +692,7 @@
       "fingerprint": "df31ea28eab02b13dfedcda7",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_ca48a41795d54308",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8068",
       "source": "You're viewing {count} documents",
       "status": "active"
@@ -683,7 +702,7 @@
       "fingerprint": "746dd2541ce548d3b2a4c748",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_698bdfb60369413a",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8141",
       "source": "Your balance is '{' {amount} '}'",
       "status": "active"
@@ -694,7 +713,7 @@
       "fingerprint": "10ad5f6f526267e303e3331b",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_8cb50dcbd2bf49e8",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8219",
       "source": "There is {count} file",
       "status": "active"
@@ -704,7 +723,7 @@
       "fingerprint": "3b13e899c016653a9492497e",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_02f59c2682fe4291",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8336",
       "source": "{count, plural, =0 {No documents selected} one {# document selected} other {# documents selected}}",
       "status": "active"
@@ -715,7 +734,7 @@
       "fingerprint": "60f871b626c1a5804581884f",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_cde9bb176af44217",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8512",
       "source": "{count} document selected",
       "status": "active"
@@ -725,7 +744,7 @@
       "fingerprint": "189939fd876294036960b8fe",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_6f03a0fbf3d143fb",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8592",
       "source": "{name} {gender, select, male {uploaded} female {uploaded} other {uploaded}} {count, plural, one {# photo} other {# photos}}",
       "status": "active"
@@ -736,7 +755,7 @@
       "fingerprint": "3b8a78f757f18b19a3c7172c",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_d217d260082b457f",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:8915",
       "source": "{name} uploaded {count} photo",
       "status": "active"
@@ -746,7 +765,7 @@
       "fingerprint": "0e3f47590b6fe49e0246c853",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_901741b951a34eba",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:9095",
       "source": "{count, plural, =0 {You have no notifications} one {You have # notification} other {You have # notifications}}",
       "status": "active"
@@ -757,7 +776,7 @@
       "fingerprint": "a6fb295ee357c9a82b942b4f",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_2a42a34005c14026",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:9299",
       "source": "You have {count} notifications",
       "status": "active"
@@ -767,7 +786,7 @@
       "fingerprint": "e44dc70b9b943234f0a345fc",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_3b223e24f47b405b",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:9384",
       "source": "{count, plural, =0 {Nobody is editing this document} one {{name} is editing this document} other {{name} and # others are editing this document}}",
       "status": "active"
@@ -779,7 +798,7 @@
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "hint": "When count > 0, then say {name} and #-1 others are editing this document. When count = 0, then say Nobody is editing this document.",
       "id": "msg_d35a7c066f234410",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:9712",
       "source": "{name} is editing this document",
       "status": "active"
@@ -789,7 +808,7 @@
       "fingerprint": "58a7fc9a6ca4fdd1f9398241",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_94a3f6790a4a418a",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:10062",
       "source": "{used, number} MB used out of {total, number} MB ({percentage, number, percent})",
       "status": "active"
@@ -799,7 +818,7 @@
       "fingerprint": "eb0ea036c976d91953381064",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_3220cdeecf9542b0",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:10297",
       "source": "{role, select, owner {You own this album} editor {You can edit this album} viewer {You can view this album} other {You have no access to this album}}",
       "status": "active"
@@ -809,7 +828,7 @@
       "fingerprint": "22fc2a0252c52a62b5af086e",
       "firstSeen": "2026-12-05T13:57:56.026Z",
       "id": "msg_ebbefe9ed7b8417a",
-      "lastSeen": "2026-12-12T10:01:13.059Z",
+      "lastSeen": "2026-12-12T10:42:37.824Z",
       "location": "/home/bogdan/git/i18n-works/examples/framework-react/src/components/DocumentDashboard.tsx:10594",
       "source": "{role, select, admin {{count, plural, one {Delete # user} other {Delete # users}}} user {{count, plural, one {Remove # item} other {Remove # items}}} other {Action unavailable}}",
       "status": "active"

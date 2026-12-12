@@ -46,7 +46,7 @@
   "devDependencies": {
     "@rspack/core": "2.3.7",
     "rollup-plugin-visualizer": "7.3.0",
-    "tsdown": "0.23.9"
+    "tsdown": "0.23.10"
   },
   "peerDependencies": {
     "@rspack/core": ">=2.0.0"

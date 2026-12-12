@@ -6,7 +6,7 @@
       "fingerprint": "c17597742ab59e9531c05060",
       "firstSeen": "2026-12-08T20:31:46.549Z",
       "id": "msg_a55e1d1d34144526",
-      "lastSeen": "2026-12-12T10:00:59.739Z",
+      "lastSeen": "2026-12-12T10:42:26.518Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-esbuild/src/main.js:114",
       "source": "Built with {bundler} and i18n-works",
       "status": "active"
@@ -16,7 +16,7 @@
       "fingerprint": "012bbf1a011d972939ea2b9c",
       "firstSeen": "2026-12-08T20:31:46.549Z",
       "id": "msg_b4277d1e65b1436c",
-      "lastSeen": "2026-12-12T10:00:59.739Z",
+      "lastSeen": "2026-12-12T10:42:26.518Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-esbuild/src/main.js:216",
       "source": "{count} files translated",
       "status": "active"
