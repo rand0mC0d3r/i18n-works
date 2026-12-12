@@ -17,7 +17,7 @@ const context = {
 describe("withI18nWorks", () => {
   it("adds the webpack plugin to an empty Next.js config", () => {
     const nextConfig = withI18nWorks();
-    const webpackConfig = nextConfig.webpack?.({ plugins: [] }, context);
+    const webpackConfig = nextConfig.webpack?.({}, context);
 
     expect(i18nWorks).toHaveBeenCalledOnce();
     expect(webpackConfig?.plugins).toHaveLength(1);
@@ -68,5 +68,30 @@ describe("nextLoader", () => {
 
     expect(context.resource).toBe("/app/page.tsx");
     expect(result).toBe("export default function Page() {}");
+  });
+
+  it("keeps the existing resource when resourcePath is absent, and forwards source when neither is set", () => {
+    const outputs: (Buffer | string | undefined)[] = [];
+    const withResource = {
+      callback: (_error: Error | null, content?: Buffer | string): void => {
+        outputs.push(content);
+      },
+      resource: "/app/existing.tsx",
+    };
+    const withoutResource: {
+      callback: (error: Error | null, content?: Buffer | string) => void;
+      resource?: string;
+    } = {
+      callback: (_error: Error | null, content?: Buffer | string): void => {
+        outputs.push(content);
+      },
+    };
+
+    nextLoader.call(withResource, "const a = 1;");
+    nextLoader.call(withoutResource, "const b = 2;");
+
+    expect(withResource.resource).toBe("/app/existing.tsx");
+    expect(withoutResource.resource).toBeUndefined();
+    expect(outputs).toStrictEqual(["const a = 1;", "const b = 2;"]);
   });
 });

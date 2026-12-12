@@ -20,6 +20,7 @@ describe("formatMessage", () => {
     expect(formatMessage("Price: {price, number, currency}", "en-GB", { price: 129.99 })).toBe("Price: £129.99");
     expect(formatMessage("Price: {price, number, currency}", "ja-JP", { price: 129.99 })).toBe("Price: ￥130");
     expect(formatMessage("Price: {price, number, currency}", "en-CA", { price: 129.99 })).toBe("Price: $129.99");
+    expect(formatMessage("Price: {price, number, currency}", "en-AU", { price: 129.99 })).toBe("Price: $129.99");
     expect(formatMessage("Price: {price, number, currency}", "en-IN", { price: 129.99 })).toBe("Price: ₹129.99");
     expect(formatMessage("Price: {price, number, currency}", "zh-CN", { price: 129.99 })).toBe("Price: ¥129.99");
     expect(formatMessage("Price: {price, number, currency}", "es", { price: 129.99 })).toBe("Price: 129,99\u00A0€");
@@ -67,9 +68,14 @@ describe("formatAutoPluralMessage", () => {
 describe("formatAutoPluralMessage English wording", () => {
   it("handles irregular English noun fallback patterns", () => {
     expect(formatAutoPluralMessage("{count} categories", "en", { count: 1 })).toBe("1 category");
+    expect(formatAutoPluralMessage("{count} CATEGORIES", "en", { count: 1 })).toBe("1 CATEGORY");
+    expect(formatAutoPluralMessage("{count} CATEGORY", "en", { count: 2 })).toBe("2 CATEGORIES");
     expect(formatAutoPluralMessage("{count} classes", "en", { count: 1 })).toBe("1 class");
+    expect(formatAutoPluralMessage("{count} class", "en", { count: 2 })).toBe("2 classes");
+    expect(formatAutoPluralMessage("{count} cases", "en", { count: 1 })).toBe("1 case");
     expect(formatAutoPluralMessage("{count} buses", "en", { count: 1 })).toBe("1 bus");
     expect(formatAutoPluralMessage("{count} boxes", "en", { count: 1 })).toBe("1 box");
+    expect(formatAutoPluralMessage("{count} box", "en", { count: 2 })).toBe("2 boxes");
   });
 
   it("preserves prefix wording and handles missing counts", () => {
@@ -85,14 +91,17 @@ describe("formatAutoPluralMessage English wording", () => {
     expect(formatAutoPluralMessage("There ſis {count} file", "en", { count: 2 })).toBe("There ſis 2 files");
     expect(formatAutoPluralMessage("there is {count} file", "en", { count: 2 })).toBe("there are 2 files");
     expect(formatAutoPluralMessage("THERE IS {count} file", "en", { count: 2 })).toBe("THERE ARE 2 files");
+    expect(formatAutoPluralMessage("There Are {count} files", "en", { count: 1 })).toBe("There Is 1 file");
   });
 
   it("generalizes English verb and noun inflections in count fallbacks", () => {
     expect(formatAutoPluralMessage("She has {count} child", "en", { count: 1 })).toBe("She has 1 child");
     expect(formatAutoPluralMessage("She has {count} child", "en", { count: 2 })).toBe("She has 2 children");
+    expect(formatAutoPluralMessage("She has {count} Child", "en", { count: 2 })).toBe("She has 2 Children");
     expect(formatAutoPluralMessage("She has {count} person", "en", { count: 2 })).toBe("She has 2 people");
     expect(formatAutoPluralMessage("They have {count} mouse", "en", { count: 1 })).toBe("They have 1 mouse");
     expect(formatAutoPluralMessage("There are {count} people", "en", { count: 1 })).toBe("There is 1 person");
+    expect(formatAutoPluralMessage("There are {count} People", "en", { count: 1 })).toBe("There is 1 Person");
     expect(formatAutoPluralMessage("There are {count} children", "en", { count: 2 })).toBe("There are 2 children");
     expect(formatAutoPluralMessage("THERE ARE {count} PEOPLE", "en", { count: 1 })).toBe("THERE IS 1 PERSON");
     expect(formatAutoPluralMessage("There are {count} category", "en", { count: 2 })).toBe("There are 2 categories");

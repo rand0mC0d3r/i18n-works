@@ -21,11 +21,7 @@ commentLineStrategy = "singleLine"
 [lint]
 plugins = ["unused-imports", "import", "perfectionist"]
 typeAware = true
-ignorePatterns = [
-  "scripts/install-i18n-works.mjs",
-  "documentation/**",
-  "examples/**",
-]
+ignorePatterns = ["scripts/install-i18n-works.mjs", "documentation/**", "examples/**"]
 
 [lint.categories]
 suspicious = "error"
@@ -95,48 +91,12 @@ restriction = "error"
 "import/no-restricted-paths" = [
   "error",
   { zones = [
-    { target = "./packages/bundler-bun", from = [
-      "./packages/bundler-esbuild",
-      "./packages/bundler-rollup",
-      "./packages/bundler-rspack",
-      "./packages/bundler-vite",
-      "./packages/bundler-webpack",
-    ], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-esbuild", from = [
-      "./packages/bundler-bun",
-      "./packages/bundler-rollup",
-      "./packages/bundler-rspack",
-      "./packages/bundler-vite",
-      "./packages/bundler-webpack",
-    ], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-rollup", from = [
-      "./packages/bundler-bun",
-      "./packages/bundler-esbuild",
-      "./packages/bundler-rspack",
-      "./packages/bundler-vite",
-      "./packages/bundler-webpack",
-    ], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-rspack", from = [
-      "./packages/bundler-bun",
-      "./packages/bundler-esbuild",
-      "./packages/bundler-rollup",
-      "./packages/bundler-vite",
-      "./packages/bundler-webpack",
-    ], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-vite", from = [
-      "./packages/bundler-bun",
-      "./packages/bundler-esbuild",
-      "./packages/bundler-rollup",
-      "./packages/bundler-rspack",
-      "./packages/bundler-webpack",
-    ], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-webpack", from = [
-      "./packages/bundler-bun",
-      "./packages/bundler-esbuild",
-      "./packages/bundler-rollup",
-      "./packages/bundler-rspack",
-      "./packages/bundler-vite",
-    ], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-bun", from = ["./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-esbuild", from = ["./packages/bundler-bun", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-rollup", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-rspack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-vite", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/bundler-webpack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite"], message = "Bundler packages must not import other bundler packages." },
   ] },
 ]
 
@@ -254,61 +214,28 @@ restriction = "error"
 "unicorn/relative-url-style" = "off"
 "unicorn/switch-case-braces" = "off"
 
-"perfectionist/sort-array-includes" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-array-includes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-classes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-decorators" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-enums" = ["error", { type = "natural", order = "asc" }]
-"perfectionist/sort-export-attributes" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-export-attributes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-exports" = ["error", { type = "natural", order = "asc" }]
-"perfectionist/sort-heritage-clauses" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
-"perfectionist/sort-import-attributes" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-heritage-clauses" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-import-attributes" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-imports" = "off"
 "perfectionist/sort-interfaces" = ["error", { type = "natural", order = "asc" }]
-"perfectionist/sort-intersection-types" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-intersection-types" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-jsx-props" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-maps" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-modules" = "off"
-"perfectionist/sort-named-exports" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
-"perfectionist/sort-named-imports" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
-"perfectionist/sort-object-types" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-named-exports" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-named-imports" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-object-types" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-objects" = ["error", { type = "natural", order = "asc" }]
 "perfectionist/sort-sets" = ["error", { type = "natural", order = "asc" }]
-"perfectionist/sort-switch-case" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
-"perfectionist/sort-union-types" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
-"perfectionist/sort-variable-declarations" = [
-  "error",
-  { type = "natural", order = "asc" },
-]
+"perfectionist/sort-switch-case" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-union-types" = ["error", { type = "natural", order = "asc" }]
+"perfectionist/sort-variable-declarations" = ["error", { type = "natural", order = "asc" }]
 
 # These files keep their written order on purpose: key order is saved to disk (registry.json), sent to the LLM (prompt.ts)
 # or printed by --json (stats.ts), and validator.ts reports issues in shape order.

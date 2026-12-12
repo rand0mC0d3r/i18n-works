@@ -39,9 +39,13 @@ describe("t() calls", () => {
     });
   });
 
-  it("follows an aliased import and an import placed after the call", () => {
-    const code = `export const A = () => tr("Save");\nimport { t as tr } from "virtual:i18n-works";`;
-    expect(sources(code)).toStrictEqual(["Save"]);
+  it("follows an aliased import, string-named import specifier, and an import placed after the call", () => {
+    const code = [
+      `export const A = () => tr("Save") + str("Load");`,
+      `import i18n, { t as tr, "t" as str } from "virtual:i18n-works";`,
+      `void i18n;`,
+    ].join("\n");
+    expect(sources(code)).toStrictEqual(["Save", "Load"]);
   });
 
   it("ignores a t() call whose function is not imported from the runtime module", () => {
@@ -101,6 +105,14 @@ describe("auto-plural and tauto() calls", () => {
       sources(`import { tauto } from "virtual:i18n-works";\nexport const A = () => tauto("Hello", "a", "b");`),
     ).toStrictEqual([]);
   });
+
+  it("skips tt() and tauto() calls whose hint is not a string literal", () => {
+    expect(
+      sources(
+        `import { tauto, tt } from "virtual:i18n-works";\nexport const A = (hint) => [tt("{count} items", { count: 1 }, hint), tauto("Hello", { name: "x" }, hint)];`,
+      ),
+    ).toStrictEqual([]);
+  });
 });
 
 describe("rejected and skipped calls", () => {
@@ -137,8 +149,14 @@ describe("component names", () => {
     expect(moduleLevel.component).toBe("<module>");
   });
 
-  it("names messages in a class method by the enclosing module, not the method", () => {
-    const [message] = extract(`${RUNTIME}class View { render() { return t("Method"); } }`);
-    expect(message.component).toBe("<module>");
+  it("names messages in class or object methods by the enclosing scope, and plain function properties as <anonymous>", () => {
+    const [classMethod] = extract(`${RUNTIME}class View { render() { return t("Method"); } }`);
+    expect(classMethod.component).toBe("<module>");
+    const [shorthandMethod] = extract(`${RUNTIME}const view = { render() { return t("Shorthand"); } };`);
+    expect(shorthandMethod.component).toBe("<module>");
+    const [getter] = extract(`${RUNTIME}const view = { get label() { return t("Getter"); } };`);
+    expect(getter.component).toBe("<module>");
+    const [fnProperty] = extract(`${RUNTIME}const view = { render: function () { return t("FnProp"); } };`);
+    expect(fnProperty.component).toBe("<anonymous>");
   });
 });

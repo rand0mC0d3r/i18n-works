@@ -41,6 +41,30 @@ describe("buildCatalogs hints", () => {
   });
 });
 
+describe("buildCatalogs project instructions", () => {
+  it("forwards project guidance and instructions to the translation provider", async () => {
+    const translate = vi.fn<TranslationProvider["translate"]>(({ messages }) =>
+      Promise.resolve(Object.fromEntries(messages.map((m) => [m.id, `de:${m.source}`]))),
+    );
+
+    await buildCatalogs({
+      ...baseInput,
+      files: [{ file: "App.tsx", messages: [message(1, "Save")] }],
+      guidance: "Keep brand names intact",
+      instructions: "Use formal register",
+      locales: ["de"],
+      provider: { translate },
+    });
+
+    expect(translate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        guidance: "Keep brand names intact",
+        instructions: "Use formal register",
+      }),
+    );
+  });
+});
+
 describe("buildCatalogs hinted sources", () => {
   it("generates a source-locale catalogue for hinted tt() messages only", async () => {
     const hinted = {

@@ -17,8 +17,10 @@ describe("parseAstro", () => {
     expect(() => parseAstro("<p>{const = ;}</p>", "Broken.astro")).toThrow(/^Broken\.astro: /u);
   });
 
-  it("accepts comment-only and whitespace-only expressions", () => {
-    expect(() => parseAstro("<p>{/* a comment */}</p>\n<p>{ }</p>", "Page.astro")).not.toThrow();
+  it("accepts comment-only, empty, and HTML-comment expressions", () => {
+    expect(() =>
+      parseAstro("<p>{/* a comment */}</p>\n<p>{ }</p>\n<p>{}</p>\n<p>{<!-- note -->}</p>", "Page.astro"),
+    ).not.toThrow();
   });
 });
 

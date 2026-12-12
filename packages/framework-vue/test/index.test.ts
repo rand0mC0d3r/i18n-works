@@ -94,6 +94,16 @@ describe("extracting Vue template expressions", () => {
     expect(code.slice(message.valuesStart, message.end - 1)).toBe("{ count }");
   });
 
+  it("ignores slot bindings, valueless directives, empty interpolations, and plain attributes", () => {
+    const code = [
+      '<script setup>\n  import { t } from "virtual:i18n-works";\n</script>',
+      '<template><Comp v-slot="{ item }"><p class="note" v-once>{{ }}</p><button @click.prevent>{{ t("Keep") }}</button></Comp></template>',
+      "",
+    ].join("\n");
+    const messages = extractMessages(code, "Slots.vue", undefined, ADAPTERS);
+    expect(messages.map((m) => m.source)).toStrictEqual(["Keep"]);
+  });
+
   it("skips Vue files that do not import the runtime module", () => {
     expect(
       extractMessages("<template><p>{{ t('Plain') }}</p></template>", "Plain.vue", undefined, ADAPTERS),
@@ -125,5 +135,10 @@ describe("fitting replacements into Vue attributes", () => {
     expect(vueAdapter.fitExpression?.(code, "Save.vue", code.indexOf("t('A"), 'a && "b"')).toBe(
       "a &amp;&amp; &quot;b&quot;",
     );
+  });
+
+  it("leaves replacements untouched when a Vue component has no template block", () => {
+    const code = '<script setup>\n  import { t } from "virtual:i18n-works";\n  const label = t("Only");\n</script>';
+    expect(vueAdapter.fitExpression?.(code, "NoTemplate.vue", code.indexOf('t("Only")'), '"Only"')).toBe('"Only"');
   });
 });

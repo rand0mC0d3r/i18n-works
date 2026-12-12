@@ -71,6 +71,45 @@ describe("rollup plugin", () => {
   });
 });
 
+describe("rollup plugin reporting", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createProject();
+    vi.spyOn(process, "cwd").mockReturnValue(root);
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await rm(root, { force: true, recursive: true });
+  });
+
+  it("reports missing-provider errors and provider warnings through Rollup's hook context", async () => {
+    const failPlugin = createI18nWorksUnplugin(() => ({
+      failOnMissingProvider: true,
+      locales: ["en", "de"],
+      sourceLocale: "en",
+    })).rollup();
+    await expect(runBuild(root, failPlugin)).rejects.toThrow(/Missing 1 de translations/u);
+
+    const onLog = vi.fn<(level: string, log: { message: string }) => void>();
+    const warnPlugin = createI18nWorksUnplugin(() => ({
+      locales: ["en", "de"],
+      provider: {
+        translate: (): Promise<Record<string, string>> => Promise.resolve({}),
+      },
+      sourceLocale: "en",
+    })).rollup();
+    const bundle = await rollup({ input: path.join(root, "src", "app.js"), onLog, plugins: [warnPlugin] });
+    await bundle.close();
+
+    expect(onLog.mock.calls.map(([level, log]) => [level, log.message])).toContainEqual([
+      "warn",
+      expect.stringContaining("no translation"),
+    ]);
+  });
+});
+
 describe("rollup plugin rebuilds", () => {
   let root: string;
 

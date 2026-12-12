@@ -1,4 +1,4 @@
-import { createLocaleLoader, resolveLocale } from "../src/loader.js";
+import { createLocaleLoader, resolveLocale, unwrapDefault } from "../src/loader.js";
 
 describe("resolveLocale", () => {
   it("matches an exact locale case-insensitively", () => {
@@ -61,6 +61,37 @@ describe("createLocaleLoader", () => {
     load.prime("de", { a: "new" });
     await expect(load("de")).resolves.toStrictEqual({ a: "new" });
     expect(loader).not.toHaveBeenCalled();
+  });
+});
+
+describe("createLocaleLoader fallbacks and priming", () => {
+  it("loads the fallback catalogue when the requested locale has no loader", async () => {
+    const load = createLocaleLoader({ en: () => Promise.resolve({ default: { a: "Fallback" } }) }, "en");
+    await expect(load("fr")).resolves.toStrictEqual({ a: "Fallback" });
+  });
+
+  it("keeps a primed catalogue if an earlier in-flight load later fails", async () => {
+    let rejectLoad: ((reason: Error) => void) | undefined;
+    const loader = vi.fn<() => Promise<{ default: Record<string, string> }>>(
+      () =>
+        new Promise((_resolve, reject) => {
+          rejectLoad = reject;
+        }),
+    );
+    const load = createLocaleLoader({ de: loader });
+    const pending = load("de");
+    load.prime("de", { a: "Primed" });
+    rejectLoad?.(new Error("stale failure"));
+    await expect(pending).rejects.toThrow("stale failure");
+    await expect(load("de")).resolves.toStrictEqual({ a: "Primed" });
+    expect(loader).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("unwrapDefault", () => {
+  it("returns a module's default export when present and the module object otherwise", () => {
+    expect(unwrapDefault({ default: { a: "A" } })).toStrictEqual({ a: "A" });
+    expect(unwrapDefault({ a: "A" })).toStrictEqual({ a: "A" });
   });
 });
 

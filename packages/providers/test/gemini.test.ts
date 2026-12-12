@@ -92,6 +92,22 @@ describe("GeminiProvider", () => {
   });
 });
 
+describe("GeminiProvider usage metadata", () => {
+  it("reports undefined token counts when usageMetadata is absent", async () => {
+    const onUsage = vi.fn<(report: UsageReport) => void>();
+    fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern" })));
+    await provider().translate({ ...input([request("a")]), onUsage });
+
+    expect(onUsage).toHaveBeenCalledWith({
+      ids: ["a"],
+      inputTokens: undefined,
+      model: "gemini-test",
+      outputTokens: undefined,
+      provider: "gemini",
+    });
+  });
+});
+
 describe("GeminiProvider response handling", () => {
   it("strips a Markdown code fence around the JSON", async () => {
     fetchMock.mockResolvedValue(generateResponse('```json\n{"a":"Speichern"}\n```'));

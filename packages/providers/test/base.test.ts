@@ -166,4 +166,17 @@ describe("BatchedProvider reply failures", () => {
     await expect(provider({ maxRetries: 1 }).translate(input([request("a")]))).rejects.toThrow("no content");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  it("still reports usage without token counts when the response envelope fails schema validation", async () => {
+    const onUsage = vi.fn<(report: unknown) => void>();
+    fetchMock.mockResolvedValueOnce(Response.json({ unexpected: true }, { status: 200 }));
+    await expect(provider({ maxRetries: 0 }).translate({ ...input([request("a")]), onUsage })).rejects.toThrow(
+      "no content",
+    );
+    expect(onUsage).toHaveBeenCalledWith({
+      ids: ["a"],
+      model: "m",
+      provider: "openai",
+    });
+  });
 });

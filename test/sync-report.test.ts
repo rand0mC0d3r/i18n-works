@@ -1,7 +1,7 @@
 import { emptyLocaleFile } from "@i18n-works/core";
 import type { LocaleTranslation } from "@i18n-works/core";
 import type { BuildResult, Reporter } from "@i18n-works/unplugin";
-import { reportLocales } from "@i18n-works/unplugin";
+import { reporterFor, reportLocales } from "@i18n-works/unplugin";
 import type { Mock } from "vitest";
 
 const translation = (overrides: Partial<LocaleTranslation>): LocaleTranslation => ({
@@ -43,5 +43,25 @@ describe("reportLocales validation results", () => {
     const report = reporter();
     reportLocales(report, resultFor(translation({})), true, undefined);
     expect(report.warn).not.toHaveBeenCalled();
+  });
+
+  it("reports missing provider errors and failed batch warnings", () => {
+    const report = reporter();
+    reportLocales(report, resultFor(translation({ failed: 2, failure: "rate limited", requested: 3 })), false, true);
+    expect(report.error).toHaveBeenCalledWith(expect.stringContaining("Missing 3 de translations"));
+    expect(report.warn).toHaveBeenCalledWith(expect.stringContaining("2 de translation batches failed (rate limited)"));
+  });
+});
+
+describe("reporterFor", () => {
+  it("delegates error, info and warn calls to the underlying logger", () => {
+    const logger = reporter();
+    const wrapped = reporterFor(logger);
+    wrapped.error("err");
+    wrapped.info("inf");
+    wrapped.warn("wrn");
+    expect(logger.error).toHaveBeenCalledWith("err");
+    expect(logger.info).toHaveBeenCalledWith("inf");
+    expect(logger.warn).toHaveBeenCalledWith("wrn");
   });
 });
