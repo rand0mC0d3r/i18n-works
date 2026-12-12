@@ -154,3 +154,4 @@ vite.config.ts.timestamp-*
 .i18n-works/*
 i18n-works.config.js
 !examples/*/i18n-works.config.js
+sample/
