@@ -3,6 +3,8 @@ title: Install in Next.js
 description: Set up i18n-works in Next.js with the webpack bundler and the App or Pages Router.
 ---
 
+![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)
+
 Complete [steps 1 to 3](../) first. Next.js support uses the webpack plugin, so Turbopack builds and development servers are not supported.
 
 ## Install the adapter

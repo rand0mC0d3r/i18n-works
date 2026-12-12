@@ -3,6 +3,8 @@ title: Install with Bun
 description: Set up i18n-works in a project that builds with Bun.build. Add the @i18n-works/bundler-bun plugin to your build, then import t from virtual:i18n-works.
 ---
 
+![Four-step Hello World setup for Bun with i18n-works](../../../../assets/i18n-works/installation/bun.jpg)
+
 Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the Bun-specific steps on this page.
 
 The plugin needs Bun 1.2.22 or later, because it uses the `bun` host of `unplugin`, which Bun added in that release.

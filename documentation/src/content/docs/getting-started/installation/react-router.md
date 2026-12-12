@@ -3,6 +3,8 @@ title: Install in React Router 8
 description: Set up i18n-works in a React Router 8 project. Add i18nWorks() before reactRouter() and set include so the app/ folder is scanned.
 ---
 
+![Four-step Hello World setup for React Router 8 with i18n-works](../../../../assets/i18n-works/installation/react-router.jpg)
+
 Complete [steps 1 to 3](../) first. This page covers the React Router 8 part of step 4.
 
 ## Install React Router 8 and its Vite plugin

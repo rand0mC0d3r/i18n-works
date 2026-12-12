@@ -3,6 +3,8 @@ title: Install in Svelte
 description: Set up i18n-works in a Svelte project with Vite. Install the Svelte compiler and its Vite plugin, add i18nWorks() before svelte(), then import t from virtual:i18n-works.
 ---
 
+![Four-step Hello World setup for Svelte with i18n-works](../../../../assets/i18n-works/installation/svelte.jpg)
+
 Complete [steps 1 to 3](../) first. This page covers the Svelte part of step 4.
 
 ## Install the Svelte adapter, compiler and Vite plugin
