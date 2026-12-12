@@ -14,7 +14,7 @@ interface Cached<T> {
 async function stampOf(file: string): Promise<string | undefined> {
   try {
     const info = await stat(file);
-    return `${info.mtimeMs}:${info.size}`;
+    return `${info.mtimeMs}:${info.ctimeMs}:${info.size}`;
   } catch {
     return undefined;
   }

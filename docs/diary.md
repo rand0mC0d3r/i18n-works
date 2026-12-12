@@ -9,6 +9,12 @@ Lessons from feature work on the plugin: what to remember, which checks caught r
 
 Keep this diary updated as you work. Add a dated entry for each new lesson, and do not store these notes in the memory service, which is unavailable for this repository.
 
+## 2026-12-12: TypeScript 7.1.1-rc and runtime export verification
+
+- TypeScript `7.1.1-rc` passes root typecheck, lint, formatting, 611 tests and all package/example builds. The package build's `Emit types with TypeScript Go` path accepts the RC.
+- Verify subpath exports by importing the built package, not only by running tests. The root `./runtime` and `./tools` exports had pointed at `dist/runtime/index.*`, but the build emits `dist/runtime.*`; the package export map now matches those files.
+- Example builds exposed stale `node_modules` copies of `i18n-works` as a separate failure. Reinstalling the local file package restored the current workspace package instead of an older published copy.
+
 ## 2026-12-06: Lint rules left off on purpose
 
 - `func-style` is set to `["error", "declaration", { allowArrowFunctions = true }]` in [bunfig.toml](../bunfig.toml). The default `expression` flags 243 `function` declarations, which is the codebase style. The `declaration` setting flags only `const f = function () {}` and currently has no hits.

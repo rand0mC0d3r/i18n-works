@@ -1,13 +1,18 @@
+function normalizeConcurrency(limit: number): number {
+  return Number.isFinite(limit) ? Math.max(1, Math.floor(limit)) : 1;
+}
+
 /**
  * Caps how many tasks run at once across every caller that shares the instance. Slots are handed directly to the next
  * waiter on release, so a waiter cannot be overtaken by a newcomer.
  */
 export class Semaphore {
   private available: number;
+  private waiterIndex = 0;
   private readonly waiters: (() => void)[] = [];
 
   public constructor(limit: number) {
-    this.available = Math.max(1, Math.floor(limit));
+    this.available = normalizeConcurrency(limit);
   }
 
   /** Runs `task` once a slot is free, and releases the slot when it settles. */
@@ -31,10 +36,14 @@ export class Semaphore {
   }
 
   private release(): void {
-    const next = this.waiters.shift();
-    if (!next) {
+    if (this.waiterIndex >= this.waiters.length) {
       this.available++;
       return;
+    }
+    const next = this.waiters[this.waiterIndex++];
+    if (this.waiterIndex === this.waiters.length) {
+      this.waiters.length = 0;
+      this.waiterIndex = 0;
     }
     next();
   }
@@ -61,6 +70,6 @@ export async function mapWithConcurrency<T, R>(
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(Math.max(1, limit), items.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(normalizeConcurrency(limit), items.length) }, worker));
   return results;
 }

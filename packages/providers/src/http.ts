@@ -50,12 +50,15 @@ export async function postJson(
   headers: Record<string, string>,
   body: unknown,
   timeoutMs: number,
+  signal?: AbortSignal,
 ): Promise<unknown> {
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  const requestSignal = signal === undefined ? timeoutSignal : AbortSignal.any([timeoutSignal, signal]);
   const response = await fetch(url, {
     body: JSON.stringify(body),
     headers: { ...headers, "content-type": "application/json" },
     method: "POST",
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: requestSignal,
   });
   if (!response.ok) throw await httpError(response);
   return response.json();

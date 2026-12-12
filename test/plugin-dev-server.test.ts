@@ -88,6 +88,19 @@ describe("i18nWorks plugin dev server file watching", () => {
     });
     expect(dev.ws.send).not.toHaveBeenCalled();
   });
+
+  it("accepts added files matched by custom include globs", async () => {
+    await writeFile(srcFile(), SOURCE);
+    const hooks = start({ include: ["src/**/*.page"], locales: ["en", "de"], provider: fakeProvider() }, "serve");
+    await hooks.buildStart.call(context());
+    const dev = server();
+    hooks.configureServer(dev);
+    await writeFile(srcFile("hello.page"), `${IMPORT}export const message = t("Hello custom");\n`);
+    dev.handlers["add"](srcFile("hello.page"));
+    await vi.waitFor(() =>
+      expect(dev.ws.send).toHaveBeenCalledWith(expect.objectContaining({ event: "i18n-works:update", type: "custom" })),
+    );
+  });
 });
 
 describe("i18nWorks plugin dev server removals and teardown", () => {

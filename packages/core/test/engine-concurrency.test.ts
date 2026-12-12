@@ -44,3 +44,20 @@ describe("mapWithConcurrency", () => {
     ]);
   });
 });
+
+describe("mapWithConcurrency limits", () => {
+  it("normalizes NaN, infinity and fractional values", async () => {
+    for (const limit of [Number.NaN, Number.POSITIVE_INFINITY, 1.8]) {
+      let active = 0;
+      let peak = 0;
+      await mapWithConcurrency([1, 2, 3], limit, async (value) => {
+        active++;
+        peak = Math.max(peak, active);
+        await Promise.resolve();
+        active--;
+        return value;
+      });
+      expect(peak).toBe(1);
+    }
+  });
+});

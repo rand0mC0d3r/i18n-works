@@ -103,7 +103,6 @@ export class Syncer {
 
   /** Whether a newly created file matches the configured `include` and `exclude` globs, relative to the Vite root. */
   public isSourceCandidate(file: string): boolean {
-    if (!/\.(?:[jt]sx?|svelte|vue|astro)$/u.test(file)) return false;
     const relative = path.relative(this.config.root, file).split(path.sep).join("/");
     return (
       this.include.some((p) => path.matchesGlob(relative, p)) &&

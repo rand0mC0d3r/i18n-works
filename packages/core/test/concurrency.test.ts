@@ -23,4 +23,24 @@ describe("Semaphore", () => {
     await expect(semaphore.run(() => Promise.reject(new Error("boom")))).rejects.toThrow("boom");
     await expect(semaphore.run(() => Promise.resolve("ok"))).resolves.toBe("ok");
   });
+
+  it("normalizes invalid and fractional limits to one usable slot", async () => {
+    for (const limit of [Number.NaN, Number.POSITIVE_INFINITY, 0, -2, 1.8]) {
+      const semaphore = new Semaphore(limit);
+      let running = 0;
+      let peak = 0;
+      await Promise.all(
+        [1, 2, 3].map(() =>
+          semaphore.run(async () => {
+            running++;
+            peak = Math.max(peak, running);
+            await Promise.resolve();
+            running--;
+            return limit;
+          }),
+        ),
+      );
+      expect(peak).toBe(1);
+    }
+  });
 });

@@ -96,7 +96,64 @@ describe("BatchedProvider scheduling and failures", () => {
     await vi.advanceTimersByTimeAsync(1);
     await expect(pending).resolves.toStrictEqual({ a: "Speichern" });
   });
+});
 
+describe("BatchedProvider retry cancellation and options", () => {
+  it("cancels a pending retry delay", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockResolvedValue(rateLimited("60"));
+    const controller = new AbortController();
+    const pending = provider({ retryDelayMs: 10_000 }).translate({
+      ...input([request("a")]),
+      signal: controller.signal,
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    controller.abort(new Error("cancelled"));
+    await expect(pending).rejects.toThrow("cancelled");
+  });
+
+  it("uses an Error reason when an abort has no reason", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockResolvedValue(rateLimited("60"));
+    const controller = new AbortController();
+    const pending = provider({ retryDelayMs: 10_000 }).translate({
+      ...input([request("a")]),
+      signal: controller.signal,
+    });
+    await vi.advanceTimersByTimeAsync(0);
+    controller.abort();
+    await expect(pending).rejects.toThrow("operation was aborted");
+  });
+
+  it("rejects immediately when the retry signal is already aborted", async () => {
+    const controller = new AbortController();
+    controller.abort(new Error("already cancelled"));
+    fetchMock.mockRejectedValueOnce(new DOMException("aborted", "AbortError"));
+    await expect(
+      provider({ maxRetries: 1 }).translate({
+        ...input([request("a")]),
+        signal: controller.signal,
+      }),
+    ).rejects.toThrow("aborted");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("BatchedProvider numeric options", () => {
+  it("normalizes non-finite provider numeric options", async () => {
+    fetchMock.mockResolvedValueOnce(chat({ a: "Speichern" }));
+    const result = await provider({
+      batchSize: Number.POSITIVE_INFINITY,
+      concurrency: Number.NaN,
+      maxRetries: Number.NEGATIVE_INFINITY,
+      retryDelayMs: Number.POSITIVE_INFINITY,
+      timeoutMs: Number.NaN,
+    }).translate(input([request("a")]));
+    expect(result).toStrictEqual({ a: "Speichern" });
+  });
+});
+
+describe("BatchedProvider reply failures", () => {
   it("fails a batch whose reply is a bare number instead of an object", async () => {
     fetchMock.mockResolvedValue(Response.json({ choices: [{ message: { content: "42" } }] }, { status: 200 }));
     await expect(provider({ maxRetries: 0 }).translate(input([request("a")]))).rejects.toThrow("non-object");

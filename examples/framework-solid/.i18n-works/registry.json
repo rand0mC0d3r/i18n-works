@@ -1,36 +1,36 @@
 {
-  "version": 1,
+  "costs": {},
   "entries": {
     "msg_e7a17b9470ee40fa": {
-      "id": "msg_e7a17b9470ee40fa",
-      "source": "Save",
       "component": "App",
       "fingerprint": "334906c15c1e6ae3b5214e1d",
-      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:98",
-      "status": "active",
       "firstSeen": "2026-12-05T21:29:10.534Z",
-      "lastSeen": "2026-12-05T21:32:38.068Z"
+      "id": "msg_e7a17b9470ee40fa",
+      "lastSeen": "2026-12-12T10:01:15.096Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:98",
+      "source": "Save",
+      "status": "active"
     },
     "msg_20f7acea510644c4": {
-      "id": "msg_20f7acea510644c4",
-      "source": "Save the current document",
       "component": "App",
       "fingerprint": "76e204f397b86dae495053ce",
-      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:130",
-      "status": "active",
       "firstSeen": "2026-12-05T21:29:10.534Z",
-      "lastSeen": "2026-12-05T21:32:38.068Z"
+      "id": "msg_20f7acea510644c4",
+      "lastSeen": "2026-12-12T10:01:15.096Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:130",
+      "source": "Save the current document",
+      "status": "active"
     },
     "msg_a17d7a4ee7f94a37": {
-      "id": "msg_a17d7a4ee7f94a37",
-      "source": "Hello {name}",
       "component": "App",
       "fingerprint": "a0edd07f68b11dbac2ba3da6",
-      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:163",
-      "status": "active",
       "firstSeen": "2026-12-05T21:29:10.534Z",
-      "lastSeen": "2026-12-05T21:32:38.068Z"
+      "id": "msg_a17d7a4ee7f94a37",
+      "lastSeen": "2026-12-12T10:01:15.096Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-solid/src/App.tsx:163",
+      "source": "Hello {name}",
+      "status": "active"
     }
   },
-  "costs": {}
+  "version": 1
 }

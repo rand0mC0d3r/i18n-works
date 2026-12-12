@@ -96,7 +96,9 @@ export const optionsSchema = object(
     failOnMissingProvider: optionalUndefined(boolean),
     include: optionalUndefined(array(string)),
     locale: optionalUndefined(localeTag),
-    localeConcurrency: optionalUndefined(narrow(number, (value) => value >= 1, "a number >= 1")),
+    localeConcurrency: optionalUndefined(
+      narrow(number, (value) => Number.isFinite(value) && Number.isInteger(value) && value >= 1, "an integer >= 1"),
+    ),
     locales: array(localeTag),
     onAmbiguous: optionalUndefined(union(literal("warn"), literal("error"))),
     orphanRetentionMinutes: optionalUndefined(

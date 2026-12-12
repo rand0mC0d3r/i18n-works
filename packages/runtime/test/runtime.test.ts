@@ -63,3 +63,17 @@ describe("createLocaleLoader", () => {
     expect(loader).not.toHaveBeenCalled();
   });
 });
+
+describe("createLocaleLoader cache bounds", () => {
+  it("evicts primed catalogue entries in an LRU cache", async () => {
+    const loaders = Object.fromEntries(
+      Array.from({ length: 501 }, (_, index) => [
+        `locale-${index}`,
+        (): Promise<{ default: Record<string, string> }> => Promise.resolve({ default: { locale: `locale-${index}` } }),
+      ]),
+    );
+    const load = createLocaleLoader(loaders);
+    for (let index = 0; index < 501; index++) load.prime(`locale-${index}`, { index: String(index) });
+    await expect(load("locale-0")).resolves.toStrictEqual({ locale: "locale-0" });
+  });
+});

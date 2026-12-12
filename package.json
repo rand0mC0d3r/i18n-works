@@ -53,18 +53,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "browser": {
-        "types": "./dist/runtime/index.d.ts",
-        "import": "./dist/runtime/index.js"
+        "types": "./dist/runtime.d.ts",
+        "import": "./dist/runtime.js"
       },
       "import": "./dist/index.js"
     },
     "./runtime": {
-      "types": "./dist/runtime/index.d.ts",
-      "import": "./dist/runtime/index.js"
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
     },
     "./tools": {
-      "types": "./dist/runtime/index.d.ts",
-      "import": "./dist/runtime/index.js"
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
     },
     "./cli": {
       "types": "./dist/cli.d.ts",

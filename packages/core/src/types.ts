@@ -98,6 +98,8 @@ export interface TranslateInput {
   messages: TranslationRequest[];
   /** Called once per AI request that returned translations. Providers that do not report usage never call it. */
   onUsage?: (report: UsageReport) => void;
+  /** Cancels requests and retry delays. */
+  signal?: AbortSignal | undefined;
   sourceLocale: string;
   targetLocale: string;
 }

@@ -51,10 +51,31 @@ interface UsageSource<E> {
   tokens: (envelope: E) => Pick<UsageReport, "inputTokens" | "outputTokens">;
 }
 
-const sleep = (ms: number): Promise<void> =>
-  new Promise((resolve) => {
-    setTimeout(resolve, ms);
+const sleep = (ms: number, signal?: AbortSignal): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted === true) {
+      reject(signal.reason instanceof Error ? signal.reason : new Error("The operation was aborted"));
+      return;
+    }
+    const timer = setTimeout(resolve, ms);
+    const onAbort = (): void => {
+      clearTimeout(timer);
+      reject(signal?.reason instanceof Error ? signal.reason : new Error("The operation was aborted"));
+    };
+    if (signal !== undefined) signal.addEventListener("abort", onAbort, { once: true });
   });
+
+function normalizePositiveInteger(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) ? Math.max(1, Math.floor(value)) : fallback;
+}
+
+function normalizeNonNegativeInteger(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback;
+}
+
+function normalizePositiveNumber(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) ? Math.max(0, value) : fallback;
+}
 
 /**
  * Shared batching, concurrency and retry logic for HTTP translation providers. Subclasses implement one request per
@@ -65,7 +86,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
   private readonly slots: Semaphore;
 
   public constructor(protected readonly options: O) {
-    this.slots = new Semaphore(options.concurrency ?? 4);
+    this.slots = new Semaphore(normalizePositiveInteger(options.concurrency, 4));
   }
 
   /**
@@ -73,7 +94,7 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
    * PartialTranslationError carries the translations that succeeded.
    */
   public async translate(input: TranslateInput): Promise<Catalog> {
-    const batchSize = Math.max(1, this.options.batchSize ?? 40);
+    const batchSize = normalizePositiveInteger(this.options.batchSize, 40);
     const batches: TranslationRequest[][] = [];
     for (let start = 0; start < input.messages.length; start += batchSize)
       batches.push(input.messages.slice(start, start + batchSize));
@@ -109,7 +130,8 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
    * parsed, so a billed reply that turns out unusable still shows up in the cost log.
    */
   protected async complete<E>(input: TranslateInput, request: CompletionRequest<E>): Promise<Catalog> {
-    const response = await postJson(request.url, request.headers, request.body, this.options.timeoutMs ?? 60_000);
+    const timeoutMs = normalizePositiveNumber(this.options.timeoutMs, 60_000);
+    const response = await postJson(request.url, request.headers, request.body, timeoutMs, input.signal);
     const envelope = safeParse(request.schema, response);
     const { usage } = request;
     input.onUsage?.({
@@ -130,19 +152,20 @@ export abstract class BatchedProvider<O extends BatchedProviderOptions> implemen
    * `maxRetries` extra attempts. Non-retryable errors are rethrown immediately.
    */
   private async translateBatch(input: TranslateInput, system: string): Promise<Catalog> {
-    const maxRetries = this.options.maxRetries ?? 2;
-    const retryDelayMs = this.options.retryDelayMs ?? 500;
+    const maxRetries = normalizeNonNegativeInteger(this.options.maxRetries, 2);
+    const retryDelayMs = normalizePositiveNumber(this.options.retryDelayMs, 500);
     for (let attempt = 0; ; attempt++) {
       try {
         // The slot is held only while a request is in flight, so a batch waiting out a backoff does not block others.
         return await this.slots.run(() => this.request(input, system));
       } catch (error) {
+        if (input.signal?.aborted === true) throw error;
         // Errors thrown by fetch itself (network failure, timeout) are transient and retried.
         const retryable = !(error instanceof ProviderError) || error.retryable;
         if (!retryable || attempt >= maxRetries) throw error;
         // Jitter spreads out parallel batches that failed together; the server's Retry-After wins when given.
         const retryAfterMs = error instanceof ProviderError ? error.retryAfterMs : undefined;
-        await sleep(retryAfterMs ?? retryDelayMs * 2 ** attempt * (0.5 + Math.random() / 2));
+        await sleep(retryAfterMs ?? retryDelayMs * 2 ** attempt * (0.5 + Math.random() / 2), input.signal);
       }
     }
   }

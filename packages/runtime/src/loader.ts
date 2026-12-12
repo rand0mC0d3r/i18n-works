@@ -21,23 +21,35 @@ export type CatalogLoader = ((locale: string) => Promise<Record<string, string>>
  */
 export function createLocaleLoader(loaders: Record<string, LocaleLoader>, fallback = "en"): CatalogLoader {
   const cache = new Map<string, Promise<Record<string, string>>>();
+  const setCache = (locale: string, pending: Promise<Record<string, string>>): void => {
+    cache.delete(locale);
+    if (cache.size >= 500) {
+      const oldest = cache.keys().next();
+      if (oldest.done !== true) cache.delete(oldest.value);
+    }
+    cache.set(locale, pending);
+  };
   function loadLocale(locale: string): Promise<Record<string, string>> {
     const selected = Object.hasOwn(loaders, locale) ? locale : fallback;
     const cached = cache.get(selected);
-    if (cached) return cached;
+    if (cached) {
+      cache.delete(selected);
+      cache.set(selected, cached);
+      return cached;
+    }
     const loader: LocaleLoader | undefined = Object.hasOwn(loaders, selected) ? loaders[selected] : undefined;
     if (!loader) return Promise.reject(new Error(`No catalogue loader for locale "${selected}"`));
     const pending = loader().then(
       (module) => ("default" in module ? module.default : module) as Record<string, string>,
     );
-    cache.set(selected, pending);
+    setCache(selected, pending);
     pending.catch(() => {
       if (cache.get(selected) === pending) cache.delete(selected);
     });
     return pending;
   }
   loadLocale.prime = (locale: string, catalog: Record<string, string>): void => {
-    cache.set(locale, Promise.resolve(catalog));
+    setCache(locale, Promise.resolve(catalog));
   };
   return loadLocale;
 }

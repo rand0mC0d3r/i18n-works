@@ -6,7 +6,7 @@
       "fingerprint": "c17597742ab59e9531c05060",
       "firstSeen": "2026-12-08T23:24:45.633Z",
       "id": "msg_9ad997c7d5764239",
-      "lastSeen": "2026-12-08T23:24:45.633Z",
+      "lastSeen": "2026-12-12T10:01:01.071Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-vite/src/main.js:111",
       "source": "Built with {bundler} and i18n-works",
       "status": "active"
@@ -16,7 +16,7 @@
       "fingerprint": "012bbf1a011d972939ea2b9c",
       "firstSeen": "2026-12-08T23:24:45.633Z",
       "id": "msg_9c1e85bf570d4cdd",
-      "lastSeen": "2026-12-08T23:24:45.633Z",
+      "lastSeen": "2026-12-12T10:01:01.071Z",
       "location": "/home/bogdan/git/i18n-works/examples/bundler-vite/src/main.js:213",
       "source": "{count} files translated",
       "status": "active"

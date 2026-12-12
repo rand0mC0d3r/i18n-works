@@ -5,6 +5,8 @@ description: Options shared by the three model providers and the options specifi
 
 All three model providers send messages in batches, run requests in parallel, time out, and retry. Create them with `new OpenAICompatibleProvider(options)`, `new AnthropicProvider(options)` or `new GeminiProvider(options)`.
 
+Numeric provider settings are normalized: concurrency and batch sizes use positive integers, retry counts use non-negative integers, and delays/timeouts use finite values. Invalid or infinite values use the documented defaults.
+
 ## Shared by all three
 
 | Option         | Default    | Description                                                                        |
