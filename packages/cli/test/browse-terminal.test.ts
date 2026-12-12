@@ -61,7 +61,7 @@ describe("runBrowser sizing", () => {
     const { input, output, written } = streams();
     const done = runBrowser(languages, "en", { input, output });
     await tick();
-    expect(written()).toContain("Enter compare · x prune · t translate · c costs · q quit");
+    expect(written()).toContain("Enter compare · x prune · t translate · f force · c costs · q quit");
     await press(input, "q");
     await done;
 
@@ -181,5 +181,71 @@ describe("runBrowser translate failures and ignored keys", () => {
     expect(written()).not.toContain("Translating");
     await press(input, "q");
     await done;
+  });
+});
+
+describe("runBrowser force translate", () => {
+  it("asks before force translating: f opens the question, y runs it while ignoring keys, and shows the result", async () => {
+    let finish: ((data: BrowserData) => void) | undefined;
+    const forceTranslate = vi.fn<() => Promise<BrowserData>>(
+      () =>
+        new Promise<BrowserData>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+    const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, forceTranslate, input, output });
+    await tick();
+
+    await press(input, "f");
+    expect(written()).toContain("Wipe all translations except en and re-translate every locale?");
+    expect(written()).toContain("y force translate · any other key cancel");
+    expect(forceTranslate).not.toHaveBeenCalled();
+
+    await press(input, "y");
+    expect(forceTranslate).toHaveBeenCalledOnce();
+    expect(written()).toContain("Wiping and re-translating every locale...");
+
+    await press(input, "q");
+    expect(written().endsWith(LEAVE)).toBeFalsy();
+
+    finish?.({
+      costs: NO_COSTS,
+      inspector: NO_INSPECTOR,
+      languages,
+      notice: undefined,
+      report: undefined,
+      status: "Force-translated de.",
+    });
+    await tick();
+    expect(written()).toContain("Force-translated de.");
+
+    await press(input, "q");
+    await done;
+  });
+});
+
+describe("runBrowser force translate cancellation and failures", () => {
+  it("cancels on any key other than y, reports failures, and ignores f without a callback", async () => {
+    const forceTranslate = vi.fn<() => Promise<BrowserData>>(() => Promise.reject(new Error("provider offline")));
+    const { input, output, written } = streams({ columns: 80, rows: 12, tty: true });
+    const done = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, forceTranslate, input, output });
+    await tick();
+
+    await press(input, "f", "n");
+    expect(forceTranslate).not.toHaveBeenCalled();
+
+    await press(input, "f", "y");
+    expect(written()).toContain("Translation failed: provider offline");
+    await press(input, "q");
+    await done;
+
+    const plain = streams({ columns: 80, rows: 12, tty: true });
+    const plainDone = runBrowser(languages, "en", { env: { NO_COLOR: "1" }, input: plain.input, output: plain.output });
+    await tick();
+    await press(plain.input, "f");
+    expect(plain.written()).not.toContain("y force translate");
+    await press(plain.input, "q");
+    await plainDone;
   });
 });

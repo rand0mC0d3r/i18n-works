@@ -91,3 +91,65 @@ describe("translate failures and edge cases", () => {
     await expect(translate({ root })).rejects.toThrow(/ENOTDIR|not a directory/i);
   });
 });
+
+describe("force translate", () => {
+  it("wipes all non-base translations and re-translates every configured locale from scratch", async () => {
+    await translate({ root });
+    const localesDir = path.join(root, ".i18n-works", "locales");
+    const enBefore = await readFile(path.join(localesDir, "en.json"), "utf8");
+    const deBefore = await readLocale(".i18n-works", "de");
+    const [id] = Object.keys(deBefore.messages);
+    await writeFile(
+      path.join(localesDir, "de.json"),
+      JSON.stringify({ messages: { [id]: "Manual override" }, sources: { [id]: "Save" } }),
+    );
+    await writeFile(path.join(localesDir, "es.json"), JSON.stringify({ messages: { [id]: "Guardar" }, sources: {} }));
+
+    const result = await translate({ force: true, root });
+
+    expect(result).toStrictEqual({ changedLocales: ["de"], warnings: [] });
+    await expect(readFile(path.join(localesDir, "en.json"), "utf8")).resolves.toBe(enBefore);
+    expect(existsSync(path.join(localesDir, "es.json"))).toBeFalsy();
+    const deAfter = await readLocale(".i18n-works", "de");
+    expect(deAfter.messages[id]).toBe("DE:Save");
+  });
+
+  it("preserves a custom base language and translates all configured locales even with an explicit build locale", async () => {
+    await writeConfig(
+      `export default { delivery: "build", locale: "en", locales: ["de", "en", "fr"], sourceLocale: "de", ` +
+        `provider: { translate: async ({ messages, targetLocale }) => Object.fromEntries(messages.map((m) => [m.id, \`\${targetLocale}:\${m.source}\`])) } };\n`,
+    );
+    const localesDir = path.join(root, ".i18n-works", "locales");
+    await mkdir(localesDir, { recursive: true });
+    await writeFile(path.join(localesDir, "en.json"), JSON.stringify({ messages: { old: "Stale" }, sources: {} }));
+    await writeFile(path.join(localesDir, "fr.json"), JSON.stringify({ messages: { old: "Ancien" }, sources: {} }));
+
+    const result = await translate({ force: true, root });
+
+    expect(result.changedLocales).toStrictEqual(["en", "fr"]);
+    expect(Object.values((await readLocale(".i18n-works", "de")).messages)).toContain("Save");
+    expect(Object.values((await readLocale(".i18n-works", "en")).messages)).toContain("en:Save");
+    expect(Object.values((await readLocale(".i18n-works", "fr")).messages)).toContain("fr:Save");
+  });
+});
+
+describe("force translate edge cases", () => {
+  it("wipes target translations without changing base language when no provider is configured", async () => {
+    await translate({ root });
+    await writeConfig(`export default { locales: ["en", "de"], sourceLocale: "en" };\n`);
+
+    const result = await translate({ force: true, root });
+
+    expect(result).toStrictEqual({ changedLocales: [], warnings: [] });
+    expect((await readLocale(".i18n-works", "de")).messages).toStrictEqual({});
+    expect(Object.values((await readLocale(".i18n-works", "en")).messages)).toContain("Save");
+  });
+
+  it("leaves existing translations untouched when the configuration is invalid", async () => {
+    await translate({ root });
+    await writeConfig(`export default { locales: "de" };\n`);
+
+    await expect(translate({ force: true, root })).rejects.toThrow("locales: must be an array");
+    expect(Object.values((await readLocale(".i18n-works", "de")).messages)).toContain("DE:Save");
+  });
+});

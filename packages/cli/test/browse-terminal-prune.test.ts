@@ -32,7 +32,7 @@ describe("runBrowser prune confirmation", () => {
     await press(input, "y");
     expect(prune).toHaveBeenCalledOnce();
     expect(written()).toContain("Prune: nothing to remove.");
-    expect(written()).toContain("Enter compare · x prune · t translate · c costs · q quit");
+    expect(written()).toContain("Enter compare · x prune · t translate · f force · c costs · q quit");
 
     await press(input, "q");
     await done;
@@ -45,7 +45,7 @@ describe("runBrowser prune confirmation", () => {
     await tick();
     await press(input, "x", "n");
     expect(prune).not.toHaveBeenCalled();
-    expect(written().endsWith("Enter compare · x prune · t translate · c costs · q quit")).toBeTruthy();
+    expect(written().endsWith("Enter compare · x prune · t translate · f force · c costs · q quit")).toBeTruthy();
     await press(input, "q");
     await done;
   });

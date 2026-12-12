@@ -40,6 +40,18 @@ describe("reduceKey list", () => {
     expect(reduceKey(asking, { name: "escape" }, languages, "en", true)).toStrictEqual(list(2));
     expect(reduceKey(asking, { name: "q" }, languages, "en", true)).toBeNull();
   });
+
+  it("asks to confirm force translate on f only when enabled, and cancels on any key but q", () => {
+    expect(reduceKey(list(1), { name: "f" }, languages, "en", false, undefined, true)).toStrictEqual({
+      selected: 1,
+      view: "force-translate",
+    });
+    expect(reduceKey(list(1), { name: "f" }, languages, "en", false, undefined, false)).toStrictEqual(list(1));
+    const asking: BrowseState = { selected: 1, view: "force-translate" };
+    expect(reduceKey(asking, { name: "n" }, languages, "en", false, undefined, true)).toStrictEqual(list(1));
+    expect(reduceKey(asking, { name: "escape" }, languages, "en", false, undefined, true)).toStrictEqual(list(1));
+    expect(reduceKey(asking, { name: "q" }, languages, "en", false, undefined, true)).toBeNull();
+  });
 });
 
 describe("reduceKey comparison", () => {
@@ -103,6 +115,7 @@ describe("reduceKey comparison files and details", () => {
 
   it("ignores other keys in the comparison", () => {
     expect(press(compare(0, 1, 1), "x")).toStrictEqual(compare(0, 1, 1));
+    expect(press(compare(0, 1, 1), "f")).toStrictEqual(compare(0, 1, 1));
   });
 
   it("toggles the details pane on p without moving the cursor or the files", () => {

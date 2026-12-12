@@ -12,12 +12,14 @@ export interface BrowseKey {
 }
 
 /**
- * The screen being shown: the language list, the same list asking to confirm a prune, two languages side by side with
- * the cursor on one row, or the costs report scrolled to a line. `selected` is the language to return to.
+ * The screen being shown: the language list, the same list asking to confirm a prune or force translate, two languages
+ * side by side with the cursor on one row, or the costs report scrolled to a line. `selected` is the language to return
+ * to.
  */
 export type BrowseState =
   | { left: number; preview: boolean; right: number; row: number; view: "compare" }
   | { row: number; selected: number; view: "costs" }
+  | { selected: number; view: "force-translate" }
   | { selected: number; view: "languages" }
   | { selected: number; view: "prune" };
 
@@ -112,6 +114,7 @@ function reduceLanguages(
   languages: Language[],
   sourceLocale: string,
   canPrune: boolean,
+  canForceTranslate: boolean,
 ): BrowseState {
   const last = languages.length - 1;
   switch (key.name) {
@@ -123,6 +126,8 @@ function reduceLanguages(
     case "enter":
     case "return":
       return last < 0 ? { selected, view: "languages" } : openComparison(selected, languages, sourceLocale);
+    case "f":
+      return canForceTranslate ? { selected, view: "force-translate" } : { selected, view: "languages" };
     case "k":
     case "up":
       return { selected: clamp(selected - 1, 0, last), view: "languages" };
@@ -136,10 +141,11 @@ function reduceLanguages(
 /**
  * Applies one keypress and returns the next screen, or `null` when the user quits. In the language list, Enter opens
  * the comparison with the source language on the right, or the next language when the selected one is the source, x
- * asks to prune when `canPrune` is set, t translates every locale, and c opens the costs report. The prune question is
- * answered by the browser itself: y runs the prune, and any other key cancels. In the comparison, ←/→ change the left
- * language, Tab and Shift+Tab change the right one, p shows or hides the details pane, and Escape or Backspace go back
- * to the list. In the costs report, the arrow and page keys scroll, and Escape or Backspace go back to the list.
+ * asks to prune when `canPrune` is set, t translates every locale, f asks to force translate when `canForceTranslate`
+ * is set, and c opens the costs report. The prune and force-translate questions are answered by the browser itself: y
+ * runs the action, and any other key cancels. In the comparison, ←/→ change the left language, Tab and Shift+Tab change
+ * the right one, p shows or hides the details pane, and Escape or Backspace go back to the list. In the costs report,
+ * the arrow and page keys scroll, and Escape or Backspace go back to the list.
  */
 export function reduceKey(
   state: BrowseState,
@@ -148,10 +154,13 @@ export function reduceKey(
   sourceLocale: string,
   canPrune = false,
   costs: CostSummary = NO_COSTS,
+  canForceTranslate = false,
 ): BrowseState | null {
   if (key.name === "q" || (key.ctrl === true && key.name === "c")) return null;
   if (state.view === "compare") return reduceComparison(state, key, languages);
   if (state.view === "costs") return reduceCosts(state, key, costs);
-  if (state.view === "prune") return { selected: state.selected, view: "languages" };
-  return reduceLanguages(state.selected, key, languages, sourceLocale, canPrune);
+  if (state.view === "force-translate" || state.view === "prune") {
+    return { selected: state.selected, view: "languages" };
+  }
+  return reduceLanguages(state.selected, key, languages, sourceLocale, canPrune, canForceTranslate);
 }

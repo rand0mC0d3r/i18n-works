@@ -94,17 +94,31 @@ async function readBrowserData(options: BrowseOptions): Promise<BrowserData> {
 }
 
 /** Describes a finished translation run in one line: what changed, and the first warning if there was one. */
-function translationStatus(changedLocales: string[], warnings: string[]): string {
-  const outcome =
-    changedLocales.length > 0 ? `Translated ${changedLocales.join(", ")}.` : "Translations are up to date.";
+function translationStatus(changedLocales: string[], warnings: string[], force = false): string {
+  let outcome: string;
+  if (changedLocales.length > 0) {
+    outcome = `${force ? "Force-translated" : "Translated"} ${changedLocales.join(", ")}.`;
+  } else {
+    outcome = force ? "Wiped translations; no messages translated." : "Translations are up to date.";
+  }
   return warnings.length > 0 ? `${outcome} ${warnings[0]}` : outcome;
+}
+
+/** Runs a normal or forced translation and reloads the browser data with a one-line status summary. */
+async function runTranslation(options: BrowseOptions, force: boolean): Promise<BrowserData> {
+  const status = await translate({ ...options, ...(force ? { force: true } : {}) }).then(
+    ({ changedLocales, warnings }) => translationStatus(changedLocales, warnings, force),
+    (error: unknown) => `Translation failed: ${error instanceof Error ? error.message : String(error)}`,
+  );
+  return { ...(await readBrowserData(options)), status };
 }
 
 /**
  * Opens the interactive browser over the translation files. Move between the files and compare two of them side by
  * side. Before the list opens, it reports what `prune` would remove, and x in the list prunes after confirmation. t
- * runs {@link translate} on every missing message, and c shows the AI costs recorded in the registry. Needs an
- * interactive terminal for both input and output. Use {@link listLanguages} to read the languages without one.
+ * runs {@link translate} on every missing message, f asks to confirm wiping all translations except the base language
+ * before re-translating every locale, and c shows the AI costs recorded in the registry. Needs an interactive terminal
+ * for both input and output. Use {@link listLanguages} to read the languages without one.
  *
  * @throws If there is no interactive terminal, or the registry cannot be read.
  */
@@ -125,6 +139,7 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
   ]);
   await runBrowser(languages, options.sourceLocale ?? "en", {
     costs,
+    forceTranslate: () => runTranslation(options, true),
     input,
     inspector,
     notice,
@@ -134,13 +149,7 @@ export async function browse(options: BrowseOptions = {}): Promise<BrowseResult>
       return readBrowserData(options);
     },
     report,
-    translate: async () => {
-      const status = await translate(options).then(
-        ({ changedLocales, warnings }) => translationStatus(changedLocales, warnings),
-        (error: unknown) => `Translation failed: ${error instanceof Error ? error.message : String(error)}`,
-      );
-      return { ...(await readBrowserData(options)), status };
-    },
+    translate: () => runTranslation(options, false),
   });
   return { localesDir, opened: true };
 }

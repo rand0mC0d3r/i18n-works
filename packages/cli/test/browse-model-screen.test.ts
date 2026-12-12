@@ -36,7 +36,7 @@ describe("renderScreen language list", () => {
     const index = lines.indexOf("Translated de.");
     expect(index).toBeGreaterThan(-1);
     expect(index).toBeLessThan(lines.length - 1);
-    expect(lines.at(-1)).toContain("t translate");
+    expect(lines.at(-1)).toContain("t translate · f force");
   });
 
   it("scrolls the language list so the selected language stays visible", () => {
@@ -116,6 +116,13 @@ describe("renderScreen prune view", () => {
     const text = renderScreen({ selected: 1, view: "prune" }, languages, "en", size);
     expect(text).toContain("› de");
     expect(text.split("\n").at(-1)).toBe("y prune now · any other key cancel");
+  });
+
+  it("asks for confirmation on the force-translate view, naming the preserved base language", () => {
+    const text = renderScreen({ selected: 1, view: "force-translate" }, languages, "en", size);
+    expect(text).toContain("› de");
+    expect(text).toContain("Wipe all translations except en and re-translate every locale?");
+    expect(text.split("\n").at(-1)).toBe("y force translate · any other key cancel");
   });
 });
 

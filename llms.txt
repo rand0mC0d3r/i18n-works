@@ -218,8 +218,8 @@ npx vite-i18n browse --directory .i18n-works --list --json   # stats report for 
 
 - `browse --list` shows the registry totals and, per locale, translated, coverage, missing, outdated (source changed since translation), and orphaned keys. `--json` prints the same report, including the missing, outdated and orphaned IDs per locale.
 - `prune` removes orphaned registry entries and matching catalogue keys without a build.
-- `browse` opens an interactive terminal view that moves between locale files and compares two side by side. On start it shows what `prune` would remove, and `x` in the language list prunes after a `y` confirmation. `t` in the language list translates every missing or stale message in every locale, as a build does, and keys are ignored until it finishes. Use `--list` in scripts.
-- `translate` (exported from `i18n-works/cli`) runs the same translation on demand and returns `{ changedLocales, warnings }`.
+- `browse` opens an interactive terminal view that moves between locale files and compares two side by side. On start it shows what `prune` would remove, and `x` in the language list prunes after a `y` confirmation. `t` in the language list translates every missing or stale message in every locale, as a build does, and `f` asks for `y` confirmation before wiping all translations except the base (`sourceLocale`) language and re-triggering a full translation. Keys are ignored until a translation run finishes. Use `--list` in scripts.
+- `translate` (exported from `i18n-works/cli`) runs the same translation on demand (pass `force: true` to wipe all non-base translations first) and returns `{ changedLocales, warnings }`.
 
 ## Known limitations
 

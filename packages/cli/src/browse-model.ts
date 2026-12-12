@@ -127,8 +127,46 @@ function registrySegments(report: StatsReport | undefined): Segment[] {
   ];
 }
 
+type LanguageListView = "force-translate" | "languages" | "prune";
+
+function languageFooter(view: LanguageListView): Segment[] {
+  if (view === "prune") {
+    return hints([
+      ["y", " prune now"],
+      ["any other key", " cancel"],
+    ]);
+  }
+  if (view === "force-translate") {
+    return hints([
+      ["y", " force translate"],
+      ["any other key", " cancel"],
+    ]);
+  }
+  return hints([
+    ["↑/↓", " move"],
+    ["Enter", " compare"],
+    ["x", " prune"],
+    ["t", " translate"],
+    ["f", " force"],
+    ["c", " costs"],
+    ["q", " quit"],
+  ]);
+}
+
+function languageStatusLine(view: LanguageListView, sourceLocale: string, status: string | undefined): Segment[] {
+  if (view === "force-translate") {
+    return [
+      {
+        role: "missing",
+        text: `Wipe all translations except ${sourceLocale} and re-translate every locale?`,
+      },
+    ];
+  }
+  return status === undefined ? [] : [{ text: status }];
+}
+
 function renderLanguages(
-  state: Extract<BrowseState, { view: "languages" | "prune" }>,
+  state: Extract<BrowseState, { view: LanguageListView }>,
   languages: Language[],
   sourceLocale: string,
   size: ScreenSize,
@@ -143,20 +181,7 @@ function renderLanguages(
   const body = lines
     .slice(start, end)
     .map((segments, offset) => listRow(start + offset === selected, fit(segments, size.width - 2), paint));
-  const footer =
-    state.view === "prune"
-      ? hints([
-          ["y", " prune now"],
-          ["any other key", " cancel"],
-        ])
-      : hints([
-          ["↑/↓", " move"],
-          ["Enter", " compare"],
-          ["x", " prune"],
-          ["t", " translate"],
-          ["c", " costs"],
-          ["q", " quit"],
-        ]);
+  const footer = languageFooter(state.view);
   return [
     screenLine(
       [
@@ -170,7 +195,7 @@ function renderLanguages(
     screenLine(pruneLine(notice), size.width, paint),
     screenLine(registrySegments(report), size.width, paint),
     screenLine(componentSegments(report), size.width, paint),
-    screenLine(status === undefined ? [] : [{ text: status }], size.width, paint),
+    screenLine(languageStatusLine(state.view, sourceLocale, status), size.width, paint),
     "",
     ...body,
     "",

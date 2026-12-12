@@ -5,10 +5,13 @@ import { PassThrough } from "node:stream";
 
 import type { CallCost } from "@i18n-works/core";
 
-import type { runBrowser } from "../src/browse-terminal.js";
+import type { BrowserData, runBrowser } from "../src/browse-terminal.js";
 import { browse, listLanguages } from "../src/browse.js";
 
 type BrowserIo = Parameters<typeof runBrowser>[2];
+
+const firstMessages = (data: BrowserData | undefined): string[] =>
+  Object.values(data?.languages[0]?.file.messages ?? {});
 
 const browser = vi.hoisted(() => ({
   run: vi.fn<(_languages?: unknown, _sourceLocale?: unknown, _io?: BrowserIo) => Promise<void>>(() =>
@@ -262,5 +265,35 @@ describe("browse translation", () => {
 
     await writeFile(path.join(root, "i18n-works.config.js"), `export default { locales: "de" };\n`);
     expect((await translate?.())?.status).toMatch(/^Translation failed: /u);
+  });
+});
+
+describe("browse force translation", () => {
+  useBrowseProject();
+
+  it("force translates on demand by wiping non-base locales and re-translating every message", async () => {
+    await writeFile(
+      path.join(root, "i18n-works.config.js"),
+      `export default { locales: ["en", "de"], sourceLocale: "en", provider: { translate: async ({ messages }) => Object.fromEntries(messages.map((m) => [m.id, \`DE:\${m.source}\`])) } };\n`,
+    );
+    await mkdir(path.join(root, "src"), { recursive: true });
+    await writeFile(
+      path.join(root, "src", "App.tsx"),
+      `import { t } from "virtual:i18n-works";\nexport const App = () => t("Save");\n`,
+    );
+    await browse({ input: stream(true), output: stream(true), root });
+    const forceTranslate = browser.run.mock.calls[0]?.[2]?.forceTranslate;
+
+    const first = await forceTranslate?.();
+    expect(first?.status).toBe("Force-translated de.");
+    expect(firstMessages(first)).toStrictEqual(["DE:Save"]);
+
+    await writeFile(
+      path.join(root, "i18n-works.config.js"),
+      `export default { locales: ["en", "de"], sourceLocale: "en" };\n`,
+    );
+    const wiped = await forceTranslate?.();
+    expect(wiped?.status).toBe("Wiped translations; no messages translated.");
+    expect(firstMessages(wiped)).toStrictEqual([]);
   });
 });

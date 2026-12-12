@@ -48,6 +48,7 @@ export interface BrowserData {
 interface BrowserIo {
   costs?: CostSummary;
   env?: Record<string, string | undefined>;
+  forceTranslate?: () => Promise<BrowserData>;
   input: TerminalInput;
   inspector?: Inspector;
   notice?: PruneNotice;
@@ -136,10 +137,12 @@ async function runTranslate(
   session: Session,
   selected: number,
   translate: () => Promise<BrowserData>,
+  pendingStatus: string,
   draw: () => void,
 ): Promise<void> {
   session.busy = true;
-  session.data = { ...session.data, status: "Translating every locale..." };
+  session.data = { ...session.data, status: pendingStatus };
+  returnToLanguages(session, selected);
   draw();
   try {
     session.data = await translate();
@@ -161,8 +164,12 @@ function runAction(session: Session, key: BrowseKey, io: BrowserIo, draw: () => 
     void runPrune(session, state.selected, io.prune, draw);
     return true;
   }
+  if (state.view === "force-translate" && key.name === "y" && io.forceTranslate !== undefined) {
+    void runTranslate(session, state.selected, io.forceTranslate, "Wiping and re-translating every locale...", draw);
+    return true;
+  }
   if (state.view === "languages" && key.name === "t" && io.translate !== undefined) {
-    void runTranslate(session, state.selected, io.translate, draw);
+    void runTranslate(session, state.selected, io.translate, "Translating every locale...", draw);
     return true;
   }
   return false;
@@ -174,8 +181,9 @@ function runAction(session: Session, key: BrowseKey, io: BrowserIo, draw: () => 
  * `colorEnabled` for the output and `env` (`process.env` by default). `inspector` supplies the details pane.
  *
  * When `prune` is given, x offers to prune the catalogue and y runs it. When `translate` is given, t translates every
- * missing message. Each returns the data to show afterwards, so the browser reloads its languages and notice. If one
- * throws, the notice or status line says why and the data stays as it was.
+ * missing message. When `forceTranslate` is given, f asks to confirm wiping all translations except the base language
+ * and y runs a full re-translation. Each returns the data to show afterwards, so the browser reloads its languages and
+ * notice. If one throws, the notice or status line says why and the data stays as it was.
  */
 export function runBrowser(languages: Language[], sourceLocale: string, io: BrowserIo): Promise<void> {
   const { input, output } = io;
@@ -186,8 +194,9 @@ export function runBrowser(languages: Language[], sourceLocale: string, io: Brow
     const onKeypress = (_sequence: string | undefined, key: BrowseKey | undefined): void => {
       if (key === undefined || session.busy || runAction(session, key, io, draw)) return;
       const canPrune = io.prune !== undefined && hasPruneWork(session.data.notice);
+      const canForceTranslate = io.forceTranslate !== undefined;
       const { data, state } = session;
-      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs);
+      const next = reduceKey(state, key, data.languages, sourceLocale, canPrune, data.costs, canForceTranslate);
       if (next === null) {
         input.off("keypress", onKeypress);
         output.off("resize", draw);
