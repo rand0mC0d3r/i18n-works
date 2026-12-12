@@ -1,9 +1,5 @@
-// Installs the packed i18n-works tarballs into a throwaway consumer project with the given peer ranges.
-// Builds a Vite app and an Astro app when the spec includes astro.
-// Builds one plain-JavaScript app per bundler in the spec: esbuild, rollup, rspack and webpack.
-// Each app checks that German translations reach the output and that its production source maps list its own source files.
-// Run as `node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; ..."`.
-// Pass the umbrella tarball and the @i18n-works/* tarballs together, so the consumer never resolves them from the registry.
+// Installs packed i18n-works tarballs into a throwaway consumer project and builds the apps named in --spec.
+// Pass the umbrella tarball and @i18n-works/* tarballs together so npm never resolves them from the registry.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -14,6 +10,24 @@ const translationPrefix = "[de] ";
 const umbrellaName = "i18n-works";
 const internalScope = "@i18n-works/";
 const bundlerNames = ["esbuild", "rollup", "rspack", "webpack"];
+const frameworkNames = ["astro", "svelte", "vue"];
+
+function addTarball(dependencies, packed, packageName, tarballs) {
+  const entry = packed.find((candidate) => candidate.name === packageName);
+  if (!entry) throw new Error(`no ${packageName} tarball among ${tarballs.join(", ")}`);
+  dependencies[packageName] = `file:${entry.path}`;
+}
+
+function verifyInstalledPackages(root, spec) {
+  const installed = new Set(readdirSync(join(root, "node_modules", "@i18n-works")));
+  const disallowed = [
+    "framework-next",
+    ...frameworkNames.filter((name) => !spec[name]).map((name) => `framework-${name}`),
+    ...bundlerNames.filter((name) => !spec[name]).map((name) => `bundler-${name}`),
+  ];
+  const unexpected = disallowed.filter((name) => installed.has(name));
+  if (unexpected.length > 0) throw new Error(`unexpected @i18n-works packages installed: ${unexpected.join(", ")}`);
+}
 
 function writeText(path, content) {
   mkdirSync(dirname(path), { recursive: true });
@@ -32,45 +46,41 @@ function packageNameOf(tarball) {
 function installDependencies(root, spec, tarballs) {
   const packed = tarballs.map((path) => ({ name: packageNameOf(path), path: resolve(path) }));
   const umbrella = packed.find((entry) => entry.name === umbrellaName);
-  if (!umbrella) {
-    throw new Error(`no ${umbrellaName} tarball among ${tarballs.join(", ")}`);
-  }
+  if (!umbrella) throw new Error(`no ${umbrellaName} tarball among ${tarballs.join(", ")}`);
   const overrides = Object.fromEntries(
     packed.filter((entry) => entry.name.startsWith(internalScope)).map((entry) => [entry.name, `file:${entry.path}`]),
   );
 
   const dependencies = { [umbrellaName]: `file:${umbrella.path}` };
-  const add = (name, range) => {
-    if (range) dependencies[name] = range;
-  };
-  // The umbrella package does not depend on the non-Vite bundler packages, so each one in the spec is installed from its tarball.
   for (const name of bundlerNames) {
-    if (!spec[name]) continue;
-    const packageName = `${internalScope}bundler-${name}`;
-    const entry = packed.find((candidate) => candidate.name === packageName);
-    if (!entry) {
-      throw new Error(`no ${packageName} tarball among ${tarballs.join(", ")}`);
-    }
-    dependencies[packageName] = `file:${entry.path}`;
+    if (spec[name]) addTarball(dependencies, packed, `${internalScope}bundler-${name}`, tarballs);
   }
-  add("vite", spec.vite);
-  add("rolldown", spec.rolldown);
-  add("svelte", spec.svelte);
-  add("@sveltejs/vite-plugin-svelte", spec.vitePluginSvelte);
-  add("astro", spec.astro);
-  add("@astrojs/compiler", spec.astroCompiler);
-  add("esbuild", spec.esbuild);
-  add("rollup", spec.rollup);
-  // Rollup leaves bare imports such as i18n-works/runtime external unless a plugin resolves them, so the smoke app uses node-resolve as the docs describe.
-  if (spec.rollup) add("@rollup/plugin-node-resolve", "16.0.3");
-  add("@rspack/core", spec.rspack);
-  add("webpack", spec.webpack);
+  for (const name of frameworkNames) {
+    if (spec[name]) addTarball(dependencies, packed, `${internalScope}framework-${name}`, tarballs);
+  }
+  const peerMap = [
+    ["vite", spec.vite],
+    ["rolldown", spec.rolldown],
+    ["svelte", spec.svelte],
+    ["@sveltejs/vite-plugin-svelte", spec.vitePluginSvelte],
+    ["astro", spec.astro],
+    ["@astrojs/compiler", spec.astroCompiler],
+    ["esbuild", spec.esbuild],
+    ["rollup", spec.rollup],
+    ["@rollup/plugin-node-resolve", spec.rollup ? "16.0.3" : undefined],
+    ["@rspack/core", spec.rspack],
+    ["webpack", spec.webpack],
+  ];
+  for (const [name, range] of peerMap) {
+    if (range) dependencies[name] = range;
+  }
 
   writeText(
     join(root, "package.json"),
     JSON.stringify({ dependencies, name: "i18n-works-compat", overrides, private: true, type: "module" }, null, 2),
   );
   run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], root);
+  verifyInstalledPackages(root, spec);
 }
 
 const i18nConfig = `export default {
@@ -94,14 +104,8 @@ function writeViteApp(root, spec) {
   writeText(
     join(app, "src", "messages.ts"),
     `import { t } from "virtual:i18n-works";
-
-export function greeting(name: string): string {
-  return t("Hello {name}, welcome to plain TypeScript", { name });
-}
-
-export function fileSummary(count: number): string {
-  return t("{count} files", { count });
-}
+export const greeting = (name: string): string => t("Hello {name}, welcome to plain TypeScript", { name });
+export const fileSummary = (count: number): string => t("{count} files", { count });
 `,
   );
   const badgeImport = spec.svelte ? `import { mount } from "svelte";\nimport Badge from "./Badge.svelte";\n` : "";
@@ -124,11 +128,11 @@ function writeAstroApp(root) {
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "astro.config.mjs"),
-    `import i18nWorks from "i18n-works";\nimport { defineConfig } from "astro/config";\n\nexport default defineConfig({ vite: { plugins: [i18nWorks()] } });\n`,
+    `import i18nWorks from "i18n-works";\nimport { defineConfig } from "astro/config";\nexport default defineConfig({ vite: { plugins: [i18nWorks()] } });\n`,
   );
   writeText(
     join(app, "src", "pages", "index.astro"),
-    `---\nimport { t } from "virtual:i18n-works";\n---\n<html lang="en">\n  <body>\n    <h1>{t("Astro page for {count} items", { count: 3 })}</h1>\n  </body>\n</html>\n`,
+    `---\nimport { t } from "virtual:i18n-works";\n---\n<html lang="en"><body><h1>{t("Astro page for {count} items", { count: 3 })}</h1></body></html>\n`,
   );
   return app;
 }
@@ -227,18 +231,18 @@ function seedGermanCatalogue(app) {
 
 function listFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? listFiles(path) : [path];
+    const file = join(dir, name);
+    return statSync(file).isDirectory() ? listFiles(file) : [file];
   });
 }
 
 function readOutput(dir) {
   return listFiles(dir)
-    .map((path) => readFileSync(path, "utf8"))
+    .map((file) => readFileSync(file, "utf8"))
     .join("");
 }
 
-// The longest placeholder-free fragment of a source string, which survives interpolation at build time.
+// Longest placeholder-free fragment of a source string, which survives build-time interpolation.
 function literalFragment(source) {
   return source
     .split(/\{[^}]*\}/)
@@ -273,13 +277,7 @@ function buildAndVerify(app, build, sourceFiles) {
 }
 
 export function main(args) {
-  const { positionals, values } = parseArgs({
-    allowPositionals: true,
-    args,
-    options: {
-      spec: { type: "string" },
-    },
-  });
+  const { positionals, values } = parseArgs({ allowPositionals: true, args, options: { spec: { type: "string" } } });
 
   if (positionals.length === 0 || !values.spec) {
     console.error("Usage: compat-smoke.mjs <file.tgz> [<file.tgz> ...] --spec '<json peer ranges>'");

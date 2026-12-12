@@ -32,14 +32,14 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code are separate `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli` packages. Each bundler has its own plugin package, and all of them share `@i18n-works/unplugin`.
 
-| Bundler | Plugin package                                                                            |
-| ------- | ----------------------------------------------------------------------------------------- |
-| Vite    | `i18n-works` (includes the Svelte, Vue and Astro adapters), or `@i18n-works/bundler-vite` |
-| esbuild | `@i18n-works/bundler-esbuild`                                                             |
-| Rollup  | `@i18n-works/bundler-rollup`                                                              |
-| webpack | `@i18n-works/bundler-webpack`                                                             |
-| rspack  | `@i18n-works/bundler-rspack`                                                              |
-| Bun     | `@i18n-works/bundler-bun`                                                                 |
+| Bundler | Plugin package                              |
+| ------- | ------------------------------------------- |
+| Vite    | `i18n-works`, or `@i18n-works/bundler-vite` |
+| esbuild | `@i18n-works/bundler-esbuild`               |
+| Rollup  | `@i18n-works/bundler-rollup`                |
+| webpack | `@i18n-works/bundler-webpack`               |
+| rspack  | `@i18n-works/bundler-rspack`                |
+| Bun     | `@i18n-works/bundler-bun`                   |
 
 Next.js is supported through the webpack bundler adapter. Turbopack builds are not supported.
 
@@ -47,7 +47,7 @@ Next.js is supported through the webpack bundler adapter. Turbopack builds are n
 
 ![i18n-works](images/presentation/frameworks.png)
 
-The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate packages: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files and `@i18n-works/framework-astro` reads `.astro` files.
+The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages that are loaded automatically when installed: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files and `@i18n-works/framework-astro` reads `.astro` files. Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro or Next.js packages.
 
 ---
 

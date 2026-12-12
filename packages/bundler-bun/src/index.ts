@@ -1,5 +1,5 @@
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createI18nWorksUnplugin, DEFAULT_ADAPTERS, loadNativeConfig } from "@i18n-works/unplugin";
+import { createI18nWorksUnplugin, loadNativeConfig } from "@i18n-works/unplugin";
 import type { BunPlugin } from "bun";
 
 /**
@@ -19,5 +19,5 @@ export default function i18nWorks(...legacyOptions: never[]): BunPlugin {
       `i18nWorks() no longer takes options. Move them to ${CONFIG_FILE_NAME} as the default export, then call i18nWorks() with no arguments in the Bun.build plugins list.`,
     );
   }
-  return createI18nWorksUnplugin(loadNativeConfig, DEFAULT_ADAPTERS).bun();
+  return createI18nWorksUnplugin(loadNativeConfig).bun();
 }

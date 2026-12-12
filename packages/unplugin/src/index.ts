@@ -1,4 +1,5 @@
-export { DEFAULT_ADAPTERS } from "./adapters.js";
+export { findOptionalAdapterSpec, loadOptionalAdapter, OPTIONAL_ADAPTERS, resolveAdaptersForFile } from "./adapters.js";
+export type { AdapterModuleImporter, OptionalAdapterSpec } from "./adapters.js";
 export { importBundledModule, loadNativeConfig, loadOptionsFile } from "./options-file.js";
 export type { LoadEnv, OptionsLoader } from "./options-file.js";
 export { createI18nWorksUnplugin } from "./plugin.js";

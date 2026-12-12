@@ -7,12 +7,12 @@ Complete [steps 1 to 3](../) first. This page covers the Astro part of step 4.
 
 Astro 7.0.0 is the minimum tested version.
 
-## Install the Astro compiler
+## Install the Astro adapter and compiler
 
-Astro 7 does not install the compiler that parses `.astro` files, so install `@astrojs/compiler` yourself (4.0.0 is tested). The compiler is an optional peer dependency. The plugin reports it as missing when it parses a `.astro` file.
+Astro 7 does not install the compiler that parses `.astro` files, so install `@i18n-works/framework-astro` and `@astrojs/compiler` yourself (4.0.0 is tested). The plugin loads the Astro adapter automatically when it parses a `.astro` file, and reports whichever package is missing.
 
 ```sh
-npm install -D @astrojs/compiler
+npm install -D @i18n-works/framework-astro @astrojs/compiler
 ```
 
 ## Add the plugin

@@ -540,3 +540,10 @@ The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n
 
 - Added `instructions?: string` and a `guidance?: string` alias to plugin options. Both are validated and propagated through `CatalogBuildInput`, `LocaleTranslationInput`, `TranslateInput`, custom providers and all built-in provider prompts.
 - Built-in prompts append both non-empty values under `Project-specific instructions`. Custom providers receive both fields unchanged, so they can implement the guidance with their own prompting model.
+
+## 2026-12-12: Optional framework adapters loaded on demand
+
+- Removed `@i18n-works/framework-astro`, `@i18n-works/framework-svelte`, `@i18n-works/framework-vue` and `@i18n-works/framework-next` from root `dependencies`, and removed the three SFC adapters from `@i18n-works/unplugin` `dependencies` (moving them to optional `peerDependencies`). Removed the `withI18nWorks` re-export from root `index.ts`, which had also pulled in `@i18n-works/bundler-webpack`.
+- `@i18n-works/unplugin` now resolves optional framework adapters lazily in `packages/unplugin/src/adapters.ts` when a `.svelte`, `.vue` or `.astro` file actually imports `virtual:i18n-works`, caching successful loads per `Syncer` and evicting failures so watch mode recovers after install.
+- Node's `createRequire(...).resolve()` rejects an ESM package whose `exports["."]` only defines `"import"`. Adding `"default": "./dist/index.js"` on the framework adapter manifests lets `createRequire(projectRoot).resolve()` locate the consumer's installed adapter (including under pnpm isolation) before importing it with standard ESM `import()`.
+- `.github/scripts/release.ts` `set-version` now also pins internal `@i18n-works/*` entries in `peerDependencies` so optional peers stay aligned on every release.

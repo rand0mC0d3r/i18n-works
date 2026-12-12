@@ -33,6 +33,7 @@ export async function transformFile(
   const locale = syncer.isServing() ? syncer.sourceLocale : syncer.selectedLocale();
   // The dev server always uses source maps; a build only needs them when Vite writes sourcemaps.
   const withMap = syncer.isServing() || session.sourcemap;
+  const adapters = await syncer.adaptersFor(file);
   const result = transformSource(
     code,
     file,
@@ -42,7 +43,7 @@ export async function transformFile(
     syncer.delivery === "runtime",
     syncer.sourceLocale,
     withMap,
-    session.adapters,
+    adapters,
   );
   return { code: result.code, map: result.map };
 }

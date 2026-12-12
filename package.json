@@ -138,22 +138,8 @@
     "webpack": "5.113.0"
   },
   "peerDependencies": {
-    "@astrojs/compiler": ">=2.4.0",
     "rolldown": ">=1.0.0-rc.4",
-    "svelte": ">=5.0.0",
-    "vite": ">=4.4.0",
-    "vue": ">=3.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@astrojs/compiler": {
-      "optional": true
-    },
-    "svelte": {
-      "optional": true
-    },
-    "vue": {
-      "optional": true
-    }
+    "vite": ">=4.4.0"
   },
   "engines": {
     "node": ">=22.18.0"

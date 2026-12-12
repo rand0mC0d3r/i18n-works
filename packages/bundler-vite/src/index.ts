@@ -1,5 +1,5 @@
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createI18nWorksUnplugin, DEFAULT_ADAPTERS } from "@i18n-works/unplugin";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import type { Plugin } from "vite";
 
 import { loadViteConfig } from "./config-file.js";
@@ -23,5 +23,5 @@ export default function i18nWorks(...legacyOptions: never[]): Plugin {
       `i18nWorks() no longer takes options. Move them to ${CONFIG_FILE_NAME} as the default export, then call i18nWorks() with no arguments in vite.config.`,
     );
   }
-  return createI18nWorksUnplugin(loadViteConfig, DEFAULT_ADAPTERS).vite();
+  return createI18nWorksUnplugin(loadViteConfig).vite();
 }

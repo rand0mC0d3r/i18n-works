@@ -5,12 +5,12 @@ description: Set up i18n-works in a Svelte project with Vite. Install the Svelte
 
 Complete [steps 1 to 3](../) first. This page covers the Svelte part of step 4.
 
-## Install the Svelte compiler and Vite plugin
+## Install the Svelte adapter, compiler and Vite plugin
 
-Svelte 5.46.4 with `@sveltejs/vite-plugin-svelte` 7.0.0 is the minimum tested combination. The compiler is an optional peer dependency. The plugin reports it as missing when it parses a `.svelte` file, so install it explicitly.
+Svelte 5.46.4 with `@sveltejs/vite-plugin-svelte` 7.0.0 is the minimum tested combination. Install `@i18n-works/framework-svelte` alongside `svelte` and `@sveltejs/vite-plugin-svelte`; the plugin loads the Svelte adapter automatically when it parses a `.svelte` file, and reports whichever package is missing.
 
 ```sh
-npm install -D svelte @sveltejs/vite-plugin-svelte
+npm install -D @i18n-works/framework-svelte svelte @sveltejs/vite-plugin-svelte
 ```
 
 ## Add the plugins

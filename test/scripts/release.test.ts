@@ -25,6 +25,7 @@ async function writePackageFixture(dir: string): Promise<void> {
     JSON.stringify({
       dependencies: { "@i18n-works/bundler-webpack": "0.1.49", "@i18n-works/runtime": "0.1.49" },
       name: "@i18n-works/framework-next",
+      peerDependencies: { "@i18n-works/framework-vue": "0.1.49", next: ">=15.0.0" },
       version: "0.1.49",
     }),
   );
@@ -32,11 +33,13 @@ async function writePackageFixture(dir: string): Promise<void> {
 
 async function readManifest(file: string): Promise<{
   dependencies: Record<string, string>;
+  peerDependencies?: Record<string, string>;
   repository?: { directory?: string; type: string; url: string };
   version: string;
 }> {
   return JSON.parse(await readFile(file, "utf8")) as {
     dependencies: Record<string, string>;
+    peerDependencies?: Record<string, string>;
     repository?: { directory?: string; type: string; url: string };
     version: string;
   };
@@ -75,6 +78,10 @@ describe("release set-version", () => {
     expect(frameworkNext.dependencies).toStrictEqual({
       "@i18n-works/bundler-webpack": "0.1.50",
       "@i18n-works/runtime": "0.1.50",
+    });
+    expect(frameworkNext.peerDependencies).toStrictEqual({
+      "@i18n-works/framework-vue": "0.1.50",
+      next: ">=15.0.0",
     });
     expect(frameworkNext.repository).toStrictEqual({
       directory: "packages/framework-next",

@@ -1,7 +1,7 @@
 import { glob, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 
-import { extractMessages } from "@i18n-works/compiler";
+import { extractMessages, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import {
   buildCatalogs,
@@ -24,6 +24,7 @@ import type {
 } from "@i18n-works/core";
 import { resolveProvider } from "@i18n-works/providers";
 
+import { resolveAdaptersForFile } from "./adapters.js";
 import { reportLocales } from "./sync-report.js";
 import type { BuildResult, Reporter } from "./sync-report.js";
 
@@ -61,6 +62,7 @@ export class Syncer {
   private readonly directory: string;
   private readonly exclude: string[];
   private readonly include: string[];
+  private readonly optionalAdapters = new Map<string, Promise<SourceAdapter>>();
   private readonly orphanRetentionMinutes: number;
   /** Resolved once, so an invalid provider fails at startup. Fallback warnings go to the sync that is running. */
   private readonly provider: ReturnType<typeof resolveProvider>;
@@ -84,10 +86,12 @@ export class Syncer {
     this.validation = options.validation ?? false;
   }
 
-  /**
-   * Called once the bundler has resolved its config, before any sync runs. The CLI passes only the root and the
-   * command.
-   */
+  /** Resolves explicit and optional framework adapters needed to parse or transform `file`. */
+  public adaptersFor(file: string): Promise<readonly SourceAdapter[]> {
+    return resolveAdaptersForFile(file, this.config.root, this.adapters, this.optionalAdapters);
+  }
+
+  /** Called once the bundler resolves its config, before any sync runs. */
   public attach(config: SyncConfig): void {
     this.config = config;
   }
@@ -128,11 +132,8 @@ export class Syncer {
     return this.explicitLocale() ?? this.sourceLocale;
   }
 
-  // Re-indexes source files, translates only missing or stale messages and writes the catalogues.
-  // With `changedFile` set (a hot update to an already indexed file), only that file is read again and the
-  // Rest reuse their cached extraction, so the project is not scanned on every save. Adding or removing
-  // Files, and the first build, use a full glob. In-memory state is swapped in before any
-  // Translation error is rethrown, so a transform never sees a half-updated index.
+  // Re-indexes sources, translates missing or stale messages, and writes catalogues. Incremental hot updates re-read
+  // Only `changedFile`; in-memory state commits before any translation error is rethrown.
   public async sync(report: Reporter, changedFile?: string): Promise<string[]> {
     this.activeReport = report;
     const incremental = changedFile !== undefined && this.state.extractions.has(changedFile);
@@ -157,7 +158,7 @@ export class Syncer {
     return changed;
   }
 
-  // Node's glob resolves paths relative to `cwd`, so they are made absolute here. Excludes are matched here, because Node 22's glob accepts only a function for `exclude`.
+  // Node's glob resolves paths relative to `cwd`; excludes are matched here for Node 22 compatibility.
   private async collectFiles(): Promise<string[]> {
     const found: string[] = [];
     for await (const file of glob(this.include, { cwd: this.config.root })) {
@@ -208,7 +209,9 @@ export class Syncer {
     const code = await readFile(file, "utf8");
     const hash = hashContent(code);
     if (cached?.hash === hash) return cached;
-    return { hash, messages: extractMessages(code, file, undefined, this.adapters) };
+    if (!code.includes(RUNTIME_MODULE)) return { hash, messages: [] };
+    const adapters = await this.adaptersFor(file);
+    return { hash, messages: extractMessages(code, file, undefined, adapters) };
   }
 
   private async extractFiles(files: string[], incremental: boolean, changedFile?: string): Promise<ExtractionBatch> {
@@ -242,14 +245,13 @@ export class Syncer {
   private async saveLocales(result: BuildResult): Promise<void> {
     const { sourceLocale, state } = this;
     const outDir = this.localesDir();
-    // The registry is written first: if a catalogue write is interrupted, the IDs it refers to are still stored.
+    // Registry is written first so IDs referenced by catalogues are already stored.
     await Promise.all([
       state.writeLocale(localeFilePath(outDir, sourceLocale), result.sourceFile),
       ...[...result.locales].map(([locale, translation]) =>
         state.writeLocale(localeFilePath(outDir, locale), translation.file),
       ),
     ]);
-    // Sidecars from pre-merge builds only need deleting once; later syncs cannot recreate them.
     if (!state.legacySidecarsRemoved) {
       await removeLegacySidecars(outDir, [sourceLocale, ...this.locales]);
       state.legacySidecarsRemoved = true;

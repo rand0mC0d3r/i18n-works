@@ -5,12 +5,12 @@ description: Set up i18n-works in a Vue 3 project with Vite. Install the Vue Vit
 
 Complete [steps 1 to 3](../) first. This page covers the Vue part of step 4.
 
-## Install the Vue Vite plugin
+## Install the Vue adapter and Vite plugin
 
-Vue 3.5.47 with `@vitejs/plugin-vue` 6.1.1 is the tested combination. Vue is an optional peer dependency of the adapter. Install it explicitly, because the adapter reads the Vue compiler from your project when it parses a `.vue` file.
+Vue 3.5.47 with `@vitejs/plugin-vue` 6.1.1 is the tested combination. Install `@i18n-works/framework-vue` alongside `vue` and `@vitejs/plugin-vue`; the plugin loads the Vue adapter automatically when it parses a `.vue` file.
 
 ```sh
-npm install -D vue @vitejs/plugin-vue
+npm install -D @i18n-works/framework-vue vue @vitejs/plugin-vue
 ```
 
 ## Add the plugins

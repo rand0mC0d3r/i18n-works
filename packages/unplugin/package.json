@@ -58,6 +58,22 @@
     "rollup-plugin-visualizer": "7.3.0",
     "tsdown": "0.23.10"
   },
+  "peerDependencies": {
+    "@i18n-works/framework-astro": "0.1.52",
+    "@i18n-works/framework-svelte": "0.1.52",
+    "@i18n-works/framework-vue": "0.1.52"
+  },
+  "peerDependenciesMeta": {
+    "@i18n-works/framework-astro": {
+      "optional": true
+    },
+    "@i18n-works/framework-svelte": {
+      "optional": true
+    },
+    "@i18n-works/framework-vue": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": ">=22.18.0"
   }

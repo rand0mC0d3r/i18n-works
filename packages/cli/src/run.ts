@@ -1,6 +1,5 @@
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { CONFIG_FILE_NAME, debugLog, DEFAULT_ORPHAN_RETENTION_MINUTES, pluginMessage } from "@i18n-works/core";
-import { DEFAULT_ADAPTERS } from "@i18n-works/unplugin";
 
 import { formatLanguageList } from "./browse-model.js";
 import { colorEnabled, createPaint } from "./browse-style.js";
@@ -34,7 +33,7 @@ browse:
   --json                    With --list, print the registry statistics as JSON, including the missing, outdated and
                             orphaned IDs of each locale`;
 
-async function runBrowse(args: string[], adapters: readonly SourceAdapter[]): Promise<void> {
+async function runBrowse(args: string[], adapters?: readonly SourceAdapter[]): Promise<void> {
   const options = parseCliArgs<{
     directory: string;
     json: boolean;
@@ -69,7 +68,7 @@ async function runBrowse(args: string[], adapters: readonly SourceAdapter[]): Pr
     console.log(formatLanguageList(languages, options.sourceLocale, report, paint).join("\n"));
     return;
   }
-  const result = await browse({ ...options, adapters });
+  const result = await browse({ ...options, ...(adapters === undefined ? {} : { adapters }) });
   if (!result.opened) console.log(pluginMessage(`no locale files found in ${result.localesDir}; nothing to browse.`));
 }
 
@@ -113,7 +112,7 @@ async function runPrune(args: string[]): Promise<void> {
  * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`. `adapters`
  * are the framework adapters that `browse` uses when it translates messages in framework files.
  */
-export async function runCli(argv: string[], adapters: readonly SourceAdapter[] = DEFAULT_ADAPTERS): Promise<number> {
+export async function runCli(argv: string[], adapters?: readonly SourceAdapter[]): Promise<number> {
   const [first = "", ...rest] = argv;
   const implicit = first === "" || first.startsWith("-");
   const command = implicit ? DEFAULT_COMMAND : first;

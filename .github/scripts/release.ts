@@ -220,7 +220,11 @@ function setVersionCommand(version: string): void {
         url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
       };
     }
-    for (const dependencies of [manifest.dependencies ?? {}, manifest.devDependencies ?? {}]) {
+    for (const dependencies of [
+      manifest.dependencies ?? {},
+      manifest.devDependencies ?? {},
+      manifest.peerDependencies ?? {},
+    ]) {
       for (const name of Object.keys(dependencies)) {
         if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;
       }

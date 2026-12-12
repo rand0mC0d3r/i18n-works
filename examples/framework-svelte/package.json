@@ -8,6 +8,7 @@
     "build:runtime": "I18N_DELIVERY=runtime vite build"
   },
   "dependencies": {
+    "@i18n-works/framework-svelte": "file:../../packages/framework-svelte",
     "i18n-works": "file:../..",
     "svelte": "5.60.2"
   },

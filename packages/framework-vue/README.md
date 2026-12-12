@@ -2,10 +2,10 @@
 
 The Vue 3 source adapter for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It finds `t()` calls in `.vue` single-file components, in both `<script>` and `<script setup>` and in the template, including `{{ }}` interpolations, directive expressions and `v-on` handlers.
 
-Most projects do not need this package, because `i18n-works` installs it and registers it by default. Install it directly only when your own tool extracts messages from Vue files, and pass `vueAdapter` to `extractMessages` from `@i18n-works/compiler`. It needs `vue` 3 or later as a peer dependency. The adapter was tested with `vue` 3.5.47.
+Install this package alongside `i18n-works` (or a bundler plugin) in Vue projects. The plugin loads it automatically when it sees a `.vue` file that imports `virtual:i18n-works`. You can also pass `vueAdapter` directly to `extractMessages` from `@i18n-works/compiler`. It needs `vue` 3 or later as a peer dependency. The adapter was tested with `vue` 3.5.47.
 
 ```sh
-npm install @i18n-works/framework-vue @i18n-works/core vue
+npm install -D @i18n-works/framework-vue vue
 ```
 
 ```js

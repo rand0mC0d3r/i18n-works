@@ -3,7 +3,7 @@ title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
-i18n-works is published as sixteen npm packages. Most projects install only the umbrella package.
+i18n-works is published as seventeen npm packages. React, Preact, Solid, Lit, Web Components and plain TypeScript projects on Vite install only `i18n-works`; framework adapters and other bundlers are installed only when you use them.
 
 ## The packages
 
@@ -22,54 +22,63 @@ i18n-works is published as sixteen npm packages. Most projects install only the 
 | `@i18n-works/compiler`         | You build a source extractor or transform.                              | Source parsing, extraction, source adapters and source rewrites.                                                          |
 | `@i18n-works/providers`        | You configure or implement AI translation providers.                    | Anthropic, Gemini, OpenAI-compatible and fallback provider implementations.                                               |
 | `@i18n-works/cli`              | You use or embed the `vite-i18n` command-line tools.                    | Browse, translate, prune and report commands.                                                                             |
-| `@i18n-works/framework-svelte` | Your own tool must extract `t()` calls from `.svelte` files.            | The Svelte source adapter.                                                                                                |
-| `@i18n-works/framework-vue`    | Your own tool must extract `t()` calls from `.vue` files.               | The Vue source adapter.                                                                                                   |
-| `@i18n-works/framework-astro`  | Your own tool must extract `t()` calls from `.astro` files.             | The Astro source adapter.                                                                                                 |
+| `@i18n-works/framework-svelte` | Your project extracts `t()` calls from `.svelte` files.                 | The Svelte source adapter.                                                                                                |
+| `@i18n-works/framework-vue`    | Your project extracts `t()` calls from `.vue` files.                    | The Vue source adapter.                                                                                                   |
+| `@i18n-works/framework-astro`  | Your project extracts `t()` calls from `.astro` files.                  | The Astro source adapter.                                                                                                 |
+| `@i18n-works/framework-next`   | Your project uses Next.js with webpack.                                 | The `withI18nWorks()` Next.js configuration adapter.                                                                      |
 
 ## How they depend on each other
 
 ```text
 i18n-works
 ├── @i18n-works/bundler-vite ──> @i18n-works/core, @i18n-works/unplugin
-├── @i18n-works/unplugin ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/providers, @i18n-works/runtime, @i18n-works/framework-svelte, @i18n-works/framework-vue, @i18n-works/framework-astro
-├── @i18n-works/core
+├── @i18n-works/unplugin ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/providers, @i18n-works/runtime
+├── @i18n-works/core ──> @i18n-works/runtime
 ├── @i18n-works/runtime
 ├── @i18n-works/compiler ──> @i18n-works/core
 ├── @i18n-works/providers ──> @i18n-works/core
-├── @i18n-works/cli ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/unplugin
-├── @i18n-works/framework-svelte ──> @i18n-works/compiler
-├── @i18n-works/framework-vue    ──> @i18n-works/compiler
-└── @i18n-works/framework-astro  ──> @i18n-works/compiler
+└── @i18n-works/cli ──> @i18n-works/bundler-vite, @i18n-works/core, @i18n-works/compiler, @i18n-works/unplugin
 
+Optional framework adapters (install only when needed):
+@i18n-works/framework-svelte ──> @i18n-works/compiler
+@i18n-works/framework-vue    ──> @i18n-works/compiler
+@i18n-works/framework-astro  ──> @i18n-works/compiler
+@i18n-works/framework-next   ──> @i18n-works/bundler-webpack, @i18n-works/runtime
+
+Other bundler plugins:
 @i18n-works/bundler-esbuild ──> @i18n-works/core, @i18n-works/unplugin
 @i18n-works/bundler-rollup  ──> @i18n-works/core, @i18n-works/unplugin
+@i18n-works/bundler-webpack ──> @i18n-works/core, @i18n-works/unplugin
+@i18n-works/bundler-rspack  ──> @i18n-works/core, @i18n-works/unplugin
 @i18n-works/bundler-bun     ──> @i18n-works/core, @i18n-works/unplugin
 ```
 
-`i18n-works` installs the Vite plugin and the `@i18n-works/*` packages behind it, so you never need to install them alongside it. The Vite plugin also registers the Svelte, Vue and Astro adapters itself. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding other adapters.
+`i18n-works` installs only the Vite plugin, engine, compiler, providers, runtime and CLI. It does not pull in Vue, Svelte, Astro or Next.js packages. When you install `@i18n-works/framework-svelte`, `@i18n-works/framework-vue` or `@i18n-works/framework-astro`, `@i18n-works/unplugin` loads the matching adapter automatically when it parses files of that kind. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding custom adapters.
 
-All sixteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All seventeen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
 Peer dependencies are not installed as part of i18n-works. Your package manager normally installs the required ones for you. Install an optional peer yourself when your project has files of that kind that import `t()`.
 
-| Package                        | Peer dependency               | Required | Needed for                                    |
-| ------------------------------ | ----------------------------- | -------- | --------------------------------------------- |
-| `i18n-works`                   | `vite` `>=4.4.0`              | Yes      | Running the build. Vite 8 is the most tested. |
-| `i18n-works`                   | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
-| `i18n-works`                   | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
-| `i18n-works`                   | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
-| `@i18n-works/bundler-vite`     | `vite` `>=4.4.0`              | Yes      | Running the build.                            |
-| `@i18n-works/bundler-esbuild`  | `esbuild` `>=0.17.0`          | Yes      | Running the build.                            |
-| `@i18n-works/bundler-rollup`   | `rollup` `>=4.0.0`            | Yes      | Running the build.                            |
-| `@i18n-works/bundler-webpack`  | `webpack` `>=5.61.0`          | Yes      | Running the build.                            |
-| `@i18n-works/bundler-rspack`   | `@rspack/core` `>=2.0.0`      | Yes      | Running the build.                            |
-| `@i18n-works/bundler-bun`      | `bun` `>=1.2.22`              | Yes      | Running the build.                            |
-| `@i18n-works/compiler`         | `rolldown` `>=1.0.0-rc.4`     | Yes      | Parsing JavaScript and TypeScript.            |
-| `@i18n-works/framework-svelte` | `svelte` `>=5.0.0`            | No       | `.svelte` files that import `t()`.            |
-| `@i18n-works/framework-vue`    | `vue` `>=3.0.0`               | No       | `.vue` files that import `t()`.               |
-| `@i18n-works/framework-astro`  | `@astrojs/compiler` `>=2.4.0` | No       | `.astro` files that import `t()`.             |
+| Package                        | Peer dependency                | Required | Needed for                                    |
+| ------------------------------ | ------------------------------ | -------- | --------------------------------------------- |
+| `i18n-works`                   | `vite` `>=4.4.0`               | Yes      | Running the build. Vite 8 is the most tested. |
+| `i18n-works`                   | `rolldown` `>=1.0.0-rc.4`      | Yes      | Parsing JavaScript and TypeScript.            |
+| `@i18n-works/unplugin`         | `@i18n-works/framework-svelte` | No       | `.svelte` files that import `t()`.            |
+| `@i18n-works/unplugin`         | `@i18n-works/framework-vue`    | No       | `.vue` files that import `t()`.               |
+| `@i18n-works/unplugin`         | `@i18n-works/framework-astro`  | No       | `.astro` files that import `t()`.             |
+| `@i18n-works/bundler-vite`     | `vite` `>=4.4.0`               | Yes      | Running the build.                            |
+| `@i18n-works/bundler-esbuild`  | `esbuild` `>=0.17.0`           | Yes      | Running the build.                            |
+| `@i18n-works/bundler-rollup`   | `rollup` `>=4.0.0`             | Yes      | Running the build.                            |
+| `@i18n-works/bundler-webpack`  | `webpack` `>=5.61.0`           | Yes      | Running the build.                            |
+| `@i18n-works/bundler-rspack`   | `@rspack/core` `>=2.0.0`       | Yes      | Running the build.                            |
+| `@i18n-works/bundler-bun`      | `bun` `>=1.2.22`               | Yes      | Running the build.                            |
+| `@i18n-works/compiler`         | `rolldown` `>=1.0.0-rc.4`      | Yes      | Parsing JavaScript and TypeScript.            |
+| `@i18n-works/framework-svelte` | `svelte` `>=5.0.0`             | No       | `.svelte` files that import `t()`.            |
+| `@i18n-works/framework-vue`    | `vue` `>=3.0.0`                | No       | `.vue` files that import `t()`.               |
+| `@i18n-works/framework-astro`  | `@astrojs/compiler` `>=2.4.0`  | No       | `.astro` files that import `t()`.             |
+| `@i18n-works/framework-next`   | `next` `>=15.0.0`              | No       | Next.js webpack integration.                  |
 
 An optional peer is loaded only when a file of its kind is parsed. If it is missing, the build fails with a message that names the package to install.
 
@@ -83,7 +92,7 @@ Install `i18n-works` and follow the [installation guide](../../getting-started/i
 npm install -D i18n-works
 ```
 
-If the project has `.svelte` or `.astro` files that import `t()`, the framework guide covers the matching compiler: [Svelte](../../getting-started/installation/svelte/) or [Astro](../../getting-started/installation/astro/).
+If the project has `.svelte`, `.vue` or `.astro` files that import `t()`, install the matching framework adapter and compiler covered in the framework guide: [Svelte](../../getting-started/installation/svelte/), [Vue](../../getting-started/installation/vue/) or [Astro](../../getting-started/installation/astro/).
 
 ### An esbuild project
 

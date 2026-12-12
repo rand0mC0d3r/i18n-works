@@ -35,13 +35,13 @@ Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
 
-| Adapter | Extensions | Optional peer dependency      | Package                        | Registered by default |
-| ------- | ---------- | ----------------------------- | ------------------------------ | --------------------- |
-| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/framework-svelte` | Yes                   |
-| Vue     | `.vue`     | `vue` `>=3.0.0`               | `@i18n-works/framework-vue`    | Yes                   |
-| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Yes                   |
+| Adapter | Extensions | Optional peer dependency      | Package                        | Loading mode            |
+| ------- | ---------- | ----------------------------- | ------------------------------ | ----------------------- |
+| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/framework-svelte` | Optional, auto-detected |
+| Vue     | `.vue`     | `vue` `>=3.0.0`               | `@i18n-works/framework-vue`    | Optional, auto-detected |
+| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Optional, auto-detected |
 
-The Vite plugin registers both adapters. Your own tool can pass them to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
+Install the adapter package only in projects that use that framework; `@i18n-works/unplugin` loads it automatically when it parses a matching file that imports `virtual:i18n-works`. Your own tool can also pass adapters directly to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
 
 Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
 
