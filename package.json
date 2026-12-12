@@ -1,6 +1,6 @@
 {
   "name": "i18n-works",
-  "version": "0.1.54",
+  "version": "0.1.55",
   "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Rollup, webpack and rspack, with adapters for Svelte, Vue and Astro sources",
   "keywords": [
     "ai",
@@ -94,23 +94,23 @@
     "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.54",
-    "@i18n-works/cli": "0.1.54",
-    "@i18n-works/compiler": "0.1.54",
-    "@i18n-works/core": "0.1.54",
-    "@i18n-works/providers": "0.1.54",
-    "@i18n-works/runtime": "0.1.54",
-    "@i18n-works/unplugin": "0.1.54"
+    "@i18n-works/bundler-vite": "0.1.55",
+    "@i18n-works/cli": "0.1.55",
+    "@i18n-works/compiler": "0.1.55",
+    "@i18n-works/core": "0.1.55",
+    "@i18n-works/providers": "0.1.55",
+    "@i18n-works/runtime": "0.1.55",
+    "@i18n-works/unplugin": "0.1.55"
   },
   "devDependencies": {
-    "@i18n-works/bundler-bun": "0.1.54",
-    "@i18n-works/bundler-esbuild": "0.1.54",
-    "@i18n-works/bundler-rollup": "0.1.54",
-    "@i18n-works/bundler-rspack": "0.1.54",
-    "@i18n-works/bundler-webpack": "0.1.54",
-    "@i18n-works/framework-astro": "0.1.54",
-    "@i18n-works/framework-svelte": "0.1.54",
-    "@i18n-works/framework-vue": "0.1.54",
+    "@i18n-works/bundler-bun": "0.1.55",
+    "@i18n-works/bundler-esbuild": "0.1.55",
+    "@i18n-works/bundler-rollup": "0.1.55",
+    "@i18n-works/bundler-rspack": "0.1.55",
+    "@i18n-works/bundler-webpack": "0.1.55",
+    "@i18n-works/framework-astro": "0.1.55",
+    "@i18n-works/framework-svelte": "0.1.55",
+    "@i18n-works/framework-vue": "0.1.55",
     "@inlang/paraglide-js": "3.5.1",
     "@lingui/core": "6.13.0",
     "@rspack/core": "2.3.7",

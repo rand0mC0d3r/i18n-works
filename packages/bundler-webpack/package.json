@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/bundler-webpack",
-  "version": "0.1.54",
+  "version": "0.1.55",
   "description": "webpack plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
     "i18n",
@@ -16,9 +16,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/bundler-webpack",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/bundler-webpack"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -40,8 +40,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.54",
-    "@i18n-works/unplugin": "0.1.54"
+    "@i18n-works/core": "0.1.55",
+    "@i18n-works/unplugin": "0.1.55"
   },
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",
