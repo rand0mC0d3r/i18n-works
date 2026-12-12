@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/framework-next",
-  "version": "0.1.55",
+  "version": "0.1.56",
   "description": "Next.js configuration adapter for i18n-works: adds the webpack integration to next.config",
   "keywords": [
     "i18n",
@@ -41,8 +41,8 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/bundler-webpack": "0.1.55",
-    "@i18n-works/runtime": "0.1.55"
+    "@i18n-works/bundler-webpack": "0.1.56",
+    "@i18n-works/runtime": "0.1.56"
   },
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",

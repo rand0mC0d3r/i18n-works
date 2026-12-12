@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/compiler",
-  "version": "0.1.55",
+  "version": "0.1.56",
   "description": "Source parsing, extraction and transformation for i18n-works",
   "keywords": [
     "i18n",
@@ -34,7 +34,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "0.1.55",
+    "@i18n-works/core": "0.1.56",
     "magic-string": "^1.4.5"
   },
   "devDependencies": {
