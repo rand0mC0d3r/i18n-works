@@ -12,7 +12,7 @@
 
 # i18n-works: bundler-independent i18n engine & CLI tools & 🤖
 
-![i18n-works](images/banner.png)
+![i18n-works](images/presentation/hero-showcase.jpg)
 
 A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
 
@@ -45,7 +45,7 @@ Next.js is supported through the webpack bundler adapter. Turbopack builds are n
 
 ### Frameworks
 
-![i18n-works](images/frameworks.png)
+![i18n-works](images/presentation/frameworks.png)
 
 The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate packages: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files and `@i18n-works/framework-astro` reads `.astro` files.
 
