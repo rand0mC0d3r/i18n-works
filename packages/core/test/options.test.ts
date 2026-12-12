@@ -6,6 +6,17 @@ describe("validateOptions costs", () => {
     expect(() => validateOptions({ costs: false, locales: ["de"] })).not.toThrow();
   });
 
+  describe("validateOptions translation instructions", () => {
+    it("accepts instructions and the guidance alias", () => {
+      expect(() => validateOptions({ instructions: "Use formal address", locales: ["de"] })).not.toThrow();
+      expect(() => validateOptions({ guidance: "Keep brand names unchanged", locales: ["de"] })).not.toThrow();
+    });
+
+    it("rejects non-string instructions", () => {
+      expect(() => validateOptions({ instructions: true, locales: ["de"] })).toThrow(/instructions: /u);
+    });
+  });
+
   it("rejects a non-boolean costs option", () => {
     expect(() => validateOptions({ costs: "yes", locales: ["de"] })).toThrow(/costs: /u);
   });

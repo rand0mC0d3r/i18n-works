@@ -95,6 +95,10 @@ export type RegistryEntry = Pick<ExtractedMessage, "component" | "fingerprint" |
 export type ResolvedMessage = ExtractedMessage & { id: string };
 /** One translation call: the locale pair and the messages to translate between them. */
 export interface TranslateInput {
+  /** Project-wide alias for instructions, used by custom providers that implement their own prompting. */
+  guidance?: string | undefined;
+  /** Project-wide instructions appended to the provider's translation prompt. */
+  instructions?: string | undefined;
   messages: TranslationRequest[];
   /** Called once per AI request that returned translations. Providers that do not report usage never call it. */
   onUsage?: (report: UsageReport) => void;

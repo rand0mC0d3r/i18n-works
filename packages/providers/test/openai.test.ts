@@ -66,6 +66,32 @@ describe("OpenAICompatibleProvider requests", () => {
   });
 });
 
+describe("OpenAICompatibleProvider project instructions", () => {
+  it("appends project instructions to the system prompt", async () => {
+    fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
+    await provider().translate({
+      ...input([request("a")]),
+      guidance: "Keep brand names unchanged",
+      instructions: "Use formal German address",
+    });
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string) as ChatBody;
+    expect(body.messages[0].content).toContain("Project-specific instructions:");
+    expect(body.messages[0].content).toContain("Use formal German address");
+    expect(body.messages[0].content).toContain("Keep brand names unchanged");
+  });
+
+  it("ignores blank project guidance", async () => {
+    fetchMock.mockResolvedValue(chatResponse(JSON.stringify({ a: "Speichern" })));
+    await provider().translate({ ...input([request("a")]), guidance: "  ", instructions: "" });
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string) as ChatBody;
+    expect(body.messages[0].content).not.toContain("Project-specific instructions:");
+  });
+});
+
 describe("OpenAICompatibleProvider auto-plural hints", () => {
   it("marks auto-plural count templates in the provider request", async () => {
     fetchMock.mockResolvedValue(

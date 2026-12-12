@@ -158,6 +158,18 @@
 <td><code dir="auto">false</code></td>
 <td>Rejects AI translations that are the source text unchanged in another language, or far outside the source’s length, and flags translations shared by different messages. Placeholder, ICU and empty checks always run, and rejected messages are requested again on the next build.</td>
 </tr>
+<tr>
+<td><code dir="auto">instructions</code></td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">undefined</code></td>
+<td>Project-wide guidance appended to every built-in translation prompt. Use it for tone, terminology, audience or brand rules.</td>
+</tr>
+<tr>
+<td><code dir="auto">guidance</code></td>
+<td><code dir="auto">string</code></td>
+<td><code dir="auto">undefined</code></td>
+<td>Alias for <code dir="auto">instructions</code>. When both are set, both blocks are included.</td>
+</tr>
 </tbody>
 </table>
 <div class="sl-heading-wrapper level-h2"><h2 id="translation-checks">Translation checks</h2><a class="sl-anchor-link" href="#translation-checks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Translation checks”</span></a></div>

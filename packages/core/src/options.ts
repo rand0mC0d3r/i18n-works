@@ -25,7 +25,11 @@ export interface I18nWorksOptions {
   directory?: string;
   exclude?: string[];
   failOnMissingProvider?: boolean;
+  /** Alias for instructions. */
+  guidance?: string;
   include?: string[];
+  /** Project-wide instructions appended to every translation prompt. */
+  instructions?: string;
   /** Compile this build for one locale. Defaults to sourceLocale; set I18N_WORKS_LOCALE for CI matrix builds. */
   locale?: string;
   /**

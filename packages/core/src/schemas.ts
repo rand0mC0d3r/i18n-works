@@ -94,7 +94,9 @@ export const optionsSchema = object(
     directory: optionalUndefined(nonEmptyString),
     exclude: optionalUndefined(array(string)),
     failOnMissingProvider: optionalUndefined(boolean),
+    guidance: optionalUndefined(nonEmptyString),
     include: optionalUndefined(array(string)),
+    instructions: optionalUndefined(nonEmptyString),
     locale: optionalUndefined(localeTag),
     localeConcurrency: optionalUndefined(
       narrow(number, (value) => Number.isFinite(value) && Number.isInteger(value) && value >= 1, "an integer >= 1"),

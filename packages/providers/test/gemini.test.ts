@@ -32,6 +32,17 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
+describe("GeminiProvider project instructions", () => {
+  it("appends guidance to the system instruction", async () => {
+    fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern" })));
+    await provider().translate({ ...input([request("a")]), guidance: "Keep brand names unchanged" });
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string) as GeminiBody;
+    expect(body.systemInstruction.parts[0].text).toContain("Keep brand names unchanged");
+  });
+});
+
 describe("GeminiProvider", () => {
   it("calls generateContent with the expected headers and body", async () => {
     fetchMock.mockResolvedValue(generateResponse(JSON.stringify({ a: "Speichern" })));

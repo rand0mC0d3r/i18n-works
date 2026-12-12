@@ -535,3 +535,8 @@ The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n
 - The example imports `i18n-works` from the root `dist/`. After you change `packages/*/src`, run `bun run build` at the root before rebuilding an example. A stale `dist/` gives empty catalogues (`messages = {}`) with no error.
 - Vue parses the raw attribute text. An entity inside a `t()` string is kept literally (`'Tom &amp; Jerry'` becomes that message), and an entity that stands in for a quote fails with a parse error. The tests in [index.test.ts](../packages/framework-vue/test/index.test.ts) cover quoted attributes.
 - Vue component names differ from Svelte. A `<script setup>` or template call is named after the file, and a plain `<script>` next to `<script setup>` is named `<module>`.
+
+## 2026-12-12: Project-wide translation instructions
+
+- Added `instructions?: string` and a `guidance?: string` alias to plugin options. Both are validated and propagated through `CatalogBuildInput`, `LocaleTranslationInput`, `TranslateInput`, custom providers and all built-in provider prompts.
+- Built-in prompts append both non-empty values under `Project-specific instructions`. Custom providers receive both fields unchanged, so they can implement the guidance with their own prompting model.

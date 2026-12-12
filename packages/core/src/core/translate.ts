@@ -39,6 +39,10 @@ export interface LocaleTranslationInput {
   costs?: boolean;
   /** Logs every message sent to the provider and every translation received, with timestamps. */
   debug?: boolean;
+  /** Project-wide alias for instructions. */
+  guidance?: string | undefined;
+  /** Project-wide instructions appended to the provider prompt. */
+  instructions?: string | undefined;
   /** Target locale to translate into. */
   locale: string;
   /** The locale file as it currently exists on disk. Its translations are reused when still valid. */
@@ -124,6 +128,8 @@ async function requestTranslations(
   let failure: string | undefined;
   try {
     translated = await provider.translate({
+      ...(input.guidance === undefined ? {} : { guidance: input.guidance }),
+      ...(input.instructions === undefined ? {} : { instructions: input.instructions }),
       messages: missing,
       sourceLocale,
       targetLocale: locale,

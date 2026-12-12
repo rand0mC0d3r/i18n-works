@@ -291,6 +291,8 @@ export class Syncer {
       costs: this.costs,
       debug: this.debug,
       files: indexed,
+      ...(this.options.guidance === undefined ? {} : { guidance: this.options.guidance }),
+      ...(this.options.instructions === undefined ? {} : { instructions: this.options.instructions }),
       localeConcurrency: Math.max(1, Math.floor(this.options.localeConcurrency ?? 2)),
       locales,
       orphanRetentionMinutes: this.orphanRetentionMinutes,

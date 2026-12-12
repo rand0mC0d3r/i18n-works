@@ -22,6 +22,10 @@ export interface CatalogBuildInput {
   debug: boolean;
   /** Messages extracted from each source file, in the order the files were found. */
   files: { file: string; messages: ExtractedMessage[] }[];
+  /** Project-wide alias for instructions. */
+  guidance?: string | undefined;
+  /** Project-wide instructions appended to provider prompts. */
+  instructions?: string | undefined;
   /** Locales translated in parallel. */
   localeConcurrency: number;
   /** Locales to translate in this run. */
@@ -133,6 +137,8 @@ export async function buildCatalogs(input: CatalogBuildInput): Promise<CatalogBu
     translateLocale({
       costs: input.costs,
       debug: input.debug,
+      ...(input.guidance === undefined ? {} : { guidance: input.guidance }),
+      ...(input.instructions === undefined ? {} : { instructions: input.instructions }),
       locale,
       previous: input.previous.get(locale) ?? emptyLocaleFile(),
       provider: input.provider,
