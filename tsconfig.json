@@ -1,5 +1,15 @@
 {
-  "include": ["index.ts", "runtime.ts", "cli.ts", "cli", "test", "packages", ".github/scripts"],
+  "include": [
+    "index.ts",
+    "runtime.ts",
+    "cli.ts",
+    "cli",
+    "test",
+    "packages",
+    "benchmarks",
+    "scripts",
+    ".github/scripts"
+  ],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],

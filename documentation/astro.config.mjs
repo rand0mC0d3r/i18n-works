@@ -114,7 +114,10 @@ export default defineConfig({
         },
         {
           label: "Contributing",
-          items: [{ label: "Test coverage and release", slug: "contributing/test-coverage-and-release" }],
+          items: [
+            { label: "Test coverage and release", slug: "contributing/test-coverage-and-release" },
+            { label: "Benchmarks", slug: "contributing/benchmarks" },
+          ],
         },
       ],
     }),

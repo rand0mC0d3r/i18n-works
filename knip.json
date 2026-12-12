@@ -1,13 +1,19 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["scripts/check.ts"],
-      "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
+      "entry": ["scripts/check.ts", "benchmarks/cli.ts"],
+      "project": ["test/**/*.ts", "scripts/**/*.ts", "benchmarks/**/*.ts", "*.ts"]
     },
     "packages/*": {
       "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
     }
   },
   "ignoreBinaries": ["lint"],
-  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-perfectionist", "eslint-plugin-unused-imports"]
+  "ignoreDependencies": [
+    "@inlang/paraglide-js",
+    "eslint-plugin-import",
+    "eslint-plugin-perfectionist",
+    "eslint-plugin-unused-imports",
+    "next-intl"
+  ]
 }

@@ -4,6 +4,13 @@ Lessons from performance work on the plugin: what helped, what regressed, and wh
 
 Standing rules still apply: `bun run check` must be green and package/source coverage must stay at or above 95% on all four metrics.
 
+## 2026-12-12: reusable competitive benchmark harness
+
+- Added a repeatable benchmark library and CLI under [benchmarks](../benchmarks).
+- Run it with `bun run benchmark`; use `--iterations`, `--warmup`, `--fixture-size`, `--json`, and `--markdown` for reproducible reports.
+- The harness compares runtime formatting for i18n-works, i18next, react-intl, vue-i18n and Lingui. It includes next-intl and Paraglide JS as compare-only projects because their application-generated runtimes require framework-specific fixtures.
+- Always compare median and p95 across at least 10 iterations. Installed package directory sizes are package sizes, not production bundle sizes.
+
 ## 2026-12-05: hand-rolled validator in place of arktype
 
 Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/src/validator.ts). The schemas in [schemas.ts](../packages/core/src/schemas.ts) use it for registry entries, locale files, provider replies and options.

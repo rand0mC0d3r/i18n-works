@@ -7,7 +7,13 @@ export { debugLog } from "./debug.js";
 export { isPartialTranslationError, PartialTranslationError } from "./errors.js";
 export { argumentNames, ICU_PARSER_OPTIONS } from "./icu.js";
 export { createFingerprint, normalizeSource } from "./identity/fingerprint.js";
-export { DEFAULT_ORPHAN_RETENTION_MINUTES, parseLocation, pruneOrphans } from "./identity/registry.js";
+export {
+  DEFAULT_ORPHAN_RETENTION_MINUTES,
+  parseLocation,
+  pruneOrphans,
+  reconcile,
+  type ReconcileResult,
+} from "./identity/registry.js";
 export { hashContent } from "./io/files.js";
 export { type ExtractionBatch, type ExtractionCacheEntry, IndexState, sameCatalog } from "./io/state.js";
 export {

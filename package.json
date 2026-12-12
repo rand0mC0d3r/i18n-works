@@ -73,6 +73,7 @@
   },
   "scripts": {
     "analyze": "ANALYZE=1 bun run build",
+    "benchmark": "bun -e 'import { main } from \"./benchmarks/cli.ts\"; await main()'",
     "build": "bun --filter './packages/*' build && tsdown",
     "build:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"build\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run build) || exit 1; fi; done",
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
@@ -111,6 +112,8 @@
     "@i18n-works/bundler-rollup": "0.1.51",
     "@i18n-works/bundler-rspack": "0.1.51",
     "@i18n-works/bundler-webpack": "0.1.51",
+    "@inlang/paraglide-js": "3.5.1",
+    "@lingui/core": "6.13.0",
     "@rspack/core": "2.3.7",
     "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
@@ -119,7 +122,10 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "i18next": "27.2.12",
     "knip": "^6.54.0",
+    "next-intl": "4.17.2",
+    "react-intl": "12.2.3",
     "rolldown": "1.5.0",
     "rollup": "4.70.2",
     "svelte": "5.60.2",
@@ -128,6 +134,7 @@
     "vite": "8.4.2",
     "vitest": "5.1.2",
     "vue": "3.5.47",
+    "vue-i18n": "11.4.29",
     "webpack": "5.113.0"
   },
   "peerDependencies": {
