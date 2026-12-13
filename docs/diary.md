@@ -1,5 +1,12 @@
 # Development diary
 
+## 2026-12-13: CodeSandbox SDK live preview for React docs
+
+- `@codesandbox/sdk` is wired through [scripts/codesandbox/react-example.ts](../scripts/codesandbox/react-example.ts) and [scripts/codesandbox/provision.ts](../scripts/codesandbox/provision.ts) (`bun run docs:sandbox:react`). The generator extracts `src/Inbox.tsx` and `src/main.tsx` with `@i18n-works/compiler` and runs `buildCatalogs` with a built-in dictionary so the generated `.i18n-works/` catalogues work in CodeSandbox without AI API keys.
+- CodeSandbox's default universal template ships Node `v20.12.1`, while `i18n-works` requires Node `>=22.18.0` and Vite 8 / Rolldown needs Node 22's npm so `@rolldown/binding-linux-x64-gnu` installs cleanly. `.codesandbox/setup.sh` activates Node 22 via `/home/codespace/nvm/nvm.sh`, verifies the target binary before updating `/home/codespace/nvm/current`, and runs a clean `npm install` on both initial provisioning and clean bootups.
+- Always call `client.dispose()` after `await client.disconnect()` so the SDK WebSocket closes cleanly and CLI runs exit immediately.
+- In `package.json`, end `bun -e '...'` scripts with `--` when forwarding CLI flags such as `--out` or `--new`, otherwise Bun parses `--out` as its own flag instead of passing it to `process.argv`.
+
 ## 2026-12-13: AnalogJS framework adapter (`@i18n-works/framework-analog`)
 
 - AnalogJS had been dropped earlier because `@analogjs/vite-plugin-angular` builds its Angular program from disk in `buildStart` and emits compiled JavaScript in `transform`, discarding any `order: "pre"` Vite transform.

@@ -1,0 +1,15 @@
+{
+  "react": {
+    "description": "Generated React + Vite example running i18n-works with live runtime locale switching.",
+    "editorUrl": "https://codesandbox.io/p/devbox/q5x8xh",
+    "embedUrl": "https://codesandbox.io/p/devbox/q5x8xh?embed=1&file=%2Fsrc%2FInbox.tsx",
+    "entryFile": "/src/Inbox.tsx",
+    "generatedAt": "2026-12-13T19:12:31.239Z",
+    "i18nWorksVersion": "0.1.62",
+    "locales": ["en", "de", "fr", "es"],
+    "port": 5173,
+    "previewUrl": "https://q5x8xh-5173.csb.app",
+    "sandboxId": "q5x8xh",
+    "title": "i18n-works — React + Vite live example"
+  }
+}

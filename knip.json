@@ -1,7 +1,7 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["scripts/check.ts", "benchmarks/cli.ts"],
+      "entry": ["scripts/check.ts", "scripts/codesandbox/provision.ts", "benchmarks/cli.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "benchmarks/**/*.ts", "*.ts"]
     },
     "packages/cli": {
