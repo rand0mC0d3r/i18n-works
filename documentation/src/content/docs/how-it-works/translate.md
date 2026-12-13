@@ -3,6 +3,8 @@ title: Phase 2 - Translate
 description: How new and changed messages are sent to a provider, where catalogues are stored, and how provider fallback works.
 ---
 
+![Four-step translation phase: diffing sources, batching to providers, validating placeholders and ICU syntax, and storing locale JSON catalogues](../../../assets/i18n-works/translate.jpg)
+
 Only new or changed messages (source text changed since the last build) are sent to the provider. Results are stored in `.i18n-works/locales/<locale>.json`, next to the source text each translation was made from.
 
 ```jsonc

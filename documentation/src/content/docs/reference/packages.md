@@ -3,6 +3,8 @@ title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
 ---
 
+![Modular architecture of the 17 i18n-works npm packages across bundler plugins, shared engine, and optional framework adapters](../../../assets/i18n-works/packages-architecture.jpg)
+
 i18n-works is published as seventeen npm packages. React, Preact, Solid, Lit, Web Components and plain TypeScript projects on Vite install only `i18n-works`; framework adapters and other bundlers are installed only when you use them.
 
 ## The packages

@@ -3,6 +3,8 @@ title: Browse command
 description: Browse translation files side by side in an interactive terminal, read registry stats in CI with --list, and review recorded model costs with the browse command.
 ---
 
+![Interactive terminal view of npx vite-i18n browse showing side-by-side translations, message details, and keybindings](../../../assets/i18n-works/browse-cli.jpg)
+
 The `browse` subcommand moves between the translation files in an interactive terminal and shows two languages side by side. A third column, the details pane, describes the selected message: its component, status and first and last seen dates from `registry.json`, the file and line it sits at, and a numbered preview of that line in the source. The pane is hidden when the terminal is narrower than 56 columns, and `p` hides or shows it in the comparison.
 
 `browse` is the default command. `npx vite-i18n` and `npx vite-i18n --source-locale de` both run it. Run it from the project with `npx vite-i18n browse` and the options below.

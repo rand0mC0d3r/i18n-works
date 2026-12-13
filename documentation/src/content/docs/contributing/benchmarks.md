@@ -3,6 +3,8 @@ title: Benchmarks
 description: Re-run i18n-works microbenchmarks and compare runtime formatting and package size with competing libraries.
 ---
 
+![Overview of the i18n-works microbenchmark suite measuring extraction, registry sync, runtime formatting against competing libraries, and package size](../../../assets/i18n-works/benchmarks.jpg)
+
 The repository includes a reusable benchmark library for source extraction, registry reconciliation, runtime formatting and
 installed package-directory size.
 

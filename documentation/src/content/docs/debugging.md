@@ -3,6 +3,8 @@ title: Debugging
 description: Enable debug and cost logging, and read the records stored in registry.json.
 ---
 
+![Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view](../../assets/i18n-works/debugging.jpg)
+
 Set `debug: true` to print every translation exchange to the console. Each line is prefixed with `[i18n-works debug]` and an ISO timestamp:
 
 - `sent`: each message sent to the provider

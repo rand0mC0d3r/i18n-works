@@ -3,6 +3,8 @@ title: Test coverage and release
 description: Run the test suite with coverage, and how the release pipeline verifies, versions and publishes the package.
 ---
 
+![Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes](../../../assets/i18n-works/release-pipeline.jpg)
+
 ## Test coverage
 
 From the repository root, `bun run check:all` runs the full repository check, documentation build and every example build/typecheck. Use `bun run check:docs` or `bun run check:examples` for one of the aggregate targets.

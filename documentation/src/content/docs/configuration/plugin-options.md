@@ -3,6 +3,8 @@ title: Plugin options
 description: Every option in i18n-works.config.js, with its type, default and meaning.
 ---
 
+![Overview of i18n-works.config.js options grouped by locales and delivery, files and storage, providers and tone, and checks and logs](../../../assets/i18n-works/plugin-options.jpg)
+
 Every option is set in `i18n-works.config.js`. `i18nWorks()` takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild, Rollup, webpack, rspack and Bun plugins (`@i18n-works/bundler-esbuild`, `@i18n-works/bundler-rollup`, `@i18n-works/bundler-webpack`, `@i18n-works/bundler-rspack` and `@i18n-works/bundler-bun`) read the same file, and their `i18nWorks()` also takes no arguments.
 
 If you upgrade from a version that took options in `vite.config.ts` (`i18nWorks({...})`), move that object into `i18n-works.config.js` as its default export and call `i18nWorks()` with no arguments.

@@ -3,6 +3,8 @@ title: Custom providers
 description: Write your own translation provider with a translate method, return partial results, and handle errors.
 ---
 
+![Three-step custom TranslationProvider flow from TranslationRequest input through translate() to a returned translation map or PartialTranslationError](../../../assets/i18n-works/custom-providers.jpg)
+
 Any object with a `translate` method works:
 
 ```ts
