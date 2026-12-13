@@ -37,3 +37,26 @@ Run `npm run build` after any change to `src/` or `public/`. The build is the on
 - Do not invent version numbers, defaults, or CLI behaviour. Check the claim against the source in the repository root (for example `src/`, `.github/scripts/release.ts`, `package.json`) or against an existing page, and state the source.
 - Tested versions live in [framework-support](./src/content/docs/reference/framework-support.md) and [version-notes](./src/content/docs/reference/version-notes.md). The landing page cards in `index.mdx` must match the tables.
 - The release rules in [test coverage and release](./src/content/docs/contributing/test-coverage-and-release.md) and [versioning](./src/content/docs/reference/versioning.md) must match `.github/scripts/release.ts`. A `feat` commit is a patch release, and only breaking commits move the major version.
+
+## Photos and screenshots
+
+Keep the images under `src/assets/i18n-works/` accurate whenever the features, CLI screens, options, or frameworks they illustrate change. All assets are `1344×756` JPEGs matching the dark slate-navy docs theme.
+
+### Regenerating `browse` CLI terminal screenshots
+
+The screenshots under `src/assets/i18n-works/browse/` (`languages.jpg`, `compare.jpg`, `costs.jpg`, `force-translate.jpg`, and `list-ci.jpg`) are rendered directly from the real `browse` TUI code (`packages/cli/src/browse-model.ts`, `browse-compare.ts`, `browse-costs.ts`, and `browse-style.ts`) using headless Chromium and `sharp`.
+
+To regenerate them after changing `browse` output, keybindings, colours, columns, or adding a new view:
+
+1. If the CLI adds a new view, status line, option, or provider model, update the fixture or shot definitions in `../packages/cli/scripts/fixture-data.ts`, `../packages/cli/scripts/fixture.ts`, and `../packages/cli/scripts/render-browse-photos.ts` (and `../packages/cli/scripts/template.ts` if new ANSI SGR roles are added).
+2. From the repository root, run:
+   ```sh
+   bun run docs:browse-photos
+   ```
+   The script automatically finds Playwright's `chrome-headless-shell` under `~/.cache/ms-playwright/`. If Chromium is installed elsewhere, pass `CHROME_BIN=/path/to/chrome-headless-shell bun run docs:browse-photos`.
+3. Visually inspect every generated JPEG in `src/assets/i18n-works/browse/` to confirm alignment, contrast, font sizing, and zero text clipping. Adjust `size`, `fontSizePx`, or `windowHeightPx` in `../packages/cli/scripts/render-browse-photos.ts` if a screen overflows.
+4. Rebuild the site from `documentation/` with `npm run build` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) so `dist/` and its optimized WebP assets are updated.
+
+### Updating illustrated diagrams
+
+For the non-terminal overview diagrams in `src/assets/i18n-works/` and `src/assets/i18n-works/installation/`, regenerate or update any affected diagram (`1344×756` JPEG, dark slate-navy style matching the existing set) whenever the documented workflow, options, providers, or framework setup changes, then rebuild `dist/` with `npm run build`.

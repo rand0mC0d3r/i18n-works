@@ -4,6 +4,10 @@
       "entry": ["scripts/check.ts", "benchmarks/cli.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "benchmarks/**/*.ts", "*.ts"]
     },
+    "packages/cli": {
+      "entry": ["scripts/render-browse-photos.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "*.ts"]
+    },
     "packages/*": {
       "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
     }

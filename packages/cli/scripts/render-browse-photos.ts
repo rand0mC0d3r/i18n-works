@@ -1,0 +1,178 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
+import path from "node:path";
+
+import { formatLanguageList, renderScreen } from "../src/browse-model.js";
+import type { BrowseState, ScreenSize } from "../src/browse-model.js";
+import { createPaint } from "../src/browse-style.js";
+import { createBrowsePhotoFixture } from "./fixture.js";
+import type { BrowsePhotoFixture } from "./fixture.js";
+import { ansiToHtml, buildTerminalHtml, highlightJson } from "./template.js";
+import type { ShotSpec } from "./template.js";
+
+interface SharpInstance {
+  jpeg(options: { chromaSubsampling: string; progressive: boolean; quality: number }): SharpInstance;
+  toFile(filePath: string): Promise<unknown>;
+}
+
+type SharpFactory = (input: string) => SharpInstance;
+
+interface TuiShotConfig {
+  badge: string;
+  filename: string;
+  fontSizePx: number;
+  lineHeight: number;
+  size: ScreenSize;
+  state: BrowseState;
+  windowHeightPx: number;
+}
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "../../..");
+const OUTPUT_DIR = path.join(REPO_ROOT, "documentation/src/assets/i18n-works/browse");
+
+const TUI_SHOTS: readonly TuiShotConfig[] = [
+  {
+    badge: "Language List",
+    filename: "languages.jpg",
+    fontSizePx: 19.5,
+    lineHeight: 1.62,
+    size: { height: 22, width: 108 },
+    state: { selected: 2, view: "languages" },
+    windowHeightPx: 590,
+  },
+  {
+    badge: "Compare · Details",
+    filename: "compare.jpg",
+    fontSizePx: 17.5,
+    lineHeight: 1.46,
+    size: { height: 23, width: 122 },
+    state: { left: 2, preview: true, right: 1, row: 1, view: "compare" },
+    windowHeightPx: 676,
+  },
+  {
+    badge: "Costs Report",
+    filename: "costs.jpg",
+    fontSizePx: 18.5,
+    lineHeight: 1.44,
+    size: { height: 21, width: 112 },
+    state: { row: 0, selected: 2, view: "costs" },
+    windowHeightPx: 668,
+  },
+  {
+    badge: "Confirm Action",
+    filename: "force-translate.jpg",
+    fontSizePx: 19.5,
+    lineHeight: 1.62,
+    size: { height: 22, width: 108 },
+    state: { selected: 2, view: "force-translate" },
+    windowHeightPx: 590,
+  },
+];
+
+function findHeadlessChrome(): string {
+  const override = process.env["CHROME_BIN"];
+  if (override !== undefined && override.length > 0) return override;
+  const cacheDir = path.join(os.homedir(), ".cache/ms-playwright");
+  if (fs.existsSync(cacheDir)) {
+    const dirs = fs
+      .readdirSync(cacheDir)
+      .filter((name) => name.startsWith("chromium_headless_shell-"))
+      .toSorted()
+      .toReversed();
+    for (const dir of dirs) {
+      for (const sub of ["chrome-headless-shell-linux-arm64", "chrome-headless-shell-linux64"]) {
+        const candidate = path.join(cacheDir, dir, sub, "chrome-headless-shell");
+        if (fs.existsSync(candidate)) return candidate;
+      }
+    }
+  }
+  throw new Error(
+    "Could not find Playwright chrome-headless-shell under ~/.cache/ms-playwright. Set CHROME_BIN to a Chromium headless binary.",
+  );
+}
+
+function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
+  const paint = createPaint(true);
+  const { costs, inspector, jsonPreview, languages, notice, report } = fixture;
+  const prompt = '<span class="prompt-user">~/my-app</span> <span class="prompt-sym">$</span> ';
+  const listHtml = [
+    `${prompt}<span class="prompt-cmd">npx vite-i18n browse --list</span>`,
+    ansiToHtml(formatLanguageList(languages, "en", report, paint).join("\n")),
+    "",
+    `${prompt}<span class="prompt-cmd">npx vite-i18n browse --list --json</span>`,
+    highlightJson(jsonPreview),
+    `${prompt}<span style="background:#7ab3f0;color:#0e141d"> </span>`,
+  ].join("\n");
+
+  const tuiSpecs = TUI_SHOTS.map(
+    ({ badge, filename, fontSizePx, lineHeight, size, state, windowHeightPx }): ShotSpec => ({
+      badge,
+      contentHtml: ansiToHtml(
+        renderScreen(state, languages, "en", size, paint, inspector, notice, report, undefined, costs),
+      ),
+      filename,
+      fontSizePx,
+      lineHeight,
+      windowHeightPx,
+      windowTitle: "npx vite-i18n browse — ~/my-app",
+    }),
+  );
+
+  return [
+    ...tuiSpecs,
+    {
+      badge: "CI · --list",
+      contentHtml: listHtml,
+      filename: "list-ci.jpg",
+      fontSizePx: 18,
+      lineHeight: 1.48,
+      windowHeightPx: 676,
+      windowTitle: "zsh — ~/my-app",
+    },
+  ];
+}
+
+function loadSharp(): SharpFactory {
+  const docsRequire = createRequire(path.join(REPO_ROOT, "documentation/package.json"));
+  return docsRequire("sharp") as SharpFactory;
+}
+
+/** Regenerates the `browse` CLI terminal screenshots under `documentation/src/assets/i18n-works/browse/`. */
+export async function renderBrowsePhotos(): Promise<string[]> {
+  const chromeBin = findHeadlessChrome();
+  const sharp = loadSharp();
+  const shots = buildShots(createBrowsePhotoFixture(process.cwd()));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "i18n-works-browse-photos-"));
+  const profileDir = path.join(tempDir, "chrome-profile");
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+  const written: string[] = [];
+  try {
+    for (const shot of shots) {
+      const htmlPath = path.join(tempDir, `${shot.filename}.html`);
+      const pngPath = path.join(tempDir, `${shot.filename}.png`);
+      const outPath = path.join(OUTPUT_DIR, shot.filename);
+      fs.writeFileSync(htmlPath, buildTerminalHtml(shot), "utf8");
+      execFileSync(
+        chromeBin,
+        [
+          "--no-sandbox",
+          "--disable-gpu",
+          `--user-data-dir=${profileDir}`,
+          "--hide-scrollbars",
+          "--window-size=1344,756",
+          `--screenshot=${pngPath}`,
+          `file://${htmlPath}`,
+        ],
+        { stdio: "pipe" },
+      );
+      await sharp(pngPath).jpeg({ chromaSubsampling: "4:4:4", progressive: true, quality: 94 }).toFile(outPath);
+      written.push(outPath);
+    }
+  } finally {
+    fs.rmSync(tempDir, { force: true, recursive: true });
+  }
+  return written;
+}
