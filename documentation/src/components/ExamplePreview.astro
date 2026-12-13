@@ -1,0 +1,607 @@
+---
+import previews from "../data/previews.json";
+
+interface PreviewEntry {
+  description: string;
+  entryFile: string;
+  files: Record<string, string>;
+  generatedAt: string;
+  i18nWorksVersion: string;
+  locales: string[];
+  previewPath: string;
+  title: string;
+}
+
+type ExampleKey =
+  | "analog"
+  | "astro"
+  | "bun"
+  | "esbuild"
+  | "next"
+  | "preact"
+  | "react"
+  | "react-router"
+  | "rollup"
+  | "rspack"
+  | "solid"
+  | "svelte"
+  | "tanstack-start"
+  | "typescript"
+  | "vite"
+  | "vue"
+  | "web-components"
+  | "webpack";
+
+interface Props {
+  example: ExampleKey;
+  height?: number;
+}
+
+const { example, height = 480 } = Astro.props;
+const table = previews as Partial<Record<ExampleKey, PreviewEntry>>;
+const entry: PreviewEntry = table[example] ?? {
+  description: "",
+  entryFile: "src/main.ts",
+  files: {},
+  generatedAt: "",
+  i18nWorksVersion: "0.1.64",
+  locales: ["en", "de", "fr", "es"],
+  previewPath: `/i18n-works/previews/${example}/`,
+  title: `i18n-works — ${example} live example`,
+};
+
+const fileEntries = Object.entries(entry.files);
+const hasFiles = fileEntries.length > 0;
+const headingId = `ex-preview-heading-${example}`;
+const previewTabId = `ex-tab-preview-${example}`;
+const sourceTabId = `ex-tab-source-${example}`;
+---
+
+<i18n-example-preview class="not-content" data-preview-url={entry.previewPath}>
+  <section class="ex-card" aria-labelledby={headingId}>
+    <header class="ex-bar">
+      <div class="ex-heading">
+        <span class="ex-eyebrow">Live preview</span>
+        <h3 id={headingId} class="ex-title">{entry.title}</h3>
+      </div>
+
+      <div class="ex-controls">
+        {
+          hasFiles && (
+            <div
+              class="ex-tablist"
+              focusgroup="tablist nomemory"
+              role="tablist"
+              aria-label="Preview view"
+              data-role="mode-tablist"
+            >
+              <button
+                type="button"
+                role="tab"
+                id={previewTabId}
+                class="ex-tab"
+                aria-selected="true"
+                tabindex="0"
+                focusgroupstart=""
+                data-role="mode-tab"
+                data-target="preview"
+              >
+                App preview
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id={sourceTabId}
+                class="ex-tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-role="mode-tab"
+                data-target="source"
+              >
+                Source files
+              </button>
+            </div>
+          )
+        }
+        <button type="button" class="ex-btn" data-role="reload">Reload</button>
+        <a class="ex-link" href={entry.previewPath} target="_blank" rel="noopener noreferrer">
+          Open standalone
+        </a>
+      </div>
+    </header>
+
+    <div class="ex-panels">
+      <div role="tabpanel" aria-labelledby={previewTabId} data-role="mode-panel" data-panel="preview">
+        <div class="ex-stage" style={`--ex-height: ${height}px;`}>
+          <iframe
+            class="ex-iframe"
+            data-role="frame"
+            src={entry.previewPath}
+            title={entry.title}
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts"
+          />
+        </div>
+      </div>
+
+      {
+        hasFiles && (
+          <div
+            role="tabpanel"
+            aria-labelledby={sourceTabId}
+            data-role="mode-panel"
+            data-panel="source"
+            hidden="until-found"
+          >
+            <div class="ex-source" style={`--ex-height: ${height}px;`}>
+              <div class="ex-filebar">
+                <div
+                  class="ex-file-tablist"
+                  focusgroup="tablist nomemory"
+                  role="tablist"
+                  aria-label="Example source files"
+                  data-role="file-tablist"
+                >
+                  {fileEntries.map(([filePath], index) => {
+                    const tabId = `ex-file-tab-${example}-${index}`;
+                    const selected = index === 0;
+                    return (
+                      <button
+                        type="button"
+                        role="tab"
+                        id={tabId}
+                        class="ex-file-tab"
+                        aria-selected={selected ? "true" : "false"}
+                        tabindex={selected ? "0" : "-1"}
+                        focusgroupstart={selected ? "" : undefined}
+                        data-role="file-tab"
+                        data-file-index={String(index)}
+                      >
+                        {filePath}
+                      </button>
+                    );
+                  })}
+                </div>
+                <button type="button" class="ex-btn ex-copy-btn" data-role="copy">
+                  Copy
+                </button>
+              </div>
+
+              <div class="ex-file-panels">
+                {fileEntries.map(([, code], index) => {
+                  const tabId = `ex-file-tab-${example}-${index}`;
+                  const selected = index === 0;
+                  return (
+                    <div
+                      role="tabpanel"
+                      aria-labelledby={tabId}
+                      tabindex={selected ? "0" : undefined}
+                      data-role="file-panel"
+                      data-file-index={String(index)}
+                      hidden={selected ? undefined : "until-found"}
+                    >
+                      <div class="ex-code-wrap">
+                        <pre class="ex-code">
+                          <code>{code}</code>
+                        </pre>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    <footer class="ex-footer">
+      <span>Locales: <code>{entry.locales.join(", ")}</code></span>
+      <span>Entry: <code>{entry.entryFile}</code></span>
+      <span><code>i18n-works@{entry.i18nWorksVersion}</code></span>
+    </footer>
+  </section>
+</i18n-example-preview>
+
+<script>
+  function bindTabGroup(
+    tablist: HTMLElement | null,
+    tabs: HTMLButtonElement[],
+    panels: HTMLElement[],
+    options: { focusOnSelect?: boolean; setPanelTabIndex?: boolean } = {},
+  ) {
+    if (!tablist || tabs.length === 0 || panels.length === 0) return;
+    const hasNativeFocusgroup = Object.hasOwn(HTMLElement.prototype, "focusGroup");
+
+    const selectIndex = (index: number, moveFocus: boolean) => {
+      const clamped = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, idx) => {
+        const active = idx === clamped;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.toggleAttribute("focusgroupstart", active);
+      });
+      panels.forEach((panel, idx) => {
+        const active = idx === clamped;
+        if (active) {
+          panel.removeAttribute("hidden");
+          if (options.setPanelTabIndex) panel.setAttribute("tabindex", "0");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          if (options.setPanelTabIndex) panel.removeAttribute("tabindex");
+        }
+      });
+      const activeTab = tabs[clamped];
+      activeTab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (moveFocus && options.focusOnSelect !== false) {
+        activeTab?.focus();
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectIndex(idx, false));
+      tab.addEventListener("focus", () => {
+        if (hasNativeFocusgroup) selectIndex(idx, false);
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (hasNativeFocusgroup) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          selectIndex(idx + 1, true);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectIndex(idx - 1, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          selectIndex(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          selectIndex(tabs.length - 1, true);
+        }
+      });
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.addEventListener("beforematch", () => {
+        selectIndex(idx, false);
+      });
+    });
+  }
+
+  class I18nExamplePreview extends HTMLElement {
+    connectedCallback() {
+      const frame = this.querySelector<HTMLIFrameElement>('[data-role="frame"]');
+      const reloadButton = this.querySelector<HTMLButtonElement>('[data-role="reload"]');
+      const copyButton = this.querySelector<HTMLButtonElement>('[data-role="copy"]');
+
+      const modeTablist = this.querySelector<HTMLElement>('[data-role="mode-tablist"]');
+      const modeTabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-role="mode-tab"]'));
+      const modePanels = Array.from(this.querySelectorAll<HTMLElement>('[data-role="mode-panel"]'));
+      bindTabGroup(modeTablist, modeTabs, modePanels);
+
+      const fileTablist = this.querySelector<HTMLElement>('[data-role="file-tablist"]');
+      const fileTabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-role="file-tab"]'));
+      const filePanels = Array.from(this.querySelectorAll<HTMLElement>('[data-role="file-panel"]'));
+      bindTabGroup(fileTablist, fileTabs, filePanels, { setPanelTabIndex: true });
+
+      reloadButton?.addEventListener("click", () => {
+        if (!frame) return;
+        const current = frame.src;
+        if (!current) return;
+        frame.src = "about:blank";
+        requestAnimationFrame(() => {
+          frame.src = current;
+        });
+      });
+
+      copyButton?.addEventListener("click", async () => {
+        const activePanel = filePanels.find((panel) => !panel.hasAttribute("hidden"));
+        const code = activePanel?.querySelector("code")?.textContent ?? "";
+        if (!code || !navigator.clipboard) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          copyButton.textContent = "Copied";
+          window.setTimeout(() => {
+            copyButton.textContent = "Copy";
+          }, 1600);
+        } catch {
+          copyButton.textContent = "Copy failed";
+        }
+      });
+    }
+  }
+
+  if (!customElements.get("i18n-example-preview")) {
+    customElements.define("i18n-example-preview", I18nExamplePreview);
+  }
+</script>
+
+<style>
+  @property --fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  i18n-example-preview {
+    display: block;
+    margin-block: 1.5rem;
+  }
+
+  .ex-card {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.9rem;
+    background-color: var(--sl-color-gray-6);
+    box-shadow: var(--sl-shadow-md);
+    overflow: hidden;
+  }
+
+  .ex-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 1.1rem;
+    border-block-end: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+  }
+
+  .ex-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .ex-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sl-color-accent-high);
+  }
+
+  .ex-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--sl-color-white);
+  }
+
+  .ex-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ex-tablist {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-tab,
+  .ex-btn,
+  .ex-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-block-size: 2rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-gray-6);
+    color: var(--sl-color-gray-1);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .ex-tab {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .ex-tab[aria-selected="true"] {
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+
+  .ex-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.4rem;
+    inset-block-end: 0;
+    border-block-end: 2px solid var(--sl-color-accent);
+  }
+
+  .ex-tab:hover,
+  .ex-btn:hover,
+  .ex-link:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .ex-tab:focus-visible,
+  .ex-file-tab:focus-visible,
+  .ex-btn:focus-visible,
+  .ex-link:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .ex-panels {
+    display: grid;
+  }
+
+  .ex-panels > [role="tabpanel"] {
+    grid-area: 1 / 1;
+  }
+
+  .ex-stage {
+    width: 100%;
+    height: var(--ex-height, 480px);
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-source {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: var(--ex-height, 480px);
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-filebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border-block-end: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-gray-6);
+  }
+
+  .ex-file-tablist {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: inline proximity;
+    --fade-size: 2rem;
+    scroll-padding-inline: var(--fade-size);
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      ex-reveal-fade-start linear both,
+      ex-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+
+  .ex-file-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes ex-reveal-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+
+  @keyframes ex-hide-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+
+  .ex-file-tab {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    min-block-size: 2rem;
+    padding: 0.3rem 0.65rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background-color: transparent;
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ex-file-tab[aria-selected="true"] {
+    color: var(--sl-color-white);
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-file-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.35rem;
+    inset-block-end: 0;
+    border-block-end: 2px solid var(--sl-color-accent);
+  }
+
+  .ex-copy-btn {
+    flex: none;
+  }
+
+  .ex-file-panels {
+    display: grid;
+    min-height: 0;
+  }
+
+  .ex-file-panels > [role="tabpanel"] {
+    grid-area: 1 / 1;
+    min-height: 0;
+  }
+
+  .ex-code-wrap {
+    height: 100%;
+    overflow: auto;
+    padding: 1rem 1.15rem;
+    background-color: var(--sl-color-bg);
+  }
+
+  .ex-code {
+    margin: 0;
+    font-family: var(--sl-font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-1);
+    white-space: pre;
+  }
+
+  .ex-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0.6rem 1.1rem;
+    border-block-start: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-gray-6);
+    color: var(--sl-color-gray-3);
+    font-size: 0.78rem;
+  }
+
+  .ex-footer code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.3rem;
+    background-color: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-1);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9em;
+  }
+</style>

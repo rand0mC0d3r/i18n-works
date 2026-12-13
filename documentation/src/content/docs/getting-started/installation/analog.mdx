@@ -4,7 +4,7 @@ description: Set up i18n-works in an AnalogJS and Angular project with @i18n-wor
 icon: analog
 ---
 
-import CodeSandboxPreview from "../../../../components/CodeSandboxPreview.astro";
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 
 Complete [steps 1 to 3](../) first. AnalogJS compiles Angular components from disk through `@analogjs/vite-plugin-angular`, which discards pre-compilation Vite transforms. `@i18n-works/framework-analog` replaces the default Vite plugin, extracts `t()`, `tt()` and `tauto()` calls from TypeScript and Angular component templates, and rewrites the compiled JavaScript after Angular emits it.
 
@@ -100,9 +100,9 @@ Read `this.locale()` inside any `computed()` that calls `t()` or `tt()`, and cal
 
 ## Live preview
 
-Try the generated AnalogJS + Angular + Vite example running `i18n-works` in a CodeSandbox microVM with `en`, `de`, `fr`, and `es` runtime locale switching:
+Try the generated AnalogJS + Angular + Vite example running `i18n-works` with `en`, `de`, `fr`, and `es` runtime locale switching:
 
-<CodeSandboxPreview example="analog" />
+<ExamplePreview example="analog" />
 
 ## Example
 

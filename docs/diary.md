@@ -1,5 +1,15 @@
 # Development diary
 
+## 2026-12-13: Self-hosted GitHub Pages static previews for all 18 installation guides
+
+- Replaced `@codesandbox/sdk` microVMs with zero-cost static builds hosted directly on GitHub Pages under `documentation/public/previews/<key>/` via [scripts/previews/registry.ts](../scripts/previews/registry.ts) and [scripts/previews/build.ts](../scripts/previews/build.ts) (`bun run docs:previews --all` or `<key...>`), embedded via [ExamplePreview.astro](../documentation/src/components/ExamplePreview.astro) with an instant `App preview` iframe tab and an interactive `Source files` code viewer tab.
+- Reuses each matching `examples/<dir>/node_modules` directory via symlink during preview builds so all 18 previews rebuild cleanly offline against the current workspace packages, falling back to `npm install` when a local example directory has no `node_modules`.
+- Plain Vite, JSX, SFC, and standalone bundler previews use relative paths (`base: "./"`, `./styles.css`, `./main.js`, and `publicPath: "auto"` for webpack/rspack). Meta-frameworks target `/i18n-works/previews/<key>/`: Astro (`output: "static"` + `base`), Next.js (`output: "export"` + `basePath`), AnalogJS (`ssr: false` + `base` + `<base href>` + `tsconfig.app.json`), React Router 8 (`ssr: false` + matching trailing-slash `basename` and Vite `base`), and TanStack Start (`prerender: { enabled: true }` + `router.basepath`).
+- React Router 8's SPA prerenderer starts `vite.preview({ logLevel: "silent" })` and exits 1 silently if `basename` does not start with Vite's `base`; both must include the trailing slash (`/i18n-works/previews/react-router/`).
+- Inside the monorepo, webpack's `experiments: { typescript: false }` prevents webpack from resolving workspace `@i18n-works/runtime` `.ts` sources (which use TS parameter properties) instead of built `dist/` JS.
+- For Astro runtime locale switching, keep client-side `t()`/`tt()` calls in a separate `src/client.ts` imported from `<script>` so Astro's virtual script module does not trigger hash-mismatch warnings on `.astro` files.
+- Added `documentation/public/previews/**` to `[fmt].ignorePatterns` in [bunfig.toml](../bunfig.toml) so `bun fmt` skips minified static preview bundles.
+
 ## 2026-12-13: CodeSandbox SDK live preview for all 18 installation guides
 
 - Generalized `@codesandbox/sdk` generation across all 18 guides in `documentation/src/content/docs/getting-started/installation/` via [scripts/codesandbox/registry.ts](../scripts/codesandbox/registry.ts) and [scripts/codesandbox/provision.ts](../scripts/codesandbox/provision.ts) (`bun run docs:sandboxes --all` / `--missing` / `<key...>`).
