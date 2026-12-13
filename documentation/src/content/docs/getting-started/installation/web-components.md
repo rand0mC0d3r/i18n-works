@@ -1,6 +1,7 @@
 ---
 title: Install for Web Components
 description: Set up i18n-works for native Web Components with Vite. No framework plugin is needed, so i18nWorks() is the only plugin.
+icon: web-components
 ---
 
 ![Four-step Hello World setup for Web Components with i18n-works](../../../../assets/i18n-works/installation/web-components.jpg)

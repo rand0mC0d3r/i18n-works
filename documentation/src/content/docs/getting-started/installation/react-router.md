@@ -1,6 +1,7 @@
 ---
 title: Install in React Router 8
 description: Set up i18n-works in a React Router 8 project. Add i18nWorks() before reactRouter() and set include so the app/ folder is scanned.
+icon: react-router
 ---
 
 ![Four-step Hello World setup for React Router 8 with i18n-works](../../../../assets/i18n-works/installation/react-router.jpg)

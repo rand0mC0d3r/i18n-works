@@ -1,0 +1,70 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+import { PAGE_ICONS, type PageIconName } from "../lib/page-icons";
+
+interface Props {
+  class?: string;
+  name: PageIconName;
+  size?: string;
+}
+
+const { class: className, name, size = "1em" } = Astro.props;
+const icon = PAGE_ICONS[name];
+---
+
+<span
+  class:list={["page-icon", className]}
+  style={`--page-icon-dark: ${icon.darkColor}; --page-icon-light: ${icon.lightColor}; --page-icon-size: ${size};`}
+  aria-hidden="true"
+>
+  {
+    icon.starlight ? (
+      <Icon name={icon.starlight} size={size} />
+    ) : (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+        set:html={icon.svg}
+      />
+    )
+  }
+</span>
+
+<style>
+  @layer starlight.components {
+    .page-icon {
+      --page-icon-color: var(--page-icon-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: var(--page-icon-size, 1em);
+      height: var(--page-icon-size, 1em);
+      color: var(--page-icon-color);
+      line-height: 1;
+    }
+
+    :global(:root[data-theme="light"]) .page-icon {
+      --page-icon-color: var(--page-icon-light);
+    }
+
+    .page-icon :global(svg) {
+      display: block;
+      width: 1em;
+      height: 1em;
+      font-size: var(--page-icon-size, 1em);
+      overflow: visible;
+    }
+
+    @media (forced-colors: active) {
+      .page-icon {
+        color: currentColor;
+      }
+    }
+  }
+</style>

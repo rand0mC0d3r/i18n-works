@@ -1,0 +1,77 @@
+---
+import { PAGE_ICONS } from "../lib/page-icons";
+import PageIcon from "./PageIcon.astro";
+
+const { title, icon } = Astro.locals.starlightRoute.entry.data;
+const iconDef = icon ? PAGE_ICONS[icon] : undefined;
+---
+
+{
+  icon && iconDef ? (
+    <div class="page-title-with-icon">
+      <span
+        class="page-title-badge"
+        style={`--page-badge-dark: ${iconDef.darkColor}; --page-badge-light: ${iconDef.lightColor};`}
+        aria-hidden="true"
+      >
+        <PageIcon name={icon} size="1.6rem" />
+      </span>
+      <h1 id="_top">{title}</h1>
+    </div>
+  ) : (
+    <h1 id="_top">{title}</h1>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    h1 {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+
+  @layer starlight.components {
+    .page-title-with-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .page-title-with-icon h1 {
+      margin-top: 0;
+    }
+
+    .page-title-badge {
+      --page-badge-tint: var(--page-badge-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      border-color: color-mix(in srgb, var(--page-badge-tint) 28%, var(--sl-color-hairline-light));
+      background-color: var(--sl-color-bg-sidebar);
+      background-color: color-mix(in srgb, var(--page-badge-tint) 11%, var(--sl-color-bg-sidebar));
+      box-shadow: var(--sl-shadow-sm);
+    }
+
+    :global(:root[data-theme="light"]) .page-title-badge {
+      --page-badge-tint: var(--page-badge-light);
+    }
+
+    @media (forced-colors: active) {
+      .page-title-badge {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        box-shadow: none;
+      }
+    }
+  }
+</style>

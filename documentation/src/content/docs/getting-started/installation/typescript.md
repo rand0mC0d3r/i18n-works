@@ -1,6 +1,7 @@
 ---
 title: Install in plain TypeScript
 description: Set up i18n-works in a plain TypeScript project with Vite. No framework plugin is needed, so i18nWorks() is the only plugin.
+icon: typescript
 ---
 
 ![Four-step Hello World setup for plain TypeScript with i18n-works](../../../../assets/i18n-works/installation/typescript.jpg)

@@ -1,6 +1,7 @@
 ---
 title: Install in Solid
 description: Set up i18n-works in a Solid project with Vite. Use solid-js 1.x with vite-plugin-solid, add i18nWorks() before solid(), then import t from virtual:i18n-works.
+icon: solid
 ---
 
 ![Four-step Hello World setup for Solid with i18n-works](../../../../assets/i18n-works/installation/solid.jpg)

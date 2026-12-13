@@ -1,6 +1,7 @@
 ---
 title: Install in Preact
 description: Set up i18n-works in a Preact project with Vite. Use preact 10.5.2 or later with @preact/preset-vite, add i18nWorks() before preact(), then import t from virtual:i18n-works.
+icon: preact
 ---
 
 ![Four-step Hello World setup for Preact with i18n-works](../../../../assets/i18n-works/installation/preact.jpg)

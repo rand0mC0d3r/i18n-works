@@ -1,6 +1,7 @@
 ---
 title: Install with esbuild
 description: Set up i18n-works in a project that builds with esbuild. Add the @i18n-works/bundler-esbuild plugin to your build, then import t from virtual:i18n-works.
+icon: esbuild
 ---
 
 ![Four-step Hello World setup for esbuild with i18n-works](../../../../assets/i18n-works/installation/esbuild.jpg)

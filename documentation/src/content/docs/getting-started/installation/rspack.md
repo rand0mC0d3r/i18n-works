@@ -1,6 +1,7 @@
 ---
 title: Install with rspack
 description: Set up i18n-works in a project that builds with rspack. Add the @i18n-works/bundler-rspack plugin to your rspack config, then import t from virtual:i18n-works.
+icon: rspack
 ---
 
 ![Four-step Hello World setup for rspack with i18n-works](../../../../assets/i18n-works/installation/rspack.jpg)

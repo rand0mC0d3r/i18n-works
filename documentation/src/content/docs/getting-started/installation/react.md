@@ -1,6 +1,7 @@
 ---
 title: Install in React
 description: Set up i18n-works in a React project with Vite. Add i18nWorks() before the React Vite plugin, then import t from virtual:i18n-works.
+icon: react
 ---
 
 ![Four-step Hello World setup for React with i18n-works](../../../../assets/i18n-works/installation/react.jpg)

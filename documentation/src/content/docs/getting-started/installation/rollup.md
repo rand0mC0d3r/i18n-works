@@ -1,6 +1,7 @@
 ---
 title: Install with Rollup
 description: Set up i18n-works in a project that builds with Rollup. Add the @i18n-works/bundler-rollup plugin and node-resolve to your build, then import t from virtual:i18n-works.
+icon: rollup
 ---
 
 ![Four-step Hello World setup for Rollup with i18n-works](../../../../assets/i18n-works/installation/rollup.jpg)

@@ -26,6 +26,8 @@ export default defineConfig({
         Header: "./src/components/Header.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+        Sidebar: "./src/components/Sidebar.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         ThemeProvider: "./src/components/ThemeProvider.astro",
       },

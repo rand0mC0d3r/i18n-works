@@ -1,6 +1,7 @@
 ---
 title: Install in Vue
 description: Set up i18n-works in a Vue 3 project with Vite. Install the Vue Vite plugin, add i18nWorks() before vue(), then import t from virtual:i18n-works in your single-file components.
+icon: vue
 ---
 
 ![Four-step Hello World setup for Vue with i18n-works](../../../../assets/i18n-works/installation/vue.jpg)

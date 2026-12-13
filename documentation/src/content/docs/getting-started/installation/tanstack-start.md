@@ -1,6 +1,7 @@
 ---
 title: Install in TanStack Start
 description: Set up i18n-works in a TanStack Start project. Add i18nWorks() first in the Vite plugins, ahead of Nitro, tanstackStart() and the React plugin.
+icon: tanstack-start
 ---
 
 ![Four-step Hello World setup for TanStack Start with i18n-works](../../../../assets/i18n-works/installation/tanstack-start.jpg)

@@ -1,6 +1,7 @@
 ---
 title: Install in Astro
 description: Set up i18n-works in an Astro project. Add i18nWorks() through astro.config, install @astrojs/compiler, and build with astro build instead of vite build.
+icon: astro
 ---
 
 ![Four-step Hello World setup for Astro with i18n-works](../../../../assets/i18n-works/installation/astro.jpg)

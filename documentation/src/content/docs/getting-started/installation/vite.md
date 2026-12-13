@@ -1,6 +1,7 @@
 ---
 title: Install with Vite
 description: Set up i18n-works in a Vite project with only i18nWorks() in vite.config.ts. Read keys with loadEnv in i18n-works.config.js, then import t from virtual:i18n-works.
+icon: vite
 ---
 
 ![Four-step Hello World setup for Vite with i18n-works](../../../../assets/i18n-works/installation/vite.jpg)

@@ -1,6 +1,7 @@
 ---
 title: Install in Next.js
 description: Set up i18n-works in Next.js with the webpack bundler and the App or Pages Router.
+icon: next
 ---
 
 ![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)

@@ -1,0 +1,23 @@
+---
+import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.astro";
+import { getCollection } from "astro:content";
+import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
+
+import type { PageIconName } from "../lib/page-icons";
+import SidebarSublist from "./SidebarSublist.astro";
+
+const { sidebar } = Astro.locals.starlightRoute;
+const docs = await getCollection("docs");
+const iconByPath = new Map<string, PageIconName>();
+
+for (const entry of docs) {
+  if (entry.data.icon) {
+    const normalizedId = entry.id.replace(/(?:^|\/)index$/, "");
+    iconByPath.set(normalizedId, entry.data.icon);
+  }
+}
+---
+
+<SidebarPersister><SidebarSublist sublist={sidebar} iconByPath={iconByPath} /></SidebarPersister>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

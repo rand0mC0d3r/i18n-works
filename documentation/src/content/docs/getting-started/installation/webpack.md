@@ -1,6 +1,7 @@
 ---
 title: Install with webpack
 description: Set up i18n-works in a project that builds with webpack. Add the @i18n-works/bundler-webpack plugin to your webpack config, then import t from virtual:i18n-works.
+icon: webpack
 ---
 
 ![Four-step Hello World setup for webpack with i18n-works](../../../../assets/i18n-works/installation/webpack.jpg)

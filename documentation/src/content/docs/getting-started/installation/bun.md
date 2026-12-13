@@ -1,6 +1,7 @@
 ---
 title: Install with Bun
 description: Set up i18n-works in a project that builds with Bun.build. Add the @i18n-works/bundler-bun plugin to your build, then import t from virtual:i18n-works.
+icon: bun
 ---
 
 ![Four-step Hello World setup for Bun with i18n-works](../../../../assets/i18n-works/installation/bun.jpg)
