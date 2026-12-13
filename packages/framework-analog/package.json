@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/framework-analog",
-  "version": "0.1.62",
+  "version": "0.1.63",
   "description": "AnalogJS Vite plugin and Angular template adapter for i18n-works",
   "keywords": [
     "analog",
@@ -19,9 +19,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/framework-analog",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/framework-analog"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -44,11 +44,11 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.62",
-    "@i18n-works/compiler": "0.1.62",
-    "@i18n-works/core": "0.1.62",
-    "@i18n-works/runtime": "0.1.62",
-    "@i18n-works/unplugin": "0.1.62"
+    "@i18n-works/bundler-vite": "0.1.63",
+    "@i18n-works/compiler": "0.1.63",
+    "@i18n-works/core": "0.1.63",
+    "@i18n-works/runtime": "0.1.63",
+    "@i18n-works/unplugin": "0.1.63"
   },
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",
