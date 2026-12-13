@@ -10,9 +10,9 @@
   ],
   "license": "MIT",
   "repository": {
-    "directory": "packages/cli",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/cli"
   },
   "bin": {
     "vite-i18n": "./dist/bin.js"

@@ -1,7 +1,39 @@
 ---
 import sandboxes from "../data/sandboxes.json";
 
-type ExampleKey = keyof typeof sandboxes;
+interface SandboxEntry {
+  description: string;
+  editorUrl: string;
+  embedUrl: string;
+  entryFile: string;
+  generatedAt: string;
+  i18nWorksVersion: string;
+  locales: string[];
+  port: number;
+  previewUrl: string;
+  sandboxId: string;
+  title: string;
+}
+
+type ExampleKey =
+  | "analog"
+  | "astro"
+  | "bun"
+  | "esbuild"
+  | "next"
+  | "preact"
+  | "react"
+  | "react-router"
+  | "rollup"
+  | "rspack"
+  | "solid"
+  | "svelte"
+  | "tanstack-start"
+  | "typescript"
+  | "vite"
+  | "vue"
+  | "web-components"
+  | "webpack";
 
 interface Props {
   example: ExampleKey;
@@ -9,7 +41,20 @@ interface Props {
 }
 
 const { example, height = 520 } = Astro.props;
-const entry = sandboxes[example];
+const table = sandboxes as Partial<Record<ExampleKey, SandboxEntry>>;
+const entry: SandboxEntry = table[example] ?? {
+  description: "",
+  editorUrl: "",
+  embedUrl: "",
+  entryFile: "/src/main.ts",
+  generatedAt: "",
+  i18nWorksVersion: "0.1.63",
+  locales: ["en", "de", "fr", "es"],
+  port: 5173,
+  previewUrl: "",
+  sandboxId: "",
+  title: `i18n-works — ${example} live example`,
+};
 const hasLiveSandbox = entry.sandboxId.length > 0 && entry.previewUrl.length > 0;
 const headingId = `csb-preview-heading-${example}`;
 ---
@@ -85,7 +130,7 @@ const headingId = `csb-preview-heading-${example}`;
             role="region"
             aria-label="Provision CodeSandbox preview command"
             tabindex="0"
-          ><code>{`CSB_API_KEY=csb_v1_... bun run docs:sandbox:react\nnpm --prefix documentation run build`}</code></pre>
+          ><code>{`CSB_API_KEY=csb_v1_... bun run docs:sandboxes ${example}\nnpm --prefix documentation run build`}</code></pre>
         </div>
       )
     }

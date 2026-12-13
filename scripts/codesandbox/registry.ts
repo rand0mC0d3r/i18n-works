@@ -1,0 +1,49 @@
+import { generateAnalogExample } from "./examples-analog";
+import { generateAstroExample } from "./examples-astro";
+import {
+  generateBunExample,
+  generateEsbuildExample,
+  generateRollupExample,
+  generateRspackExample,
+  generateWebpackExample,
+} from "./examples-bundlers";
+import { generatePreactExample, generateReactExample } from "./examples-jsx";
+import { generateNextExample } from "./examples-next";
+import { generateTypeScriptExample, generateViteExample, generateWebComponentsExample } from "./examples-plain";
+import { generateReactRouterExample, generateTanstackStartExample } from "./examples-react-meta";
+import { generateSvelteExample, generateVueExample } from "./examples-sfc";
+import { generateSolidExample } from "./examples-solid";
+import { EXAMPLE_KEYS } from "./types";
+import type { ExampleKey, GeneratedExample } from "./types";
+
+type ExampleGenerator = (version: string) => GeneratedExample | Promise<GeneratedExample>;
+
+const GENERATORS: Record<ExampleKey, ExampleGenerator> = {
+  analog: generateAnalogExample,
+  astro: generateAstroExample,
+  bun: generateBunExample,
+  esbuild: generateEsbuildExample,
+  next: generateNextExample,
+  preact: generatePreactExample,
+  react: generateReactExample,
+  "react-router": generateReactRouterExample,
+  rollup: generateRollupExample,
+  rspack: generateRspackExample,
+  solid: generateSolidExample,
+  svelte: generateSvelteExample,
+  "tanstack-start": generateTanstackStartExample,
+  typescript: generateTypeScriptExample,
+  vite: generateViteExample,
+  vue: generateVueExample,
+  "web-components": generateWebComponentsExample,
+  webpack: generateWebpackExample,
+};
+
+export function isExampleKey(value: string): value is ExampleKey {
+  return (EXAMPLE_KEYS as readonly string[]).includes(value);
+}
+
+/** Generates the self-contained CodeSandbox project for any documented framework or bundler guide. */
+export async function generateExample(key: ExampleKey, version: string): Promise<GeneratedExample> {
+  return GENERATORS[key](version);
+}

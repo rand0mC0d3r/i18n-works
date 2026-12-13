@@ -1,11 +1,12 @@
 # Development diary
 
-## 2026-12-13: CodeSandbox SDK live preview for React docs
+## 2026-12-13: CodeSandbox SDK live preview for all 18 installation guides
 
-- `@codesandbox/sdk` is wired through [scripts/codesandbox/react-example.ts](../scripts/codesandbox/react-example.ts) and [scripts/codesandbox/provision.ts](../scripts/codesandbox/provision.ts) (`bun run docs:sandbox:react`). The generator extracts `src/Inbox.tsx` and `src/main.tsx` with `@i18n-works/compiler` and runs `buildCatalogs` with a built-in dictionary so the generated `.i18n-works/` catalogues work in CodeSandbox without AI API keys.
-- CodeSandbox's default universal template ships Node `v20.12.1`, while `i18n-works` requires Node `>=22.18.0` and Vite 8 / Rolldown needs Node 22's npm so `@rolldown/binding-linux-x64-gnu` installs cleanly. `.codesandbox/setup.sh` activates Node 22 via `/home/codespace/nvm/nvm.sh`, verifies the target binary before updating `/home/codespace/nvm/current`, and runs a clean `npm install` on both initial provisioning and clean bootups.
-- Always call `client.dispose()` after `await client.disconnect()` so the SDK WebSocket closes cleanly and CLI runs exit immediately.
-- In `package.json`, end `bun -e '...'` scripts with `--` when forwarding CLI flags such as `--out` or `--new`, otherwise Bun parses `--out` as its own flag instead of passing it to `process.argv`.
+- Generalized `@codesandbox/sdk` generation across all 18 guides in `documentation/src/content/docs/getting-started/installation/` via [scripts/codesandbox/registry.ts](../scripts/codesandbox/registry.ts) and [scripts/codesandbox/provision.ts](../scripts/codesandbox/provision.ts) (`bun run docs:sandboxes --all` / `--missing` / `<key...>`).
+- JS/TS/JSX/TSX, Svelte (`svelteAdapter`), and Vue (`vueAdapter`) examples pre-build `.i18n-works/` catalogues at generation time via `@i18n-works/compiler` + `buildCatalogs`; Astro and AnalogJS examples include an offline deterministic dictionary provider in `i18n-works.config.js` so their peer compilers (`@astrojs/compiler`, `@angular/compiler`) extract and translate inside the sandbox without needing AI API keys.
+- CodeSandbox's default universal template ships Node `v20.12.1`, while `i18n-works` requires Node `>=22.18.0` and Vite 8 / Rolldown needs Node 22's npm so `@rolldown/binding-linux-x64-gnu` installs cleanly. `.codesandbox/setup.sh` activates Node 22 via `/home/codespace/nvm/nvm.sh`, verifies the target binary before updating `/home/codespace/nvm/current`, and runs a clean `npm install`. For Bun, avoid `bash -lc` after setting `PATH` because a login shell resets `PATH` and drops `$HOME/.bun/bin`; use `bash -c 'export PATH="$HOME/.bun/bin:$PATH"; ...'`.
+- Always call `client.dispose()` after `await client.disconnect()`, and call `sdk.sandboxes.hibernate(sandbox.id)` after port readiness so snapshots stay warm for HTTP wakeup without consuming concurrent VM slots.
+- In `package.json`, end `bun -e '...'` scripts with `--` when forwarding CLI flags such as `--out`, `--missing`, or `--new`, otherwise Bun consumes flags like `--out` itself.
 
 ## 2026-12-13: AnalogJS framework adapter (`@i18n-works/framework-analog`)
 
