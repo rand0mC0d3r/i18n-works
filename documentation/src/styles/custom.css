@@ -205,6 +205,49 @@ nav.sidebar a {
   padding-inline: 1.25rem;
 }
 
+/* Full-width reading mode toggled from the header */
+:root[data-full-width="true"],
+html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
+  --sl-content-width: 100%;
+}
+
+:root[data-full-width="true"] main .sl-container {
+  max-width: none;
+}
+
+@media (min-width: 50rem) {
+  :root[data-full-width="true"] .hero .copy>* {
+    max-width: 68ch;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root[data-full-width="true"] .right-sidebar-container {
+    width: var(--sl-sidebar-width);
+  }
+
+  :root[data-full-width="true"][data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: 0;
+    width: calc(100% - var(--sl-sidebar-width));
+  }
+}
+
+/* Hide documentation images when toggled off from the header */
+:root[data-hide-images="true"] main :is(img, picture, figure),
+:root[data-hide-images="true"] .sl-markdown-content p:has(> :is(img, picture):only-child) {
+  display: none;
+}
+
+:root[data-hide-images="true"] .sl-markdown-content>p:first-child:has(> :is(img, picture):only-child)+* {
+  margin-top: 0;
+}
+
+@media (min-width: 50rem) {
+  :root[data-hide-images="true"] .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Respect High Contrast / Forced Colors Mode */
 @media (forced-colors: active) {
 

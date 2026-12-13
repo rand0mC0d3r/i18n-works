@@ -11,7 +11,7 @@ i18n-works supports six bundler integrations. This page lists what each one supp
 | ------- | -------------------------------------- | ---------------------- | -------------------- | --------------------- | --------------------------------------------------------------- |
 | Vite    | `i18n-works` (plugin in `vite.config`) | `vite` >=4.4.0         | `vite` 4.4.0         | `vite` ^8.4.0         | Vite's own config loader                                        |
 | esbuild | `@i18n-works/bundler-esbuild`          | `esbuild` >=0.17.0     | `esbuild` 0.17.0     | `esbuild` ^0.28.0     | esbuild, which bundles the file first                           |
-| Rollup  | `@i18n-works/bundler-rollup`           | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.70.0      | Rollup, which bundles the file first                            |
+| Rollup  | `@i18n-works/bundler-rollup`           | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.71.0      | Rollup, which bundles the file first                            |
 | rspack  | `@i18n-works/bundler-rspack`           | `@rspack/core` >=2.0.0 | `@rspack/core` 2.0.0 | `@rspack/core` ^2.3.0 | Node's module loader, so plain ES module code only              |
 | webpack | `@i18n-works/bundler-webpack`          | `webpack` >=5.61.0     | `webpack` 5.61.0     | `webpack` ^5.113.0    | Node's module loader, so plain ES module code only              |
 | Bun     | `@i18n-works/bundler-bun`              | `bun` >=1.2.22         | Not in CI yet        | Not in CI yet         | Bun's own loader, which runs TypeScript and ES modules natively |

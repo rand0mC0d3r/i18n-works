@@ -1,0 +1,21 @@
+---
+import Default from "@astrojs/starlight/components/ThemeProvider.astro";
+---
+
+<Default {...Astro.props} />
+
+{/* Restores display preferences before first paint to prevent layout or image flash. */}
+<script is:inline>
+  (() => {
+    try {
+      if (localStorage.getItem("i18n-works-hide-images") === "true") {
+        document.documentElement.dataset.hideImages = "true";
+      }
+      if (localStorage.getItem("i18n-works-full-width") === "true") {
+        document.documentElement.dataset.fullWidth = "true";
+      }
+    } catch {
+      // Ignore storage errors when site data is restricted.
+    }
+  })();
+</script>

@@ -1,0 +1,51 @@
+---
+import { LATEST_EDITION } from "../lib/edition";
+---
+
+<p class="latest-edition-note">
+  <span class="latest-edition-label">Latest edition</span>
+  <a
+    href={LATEST_EDITION.releaseUrl}
+    class="latest-edition-version"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {LATEST_EDITION.tag}
+  </a>
+  <span class="latest-edition-separator" aria-hidden="true">·</span>
+  <a href="./reference/versioning/">Versioning &amp; releases</a>
+</p>
+
+<style>
+  .latest-edition-note {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg-sidebar);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+
+  .latest-edition-label {
+    color: var(--sl-color-gray-3);
+  }
+
+  .latest-edition-version {
+    font-family: var(--sl-font-mono);
+    font-weight: 600;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+  }
+
+  .latest-edition-version:hover {
+    text-decoration: underline;
+  }
+
+  .latest-edition-separator {
+    color: var(--sl-color-gray-4);
+  }
+</style>

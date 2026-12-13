@@ -14,6 +14,12 @@ export default defineConfig({
       title: "i18n-works",
       description: "Build and run-time localization for t() strings, translated by AI providers.",
       customCss: ["./src/styles/custom.css"],
+        components: {
+        Header: "./src/components/Header.astro",
+        MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
+      },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/rand0mC0d3r/i18n-works" }],
       sidebar: [
         {
