@@ -133,7 +133,7 @@ html[lang][data-theme]:not([data-has-sidebar]) {
   text-wrap: balance;
 }
 
-.sl-markdown-content :not(h1, h2, h3, h4, h5, h6)+ :is(h2, h3):not(:where(.not-content *)) {
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3):not(:where(.not-content *)) {
   margin-top: 2.25em;
 }
 
@@ -141,7 +141,7 @@ html[lang][data-theme]:not([data-has-sidebar]) {
   text-wrap: pretty;
 }
 
-.sl-markdown-content li+li:not(:where(.not-content *)) {
+.sl-markdown-content li + li:not(:where(.not-content *)) {
   margin-top: 0.45rem;
 }
 
@@ -216,7 +216,7 @@ html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
 }
 
 @media (min-width: 50rem) {
-  :root[data-full-width="true"] .hero .copy>* {
+  :root[data-full-width="true"] .hero .copy > * {
     max-width: 68ch;
   }
 }
@@ -238,7 +238,10 @@ html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
   display: none;
 }
 
-:root[data-hide-images="true"] .sl-markdown-content> :first-child:is(i18n-lightbox-image, p:has(> :is(img, picture, i18n-lightbox-image):only-child))+* {
+:root[data-hide-images="true"]
+  .sl-markdown-content
+  > :first-child:is(i18n-lightbox-image, p:has(> :is(img, picture, i18n-lightbox-image):only-child))
+  + * {
   margin-top: 0;
 }
 
@@ -250,7 +253,6 @@ html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
 
 /* Respect High Contrast / Forced Colors Mode */
 @media (forced-colors: active) {
-
   .sl-markdown-content img:not(:where(.not-content *)),
   .sl-markdown-content code:not(pre code):not(:where(.not-content *)),
   .sl-markdown-content .starlight-aside,

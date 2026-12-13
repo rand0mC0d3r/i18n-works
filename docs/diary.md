@@ -1,5 +1,12 @@
 # Development diary
 
+## 2026-12-13: Linting and formatting every `package.json` across the codebase
+
+- `bun fmt` already formats and sorts every `package.json` across the repository (root, `packages/*`, `examples/*`, and `documentation/`) via `sortPackageJson = { sortScripts = true }` in [bunfig.toml](../bunfig.toml).
+- `bun lint` cannot enable its built-in `json/*` rules from `bunfig.toml` alone; Bun requires an ESLint flat config declaring `language: "json/json"` with `@eslint/json`. Putting an `eslint.config.mjs` at the repo root alongside `bunfig.toml` disables `[lint.categories]` for JS/TS files and leaks root JS/TS `[lint.rules]` onto JSON files, so JSON linting runs with its own dedicated config pair: [package-json.eslint.config.mjs](../scripts/package-json.eslint.config.mjs) and [package-json.bunfig.toml](../scripts/package-json.bunfig.toml), invoked by `lint:package-json` inside `lint:check` and `lint:fix`.
+- `json/sort-keys` is intentionally omitted for `package.json` because alphabetical key sorting conflicts with `bun fmt`'s conventional `package.json` key ordering (`sortPackageJson`).
+- [package-manifests.test.ts](../test/package-manifests.test.ts) verifies that every repository `package.json` stays covered by both `bun fmt` and `lint:package-json`.
+
 ## 2026-12-09: Native config reload and workspace versions
 
 - Native config reload cannot rely on a dynamic import URL alone to bypass Bun's module cache. Copy the config contents beside the original file under a random `.mjs` filename and import that URL; relative sibling imports keep resolving beside the config, and the temporary file is removed afterward.

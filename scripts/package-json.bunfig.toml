@@ -1,0 +1,1 @@
+# Minimal Bun config used when linting package.json files so root JS/TS [lint] rules in bunfig.toml do not override the JSON flat config.
