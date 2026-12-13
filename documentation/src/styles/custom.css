@@ -36,13 +36,18 @@
   --sl-color-red: #d47a88;
   --sl-color-red-high: #f0bcc4;
 
+  --i18n-bg-inline-code: #1b2432;
+  --i18n-hairline-light: #222d3d;
+  --i18n-hairline: #1b2432;
+  --i18n-hairline-shade: #1a2330;
+
   --sl-color-bg: var(--sl-color-black);
   --sl-color-bg-nav: #131a24;
   --sl-color-bg-sidebar: #121822;
-  --sl-color-bg-inline-code: #1b2432;
-  --sl-color-hairline-light: #222d3d;
-  --sl-color-hairline: #1b2432;
-  --sl-color-hairline-shade: #1a2330;
+  --sl-color-bg-inline-code: var(--i18n-bg-inline-code);
+  --sl-color-hairline-light: var(--i18n-hairline-light);
+  --sl-color-hairline: var(--i18n-hairline);
+  --sl-color-hairline-shade: var(--i18n-hairline-shade);
 
   /* Softer ambient elevation */
   --sl-shadow-sm: 0 2px 6px rgba(4, 7, 12, 0.28);
@@ -97,17 +102,68 @@
   --sl-color-red: #b54556;
   --sl-color-red-high: #752532;
 
+  --i18n-bg-inline-code: #e7edf4;
+  --i18n-hairline-light: #dce3ec;
+  --i18n-hairline: #e3e8ef;
+  --i18n-hairline-shade: #dce3ec;
+
   --sl-color-bg: var(--sl-color-black);
   --sl-color-bg-nav: #f1f4f8;
   --sl-color-bg-sidebar: #f4f6f9;
-  --sl-color-bg-inline-code: #e7edf4;
-  --sl-color-hairline-light: #dce3ec;
-  --sl-color-hairline: #e3e8ef;
-  --sl-color-hairline-shade: #dce3ec;
+  --sl-color-bg-inline-code: var(--i18n-bg-inline-code);
+  --sl-color-hairline-light: var(--i18n-hairline-light);
+  --sl-color-hairline: var(--i18n-hairline);
+  --sl-color-hairline-shade: var(--i18n-hairline-shade);
 
   --sl-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --sl-shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
   --sl-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Faint per-page background tint derived from the installation avatar color */
+:root:has(style[data-page-tint]) {
+  --page-bg-tint: var(--page-bg-tint-dark);
+  --sl-color-bg: color-mix(in oklab, var(--page-bg-tint) 6%, var(--sl-color-black));
+  --sl-color-bg-inline-code: color-mix(in oklab, var(--page-bg-tint) 7%, var(--i18n-bg-inline-code));
+  --sl-color-hairline-light: color-mix(in oklab, var(--page-bg-tint) 10%, var(--i18n-hairline-light));
+  --sl-color-hairline: color-mix(in oklab, var(--page-bg-tint) 8%, var(--i18n-hairline));
+  --sl-color-hairline-shade: color-mix(in oklab, var(--page-bg-tint) 8%, var(--i18n-hairline-shade));
+}
+
+:root[data-theme="light"]:has(style[data-page-tint]) {
+  --page-bg-tint: var(--page-bg-tint-light);
+  --sl-color-bg: color-mix(in oklab, var(--page-bg-tint) 5%, var(--sl-color-black));
+  --sl-color-bg-inline-code: color-mix(in oklab, var(--page-bg-tint) 6%, var(--i18n-bg-inline-code));
+  --sl-color-hairline-light: color-mix(in oklab, var(--page-bg-tint) 10%, var(--i18n-hairline-light));
+  --sl-color-hairline: color-mix(in oklab, var(--page-bg-tint) 8%, var(--i18n-hairline));
+  --sl-color-hairline-shade: color-mix(in oklab, var(--page-bg-tint) 8%, var(--i18n-hairline-shade));
+}
+
+:root:has(style[data-page-tint]) .main-frame {
+  background-image: radial-gradient(
+    64rem 28rem at 50% var(--sl-nav-height),
+    color-mix(in oklab, var(--page-bg-tint) 8%, transparent),
+    transparent 72%
+  );
+  background-repeat: no-repeat;
+}
+
+:root[data-theme="light"]:has(style[data-page-tint]) .main-frame {
+  background-image: radial-gradient(
+    64rem 28rem at 50% var(--sl-nav-height),
+    color-mix(in oklab, var(--page-bg-tint) 7%, transparent),
+    transparent 72%
+  );
+}
+
+@media print {
+  :root:has(style[data-page-tint]) {
+    --sl-color-bg: var(--sl-color-black);
+  }
+
+  :root:has(style[data-page-tint]) .main-frame {
+    background-image: none;
+  }
 }
 
 /* Wider landing/splash layout to match the expanded docs pages */
@@ -253,6 +309,10 @@ html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
 
 /* Respect High Contrast / Forced Colors Mode */
 @media (forced-colors: active) {
+  :root:has(style[data-page-tint]) .main-frame {
+    background-image: none;
+  }
+
   .sl-markdown-content img:not(:where(.not-content *)),
   .sl-markdown-content code:not(pre code):not(:where(.not-content *)),
   .sl-markdown-content .starlight-aside,

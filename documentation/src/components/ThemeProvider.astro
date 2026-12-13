@@ -1,8 +1,26 @@
 ---
 import Default from "@astrojs/starlight/components/ThemeProvider.astro";
+
+import { PAGE_ICONS } from "../lib/page-icons";
+
+const { entry } = Astro.locals.starlightRoute;
+const pageTint =
+  entry.id.startsWith("getting-started/installation/") && entry.data.icon
+    ? PAGE_ICONS[entry.data.icon]
+    : undefined;
 ---
 
 <Default {...Astro.props} />
+
+{
+  pageTint && (
+    <style
+      is:inline
+      data-page-tint
+      set:html={`:root{--page-bg-tint-dark:${pageTint.darkColor};--page-bg-tint-light:${pageTint.lightColor};}`}
+    />
+  )
+}
 
 {/* Restores display preferences before first paint to prevent layout or image flash. */}
 <script is:inline>

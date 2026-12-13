@@ -86,14 +86,20 @@ const total = SLIDES.length;
 ---
 
 <i18n-showcase-carousel class="not-content">
-  <section class="carousel" aria-roledescription="carousel" aria-label="Visual walkthrough of i18n-works">
+  <section
+    class="carousel"
+    aria-roledescription="carousel"
+    aria-label="Visual walkthrough of i18n-works"
+  >
     <div class="carousel-header">
       <div class="carousel-heading-group">
         <span class="carousel-eyebrow">Visual walkthrough</span>
         <h2 class="carousel-title">See how every piece fits together</h2>
       </div>
       <div class="carousel-meta">
-        <span class="carousel-counter" aria-hidden="true" data-role="counter">1 / {total}</span>
+        <span class="carousel-counter" aria-hidden="true" data-role="counter">
+          1 / {total}
+        </span>
       </div>
     </div>
 
@@ -143,53 +149,59 @@ const total = SLIDES.length;
       </div>
 
       <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
-        {
-          SLIDES.map((slide, index) => (
-            <article
-              class="carousel-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${total}`}
-              data-index={index}
-              data-title={slide.title}
-              data-marker-name={`Go to slide ${index + 1}: ${slide.title}`}
-            >
-              <div class="slide-media">
-                <LightboxImage src={slide.image} alt={slide.alt} loading={index === 0 ? "eager" : "lazy"} />
+        {SLIDES.map((slide, index) => (
+          <article
+            class="carousel-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${total}`}
+            data-index={index}
+            data-title={slide.title}
+            data-marker-name={`Go to slide ${index + 1}: ${slide.title}`}
+          >
+            <div class="slide-media">
+              <LightboxImage
+                src={slide.image}
+                alt={slide.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                imageStyle={"max-height: unset"}
+              />
+            </div>
+            <div class="slide-body">
+              <div class="slide-copy">
+                <span class="slide-tag">{slide.tag}</span>
+                <h3 class="slide-title">{slide.title}</h3>
+                <p class="slide-summary">{slide.summary}</p>
               </div>
-              <div class="slide-body">
-                <div class="slide-copy">
-                  <span class="slide-tag">{slide.tag}</span>
-                  <h3 class="slide-title">{slide.title}</h3>
-                  <p class="slide-summary">{slide.summary}</p>
-                </div>
-                <a class="slide-link" href={slide.href}>
-                  <span>{slide.linkLabel}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
-          ))
-        }
+              <a class="slide-link" href={slide.href}>
+                <span>{slide.linkLabel}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
 
-    <p class="visually-hidden" role="status" aria-live="polite" data-role="status"></p>
+    <p
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+      data-role="status"
+    ></p>
 
     <nav class="carousel-markers" aria-label="Choose a slide">
-      {
-        SLIDES.map((slide, index) => (
-          <button
-            type="button"
-            class="carousel-marker"
-            data-marker-index={index}
-            aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-            aria-current={index === 0 ? "true" : undefined}
-          >
-            <span class="marker-dot" aria-hidden="true" />
-          </button>
-        ))
-      }
+      {SLIDES.map((slide, index) => (
+        <button
+          type="button"
+          class="carousel-marker"
+          data-marker-index={index}
+          aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+          aria-current={index === 0 ? "true" : undefined}
+        >
+          <span class="marker-dot" aria-hidden="true" />
+        </button>
+      ))}
     </nav>
   </section>
 </i18n-showcase-carousel>
@@ -267,7 +279,7 @@ const total = SLIDES.length;
     .carousel-controls {
       position: absolute;
       inset-inline: 0.75rem;
-      inset-block-start: clamp(4.5rem, 18vw, 12rem);
+      inset-block-start: clamp(4.5rem, 18vw, 25rem);
       z-index: 3;
       display: flex;
       justify-content: space-between;
@@ -332,7 +344,11 @@ const total = SLIDES.length;
 
     /* Continuous looping via CSS order parking on first and last slides only. */
     .carousel-track > :first-child {
-      order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+      order: clamp(
+        0,
+        var(--current) - (var(--children-count, sibling-count()) - 3),
+        1
+      );
     }
 
     .carousel-track > :last-child {
@@ -406,7 +422,8 @@ const total = SLIDES.length;
       align-self: flex-start;
       padding: 0.14rem 0.55rem;
       border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+      border: 1px solid
+        color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
       background-color: var(--sl-color-accent-low);
       color: var(--sl-color-accent-high);
       font-size: 0.72rem;
@@ -547,7 +564,9 @@ const total = SLIDES.length;
     private statusEl!: HTMLElement;
     private counterEl!: HTMLElement;
 
-    private reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    private reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
     private lastSettledIndex = 0;
     private pendingIndex: number | null = null;
     private requestedFromScrollLeft: number | null = null;
@@ -560,23 +579,36 @@ const total = SLIDES.length;
     connectedCallback(): void {
       const track = this.querySelector<HTMLElement>(".carousel-track");
       const statusEl = this.querySelector<HTMLElement>('[data-role="status"]');
-      const counterEl = this.querySelector<HTMLElement>('[data-role="counter"]');
+      const counterEl = this.querySelector<HTMLElement>(
+        '[data-role="counter"]',
+      );
       if (!track || !statusEl || !counterEl) return;
 
       this.track = track;
       this.statusEl = statusEl;
       this.counterEl = counterEl;
-      this.slides = Array.from(track.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
-      this.markers = Array.from(this.querySelectorAll<HTMLButtonElement>(".carousel-marker"));
+      this.slides = Array.from(track.children).filter(
+        (el): el is HTMLElement => el instanceof HTMLElement,
+      );
+      this.markers = Array.from(
+        this.querySelectorAll<HTMLButtonElement>(".carousel-marker"),
+      );
 
       if (this.slides.length === 0) return;
 
       if (!CSS.supports("order: sibling-count()")) {
-        this.track.style.setProperty("--children-count", String(this.slides.length));
+        this.track.style.setProperty(
+          "--children-count",
+          String(this.slides.length),
+        );
       }
 
-      const prevBtn = this.querySelector<HTMLButtonElement>('button[data-direction="previous"]');
-      const nextBtn = this.querySelector<HTMLButtonElement>('button[data-direction="next"]');
+      const prevBtn = this.querySelector<HTMLButtonElement>(
+        'button[data-direction="previous"]',
+      );
+      const nextBtn = this.querySelector<HTMLButtonElement>(
+        'button[data-direction="next"]',
+      );
 
       prevBtn?.addEventListener("click", () => this.step(-1));
       nextBtn?.addEventListener("click", () => this.step(1));
@@ -622,7 +654,10 @@ const total = SLIDES.length;
     }
 
     private visualOrderSlides(): HTMLElement[] {
-      return [...this.slides].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+      return [...this.slides].sort(
+        (a, b) =>
+          a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+      );
     }
 
     private updateActiveUI(index: number): void {
@@ -636,7 +671,10 @@ const total = SLIDES.length;
       this.counterEl.textContent = `${index + 1} / ${this.slides.length}`;
     }
 
-    private syncParking(targetIndex: number | null, options: { lockOverflow: boolean }): void {
+    private syncParking(
+      targetIndex: number | null,
+      options: { lockOverflow: boolean },
+    ): void {
       if (this.slides.length < 3) return;
       const anchorSlide = this.slides[targetIndex ?? this.nearestSlideIndex()];
       const beforeLeft = anchorSlide.getBoundingClientRect().left;
@@ -754,7 +792,9 @@ const total = SLIDES.length;
       const settledIndex = this.nearestSlideIndex();
       if (this.pendingIndex !== null && settledIndex !== this.pendingIndex) {
         // An earlier scroll ended after a newer scroll was already requested.
-        const distToPending = Math.abs(this.slideCenterOffset(this.slides[this.pendingIndex]));
+        const distToPending = Math.abs(
+          this.slideCenterOffset(this.slides[this.pendingIndex]),
+        );
         if (distToPending > 2) return;
       }
 
