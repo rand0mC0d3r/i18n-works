@@ -1,0 +1,218 @@
+/* Relaxed, low-glare slate theme and wider content layout for i18n-works docs. */
+
+:root,
+::backdrop {
+  color-scheme: dark;
+
+  /* Calm deep slate-navy dark mode aligned with the documentation diagrams */
+  --sl-color-white: #eef3f9;
+  --sl-color-gray-1: #e4ecf5;
+  --sl-color-gray-2: #cbd5e2;
+  --sl-color-gray-3: #8a9bb2;
+  --sl-color-gray-4: #4c5d74;
+  --sl-color-gray-5: #232e3e;
+  --sl-color-gray-6: #151c27;
+  --sl-color-black: #0f141c;
+
+  /* Softened steel-sky accent palette (replaces high-saturation default blue) */
+  --sl-color-accent-low: #17273b;
+  --sl-color-accent: #5e8fc4;
+  --sl-color-accent-high: #a4c4e8;
+
+  /* Calmer semantic aside hues */
+  --sl-color-orange-low: #2d2419;
+  --sl-color-orange: #d4a05c;
+  --sl-color-orange-high: #edd0a3;
+  --sl-color-green-low: #192b22;
+  --sl-color-green: #69b88c;
+  --sl-color-green-high: #b0dfc4;
+  --sl-color-blue-low: #17273b;
+  --sl-color-blue: #6a9bd1;
+  --sl-color-blue-high: #b2d0f0;
+  --sl-color-purple-low: #261e35;
+  --sl-color-purple: #a58fd8;
+  --sl-color-purple-high: #d3c6f2;
+  --sl-color-red-low: #301c22;
+  --sl-color-red: #d47a88;
+  --sl-color-red-high: #f0bcc4;
+
+  --sl-color-bg: var(--sl-color-black);
+  --sl-color-bg-nav: #131a24;
+  --sl-color-bg-sidebar: #121822;
+  --sl-color-bg-inline-code: #1b2432;
+  --sl-color-hairline-light: #222d3d;
+  --sl-color-hairline: #1b2432;
+  --sl-color-hairline-shade: #1a2330;
+
+  /* Softer ambient elevation */
+  --sl-shadow-sm: 0 2px 6px rgba(4, 7, 12, 0.28);
+  --sl-shadow-md: 0 10px 24px rgba(4, 7, 12, 0.34), 0 2px 6px rgba(4, 7, 12, 0.22);
+  --sl-shadow-lg: 0 18px 40px rgba(4, 7, 12, 0.42), 0 6px 14px rgba(4, 7, 12, 0.26);
+
+  /* Relaxed reading scale and vertical rhythm */
+  --sl-text-body: 1.03125rem;
+  --sl-line-height: 1.8;
+  --sl-line-height-headings: 1.25;
+  --sl-content-gap-y: 1.35rem;
+
+  /* Wider content area and slightly sleeker sidebars */
+  --sl-sidebar-width: 17rem;
+  --sl-content-width: 60rem;
+  --sl-content-pad-x: clamp(1.25rem, 2.5vw, 2.5rem);
+  --sl-main-pad: 0 0 5vh 0;
+}
+
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+  color-scheme: light;
+
+  /* Warm, low-glare mist-paper light mode */
+  --sl-color-white: #141d2b;
+  --sl-color-gray-1: #1f2b3d;
+  --sl-color-gray-2: #334155;
+  --sl-color-gray-3: #55657a;
+  --sl-color-gray-4: #7e8fa6;
+  --sl-color-gray-5: #ced7e2;
+  --sl-color-gray-6: #e8edf3;
+  --sl-color-gray-7: #f1f4f8;
+  --sl-color-black: #f8f9fb;
+
+  --sl-color-accent-low: #e1ecf7;
+  --sl-color-accent: #2f6096;
+  --sl-color-accent-high: #1e4470;
+
+  --sl-color-orange-low: #f7eedd;
+  --sl-color-orange: #b87c2a;
+  --sl-color-orange-high: #6f4812;
+  --sl-color-green-low: #e3f2e9;
+  --sl-color-green: #2f855a;
+  --sl-color-green-high: #1c573a;
+  --sl-color-blue-low: #e1ecf7;
+  --sl-color-blue: #2f6096;
+  --sl-color-blue-high: #1e4470;
+  --sl-color-purple-low: #ede8f7;
+  --sl-color-purple: #6b52a3;
+  --sl-color-purple-high: #43306e;
+  --sl-color-red-low: #f7e4e7;
+  --sl-color-red: #b54556;
+  --sl-color-red-high: #752532;
+
+  --sl-color-bg: var(--sl-color-black);
+  --sl-color-bg-nav: #f1f4f8;
+  --sl-color-bg-sidebar: #f4f6f9;
+  --sl-color-bg-inline-code: #e7edf4;
+  --sl-color-hairline-light: #dce3ec;
+  --sl-color-hairline: #e3e8ef;
+  --sl-color-hairline-shade: #dce3ec;
+
+  --sl-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --sl-shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --sl-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Wider landing/splash layout to match the expanded docs pages */
+html[lang][data-theme]:not([data-has-sidebar]) {
+  --sl-content-width: 78rem;
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-nav-height: 4.25rem;
+    --sl-nav-pad-x: 1.75rem;
+    --sl-sidebar-pad-x: 1.25rem;
+  }
+}
+
+/* Airier content panels and smoother section cadence */
+.content-panel {
+  padding-block: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6)+ :is(h2, h3):not(:where(.not-content *)) {
+  margin-top: 2.25em;
+}
+
+.sl-markdown-content :is(p, blockquote):not(:where(.not-content *)) {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content li+li:not(:where(.not-content *)) {
+  margin-top: 0.45rem;
+}
+
+/* Softly framed diagrams and figures */
+.sl-markdown-content img:not(:where(.not-content *)) {
+  border-radius: 0.875rem;
+  border: 1px solid var(--sl-color-hairline-light);
+  box-shadow: var(--sl-shadow-md);
+}
+
+/* Softer inline code, callouts, cards, and code blocks */
+.sl-markdown-content code:not(pre code):not(:where(.not-content *)) {
+  border-radius: 0.375rem;
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content .starlight-aside {
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.35rem;
+}
+
+.card {
+  border-radius: 0.875rem;
+  padding: 1.4rem 1.5rem;
+  border-color: var(--sl-color-hairline-light);
+}
+
+.expressive-code .frame {
+  border-radius: 0.75rem;
+}
+
+/* More spacious tables inside the widened content column */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  width: 100%;
+}
+
+/* .sl-container {
+  max-width: 70rem;
+} */
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.72rem 1.1rem;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+  text-wrap: balance;
+}
+
+/* Relaxed sidebar navigation spacing */
+.sidebar-content {
+  padding-block: 1.25rem 2rem;
+}
+
+nav.sidebar a {
+  border-radius: 0.5rem;
+  padding-block: 0.35rem;
+}
+
+.right-sidebar-panel {
+  padding-inline: 1.25rem;
+}
+
+/* Respect High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+
+  .sl-markdown-content img:not(:where(.not-content *)),
+  .sl-markdown-content code:not(pre code):not(:where(.not-content *)),
+  .sl-markdown-content .starlight-aside,
+  .card {
+    box-shadow: none;
+    border: 1px solid CanvasText;
+  }
+}

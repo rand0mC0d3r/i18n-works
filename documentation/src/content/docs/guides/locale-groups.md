@@ -5,6 +5,8 @@ description: Use ready-made locale lists such as EUROPE, ASIA and AMERICAS in th
 
 Groups from the `locales` export replace long lists of codes. Spread them into `locales`, and add any extra codes next to them:
 
+![26 ready-made locale groups in i18n-works](../../../assets/i18n-works/locales.jpg)
+
 ```js
 // i18n-works.config.js
 import { locales } from "i18n-works";
@@ -20,8 +22,6 @@ export default {
   // locales: [...locales.NORDIC, "et"],
 };
 ```
-
-![26 ready-made locale groups in i18n-works](../../../assets/i18n-works/locales.jpg)
 
 The `locales` export from `virtual:i18n-works` (runtime delivery) is a different thing: it lists the codes this build ships, so it reflects whichever array you passed to the plugin.
 

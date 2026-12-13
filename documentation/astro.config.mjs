@@ -13,6 +13,7 @@ export default defineConfig({
     starlight({
       title: "i18n-works",
       description: "Build and run-time localization for t() strings, translated by AI providers.",
+      customCss: ["./src/styles/custom.css"],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/rand0mC0d3r/i18n-works" }],
       sidebar: [
         {
