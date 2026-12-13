@@ -35,6 +35,7 @@ const FRAMEWORKS: FrameworkOption[] = [
   { id: "svelte", label: "Svelte", icon: "svelte" },
   { id: "vue", label: "Vue", icon: "vue" },
   { id: "astro", label: "Astro", icon: "astro" },
+  { id: "analog", label: "AnalogJS", icon: "analog" },
   { id: "next", label: "Next.js", icon: "next" },
 ];
 
@@ -665,7 +666,7 @@ export default defineConfig({
 <script>
   type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
   type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun";
-  type Framework = "standard" | "svelte" | "vue" | "astro" | "next";
+  type Framework = "standard" | "svelte" | "vue" | "astro" | "analog" | "next";
 
   interface BuildResult {
     command: string;
@@ -685,6 +686,25 @@ export default defineConfig({
 
   function computeInstall(pm: PackageManager, bundler: Bundler, framework: Framework): BuildResult {
     const prefix = PM_PREFIX[pm];
+
+    if (framework === "analog") {
+      return {
+        command: `${prefix.dev} i18n-works @i18n-works/framework-analog`,
+        configFile: "vite.config.ts",
+        configCode: `import analog from "@analogjs/platform";
+import angular from "@analogjs/vite-plugin-angular";
+import i18nWorks from "@i18n-works/framework-analog";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [analog(), angular(), i18nWorks()],
+});`,
+        noteHtml:
+          "Extracts TypeScript and Angular inline/external templates, and rewrites compiled output after <code>@analogjs/vite-plugin-angular</code>.",
+        guideHref: "./getting-started/installation/analog/",
+        guideLabel: "Open AnalogJS install guide",
+      };
+    }
 
     if (framework === "next") {
       return {
@@ -957,6 +977,9 @@ export default defineConfig({
           if (this.framework === "next" && this.bundler !== "webpack") {
             this.framework = "standard";
           }
+          if (this.framework === "analog" && this.bundler !== "vite") {
+            this.framework = "standard";
+          }
           if (this.bundler === "bun") {
             this.pm = "bun";
           }
@@ -964,7 +987,7 @@ export default defineConfig({
           this.framework = value as Framework;
           if (this.framework === "next") {
             this.bundler = "webpack";
-          } else if (this.framework === "astro") {
+          } else if (this.framework === "astro" || this.framework === "analog") {
             this.bundler = "vite";
           }
         }

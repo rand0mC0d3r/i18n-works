@@ -1,6 +1,7 @@
 import type { StarlightIcon } from "@astrojs/starlight/types";
 
 export const PAGE_ICON_NAMES = [
+  "analog",
   "astro",
   "bun",
   "esbuild",
@@ -41,6 +42,11 @@ export interface CustomPageIconDefinition extends BasePageIconDefinition {
 export type PageIconDefinition = StarlightPageIconDefinition | CustomPageIconDefinition;
 
 export const PAGE_ICONS: Record<PageIconName, PageIconDefinition> = {
+  analog: {
+    darkColor: "#ff5c77",
+    lightColor: "#dd0031",
+    svg: '<path d="M12 2.2 2.4 20.6h4.1l1.9-3.9h7.2l1.9 3.9h4.1L12 2.2Zm0 7.1 2.2 4.6H9.8L12 9.3Z"/>',
+  },
   astro: {
     darkColor: "#ff7a33",
     lightColor: "#d9480f",

@@ -17,7 +17,7 @@
 A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
 
 - Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack and Bun.
-- Works with React, Preact, Solid, Svelte, Vue, Astro, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
+- Works with React, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
 - Supports multiple AI providers for translation, including OpenAI and others.
 - Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.
 - Offers a CLI tool for managing translations, generating translation files, and integrating with your build process.
@@ -47,7 +47,7 @@ Next.js is supported through the webpack bundler adapter. Turbopack builds are n
 
 ![i18n-works](images/presentation/frameworks.png)
 
-The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages that are loaded automatically when installed: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files and `@i18n-works/framework-astro` reads `.astro` files. Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro or Next.js packages.
+The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files, `@i18n-works/framework-astro` reads `.astro` files, `@i18n-works/framework-analog` integrates AnalogJS / Angular with Vite (including inline and external templates), and `@i18n-works/framework-next` integrates Next.js with webpack. Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro, AnalogJS or Next.js packages.
 
 ---
 

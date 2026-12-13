@@ -1,0 +1,88 @@
+{
+  "costs": {},
+  "entries": {
+    "msg_e9599dce274f48d1": {
+      "component": "HomePage",
+      "fingerprint": "346638e0d911b82c050e60ea",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_e9599dce274f48d1",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:411",
+      "source": "Hello, {name}",
+      "status": "active"
+    },
+    "msg_d1f9c2e61bb24ce1": {
+      "component": "HomePage",
+      "fingerprint": "76e204f397b86dae495053ce",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_d1f9c2e61bb24ce1",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:511",
+      "source": "Save the current document",
+      "status": "active"
+    },
+    "msg_b71a3ce1bcb74d36": {
+      "component": "HomePage",
+      "fingerprint": "334906c15c1e6ae3b5214e1d",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_b71a3ce1bcb74d36",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:560",
+      "source": "Save",
+      "status": "active"
+    },
+    "msg_ba263b73a94a4483": {
+      "component": "HomePage",
+      "fingerprint": "fe0631c3436f18333ea9d8be",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_ba263b73a94a4483",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:621",
+      "source": "Inline conditional text",
+      "status": "active"
+    },
+    "msg_dfd12219cbb84d2b": {
+      "component": "<module>",
+      "fingerprint": "4ca44f62ef97669fa488483e",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "hint": "Page subtitle",
+      "id": "msg_dfd12219cbb84d2b",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:1128",
+      "source": "AnalogJS localization example",
+      "status": "active"
+    },
+    "msg_3604fe13e5674d9f": {
+      "component": "<anonymous>",
+      "fingerprint": "fc299c78bb7a30f1b4b4a6c8",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_3604fe13e5674d9f",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:1335",
+      "source": "Welcome to Analog",
+      "status": "active"
+    },
+    "msg_d99f4b0a2bd84d02": {
+      "autoPlural": true,
+      "component": "<anonymous>",
+      "fingerprint": "f5c0ffe545d23b0dc53ea73b",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_d99f4b0a2bd84d02",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/pages/index.page.ts:1448",
+      "source": "{count} items",
+      "status": "active"
+    },
+    "msg_3d4f7840483345ff": {
+      "component": "GreetingComponent",
+      "fingerprint": "3de73a41477a0429225e8c05",
+      "firstSeen": "2026-12-13T14:46:44.401Z",
+      "id": "msg_3d4f7840483345ff",
+      "lastSeen": "2026-12-13T14:49:59.289Z",
+      "location": "/home/bogdan/git/i18n-works/examples/framework-analog/src/app/components/greeting.component.ts:18",
+      "source": "External template greeting",
+      "status": "active"
+    }
+  },
+  "version": 1
+}

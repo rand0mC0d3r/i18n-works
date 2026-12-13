@@ -191,6 +191,31 @@
         "tsdown": "0.23.10",
       },
     },
+    "packages/framework-analog": {
+      "name": "@i18n-works/framework-analog",
+      "version": "0.1.60",
+      "dependencies": {
+        "@i18n-works/bundler-vite": "0.1.60",
+        "@i18n-works/compiler": "0.1.60",
+        "@i18n-works/core": "0.1.60",
+        "@i18n-works/runtime": "0.1.60",
+        "@i18n-works/unplugin": "0.1.60",
+      },
+      "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
+        "tsdown": "0.23.10",
+        "vite": "8.4.2",
+      },
+      "peerDependencies": {
+        "@analogjs/vite-plugin-angular": ">=1.0.0",
+        "@angular/compiler": ">=19.0.0",
+        "vite": ">=4.4.0",
+      },
+      "optionalPeers": [
+        "@analogjs/vite-plugin-angular",
+        "@angular/compiler",
+      ],
+    },
     "packages/framework-astro": {
       "name": "@i18n-works/framework-astro",
       "version": "0.1.61",
@@ -477,6 +502,8 @@
     "@i18n-works/compiler": ["@i18n-works/compiler@workspace:packages/compiler"],
 
     "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
+
+    "@i18n-works/framework-analog": ["@i18n-works/framework-analog@workspace:packages/framework-analog"],
 
     "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
 

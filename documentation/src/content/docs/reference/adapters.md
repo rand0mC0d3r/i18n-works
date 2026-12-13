@@ -35,11 +35,12 @@ Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
 
-| Adapter | Extensions | Optional peer dependency      | Package                        | Loading mode            |
-| ------- | ---------- | ----------------------------- | ------------------------------ | ----------------------- |
-| Svelte  | `.svelte`  | `svelte` `>=5.0.0`            | `@i18n-works/framework-svelte` | Optional, auto-detected |
-| Vue     | `.vue`     | `vue` `>=3.0.0`               | `@i18n-works/framework-vue`    | Optional, auto-detected |
-| Astro   | `.astro`   | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/framework-astro`  | Optional, auto-detected |
+| Adapter  | Extensions                                                     | Optional peer dependency       | Package                        | Loading mode            |
+| -------- | -------------------------------------------------------------- | ------------------------------ | ------------------------------ | ----------------------- |
+| Svelte   | `.svelte`                                                      | `svelte` `>=5.0.0`             | `@i18n-works/framework-svelte` | Optional, auto-detected |
+| Vue      | `.vue`                                                         | `vue` `>=3.0.0`                | `@i18n-works/framework-vue`    | Optional, auto-detected |
+| Astro    | `.astro`                                                       | `@astrojs/compiler` `>=2.4.0`  | `@i18n-works/framework-astro`  | Optional, auto-detected |
+| AnalogJS | `.ts`, `.mts`, `.cts` (plus inline/external Angular templates) | `@angular/compiler` `>=19.0.0` | `@i18n-works/framework-analog` | Used via Vite plugin    |
 
 Install the adapter package only in projects that use that framework; `@i18n-works/unplugin` loads it automatically when it parses a matching file that imports `virtual:i18n-works`. Your own tool can also pass adapters directly to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
 
@@ -63,20 +64,21 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 Only Svelte, Vue and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
 
-| Platform         | Source files                 | Extra adapter   | Build             | Runtime               |
-| ---------------- | ---------------------------- | --------------- | ----------------- | --------------------- |
-| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes            | Builds (minimal only) |
-| Next.js          | `.tsx`, `.jsx`, `.ts`, `.js` | `withI18nWorks` | Adapter available | Not verified          |
-| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes            | Builds                |
-| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None            | Passes            | Builds                |
-| Svelte           | `.svelte` and JavaScript     | `svelteAdapter` | Passes            | Builds                |
-| Vue              | `.vue` and JavaScript        | `vueAdapter`    | Passes            | Builds                |
-| Astro            | `.astro`                     | `astroAdapter`  | Passes            | Not verified          |
-| TanStack Start   | JavaScript and TypeScript    | None            | Passes            | Builds                |
-| React Router 8   | JavaScript and TypeScript    | None            | Passes            | Builds                |
-| Lit              | JavaScript and TypeScript    | None            | Passes            | Builds                |
-| Web Components   | JavaScript and TypeScript    | None            | Passes            | Builds                |
-| Plain TypeScript | JavaScript and TypeScript    | None            | Passes            | Builds                |
+| Platform         | Source files                 | Extra adapter                  | Build             | Runtime               |
+| ---------------- | ---------------------------- | ------------------------------ | ----------------- | --------------------- |
+| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds (minimal only) |
+| Next.js          | `.tsx`, `.jsx`, `.ts`, `.js` | `withI18nWorks`                | Adapter available | Not verified          |
+| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds                |
+| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds                |
+| Svelte           | `.svelte` and JavaScript     | `svelteAdapter`                | Passes            | Builds                |
+| Vue              | `.vue` and JavaScript        | `vueAdapter`                   | Passes            | Builds                |
+| Astro            | `.astro`                     | `astroAdapter`                 | Passes            | Not verified          |
+| AnalogJS         | `.ts` and Angular templates  | `@i18n-works/framework-analog` | Passes            | Builds                |
+| TanStack Start   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
+| React Router 8   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
+| Lit              | JavaScript and TypeScript    | None                           | Passes            | Builds                |
+| Web Components   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
+| Plain TypeScript | JavaScript and TypeScript    | None                           | Passes            | Builds                |
 
 Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.0.0-rc.4`).
 
@@ -99,7 +101,7 @@ These are documented as unsupported or untested. The repository has no roadmap, 
 - **Astro runtime delivery.** Needs a client island, which has not been built.
 - **Server-side runtime switching.** Not tested.
 - **Two frameworks in one project.** Not tested.
-- **Minimal versions** of TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions are tested.
+- **Minimal versions** of AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions are tested.
 - **Extraction beyond `t()`.** JSX text and attributes, template literals, Markdown and rich-text components are not extracted.
 - **Output formats.** `.po` and XLIFF catalogues are not produced. See [Comparison](../comparison/).
 - **Custom source adapters in the Vite plugin.** The plugin has no option to add them. See [Packages](../packages/).

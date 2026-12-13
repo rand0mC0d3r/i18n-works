@@ -1,0 +1,44 @@
+{
+  "name": "i18n-works-example-analog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:de": "I18N_WORKS_LOCALE=de vite build",
+    "build:runtime": "I18N_DELIVERY=runtime vite build",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@analogjs/router": "3.1.0",
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/platform-server": "22.3.3",
+    "@angular/router": "22.3.3",
+    "@i18n-works/framework-analog": "file:../../packages/framework-analog",
+    "i18n-works": "file:../..",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@analogjs/platform": "3.1.0",
+    "@analogjs/vite-plugin-angular": "3.1.0",
+    "@angular/build": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  },
+  "overrides": {
+    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
+    "@i18n-works/cli": "file:../../packages/cli",
+    "@i18n-works/compiler": "file:../../packages/compiler",
+    "@i18n-works/core": "file:../../packages/core",
+    "@i18n-works/providers": "file:../../packages/providers",
+    "@i18n-works/runtime": "file:../../packages/runtime",
+    "@i18n-works/unplugin": "file:../../packages/unplugin",
+    "vite": "$vite"
+  }
+}

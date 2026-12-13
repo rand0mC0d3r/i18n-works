@@ -44,11 +44,11 @@ bun add -D i18n-works
   </TabItem>
 </Tabs>
 
-You install `i18n-works` for the Vite plugin, engine, runtime and CLI. Framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-next`) are optional and are not installed unless you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
+You install `i18n-works` for the Vite plugin, engine, runtime and CLI. Framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-analog`, `@i18n-works/framework-next`) are optional and are not installed unless you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
 
 - Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later** or **Bun 1.2.22 or later**. Vite and rolldown are peer dependencies for the Vite path, and your package manager normally installs rolldown for you. Vite 8 is the most tested.
 - Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
-- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Bundler guides install their own bundler plugin.
+- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Bundler guides install their own bundler plugin.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
@@ -111,6 +111,7 @@ Pick the guide that matches your project. Frameworks and bundlers are separate c
 | Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
 | Plain TypeScript | [Plain TypeScript](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
 | Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
+| AnalogJS         | [AnalogJS](./analog/)               | [`examples/framework-analog/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog)                 |
 
 Each framework guide adds `i18nWorks()` to the Vite plugins before the framework's plugin, then imports `t` from `virtual:i18n-works` in your components.
 

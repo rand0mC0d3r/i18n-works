@@ -21,6 +21,7 @@ function addTarball(dependencies, packed, packageName, tarballs) {
 function verifyInstalledPackages(root, spec) {
   const installed = new Set(readdirSync(join(root, "node_modules", "@i18n-works")));
   const disallowed = [
+    "framework-analog",
     "framework-next",
     ...frameworkNames.filter((name) => !spec[name]).map((name) => `framework-${name}`),
     ...bundlerNames.filter((name) => !spec[name]).map((name) => `bundler-${name}`),

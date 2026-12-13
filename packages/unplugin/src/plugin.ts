@@ -60,7 +60,7 @@ interface RollupContext {
  * next sync. The options file is read on each rebuild, so editing it also needs one. Watching both makes the bundler
  * rebuild when either changes.
  */
-function watchedFiles(session: PluginSession): string[] {
+export function watchedFiles(session: PluginSession): string[] {
   const config = session.configPath === "" ? [] : [session.configPath];
   return [...Object.values(session.syncer.state.catalogFiles), ...config];
 }

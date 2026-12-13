@@ -1,0 +1,22 @@
+{
+  "messages": {
+    "msg_e9599dce274f48d1": "DE <Hello, {name}>",
+    "msg_d1f9c2e61bb24ce1": "DE <Save the current document>",
+    "msg_b71a3ce1bcb74d36": "DE <Save>",
+    "msg_ba263b73a94a4483": "DE <Inline conditional text>",
+    "msg_dfd12219cbb84d2b": "DE <AnalogJS localization example>",
+    "msg_3604fe13e5674d9f": "DE <Welcome to Analog>",
+    "msg_3d4f7840483345ff": "DE <External template greeting>",
+    "msg_d99f4b0a2bd84d02": "{count, plural, one {DE <# item>} other {DE <# items>}}"
+  },
+  "sources": {
+    "msg_e9599dce274f48d1": "Hello, {name}",
+    "msg_d1f9c2e61bb24ce1": "Save the current document",
+    "msg_b71a3ce1bcb74d36": "Save",
+    "msg_ba263b73a94a4483": "Inline conditional text",
+    "msg_dfd12219cbb84d2b": "AnalogJS localization example",
+    "msg_3604fe13e5674d9f": "Welcome to Analog",
+    "msg_3d4f7840483345ff": "External template greeting",
+    "msg_d99f4b0a2bd84d02": "{count} items"
+  }
+}

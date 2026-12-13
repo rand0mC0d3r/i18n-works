@@ -52,6 +52,7 @@ export default defineConfig({
                 { label: "Web Components", slug: "getting-started/installation/web-components" },
                 { label: "Plain TypeScript", slug: "getting-started/installation/typescript" },
                 { label: "Astro", slug: "getting-started/installation/astro" },
+                { label: "AnalogJS", slug: "getting-started/installation/analog" },
               ],
             },
             {

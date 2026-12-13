@@ -1,5 +1,14 @@
 # Development diary
 
+## 2026-12-13: AnalogJS framework adapter (`@i18n-works/framework-analog`)
+
+- AnalogJS had been dropped earlier because `@analogjs/vite-plugin-angular` builds its Angular program from disk in `buildStart` and emits compiled JavaScript in `transform`, discarding any `order: "pre"` Vite transform.
+- `@i18n-works/framework-analog` solves this by keeping source indexing in `buildStart` (including inline `@Component({ template })` and external `@Component({ templateUrl })` templates parsed via `@angular/compiler`'s `parseTemplate`), and running its Vite `transform` hook with `order: "post"` on the JavaScript emitted by `@analogjs/vite-plugin-angular`.
+- All three AnalogJS compilation backends (`ngtsc`, `fastCompile`, `ngp`) preserve `import { t, tt, tauto } from "virtual:i18n-works"`, direct TS calls, and template member calls (`ctx.t(...)`, `ctx_r0.tt(...)`, `this.t(...)`). `extractCompiledMessages` and `remapResolvedMessages` in [compiled.ts](../packages/framework-analog/src/compiled.ts) re-extract call sites from the compiled JS and pair them back to the indexed registry IDs before calling `transformSource`.
+- `@angular/compiler` is resolved first via `createRequire(filename)` so workspace-linked or pnpm-isolated installs locate the consumer project's `@angular/compiler`, falling back to `loadPeer` for the standard install hint when missing.
+- When an external `templateUrl` `.html` file changes in dev mode, `handleHotUpdate` clears `session.syncer.state.extractions.delete(owner)` before calling `hotUpdate(session, owner)`, because the owning `.ts` file's hash is unchanged and `Syncer.extractFile` would otherwise return the cached extraction.
+- `buildStart` uses `session.syncer.runSync(...)` instead of raw `sync(...)` so multi-environment Vite builds (client + SSR) serialize cleanly without racing.
+
 ## 2026-12-13: Linting and formatting every `package.json` across the codebase
 
 - `bun fmt` already formats and sorts every `package.json` across the repository (root, `packages/*`, `examples/*`, and `documentation/`) via `sortPackageJson = { sortScripts = true }` in [bunfig.toml](../bunfig.toml).
