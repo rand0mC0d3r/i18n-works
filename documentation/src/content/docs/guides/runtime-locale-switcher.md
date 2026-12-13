@@ -3,6 +3,8 @@ title: Runtime locale switcher
 description: Ship every locale in one bundle and let users switch language in the browser.
 ---
 
+![Four-step in-browser runtime locale switching flow in i18n-works](../../../assets/i18n-works/runtime-locale-switcher.jpg)
+
 Use runtime delivery with a switcher component. Configure the plugin so every locale ships in one bundle:
 
 ```js

@@ -3,6 +3,8 @@ title: Multiple providers and fallback
 description: Use the helper functions to build named provider maps, set a primary provider, and understand how fallback works.
 ---
 
+![Multi-provider per-batch failover flow in i18n-works](../../../assets/i18n-works/provider-fallback.jpg)
+
 ## Helpers for named provider maps
 
 Instead of writing `env.X ? new Provider(...) : undefined` for each service, use the helpers exported from the package. Each returns `undefined` when its credentials are missing, so the entry is skipped. They take values, not environment names, so the library still reads no environment variables and never receives the whole `env` object: you pick the keys and pass only those values.

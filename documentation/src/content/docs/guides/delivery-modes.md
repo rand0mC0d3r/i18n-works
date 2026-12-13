@@ -3,6 +3,8 @@ title: Delivery modes
 description: Choose between build delivery (one bundle per locale) and runtime delivery (one bundle, locale switched in the browser), and handle module-level translations.
 ---
 
+![Comparison of build delivery and runtime delivery modes in i18n-works](../../../assets/i18n-works/delivery-modes.jpg)
+
 ```mermaid
 flowchart TD
     start["Transform source"] --> mode{"delivery?"}

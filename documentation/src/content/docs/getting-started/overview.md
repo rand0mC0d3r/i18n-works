@@ -59,7 +59,7 @@ See [Writing strings](../../how-it-works/writing-strings/) for the details of ea
 
 ## Overview
 
-![Flow from source strings through extract, identify, translate and transform to the delivery bundles](../../../assets/i18n-works/flow.png)
+![Flow from source strings through extract, identify, translate and transform to the delivery bundles](../../../assets/i18n-works/flow.jpg)
 
 ```mermaid
 flowchart LR

@@ -3,7 +3,7 @@ title: Choosing a provider
 description: Which AI services i18n-works supports, how to configure them, and the provider requirement for translations.
 ---
 
-![AI Providers used by the plugin](../../../assets/i18n-works/ai.png)
+![AI Providers used by the plugin](../../../assets/i18n-works/ai.jpg)
 
 Every service is either a native API (Anthropic, Gemini), or speaks the OpenAI Chat Completions protocol and is used through `OpenAICompatibleProvider` with a different `baseURL`. The library reads no environment variables itself; the key names below are what the example config uses.
 

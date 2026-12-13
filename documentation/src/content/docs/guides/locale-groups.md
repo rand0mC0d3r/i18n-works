@@ -21,7 +21,7 @@ export default {
 };
 ```
 
-![Locale groups](../../../assets/i18n-works/locales.png)
+![26 ready-made locale groups in i18n-works](../../../assets/i18n-works/locales.jpg)
 
 The `locales` export from `virtual:i18n-works` (runtime delivery) is a different thing: it lists the codes this build ships, so it reflects whichever array you passed to the plugin.
 

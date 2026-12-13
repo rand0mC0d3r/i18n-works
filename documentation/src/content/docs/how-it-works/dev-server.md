@@ -3,6 +3,8 @@ title: Dev server
 description: How saving a file in the Vite dev server re-runs the phases and pushes only changed catalogues to the browser.
 ---
 
+![Four-step incremental HMR update flow in the i18n-works dev server](../../../assets/i18n-works/dev-server.jpg)
+
 Saving a file re-reads only that file, reuses the cached extraction for the rest of the project, and pushes only the catalogues that changed to the browser, so the page updates without a reload.
 
 ```mermaid

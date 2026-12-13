@@ -3,6 +3,8 @@ title: Reliability
 description: How batching, retries, parallelism, missing messages, failed batches and safe file writes behave.
 ---
 
+![Six reliability safeguards in i18n-works: batching and retries, placeholder checks, partial failure handling, atomic writes, log privacy, and incremental caching](../../assets/i18n-works/reliability.jpg)
+
 - **Batching and retries.** Built-in providers send messages in batches (`batchSize`, default 40), run up to `concurrency` batches at once (default 4), abort after `timeoutMs` (default 60000), and retry up to `maxRetries` times (default 2) with exponential backoff from `retryDelayMs` (default 500). Other 4xx errors fail immediately.
 - **Limited parallelism.** The plugin translates up to `localeConcurrency` locales at once (default 2). The provider's `concurrency` is shared by all locales, so at most `concurrency` batches are in flight per provider instance, not `localeConcurrency × concurrency`. Lower `concurrency` if your provider rate-limits your account.
 - **Missing messages.** If a provider omits some messages, the rest are kept. The missing ones stay in the source language until the next build retries them, and the build logs how many were left untranslated.

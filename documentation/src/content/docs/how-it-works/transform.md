@@ -3,6 +3,8 @@ title: Phase 3 - Transform
 description: How the source is rewritten for build and runtime delivery, with before and after examples.
 ---
 
+![Before and after source transform for build and runtime delivery in i18n-works](../../../assets/i18n-works/transform.jpg)
+
 The source is rewritten according to `delivery`.
 
 ## Build delivery
