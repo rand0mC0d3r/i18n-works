@@ -10,6 +10,10 @@ hero:
     - text: Get started
       link: ./getting-started/overview/
       icon: right-arrow
+    - text: Quick install
+      link: "#install-builder-heading"
+      icon: rocket
+      variant: secondary
     - text: View on GitHub
       link: https://github.com/rand0mC0d3r/i18n-works
       icon: external
@@ -18,83 +22,130 @@ hero:
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
 
+import InstallBuilder from "../../components/InstallBuilder.astro";
 import LatestEdition from "../../components/LatestEdition.astro";
+import LivePipelinePreview from "../../components/LivePipelinePreview.astro";
+import ShowcaseCarousel from "../../components/ShowcaseCarousel.astro";
+import StackCard from "../../components/StackCard.astro";
 
-<LatestEdition />
+<div class="landing-top-row not-content">
+  <LatestEdition />
+  <ul class="landing-highlights" aria-label="Key capabilities">
+    <li>
+      <strong>6</strong> bundlers
+    </li>
+    <li>
+      <strong>12</strong> frameworks
+    </li>
+    <li>
+      <strong>Build</strong> &amp; <strong>runtime</strong> delivery
+    </li>
+    <li>
+      <strong>Committed</strong> <code>.i18n-works/</code> cache
+    </li>
+  </ul>
+</div>
 
 :::caution[Beta]
 Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](./reference/known-limitations/) before shipping to production. Pin the version while in beta.
 :::
 
+<InstallBuilder />
+
+<LivePipelinePreview />
+
+<ShowcaseCarousel />
+
 ## Bundlers
 
-Each bundler has its own plugin, and all of them share the same engine. Pick the one that matches your build.
+Each bundler has its own plugin, and all of them share the same engine and `i18n-works.config.js`. Click any card to open its setup guide.
 
-<CardGrid>
-  <Card title="Bun" icon="bun">
-    Requires Bun 1.2.22 or later, through `@i18n-works/bundler-bun`, with `Bun.build`.
-  </Card>
-  <Card title="esbuild">Requires esbuild 0.17.0 or later, through `@i18n-works/bundler-esbuild`.</Card>
-  <Card title="Rollup" icon="seti:rollup">
-    Requires Rollup 4.0.0 or later, through `@i18n-works/bundler-rollup`. Tested against 4.71.
-  </Card>
-  <Card title="rspack">
-    Requires rspack 2.0.0 or later, through `@i18n-works/bundler-rspack`. Tested against 2.3.7.
-  </Card>
-  <Card title="Vite" icon="seti:vite">
-    Tested with Vite 4.4.0 to 8.4.2. Install with `bun add -D i18n-works`, which also includes the Svelte, Vue and Astro
-    adapters.
-  </Card>
-  <Card title="webpack" icon="seti:webpack">
-    Requires webpack 5.61.0 or later, through `@i18n-works/bundler-webpack`. Tested against 5.113.
-  </Card>
-  <Card title="Next.js" icon="seti:react">
+<div class="stack-grid not-content">
+  <StackCard title="Vite" icon="vite" badge="4.4 – 8.4" href="./getting-started/installation/vite/">
+    Tested with Vite 4.4.0 to 8.4.2. Install <code>i18n-works</code> for the Vite plugin, engine, runtime, and CLI.
+  </StackCard>
+  <StackCard title="Bun" icon="bun" badge="1.2.22+" href="./getting-started/installation/bun/">
+    Requires Bun 1.2.22 or later, through <code>@i18n-works/bundler-bun</code>, with <code>Bun.build</code>.
+  </StackCard>
+  <StackCard title="esbuild" icon="esbuild" badge="0.17+" href="./getting-started/installation/esbuild/">
+    Requires esbuild 0.17.0 or later, through <code>@i18n-works/bundler-esbuild</code>. Tested against 0.28.
+  </StackCard>
+  <StackCard title="Rollup" icon="rollup" badge="4.0+" href="./getting-started/installation/rollup/">
+    Requires Rollup 4.0.0 or later, through <code>@i18n-works/bundler-rollup</code>. Tested against 4.71.
+  </StackCard>
+  <StackCard title="rspack" icon="rspack" badge="2.0+" href="./getting-started/installation/rspack/">
+    Requires rspack 2.0.0 or later, through <code>@i18n-works/bundler-rspack</code>. Tested against 2.3.7.
+  </StackCard>
+  <StackCard title="webpack" icon="webpack" badge="5.61+" href="./getting-started/installation/webpack/">
+    Requires webpack 5.61.0 or later, through <code>@i18n-works/bundler-webpack</code>. Tested against 5.113.
+  </StackCard>
+  <StackCard title="Next.js" icon="next" badge="15+" href="./getting-started/installation/next/">
     Configuration adapter for webpack builds and development. Turbopack is not supported.
-  </Card>
-</CardGrid>
+  </StackCard>
+</div>
 
 ## Frameworks
 
-Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue is supported through the Vue adapter.
+Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue, Svelte, Astro and Next.js have optional adapters.
 
-<CardGrid>
-  <Card title="Astro" icon="astro">
-    Tested with Astro 7.0.0 to 7.4.14
-  </Card>
-  <Card title="Lit" icon="seti:html">
-    Tested with Vite, no framework plugin needed
-  </Card>
-  <Card title="Plain TypeScript" icon="seti:typescript">
-    Tested with Vite and TypeScript 7.0.2
-  </Card>
-  <Card title="Preact" icon="seti:react">
-    Tested with Preact 10.5.2 to 11.3.0
-  </Card>
-  <Card title="React" icon="seti:react">
-    Tested with React 19.0.0 to 19.3.1
-  </Card>
-  <Card title="Next.js" icon="seti:react">
-    Adapter for Next.js 15+ with the webpack bundler
-  </Card>
-  <Card title="React Router 8" icon="seti:react">
-    Tested with React Router 8.5.3
-  </Card>
-  <Card title="Solid" icon="solidjs">
+<div class="stack-grid stack-grid-frameworks not-content">
+  <StackCard title="Astro" icon="astro" badge="7.0 – 7.4" href="./getting-started/installation/astro/">
+    Tested with Astro 7.0.0 to 7.4.14.
+  </StackCard>
+  <StackCard title="Lit" icon="web-components" badge="3.3.3" href="./reference/framework-support/">
+    Tested with Vite, no framework plugin needed.
+  </StackCard>
+  <StackCard
+    title="Plain TypeScript"
+    icon="typescript"
+    badge="TS 7.0.2"
+    href="./getting-started/installation/typescript/"
+  >
+    Tested with Vite and TypeScript 7.0.2.
+  </StackCard>
+  <StackCard title="Preact" icon="preact" badge="10.5 – 11.3" href="./getting-started/installation/preact/">
+    Tested with Preact 10.5.2 to 11.3.0.
+  </StackCard>
+  <StackCard title="React" icon="react" badge="19.0 – 19.3" href="./getting-started/installation/react/">
+    Tested with React 19.0.0 to 19.3.1.
+  </StackCard>
+  <StackCard title="Next.js" icon="next" badge="15+" href="./getting-started/installation/next/">
+    Adapter for Next.js 15+ with the webpack bundler.
+  </StackCard>
+  <StackCard
+    title="React Router 8"
+    icon="react-router"
+    badge="8.5.3"
+    href="./getting-started/installation/react-router/"
+  >
+    Tested with React Router 8.5.3.
+  </StackCard>
+  <StackCard title="Solid" icon="solid" badge="1.9.16 – 1.9.20" href="./getting-started/installation/solid/">
     Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.
-  </Card>
-  <Card title="Svelte" icon="seti:svelte">
-    Tested with Svelte 5.0.0 to 5.61.0
-  </Card>
-  <Card title="TanStack Start" icon="seti:react">
-    Tested with TanStack Start 1.170.1
-  </Card>
-  <Card title="Vue" icon="seti:vue">
-    Tested with Vue 3.5.47 and @vitejs/plugin-vue 6.1.1
-  </Card>
-  <Card title="Web Components" icon="seti:html">
-    Tested with Vite, no framework plugin needed
-  </Card>
-</CardGrid>
+  </StackCard>
+  <StackCard title="Svelte" icon="svelte" badge="5.0 – 5.61" href="./getting-started/installation/svelte/">
+    Tested with Svelte 5.0.0 to 5.61.0.
+  </StackCard>
+  <StackCard
+    title="TanStack Start"
+    icon="tanstack-start"
+    badge="1.170.1"
+    href="./getting-started/installation/tanstack-start/"
+  >
+    Tested with TanStack Start 1.170.1.
+  </StackCard>
+  <StackCard title="Vue" icon="vue" badge="3.5.47" href="./getting-started/installation/vue/">
+    Tested with Vue 3.5.47 and <code>@vitejs/plugin-vue</code> 6.1.1.
+  </StackCard>
+  <StackCard
+    title="Web Components"
+    icon="web-components"
+    badge="Vite"
+    href="./getting-started/installation/web-components/"
+  >
+    Tested with Vite, no framework plugin needed.
+  </StackCard>
+</div>
 
 ## Features
 
@@ -116,4 +167,22 @@ Framework support is separate from bundler support. These frameworks were tested
   </Card>
 </CardGrid>
 
-Start with the [overview](./getting-started/overview/), then follow the [installation steps](./getting-started/installation/).
+<div class="landing-cta not-content">
+  <div class="landing-cta-copy">
+    <h2>Ready to ship localized builds?</h2>
+    <p>
+      Start with the architecture overview, follow a step-by-step install guide, or let an AI agent wire it up for you.
+    </p>
+  </div>
+  <div class="landing-cta-actions">
+    <a class="landing-cta-primary" href="./getting-started/overview/">
+      Read the overview →
+    </a>
+    <a class="landing-cta-secondary" href="./getting-started/installation/">
+      Installation guide
+    </a>
+    <a class="landing-cta-secondary" href="./getting-started/installation-with-ai/">
+      Install with AI
+    </a>
+  </div>
+</div>

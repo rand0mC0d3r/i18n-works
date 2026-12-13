@@ -1,0 +1,739 @@
+---
+const LOCALES = [
+  { code: "de", label: "DE", name: "Deutsch" },
+  { code: "fr", label: "FR", name: "Français" },
+  { code: "es", label: "ES", name: "Español" },
+  { code: "ja", label: "JA", name: "日本語" },
+  { code: "en", label: "EN", name: "English (source)" },
+] as const;
+
+const SOURCE_CODE = `import { t, tt } from "virtual:i18n-works";
+
+export function Toolbar({ count }: { count: number }) {
+  return (
+    <header>
+      <span>{t("Hello {name}", { name: "Ada" })}</span>
+      <span>{tt("{count} files", { count })}</span>
+      <button title={t("Save the current document")}>
+        {t("Save")}
+      </button>
+    </header>
+  );
+}`;
+
+const INITIAL_COMPILED = `// dist/de/Toolbar.js — delivery: "build" (zero runtime catalogue)
+import { t, tt } from "virtual:i18n-works";
+
+export function Toolbar({ count }: { count: number }) {
+  return (
+    <header>
+      <span>{"Hallo Ada"}</span>
+      <span>{count === 1 ? "1 Datei" : \`\${count} Dateien\`}</span>
+      <button title={"Dokument speichern"}>
+        {"Speichern"}
+      </button>
+    </header>
+  );
+}`;
+---
+
+<i18n-live-pipeline class="not-content">
+  <section class="pipeline-card" aria-labelledby="live-pipeline-heading">
+    <div class="pipeline-top">
+      <div class="pipeline-heading-group">
+        <span class="pipeline-eyebrow">Interactive preview</span>
+        <h2 id="live-pipeline-heading" class="pipeline-title">Write <code>t()</code> once. Ship compiled or runtime.</h2>
+      </div>
+
+      <div class="pipeline-toolbar">
+        <div class="toolbar-group" role="group" aria-label="Target locale">
+          {
+            LOCALES.map((loc, index) => (
+              <button
+                type="button"
+                class="seg-btn"
+                data-role="locale"
+                data-value={loc.code}
+                aria-pressed={index === 0 ? "true" : "false"}
+                title={loc.name}
+              >
+                <span class="seg-code">{loc.label}</span>
+                <span class="seg-name">{loc.name.split(" ")[0]}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="toolbar-group" role="group" aria-label="Delivery mode">
+          <button type="button" class="seg-btn" data-role="delivery" data-value="build" aria-pressed="true">
+            build
+          </button>
+          <button type="button" class="seg-btn" data-role="delivery" data-value="runtime" aria-pressed="false">
+            runtime
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline-split">
+      <div class="code-pane">
+        <div class="pane-bar">
+          <span class="pane-badge pane-badge-source">You write</span>
+          <span class="pane-file">src/Toolbar.tsx</span>
+        </div>
+        <pre class="pane-pre" tabindex="0"><code>{SOURCE_CODE}</code></pre>
+      </div>
+
+      <div class="code-pane code-pane-output">
+        <div class="pane-bar">
+          <span class="pane-badge pane-badge-out" data-role="output-badge">Build output</span>
+          <span class="pane-file" data-role="output-file">dist/de/Toolbar.js</span>
+        </div>
+        <pre class="pane-pre" tabindex="0"><code data-role="output-code">{INITIAL_COMPILED}</code></pre>
+      </div>
+    </div>
+
+    <div class="preview-strip">
+      <div class="preview-meta">
+        <span class="preview-label">Live rendered component</span>
+        <span class="preview-pill" data-role="mode-summary">
+          Compiled for <code>de</code> · 0 B catalogue shipped
+        </span>
+      </div>
+
+      <div class="preview-stage">
+        <div class="mock-toolbar" data-role="mock-toolbar" lang="de">
+          <div class="mock-greeting" data-role="mock-greeting">Hallo Ada</div>
+          <div class="mock-files" data-role="mock-files">3 Dateien</div>
+          <button
+            type="button"
+            class="mock-save-btn"
+            data-role="mock-save"
+            title="Dokument speichern"
+          >
+            Speichern
+          </button>
+        </div>
+
+        <div class="count-stepper" role="group" aria-label="Adjust file count to test plurals">
+          <span class="stepper-label"><code>count</code></span>
+          <button type="button" class="stepper-btn" data-role="count-dec" aria-label="Decrease count">−</button>
+          <output class="stepper-value" data-role="count-value">3</output>
+          <button type="button" class="stepper-btn" data-role="count-inc" aria-label="Increase count">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</i18n-live-pipeline>
+
+<style>
+  @layer starlight.components {
+    i18n-live-pipeline {
+      display: block;
+      margin-block: 2.25rem 2.75rem;
+    }
+
+    .pipeline-card {
+      border-radius: 1rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background:
+        radial-gradient(100% 90% at 0% 0%, color-mix(in srgb, var(--sl-color-purple) 10%, transparent), transparent 55%),
+        radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--sl-color-green) 9%, transparent), transparent 55%),
+        var(--sl-color-bg-sidebar);
+      padding: clamp(1.25rem, 2.6vw, 2rem);
+      box-shadow: var(--sl-shadow-md);
+    }
+
+    .pipeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .pipeline-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .pipeline-eyebrow {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sl-color-purple-high);
+    }
+
+    .pipeline-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.2;
+      color: var(--sl-color-white);
+      letter-spacing: -0.015em;
+    }
+
+    .pipeline-title code {
+      font-family: var(--sl-font-mono);
+      font-size: 0.9em;
+      padding: 0.08rem 0.38rem;
+      border-radius: 0.35rem;
+      background-color: var(--sl-color-bg-inline-code);
+      border: 1px solid var(--sl-color-hairline-light);
+      color: var(--sl-color-accent-high);
+    }
+
+    .pipeline-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.22rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+    }
+
+    .seg-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-block-size: 2rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sl-color-gray-3);
+      font: inherit;
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease,
+        border-color 140ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--sl-color-white);
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--sl-color-accent-low);
+      border-color: var(--sl-color-accent);
+      color: var(--sl-color-accent-high);
+    }
+
+    .seg-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.45rem;
+      inset-block-end: 0;
+      border-block-end: 2px solid var(--sl-color-accent-high);
+    }
+
+    .seg-code {
+      font-family: var(--sl-font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .seg-name {
+      display: none;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 64rem) {
+      .seg-name {
+        display: inline;
+      }
+    }
+
+    .pipeline-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 56rem) {
+      .pipeline-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .code-pane {
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.75rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      overflow: hidden;
+    }
+
+    .code-pane-output {
+      border-color: color-mix(in srgb, var(--sl-color-accent) 45%, var(--sl-color-hairline-light));
+    }
+
+    .pane-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      border-block-end: 1px solid var(--sl-color-hairline);
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .pane-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pane-badge-source {
+      background-color: var(--sl-color-purple-low);
+      border: 1px solid color-mix(in srgb, var(--sl-color-purple) 45%, transparent);
+      color: var(--sl-color-purple-high);
+    }
+
+    .pane-badge-out {
+      background-color: var(--sl-color-green-low);
+      border: 1px solid color-mix(in srgb, var(--sl-color-green) 45%, transparent);
+      color: var(--sl-color-green-high);
+    }
+
+    .pane-file {
+      font-family: var(--sl-font-mono);
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-3);
+    }
+
+    .pane-pre {
+      margin: 0;
+      padding: 0.95rem 1.05rem;
+      overflow-x: auto;
+      background: transparent;
+      border: 0;
+      font-family: var(--sl-font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--sl-color-gray-1);
+      flex: 1;
+    }
+
+    .pane-pre:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: -2px;
+    }
+
+    .preview-strip {
+      margin-block-start: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .preview-label {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sl-color-gray-3);
+    }
+
+    .preview-pill {
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-2);
+    }
+
+    .preview-pill :global(code) {
+      font-family: var(--sl-font-mono);
+      padding: 0.08rem 0.32rem;
+      border-radius: 0.28rem;
+      background-color: var(--sl-color-bg-inline-code);
+      color: var(--sl-color-accent-high);
+    }
+
+    .preview-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .mock-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 0.9rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 0.65rem;
+      border: 1px dashed var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+      flex: 1 1 20rem;
+    }
+
+    .mock-greeting {
+      font-weight: 600;
+      color: var(--sl-color-white);
+      font-size: 0.95rem;
+    }
+
+    .mock-files {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      color: var(--sl-color-gray-2);
+      font-size: var(--sl-text-xs);
+      font-family: var(--sl-font-mono);
+    }
+
+    .mock-save-btn {
+      margin-inline-start: auto;
+      padding: 0.35rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--sl-color-accent);
+      background-color: var(--sl-color-accent);
+      color: var(--sl-color-black);
+      font: inherit;
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .count-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+    }
+
+    .stepper-label {
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-3);
+      padding-inline: 0.2rem;
+    }
+
+    .stepper-label code {
+      font-family: var(--sl-font-mono);
+      color: var(--sl-color-gray-1);
+    }
+
+    .stepper-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 2rem;
+      min-block-size: 2rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      color: var(--sl-color-white);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 140ms ease,
+        border-color 140ms ease;
+    }
+
+    .stepper-btn:hover {
+      border-color: var(--sl-color-accent);
+      background-color: var(--sl-color-accent-low);
+    }
+
+    .stepper-btn:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .stepper-value {
+      min-inline-size: 1.75rem;
+      text-align: center;
+      font-family: var(--sl-font-mono);
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      color: var(--sl-color-accent-high);
+    }
+
+    @media (pointer: coarse) {
+      .seg-btn,
+      .stepper-btn {
+        min-block-size: 2.5rem;
+        min-inline-size: 2.5rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .pipeline-card,
+      .code-pane,
+      .preview-strip,
+      .toolbar-group,
+      .seg-btn,
+      .stepper-btn {
+        box-shadow: none;
+        border: 1px solid ButtonText;
+      }
+
+      .seg-btn[aria-pressed="true"] {
+        border: 2px solid Highlight;
+      }
+    }
+  }
+</style>
+
+<script>
+  type LocaleCode = "de" | "fr" | "es" | "ja" | "en";
+  type DeliveryMode = "build" | "runtime";
+
+  interface LocalePack {
+    greeting: string;
+    save: string;
+    tooltip: string;
+    filesOne: string;
+    filesOther: (count: number) => string;
+    pluralExpr: string;
+    catalogueFiles: string;
+  }
+
+  const PACKS: Record<LocaleCode, LocalePack> = {
+    en: {
+      greeting: "Hello Ada",
+      save: "Save",
+      tooltip: "Save the current document",
+      filesOne: "1 file",
+      filesOther: (n) => `${n} files`,
+      pluralExpr: `count === 1 ? "1 file" : \`\${count} files\``,
+      catalogueFiles: "{count, plural, one {# file} other {# files}}",
+    },
+    de: {
+      greeting: "Hallo Ada",
+      save: "Speichern",
+      tooltip: "Dokument speichern",
+      filesOne: "1 Datei",
+      filesOther: (n) => `${n} Dateien`,
+      pluralExpr: `count === 1 ? "1 Datei" : \`\${count} Dateien\``,
+      catalogueFiles: "{count, plural, one {# Datei} other {# Dateien}}",
+    },
+    fr: {
+      greeting: "Bonjour Ada",
+      save: "Enregistrer",
+      tooltip: "Enregistrer le document actuel",
+      filesOne: "1 fichier",
+      filesOther: (n) => `${n} fichiers`,
+      pluralExpr: `count <= 1 ? \`\${count} fichier\` : \`\${count} fichiers\``,
+      catalogueFiles: "{count, plural, one {# fichier} other {# fichiers}}",
+    },
+    es: {
+      greeting: "Hola Ada",
+      save: "Guardar",
+      tooltip: "Guardar el documento actual",
+      filesOne: "1 archivo",
+      filesOther: (n) => `${n} archivos`,
+      pluralExpr: `count === 1 ? "1 archivo" : \`\${count} archivos\``,
+      catalogueFiles: "{count, plural, one {# archivo} other {# archivos}}",
+    },
+    ja: {
+      greeting: "こんにちは、Ada",
+      save: "保存",
+      tooltip: "現在のドキュメントを保存",
+      filesOne: "1 件のファイル",
+      filesOther: (n) => `${n} 件のファイル`,
+      pluralExpr: `\`\${count} 件のファイル\``,
+      catalogueFiles: "{count, plural, other {# 件のファイル}}",
+    },
+  };
+
+  function formatFiles(locale: LocaleCode, count: number): string {
+    const pack = PACKS[locale];
+    if (locale === "fr") {
+      return count <= 1 ? `${count} fichier` : `${count} fichiers`;
+    }
+    if (locale === "ja") {
+      return pack.filesOther(count);
+    }
+    return count === 1 ? pack.filesOne : pack.filesOther(count);
+  }
+
+  function renderOutput(locale: LocaleCode, delivery: DeliveryMode): {
+    badge: string;
+    file: string;
+    code: string;
+    summaryHtml: string;
+  } {
+    const pack = PACKS[locale];
+
+    if (delivery === "build") {
+      return {
+        badge: "Build output",
+        file: `dist/${locale}/Toolbar.js`,
+        code: `// dist/${locale}/Toolbar.js — delivery: "build" (zero runtime catalogue)
+import { t, tt } from "virtual:i18n-works";
+
+export function Toolbar({ count }: { count: number }) {
+  return (
+    <header>
+      <span>{${JSON.stringify(pack.greeting)}}</span>
+      <span>{${pack.pluralExpr}}</span>
+      <button title={${JSON.stringify(pack.tooltip)}}>
+        {${JSON.stringify(pack.save)}}
+      </button>
+    </header>
+  );
+}`,
+        summaryHtml: `Compiled for <code>${locale}</code> · 0 B catalogue shipped`,
+      };
+    }
+
+    const cataloguePreview =
+      locale === "en"
+        ? `// Source locale ("en") uses the embedded fallbacks directly`
+        : `// .i18n-works/locales/${locale}.json (loaded on demand)
+// {
+//   "msg_a1": ${JSON.stringify(pack.greeting.replace("Ada", "{name}"))},
+//   "msg_a2": ${JSON.stringify(pack.catalogueFiles)},
+//   "msg_a3": ${JSON.stringify(pack.tooltip)},
+//   "msg_a4": ${JSON.stringify(pack.save)}
+// }`;
+
+    return {
+      badge: "Runtime output",
+      file: "dist/Toolbar.js + locales/*.json",
+      code: `import { lookup as __i18nWorksT } from "virtual:i18n-works";
+import { t, tt } from "virtual:i18n-works";
+
+export function Toolbar({ count }: { count: number }) {
+  return (
+    <header>
+      <span>{__i18nWorksT("msg_a1", "Hello {name}", { name: "Ada" })}</span>
+      <span>{__i18nWorksT("msg_a2", "{count} files", { count })}</span>
+      <button title={__i18nWorksT("msg_a3", "Save the current document")}>
+        {__i18nWorksT("msg_a4", "Save")}
+      </button>
+    </header>
+  );
+}
+
+${cataloguePreview}`,
+      summaryHtml:
+        locale === "en"
+          ? `Single bundle · source <code>en</code> fallback embedded`
+          : `Single bundle · loads <code>${locale}.json</code> on demand`,
+    };
+  }
+
+  class I18nLivePipeline extends HTMLElement {
+    private locale: LocaleCode = "de";
+    private delivery: DeliveryMode = "build";
+    private count = 3;
+
+    connectedCallback(): void {
+      this.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>("button");
+        if (!button) return;
+
+        const role = button.dataset.role;
+        const value = button.dataset.value;
+
+        if (role === "locale" && value) {
+          this.locale = value as LocaleCode;
+          this.render();
+        } else if (role === "delivery" && value) {
+          this.delivery = value as DeliveryMode;
+          this.render();
+        } else if (role === "count-dec") {
+          this.count = Math.max(0, this.count - 1);
+          this.render();
+        } else if (role === "count-inc") {
+          this.count = Math.min(99, this.count + 1);
+          this.render();
+        }
+      });
+
+      this.render();
+    }
+
+    private render(): void {
+      this.querySelectorAll<HTMLButtonElement>('button[data-role="locale"]').forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.locale));
+      });
+      this.querySelectorAll<HTMLButtonElement>('button[data-role="delivery"]').forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.delivery));
+      });
+
+      const out = renderOutput(this.locale, this.delivery);
+      const pack = PACKS[this.locale];
+
+      const badgeEl = this.querySelector<HTMLElement>('[data-role="output-badge"]');
+      if (badgeEl) badgeEl.textContent = out.badge;
+
+      const fileEl = this.querySelector<HTMLElement>('[data-role="output-file"]');
+      if (fileEl) fileEl.textContent = out.file;
+
+      const codeEl = this.querySelector<HTMLElement>('[data-role="output-code"]');
+      if (codeEl) codeEl.textContent = out.code;
+
+      const summaryEl = this.querySelector<HTMLElement>('[data-role="mode-summary"]');
+      if (summaryEl) summaryEl.innerHTML = out.summaryHtml;
+
+      const toolbarEl = this.querySelector<HTMLElement>('[data-role="mock-toolbar"]');
+      if (toolbarEl) toolbarEl.lang = this.locale;
+
+      const greetingEl = this.querySelector<HTMLElement>('[data-role="mock-greeting"]');
+      if (greetingEl) greetingEl.textContent = pack.greeting;
+
+      const filesEl = this.querySelector<HTMLElement>('[data-role="mock-files"]');
+      if (filesEl) filesEl.textContent = formatFiles(this.locale, this.count);
+
+      const saveEl = this.querySelector<HTMLButtonElement>('[data-role="mock-save"]');
+      if (saveEl) {
+        saveEl.textContent = pack.save;
+        saveEl.title = pack.tooltip;
+      }
+
+      const countEl = this.querySelector<HTMLElement>('[data-role="count-value"]');
+      if (countEl) countEl.textContent = String(this.count);
+    }
+  }
+
+  if (!customElements.get("i18n-live-pipeline")) {
+    customElements.define("i18n-live-pipeline", I18nLivePipeline);
+  }
+</script>

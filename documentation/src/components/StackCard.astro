@@ -1,0 +1,141 @@
+---
+import type { PageIconName } from "../lib/page-icons";
+import PageIcon from "./PageIcon.astro";
+
+interface Props {
+  title: string;
+  href: string;
+  icon: PageIconName;
+  badge?: string;
+}
+
+const { title, href, icon, badge } = Astro.props;
+---
+
+<a class="stack-card not-content" href={href}>
+  <div class="stack-card-head">
+    <span class="stack-card-icon">
+      <PageIcon name={icon} size="1.25rem" />
+    </span>
+    <span class="stack-card-title">{title}</span>
+    {badge && <span class="stack-card-badge">{badge}</span>}
+    <span class="stack-card-arrow" aria-hidden="true">→</span>
+  </div>
+  <p class="stack-card-body">
+    <slot />
+  </p>
+</a>
+
+<style>
+  @layer starlight.components {
+    .stack-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 0.875rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+    }
+
+    .stack-card:hover {
+      border-color: var(--sl-color-accent);
+      background-color: color-mix(in srgb, var(--sl-color-accent-low) 38%, var(--sl-color-bg-sidebar));
+      box-shadow: var(--sl-shadow-sm);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stack-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .stack-card:hover .stack-card-arrow {
+        transform: translateX(3px);
+      }
+    }
+
+    .stack-card:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .stack-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .stack-card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      flex-shrink: 0;
+    }
+
+    .stack-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sl-color-white);
+      line-height: 1.2;
+    }
+
+    .stack-card-badge {
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      font-family: var(--sl-font-mono);
+      font-size: 0.68rem;
+      color: var(--sl-color-gray-3);
+    }
+
+    .stack-card-arrow {
+      margin-inline-start: auto;
+      color: var(--sl-color-gray-3);
+      font-size: 0.95rem;
+      transition:
+        transform 150ms ease,
+        color 150ms ease;
+    }
+
+    .stack-card:hover .stack-card-arrow {
+      color: var(--sl-color-accent-high);
+    }
+
+    .stack-card-body {
+      margin: 0;
+      font-size: var(--sl-text-sm);
+      line-height: 1.55;
+      color: var(--sl-color-gray-2);
+    }
+
+    .stack-card-body :global(code) {
+      font-family: var(--sl-font-mono);
+      font-size: 0.85em;
+      padding: 0.08rem 0.32rem;
+      border-radius: 0.3rem;
+      background-color: var(--sl-color-bg-inline-code);
+      border: 1px solid var(--sl-color-hairline-light);
+      color: var(--sl-color-gray-1);
+    }
+
+    @media (forced-colors: active) {
+      .stack-card {
+        box-shadow: none;
+        border: 1px solid LinkText;
+      }
+    }
+  }
+</style>
