@@ -1,12 +1,20 @@
 // @ts-check
+import { satteri } from "@astrojs/markdown-satteri";
 import starlight from "@astrojs/starlight";
 import mermaid from "astro-mermaid";
 import { defineConfig } from "astro/config";
+
+import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://rand0mc0d3r.github.io",
   base: "/i18n-works",
+  markdown: {
+    processor: satteri({
+      hastPlugins: [satteriLightboxImagesPlugin()],
+    }),
+  },
   integrations: [
     // Must come before starlight so Mermaid blocks are rendered.
     mermaid(),
@@ -14,8 +22,9 @@ export default defineConfig({
       title: "i18n-works",
       description: "Build and run-time localization for t() strings, translated by AI providers.",
       customCss: ["./src/styles/custom.css"],
-        components: {
+      components: {
         Header: "./src/components/Header.astro",
+        MarkdownContent: "./src/components/MarkdownContent.astro",
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         ThemeProvider: "./src/components/ThemeProvider.astro",
