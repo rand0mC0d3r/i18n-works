@@ -7,9 +7,6 @@ description: Which AI services i18n-works supports, how to configure them, and t
 
 Every service is either a native API (Anthropic, Gemini), or speaks the OpenAI Chat Completions protocol and is used through `OpenAICompatibleProvider` with a different `baseURL`. The library reads no environment variables itself; the key names below are what the example config uses.
 
-<details>
-<summary><strong>All supported services</strong> (key variable, base URL, example model)</summary>
-
 | Service                                  | Class                      | Key variable          | Base URL                                           | Example default model                               |
 | ---------------------------------------- | -------------------------- | --------------------- | -------------------------------------------------- | --------------------------------------------------- |
 | Anthropic (Claude)                       | `AnthropicProvider`        | `ANTHROPIC_API_KEY`   | `https://api.anthropic.com/v1`                     | `claude-haiku-5-5`                                  |
@@ -34,8 +31,6 @@ Every service is either a native API (Anthropic, Gemini), or speaks the OpenAI C
 | vLLM (local, no key)                     | `OpenAICompatibleProvider` | none                  | `http://localhost:8000/v1`                         | none, you must set one                              |
 | LocalAI (local, no key)                  | `OpenAICompatibleProvider` | none                  | `http://localhost:8080/v1`                         | none, you must set one                              |
 | Docker Model Runner (local, no key)      | `OpenAICompatibleProvider` | none                  | `http://localhost:12434/engines/v1`                | none, you must set one                              |
-
-</details>
 
 - **Model names change often.** The defaults are examples; set `model` to any name the service currently offers.
 - **Hosted services** are enabled in the example config only when their key variable is set. `<NAME>_MODEL` also overrides the default model (for example `MISTRAL_MODEL`).

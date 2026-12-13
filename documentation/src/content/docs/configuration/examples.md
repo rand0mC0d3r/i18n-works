@@ -1,6 +1,6 @@
 ---
 title: Configuration examples
-description: Copy-pasteable options files for common setups, from a single hosted provider to multiple providers with fallback, runtime delivery, CI per-locale builds, and strict production settings.
+description: Copy-pasteable options files for common setups, from a single hosted provider to multiple providers with fallback, runtime delivery, CI per-locale builds, strict production settings, and a maximal configuration with every option and default.
 ---
 
 Each example is a complete `i18n-works.config.js` (or `.ts`) file. Put it in the project root and adjust it to your project. The options are described in [Plugin options](../plugin-options/). Every example works with any bundler in the [installation guides](../../getting-started/installation/). The examples that use `loadEnv` need Vite. The others read `process.env`, so run them with `node --env-file=.env.local` when you use a bundler other than Vite.
@@ -94,7 +94,7 @@ I18N_WORKS_LOCALE=de npx vite build --outDir dist/de
 
 ## Choosing which files to scan
 
-`include` and `exclude` are glob patterns, relative to the project root. The default `include` covers `src/**/*.{tsx,jsx,ts,js,svelte,astro}`. Change it when your strings live somewhere else, such as a React Router app that uses `app/`:
+`include` and `exclude` are glob patterns, relative to the project root. The default `include` covers `src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}`. Change it when your strings live somewhere else, such as a React Router app that uses `app/`:
 
 ```js title="i18n-works.config.js"
 export default {
@@ -157,6 +157,87 @@ export default {
   sourceLocale: "en",
 };
 ```
+
+## Maximal configuration
+
+Every plugin option in `i18n-works.config.js` together with every built-in provider option, with defaults marked in comments. Options that have a default value are set to that default; options whose default is `undefined` (`provider`, `instructions`, `guidance`) are shown with example values so you can copy the file and delete the keys you do not need.
+
+```js title="i18n-works.config.js"
+import { AnthropicProvider, GeminiProvider, local, LocalService, OpenAICompatibleProvider } from "i18n-works";
+
+/** @type {import("i18n-works").I18nWorksOptions} */
+export default {
+  // Locales and delivery
+  locales: ["en", "de", "fr"], // required
+  sourceLocale: "en", // default: "en"
+  delivery: "build", // default: "build" ("build" | "runtime")
+  locale: process.env.I18N_WORKS_LOCALE || undefined, // default: sourceLocale (reads I18N_WORKS_LOCALE when unset; used when delivery is "build")
+
+  // Files and storage
+  include: ["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"], // default
+  exclude: ["**/*.test.*", "**/node_modules/**"], // default
+  directory: ".i18n-works", // default: ".i18n-works"
+
+  // Providers and tone
+  provider: {
+    // default: undefined (no provider; untranslated messages fall back to sourceLocale)
+    primary: process.env.PRIMARY_PROVIDER || undefined, // default: undefined (declaration order)
+    anthropic: process.env.ANTHROPIC_API_KEY
+      ? new AnthropicProvider({
+          apiKey: process.env.ANTHROPIC_API_KEY, // required
+          model: "claude-haiku-5-5", // required (hosted() default for Anthropic)
+          baseURL: "https://api.anthropic.com/v1", // default
+          maxTokens: 8192, // default
+          batchSize: 40, // default
+          concurrency: 4, // default
+          timeoutMs: 60000, // default
+          maxRetries: 2, // default
+          retryDelayMs: 500, // default
+        })
+      : undefined,
+    openai: process.env.OPENAI_API_KEY
+      ? new OpenAICompatibleProvider({
+          apiKey: process.env.OPENAI_API_KEY, // optional (omit for local servers)
+          model: "gpt-4.1-mini", // required (hosted() default for OpenAI)
+          baseURL: "https://api.openai.com/v1", // default
+          service: undefined, // default: undefined (logs provider family; e.g. "mistral" or "ollama")
+          batchSize: 40, // default
+          concurrency: 4, // default
+          timeoutMs: 60000, // default
+          maxRetries: 2, // default
+          retryDelayMs: 500, // default
+        })
+      : undefined,
+    gemini: process.env.GEMINI_API_KEY
+      ? new GeminiProvider({
+          apiKey: process.env.GEMINI_API_KEY, // required
+          model: "gemini-3.5-flash-lite", // required (hosted() default for Gemini)
+          baseURL: "https://generativelanguage.googleapis.com/v1beta", // default
+          maxOutputTokens: 8192, // default
+          batchSize: 40, // default
+          concurrency: 4, // default
+          timeoutMs: 60000, // default
+          maxRetries: 2, // default
+          retryDelayMs: 500, // default
+        })
+      : undefined,
+    ollama: local(LocalService.Ollama, process.env.OLLAMA_MODEL, process.env.OLLAMA_BASE_URL),
+  },
+  instructions: "Use formal address and keep button labels concise.", // default: undefined
+  guidance: "Never translate the brand name Acme.", // default: undefined (alias for instructions; both are included if set)
+
+  // Checks, concurrency and logs
+  failOnMissingProvider: false, // default: false
+  onAmbiguous: "warn", // default: "warn" ("warn" | "error")
+  orphanRetentionMinutes: 43200, // default: 43200 (30 days; 0 deletes next build, Infinity keeps forever)
+  localeConcurrency: 2, // default: 2 (integer >= 1)
+  validation: false, // default: false
+  debug: false, // default: false
+  costs: false, // default: false
+};
+```
+
+See [Plugin options](../plugin-options/) for every top-level option and [Built-in provider options](../../providers/provider-options/) for every provider setting.
 
 ## Next steps
 

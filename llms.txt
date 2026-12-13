@@ -133,7 +133,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 | `sourceLocale`           | `"en"`                                  | Language the `t()` strings are written in. Fallback when a translation is missing.                      |
 | `delivery`               | `"build"`                               | `"build"` or `"runtime"`.                                                                               |
 | `locale`                 | `sourceLocale`                          | Locale compiled in build delivery. `I18N_WORKS_LOCALE` is also read; this option wins.                    |
-| `include`                | `["src/**/*.{tsx,jsx,ts,js,svelte,astro}"]` | Globs of source files to scan, relative to the Vite root. Set `["app/**/*.{ts,tsx,js,jsx}"]` for React Router 8.                                           |
+| `include`                | `["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"]` | Globs of source files to scan, relative to the Vite root. Set `["app/**/*.{ts,tsx,js,jsx}"]` for React Router 8.                                           |
 | `exclude`                | `["**/*.test.*", "**/node_modules/**"]` | Globs of files to skip.                                                                                 |
 | `directory`              | `".i18n-works"`                           | Folder for `registry.json` and `locales/`.                                                              |
 | `provider`               | `undefined`                             | One provider, or a map `{ primary?, [name]: provider \| undefined }`. `undefined` entries are skipped.  |
