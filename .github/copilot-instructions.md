@@ -36,7 +36,7 @@ Always keep the documentation up to date with every change, including its photos
 
 ## Performance work
 
-Before changing caches, the registry, extraction, the transform hook or the benchmark setup, read [docs/performance-diary.md](../docs/performance-diary.md). It records what worked, what regressed (for example, `Intl.Collator` in registry sorts), and the measurement pitfalls. Add a dated entry there when you learn something new.
+Before changing caches, the registry, extraction, or the transform hook, read [docs/performance-diary.md](../docs/performance-diary.md). It records what worked, what regressed (for example, `Intl.Collator` in registry sorts), and the measurement pitfalls. Add a dated entry there when you learn something new.
 
 ## Development diary
 

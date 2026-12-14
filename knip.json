@@ -1,8 +1,8 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["scripts/check.ts", "scripts/previews/build.ts", "benchmarks/cli.ts"],
-      "project": ["test/**/*.ts", "scripts/**/*.ts", "benchmarks/**/*.ts", "*.ts"]
+      "entry": ["scripts/check.ts", "scripts/previews/build.ts"],
+      "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
     "packages/cli": {
       "entry": ["scripts/render-browse-photos.ts"],
@@ -13,11 +13,5 @@
     }
   },
   "ignoreBinaries": ["lint"],
-  "ignoreDependencies": [
-    "@inlang/paraglide-js",
-    "eslint-plugin-import",
-    "eslint-plugin-perfectionist",
-    "eslint-plugin-unused-imports",
-    "next-intl"
-  ]
+  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-perfectionist", "eslint-plugin-unused-imports"]
 }
