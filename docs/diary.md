@@ -1,5 +1,10 @@
 # Development diary
 
+## 2026-12-14: Silencing Vite 8.4 `configLoader: 'native'` warnings in `loadViteConfig`
+
+- Vite 8.4 added a `vite:native-config-compat-check` warning inside `loadConfigFromFile` whenever a `.js` file with ESM syntax is loaded from a directory without `"type": "module"` in its closest `package.json` (such as test temp directories or CJS/Next.js projects like `examples/framework-next`).
+- Passing `"silent"` as the `logLevel` argument to `loadConfigFromFile(env, file, root, "silent")` in [config-file.ts](../packages/bundler-vite/src/config-file.ts) matches the `logLevel: "silent"` used by [bundler-esbuild](../packages/bundler-esbuild/src/config-file.ts) and [bundler-rollup](../packages/bundler-rollup/src/config-file.ts). It stops Vite from printing misleading "Your Vite config..." warnings and duplicate `failed to load config from ...` errors to stderr while keeping `loadOptionsFile`'s own formatted errors and preserving Vite `>=4.4.0` compatibility.
+
 ## 2026-12-13: Self-hosted GitHub Pages static previews for all 18 installation guides
 
 - Replaced `@codesandbox/sdk` microVMs with zero-cost static builds hosted directly on GitHub Pages under `documentation/public/previews/<key>/` via [scripts/previews/registry.ts](../scripts/previews/registry.ts) and [scripts/previews/build.ts](../scripts/previews/build.ts) (`bun run docs:previews --all` or `<key...>`), embedded via [ExamplePreview.astro](../documentation/src/components/ExamplePreview.astro) with an instant `App preview` iframe tab and an interactive `Source files` code viewer tab.

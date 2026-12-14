@@ -17,21 +17,28 @@ describe("loadViteConfig", () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     await rm(root, { force: true, recursive: true });
   });
 
-  it("loads the default export of i18n-works.config.js from the Vite root", async () => {
+  it("loads the default export of i18n-works.config.js from the Vite root without Vite console output", async () => {
+    const warn = vi.spyOn(console, "warn").mockReturnValue(undefined);
+    const error = vi.spyOn(console, "error").mockReturnValue(undefined);
     await writeFile(configFile(), `export default { locales: ["en", "de"], sourceLocale: "en" };\n`);
     await expect(loadViteConfig(root, env)).resolves.toStrictEqual({ locales: ["en", "de"], sourceLocale: "en" });
+    expect(warn).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
   });
 
   it("explains how to create the file when it is missing", async () => {
     await expect(loadViteConfig(root, env)).rejects.toThrow(/i18n-works\.config\.js was not found.*export default/su);
   });
 
-  it("says how to fix a file with a syntax error", async () => {
+  it("says how to fix a file with a syntax error without leaking Vite error logs", async () => {
+    const error = vi.spyOn(console, "error").mockReturnValue(undefined);
     await writeFile(configFile(), "export default {");
     await expect(loadViteConfig(root, env)).rejects.toThrow(/could not load i18n-works\.config\.js.*syntax errors/su);
+    expect(error).not.toHaveBeenCalled();
   });
 
   it("rejects a default export that is not an object", async () => {
