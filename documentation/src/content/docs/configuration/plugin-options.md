@@ -1,6 +1,7 @@
 ---
 title: Plugin options
 description: Every option in i18n-works.config.js, with its type, default and meaning.
+icon: list-format
 ---
 
 ![Overview of i18n-works.config.js options grouped by locales and delivery, files and storage, providers and tone, and checks and logs](../../../assets/i18n-works/plugin-options.jpg)

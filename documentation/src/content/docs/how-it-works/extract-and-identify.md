@@ -1,6 +1,7 @@
 ---
 title: Phase 1 - Extract and identify
 description: How the compiler finds t() calls, assigns stable message IDs, and tracks removed messages as orphans.
+icon: magnifier
 ---
 
 ![Extract and persistent message identity lifecycle in i18n-works](../../../assets/i18n-works/extract-and-identify.jpg)

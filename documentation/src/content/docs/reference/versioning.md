@@ -1,6 +1,7 @@
 ---
 title: Versioning and releases
 description: How i18n-works picks version numbers from commit messages, what each release contains, and where breaking changes are listed.
+icon: code-branch
 ---
 
 i18n-works uses [semantic versioning](https://semver.org/). The version number comes from the commit messages on `main`, not from a manual choice, so the commit type decides what users see.

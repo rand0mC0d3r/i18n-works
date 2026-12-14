@@ -1,6 +1,7 @@
 ---
 title: Prune command
 description: Remove orphaned registry entries, stale catalogue keys and unconfigured locale files with vite-i18n prune, without running a build.
+icon: approve-check
 ---
 
 The `prune` subcommand removes orphans without running a build. Run it from the project with `npx vite-i18n prune` and the options below. The same behaviour is available from code as `prune()` in [i18n-works/cli](../cli/).

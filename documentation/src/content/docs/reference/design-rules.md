@@ -1,6 +1,7 @@
 ---
 title: Design rules
 description: The principles i18n-works follows for IDs, translations, fallbacks and the render path, and why each one exists.
+icon: open-book
 ---
 
 These rules shape the behaviour documented elsewhere.

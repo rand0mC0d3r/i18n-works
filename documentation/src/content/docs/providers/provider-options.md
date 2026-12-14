@@ -1,6 +1,7 @@
 ---
 title: Built-in provider options
 description: Options shared by the three model providers and the options specific to OpenAICompatibleProvider, AnthropicProvider and GeminiProvider.
+icon: setting
 ---
 
 All three model providers send messages in batches, run requests in parallel, time out, and retry. Create them with `new OpenAICompatibleProvider(options)`, `new AnthropicProvider(options)` or `new GeminiProvider(options)`.

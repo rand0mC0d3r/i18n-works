@@ -1,6 +1,7 @@
 ---
 title: Version notes
 description: Why each minimum version in the framework support tables is the lowest one that works, and which releases to avoid.
+icon: notes
 ---
 
 The [framework support](../framework-support/) page lists the combinations that were tested. These notes explain the lower bounds and the releases that fail, so you can tell whether a version outside the tables is likely to work.

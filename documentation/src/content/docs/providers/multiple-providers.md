@@ -1,6 +1,7 @@
 ---
 title: Multiple providers and fallback
 description: Use the helper functions to build named provider maps, set a primary provider, and understand how fallback works.
+icon: random
 ---
 
 ![Multi-provider per-batch failover flow in i18n-works](../../../assets/i18n-works/provider-fallback.jpg)

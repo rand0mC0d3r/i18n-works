@@ -1,6 +1,7 @@
 ---
 title: Adapters
 description: Every translation provider, source adapter, bundler adapter, framework platform, delivery mode and planned or unsupported target in i18n-works, in one list.
+icon: puzzle
 ---
 
 This page lists everything i18n-works can plug into, in one place. Each section names the source it was checked against. For the versions tested, see [Framework support](../framework-support/).

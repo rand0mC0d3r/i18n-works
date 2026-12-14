@@ -1,6 +1,7 @@
 ---
 title: Phase 2 - Translate
 description: How new and changed messages are sent to a provider, where catalogues are stored, and how provider fallback works.
+icon: translate
 ---
 
 ![Four-step translation phase: diffing sources, batching to providers, validating placeholders and ICU syntax, and storing locale JSON catalogues](../../../assets/i18n-works/translate.jpg)

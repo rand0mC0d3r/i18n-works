@@ -1,6 +1,7 @@
 ---
 title: Reliability
 description: How batching, retries, parallelism, missing messages, failed batches and safe file writes behave.
+icon: padlock
 ---
 
 ![Six reliability safeguards in i18n-works: batching and retries, placeholder checks, partial failure handling, atomic writes, log privacy, and incremental caching](../../assets/i18n-works/reliability.jpg)

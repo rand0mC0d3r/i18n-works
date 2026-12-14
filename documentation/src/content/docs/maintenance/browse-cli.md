@@ -1,6 +1,7 @@
 ---
 title: Browse command
 description: Browse translation files side by side in an interactive terminal, read registry stats in CI with --list, and review recorded model costs with the browse command.
+icon: window
 ---
 
 ![Interactive terminal view of npx vite-i18n browse showing side-by-side translations, message details, and keybindings](../../../assets/i18n-works/browse-cli.jpg)

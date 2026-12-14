@@ -1,20 +1,21 @@
 ---
-import { PAGE_ICONS } from "../lib/page-icons";
+import { resolveDocIcon } from "../lib/page-icons";
 import PageIcon from "./PageIcon.astro";
 
-const { title, icon } = Astro.locals.starlightRoute.entry.data;
-const iconDef = icon ? PAGE_ICONS[icon] : undefined;
+const { entry } = Astro.locals.starlightRoute;
+const { title, icon } = entry.data;
+const iconDef = icon ? resolveDocIcon(icon, entry.id) : undefined;
 ---
 
 {
-  icon && iconDef ? (
+  iconDef ? (
     <div class="page-title-with-icon">
       <span
         class="page-title-badge"
         style={`--page-badge-dark: ${iconDef.darkColor}; --page-badge-light: ${iconDef.lightColor};`}
         aria-hidden="true"
       >
-        <PageIcon name={icon} size="1.6rem" />
+        <PageIcon definition={iconDef} size="1.6rem" />
       </span>
       <h1 id="_top">{title}</h1>
     </div>

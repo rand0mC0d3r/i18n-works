@@ -1,6 +1,7 @@
 ---
 title: Packages
 description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
+icon: npm
 ---
 
 ![Modular architecture of the 17 i18n-works npm packages across bundler plugins, shared engine, and optional framework adapters](../../../assets/i18n-works/packages-architecture.jpg)

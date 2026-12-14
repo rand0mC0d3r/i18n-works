@@ -1,6 +1,7 @@
 ---
 title: Installation with AI
 description: Copy a prompt into an AI coding agent's chat to install and configure i18n-works in a React, Preact, Solid, Svelte or Astro project with Vite.
+icon: star
 ---
 
 ![Four-step AI-assisted installation flow: paste prompt, pick locales, generate config and templates, then add your API key and build](../../../assets/i18n-works/installation-with-ai.jpg)

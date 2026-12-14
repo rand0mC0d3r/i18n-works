@@ -1,6 +1,7 @@
 ---
 title: Choosing a provider
 description: Which AI services i18n-works supports, how to configure them, and the provider requirement for translations.
+icon: magnifier
 ---
 
 ![AI Providers used by the plugin](../../../assets/i18n-works/ai.jpg)
