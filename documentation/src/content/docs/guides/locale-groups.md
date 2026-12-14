@@ -1,6 +1,7 @@
 ---
 title: Locale groups
 description: Use ready-made locale lists such as EUROPE, ASIA and AMERICAS in the locales option.
+icon: list-format
 ---
 
 Groups from the `locales` export replace long lists of codes. Spread them into `locales`, and add any extra codes next to them:

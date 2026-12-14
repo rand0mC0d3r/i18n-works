@@ -1,6 +1,7 @@
 ---
 title: CI builds per locale
 description: Build one bundle per locale in a CI matrix by setting the locale or I18N_WORKS_LOCALE.
+icon: server
 ---
 
 ![Parallel CI matrix building one localized bundle per locale with i18n-works](../../../assets/i18n-works/ci-builds.jpg)

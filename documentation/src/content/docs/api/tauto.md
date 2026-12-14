@@ -1,6 +1,7 @@
 ---
 title: tauto()
 description: Examples of using tauto() from virtual:i18n-works for context-aware messages with tone and audience guidance.
+icon: pencil
 ---
 
 `tauto()` marks a message with free-form author context (tone, audience, register, or domain wording) without requiring plural branches. Unlike [`t()`](../t/), the pattern acts as a seed and the provider rewrites the source-locale text as well as every target locale so the guidance applies everywhere. Import it from `virtual:i18n-works`.

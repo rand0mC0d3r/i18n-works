@@ -1,6 +1,7 @@
 ---
 title: Bundler matrix
 description: What each of the five bundler integrations supports, how each is tested, and the lowest and latest versions covered by CI.
+icon: list-format
 ---
 
 i18n-works supports six bundler integrations. This page lists what each one supports, how each behaviour is checked, and which versions CI covers. For the frameworks that run on top of Vite, see [Framework support](../framework-support/).

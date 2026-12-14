@@ -1,6 +1,7 @@
 ---
 title: resolveSupported()
 description: Examples of using resolveSupported() from virtual:i18n-works to match user language preferences against the build's supported locales.
+icon: magnifier
 ---
 
 `resolveSupported()` picks the best supported locale from a list of preferred language tags (such as `navigator.languages`), matching against the build's [`locales`](../locales/) and falling back to `sourceLocale`. Import it from `virtual:i18n-works`.

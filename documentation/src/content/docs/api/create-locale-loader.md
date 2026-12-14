@@ -1,6 +1,7 @@
 ---
 title: createLocaleLoader()
 description: Examples of using createLocaleLoader() and the LocaleLoader type from i18n-works/tools to lazily load, cache, and prime locale catalogues.
+icon: cloud-download
 ---
 
 `createLocaleLoader()` builds an async, LRU-cached catalogue loader from a map of per-locale dynamic import functions. It falls back to a default locale when an unknown code is requested, unwraps `{ default }` module exports, never caches failed loads, and exposes `.prime(locale, catalog)` to pre-populate the cache.

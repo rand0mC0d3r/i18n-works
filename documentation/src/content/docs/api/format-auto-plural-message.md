@@ -1,6 +1,7 @@
 ---
 title: formatAutoPluralMessage()
 description: Examples of using formatAutoPluralMessage() from i18n-works/tools to format plain {count} templates with automatic English singular, zero, and plural forms.
+icon: notes
 ---
 
 `formatAutoPluralMessage()` turns a plain English `{count}` template into an ICU plural message (`=0`, `one`, `other`) with automatic noun and verb agreement, then formats it with [`formatMessage()`](../format-message/). It is the fallback formatter behind [`tt()`](../tt/).

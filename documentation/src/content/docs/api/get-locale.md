@@ -1,6 +1,7 @@
 ---
 title: getLocale()
 description: Examples of using getLocale() from virtual:i18n-works to read the active locale for UI state, Intl formatting, and document attributes.
+icon: information
 ---
 
 `getLocale()` returns the currently active locale code in the browser runtime. Import it from `virtual:i18n-works`.

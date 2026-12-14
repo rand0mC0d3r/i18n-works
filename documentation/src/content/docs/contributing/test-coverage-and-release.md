@@ -1,6 +1,7 @@
 ---
 title: Test coverage and release
 description: Run the test suite with coverage, and how the release pipeline verifies, versions and publishes the package.
+icon: approve-check-circle
 ---
 
 ![Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes](../../../assets/i18n-works/release-pipeline.jpg)

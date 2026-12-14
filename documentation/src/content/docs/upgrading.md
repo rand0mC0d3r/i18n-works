@@ -1,6 +1,7 @@
 ---
 title: Upgrading
 description: Move options to i18n-works.config.js and expect one re-translation after the message fingerprint change.
+icon: up-arrow
 ---
 
 Options moved from `i18nWorks({...})` in `vite.config.ts` to `i18n-works.config.js`. Move the object to the config file's default export and change the call to `i18nWorks()`. The plugin throws if it still receives an argument.

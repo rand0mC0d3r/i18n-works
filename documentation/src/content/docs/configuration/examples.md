@@ -1,6 +1,7 @@
 ---
 title: Configuration examples
 description: Copy-pasteable options files for common setups, from a single hosted provider to multiple providers with fallback, runtime delivery, CI per-locale builds, strict production settings, and a maximal configuration with every option and default.
+icon: document
 ---
 
 Each example is a complete `i18n-works.config.js` (or `.ts`) file. Put it in the project root and adjust it to your project. The options are described in [Plugin options](../plugin-options/). Every example works with any bundler in the [installation guides](../../getting-started/installation/). The examples that use `loadEnv` need Vite. The others read `process.env`, so run them with `node --env-file=.env.local` when you use a bundler other than Vite.

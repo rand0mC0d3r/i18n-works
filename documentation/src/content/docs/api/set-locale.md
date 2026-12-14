@@ -1,6 +1,7 @@
 ---
 title: setLocale()
 description: Examples of using setLocale() from virtual:i18n-works to load a locale catalogue on demand and switch the active language at runtime.
+icon: random
 ---
 
 `setLocale()` asynchronously loads the requested locale's catalogue, activates it, increments the runtime version, and notifies every [`subscribe()`](../subscribe/) listener. Import it from `virtual:i18n-works` in projects configured with `delivery: "runtime"`.

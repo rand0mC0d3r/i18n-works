@@ -1,6 +1,7 @@
 ---
 title: getVersion()
 description: Examples of using getVersion() from virtual:i18n-works to trigger reactive re-renders across React, Solid, Svelte, Vue, and Preact.
+icon: clock
 ---
 
 `getVersion()` returns a monotonically increasing number that increments every time the active locale changes or the Vite dev server pushes an updated catalogue for the active locale via HMR. Import it from `virtual:i18n-works`.

@@ -1,6 +1,7 @@
 ---
 title: subscribe()
 description: Examples of using subscribe() from virtual:i18n-works to listen for locale switches and dev-server catalogue updates.
+icon: rocket
 ---
 
 `subscribe()` registers a listener that runs whenever the active locale changes or the dev server pushes an updated catalogue for the active locale. It returns an unsubscribe function. Import it from `virtual:i18n-works`.

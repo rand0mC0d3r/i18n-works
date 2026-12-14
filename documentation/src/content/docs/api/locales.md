@@ -1,6 +1,7 @@
 ---
 title: locales
 description: Examples of using the locales array exported from virtual:i18n-works to render language selectors and validate locale codes.
+icon: open-book
 ---
 
 `locales` is a runtime array containing every BCP 47 locale code whose catalogue is wired into the current build, matching the `locales` option in `i18n-works.config.js`. Import it from `virtual:i18n-works`.

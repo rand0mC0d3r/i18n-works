@@ -1,6 +1,7 @@
 ---
 title: tpick()
 description: Examples of using tpick() from i18n-works/tools to select a translated message based on a runtime variable value.
+icon: code-branch
 ---
 
 `tpick()` selects the entry from an `options` map whose key matches the value of a single-property `variable` object. It is concise shorthand for choosing between separate [`t()`](../t/) calls (such as roles, statuses, or step numbers) without writing an ICU `select` block by hand.

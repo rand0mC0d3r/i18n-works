@@ -1,6 +1,7 @@
 ---
 title: unwrapDefault()
 description: Examples of using unwrapDefault() from i18n-works/tools to normalize dynamically imported modules with or without a default export.
+icon: puzzle
 ---
 
 `unwrapDefault()` returns `module.default` when the given object has a `default` property, or returns `module` unchanged otherwise. It is useful when dynamically importing JSON catalogues or ESM/CJS modules whose shape can vary across bundlers and test stubs.

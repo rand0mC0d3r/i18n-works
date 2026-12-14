@@ -1,6 +1,7 @@
 ---
 title: t()
 description: Examples of using t() from virtual:i18n-works to mark strings and ICU messages for build-time extraction and translation.
+icon: translate
 ---
 
 `t()` marks a user-facing string literal for extraction and translation. Import it from `virtual:i18n-works` so the compiler recognises the call and replaces it with either the compiled string (`delivery: "build"`) or a runtime catalogue lookup (`delivery: "runtime"`).

@@ -1,6 +1,7 @@
 ---
 title: resolveLocale()
 description: Examples of using resolveLocale() from i18n-works/tools to match preferred BCP 47 language tags against supported locales.
+icon: approve-check
 ---
 
 `resolveLocale()` picks the best supported locale for an ordered list of preferred language tags (such as `navigator.languages` or a parsed HTTP `Accept-Language` header). For each candidate in priority order, it prefers an exact case-insensitive match over a base-language match, returning `fallback` when nothing matches.

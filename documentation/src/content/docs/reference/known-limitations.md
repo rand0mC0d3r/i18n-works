@@ -1,6 +1,7 @@
 ---
 title: Known limitations
 description: Limitations of this beta release to review before shipping to production.
+icon: warning
 ---
 
 This is a beta release. Review these before shipping to production:

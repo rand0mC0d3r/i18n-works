@@ -1,6 +1,7 @@
 ---
 title: Overview
 description: What i18n-works does, the helpers it exposes, and how the four build phases fit together.
+icon: information
 ---
 
 **Build/Run-time localization for `t()` strings.** Wrap user-facing copy in `t("...")` imported from `virtual:i18n-works`. The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus: `tauto()` and `tpick()` helpers for context-aware and conditional translations.

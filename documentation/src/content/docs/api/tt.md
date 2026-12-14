@@ -1,6 +1,7 @@
 ---
 title: tt()
 description: Examples of using tt() from virtual:i18n-works for automatic count-based pluralization with optional AI provider hints.
+icon: list-format
 ---
 
 `tt()` marks a count template containing `{count}` so AI translation providers generate natural, locale-specific ICU plural branches (zero, singular, few, many, other) without you writing ICU plural syntax by hand. Import it from `virtual:i18n-works`.
