@@ -1,5 +1,10 @@
 # Development diary
 
+## 2026-12-14: `bun lint` requires Bun canary, and npm canary tags differ from `bun --revision`
+
+- Stable Bun `1.4.5` ships `bun fmt` and `bun check` but omits `bun lint`, causing `bun run lint:check` and [package-manifests.test.ts](../test/package-manifests.test.ts) to fail with `error: Script not found "lint"`. Switch back with `bun upgrade --canary`.
+- `bun --revision` on canary reports `1.5.0-canary.1+<sha>`, whereas the npm `bun` package publishes canary releases under `1.4.5-canary.YYYYMMDD.N` (`npm view bun dist-tags`). Because [setup-bun-deps](../.github/actions/setup-bun-deps/action.yml) runs `npm install -g "bun@$BUN_VERSION"`, always check `npm view bun dist-tags` when bumping `packageManager` in [package.json](../package.json) and `bun-version` in [action.yml](../.github/actions/setup-bun-deps/action.yml).
+
 ## 2026-12-14: Silencing Vite 8.4 `configLoader: 'native'` warnings in `loadViteConfig`
 
 - Vite 8.4 added a `vite:native-config-compat-check` warning inside `loadConfigFromFile` whenever a `.js` file with ESM syntax is loaded from a directory without `"type": "module"` in its closest `package.json` (such as test temp directories or CJS/Next.js projects like `examples/framework-next`).

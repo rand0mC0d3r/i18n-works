@@ -140,5 +140,5 @@
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "bun@1.4.4-canary.20261114.1"
+  "packageManager": "bun@1.4.5-canary.20261214.1"
 }

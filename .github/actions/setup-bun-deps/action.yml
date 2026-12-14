@@ -9,7 +9,7 @@ inputs:
   bun-version:
     description: Exact bun version to install globally.
     required: false
-    default: 1.4.4-canary.20261114.1
+    default: 1.4.5-canary.20261214.1
   install-dependencies:
     description: Whether to restore or install node_modules.
     required: false
