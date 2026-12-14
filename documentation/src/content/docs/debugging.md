@@ -1,6 +1,7 @@
 ---
 title: Debugging
 description: Enable debug and cost logging, and read the records stored in registry.json.
+icon: magnifier
 ---
 
 ![Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view](../../assets/i18n-works/debugging.jpg)

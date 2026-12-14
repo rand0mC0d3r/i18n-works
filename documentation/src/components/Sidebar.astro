@@ -3,17 +3,17 @@ import SidebarPersister from "@astrojs/starlight/components/SidebarPersister.ast
 import { getCollection } from "astro:content";
 import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
 
-import type { PageIconName } from "../lib/page-icons";
+import { resolveDocIcon, type PageIconDefinition } from "../lib/page-icons";
 import SidebarSublist from "./SidebarSublist.astro";
 
 const { sidebar } = Astro.locals.starlightRoute;
 const docs = await getCollection("docs");
-const iconByPath = new Map<string, PageIconName>();
+const iconByPath = new Map<string, PageIconDefinition>();
 
 for (const entry of docs) {
   if (entry.data.icon) {
     const normalizedId = entry.id.replace(/(?:^|\/)index$/, "");
-    iconByPath.set(normalizedId, entry.data.icon);
+    iconByPath.set(normalizedId, resolveDocIcon(entry.data.icon, normalizedId));
   }
 }
 ---

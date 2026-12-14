@@ -1,6 +1,7 @@
 ---
 title: Command-line tool
 description: The vite-i18n command-line tool, its prune and browse subcommands, and the programmatic API exported from i18n-works/cli.
+icon: laptop
 ---
 
 The package ships one bin, `vite-i18n`, with two subcommands: [prune](../prune-cli/) and [browse](../browse-cli/). Run them from the project with `npx vite-i18n <command>` and the options on each page. With no command, `npx vite-i18n` runs `browse`, and so does `npx vite-i18n --source-locale de`, which gives options without a command.

@@ -1,16 +1,26 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 
-import { PAGE_ICONS, type PageIconName } from "../lib/page-icons";
+import { resolveDocIcon, type DocIconName, type PageIconDefinition } from "../lib/page-icons";
 
-interface Props {
-  class?: string;
-  name: PageIconName;
-  size?: string;
-}
+type Props =
+  | {
+      class?: string;
+      definition?: never;
+      docId?: string;
+      name: DocIconName;
+      size?: string;
+    }
+  | {
+      class?: string;
+      definition: PageIconDefinition;
+      docId?: never;
+      name?: never;
+      size?: string;
+    };
 
-const { class: className, name, size = "1em" } = Astro.props;
-const icon = PAGE_ICONS[name];
+const { class: className, definition, docId, name, size = "1em" } = Astro.props;
+const icon = definition ?? resolveDocIcon(name, docId);
 ---
 
 <span

@@ -1,6 +1,7 @@
 ---
 title: Phase 0 - Writing strings
 description: How to mark user-facing strings with t(), tt(), tauto() and tpick(), and what the compiler accepts.
+icon: pencil
 ---
 
 ![Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()](../../../assets/i18n-works/writing-strings.jpg)

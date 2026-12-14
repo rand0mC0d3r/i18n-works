@@ -1,6 +1,7 @@
 ---
 title: Orphans and retention
 description: What happens to messages removed from the source, and how orphanRetentionMinutes controls when they are deleted.
+icon: clock
 ---
 
 ![Orphan and retention lifecycle showing active messages, orphaned retention window, ID reuse on return, and pruning](../../../assets/i18n-works/orphans-retention.jpg)

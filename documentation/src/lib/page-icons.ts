@@ -23,23 +23,102 @@ export const PAGE_ICON_NAMES = [
 
 export type PageIconName = (typeof PAGE_ICON_NAMES)[number];
 
-interface BasePageIconDefinition {
+export const DOC_STARLIGHT_ICON_NAMES = [
+  "analytics",
+  "approve-check",
+  "approve-check-circle",
+  "clock",
+  "cloud-download",
+  "code-branch",
+  "database",
+  "document",
+  "download",
+  "heart",
+  "information",
+  "laptop",
+  "list-format",
+  "magnifier",
+  "notes",
+  "npm",
+  "open-book",
+  "padlock",
+  "pen",
+  "pencil",
+  "puzzle",
+  "random",
+  "rocket",
+  "server",
+  "setting",
+  "star",
+  "translate",
+  "up-arrow",
+  "warning",
+  "window",
+] as const satisfies readonly StarlightIcon[];
+
+export type DocStarlightIconName = (typeof DOC_STARLIGHT_ICON_NAMES)[number];
+
+export const DOC_ICON_NAMES = [...PAGE_ICON_NAMES, ...DOC_STARLIGHT_ICON_NAMES] as const;
+
+export type DocIconName = (typeof DOC_ICON_NAMES)[number];
+
+export interface IconColorPair {
   darkColor: string;
   lightColor: string;
 }
 
-export interface StarlightPageIconDefinition extends BasePageIconDefinition {
+export interface StarlightPageIconDefinition extends IconColorPair {
   starlight: StarlightIcon;
   svg?: never;
 }
 
-export interface CustomPageIconDefinition extends BasePageIconDefinition {
+export interface CustomPageIconDefinition extends IconColorPair {
   starlight?: never;
   /** Raw SVG child elements rendered inside a 24x24 viewBox with fill="currentColor". */
   svg: string;
 }
 
 export type PageIconDefinition = StarlightPageIconDefinition | CustomPageIconDefinition;
+
+export type SectionKey =
+  | "configuration"
+  | "contributing"
+  | "getting-started"
+  | "guides"
+  | "how-it-works"
+  | "maintenance"
+  | "providers"
+  | "reference";
+
+export const SECTION_PALETTES: Record<SectionKey, IconColorPair> = {
+  configuration: { darkColor: "#d4a05c", lightColor: "#b87c2a" },
+  contributing: { darkColor: "#c48fb8", lightColor: "#8c4b7d" },
+  "getting-started": { darkColor: "#6a9bd1", lightColor: "#2f6096" },
+  guides: { darkColor: "#69b88c", lightColor: "#2f855a" },
+  "how-it-works": { darkColor: "#a58fd8", lightColor: "#6b52a3" },
+  maintenance: { darkColor: "#d47a88", lightColor: "#b54556" },
+  providers: { darkColor: "#4fb3bf", lightColor: "#1f7a85" },
+  reference: { darkColor: "#8fa8c8", lightColor: "#4a6484" },
+};
+
+export const SIDEBAR_GROUP_ICONS: Record<string, StarlightPageIconDefinition> = {
+  Configuration: { ...SECTION_PALETTES.configuration, starlight: "setting" },
+  Contributing: { ...SECTION_PALETTES.contributing, starlight: "heart" },
+  "Getting started": { ...SECTION_PALETTES["getting-started"], starlight: "rocket" },
+  Guides: { ...SECTION_PALETTES.guides, starlight: "open-book" },
+  "How it works": { ...SECTION_PALETTES["how-it-works"], starlight: "code-branch" },
+  "Install by bundler": { ...SECTION_PALETTES["getting-started"], starlight: "puzzle" },
+  "Install by framework": { ...SECTION_PALETTES["getting-started"], starlight: "window" },
+  Maintenance: { ...SECTION_PALETTES.maintenance, starlight: "database" },
+  Providers: { ...SECTION_PALETTES.providers, starlight: "server" },
+  Reference: { ...SECTION_PALETTES.reference, starlight: "document" },
+};
+
+const ROOT_PAGE_SECTIONS: Record<string, SectionKey> = {
+  debugging: "maintenance",
+  reliability: "reference",
+  upgrading: "reference",
+};
 
 export const PAGE_ICONS: Record<PageIconName, PageIconDefinition> = {
   analog: {
@@ -136,4 +215,27 @@ export const PAGE_ICONS: Record<PageIconName, PageIconDefinition> = {
 
 export function isPageIconName(value: string): value is PageIconName {
   return value in PAGE_ICONS;
+}
+
+export function resolveSectionKey(docId: string): SectionKey | undefined {
+  const clean = docId.replace(/^\/|\/$/g, "").replace(/\.(?:md|mdx)$/, "");
+  const rootSection = ROOT_PAGE_SECTIONS[clean];
+  if (rootSection) return rootSection;
+  const prefix = clean.split("/")[0];
+  if (prefix && prefix in SECTION_PALETTES) {
+    return prefix as SectionKey;
+  }
+  return undefined;
+}
+
+export function resolveDocIcon(icon: DocIconName, docId?: string): PageIconDefinition {
+  if (isPageIconName(icon)) {
+    return PAGE_ICONS[icon];
+  }
+  const section = docId ? resolveSectionKey(docId) : undefined;
+  const colors = section ? SECTION_PALETTES[section] : SECTION_PALETTES["getting-started"];
+  return {
+    ...colors,
+    starlight: icon,
+  };
 }

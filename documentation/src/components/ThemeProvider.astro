@@ -1,11 +1,11 @@
 ---
 import Default from "@astrojs/starlight/components/ThemeProvider.astro";
 
-import { PAGE_ICONS } from "../lib/page-icons";
+import { isPageIconName, PAGE_ICONS } from "../lib/page-icons";
 
 const { entry } = Astro.locals.starlightRoute;
 const pageTint =
-  entry.id.startsWith("getting-started/installation/") && entry.data.icon
+  entry.id.startsWith("getting-started/installation/") && entry.data.icon && isPageIconName(entry.data.icon)
     ? PAGE_ICONS[entry.data.icon]
     : undefined;
 ---

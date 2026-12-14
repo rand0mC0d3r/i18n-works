@@ -1,6 +1,7 @@
 ---
 title: Overview
 description: The four phases every build runs, shown as a sequence of steps.
+icon: list-format
 ---
 
 Every build, and every save in the dev server, runs four phases: extract, identify, translate and transform. The pages in this section follow one component through them:

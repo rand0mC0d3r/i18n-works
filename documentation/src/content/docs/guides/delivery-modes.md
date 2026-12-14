@@ -1,6 +1,7 @@
 ---
 title: Delivery modes
 description: Choose between build delivery (one bundle per locale) and runtime delivery (one bundle, locale switched in the browser), and handle module-level translations.
+icon: cloud-download
 ---
 
 ![Comparison of build delivery and runtime delivery modes in i18n-works](../../../assets/i18n-works/delivery-modes.jpg)

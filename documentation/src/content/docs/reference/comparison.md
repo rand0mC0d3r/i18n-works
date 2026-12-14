@@ -1,6 +1,7 @@
 ---
 title: Comparison
 description: How i18n-works compares with i18next, react-intl, vue-i18n, Lingui, next-intl and Paraglide JS.
+icon: analytics
 ---
 
 This page compares i18n-works with six libraries that are widely used for internationalization in JavaScript apps: [i18next](https://www.i18next.com/), [react-intl](https://formatjs.github.io/docs/react-intl/), [vue-i18n](https://vue-i18n.intlify.dev/), [Lingui](https://lingui.dev/), [next-intl](https://next-intl.dev/) and [Paraglide JS](https://paraglidejs.com/en). It is based on their public documentation as of December 2026. This is a high-level comparison, not a feature audit or a benchmark. Check each project's docs before you decide, because these libraries change often.

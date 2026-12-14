@@ -1,6 +1,7 @@
 ---
 title: Framework support
 description: Which frameworks, Vite versions and delivery modes i18n-works supports, and the minimal and latest versions it was tested with.
+icon: window
 ---
 
 Each row below is a real project that installs packed copies of the packages in this release, runs `vite build` or `astro build`, and checks the output for translated text. Only the combinations listed here were tested. Anything else is untested, even when the peer ranges allow it.

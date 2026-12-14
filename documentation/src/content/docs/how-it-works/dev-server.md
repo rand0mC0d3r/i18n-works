@@ -1,6 +1,7 @@
 ---
 title: Dev server
 description: How saving a file in the Vite dev server re-runs the phases and pushes only changed catalogues to the browser.
+icon: laptop
 ---
 
 ![Four-step incremental HMR update flow in the i18n-works dev server](../../../assets/i18n-works/dev-server.jpg)
