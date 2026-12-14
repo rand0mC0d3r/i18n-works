@@ -455,6 +455,12 @@ const sourceTabId = `ex-tab-source-${example}`;
 
   .ex-panels > [role="tabpanel"] {
     grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ex-panels > [role="tabpanel"][hidden] {
+    align-self: start;
+    pointer-events: none;
   }
 
   .ex-stage {
@@ -566,7 +572,13 @@ const sourceTabId = `ex-tab-source-${example}`;
 
   .ex-file-panels > [role="tabpanel"] {
     grid-area: 1 / 1;
+    min-width: 0;
     min-height: 0;
+  }
+
+  .ex-file-panels > [role="tabpanel"][hidden] {
+    align-self: start;
+    pointer-events: none;
   }
 
   .ex-code-wrap {
