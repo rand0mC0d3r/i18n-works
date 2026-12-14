@@ -24,7 +24,7 @@ Run `npm run build` after any change to `src/` or `public/`. The build is the on
 
 - Every page is a `.md` or `.mdx` file under `src/content/docs/` with `title` and `description` in its frontmatter.
 - The sidebar is written by hand in `sidebar` in `astro.config.mjs`. When you add, move, or delete a page, update that list in the same change.
-- Folders group pages by audience: `getting-started/`, `how-it-works/`, `guides/`, `configuration/`, `providers/`, `maintenance/`, `contributing/`, and `reference/`. Put a page in the folder that matches the question it answers.
+- Folders group pages by audience: `getting-started/`, `how-it-works/`, `guides/`, `api/`, `configuration/`, `providers/`, `maintenance/`, `contributing/`, and `reference/`. Put a page in the folder that matches the question it answers.
 
 ## Links
 

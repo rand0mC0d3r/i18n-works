@@ -90,6 +90,36 @@ export default defineConfig({
           ],
         },
         {
+          label: "API examples",
+          items: [
+            {
+              label: "virtual:i18n-works",
+              items: [
+                { label: "t()", slug: "api/t" },
+                { label: "tt()", slug: "api/tt" },
+                { label: "tauto()", slug: "api/tauto" },
+                { label: "locales", slug: "api/locales" },
+                { label: "getLocale()", slug: "api/get-locale" },
+                { label: "setLocale()", slug: "api/set-locale" },
+                { label: "getVersion()", slug: "api/get-version" },
+                { label: "subscribe()", slug: "api/subscribe" },
+                { label: "resolveSupported()", slug: "api/resolve-supported" },
+              ],
+            },
+            {
+              label: "i18n-works/tools",
+              items: [
+                { label: "tpick()", slug: "api/tpick" },
+                { label: "formatMessage()", slug: "api/format-message" },
+                { label: "formatAutoPluralMessage()", slug: "api/format-auto-plural-message" },
+                { label: "createLocaleLoader()", slug: "api/create-locale-loader" },
+                { label: "resolveLocale()", slug: "api/resolve-locale" },
+                { label: "unwrapDefault()", slug: "api/unwrap-default" },
+              ],
+            },
+          ],
+        },
+        {
           label: "Configuration",
           items: [
             { label: "Plugin options", slug: "configuration/plugin-options" },
