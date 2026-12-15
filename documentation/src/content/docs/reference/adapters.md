@@ -1,6 +1,6 @@
 ---
 title: Adapters
-description: Every translation provider, source adapter, bundler adapter, framework platform, delivery mode and planned or unsupported target in i18n-works, in one list.
+description: Every translation provider, source adapter, bundler adapter, framework platform, CMS integration, delivery mode and planned or unsupported target in i18n-works, in one list.
 icon: puzzle
 ---
 
@@ -53,7 +53,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 | ------- | ------------------------------------------ | ------------------------ | ------------------------------- |
 | Vite    | `i18n-works` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x    |
 | esbuild | `@i18n-works/bundler-esbuild`              | `esbuild` `>=0.17.0`     | Supported                       |
-| Rollup  | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.70  |
+| Rollup  | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.71  |
 | webpack | `@i18n-works/bundler-webpack`              | `webpack` `>=5.61.0`     | Supported, tested against 5.113 |
 | rspack  | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7 |
 | Bun     | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                       |
@@ -63,7 +63,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Framework platforms
 
-Only Svelte, Vue and Astro need a source adapter. The other platforms use ordinary JavaScript or TypeScript files. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
+Svelte, Vue, Astro and AnalogJS use source/template adapters, and Next.js uses its webpack configuration adapter. The other platforms use ordinary JavaScript or TypeScript files with no extra adapter. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
 
 | Platform         | Source files                 | Extra adapter                  | Build             | Runtime               |
 | ---------------- | ---------------------------- | ------------------------------ | ----------------- | --------------------- |
@@ -82,6 +82,14 @@ Only Svelte, Vue and Astro need a source adapter. The other platforms use ordina
 | Plain TypeScript | JavaScript and TypeScript    | None                           | Passes            | Builds                |
 
 Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.0.0-rc.4`).
+
+## CMS integrations
+
+| CMS       | Package                     | Runtime dependency | Notes                                                                                     |
+| --------- | --------------------------- | ------------------ | ----------------------------------------------------------------------------------------- |
+| WordPress | `@i18n-works/cms-wordpress` | None               | Framework-neutral REST client for WordPress posts, pages and custom endpoints. No PHP required. |
+
+See [Install with WordPress REST](../../getting-started/installation/cms-wordpress/) and the [WordPress REST API guide](../../guides/wordpress-rest/).
 
 ## Delivery modes and tools
 

@@ -4,6 +4,8 @@ description: Read WordPress posts and pages from a JavaScript app and localize t
 icon: server
 ---
 
+![Three-stage WordPress REST integration: create REST client, query posts and pages, and localize app UI with i18n-works](../../../assets/i18n-works/wordpress-rest.jpg)
+
 The `@i18n-works/cms-wordpress` package is a framework-neutral REST client for JavaScript applications. It does not install or run PHP and does not require access to a WordPress server's filesystem.
 
 ## Install

@@ -8,7 +8,7 @@ import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 ![Five-step installation flow for i18n-works across frameworks and bundlers](../../../assets/i18n-works/installation-overview.jpg)
 
-Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, or a bundler guide. Each framework runs on Vite, so its guide adds `i18nWorks()` to the Vite plugins. A bundler guide adds the plugin for that bundler.
+Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses webpack through `@i18n-works/framework-next`, and AnalogJS uses `@i18n-works/framework-analog`), while a bundler guide adds the plugin for that bundler directly.
 
 ## 1. Install the package
 
@@ -101,26 +101,26 @@ Pick the guide that matches your project. Frameworks and bundlers are separate c
 
 | Framework        | Guide                               | Example                                                                                                                       |
 | ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| React            | [React](./react/)                   | [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react)                   |
-| Next.js          | [Next.js](./next/)                  | [`examples/framework-next/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next)                     |
-| Svelte           | [Svelte](./svelte/)                 | [`examples/framework-svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-svelte)                 |
-| Vue              | [Vue](./vue/)                       | [`examples/framework-vue/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue)                       |
-| Solid            | [Solid](./solid/)                   | [`examples/framework-solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-solid)                   |
-| Preact           | [Preact](./preact/)                 | [`examples/framework-preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact)                 |
-| TanStack Start   | [TanStack Start](./tanstack-start/) | [`examples/framework-tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) |
-| React Router 8   | [React Router 8](./react-router/)   | [`examples/framework-react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router)     |
-| Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
-| Plain TypeScript | [Plain TypeScript](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
-| Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
 | AnalogJS         | [AnalogJS](./analog/)               | [`examples/framework-analog/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog)                 |
+| Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
+| Next.js          | [Next.js](./next/)                  | [`examples/framework-next/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next)                     |
+| Plain TypeScript | [Plain TypeScript](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
+| Preact           | [Preact](./preact/)                 | [`examples/framework-preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact)                 |
+| React            | [React](./react/)                   | [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react)                   |
+| React Router 8   | [React Router 8](./react-router/)   | [`examples/framework-react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router)     |
+| Solid            | [Solid](./solid/)                   | [`examples/framework-solid/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-solid)                   |
+| Svelte           | [Svelte](./svelte/)                 | [`examples/framework-svelte/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-svelte)                 |
+| TanStack Start   | [TanStack Start](./tanstack-start/) | [`examples/framework-tanstack-start/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) |
+| Vue              | [Vue](./vue/)                       | [`examples/framework-vue/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue)                       |
+| Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
+
+Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before the framework's plugin, then import `t` from `virtual:i18n-works` in your components. AnalogJS places `i18nWorks()` from `@i18n-works/framework-analog` after `angular()`, and Next.js wraps `next.config.mjs` with `withI18nWorks()` from `@i18n-works/framework-next` using webpack.
 
 ### CMS integrations
 
 | CMS       | Guide                                  | Use it when                                                                                         |
 | --------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | WordPress | [WordPress REST API](./cms-wordpress/) | A JavaScript frontend reads posts or pages from an existing WordPress REST API without PHP tooling. |
-
-Each framework guide adds `i18nWorks()` to the Vite plugins before the framework's plugin, then imports `t` from `virtual:i18n-works` in your components.
 
 ### Install by bundler
 

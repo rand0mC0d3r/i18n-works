@@ -6,7 +6,7 @@ icon: window
 
 Each row below is a real project that installs packed copies of the packages in this release, runs `vite build` or `astro build`, and checks the output for translated text. Only the combinations listed here were tested. Anything else is untested, even when the peer ranges allow it.
 
-For the five bundler integrations, what each one supports and how it is tested, see the [Bundler matrix](../bundler-matrix/).
+For the six bundler integrations, what each one supports and how it is tested, see the [Bundler matrix](../bundler-matrix/).
 
 ## Where it runs
 
@@ -69,6 +69,6 @@ The repository contains one example per framework or platform. Each one installs
 | Astro            | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro) (offline fake provider)                                |
 | AnalogJS         | [`examples/framework-analog/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog) (offline fake provider)                              |
 
-The bundler examples are [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite), [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild), [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup), [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) and [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun).
+The bundler examples are [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite), [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild), [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup), [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack), [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) and [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun).
 
 The Next.js, Svelte, Solid, Preact, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript examples have `build:de` scripts. The Next.js, Svelte, Solid, Preact, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript examples with runtime delivery support also have `build:runtime` scripts. The Astro example has only build scripts, and the React example has neither.
