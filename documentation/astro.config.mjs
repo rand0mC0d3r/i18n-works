@@ -78,6 +78,7 @@ export default defineConfig({
           items: [
             { label: "Overview", slug: "getting-started/overview" },
             { label: "Installation", slug: "getting-started/installation" },
+            { label: "Installation with AI", slug: "getting-started/installation-with-ai" },
             {
               label: "Install by framework",
               items: [
@@ -96,10 +97,6 @@ export default defineConfig({
               ],
             },
             {
-              label: "CMS integrations",
-              items: [{ label: "WordPress REST", slug: "getting-started/installation/cms-wordpress" }],
-            },
-            {
               label: "Install by bundler",
               items: [
                 { label: "Vite", slug: "getting-started/installation/vite" },
@@ -110,7 +107,10 @@ export default defineConfig({
                 { label: "Bun", slug: "getting-started/installation/bun" },
               ],
             },
-            { label: "Installation with AI", slug: "getting-started/installation-with-ai" },
+            {
+              label: "CMS integrations",
+              items: [{ label: "WordPress REST", slug: "getting-started/installation/cms-wordpress" }],
+            },
           ],
         },
         {

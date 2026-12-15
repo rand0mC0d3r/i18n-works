@@ -1,21 +1,22 @@
 ---
-import type { PageIconName } from "../lib/page-icons";
+import type { DocIconName } from "../lib/page-icons";
 import PageIcon from "./PageIcon.astro";
 
 interface Props {
   title: string;
   href: string;
-  icon: PageIconName;
+  icon: DocIconName;
   badge?: string;
+  docId?: string;
 }
 
-const { title, href, icon, badge } = Astro.props;
+const { title, href, icon, badge, docId } = Astro.props;
 ---
 
 <a class="stack-card not-content" href={href}>
   <div class="stack-card-head">
     <span class="stack-card-icon">
-      <PageIcon name={icon} size="1.25rem" />
+      <PageIcon name={icon} docId={docId} size="1.25rem" />
     </span>
     <span class="stack-card-title">{title}</span>
     {badge && <span class="stack-card-badge">{badge}</span>}

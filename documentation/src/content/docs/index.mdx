@@ -147,7 +147,85 @@ Framework support is separate from bundler support. These frameworks were tested
   </StackCard>
 </div>
 
-Need headless CMS content alongside localized UI strings? See [WordPress REST API](./getting-started/installation/cms-wordpress/) (`@i18n-works/cms-wordpress`) — framework-neutral and requires no PHP runtime.
+## CMS integrations
+
+Fetch headless CMS content alongside i18n-works UI strings without tying your frontend to server-side CMS tooling.
+
+<div class="stack-grid not-content">
+  <StackCard
+    title="WordPress REST"
+    icon="wordpress"
+    badge="No PHP"
+    href="./getting-started/installation/cms-wordpress/"
+  >
+    Framework-neutral REST client (<code>@i18n-works/cms-wordpress</code>) for posts, pages and custom endpoints without
+    PHP tooling.
+  </StackCard>
+</div>
+
+## AI providers
+
+Every provider translates only new or changed strings in parallel batches with retries and validation. Pick a native API, any OpenAI-compatible service, a keyless local runtime, fallback chains, or your own custom provider.
+
+<div class="stack-grid not-content">
+  <StackCard
+    title="Anthropic (Claude)"
+    icon="star"
+    badge="Native API"
+    docId="providers/choosing-a-provider"
+    href="./providers/choosing-a-provider/"
+  >
+    Native <code>AnthropicProvider</code> and <code>hosted(HostedService.Anthropic, ...)</code> preset for Claude
+    models.
+  </StackCard>
+  <StackCard
+    title="Google Gemini"
+    icon="rocket"
+    badge="Native API"
+    docId="providers/choosing-a-provider"
+    href="./providers/choosing-a-provider/"
+  >
+    Native <code>GeminiProvider</code> and <code>hosted(HostedService.Gemini, ...)</code> preset for Gemini models.
+  </StackCard>
+  <StackCard
+    title="OpenAI &amp; hosted APIs"
+    icon="server"
+    badge="14 presets"
+    docId="providers/choosing-a-provider"
+    href="./providers/choosing-a-provider/"
+  >
+    <code>OpenAICompatibleProvider</code> with presets for OpenAI, Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras,
+    Perplexity, Together AI, Fireworks AI, Hugging Face, DeepInfra, SambaNova and Moonshot (Kimi).
+  </StackCard>
+  <StackCard
+    title="Local runtimes"
+    icon="laptop"
+    badge="6 keyless"
+    docId="providers/choosing-a-provider"
+    href="./providers/choosing-a-provider/"
+  >
+    No API key needed via <code>local(LocalService.X, model)</code> for Ollama, LM Studio, llama.cpp{" "}
+    <code>llama-server</code>, vLLM, LocalAI and Docker Model Runner.
+  </StackCard>
+  <StackCard
+    title="Multiple providers"
+    icon="random"
+    badge="Fallback"
+    docId="providers/multiple-providers"
+    href="./providers/multiple-providers/"
+  >
+    Combine several services in one named map with an explicit <code>primary</code> and automatic per-batch fallback.
+  </StackCard>
+  <StackCard
+    title="Custom providers"
+    icon="puzzle"
+    badge="Any API"
+    docId="providers/custom-providers"
+    href="./providers/custom-providers/"
+  >
+    Connect any translation API or in-house service by implementing a single <code>translate()</code> method.
+  </StackCard>
+</div>
 
 ## Features
 
