@@ -6,10 +6,12 @@ import { defineConfig } from "astro/config";
 
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
+const isVercel = process.env.VERCEL === "1";
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://rand0mc0d3r.github.io",
-  base: "/i18n-works",
+  site: isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io",
+  base: isVercel ? "/" : "/i18n-works",
   markdown: {
     processor: satteri({
       hastPlugins: [satteriLightboxImagesPlugin()],
