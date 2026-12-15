@@ -2,10 +2,13 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import type { Parcel } from "@parcel/core";
 import type SourceMap from "@parcel/source-map";
+import * as esbuild from "esbuild";
 
+const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONFIG_SYMBOL = Symbol.for("parcel-plugin-config");
 export const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 export const RUNTIME_ENTRY = `import { setLocale, t } from "virtual:i18n-works";\nexport function render() { return t("Save"); }\nexport { setLocale };\n`;
@@ -66,6 +69,35 @@ export function createLogger(): MockLogger {
   return {
     info: vi.fn<(d: { message: string }) => void>(),
     warn: vi.fn<(d: { message: string }) => void>(),
+  };
+}
+
+const WORKSPACE_PACKAGES = ["compiler", "core", "providers", "runtime", "unplugin"] as const;
+
+/** Bundles the Parcel resolver and transformer directly from TypeScript sources so CI tests do not require `dist/`. */
+export async function buildParcelPlugins(root: string): Promise<{ resolverPath: string; transformerPath: string }> {
+  const outdir = path.join(root, ".parcel-plugins");
+  const alias = Object.fromEntries(
+    WORKSPACE_PACKAGES.map((pkg) => [`@i18n-works/${pkg}`, path.join(REPO_ROOT, "packages", pkg, "src", "index.ts")]),
+  );
+  await esbuild.build({
+    alias,
+    bundle: true,
+    entryPoints: [
+      path.join(REPO_ROOT, "packages/bundler-parcel/src/resolver.ts"),
+      path.join(REPO_ROOT, "packages/bundler-parcel/src/transformer.ts"),
+    ],
+    external: ["@parcel/source-map", "rolldown"],
+    format: "cjs",
+    outdir,
+    outExtension: { ".js": ".cjs" },
+    platform: "node",
+    supported: { "dynamic-import": true },
+    target: "node22",
+  });
+  return {
+    resolverPath: path.join(outdir, "resolver.cjs"),
+    transformerPath: path.join(outdir, "transformer.cjs"),
   };
 }
 

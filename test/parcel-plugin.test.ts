@@ -14,6 +14,7 @@ import defaultParcelTransformer from "@i18n-works/bundler-parcel/transformer";
 import SourceMap from "@parcel/source-map";
 
 import {
+  buildParcelPlugins,
   CONFIG,
   createLogger,
   createParcelProject,
@@ -28,9 +29,6 @@ import {
   seedGermanTranslation,
 } from "./parcel-plugin.helpers";
 import type { ResolverConfigShape, TransformerConfigShape } from "./parcel-plugin.helpers";
-
-const DIST_RESOLVER = fileURLToPath(new URL("../packages/bundler-parcel/dist/resolver.cjs", import.meta.url));
-const DIST_TRANSFORMER = fileURLToPath(new URL("../packages/bundler-parcel/dist/transformer.cjs", import.meta.url));
 
 describe("parcel plugin config", () => {
   let root: string;
@@ -219,11 +217,9 @@ describe("parcel plugin end-to-end build", () => {
 
   it("bundles a real Parcel 2 project in both build and runtime delivery modes", async () => {
     await symlink(fileURLToPath(new URL("../node_modules", import.meta.url)), path.join(root, "node_modules"), "dir");
+    const { resolverPath, transformerPath } = await buildParcelPlugins(root);
     await writeFile(path.join(root, "runtime-stub.js"), RUNTIME_STUB);
-    await writeFile(
-      path.join(root, ".parcelrc"),
-      JSON.stringify(createParcelrc(root, DIST_RESOLVER, DIST_TRANSFORMER), null, 2),
-    );
+    await writeFile(path.join(root, ".parcelrc"), JSON.stringify(createParcelrc(root, resolverPath, transformerPath)));
     await writeFile(
       path.join(root, "package.json"),
       JSON.stringify({
