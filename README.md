@@ -22,11 +22,11 @@ A bundler-independent i18n engine and CLI tools for AI-powered internationalizat
 - Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.
 - Offers a CLI tool for managing translations, generating translation files, and integrating with your build process.
 
-[**Read the docs >>**](https://rand0mc0d3r.github.io/i18n-works/)
+[**Read the docs >>**](https://www.i18n-works.com/)
 
 ## Compatibility
 
-Bundler support and framework support are separate. Pick the plugin for your build tool, and check the framework list separately. The [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) page lists the tested combinations, and the framework rows were built with `vite build` or `astro build`.
+Bundler support and framework support are separate. Pick the plugin for your build tool, and check the framework list separately. The [framework support](https://www.i18n-works.com/reference/framework-support/) page lists the tested combinations, and the framework rows were built with `vite build` or `astro build`.
 
 ### Bundlers
 
@@ -105,7 +105,7 @@ tpick(
 
 - The project is currently in beta, so some configuration options and file formats may change.
 - Bundlers: Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js uses `@i18n-works/framework-next` with webpack.
-- Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/) for the frameworks that were tested.
+- Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://www.i18n-works.com/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
-- Review the [documentation](https://rand0mc0d3r.github.io/i18n-works/) for the latest updates and limitations.
+- Review the [documentation](https://www.i18n-works.com/) for the latest updates and limitations.

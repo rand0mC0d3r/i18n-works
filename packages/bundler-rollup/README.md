@@ -33,7 +33,7 @@ console.log(t("Save"));
 
 ## Options
 
-The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
+The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://www.i18n-works.com/configuration/plugin-options/) for the full list.
 
 The config file is bundled with Rollup before it is loaded, so it can import sibling modules. It is loaded when the first build starts, and reloaded when it changes.
 

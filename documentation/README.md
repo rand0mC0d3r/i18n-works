@@ -1,6 +1,6 @@
 # i18n-works documentation
 
-The public documentation site for [i18n-works](https://github.com/rand0mC0d3r/i18n-works), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). It is published to GitHub Pages at `https://rand0mc0d3r.github.io/i18n-works/`.
+The public documentation site for [i18n-works](https://github.com/rand0mC0d3r/i18n-works), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The canonical website is `https://www.i18n-works.com/`; GitHub Pages is retained as a build fallback.
 
 Requirements: Node.js 22.18 or later, and npm (this folder has a `package-lock.json`).
 

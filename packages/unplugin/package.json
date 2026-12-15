@@ -21,9 +21,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/unplugin",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/unplugin"
   },
   "files": [
     "dist"

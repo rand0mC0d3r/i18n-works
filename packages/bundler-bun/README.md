@@ -31,7 +31,7 @@ console.log(t("Save"));
 
 ## Options
 
-The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/) for the full list.
+The plugin takes no arguments. Put every option in `i18n-works.config.js` at the project root, as a default export. See [plugin options](https://www.i18n-works.com/configuration/plugin-options/) for the full list.
 
 Bun loads the config file itself, so it runs as written: TypeScript and extensionless sibling imports are supported by Bun. It is loaded when the first build starts. `Bun.build` has no watch mode, so run the build script with `bun --watch`, which restarts the process on a change and loads the file again.
 

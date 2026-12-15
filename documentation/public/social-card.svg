@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="534" rx="32" fill="#172033" stroke="#334155" stroke-width="2"/>
+  <circle cx="110" cy="112" r="28" fill="#f97316"/>
+  <path d="M99 112h22M110 101v22" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <text x="154" y="128" fill="#f8fafc" font-family="Arial, sans-serif" font-size="44" font-weight="700">i18n-works</text>
+  <text x="110" y="278" fill="#f8fafc" font-family="Arial, sans-serif" font-size="72" font-weight="700">Localize your app.</text>
+  <text x="110" y="365" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="72" font-weight="700">Ship every locale.</text>
+  <rect x="110" y="430" width="980" height="82" rx="16" fill="#0f172a" stroke="#475569"/>
+  <text x="148" y="483" fill="#fb923c" font-family="monospace" font-size="34">t("Welcome")</text>
+  <text x="530" y="483" fill="#94a3b8" font-family="Arial, sans-serif" font-size="30">Build or runtime delivery</text>
+</svg>

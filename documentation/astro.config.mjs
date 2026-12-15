@@ -8,10 +8,12 @@ import { defineConfig } from "astro/config";
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
 const isVercel = process.env.VERCEL === "1";
+const siteUrl = isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io";
+const socialImageUrl = `${siteUrl}${isVercel ? "" : "/i18n-works"}/social-card.svg`;
 
 // https://astro.build/config
 export default defineConfig({
-  site: isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io",
+  site: siteUrl,
   base: isVercel ? "/" : "/i18n-works",
   markdown: {
     processor: satteri({
@@ -24,7 +26,41 @@ export default defineConfig({
     mermaid(),
     starlight({
       title: "i18n-works",
-      description: "Build and run-time localization for t() strings, translated by AI providers.",
+      description:
+        "AI-powered build-time and runtime localization for JavaScript applications, with stable message IDs and support for Vite, esbuild, Rollup, webpack, rspack, Bun and major frameworks.",
+      head: [
+        { tag: "meta", attrs: { name: "robots", content: "index, follow" } },
+        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: socialImageUrl } },
+        { tag: "meta", attrs: { name: "twitter:image:alt", content: "i18n-works documentation" } },
+        { tag: "meta", attrs: { property: "og:image", content: socialImageUrl } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "i18n-works localization engine" } },
+        { tag: "meta", attrs: { name: "theme-color", content: "#111827" } },
+        {
+          tag: "script",
+          attrs: { type: "application/ld+json" },
+          content: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${siteUrl}/#website`,
+                url: `${siteUrl}${isVercel ? "/" : "/i18n-works/"}`,
+                name: "i18n-works",
+                description: "AI-powered build-time and runtime localization for JavaScript applications.",
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "@id": `${siteUrl}/#software`,
+                name: "i18n-works",
+                url: `${siteUrl}${isVercel ? "/" : "/i18n-works/"}`,
+                codeRepository: "https://github.com/rand0mC0d3r/i18n-works",
+                programmingLanguage: ["JavaScript", "TypeScript"],
+              },
+            ],
+          }),
+        },
+      ],
       customCss: ["./src/styles/custom.css"],
       components: {
         Header: "./src/components/Header.astro",
