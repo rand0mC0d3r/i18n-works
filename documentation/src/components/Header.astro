@@ -8,6 +8,7 @@ import SocialIcons from "virtual:starlight/components/SocialIcons";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import HeaderControls from "./HeaderControls.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import Analytics from '@vercel/analytics/astro'
 
 const shouldRenderSearch =
   config.pagefind || config.components.Search !== "@astrojs/starlight/components/Search.astro";
@@ -24,6 +25,7 @@ const shouldRenderSearch =
   </div>
 </div>
 <SpeedInsights />
+<Analytics />
 
 <style>
   @layer starlight.core {
