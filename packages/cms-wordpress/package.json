@@ -1,0 +1,48 @@
+{
+  "name": "@i18n-works/cms-wordpress",
+  "version": "0.1.70",
+  "description": "Framework-neutral WordPress REST API client for i18n-works integrations",
+  "keywords": [
+    "cms",
+    "i18n",
+    "internationalization",
+    "rest",
+    "wordpress"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cms-wordpress",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works",
+    "directory": "packages/cms-wordpress"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "rollup-plugin-visualizer": "7.3.0",
+    "tsdown": "0.23.10"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -17,6 +17,7 @@
 A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
 
 - Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack and Bun.
+- Framework-neutral WordPress REST integration: `@i18n-works/cms-wordpress` can read posts, pages and custom REST endpoints without PHP tooling.
 - Works with React, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
 - Supports multiple AI providers for translation, including OpenAI and others.
 - Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.

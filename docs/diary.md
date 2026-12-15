@@ -597,3 +597,9 @@ The [bundler-bun example](../examples/bundler-bun/package.json) depends on `i18n
 - Added `force?: boolean` to `TranslateOptions` in [translate.ts](../packages/cli/src/translate.ts) and the `f` key (with `y` confirmation) in the `browse` language list. Before running `Syncer.runSync`, forced runs wipe every `*.json` file in `locales/` except `${sourceLocale}.json` (after config validation succeeds, so a broken config never deletes catalogues) and attach `Syncer` with `command: "serve"` so every configured target locale is re-translated even when `locale` or `I18N_WORKS_LOCALE` is set under `delivery: "build"`.
 - `runTranslate` in [browse-terminal.ts](../packages/cli/src/browse-terminal.ts) must call `returnToLanguages` before drawing the pending status line, because entering from the `force-translate` confirmation view would otherwise keep rendering the confirmation prompt and footer while the run is in progress.
 - Keep the language-list footer at or under 80 columns (`↑/↓ move · Enter compare · x prune · t translate · f force · c costs · q quit` is 77 columns) so `q quit` is not clipped on standard terminals.
+
+## 2026-12-15: Framework-neutral WordPress REST integration
+
+- WordPress support starts as a Node.js/browser REST client, not a PHP adapter. This keeps existing WordPress sites usable without PHP development tooling or direct CMS runtime dependencies.
+- The package normalizes a WordPress origin or existing `/wp-json` URL to one REST base, exposes generic `get()` and `getCollection()` calls, and adds typed posts/pages helpers plus pagination metadata.
+- Collection locale or multilingual behavior is intentionally left to query parameters such as `lang` or `_locale`. WordPress multisite and multilingual plugins do not share a single REST contract, so the MVP accepts arbitrary REST query values instead of guessing a plugin API.

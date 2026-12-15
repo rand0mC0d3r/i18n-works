@@ -18,7 +18,7 @@ function readJsonRecord(files: Partial<Record<string, string>>, key: string): un
 const PREBUILT_CATALOG_KEYS = EXAMPLE_KEYS.filter((key) => key !== "analog" && key !== "astro");
 
 describe("generateExample preview registry", () => {
-  it("covers all 18 installation guides and validates keys", () => {
+  it("covers all framework and bundler preview guides and validates keys", () => {
     expect(EXAMPLE_KEYS).toHaveLength(18);
     expect(isExampleKey("react")).toBeTruthy();
     expect(isExampleKey("tanstack-start")).toBeTruthy();

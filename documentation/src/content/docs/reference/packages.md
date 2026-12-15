@@ -4,9 +4,9 @@ description: The npm packages behind i18n-works, what each one holds, how they d
 icon: npm
 ---
 
-![Modular architecture of the 17 i18n-works npm packages across bundler plugins, shared engine, and optional framework adapters](../../../assets/i18n-works/packages-architecture.jpg)
+![Modular architecture of the 19 i18n-works npm packages across bundler plugins, shared engine, framework adapters and CMS integrations](../../../assets/i18n-works/packages-architecture.jpg)
 
-i18n-works is published as eighteen npm packages. React, Preact, Solid, Lit, Web Components and plain TypeScript projects on Vite install only `i18n-works`; framework adapters and other bundlers are installed only when you use them.
+i18n-works is published as nineteen npm packages. React, Preact, Solid, Lit, Web Components and plain TypeScript projects on Vite install only `i18n-works`; framework adapters, CMS integrations and other bundlers are installed only when you use them.
 
 ## The packages
 
@@ -30,6 +30,7 @@ i18n-works is published as eighteen npm packages. React, Preact, Solid, Lit, Web
 | `@i18n-works/framework-astro`  | Your project extracts `t()` calls from `.astro` files.                  | The Astro source adapter.                                                                                                 |
 | `@i18n-works/framework-analog` | Your project uses AnalogJS / Angular with Vite.                         | The AnalogJS Vite plugin and Angular template adapter.                                                                    |
 | `@i18n-works/framework-next`   | Your project uses Next.js with webpack.                                 | The `withI18nWorks()` Next.js configuration adapter.                                                                      |
+| `@i18n-works/cms-wordpress`    | Your JavaScript app reads content from WordPress.                       | A framework-neutral WordPress REST API client. No PHP runtime or PHP development tools are required.                      |
 
 ## How they depend on each other
 
@@ -49,6 +50,7 @@ Optional framework adapters (install only when needed):
 @i18n-works/framework-astro  ──> @i18n-works/compiler
 @i18n-works/framework-analog ──> @i18n-works/bundler-vite, @i18n-works/compiler, @i18n-works/core, @i18n-works/runtime, @i18n-works/unplugin
 @i18n-works/framework-next   ──> @i18n-works/bundler-webpack, @i18n-works/runtime
+@i18n-works/cms-wordpress     ──> no i18n-works runtime dependency
 
 Other bundler plugins:
 @i18n-works/bundler-esbuild ──> @i18n-works/core, @i18n-works/unplugin
@@ -60,7 +62,7 @@ Other bundler plugins:
 
 `i18n-works` installs only the Vite plugin, engine, compiler, providers, runtime and CLI. It does not pull in Vue, Svelte, Astro, AnalogJS or Next.js packages. When you install `@i18n-works/framework-svelte`, `@i18n-works/framework-vue` or `@i18n-works/framework-astro`, `@i18n-works/unplugin` loads the matching adapter automatically when it parses files of that kind. [`i18n-works.config.js`](../../configuration/plugin-options/) has no option for adding custom adapters.
 
-All eighteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
+All nineteen packages share one version number, and internal dependencies pin that exact version. A single install therefore never mixes versions. See [Versioning and releases](../versioning/).
 
 ## Peer dependencies
 
@@ -151,6 +153,22 @@ bun add -d @i18n-works/bundler-bun i18n-works
 ```
 
 Add the plugin to your `Bun.build` call. The [Bun guide](../../getting-started/installation/bun/) has the full setup.
+
+### A WordPress REST frontend
+
+Install the framework-neutral CMS package alongside the frontend framework and bundler:
+
+```sh
+npm install @i18n-works/cms-wordpress i18n-works
+```
+
+Or use the repository installer:
+
+```sh
+node install-i18n-works.mjs --cms wordpress
+```
+
+The package reads WordPress REST data and does not install or run PHP. See [WordPress REST API](../../getting-started/installation/cms-wordpress/).
 
 ### Your own tool on the engine
 

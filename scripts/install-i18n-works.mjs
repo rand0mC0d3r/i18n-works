@@ -3,7 +3,7 @@
 // Self-contained (Node.js built-ins only) so it can be copied into any repository or handed to an AI agent.
 //
 // Usage:
-//   node install-i18n-works.mjs [--dir <path>] [--dry-run] [--skip-install]
+//   node install-i18n-works.mjs [--dir <path>] [--dry-run] [--skip-install] [--cms wordpress]
 //
 // Steps:
 //   1. Detects the package manager from the packageManager field or the lockfile.
@@ -17,6 +17,9 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PACKAGE_NAME = "i18n-works";
+const CMS_PACKAGES = {
+  wordpress: "@i18n-works/cms-wordpress",
+};
 const ENV_FILE = ".env.local";
 const ENV_TEMPLATE = `# Provider keys for ${PACKAGE_NAME}. Keep this file out of git.
 OPENAI_API_KEY=
@@ -110,13 +113,17 @@ function configSnippet(framework) {
 }
 
 /** Returns the next steps for the user or their AI agent, with the config for the detected framework. */
-function nextSteps(framework) {
+function nextSteps(framework, cms) {
   const snippet = configSnippet(framework)
     .split("\n")
     .map((line) => (line === "" ? "" : `       ${line}`))
     .join("\n");
   const include = framework?.include === undefined ? "" : `\n           ${framework.include}`;
   const note = framework?.note === undefined ? "" : `\n\n       Note: ${framework.note}`;
+  const cmsStep =
+    cms === "wordpress"
+      ? `\n  5. For WordPress REST content, install @i18n-works/cms-wordpress and use createWordPressRestClient.`
+      : "";
   return `
 Next steps (for you or your AI agent):
   1. Create i18n-works.config.js next to vite.config with the plugin options as the default export. Keys are read from .env.local:
@@ -139,7 +146,7 @@ ${snippet}${note}
 
   3. Fill in a key in .env.local, then run "vite build" to generate .i18n-works/.
   4. Commit .i18n-works/ so existing translations are reused.
-  Full reference: node_modules/${PACKAGE_NAME}/llms.txt
+  Full reference: node_modules/${PACKAGE_NAME}/llms.txt${cmsStep}
 `;
 }
 
@@ -161,15 +168,30 @@ function hasDependency(pkg, name) {
   return [pkg.dependencies, pkg.devDependencies].some((deps) => deps !== undefined && Object.hasOwn(deps, name));
 }
 
+/** Returns the package-install command for a package manager and package name. */
+function packageInstallCommand(packageManager, packageName) {
+  const commands = {
+    bun: ["bun", ["add", "-D", packageName]],
+    pnpm: ["pnpm", ["add", "-D", packageName]],
+    yarn: ["yarn", ["add", "-D", packageName]],
+    npm: ["npm", ["install", "-D", packageName]],
+  };
+  return commands[packageManager];
+}
+
 /** Parses the command-line options. Unknown options and a missing --dir value are errors. */
 function parseArgs(argv) {
-  const options = { dir: undefined, dryRun: false, skipInstall: false };
+  const options = { cms: undefined, dir: undefined, dryRun: false, skipInstall: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--dry-run") options.dryRun = true;
     else if (arg === "--skip-install") options.skipInstall = true;
+    else if (arg === "--cms" && argv[i + 1] !== undefined) options.cms = argv[++i];
     else if (arg === "--dir" && argv[i + 1] !== undefined) options.dir = argv[++i];
     else throw new Error(`Unknown or incomplete option: ${arg}`);
+  }
+  if (options.cms !== undefined && !Object.hasOwn(CMS_PACKAGES, options.cms)) {
+    throw new Error(`Unknown CMS "${options.cms}". Supported CMS values: wordpress.`);
   }
   return options;
 }
@@ -221,6 +243,29 @@ export function main(argv, { log = console.log, error = console.error } = {}) {
     }
   }
 
+  if (options.cms !== undefined) {
+    const cmsPackage = CMS_PACKAGES[options.cms];
+    if (hasDependency(pkg, cmsPackage)) {
+      log(`${cmsPackage} is already installed.`);
+    } else if (options.skipInstall) {
+      log(`Skipping CMS install (${cmsPackage}, --skip-install).`);
+    } else {
+      const cmsInstall = packageInstallCommand(packageManager, cmsPackage);
+      log(`Running: ${cmsInstall[0]} ${cmsInstall[1].join(" ")}`);
+      if (!options.dryRun) {
+        const result = spawnSync(cmsInstall[0], cmsInstall[1], {
+          cwd: root,
+          stdio: "inherit",
+          shell: process.platform === "win32",
+        });
+        if (result.status !== 0) {
+          error(`CMS install failed (${result.error?.message ?? `exit ${result.status}`}).`);
+          return 1;
+        }
+      }
+    }
+  }
+
   const gitignorePath = path.join(root, ".gitignore");
   const gitignore = existsSync(gitignorePath) ? readFileSync(gitignorePath, "utf8") : "";
   const ignoresEnv = gitignore.split(/\r?\n/).some((line) => ENV_IGNORE_PATTERNS.includes(line.trim()));
@@ -243,7 +288,7 @@ export function main(argv, { log = console.log, error = console.error } = {}) {
   }
 
   log(options.dryRun ? "Dry run: no changes were made." : "Done.");
-  log(nextSteps(framework));
+  log(nextSteps(framework, options.cms));
   return 0;
 }
 

@@ -128,6 +128,28 @@ describe("install-i18n-works fallback and framework configs", () => {
   });
 });
 
+describe("install-i18n-works CMS packages", () => {
+  it("installs the WordPress CMS package when requested", async () => {
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "npm@11.0.0" }));
+
+    const { output, status } = runInstaller(dir, "--cms", "wordpress", "--dry-run");
+
+    expect(status).toBe(0);
+    expect(output).toContain("Running: npm install -D i18n-works");
+    expect(output).toContain("Running: npm install -D @i18n-works/cms-wordpress");
+    expect(output).toContain("@i18n-works/cms-wordpress");
+  });
+
+  it("rejects unsupported CMS values", async () => {
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "npm@11.0.0" }));
+
+    const { output, status } = runInstaller(dir, "--cms", "drupal");
+
+    expect(status).toBe(1);
+    expect(output).toContain('Unknown CMS "drupal"');
+  });
+});
+
 describe("install-i18n-works package manager and guards", () => {
   it("uses the packageManager field over the lockfile, and reports the install command", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));

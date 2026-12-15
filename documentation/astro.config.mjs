@@ -85,6 +85,7 @@ export default defineConfig({
                 { label: "Next.js", slug: "getting-started/installation/next" },
                 { label: "Svelte", slug: "getting-started/installation/svelte" },
                 { label: "Vue", slug: "getting-started/installation/vue" },
+                { label: "WordPress REST", slug: "getting-started/installation/cms-wordpress" },
                 { label: "Solid", slug: "getting-started/installation/solid" },
                 { label: "Preact", slug: "getting-started/installation/preact" },
                 { label: "TanStack Start", slug: "getting-started/installation/tanstack-start" },
@@ -127,6 +128,7 @@ export default defineConfig({
             { label: "CI builds per locale", slug: "guides/ci-builds" },
             { label: "Runtime locale switcher", slug: "guides/runtime-locale-switcher" },
             { label: "Locale groups", slug: "guides/locale-groups" },
+            { label: "WordPress REST API", slug: "guides/wordpress-rest" },
           ],
         },
         {

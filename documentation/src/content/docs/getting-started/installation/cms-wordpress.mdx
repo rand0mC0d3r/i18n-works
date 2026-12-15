@@ -1,0 +1,57 @@
+---
+title: WordPress REST API
+description: Install i18n-works with the framework-neutral WordPress REST client.
+icon: puzzle
+---
+
+Use `@i18n-works/cms-wordpress` when a JavaScript frontend reads content from an existing WordPress REST API. This package is framework-neutral and does not install or run PHP.
+
+## Install
+
+From the JavaScript project root:
+
+```sh
+npm install i18n-works @i18n-works/cms-wordpress
+```
+
+The repository installer can also add both packages:
+
+```sh
+node install-i18n-works.mjs --cms wordpress
+```
+
+Use the package manager and bundler guide for the frontend framework. The CMS package only provides the REST client.
+
+## Configure WordPress
+
+```ts
+import { createWordPressRestClient } from "@i18n-works/cms-wordpress";
+
+export const wordpress = createWordPressRestClient({
+  baseUrl: process.env.PUBLIC_WORDPRESS_URL!,
+});
+```
+
+For public content, the WordPress REST API must be reachable from the frontend. For browser requests to another origin, configure CORS on WordPress. Keep private tokens out of browser code.
+
+## Read content
+
+```ts
+const posts = await wordpress.getPosts({
+  _embed: true,
+  per_page: 20,
+});
+
+const post = await wordpress.getPostBySlug("hello-world");
+const page = await wordpress.getPageBySlug("about");
+```
+
+Custom REST endpoints are also available:
+
+```ts
+const projects = await wordpress.getCollection("wp/v2/projects", {
+  per_page: 50,
+});
+```
+
+For full API details and localization guidance, see [WordPress REST API](../../../guides/wordpress-rest/).
