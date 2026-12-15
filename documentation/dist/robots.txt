@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rand0mc0d3r.github.io/i18n-works/sitemap-index.xml

@@ -1,5 +1,6 @@
 // @ts-check
 import { satteri } from "@astrojs/markdown-satteri";
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import mermaid from "astro-mermaid";
 import { defineConfig } from "astro/config";
@@ -18,6 +19,7 @@ export default defineConfig({
     }),
   },
   integrations: [
+    sitemap(),
     // Must come before starlight so Mermaid blocks are rendered.
     mermaid(),
     starlight({
