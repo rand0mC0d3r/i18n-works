@@ -85,8 +85,8 @@ Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.
 
 ## CMS integrations
 
-| CMS       | Package                     | Runtime dependency | Notes                                                                                     |
-| --------- | --------------------------- | ------------------ | ----------------------------------------------------------------------------------------- |
+| CMS       | Package                     | Runtime dependency | Notes                                                                                           |
+| --------- | --------------------------- | ------------------ | ----------------------------------------------------------------------------------------------- |
 | WordPress | `@i18n-works/cms-wordpress` | None               | Framework-neutral REST client for WordPress posts, pages and custom endpoints. No PHP required. |
 
 See [Install with WordPress REST](../../getting-started/installation/cms-wordpress/) and the [WordPress REST API guide](../../guides/wordpress-rest/).

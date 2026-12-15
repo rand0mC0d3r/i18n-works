@@ -105,6 +105,7 @@ export const SECTION_PALETTES: Record<SectionKey, IconColorPair> = {
 
 export const SIDEBAR_GROUP_ICONS: Record<string, StarlightPageIconDefinition> = {
   "API examples": { ...SECTION_PALETTES.api, starlight: "laptop" },
+  "CMS integrations": { ...SECTION_PALETTES["getting-started"], starlight: "server" },
   Configuration: { ...SECTION_PALETTES.configuration, starlight: "setting" },
   Contributing: { ...SECTION_PALETTES.contributing, starlight: "heart" },
   "Getting started": { ...SECTION_PALETTES["getting-started"], starlight: "rocket" },
