@@ -4,6 +4,10 @@
       "entry": ["scripts/check.ts", "scripts/previews/build.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
+    "packages/bundler-turbopack": {
+      "ignoreDependencies": ["@i18n-works/runtime"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
+    },
     "packages/cli": {
       "entry": ["scripts/render-browse-photos.ts"],
       "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "*.ts"]
@@ -13,5 +17,10 @@
     }
   },
   "ignoreBinaries": ["lint"],
-  "ignoreDependencies": ["eslint-plugin-import", "eslint-plugin-perfectionist", "eslint-plugin-unused-imports"]
+  "ignoreDependencies": [
+    "@parcel/config-default",
+    "eslint-plugin-import",
+    "eslint-plugin-perfectionist",
+    "eslint-plugin-unused-imports"
+  ]
 }

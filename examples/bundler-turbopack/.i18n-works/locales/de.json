@@ -1,0 +1,10 @@
+{
+  "messages": {
+    "msg_88f10454fbb44534": "{count, plural, one {# Datei} other {# Dateien}}",
+    "msg_f25465705b214f7f": "Willkommen bei Turbopack"
+  },
+  "sources": {
+    "msg_88f10454fbb44534": "{count} files",
+    "msg_f25465705b214f7f": "Welcome to Turbopack"
+  }
+}

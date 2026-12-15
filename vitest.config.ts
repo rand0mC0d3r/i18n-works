@@ -83,6 +83,30 @@ export default defineConfig({
         find: /^@i18n-works\/bundler-rspack$/u,
         replacement: fileURLToPath(new URL("./packages/bundler-rspack/src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@i18n-works\/bundler-parcel$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-parcel/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/bundler-parcel\/resolver$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-parcel/src/resolver.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/bundler-parcel\/transformer$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-parcel/src/transformer.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/bundler-turbopack$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/bundler-turbopack\/loader$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/loader.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/bundler-turbopack\/runtime-loader$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/runtime-loader.ts", import.meta.url)),
+      },
     ],
   },
   test: {

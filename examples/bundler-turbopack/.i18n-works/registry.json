@@ -1,0 +1,27 @@
+{
+  "costs": {},
+  "entries": {
+    "msg_f25465705b214f7f": {
+      "component": "Home",
+      "fingerprint": "57c185bcb94141e891a9b9fb",
+      "firstSeen": "2026-12-15T22:43:34.590Z",
+      "id": "msg_f25465705b214f7f",
+      "lastSeen": "2026-12-15T22:43:55.546Z",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-turbopack/app/page.tsx:111",
+      "source": "Welcome to Turbopack",
+      "status": "active"
+    },
+    "msg_88f10454fbb44534": {
+      "autoPlural": true,
+      "component": "Home",
+      "fingerprint": "cdb0a5be664a01fad2585991",
+      "firstSeen": "2026-12-15T22:43:34.590Z",
+      "id": "msg_88f10454fbb44534",
+      "lastSeen": "2026-12-15T22:43:55.546Z",
+      "location": "/home/bogdan/git/i18n-works/examples/bundler-turbopack/app/page.tsx:153",
+      "source": "{count} files",
+      "status": "active"
+    }
+  },
+  "version": 1
+}

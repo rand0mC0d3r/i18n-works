@@ -3,6 +3,7 @@ import { generateAstroExample } from "./examples-astro";
 import {
   generateBunExample,
   generateEsbuildExample,
+  generateParcelExample,
   generateRollupExample,
   generateRspackExample,
   generateWebpackExample,
@@ -13,6 +14,7 @@ import { generateTypeScriptExample, generateViteExample, generateWebComponentsEx
 import { generateReactRouterExample, generateTanstackStartExample } from "./examples-react-meta";
 import { generateSvelteExample, generateVueExample } from "./examples-sfc";
 import { generateSolidExample } from "./examples-solid";
+import { generateTurbopackExample } from "./examples-turbopack";
 import { EXAMPLE_KEYS } from "./types";
 import type { ExampleKey, GeneratedExample } from "./types";
 
@@ -24,6 +26,7 @@ const GENERATORS: Record<ExampleKey, ExampleGenerator> = {
   bun: generateBunExample,
   esbuild: generateEsbuildExample,
   next: generateNextExample,
+  parcel: generateParcelExample,
   preact: generatePreactExample,
   react: generateReactExample,
   "react-router": generateReactRouterExample,
@@ -32,6 +35,7 @@ const GENERATORS: Record<ExampleKey, ExampleGenerator> = {
   solid: generateSolidExample,
   svelte: generateSvelteExample,
   "tanstack-start": generateTanstackStartExample,
+  turbopack: generateTurbopackExample,
   typescript: generateTypeScriptExample,
   vite: generateViteExample,
   vue: generateVueExample,

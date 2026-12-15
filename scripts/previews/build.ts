@@ -74,6 +74,17 @@ function collectSourceSnapshot(example: GeneratedExample, workDir: string): Prom
   ).then((entries) => Object.fromEntries(entries.filter((entry): entry is [string, string] => entry !== undefined)));
 }
 
+async function patchTurbopackPreviewConfig(workDir: string, rawConfig: string): Promise<void> {
+  // Turbopack requires symlinked monorepo node_modules to live inside `turbopack.root`; the source snapshot keeps the clean user config.
+  const patchedConfig = rawConfig
+    .replace(
+      'import i18nWorks from "@i18n-works/bundler-turbopack";',
+      'import { withTurbopack } from "@i18n-works/bundler-turbopack";',
+    )
+    .replace("turbopack: i18nWorks(),", `turbopack: withTurbopack({ root: ${JSON.stringify(REPO_ROOT)} }),`);
+  await writeFile(path.join(workDir, "next.config.mjs"), patchedConfig, "utf8");
+}
+
 /** Builds a generated example into static assets under `documentation/public/previews/<key>/`. */
 export async function buildPreviewExample(
   key: ExampleKey,
@@ -82,10 +93,12 @@ export async function buildPreviewExample(
   const example = await generateExample(key, options.version);
   const runner = options.runCommand ?? runShellCommand;
   const previewsRoot = options.previewsRoot ?? PREVIEWS_ROOT;
-  const workDir = await mkdtemp(path.join(os.tmpdir(), `i18n-works-preview-${key}-`));
+  const workParent = key === "turbopack" ? REPO_ROOT : os.tmpdir();
+  const workDir = await mkdtemp(path.join(workParent, `.i18n-works-preview-${key}-`));
 
   try {
     await writeGeneratedExample(workDir, example.files);
+    if (key === "turbopack") await patchTurbopackPreviewConfig(workDir, example.files["next.config.mjs"]);
     await prepareNodeModules(workDir, example.exampleDir, runner);
     runner(example.buildCommand, workDir);
 

@@ -1,0 +1,79 @@
+{
+  "name": "@i18n-works/bundler-turbopack",
+  "version": "0.1.71",
+  "description": "Turbopack plugin for i18n-works: extracts, translates and serves UI strings from source files",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "next",
+    "nextjs",
+    "translation",
+    "turbopack",
+    "turbopack-loader"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/bundler-turbopack#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/bundler-turbopack"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./loader": {
+      "types": "./dist/loader.d.cts",
+      "require": "./dist/loader.cjs",
+      "default": "./dist/loader.cjs"
+    },
+    "./runtime-loader": {
+      "types": "./dist/runtime-loader.d.cts",
+      "require": "./dist/runtime-loader.cjs",
+      "default": "./dist/runtime-loader.cjs"
+    },
+    "./virtual-runtime": {
+      "types": "./dist/virtual-runtime.d.ts",
+      "import": "./dist/virtual-runtime.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/compiler": "0.1.71",
+    "@i18n-works/core": "0.1.71",
+    "@i18n-works/runtime": "0.1.71",
+    "@i18n-works/unplugin": "0.1.71"
+  },
+  "devDependencies": {
+    "rollup-plugin-visualizer": "7.3.0",
+    "tsdown": "0.23.10"
+  },
+  "peerDependencies": {
+    "next": ">=15.3.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

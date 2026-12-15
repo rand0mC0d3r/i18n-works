@@ -1,7 +1,7 @@
 {
   "name": "i18n-works",
   "version": "0.1.71",
-  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Rollup, webpack and rspack, with adapters for Svelte, Vue and Astro sources",
+  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack, with adapters for Svelte, Vue and Astro sources",
   "keywords": [
     "ai",
     "astro",
@@ -11,6 +11,8 @@
     "i18n",
     "internationalization",
     "localization",
+    "parcel",
+    "parcel2",
     "preact",
     "react",
     "rolldown",
@@ -19,12 +21,13 @@
     "solid",
     "svelte",
     "translation",
+    "turbopack",
     "vite",
     "vite-plugin",
     "vue",
     "webpack"
   ],
-  "homepage": "https://github.com/rand0mC0d3r/i18n-works#readme",
+  "homepage": "https://www.i18n-works.com/",
   "bugs": {
     "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
   },
@@ -108,12 +111,17 @@
   "devDependencies": {
     "@i18n-works/bundler-bun": "0.1.71",
     "@i18n-works/bundler-esbuild": "0.1.71",
+    "@i18n-works/bundler-parcel": "0.1.71",
     "@i18n-works/bundler-rollup": "0.1.71",
     "@i18n-works/bundler-rspack": "0.1.71",
+    "@i18n-works/bundler-turbopack": "0.1.71",
     "@i18n-works/bundler-webpack": "0.1.71",
     "@i18n-works/framework-astro": "0.1.71",
     "@i18n-works/framework-svelte": "0.1.71",
     "@i18n-works/framework-vue": "0.1.71",
+    "@parcel/config-default": "2.16.4",
+    "@parcel/core": "2.16.4",
+    "@parcel/source-map": "2.1.1",
     "@rspack/core": "2.3.7",
     "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
@@ -124,11 +132,11 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.56.0",
     "rolldown": "1.5.0",
-    "rollup": "4.71.0",
-    "svelte": "5.61.0",
+    "rollup": "4.71.1",
+    "svelte": "5.61.1",
     "tsdown": "0.23.10",
     "typescript": "7.1.1-rc",
-    "vite": "8.4.3",
+    "vite": "8.4.4",
     "vitest": "5.1.2",
     "vue": "3.5.47",
     "webpack": "5.113.0"
@@ -136,6 +144,9 @@
   "peerDependencies": {
     "rolldown": ">=1.0.0-rc.4",
     "vite": ">=4.4.0"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
   },
   "engines": {
     "node": ">=22.18.0"

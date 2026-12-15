@@ -19,8 +19,10 @@ const PREBUILT_CATALOG_KEYS = EXAMPLE_KEYS.filter((key) => key !== "analog" && k
 
 describe("generateExample preview registry", () => {
   it("covers all framework and bundler preview guides and validates keys", () => {
-    expect(EXAMPLE_KEYS).toHaveLength(18);
+    expect(EXAMPLE_KEYS).toHaveLength(20);
     expect(isExampleKey("react")).toBeTruthy();
+    expect(isExampleKey("parcel")).toBeTruthy();
+    expect(isExampleKey("turbopack")).toBeTruthy();
     expect(isExampleKey("tanstack-start")).toBeTruthy();
     expect(isExampleKey("unknown")).toBeFalsy();
   });

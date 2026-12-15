@@ -1,0 +1,116 @@
+---
+title: Install with Parcel 2
+description: Set up i18n-works in a project that builds with Parcel 2. Add the @i18n-works/bundler-parcel resolver and transformer to .parcelrc, then import t from virtual:i18n-works.
+icon: parcel
+---
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
+
+![Four-step Hello World setup for Parcel 2 with i18n-works](../../../../assets/i18n-works/installation/parcel.jpg)
+
+Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the Parcel 2 steps on this page.
+
+## Install the Parcel 2 plugin
+
+Install the plugin, Parcel 2 and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI:
+
+```sh
+npm install -D @i18n-works/bundler-parcel parcel i18n-works
+```
+
+Requires Parcel 2.9 or later and Node.js 22.18 or later. If your package manager resolves `@lezer/lr` `1.4.14` under `@parcel/core` `2.16.x`, pin `"overrides": { "@lezer/lr": "1.4.13" }` in `package.json` (see [Version notes](../../../reference/version-notes/)).
+
+## Create the options file
+
+Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). Parcel 2 has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+
+```js title="i18n-works.config.js"
+import { hosted, HostedService } from "i18n-works";
+
+export default {
+  locales: ["en", "de", "fr"],
+  sourceLocale: "en",
+  provider: hosted(HostedService.Anthropic, process.env.ANTHROPIC_API_KEY, "claude-haiku-5-5"),
+};
+```
+
+## Add the plugin to `.parcelrc`
+
+Create `.parcelrc` in the project root so Parcel resolves `virtual:i18n-works` and runs the i18n-works transformer before its default JavaScript/TypeScript transformer:
+
+```json title=".parcelrc"
+{
+  "extends": "@parcel/config-default",
+  "resolvers": ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+  "transformers": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": ["./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs", "..."]
+  }
+}
+```
+
+Parcel 2.9+ allows relative plugin paths in the project's `.parcelrc` without requiring separate `parcel-resolver-*` / `parcel-transformer-*` package names. You can also generate the same object programmatically with `i18nWorks().parcelrc(process.cwd())` from `@i18n-works/bundler-parcel`.
+
+## Use t() in your code
+
+```js title="src/main.js"
+import { t, tt } from "virtual:i18n-works";
+
+const name = "Ada";
+const count = 3;
+
+document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt("{count} files", { count })}`;
+```
+
+Keep each `t()` call to one string literal. See [Writing strings](../../../how-it-works/writing-strings/) for the rest of the helpers.
+
+## Scripts
+
+Add the build and dev scripts to `package.json`, and read `.env.local` for the keys:
+
+```json title="package.json"
+{
+  "scripts": {
+    "dev": "node --env-file=.env.local node_modules/parcel/lib/bin.js index.html",
+    "build": "node --env-file=.env.local node_modules/parcel/lib/bin.js build index.html"
+  }
+}
+```
+
+## Runtime delivery
+
+To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Parcel splits each `.i18n-works/locales/<locale>.json` catalogue into its own lazy chunk. Import `setLocale` from the same virtual module:
+
+```js title="src/main.js"
+import { setLocale, t } from "virtual:i18n-works";
+
+document.querySelector("#de").addEventListener("click", () => setLocale("de"));
+document.body.textContent = t("Save");
+```
+
+See [Runtime locale switcher](../../../guides/runtime-locale-switcher/) for a full switcher.
+
+## One locale per CI job
+
+With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and pass `--dist-dir dist/$I18N_WORKS_LOCALE` to `parcel build`. Both the resolver and transformer register `I18N_WORKS_LOCALE` as an environment invalidation key so Parcel's cache refreshes automatically. See [CI builds per locale](../../../guides/ci-builds/):
+
+```sh
+I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/parcel/lib/bin.js build index.html --dist-dir dist/de
+```
+
+## Watch mode
+
+`parcel index.html` and `parcel watch index.html` rebuild when source files, `.i18n-works/locales/<locale>.json`, or `i18n-works.config.js` change. A change to `i18n-works.config.js` reloads the options automatically, and a hand edit to a catalogue file is kept as that locale's translation on the next rebuild.
+
+## Live preview
+
+Try the generated Parcel 2 example running `@i18n-works/bundler-parcel` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+
+<ExamplePreview example="parcel" />
+
+## Example
+
+The [Parcel 2 example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-parcel) in the repository builds a small page with this setup.
+
+## Next steps
+
+Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).

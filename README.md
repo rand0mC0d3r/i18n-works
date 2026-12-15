@@ -14,9 +14,9 @@
 
 ![i18n-works](images/presentation/hero-showcase.jpg)
 
-A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack and Bun connect it to your build, and framework adapters handle framework-specific source files.
+A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack connect it to your build, and framework adapters handle framework-specific source files.
 
-- Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack and Bun.
+- Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack.
 - Framework-neutral WordPress REST integration: `@i18n-works/cms-wordpress` can read posts, pages and custom REST endpoints without PHP tooling.
 - Works with React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
 - Supports multiple AI providers for translation, including OpenAI and others.
@@ -33,16 +33,18 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code are separate `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli` packages. Each bundler has its own plugin package, and all of them share `@i18n-works/unplugin`.
 
-| Bundler | Plugin package                              |
-| ------- | ------------------------------------------- |
-| Vite    | `i18n-works`, or `@i18n-works/bundler-vite` |
-| esbuild | `@i18n-works/bundler-esbuild`               |
-| Rollup  | `@i18n-works/bundler-rollup`                |
-| webpack | `@i18n-works/bundler-webpack`               |
-| rspack  | `@i18n-works/bundler-rspack`                |
-| Bun     | `@i18n-works/bundler-bun`                   |
+| Bundler   | Plugin package                              |
+| --------- | ------------------------------------------- |
+| Vite      | `i18n-works`, or `@i18n-works/bundler-vite` |
+| esbuild   | `@i18n-works/bundler-esbuild`               |
+| Rollup    | `@i18n-works/bundler-rollup`                |
+| webpack   | `@i18n-works/bundler-webpack`               |
+| rspack    | `@i18n-works/bundler-rspack`                |
+| Bun       | `@i18n-works/bundler-bun`                   |
+| Parcel 2  | `@i18n-works/bundler-parcel`                |
+| Turbopack | `@i18n-works/bundler-turbopack`             |
 
-Next.js is supported through the webpack bundler adapter. Turbopack builds are not supported.
+Next.js is supported with Turbopack through `@i18n-works/bundler-turbopack`, or with webpack through `@i18n-works/framework-next`.
 
 ### Frameworks
 
@@ -105,7 +107,7 @@ tpick(
 ## Known Limitations
 
 - The project is currently in beta, so some configuration options and file formats may change.
-- Bundlers: Vite, esbuild, Rollup, webpack, rspack and Bun are supported. Next.js uses `@i18n-works/framework-next` with webpack.
+- Bundlers: Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack are supported. Next.js uses `@i18n-works/bundler-turbopack` for Turbopack builds or `@i18n-works/framework-next` for webpack builds.
 - Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://www.i18n-works.com/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.

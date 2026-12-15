@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install i18n-works with your package manager, add your API key, create the options file, then follow the guide for your framework or your bundler (Vite, esbuild, Rollup, webpack, rspack or Bun).
+description: Install i18n-works with your package manager, add your API key, create the options file, then follow the guide for your framework or your bundler (Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 or Turbopack).
 icon: download
 ---
 
@@ -47,7 +47,7 @@ bun add -D i18n-works
 
 You install `i18n-works` for the Vite plugin, engine, runtime and CLI. Framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-analog`, `@i18n-works/framework-next`) are optional and are not installed unless you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
 
-- Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later** or **Bun 1.2.22 or later**. Vite and rolldown are peer dependencies for the Vite path, and your package manager normally installs rolldown for you. Vite 8 is the most tested.
+- Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later**, **Bun 1.2.22 or later**, **Parcel 2.9 or later** or **Turbopack (Next.js 15.3+)**. Vite and rolldown are peer dependencies for the Vite path, and your package manager normally installs rolldown for you. Vite 8 is the most tested.
 - Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
 - Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Bundler guides install their own bundler plugin.
 
@@ -66,7 +66,7 @@ Put the key in `.env.local` and keep that file out of git:
 
 ## 3. Create the options file
 
-All plugin options go in an `i18n-works.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack, rspack or Bun. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
+All plugin options go in an `i18n-works.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 or Turbopack. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
 
 The example below reads keys from the environment. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach the process:
 
@@ -124,14 +124,16 @@ Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before 
 
 ### Install by bundler
 
-| Bundler | Guide                 | Use it when                                                          | Example                                                                                                     |
-| ------- | --------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Vite    | [Vite](./vite/)       | You want the default bundler, or no framework plugin.                | [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite)       |
-| esbuild | [esbuild](./esbuild/) | You build with esbuild, for example a script or a small bundle.      | [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild) |
-| Rollup  | [Rollup](./rollup/)   | You build a library or an app with a Rollup config.                  | [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup)   |
-| webpack | [webpack](./webpack/) | Your project already has a webpack config.                           | [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) |
-| rspack  | [rspack](./rspack/)   | You build with rspack, a webpack-compatible bundler written in Rust. | [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack)   |
-| Bun     | [Bun](./bun/)         | You build with `Bun.build`, the bundler built into the Bun runtime.  | [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun)         |
+| Bundler   | Guide                     | Use it when                                                                     | Example                                                                                                         |
+| --------- | ------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Vite      | [Vite](./vite/)           | You want the default bundler, or no framework plugin.                           | [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite)           |
+| esbuild   | [esbuild](./esbuild/)     | You build with esbuild, for example a script or a small bundle.                 | [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild)     |
+| Rollup    | [Rollup](./rollup/)       | You build a library or an app with a Rollup config.                             | [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup)       |
+| webpack   | [webpack](./webpack/)     | Your project already has a webpack config.                                      | [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack)     |
+| rspack    | [rspack](./rspack/)       | You build with rspack, a webpack-compatible bundler written in Rust.            | [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack)       |
+| Bun       | [Bun](./bun/)             | You build with `Bun.build`, the bundler built into the Bun runtime.             | [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun)             |
+| Parcel 2  | [Parcel 2](./parcel/)     | You build with Parcel 2 and `.parcelrc`.                                        | [`examples/bundler-parcel/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-parcel)       |
+| Turbopack | [Turbopack](./turbopack/) | You build Next.js 15.3+ or 16 with Turbopack instead of `next build --webpack`. | [`examples/bundler-turbopack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) |
 
 Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.
 
@@ -169,4 +171,4 @@ bun run build    # production build into examples/framework-react/dist
 
 The example reads provider keys from `examples/framework-react/.env.local`.
 
-The other framework examples, including Next.js, the bundler examples (`examples/bundler-vite/`, `examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/`, `examples/bundler-rspack/` and `examples/bundler-bun/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).
+The other framework examples, including Next.js, the bundler examples (`examples/bundler-vite/`, `examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/`, `examples/bundler-rspack/`, `examples/bundler-bun/`, `examples/bundler-parcel/` and `examples/bundler-turbopack/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).

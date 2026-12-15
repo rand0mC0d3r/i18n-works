@@ -10,7 +10,7 @@ export default withI18nWorks({
 });
 ```
 
-Next.js Turbopack does not execute webpack plugins. Use the webpack bundler for builds and development:
+Next.js Turbopack does not execute webpack plugins. For Turbopack builds (Next.js 15.3+ and 16), use [`@i18n-works/bundler-turbopack`](https://www.npmjs.com/package/@i18n-works/bundler-turbopack) instead. To use this webpack adapter, pass `--webpack`:
 
 ```sh
 next dev --webpack

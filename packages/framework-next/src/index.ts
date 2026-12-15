@@ -31,8 +31,8 @@ export interface NextConfig {
 /**
  * Adds i18n-works to a Next.js webpack configuration while preserving an existing webpack hook.
  *
- * Next.js Turbopack does not execute webpack plugins. Build with `next build --webpack` (and run the dev server with
- * `next dev --webpack`) when using this adapter.
+ * Next.js Turbopack does not execute webpack plugins. Use `@i18n-works/bundler-turbopack` for Turbopack builds, or
+ * build with `next build --webpack` (and run the dev server with `next dev --webpack`) when using this adapter.
  */
 export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
   const previousWebpack = nextConfig.webpack;

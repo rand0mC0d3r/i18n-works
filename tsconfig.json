@@ -34,8 +34,14 @@
       "@i18n-works/bundler-vite": ["./packages/bundler-vite/src/index.ts"],
       "@i18n-works/bundler-bun": ["./packages/bundler-bun/src/index.ts"],
       "@i18n-works/bundler-esbuild": ["./packages/bundler-esbuild/src/index.ts"],
+      "@i18n-works/bundler-parcel": ["./packages/bundler-parcel/src/index.ts"],
+      "@i18n-works/bundler-parcel/resolver": ["./packages/bundler-parcel/src/resolver.ts"],
+      "@i18n-works/bundler-parcel/transformer": ["./packages/bundler-parcel/src/transformer.ts"],
       "@i18n-works/bundler-rollup": ["./packages/bundler-rollup/src/index.ts"],
       "@i18n-works/bundler-rspack": ["./packages/bundler-rspack/src/index.ts"],
+      "@i18n-works/bundler-turbopack": ["./packages/bundler-turbopack/src/index.ts"],
+      "@i18n-works/bundler-turbopack/loader": ["./packages/bundler-turbopack/src/loader.ts"],
+      "@i18n-works/bundler-turbopack/runtime-loader": ["./packages/bundler-turbopack/src/runtime-loader.ts"],
       "@i18n-works/bundler-webpack": ["./packages/bundler-webpack/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]

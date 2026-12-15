@@ -32,7 +32,7 @@ import StackCard from "../../components/StackCard.astro";
   <LatestEdition />
   <ul class="landing-highlights" aria-label="Key capabilities">
     <li>
-      <strong>6</strong> bundlers
+      <strong>8</strong> bundlers
     </li>
     <li>
       <strong>13</strong> frameworks
@@ -62,7 +62,7 @@ Each bundler has its own plugin, and all of them share the same engine and `i18n
 
 <div class="stack-grid not-content">
   <StackCard title="Vite" icon="vite" badge="4.4 – 8.4" href="./getting-started/installation/vite/">
-    Tested with Vite 4.4.0 to 8.4.3. Install <code>i18n-works</code> for the Vite plugin, engine, runtime, and CLI.
+    Tested with Vite 4.4.0 to 8.4.4. Install <code>i18n-works</code> for the Vite plugin, engine, runtime, and CLI.
   </StackCard>
   <StackCard title="Bun" icon="bun" badge="1.2.22+" href="./getting-started/installation/bun/">
     Requires Bun 1.2.22 or later, through <code>@i18n-works/bundler-bun</code>, with <code>Bun.build</code>.
@@ -70,11 +70,17 @@ Each bundler has its own plugin, and all of them share the same engine and `i18n
   <StackCard title="esbuild" icon="esbuild" badge="0.17+" href="./getting-started/installation/esbuild/">
     Requires esbuild 0.17.0 or later, through <code>@i18n-works/bundler-esbuild</code>. Tested against 0.28.
   </StackCard>
+  <StackCard title="Parcel 2" icon="parcel" badge="2.9+" href="./getting-started/installation/parcel/">
+    Requires Parcel 2.9 or later, through <code>@i18n-works/bundler-parcel</code>. Tested against 2.16.4.
+  </StackCard>
   <StackCard title="Rollup" icon="rollup" badge="4.0+" href="./getting-started/installation/rollup/">
     Requires Rollup 4.0.0 or later, through <code>@i18n-works/bundler-rollup</code>. Tested against 4.71.
   </StackCard>
   <StackCard title="rspack" icon="rspack" badge="2.0+" href="./getting-started/installation/rspack/">
     Requires rspack 2.0.0 or later, through <code>@i18n-works/bundler-rspack</code>. Tested against 2.3.7.
+  </StackCard>
+  <StackCard title="Turbopack" icon="turbopack" badge="Next 15.3+" href="./getting-started/installation/turbopack/">
+    Requires Next.js 15.3+ (default in Next.js 16), through <code>@i18n-works/bundler-turbopack</code>.
   </StackCard>
   <StackCard title="webpack" icon="webpack" badge="5.61+" href="./getting-started/installation/webpack/">
     Requires webpack 5.61.0 or later, through <code>@i18n-works/bundler-webpack</code>. Tested against 5.113.
@@ -96,7 +102,8 @@ Framework support is separate from bundler support. These frameworks were tested
     Tested with Vite, no framework plugin needed.
   </StackCard>
   <StackCard title="Next.js" icon="next" badge="15+" href="./getting-started/installation/next/">
-    Configuration adapter for Next.js 15+ with webpack. Turbopack is not supported.
+    Supported with webpack (<code>@i18n-works/framework-next</code>) or Turbopack (
+    <code>@i18n-works/bundler-turbopack</code>).
   </StackCard>
   <StackCard
     title="Plain TypeScript"

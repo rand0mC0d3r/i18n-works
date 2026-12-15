@@ -26,8 +26,10 @@ updates:
     directories:
       - "/documentation"
       - "/examples/bundler-esbuild"
+      - "/examples/bundler-parcel"
       - "/examples/bundler-rollup"
       - "/examples/bundler-rspack"
+      - "/examples/bundler-turbopack"
       - "/examples/bundler-vite"
       - "/examples/bundler-webpack"
       - "/examples/framework-analog"

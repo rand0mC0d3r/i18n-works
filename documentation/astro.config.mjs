@@ -27,7 +27,7 @@ export default defineConfig({
     starlight({
       title: "i18n-works",
       description:
-        "AI-powered build-time and runtime localization for JavaScript applications, with stable message IDs and support for Vite, esbuild, Rollup, webpack, rspack, Bun and major frameworks.",
+        "AI-powered build-time and runtime localization for JavaScript applications, with stable message IDs and support for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2, Turbopack and major frameworks.",
       head: [
         { tag: "meta", attrs: { name: "robots", content: "index, follow" } },
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
@@ -105,6 +105,8 @@ export default defineConfig({
                 { label: "webpack", slug: "getting-started/installation/webpack" },
                 { label: "rspack", slug: "getting-started/installation/rspack" },
                 { label: "Bun", slug: "getting-started/installation/bun" },
+                { label: "Parcel 2", slug: "getting-started/installation/parcel" },
+                { label: "Turbopack", slug: "getting-started/installation/turbopack" },
               ],
             },
             {

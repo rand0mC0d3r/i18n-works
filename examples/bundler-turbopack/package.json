@@ -1,0 +1,34 @@
+{
+  "name": "turbopack-example",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "build:de": "I18N_WORKS_LOCALE=de next build",
+    "dev": "next dev",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@i18n-works/bundler-turbopack": "file:../../packages/bundler-turbopack",
+    "i18n-works": "file:../..",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
+    "@i18n-works/cli": "file:../../packages/cli",
+    "@i18n-works/compiler": "file:../../packages/compiler",
+    "@i18n-works/core": "file:../../packages/core",
+    "@i18n-works/providers": "file:../../packages/providers",
+    "@i18n-works/runtime": "file:../../packages/runtime",
+    "@i18n-works/unplugin": "file:../../packages/unplugin"
+  }
+}

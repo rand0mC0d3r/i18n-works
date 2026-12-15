@@ -32,6 +32,7 @@ interface BundlerSpec {
   pkgScripts: Record<string, string>;
   pluginPkg: string;
   scriptTag: string;
+  staticAssets?: readonly string[];
   title: string;
 }
 
@@ -70,7 +71,9 @@ async function createBundlerExample(version: string, spec: BundlerSpec): Promise
     outDir: "dist",
     previewPath: previewPathFor(spec.key),
     sourceFiles: [spec.entryFile, "src/main.js", "i18n-works.config.js", ".i18n-works/locales/de.json"],
-    staticAssets: ["index.html", "styles.css"],
+    ...(spec.staticAssets === undefined
+      ? { staticAssets: ["index.html", "styles.css"] }
+      : { staticAssets: spec.staticAssets }),
     title: spec.title,
     version,
   };
@@ -197,6 +200,39 @@ export default {
     pluginPkg: "@i18n-works/bundler-rspack",
     scriptTag: '<script defer src="./main.js"></script>',
     title: "i18n-works — rspack live example",
+  });
+}
+
+export function generateParcelExample(version: string): Promise<GeneratedExample> {
+  return createBundlerExample(version, {
+    buildCommand: "npm run build",
+    configFiles: {
+      ".parcelrc": `${JSON.stringify(
+        {
+          extends: "@parcel/config-default",
+          resolvers: ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+          transformers: {
+            "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+              "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
+              "...",
+            ],
+          },
+        },
+        null,
+        2,
+      )}\n`,
+    },
+    description: "Generated Parcel 2 example running i18n-works with live runtime locale switching.",
+    devDependencies: { parcel: "2.16.4" },
+    entryFile: ".parcelrc",
+    exampleDir: "bundler-parcel",
+    eyebrow: "Parcel 2 live example",
+    key: "parcel",
+    pkgScripts: { build: "parcel build index.html --public-url ./ --no-cache" },
+    pluginPkg: "@i18n-works/bundler-parcel",
+    scriptTag: '<script type="module" src="./src/main.js"></script>',
+    staticAssets: [],
+    title: "i18n-works — Parcel 2 live example",
   });
 }
 

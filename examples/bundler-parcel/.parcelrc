@@ -1,0 +1,10 @@
+{
+  "extends": "@parcel/config-default",
+  "resolvers": ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+  "transformers": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+      "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
+      "..."
+    ]
+  }
+}

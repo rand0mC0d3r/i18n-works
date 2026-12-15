@@ -8,7 +8,7 @@ import ExamplePreview from "../../../../components/ExamplePreview.astro";
 
 ![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)
 
-Complete [steps 1 to 3](../) first. Next.js support uses the webpack plugin, so Turbopack builds and development servers are not supported.
+Complete [steps 1 to 3](../) first. This guide covers `@i18n-works/framework-next` using the webpack bundler (`next build --webpack`). To build Next.js 15.3+ or 16 with **Turbopack** instead, see the [Turbopack guide](../turbopack/).
 
 ## Install the adapter
 
@@ -45,7 +45,7 @@ export default withI18nWorks({
 
 ## Run webpack explicitly
 
-Next.js 16 may select Turbopack by default. Use the webpack flags on build and development commands:
+Next.js 16 selects Turbopack by default. Pass `--webpack` when using `@i18n-works/framework-next`, or switch to [`@i18n-works/bundler-turbopack`](../turbopack/) to keep Turbopack:
 
 ```sh
 next dev --webpack

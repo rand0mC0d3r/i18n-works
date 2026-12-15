@@ -28,6 +28,8 @@ const BUNDLERS: BundlerOption[] = [
   { id: "webpack", label: "webpack", icon: "webpack" },
   { id: "rspack", label: "rspack", icon: "rspack" },
   { id: "bun", label: "Bun", icon: "bun" },
+  { id: "parcel", label: "Parcel 2", icon: "parcel" },
+  { id: "turbopack", label: "Turbopack", icon: "turbopack" },
 ];
 
 const FRAMEWORKS: FrameworkOption[] = [
@@ -665,7 +667,7 @@ export default defineConfig({
 
 <script>
   type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
-  type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun";
+  type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun" | "parcel" | "turbopack";
   type Framework = "standard" | "svelte" | "vue" | "astro" | "analog" | "next";
 
   interface BuildResult {
@@ -706,7 +708,7 @@ export default defineConfig({
       };
     }
 
-    if (framework === "next") {
+    if (framework === "next" && bundler !== "turbopack") {
       return {
         command: `${prefix.prod} i18n-works @i18n-works/framework-next`,
         configFile: "next.config.mjs",
@@ -716,7 +718,7 @@ export default withI18nWorks({
   reactStrictMode: true,
 });`,
         noteHtml:
-          "Uses Next.js 15+ with the webpack bundler (<code>next build --webpack</code>). Turbopack is not supported.",
+          "Uses Next.js 15+ with the webpack bundler (<code>next build --webpack</code>). Pick Turbopack above for Next.js Turbopack builds.",
         guideHref: "./getting-started/installation/next/",
         guideLabel: "Open Next.js install guide",
       };
@@ -727,7 +729,17 @@ export default withI18nWorks({
     let configCode = "";
     let noteHtml = "";
     let guideHref = `./getting-started/installation/${bundler}/`;
-    let guideLabel = `Open ${bundler === "vite" ? "Vite" : bundler === "rollup" ? "Rollup" : bundler === "bun" ? "Bun" : bundler} install guide`;
+    const bundlerNames: Record<Bundler, string> = {
+      vite: "Vite",
+      esbuild: "esbuild",
+      rollup: "Rollup",
+      webpack: "webpack",
+      rspack: "rspack",
+      bun: "Bun",
+      parcel: "Parcel 2",
+      turbopack: "Turbopack",
+    };
+    let guideLabel = `Open ${bundlerNames[bundler]} install guide`;
 
     if (bundler === "vite") {
       packages.push("i18n-works");
@@ -803,6 +815,31 @@ await Bun.build({
   outdir: "dist",
   plugins: [i18nWorks()],
 });`;
+    } else if (bundler === "parcel") {
+      packages.push("@i18n-works/bundler-parcel", "parcel", "i18n-works");
+      noteHtml =
+        "Requires Parcel 2.9+ and Node.js 22.18+. Registers the resolver and transformer in <code>.parcelrc</code>.";
+      configFile = ".parcelrc";
+      configCode = `{
+  "extends": "@parcel/config-default",
+  "resolvers": ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+  "transformers": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+      "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
+      "..."
+    ]
+  }
+}`;
+    } else if (bundler === "turbopack") {
+      packages.push("@i18n-works/bundler-turbopack", "i18n-works");
+      noteHtml =
+        "Requires Next.js 15.3+ (default in Next.js 16) and Node.js 22.18+. Wires Turbopack <code>rules</code> and <code>resolveAlias</code>.";
+      configFile = "next.config.mjs";
+      configCode = `import i18nWorks from "@i18n-works/bundler-turbopack";
+
+export default {
+  turbopack: i18nWorks(),
+};`;
     }
 
     if (framework === "svelte") {
@@ -974,8 +1011,11 @@ export default defineConfig({
           this.pm = value as PackageManager;
         } else if (group === "bundler") {
           this.bundler = value as Bundler;
-          if (this.framework === "next" && this.bundler !== "webpack") {
+          if (this.framework === "next" && this.bundler !== "webpack" && this.bundler !== "turbopack") {
             this.framework = "standard";
+          }
+          if (this.bundler === "turbopack") {
+            this.framework = "next";
           }
           if (this.framework === "analog" && this.bundler !== "vite") {
             this.framework = "standard";
@@ -985,7 +1025,7 @@ export default defineConfig({
           }
         } else if (group === "framework") {
           this.framework = value as Framework;
-          if (this.framework === "next") {
+          if (this.framework === "next" && this.bundler !== "turbopack") {
             this.bundler = "webpack";
           } else if (this.framework === "astro" || this.framework === "analog") {
             this.bundler = "vite";

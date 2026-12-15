@@ -49,15 +49,17 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Bundler adapters
 
-| Bundler | Package                                    | Peer dependency          | Status                          |
-| ------- | ------------------------------------------ | ------------------------ | ------------------------------- |
-| Vite    | `i18n-works` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x    |
-| esbuild | `@i18n-works/bundler-esbuild`              | `esbuild` `>=0.17.0`     | Supported                       |
-| Rollup  | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.71  |
-| webpack | `@i18n-works/bundler-webpack`              | `webpack` `>=5.61.0`     | Supported, tested against 5.113 |
-| rspack  | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7 |
-| Bun     | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                       |
-| Next.js | `@i18n-works/framework-next`               | `next` `>=15.0.0`        | Supported with webpack only     |
+| Bundler   | Package                                    | Peer dependency          | Status                                                     |
+| --------- | ------------------------------------------ | ------------------------ | ---------------------------------------------------------- |
+| Vite      | `i18n-works` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x                               |
+| esbuild   | `@i18n-works/bundler-esbuild`              | `esbuild` `>=0.17.0`     | Supported                                                  |
+| Rollup    | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.71                             |
+| webpack   | `@i18n-works/bundler-webpack`              | `webpack` `>=5.61.0`     | Supported, tested against 5.113                            |
+| rspack    | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7                            |
+| Bun       | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                                                  |
+| Parcel 2  | `@i18n-works/bundler-parcel`               | `@parcel/core` `>=2.9.0` | Supported, tested against 2.16.4                           |
+| Turbopack | `@i18n-works/bundler-turbopack`            | `next` `>=15.3.0`        | Supported, tested against 16.5.2                           |
+| Next.js   | `@i18n-works/framework-next`               | `next` `>=15.0.0`        | Supported with webpack (see Turbopack above for Turbopack) |
 
 `@i18n-works/unplugin` holds the bundler-neutral build logic that the bundler plugins share. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
 

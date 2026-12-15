@@ -6,6 +6,7 @@ export const PAGE_ICON_NAMES = [
   "bun",
   "esbuild",
   "next",
+  "parcel",
   "preact",
   "react",
   "react-router",
@@ -14,6 +15,7 @@ export const PAGE_ICON_NAMES = [
   "solid",
   "svelte",
   "tanstack-start",
+  "turbopack",
   "typescript",
   "vite",
   "vue",
@@ -153,6 +155,11 @@ export const PAGE_ICONS: Record<PageIconName, PageIconDefinition> = {
     lightColor: "#141d2b",
     svg: '<path fill-rule="evenodd" clip-rule="evenodd" d="M12 1a11 11 0 1 0 5.998 20.221L9.3 9.95V16.6H7.7V7.4h1.6l9.941 12.881A11 11 0 0 0 12 1Zm2.7 6.4h1.6v6.95l-1.6-2.07V7.4Z"/>',
   },
+  parcel: {
+    darkColor: "#e8b474",
+    lightColor: "#a86724",
+    svg: '<path d="M12 2 2.5 6.8v10.4L12 22l9.5-4.8V6.8L12 2Zm0 2.15 6.95 3.5-2.6 1.32L9.4 5.47 12 4.15ZM7.4 6.5l6.95 3.5-2.35 1.18L5.05 7.68 7.4 6.5ZM4.3 9.4l6.8 3.42v6.7L4.3 16.1V9.4Zm15.4 0v6.7l-6.8 3.42v-6.7l6.8-3.42Z"/>',
+  },
   preact: {
     darkColor: "#a78bfa",
     lightColor: "#673ab8",
@@ -192,6 +199,11 @@ export const PAGE_ICONS: Record<PageIconName, PageIconDefinition> = {
     darkColor: "#34d399",
     lightColor: "#0e8a62",
     svg: '<circle cx="18.2" cy="5.6" r="2.2" opacity="0.85"/><path d="M10.7 9.4C8.4 7.7 5.2 7.8 3 9.7c2.4-.5 4.8.1 6.7 1.6-2 .5-3.8 1.9-4.7 3.8 1.8-1 3.9-1.4 5.9-1-.3 2.3-.9 4.5-1.8 6.4h3.2c.6-2.3 1-4.8 1-7.2 1.8-.3 3.7.2 5.2 1.4-.8-1.9-2.4-3.3-4.3-3.9 1.8-1 4-1.2 6-.5-1.9-1.9-4.8-2.4-7.2-1.2.4-2.1-.3-4.3-1.8-5.7-.2 2-.1 4.1.5 6Z"/><path d="M3.5 21.4c2.4-1.5 5.4-2.2 8.5-2.2s6.1.7 8.5 2.2a.75.75 0 0 1-.4 1.4H3.9a.75.75 0 0 1-.4-1.4Z"/>',
+  },
+  turbopack: {
+    darkColor: "#f472b6",
+    lightColor: "#c02678",
+    svg: '<path d="M12 2a10 10 0 0 1 9.8 8h-3.1a7 7 0 0 0-6.7-5V2Z"/><path d="M21.8 14A10 10 0 0 1 12 22v-3a7 7 0 0 0 6.7-5h3.1Z" opacity="0.85"/><path d="M10 21.8A10 10 0 0 1 2 12h3a7 7 0 0 0 5 6.7v3.1Z" opacity="0.72"/><circle cx="12" cy="12" r="3.4"/>',
   },
   typescript: {
     darkColor: "#5da4f5",
