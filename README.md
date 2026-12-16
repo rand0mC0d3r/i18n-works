@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="semantic-release">
 </div>
 
-# i18n-works: bundler-independent i18n engine & CLI tools & 🤖
+# i18n-works: engine & CLI tools & 🤖
 
 ![i18n-works](images/presentation/hero-showcase.jpg)
 
