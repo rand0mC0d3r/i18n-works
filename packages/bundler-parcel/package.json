@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/bundler-parcel",
-  "version": "0.1.71",
+  "version": "0.1.72",
   "description": "Parcel 2 plugin for i18n-works: extracts, translates and serves UI strings from source files",
   "keywords": [
     "i18n",
@@ -17,9 +17,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/bundler-parcel",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/bundler-parcel"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -51,9 +51,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "0.1.71",
-    "@i18n-works/core": "0.1.71",
-    "@i18n-works/unplugin": "0.1.71",
+    "@i18n-works/compiler": "0.1.72",
+    "@i18n-works/core": "0.1.72",
+    "@i18n-works/unplugin": "0.1.72",
     "@parcel/plugin": "2.16.4",
     "@parcel/source-map": "2.1.1"
   },
