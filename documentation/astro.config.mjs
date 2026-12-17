@@ -203,6 +203,7 @@ export default defineConfig({
             { label: "Reliability", slug: "reliability" },
             { label: "Upgrading", slug: "upgrading" },
             { label: "Packages", slug: "reference/packages" },
+            { label: "Dist & bundle footprint", slug: "reference/dist-footprint" },
             { label: "Versioning and releases", slug: "reference/versioning" },
             { label: "Framework support", slug: "reference/framework-support" },
             { label: "Bundler matrix", slug: "reference/bundler-matrix" },

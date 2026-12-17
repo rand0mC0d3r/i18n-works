@@ -50,7 +50,7 @@ Each row shows what happens. The last column names how the behaviour is checked.
 
 ## Production builds
 
-In a production build, the plugin does not emit the hot-update listener. This is checked for each bundler in the built output. Source maps are written when the bundler's own setting is on. For Astro pages that ship no JavaScript, no map is written, so the smoke check skips the map check for them.
+In a production build, the plugin does not emit the hot-update listener. This is checked for each bundler in the built output. Source maps are written when the bundler's own setting is on. For Astro pages that ship no JavaScript, no map is written, so the smoke check skips the map check for them. For approximate `dist/` sizes and shipped runtime bundle costs per bundler and framework, see [Dist & bundle footprint](../dist-footprint/).
 
 ## Where the checks run
 

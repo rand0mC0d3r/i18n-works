@@ -62,6 +62,7 @@ export default defineConfig({
 
 - Build delivery in CI: set `I18N_WORKS_LOCALE=de npx vite build --outDir dist/de` once per locale in a matrix. Setting a locale translates only that locale. An unknown locale fails the build.
 - Runtime delivery: omit the provider to show source text until translations exist.
+- Dist & bundle footprint (`reference/dist-footprint`): plain `t("...")` in `build` delivery ships 0 B runtime; `runtime` delivery ships ~38.2 KB min (~11.8 KB gzip) plus per-locale catalogues; framework adapters add 0 B to client bundles; installed `@i18n-works/*` `dist/` totals 163–179 KB across all bundler/framework combinations.
 
 ### Runtime API (`virtual:i18n-works`, runtime delivery only)
 

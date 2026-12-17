@@ -19,9 +19,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/next",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/next"
   },
   "files": [
     "dist"

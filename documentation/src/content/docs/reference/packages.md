@@ -6,7 +6,7 @@ icon: npm
 
 ![Modular architecture of the 14 i18n-works npm packages across umbrella bundler subpaths, shared engine, framework integrations and CMS integrations](../../../assets/i18n-works/packages-architecture.jpg)
 
-i18n-works is published as fourteen npm packages. The `i18n-works` umbrella package is bundler-neutral: install `i18n-works` and import your bundler plugin from `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun` (all bundler peers are optional). Framework adapters, Parcel 2, Next.js and CMS integrations are installed only when you use them.
+i18n-works is published as fourteen npm packages. The `i18n-works` umbrella package is bundler-neutral: install `i18n-works` and import your bundler plugin from `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun` (all bundler peers are optional). Framework adapters, Parcel 2, Next.js and CMS integrations are installed only when you use them. For exact package `dist/` sizes, transitive `node_modules` weight, and browser bundle costs across bundler and framework permutations, see [Dist & bundle footprint](../dist-footprint/).
 
 ## The packages
 

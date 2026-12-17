@@ -22,6 +22,8 @@ flowchart TD
 | Only the chosen locale is translated | Yes, when a locale is set explicitly            | No, all configured locales     |
 | Unknown locale                       | Fails the build                                 | —                              |
 
+For shipped browser bundle sizes and `dist/` footprint across bundlers and frameworks, see [Dist & bundle footprint](../../reference/dist-footprint/).
+
 ## Build delivery
 
 Use `I18N_WORKS_LOCALE=de vite build` (on Windows, `cross-env I18N_WORKS_LOCALE=de vite build`) or `locale: "de"` in the plugin options, typically in a CI build matrix. When a locale is set explicitly, only that locale is translated during the build. Without one, all configured locales are translated. An unknown locale fails the build.
