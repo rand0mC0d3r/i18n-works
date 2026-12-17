@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
@@ -9,6 +8,7 @@ import { createUnplugin } from "unplugin";
 import type { UnpluginInstance, UnpluginOptions } from "unplugin";
 
 import { configureDevServer, hotUpdate } from "./dev-server.js";
+import { resolveInstalledPackage } from "./module-resolve.js";
 import type { LoadEnv, OptionsLoader } from "./options-file.js";
 import type { PluginSession } from "./session.js";
 import {
@@ -33,15 +33,6 @@ const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
 export interface CreateUnpluginOptions {
   /** When true, only transform files that already have indexed messages (used by Next.js webpack integration). */
   onlyIndexed?: boolean;
-}
-
-let cachedRuntimePackage: string | undefined;
-
-/** Resolves `@i18n-works/runtime` once so transformed files resolve without hoisting or umbrella dependencies. */
-function resolveRuntimePackage(): string | undefined {
-  cachedRuntimePackage ??=
-    typeof import.meta.resolve === "function" ? fileURLToPath(import.meta.resolve(FORMAT_MODULE)) : undefined;
-  return cachedRuntimePackage;
 }
 
 /** The parts of a webpack or rspack compiler that the plugin reads. Both expose them under `options`. */
@@ -291,7 +282,7 @@ export function createI18nWorksUnplugin(
       name: "i18n-works",
       resolveId(id): string | undefined {
         if (id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID) return RUNTIME_MODULE_ID;
-        if (id === FORMAT_MODULE) return resolveRuntimePackage();
+        if (id === FORMAT_MODULE) return resolveInstalledPackage();
         return undefined;
       },
       rollup: rollupOverrides(session, reload),

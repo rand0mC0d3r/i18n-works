@@ -1,8 +1,30 @@
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+import { FORMAT_MODULE } from "@i18n-works/compiler";
 
 const MODULE_NOT_FOUND_CODES = new Set(["ERR_MODULE_NOT_FOUND", "MODULE_NOT_FOUND"]);
+const resolvedPackages = new Map<string, null | string>();
+
+/**
+ * Resolves a package relative to `@i18n-works/unplugin` when its built entry exists on disk, caching the result.
+ * Returns `undefined` when the entry has not been built yet (for example in an unbuilt monorepo checkout).
+ */
+export function resolveInstalledPackage(specifier: string = FORMAT_MODULE): string | undefined {
+  const cached = resolvedPackages.get(specifier);
+  if (cached !== undefined) return cached ?? undefined;
+  let resolved: null | string = null;
+  try {
+    const candidate = fileURLToPath(import.meta.resolve(specifier));
+    if (existsSync(candidate)) resolved = candidate;
+  } catch {
+    resolved = null;
+  }
+  resolvedPackages.set(specifier, resolved);
+  return resolved ?? undefined;
+}
 
 /** True when a dynamic import or `createRequire.resolve` error indicates a missing module. */
 export function isModuleNotFound(error: unknown): boolean {

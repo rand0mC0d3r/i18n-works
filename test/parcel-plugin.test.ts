@@ -1,4 +1,4 @@
-import { rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -73,6 +73,16 @@ describe("parcel plugin config", () => {
 
 const DIR_SYMLINK_TYPE = process.platform === "win32" ? "junction" : "dir";
 
+async function installFakeRuntime(root: string): Promise<void> {
+  const dir = path.join(root, "node_modules", "@i18n-works", "runtime");
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    path.join(dir, "package.json"),
+    JSON.stringify({ main: "./index.js", name: "@i18n-works/runtime", version: "1.0.0" }),
+  );
+  await writeFile(path.join(dir, "index.js"), RUNTIME_STUB);
+}
+
 describe("parcel plugin resolver", () => {
   let root: string;
 
@@ -87,6 +97,7 @@ describe("parcel plugin resolver", () => {
   });
 
   it("resolves virtual:i18n-works and @i18n-works/runtime with relative catalogue paths and watch invalidations", async () => {
+    await installFakeRuntime(root);
     const resolver = readPluginConfig(createParcelResolver()) as ResolverConfigShape;
     const logger = createLogger();
 

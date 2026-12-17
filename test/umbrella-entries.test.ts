@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 import { FORMAT_MODULE } from "@i18n-works/compiler";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 
@@ -8,6 +11,15 @@ import rollupPlugin, { loadRollupConfig } from "../rollup.js";
 import rspackPlugin from "../rspack.js";
 import vitePlugin, { loadViteConfig } from "../vite.js";
 import webpackPlugin, { createWebpackPlugin } from "../webpack.js";
+
+/** Built runtime entry path; absent on a clean checkout before `bun run build`. */
+const BUILT_RUNTIME_ENTRY = fileURLToPath(new URL("../packages/runtime/dist/index.js", import.meta.url));
+
+function isExpectedRuntimeId(resolved: string | undefined): boolean {
+  return existsSync(BUILT_RUNTIME_ENTRY)
+    ? typeof resolved === "string" && resolved.includes("runtime")
+    : resolved === undefined;
+}
 
 describe("i18n-works umbrella entry points", () => {
   afterEach(() => {
@@ -26,7 +38,7 @@ describe("i18n-works umbrella entry points", () => {
       versions: {},
     });
     const resolveId = plugin.resolveId as (id: string) => string | undefined;
-    expect(resolveId(FORMAT_MODULE)).toMatch(/runtime/u);
+    expect(isExpectedRuntimeId(resolveId(FORMAT_MODULE))).toBeTruthy();
     expect(resolveId("unrelated-package")).toBeUndefined();
   });
 
