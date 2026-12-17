@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
+import { createBundlerRunner, loadNativeConfig } from "@i18n-works/build";
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createBundlerRunner, loadNativeConfig } from "@i18n-works/unplugin";
 
 import { createParcelrc, createParcelResolver, createParcelTransformer } from "./shared.js";
 import type { ParcelPluginInstance, ParcelrcConfig } from "./shared.js";

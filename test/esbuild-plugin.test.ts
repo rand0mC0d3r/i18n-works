@@ -3,10 +3,11 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { loadEsbuildConfig } from "@i18n-works/build";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { build } from "esbuild";
 import type { BuildResult, Plugin } from "esbuild";
-import i18nWorks, { loadEsbuildConfig } from "i18n-works/esbuild";
+import i18nWorks from "i18n-works/esbuild";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;

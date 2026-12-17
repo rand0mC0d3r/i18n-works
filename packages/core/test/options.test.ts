@@ -1,4 +1,11 @@
-import { validateOptions } from "../src/options.js";
+import { defineConfig, validateOptions } from "../src/options.js";
+
+describe("defineConfig", () => {
+  it("returns the provided options object unchanged", () => {
+    const options = { locales: ["en", "de"], sourceLocale: "en" };
+    expect(defineConfig(options)).toBe(options);
+  });
+});
 
 describe("validateOptions costs", () => {
   it("accepts a boolean costs option", () => {

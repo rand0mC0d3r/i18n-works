@@ -7,20 +7,11 @@ import { defineConfig } from "tsdown";
 import type { UserConfig } from "tsdown";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const CLIENT_DTS_SOURCE = path.join(REPO_ROOT, "packages/runtime/client.d.ts");
 
-const CLIENT_DTS = `declare module "virtual:i18n-works" {
-  export const locales: readonly string[];
-  export function getLocale(): string;
-  export function getVersion(): number;
-  export function resolveSupported(preferred?: readonly string[]): string;
-  export function setLocale(locale: string): Promise<void>;
-  export function subscribe(listener: (locale: string) => void): () => void;
-  export function t(source: string, values?: Record<string, unknown>): string;
-  export function tauto(source: string, hint: string): string;
-  export function tauto(source: string, values?: Record<string, unknown>, hint?: string): string;
-  export function tt(source: string, values?: Record<string, unknown>, hint?: string): string;
+function copyClientDts(pkgDir: string): Promise<void> {
+  return copyFile(CLIENT_DTS_SOURCE, path.join(pkgDir, "dist/client.d.ts"));
 }
-`;
 
 function analyzerPlugins(): VisualizerPlugin[] {
   return process.env["ANALYZE"] !== undefined && process.env["ANALYZE"] !== ""
@@ -80,6 +71,7 @@ function umbrellaConfig(pkgDir: string): UserConfig {
     deps: { neverBundle: ["bun"] },
     entry: [
       "src/index.ts",
+      "src/compiler.ts",
       "src/runtime.ts",
       "src/cli.ts",
       "src/cli/bin.ts",
@@ -91,8 +83,8 @@ function umbrellaConfig(pkgDir: string): UserConfig {
       "src/bun.ts",
     ],
     async onSuccess(): Promise<void> {
-      await writeFile(path.join(pkgDir, "dist/client.d.ts"), CLIENT_DTS, "utf8");
       await Promise.all([
+        copyClientDts(pkgDir),
         copyFile(path.join(REPO_ROOT, "llms.txt"), path.join(pkgDir, "llms.txt")),
         writeNpmReadme(pkgDir),
         copyFile(path.join(REPO_ROOT, "LICENSE"), path.join(pkgDir, "LICENSE")),
@@ -103,10 +95,11 @@ function umbrellaConfig(pkgDir: string): UserConfig {
 
 function packageConfigFor(pkgName: string, pkgDir: string): UserConfig | UserConfig[] {
   switch (pkgName) {
+    case "analog":
+      return esmConfig(pkgDir, { onSuccess: () => copyClientDts(pkgDir) });
     case "cli":
       return esmConfig(pkgDir, { entry: ["src/index.ts", "src/bin.ts"] });
     case "cms-wordpress":
-    case "runtime":
       return esmConfig(pkgDir, { target: "es2022", tsconfig: "tsconfig.build.json" });
     case "i18n-works":
       return umbrellaConfig(pkgDir);
@@ -121,11 +114,21 @@ function packageConfigFor(pkgName: string, pkgDir: string): UserConfig | UserCon
             "src/runtime.ts",
             "src/virtual-runtime.ts",
           ],
+          onSuccess: () => copyClientDts(pkgDir),
         }),
         cjsConfig(pkgDir, { deps: { neverBundle: ["./index.js"] }, entry: ["src/loader.ts", "src/runtime-loader.ts"] }),
       ];
     case "parcel":
-      return [esmConfig(pkgDir), cjsConfig(pkgDir, { entry: ["src/resolver.ts", "src/transformer.ts"] })];
+      return [
+        esmConfig(pkgDir, { onSuccess: () => copyClientDts(pkgDir) }),
+        cjsConfig(pkgDir, { entry: ["src/resolver.ts", "src/transformer.ts"] }),
+      ];
+    case "runtime":
+      return esmConfig(pkgDir, {
+        onSuccess: () => copyClientDts(pkgDir),
+        target: "es2022",
+        tsconfig: "tsconfig.build.json",
+      });
     default:
       return esmConfig(pkgDir);
   }

@@ -27,6 +27,12 @@ export default defineConfig({
 
 Place your i18n options in `i18n-works.config.js` at the project root, as with every other i18n-works plugin.
 
+Reference `/// <reference types="@i18n-works/analog/client" />` in a `.d.ts` file (or use `i18n-works/client`) for `virtual:i18n-works` TypeScript declarations.
+
+## Dependencies
+
+It depends on `@i18n-works/build`, `@i18n-works/compiler`, and `@i18n-works/core`.
+
 ## Usage in components
 
 Use `t()` directly in TypeScript properties, methods or signals, or expose `t` on the component class to call it from inline `template` or external `templateUrl` templates:

@@ -21,7 +21,7 @@ bun run test:coverage
 [.github/workflows/compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml) runs on pull requests, on pushes to `main` and on manual runs. It is separate from the release pipeline, so it does not gate releases. It has three jobs:
 
 - **node-tests:** runs `bun run test` on Node 22.18, 24 and 26.
-- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs all fourteen publishable packages in topological order (`node .github/scripts/release.ts publish-order`). The build target is `node22.18` (and `es2022` for browser-only packages) in [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
+- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs all fifteen publishable packages in topological order (`node .github/scripts/release.ts publish-order`). The build target is `node22.18` (and `es2022` for browser-only packages) in [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
 - **consumer:** installs the packed packages into a new app with each row below. The split packages are pinned to each other through npm `overrides`, so the app resolves the packed copies rather than the registry. It builds the app with [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), then builds again with a seeded German catalogue and checks that the output contains the translated text.
 
 | Row                             | Node  | Vite   | Other bundlers                                      | Svelte                | Astro                   |
@@ -36,7 +36,7 @@ bun run test:coverage
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
-To run one row locally, build and pack all fourteen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
+To run one row locally, build and pack all fifteen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
 
 ```bash
 bun run build
@@ -54,13 +54,13 @@ Every push to `main` runs [.github/workflows/release.yml](https://github.com/ran
 
 1. **Checks.** `typecheck`, `test` (with coverage) and `build` run in parallel with the version calculation. The release continues only when all three pass.
 2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `fix` and `perf` bump the patch version, `feat` bumps the minor version, and a `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. See [Versioning and releases](../../reference/versioning/) for what this means for users.
-3. **Set the version and tag.** `set-version` writes the new version to all fourteen publishable `packages/*/package.json` manifests (and pins internal `devDependencies` in the private root `package.json`), `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
-4. **Publish** all fourteen packages to npm in topological dependency order computed by `node .github/scripts/release.ts publish-order` (dependencies before dependents, ending with `packages/i18n-works`). A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
+3. **Set the version and tag.** `set-version` writes the new version to all fifteen publishable `packages/*/package.json` manifests (updating internal `dependencies` and `peerDependencies` to `^X.Y.Z` and pinning internal `devDependencies` in the private root `package.json`), `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
+4. **Publish** all fifteen packages to npm in topological dependency order computed by `node .github/scripts/release.ts publish-order` (dependencies before dependents, ending with `packages/i18n-works`). A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
 5. **Create a GitHub Release** whose notes list the changes since the previous tag, followed by the coverage and package sections.
 
 Pushes without a releasable commit do nothing.
 
-The `test` job uploads `coverage-summary`, from `bun run test:coverage`. The `build` job writes `package-pack`, from `npm pack --dry-run --json`, for the umbrella `i18n-works` package only. The thirteen split packages are dry-run packed too, but their reports are not in the notes.
+The `test` job uploads `coverage-summary`, from `bun run test:coverage`. The `build` job writes `package-pack`, from `npm pack --dry-run --json`, for the umbrella `i18n-works` package only. The fourteen split packages are dry-run packed too, but their reports are not in the notes.
 
 The GitHub Release notes end with three generated sections:
 

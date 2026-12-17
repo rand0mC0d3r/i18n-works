@@ -1,9 +1,9 @@
-import { anthropicMessageSchema } from "@i18n-works/core";
 import type { Catalog, TranslateInput } from "@i18n-works/core";
 
 import { BatchedProvider } from "./base.js";
 import type { BatchedProviderOptions } from "./base.js";
 import { userContent } from "./prompt.js";
+import { anthropicMessageSchema } from "./schemas.js";
 
 /** Default API endpoint for the Anthropic Messages API. */
 const ANTHROPIC_BASE_URL = "https://api.anthropic.com/v1";

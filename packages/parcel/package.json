@@ -17,9 +17,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/parcel",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/parcel"
   },
   "files": [
     "dist"
@@ -32,6 +32,9 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts"
     },
     "./resolver": {
       "types": "./dist/resolver.d.cts",
@@ -52,10 +55,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "1.2.0",
-    "@i18n-works/core": "1.2.0",
-    "@i18n-works/runtime": "1.2.0",
-    "@i18n-works/unplugin": "1.2.0",
+    "@i18n-works/build": "^1.2.0",
+    "@i18n-works/compiler": "^1.2.0",
+    "@i18n-works/core": "^1.2.0",
     "@parcel/plugin": "2.16.4",
     "@parcel/source-map": "2.1.1"
   },

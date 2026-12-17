@@ -8,7 +8,7 @@ Use this package when your project builds with Parcel 2 instead of Vite. It read
 npm install -D @i18n-works/parcel parcel i18n-works
 ```
 
-Add `i18n-works` for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI (the resolver locates `@i18n-works/runtime` directly).
+Add `i18n-works` for provider helpers and the `i18n-works` CLI (or reference `@i18n-works/parcel/client` directly for `virtual:i18n-works` types; the resolver locates `@i18n-works/runtime` automatically).
 
 Configure `.parcelrc` at your project root so Parcel runs the i18n-works resolver for `virtual:i18n-works` and transforms JavaScript and TypeScript files before its default transformer:
 
@@ -52,7 +52,7 @@ Parcel 2 has no built-in loader for `i18n-works.config.js`, so the plugin loads 
 
 ## Dependencies
 
-It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`, [`@i18n-works/unplugin`](https://www.npmjs.com/package/@i18n-works/unplugin), `@parcel/plugin`, and `@parcel/source-map`. Keep every `@i18n-works/*` package on the same version. They are released together.
+It depends on [`@i18n-works/build`](https://www.npmjs.com/package/@i18n-works/build), `@i18n-works/compiler`, `@i18n-works/core`, `@parcel/plugin`, and `@parcel/source-map`. Keep versions compatible across `@i18n-works/*`.
 
 ## Peer dependencies
 

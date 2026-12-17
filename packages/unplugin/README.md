@@ -1,23 +1,24 @@
 # @i18n-works/unplugin
 
-The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It provides the [unplugin](https://github.com/unjs/unplugin) hooks and the shared per-root bundler runner used by Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack.
+The [unplugin](https://github.com/unjs/unplugin) hook adapter behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works), shared by the Vite, esbuild, Rollup, webpack, rspack and Bun plugins.
 
-Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`), or install [`@i18n-works/parcel`](https://www.npmjs.com/package/@i18n-works/parcel) for Parcel 2 or [`@i18n-works/next`](https://www.npmjs.com/package/@i18n-works/next) for Next.js (Turbopack and webpack). Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
+Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`), or install [`@i18n-works/parcel`](https://www.npmjs.com/package/@i18n-works/parcel) for Parcel 2 or [`@i18n-works/next`](https://www.npmjs.com/package/@i18n-works/next) for Next.js (Turbopack and webpack). Install `@i18n-works/unplugin` directly only to build an integration for another `unplugin` target.
 
 ```sh
 npm install @i18n-works/unplugin
 ```
 
-Keep the version the same as the other `@i18n-works/*` packages in the same project. They are released together.
+Keep the version aligned with the other `@i18n-works/*` packages in the same project.
 
 ## Usage
 
-`createI18nWorksUnplugin` takes a loader that returns the plugin options. The loader receives the project root and the command, and returns the value of `i18n-works.config.js`, or a promise of it. Use `loadOptionsFile` to read that file with your bundler's own loader.
+`createI18nWorksUnplugin` takes a loader that returns the plugin options. The loader receives the project root and the command, and returns the value of `i18n-works.config.js`, or a promise of it. Use `loadOptionsFile` from `@i18n-works/build` to read that file with your bundler's own loader.
 
 ```ts
 import { pathToFileURL } from "node:url";
 
-import { createI18nWorksUnplugin, loadOptionsFile } from "@i18n-works/unplugin";
+import { loadOptionsFile } from "@i18n-works/build";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 
 const plugin = createI18nWorksUnplugin((root) =>
   loadOptionsFile(root, async (file) => (await import(pathToFileURL(file).href)).default),
@@ -30,19 +31,11 @@ Vite-only behaviour, such as the dev server and HMR, is added on top of the shar
 
 ## Exports
 
-| Export                         | What it does                                                                                                         |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `createI18nWorksUnplugin`      | Builds the unplugin instance from a loader and optional explicit source adapters.                                    |
-| `createBundlerRunner`          | Manages cached per-root sync sessions, config reload and transforms for non-unplugin bundlers (Parcel 2, Turbopack). |
-| `transformFile`                | Runs source extraction and rewriting for a single file against an active session.                                    |
-| `CONSOLE_REPORT`               | Default console `Reporter` used by non-unplugin bundler runners.                                                     |
-| `OPTIONAL_ADAPTERS`            | Metadata for the optional Svelte, Vue and Astro source adapter packages.                                             |
-| `loadOptionalAdapter`          | Lazily loads an installed optional framework adapter package from the project.                                       |
-| `resolveAdaptersForFile`       | Returns explicit or cached optional adapters needed for a given source file.                                         |
-| `loadOptionsFile`              | Reads `i18n-works.config.js` through a bundler-specific import function.                                             |
-| `createRuntimeModule`          | Returns the code of the `virtual:i18n-works` module.                                                                 |
-| `reporterFor`, `reportLocales` | Prints sync results through a `Reporter` with `error`, `info` and `warn` methods.                                    |
+| Export                    | What it does                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| `createI18nWorksUnplugin` | Builds the unplugin instance from a loader and optional explicit source adapters.  |
+| `CreateUnpluginOptions`   | Optional behavior flags for `createI18nWorksUnplugin` (for example `onlyIndexed`). |
 
 ## Dependencies
 
-It depends on `@i18n-works/core`, `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, and `unplugin`. The Svelte, Vue and Astro adapters (`@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`) are optional peer dependencies loaded on demand only when matching component files import `virtual:i18n-works`. Install the bundler and any framework adapter you use alongside it.
+It delegates build orchestration, `Syncer`, config loaders and optional framework adapter resolution to `@i18n-works/build`, and binds them to `unplugin`.

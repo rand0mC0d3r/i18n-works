@@ -1,9 +1,9 @@
-import { geminiResponseSchema } from "@i18n-works/core";
 import type { Catalog, TranslateInput } from "@i18n-works/core";
 
 import { BatchedProvider } from "./base.js";
 import type { BatchedProviderOptions } from "./base.js";
 import { userContent } from "./prompt.js";
+import { geminiResponseSchema } from "./schemas.js";
 
 /** Default API endpoint for the Gemini generateContent API. */
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";

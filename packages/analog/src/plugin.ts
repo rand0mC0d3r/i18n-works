@@ -1,9 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-import { FORMAT_MODULE, RUNTIME_MODULE, transformSource } from "@i18n-works/compiler";
-import { hashContent, pluginMessage } from "@i18n-works/core";
 import {
   activate,
   applyConfig,
@@ -12,18 +9,19 @@ import {
   hotUpdate,
   loadRuntime,
   reporterFor,
+  resolveInstalledPackage,
   RUNTIME_MODULE_ID,
   watchedFiles,
-} from "@i18n-works/unplugin";
-import type { OptionsLoader, PluginSession } from "@i18n-works/unplugin";
+} from "@i18n-works/build";
+import type { OptionsLoader, PluginSession } from "@i18n-works/build";
+import { FORMAT_MODULE, RUNTIME_MODULE, transformSource } from "@i18n-works/compiler";
+import { hashContent, pluginMessage } from "@i18n-works/core";
 import type { Plugin } from "vite";
 
 import { analogAdapter, findExternalTemplates } from "./adapter.js";
 import { extractCompiledMessages, remapResolvedMessages } from "./compiled.js";
 
 type TransformOutput = ReturnType<typeof transformSource>;
-
-const runtimeModulePath = fileURLToPath(import.meta.resolve("@i18n-works/runtime"));
 
 async function collectTemplateOwners(session: PluginSession): Promise<Map<string, Set<string>>> {
   const owners = new Map<string, Set<string>>();
@@ -167,7 +165,7 @@ export function createAnalogPlugin(loadOptions: OptionsLoader): Plugin {
     name: "i18n-works-analog",
     resolveId(id): string | undefined {
       if (id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID) return RUNTIME_MODULE_ID;
-      if (id === FORMAT_MODULE) return runtimeModulePath;
+      if (id === FORMAT_MODULE) return resolveInstalledPackage();
       return undefined;
     },
     transform: {

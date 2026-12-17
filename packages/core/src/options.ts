@@ -58,6 +58,11 @@ export interface I18nWorksOptions {
   validation?: boolean;
 }
 
+/** Identity helper providing type checking and autocompletion in `i18n-works.config.js` or `.ts`. */
+export function defineConfig(options: I18nWorksOptions): I18nWorksOptions {
+  return options;
+}
+
 /** Absolute path of the options file for a Vite root. */
 export function configFilePath(root: string): string {
   return path.resolve(root, CONFIG_FILE_NAME);

@@ -25,4 +25,8 @@ import {
 - `formatMessage` / `formatAutoPluralMessage`: ICU MessageFormat and automatic plural formatting.
 - `createLocaleLoader` / `resolveLocale` / `unwrapDefault`: on-demand catalogue loading and BCP 47 locale matching.
 
-Keep the version the same as `i18n-works` in the same project. All `@i18n-works/*` packages are released together. See the [API examples](https://www.i18n-works.com/api/tpick/).
+## TypeScript virtual module types
+
+Add `/// <reference types="@i18n-works/runtime/client" />` in a `.d.ts` file (or `"types": ["@i18n-works/runtime/client"]` in `tsconfig.json`) for `virtual:i18n-works` ambient declarations.
+
+Keep versions compatible across `@i18n-works/*` in the same project. See the [API examples](https://www.i18n-works.com/api/tpick/).

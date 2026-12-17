@@ -1,9 +1,9 @@
-import { chatCompletionSchema } from "@i18n-works/core";
 import type { Catalog, TranslateInput } from "@i18n-works/core";
 
 import { BatchedProvider } from "./base.js";
 import type { BatchedProviderOptions } from "./base.js";
 import { userContent } from "./prompt.js";
+import { chatCompletionSchema } from "./schemas.js";
 
 /** Default API endpoint for OpenAI-compatible chat completions. */
 const OPENAI_BASE_URL = "https://api.openai.com/v1";

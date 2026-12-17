@@ -114,15 +114,15 @@ describe("release set-version", () => {
       "i18n-works": "0.2.0",
     });
     expect(nextPkg.version).toBe("0.2.0");
-    expect(nextPkg.dependencies).toStrictEqual({ "@i18n-works/core": "0.2.0" });
-    expect(nextPkg.peerDependencies).toStrictEqual({ "@i18n-works/vue": "0.2.0", next: ">=15.0.0" });
+    expect(nextPkg.dependencies).toStrictEqual({ "@i18n-works/core": "^0.2.0" });
+    expect(nextPkg.peerDependencies).toStrictEqual({ "@i18n-works/vue": "^0.2.0", next: ">=15.0.0" });
     expect(nextPkg.repository).toStrictEqual({
       directory: "packages/next",
       type: "git",
       url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
     });
     expect(umbrella.version).toBe("0.2.0");
-    expect(umbrella.dependencies).toStrictEqual({ "@i18n-works/core": "0.2.0" });
+    expect(umbrella.dependencies).toStrictEqual({ "@i18n-works/core": "^0.2.0" });
   });
 });
 
@@ -143,10 +143,13 @@ describe("release publish-order", () => {
 
     expect(result.status).toBe(0);
     const order = String(result.stdout).trim().split(/\r?\n/u);
-    expect(order).toHaveLength(14);
+    expect(order).toHaveLength(15);
     expect(order.indexOf("packages/core")).toBeLessThan(order.indexOf("packages/compiler"));
-    expect(order.indexOf("packages/runtime")).toBeLessThan(order.indexOf("packages/unplugin"));
-    expect(order.indexOf("packages/unplugin")).toBeLessThan(order.indexOf("packages/cli"));
+    expect(order.indexOf("packages/runtime")).toBeLessThan(order.indexOf("packages/build"));
+    expect(order.indexOf("packages/core")).toBeLessThan(order.indexOf("packages/build"));
+    expect(order.indexOf("packages/build")).toBeLessThan(order.indexOf("packages/unplugin"));
+    expect(order.indexOf("packages/build")).toBeLessThan(order.indexOf("packages/cli"));
+    expect(order.indexOf("packages/unplugin")).toBeLessThan(order.indexOf("packages/i18n-works"));
     expect(order.indexOf("packages/cli")).toBeLessThan(order.indexOf("packages/i18n-works"));
   });
 

@@ -1,4 +1,4 @@
-import { createRuntimeModule } from "@i18n-works/unplugin";
+import { createRuntimeModule } from "@i18n-works/build";
 import { createLocaleLoader, resolveLocale } from "i18n-works/runtime";
 
 describe("runtime module", () => {

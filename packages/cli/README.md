@@ -19,4 +19,6 @@ import { browse, listLanguages, prune, stats, translate } from "@i18n-works/cli"
 - `stats`: compute per-locale coverage and missing/outdated/orphaned counts.
 - `translate`: run provider translation on demand (supports `force: true`).
 
-Keep the version the same as `i18n-works` in the same project. All `@i18n-works/*` packages are released together. See the [CLI documentation](https://www.i18n-works.com/maintenance/cli/).
+## Dependencies
+
+It depends on `@i18n-works/build`, `@i18n-works/compiler`, and `@i18n-works/core` (no `unplugin` dependency). Keep versions compatible across `@i18n-works/*` in the same project. See the [CLI documentation](https://www.i18n-works.com/maintenance/cli/).

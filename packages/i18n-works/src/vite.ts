@@ -1,8 +1,7 @@
+import { loadViteConfig } from "@i18n-works/build";
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createI18nWorksUnplugin, loadViteConfig } from "@i18n-works/unplugin";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import type { Plugin } from "vite";
-
-export { loadViteConfig } from "@i18n-works/unplugin";
 
 /**
  * Vite plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes no

@@ -1,9 +1,9 @@
 import path from "node:path";
 
+import { createBundlerRunner, loadNativeConfig } from "@i18n-works/build";
+import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/build";
 import { FORMAT_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
-import { createBundlerRunner, loadNativeConfig } from "@i18n-works/unplugin";
-import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/unplugin";
 
 /** Glob covering JavaScript and TypeScript source files rewritten by the Turbopack loader. */
 export const TURBOPACK_SOURCE_GLOB = "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}";

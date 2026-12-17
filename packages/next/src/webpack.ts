@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 
-import { createI18nWorksUnplugin, loadNativeConfig } from "@i18n-works/unplugin";
+import { loadNativeConfig, resolveInstalledPackage, resolvePackageEntry } from "@i18n-works/build";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 
 export interface NextWebpackConfig {
   [key: string]: unknown;
@@ -54,7 +55,7 @@ export function withI18nWorks(nextConfig: NextConfig = {}): NextConfig {
           },
         ],
       };
-      const runtime = fileURLToPath(import.meta.resolve("@i18n-works/runtime"));
+      const runtime = resolveInstalledPackage() ?? resolvePackageEntry();
       resolved.resolve = {
         ...resolved.resolve,
         alias: {

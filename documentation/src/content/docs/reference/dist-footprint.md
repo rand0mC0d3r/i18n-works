@@ -13,7 +13,7 @@ At a glance:
 - **Plain `t("...")` in `build` delivery:** **0 B** shipped runtime (calls compile to string literals).
 - **`runtime` delivery:** **~38.2 KB min (~11.8 KB gzip)** for the shared `virtual:i18n-works` runtime + FormatJS ICU formatter, plus per-locale catalogue chunks.
 - **Framework adapters (`svelte`, `vue`, `astro`, `analog`, `next`):** **0 B** added to client bundles (strictly build-time).
-- **Installed `@i18n-works/*` `dist/` across all 48 permutations:** **163.35 KB – 178.86 KB**, collapsing into 13 distinct package sets.
+- **Installed `@i18n-works/*` `dist/` across all 48 permutations:** **168.85 KB – 185.48 KB**, collapsing into 13 distinct package sets.
 
 ## Shipped application dist/ (browser bundle cost)
 
@@ -41,44 +41,45 @@ All framework adapters and bundler plugins execute only at build time. What land
 
 Because `i18n-works` is a bundler-neutral umbrella package exposing `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, and `./bun`, all 48 bundler × framework permutations collapse into **13 distinct `@i18n-works/*` package sets**.
 
-Every permutation installs the **7-package base** (`i18n-works` + `core`, `compiler`, `runtime`, `providers`, `unplugin`, `cli`): **163.35 KB** across **36 files** (`89.59 KB` minified JS + `73.76 KB` `.d.ts`).
+Every permutation installs the **8-package base** (`i18n-works` + `core`, `compiler`, `runtime`, `providers`, `build`, `unplugin`, `cli`): **168.85 KB** across **41 files** (`92.48 KB` minified JS + `76.36 KB` `.d.ts`).
 
 | Bundler                                              | Framework                  | Extra `@i18n-works/*` pkg(s) | Pkgs | Files | JS (KB) | `.d.ts` (KB) | Total `dist/` | Delta vs base |
 | ---------------------------------------------------- | -------------------------- | ---------------------------- | ---: | ----: | ------: | -----------: | ------------: | ------------: |
-| Vite, esbuild, Rollup, webpack, rspack, Bun          | React / TSX / JS           | —                            |    7 |    36 |   89.59 |        73.76 | **163.35 KB** |             — |
-| Vite, esbuild, Rollup, webpack, rspack, Bun          | Svelte                     | `svelte`                     |    8 |    38 |   90.35 |        74.17 | **164.51 KB** |      +1.16 KB |
-| Vite, esbuild, Rollup, webpack, rspack, Bun          | Astro                      | `astro`                      |    8 |    38 |   91.12 |        74.51 | **165.63 KB** |      +2.27 KB |
-| Vite, esbuild, Rollup, webpack, rspack, Bun          | Vue                        | `vue`                        |    8 |    38 |   91.47 |        74.78 | **166.24 KB** |      +2.89 KB |
-| Parcel 2                                             | React / TSX / JS           | `parcel`                     |    8 |    43 |   94.78 |        76.97 | **171.75 KB** |      +8.39 KB |
-| Parcel 2                                             | Svelte                     | `parcel`, `svelte`           |    9 |    45 |   95.53 |        77.38 | **172.91 KB** |      +9.55 KB |
-| Parcel 2                                             | Astro                      | `parcel`, `astro`            |    9 |    45 |   96.31 |        77.71 | **174.02 KB** |     +10.67 KB |
-| Parcel 2                                             | Vue                        | `parcel`, `vue`              |    9 |    45 |   96.66 |        77.98 | **174.64 KB** |     +11.28 KB |
-| Any bundler (`next`) or Turbopack + React / TSX / JS | Next.js / React / TSX / JS | `next`                       |    8 |    55 |   94.23 |        81.75 | **175.97 KB** |     +12.62 KB |
-| Turbopack                                            | Svelte                     | `next`, `svelte`             |    9 |    57 |   94.98 |        82.15 | **177.13 KB** |     +13.78 KB |
-| Any bundler _(overrides to Vite)_                    | AnalogJS                   | `analog`                     |    8 |    38 |  101.02 |        76.85 | **177.87 KB** |     +14.51 KB |
-| Turbopack                                            | Astro                      | `next`, `astro`              |    9 |    57 |   95.76 |        82.49 | **178.25 KB** |     +14.90 KB |
-| Turbopack                                            | Vue                        | `next`, `vue`                |    9 |    57 |   96.10 |        82.76 | **178.86 KB** |     +15.51 KB |
+| Vite, esbuild, Rollup, webpack, rspack, Bun          | React / TSX / JS           | —                            |    8 |    41 |   92.48 |        76.36 | **168.85 KB** |             — |
+| Vite, esbuild, Rollup, webpack, rspack, Bun          | Svelte                     | `svelte`                     |    9 |    43 |   93.25 |        76.78 | **170.04 KB** |      +1.19 KB |
+| Vite, esbuild, Rollup, webpack, rspack, Bun          | Astro                      | `astro`                      |    9 |    43 |   94.05 |        77.13 | **171.18 KB** |      +2.33 KB |
+| Vite, esbuild, Rollup, webpack, rspack, Bun          | Vue                        | `vue`                        |    9 |    43 |   94.40 |        77.40 | **171.81 KB** |      +2.96 KB |
+| Parcel 2                                             | React / TSX / JS           | `parcel`                     |    9 |    49 |   97.52 |        80.35 | **177.88 KB** |      +9.03 KB |
+| Parcel 2                                             | Svelte                     | `parcel`, `svelte`           |   10 |    51 |   98.29 |        80.77 | **179.06 KB** |     +10.21 KB |
+| Parcel 2                                             | Astro                      | `parcel`, `astro`            |   10 |    51 |   99.09 |        81.12 | **180.20 KB** |     +11.36 KB |
+| Parcel 2                                             | Vue                        | `parcel`, `vue`              |   10 |    51 |   99.44 |        81.39 | **180.83 KB** |     +11.99 KB |
+| Any bundler (`next`) or Turbopack + React / TSX / JS | Next.js / React / TSX / JS | `next`                       |    9 |    61 |   97.28 |        85.25 | **182.52 KB** |     +13.67 KB |
+| Turbopack                                            | Svelte                     | `next`, `svelte`             |   10 |    63 |   98.05 |        85.66 | **183.71 KB** |     +14.86 KB |
+| Any bundler _(overrides to Vite)_                    | AnalogJS                   | `analog`                     |    9 |    44 |  104.11 |        80.23 | **184.35 KB** |     +15.50 KB |
+| Turbopack                                            | Astro                      | `next`, `astro`              |   10 |    63 |   98.84 |        86.01 | **184.85 KB** |     +16.00 KB |
+| Turbopack                                            | Vue                        | `next`, `vue`                |   10 |    63 |   99.20 |        86.28 | **185.48 KB** |     +16.63 KB |
 
 ## What is inside each package's dist/
 
-All 14 workspace packages build minified ESM outputs and `.d.ts` declarations through the shared `tsdown` configuration (`@i18n-works/next` and `@i18n-works/parcel` also ship `.cjs` / `.d.cts` loader shims):
+All 15 workspace packages build minified ESM outputs and `.d.ts` declarations through the shared `tsdown` configuration (`@i18n-works/next` and `@i18n-works/parcel` also ship `.cjs` / `.d.cts` loader shims):
 
-| Package                     | Group    | Contents in `dist/`                                                                                                                                                        | Files | JS (KB) | `.d.ts` (KB) | Total `dist/` |
-| --------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----: | ------: | -----------: | ------------: |
-| `@i18n-works/core`          | Base     | Catalogue & registry engine, locale files, schemas, ICU validation, cost calculation (`index.js`, `index.d.ts`)                                                            |     2 |   19.53 |        26.04 |  **45.57 KB** |
-| `@i18n-works/unplugin`      | Base     | Shared unplugin hooks, `BundlerRunner`, dev-server HMR, `virtual:i18n-works` codegen, config loaders (`index.js`, `index.d.ts`)                                            |     2 |   22.98 |        13.52 |  **36.50 KB** |
-| `@i18n-works/cli`           | Base     | `browse`, `translate`, `prune`, `stats` CLI & programmatic API (`bin.js`, `index.js`, `run-*.js`, 2 `.d.ts`)                                                               |     5 |   22.83 |         7.02 |  **29.84 KB** |
-| `@i18n-works/providers`     | Base     | Anthropic, Gemini, OpenAI-compatible, local, and fallback translation providers (`index.js`, `index.d.ts`)                                                                 |     2 |   11.42 |         9.49 |  **20.92 KB** |
-| `@i18n-works/compiler`      | Base     | `oxc-parser` AST extractor, `MagicString` source rewriter, adapter contract (`index.js`, `index.d.ts`)                                                                     |     2 |    5.02 |         8.37 |  **13.39 KB** |
-| `i18n-works`                | Base     | Thin umbrella re-exports for `.`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./cli`, `./cli/bin`, plus `client.d.ts`               |    21 |    3.48 |         6.18 |   **9.66 KB** |
-| `@i18n-works/runtime`       | Base     | Browser-safe (`es2022`) `formatMessage`, `formatAutoPluralMessage`, `createLocaleLoader`, `resolveLocale`, `tpick`, `unwrapDefault`                                        |     2 |    4.32 |         3.14 |   **7.47 KB** |
-| `@i18n-works/analog`        | Optional | Dedicated Vite `post`-order plugin, Angular inline/external template extractor, compiled-JS remapper (`index.js`, `index.d.ts`)                                            |     2 |   11.43 |         3.09 |  **14.51 KB** |
-| `@i18n-works/next`          | Optional | `withI18nWorks()` webpack wrapper, `turbopack` config helper, ESM + CJS loaders (`loader.cjs`, `runtime-loader.cjs`, `next-loader.js`), `virtual-runtime.js`, `runtime.js` |    19 |    4.64 |         7.98 |  **12.62 KB** |
-| `@i18n-works/parcel`        | Optional | `i18nWorks()` `.parcelrc` helper + CJS `resolver.cjs`, `transformer.cjs`, shared `BundlerRunner` chunk                                                                     |     7 |    5.19 |         3.21 |   **8.39 KB** |
-| `@i18n-works/vue`           | Optional | `.vue` SFC `<template>` and `<script>` source adapter (`index.js`, `index.d.ts`)                                                                                           |     2 |    1.88 |         1.01 |   **2.89 KB** |
-| `@i18n-works/astro`         | Optional | `.astro` frontmatter and markup source adapter (`index.js`, `index.d.ts`)                                                                                                  |     2 |    1.53 |         0.74 |   **2.27 KB** |
-| `@i18n-works/svelte`        | Optional | `.svelte` component source adapter (`index.js`, `index.d.ts`)                                                                                                              |     2 |    0.75 |         0.41 |   **1.16 KB** |
-| `@i18n-works/cms-wordpress` | CMS      | Standalone browser-safe (`es2022`) WordPress REST API client (`index.js`, `index.d.ts`)                                                                                    |     2 |    2.12 |         2.06 |   **4.19 KB** |
+| Package                     | Group    | Contents in `dist/`                                                                                                                                                                       | Files | JS (KB) | `.d.ts` (KB) | Total `dist/` |
+| --------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----: | ------: | -----------: | ------------: |
+| `@i18n-works/core`          | Base     | Catalogue & registry engine, locale files, `defineConfig`, ICU validation, cost calculation (`index.js`, `index.d.ts`)                                                                    |     2 |   19.63 |        26.05 |  **45.69 KB** |
+| `@i18n-works/build`         | Base     | Bundler-agnostic `Syncer`, `BundlerRunner`, dev-server HMR, `virtual:i18n-works` codegen, config loaders, adapter/runtime resolution (`index.js`, `index.d.ts`)                           |     2 |   21.39 |        14.17 |  **35.57 KB** |
+| `@i18n-works/cli`           | Base     | `browse`, `translate`, `prune`, `stats` CLI & programmatic API (`bin.js`, `index.js`, `run-*.js`, 2 `.d.ts`)                                                                              |     5 |   23.37 |         7.18 |  **30.55 KB** |
+| `@i18n-works/providers`     | Base     | Anthropic, Gemini, OpenAI-compatible, local, and fallback translation providers + response schemas (`index.js`, `index.d.ts`)                                                             |     2 |   12.09 |         9.72 |  **21.81 KB** |
+| `@i18n-works/compiler`      | Base     | `oxc-parser` AST extractor, `MagicString` source rewriter, adapter contract (`index.js`, `index.d.ts`)                                                                                    |     2 |    5.14 |         8.57 |  **13.71 KB** |
+| `i18n-works`                | Base     | Thin umbrella re-exports for `.`, `./compiler`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./cli`, `./cli/bin`, plus `client.d.ts`                |    23 |    3.45 |         5.82 |   **9.27 KB** |
+| `@i18n-works/runtime`       | Base     | Browser-safe (`es2022`) `formatMessage`, `formatAutoPluralMessage`, `createLocaleLoader`, `resolveLocale`, `tpick`, `unwrapDefault`, plus `client.d.ts`                                   |     3 |    4.43 |         3.93 |   **8.36 KB** |
+| `@i18n-works/unplugin`      | Base     | Thin `unplugin` hook adapter (`createI18nWorksUnplugin`) delegating orchestration to `@i18n-works/build` (`index.js`, `index.d.ts`)                                                       |     2 |    2.98 |         0.91 |   **3.89 KB** |
+| `@i18n-works/analog`        | Optional | Dedicated Vite `post`-order plugin, Angular inline/external template extractor, compiled-JS remapper (`index.js`, `index.d.ts`, `client.d.ts`)                                            |     3 |   11.63 |         3.87 |  **15.50 KB** |
+| `@i18n-works/next`          | Optional | `withI18nWorks()` webpack wrapper, `turbopack` config helper, ESM + CJS loaders (`loader.cjs`, `runtime-loader.cjs`, `next-loader.js`), `virtual-runtime.js`, `runtime.js`, `client.d.ts` |    20 |    4.79 |         8.88 |  **13.67 KB** |
+| `@i18n-works/parcel`        | Optional | `i18nWorks()` `.parcelrc` helper + CJS `resolver.cjs`, `transformer.cjs`, shared `BundlerRunner` chunk, `client.d.ts`                                                                     |     8 |    5.04 |         3.99 |   **9.03 KB** |
+| `@i18n-works/vue`           | Optional | `.vue` SFC `<template>` and `<script>` source adapter (`index.js`, `index.d.ts`)                                                                                                          |     2 |    1.92 |         1.04 |   **2.96 KB** |
+| `@i18n-works/astro`         | Optional | `.astro` frontmatter and markup source adapter (`index.js`, `index.d.ts`)                                                                                                                 |     2 |    1.57 |         0.76 |   **2.33 KB** |
+| `@i18n-works/svelte`        | Optional | `.svelte` component source adapter (`index.js`, `index.d.ts`)                                                                                                                             |     2 |    0.77 |         0.42 |   **1.19 KB** |
+| `@i18n-works/cms-wordpress` | CMS      | Standalone browser-safe (`es2022`) WordPress REST API client (`index.js`, `index.d.ts`)                                                                                                   |     2 |    2.17 |         2.11 |   **4.29 KB** |
 
 ## Transitive third-party node_modules footprint
 

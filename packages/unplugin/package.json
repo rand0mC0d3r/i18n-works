@@ -1,18 +1,16 @@
 {
   "name": "@i18n-works/unplugin",
   "version": "1.2.0",
-  "description": "Bundler-neutral i18n-works build logic built on unplugin, shared by the Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack plugins",
+  "description": "Unplugin adapter for i18n-works, shared by the Vite, Bun, esbuild, Rollup, rspack and webpack plugins",
   "keywords": [
     "bundler",
     "esbuild",
     "i18n",
     "internationalization",
     "localization",
-    "parcel",
     "rollup",
     "rspack",
     "translation",
-    "turbopack",
     "unplugin",
     "vite",
     "webpack"
@@ -23,9 +21,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/unplugin",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/unplugin"
   },
   "files": [
     "dist"
@@ -48,27 +46,10 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "1.2.0",
-    "@i18n-works/core": "1.2.0",
-    "@i18n-works/providers": "1.2.0",
-    "@i18n-works/runtime": "1.2.0",
+    "@i18n-works/build": "^1.2.0",
+    "@i18n-works/compiler": "^1.2.0",
+    "@i18n-works/core": "^1.2.0",
     "unplugin": "3.7.0"
-  },
-  "peerDependencies": {
-    "@i18n-works/astro": "1.2.0",
-    "@i18n-works/svelte": "1.2.0",
-    "@i18n-works/vue": "1.2.0"
-  },
-  "peerDependenciesMeta": {
-    "@i18n-works/astro": {
-      "optional": true
-    },
-    "@i18n-works/svelte": {
-      "optional": true
-    },
-    "@i18n-works/vue": {
-      "optional": true
-    }
   },
   "engines": {
     "node": ">=22.18.0"

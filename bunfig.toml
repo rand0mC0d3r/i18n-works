@@ -261,3 +261,11 @@ files = [
 "perfectionist/sort-objects" = "off"
 "sort-keys" = "off"
 "perfectionist/sort-union-types" = "off"
+
+# Ambient declaration files (`declare module "virtual:i18n-works"`) cannot contain a top-level `import`/`export` without
+# turning into a module augmentation (TS2664).
+[[lint.overrides]]
+files = ["**/*.d.ts"]
+
+[lint.overrides.rules]
+"import/unambiguous" = "off"

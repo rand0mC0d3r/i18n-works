@@ -200,14 +200,15 @@ function readPublishablePackages(): WorkspacePackage[] {
 }
 
 function pinInternalDependencies(manifest: PackageJson, version: string): void {
-  for (const dependencies of [
-    manifest.dependencies ?? {},
-    manifest.devDependencies ?? {},
-    manifest.peerDependencies ?? {},
-  ]) {
+  for (const dependencies of [manifest.dependencies ?? {}, manifest.peerDependencies ?? {}]) {
     for (const name of Object.keys(dependencies)) {
-      if (isInternal(name)) dependencies[name] = version;
+      if (isInternal(name)) dependencies[name] = `^${version}`;
     }
+  }
+  const devDeps = manifest.devDependencies;
+  if (devDeps === undefined) return;
+  for (const name of Object.keys(devDeps)) {
+    if (isInternal(name)) devDeps[name] = version;
   }
 }
 

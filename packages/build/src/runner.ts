@@ -6,9 +6,8 @@ import { configFilePath, hashContent } from "@i18n-works/core";
 
 import type { LoadEnv, OptionsLoader } from "./options-file.js";
 import { loadNativeConfig } from "./options-file.js";
-import { watchedFiles } from "./plugin.js";
 import type { PluginSession } from "./session.js";
-import { activate, applyConfig, CONSOLE_REPORT, createSession, needsReloadOnSwitch } from "./session.js";
+import { activate, applyConfig, CONSOLE_REPORT, createSession, needsReloadOnSwitch, watchedFiles } from "./session.js";
 import type { Reporter } from "./sync-report.js";
 import type { TransformOutput } from "./transform.js";
 import { transformFile } from "./transform.js";

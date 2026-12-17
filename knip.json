@@ -4,10 +4,6 @@
       "entry": ["scripts/check.ts", "scripts/previews/build.ts", "scripts/tsdown.config.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
-    "packages/parcel": {
-      "ignoreDependencies": ["@i18n-works/runtime"],
-      "project": ["src/**/*.ts", "test/**/*.ts"]
-    },
     "packages/cli": {
       "entry": ["scripts/render-browse-photos.ts"],
       "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]

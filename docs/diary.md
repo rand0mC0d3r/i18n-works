@@ -1,5 +1,14 @@
 # Development diary
 
+## 2026-12-17: Priority 1 package-layering & umbrella cleanup
+
+- Extracted bundler-agnostic orchestration (`Syncer`, `BundlerRunner`, config loaders, optional adapter discovery, dev-server HMR, single-file transforms, `virtual:i18n-works` codegen, and unified runtime resolution `resolveInstalledPackage` / `resolvePackageEntry` / `resolveRuntimePackage`) out of `@i18n-works/unplugin` into `@i18n-works/build`, leaving `@i18n-works/unplugin` as a thin `unplugin` hook adapter (`createI18nWorksUnplugin`). Rewired `@i18n-works/cli`, `@i18n-works/analog`, and `@i18n-works/parcel` onto `@i18n-works/build` so none of them pull in `unplugin` or `webpack-virtual-modules`.
+- Moved provider wire schemas (`chatCompletionSchema`, `anthropicMessageSchema`, `geminiResponseSchema`, `translationMapSchema`) from `@i18n-works/core` to `@i18n-works/providers` (exporting validator combinators and `ObjectOf` from `@i18n-works/core`), and added `defineConfig` to `@i18n-works/core` and `i18n-works`.
+- Cleaned the `i18n-works` umbrella surface: removed `tpick` and compiler re-exports from root `.` (keeping `.` free of `oxc-parser` and `@i18n-works/runtime`), added `i18n-works/compiler`, and removed leaked internal helpers (`loadViteConfig`, `loadEsbuildConfig`, `loadRollupConfig`, `createWebpackPlugin`) from bundler subpaths.
+- Replaced the hardcoded `CLIENT_DTS` string in [scripts/tsdown.config.ts](../scripts/tsdown.config.ts) with a single-source [packages/runtime/client.d.ts](../packages/runtime/client.d.ts) copied to `dist/client.d.ts` and exposed as `./client` on `@i18n-works/{runtime,analog,next,parcel}` as well as `i18n-works/client`.
+- Relaxed internal `@i18n-works/*` `dependencies` and `peerDependencies` from exact `"1.1.1"` pins to caret (`"^1.1.1"`) ranges across all 15 publishable packages and updated [.github/scripts/release.ts](../.github/scripts/release.ts) (`pinInternalDependencies`).
+- Scoped `scripts/package-json.eslint.config.mjs` ignores from `"**/build/**"` to `"examples/**/build/**"` and updated `test/package-manifests.helpers.ts` so `packages/build/package.json` is not skipped as a build directory; added a `**/*.d.ts` `"import/unambiguous" = "off"` override in [bunfig.toml](../bunfig.toml) because ambient `.d.ts` files cannot hold a top-level `export {}` without turning `declare module "virtual:i18n-works"` into a module augmentation (TS2664).
+
 ## 2026-12-17: Post-consolidation documentation, npm READMEs, and diagram refresh
 
 - Fixed [edition.ts](../documentation/src/lib/edition.ts) to import `packages/i18n-works/package.json` instead of the versionless private root `package.json` (which otherwise rendered `vundefined` in `<LatestEdition />` on the docs homepage).

@@ -1,10 +1,9 @@
-import { createRequire } from "node:module";
 import path from "node:path";
 
+import { createBundlerRunner, loadNativeConfig, resolveRuntimePackage, RUNTIME_MODULE_ID } from "@i18n-works/build";
+import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/build";
 import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
-import { createBundlerRunner, loadNativeConfig, RUNTIME_MODULE_ID } from "@i18n-works/unplugin";
-import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/unplugin";
 import { Resolver, Transformer } from "@parcel/plugin";
 import SourceMap from "@parcel/source-map";
 
@@ -42,23 +41,6 @@ interface ParcelResolveResult {
   filePath: string;
   invalidateOnEnvChange?: string[];
   invalidateOnFileChange?: string[];
-}
-
-/**
- * Resolves `@i18n-works/runtime` from the plugin's own package first (tsdown shims `import.meta.url` in CJS), then
- * `projectRoot`.
- */
-export function resolveRuntimePackage(projectRoot: string, packageAnchor?: string): string | undefined {
-  const anchors = [packageAnchor ?? import.meta.url, path.join(projectRoot, "package.json")];
-  for (const anchor of anchors) {
-    if (!anchor) continue;
-    try {
-      return createRequire(anchor).resolve(FORMAT_MODULE);
-    } catch {
-      // Try the next resolution anchor.
-    }
-  }
-  return undefined;
 }
 
 function parcelReporter(logger: ParcelLoggerLike): Reporter {
@@ -108,7 +90,7 @@ export function createParcelResolver(
   return new Resolver({
     async resolve({ logger, options, specifier }): Promise<null | ParcelResolveResult> {
       if (specifier === FORMAT_MODULE) {
-        const filePath = resolveRuntimePackage(options.projectRoot);
+        const filePath = resolveRuntimePackage(options.projectRoot, import.meta.url);
         return filePath === undefined ? null : { filePath };
       }
       if (specifier !== RUNTIME_MODULE && specifier !== RUNTIME_MODULE_ID) return null;

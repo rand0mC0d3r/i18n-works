@@ -1,5 +1,6 @@
+import { loadNativeConfig } from "@i18n-works/build";
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createI18nWorksUnplugin, loadNativeConfig } from "@i18n-works/unplugin";
+import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import type { BunPlugin } from "bun";
 
 /**

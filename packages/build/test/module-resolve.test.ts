@@ -1,8 +1,18 @@
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { resolveRuntimePackage } from "../src/shared.js";
+import { resolveInstalledPackage, resolvePackageEntry, resolveRuntimePackage } from "../src/module-resolve.js";
+
+const BUILT_CORE_ENTRY = fileURLToPath(new URL("../../core/dist/index.js", import.meta.url));
+
+function isExpectedCoreId(resolved: string | undefined): boolean {
+  return existsSync(BUILT_CORE_ENTRY)
+    ? typeof resolved === "string" && resolved.includes("core")
+    : resolved === undefined;
+}
 
 async function writeFakeRuntime(baseDir: string): Promise<string> {
   const dir = path.join(baseDir, "node_modules", "@i18n-works", "runtime");
@@ -16,11 +26,30 @@ async function writeFakeRuntime(baseDir: string): Promise<string> {
   return entry;
 }
 
+describe("resolveInstalledPackage", () => {
+  it("resolves and caches installed packages, and returns undefined for missing ones", () => {
+    const first = resolveInstalledPackage("@i18n-works/core");
+    expect(isExpectedCoreId(first)).toBeTruthy();
+    expect(resolveInstalledPackage("@i18n-works/core")).toBe(first);
+
+    expect(resolveInstalledPackage("@i18n-works/does-not-exist-test")).toBeUndefined();
+    expect(resolveInstalledPackage("@i18n-works/does-not-exist-test")).toBeUndefined();
+  });
+});
+
+describe("resolvePackageEntry", () => {
+  it("resolves and caches package entry paths", () => {
+    const first = resolvePackageEntry("@i18n-works/runtime");
+    expect(first).toMatch(/runtime/u);
+    expect(resolvePackageEntry("@i18n-works/runtime")).toBe(first);
+  });
+});
+
 describe("resolveRuntimePackage", () => {
   let root: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-parcel-resolve-"));
+    root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-runtime-resolve-"));
   });
 
   afterEach(async () => {

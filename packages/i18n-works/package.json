@@ -33,9 +33,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/i18n-works",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/i18n-works"
   },
   "bin": {
     "i18n-works": "./dist/cli/bin.js"
@@ -65,6 +65,10 @@
     },
     "./client": {
       "types": "./dist/client.d.ts"
+    },
+    "./compiler": {
+      "types": "./dist/compiler.d.ts",
+      "import": "./dist/compiler.js"
     },
     "./esbuild": {
       "types": "./dist/esbuild.d.ts",
@@ -100,12 +104,13 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/cli": "1.2.0",
-    "@i18n-works/compiler": "1.2.0",
-    "@i18n-works/core": "1.2.0",
-    "@i18n-works/providers": "1.2.0",
-    "@i18n-works/runtime": "1.2.0",
-    "@i18n-works/unplugin": "1.2.0"
+    "@i18n-works/build": "^1.2.0",
+    "@i18n-works/cli": "^1.2.0",
+    "@i18n-works/compiler": "^1.2.0",
+    "@i18n-works/core": "^1.2.0",
+    "@i18n-works/providers": "^1.2.0",
+    "@i18n-works/runtime": "^1.2.0",
+    "@i18n-works/unplugin": "^1.2.0"
   },
   "devDependencies": {
     "@rspack/core": "2.3.7",

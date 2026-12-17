@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
-import i18nWorks, { createWebpackPlugin } from "i18n-works/webpack";
+import i18nWorks from "i18n-works/webpack";
 import { webpack } from "webpack";
 import type { Compiler, WebpackPluginInstance } from "webpack";
 
@@ -173,6 +173,5 @@ describe("webpack plugin watch mode", () => {
     expect(include(appPath)).toBeTruthy();
     expect(include(`${appPath}?next-loader`)).toBeTruthy();
     expect(include(externalPath)).toBeFalsy();
-    expect(createWebpackPlugin({ onlyIndexed: true })).toHaveProperty("apply");
   });
 });

@@ -19,6 +19,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/i18n-works/src/cli.ts", import.meta.url)),
       },
       {
+        find: /^i18n-works\/compiler$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/compiler.ts", import.meta.url)),
+      },
+      {
         find: /^i18n-works\/esbuild$/u,
         replacement: fileURLToPath(new URL("./packages/i18n-works/src/esbuild.ts", import.meta.url)),
       },
@@ -77,6 +81,10 @@ export default defineConfig({
       {
         find: /^@i18n-works\/analog$/u,
         replacement: fileURLToPath(new URL("./packages/analog/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@i18n-works\/build$/u,
+        replacement: fileURLToPath(new URL("./packages/build/src/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/unplugin$/u,

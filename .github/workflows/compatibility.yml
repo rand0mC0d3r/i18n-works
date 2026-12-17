@@ -42,7 +42,7 @@ jobs:
         run: find packages -path '*/dist/*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Import the built entry points with Node 22.18
-        run: node --input-type=module -e "for (const entry of ['index', 'runtime', 'cli', 'vite', 'esbuild', 'rollup', 'webpack', 'rspack', 'bun']) await import('./packages/i18n-works/dist/' + entry + '.js');"
+        run: node --input-type=module -e "for (const entry of ['index', 'compiler', 'runtime', 'cli', 'vite', 'esbuild', 'rollup', 'webpack', 'rspack', 'bun']) await import('./packages/i18n-works/dist/' + entry + '.js');"
 
       - name: Pack the umbrella and each split package
         run: |

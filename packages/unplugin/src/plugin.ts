@@ -1,30 +1,27 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import {
+  activate,
+  applyConfig,
+  configureDevServer,
+  CONSOLE_REPORT,
+  createSession,
+  hotUpdate,
+  loadCatalogue,
+  loadRuntime,
+  reporterFor,
+  resolveInstalledPackage,
+  RUNTIME_MODULE_ID,
+  transformFile,
+  watchedFiles,
+} from "@i18n-works/build";
+import type { LoadEnv, OptionsLoader, PluginSession, Reporter, Syncer, TransformOutput } from "@i18n-works/build";
 import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { configFilePath, hashContent } from "@i18n-works/core";
 import { createUnplugin } from "unplugin";
 import type { UnpluginInstance, UnpluginOptions } from "unplugin";
-
-import { configureDevServer, hotUpdate } from "./dev-server.js";
-import { resolveInstalledPackage } from "./module-resolve.js";
-import type { LoadEnv, OptionsLoader } from "./options-file.js";
-import type { PluginSession } from "./session.js";
-import {
-  activate,
-  applyConfig,
-  CONSOLE_REPORT,
-  createSession,
-  loadCatalogue,
-  loadRuntime,
-  RUNTIME_MODULE_ID,
-} from "./session.js";
-import { reporterFor } from "./sync-report.js";
-import type { Reporter } from "./sync-report.js";
-import type { Syncer } from "./sync.js";
-import { transformFile } from "./transform.js";
-import type { TransformOutput } from "./transform.js";
 
 /** Bundlers without a config hook load their options as the CLI loads them: a production build. */
 const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
@@ -60,12 +57,6 @@ interface RollupContext {
   error(message: string): never;
   info(message: string): void;
   warn(message: string): void;
-}
-
-/** Catalogues and config files watched so edits trigger a rebuild. */
-export function watchedFiles(session: PluginSession): string[] {
-  const config = session.configPath === "" ? [] : [session.configPath];
-  return [...Object.values(session.syncer.state.catalogFiles), ...config];
 }
 
 /** Hash of the options file contents, or undefined when no config file exists. */

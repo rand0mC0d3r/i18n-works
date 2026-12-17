@@ -22,6 +22,7 @@ const HOISTED_BUILD_DEV_DEPS = ["rollup-plugin-visualizer", "tsdown"];
 const EXPECTED_WORKSPACE_PACKAGES = [
   "analog",
   "astro",
+  "build",
   "cli",
   "cms-wordpress",
   "compiler",
@@ -57,32 +58,41 @@ describe("package manifests", () => {
     expect(optionalFlags(umbrella, peers)).toStrictEqual([true, true, true, true, true]);
   });
 
-  it("keeps core free of internal dependencies, cli free of bundler packages, and rolldown out of compiler peers", async () => {
+  it("keeps core free of internal dependencies, cli/parcel/analog free of unplugin, and rolldown out of compiler peers", async () => {
     const core = await readManifest("packages/core/package.json");
     const cli = await readManifest("packages/cli/package.json");
+    const analog = await readManifest("packages/analog/package.json");
+    const parcel = await readManifest("packages/parcel/package.json");
     const compiler = await readManifest("packages/compiler/package.json");
     expect(internalEntries(core.dependencies)).toStrictEqual([]);
     expect(internalEntries(core.devDependencies)).toStrictEqual([]);
     expect(Object.keys(cli.dependencies).filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
+    for (const manifest of [cli, analog, parcel]) {
+      expect(manifest.dependencies).not.toHaveProperty("@i18n-works/unplugin");
+      expect(manifest.dependencies).not.toHaveProperty("unplugin");
+    }
     expect(Object.keys(compiler.dependencies)).toContain("oxc-parser");
     expect(Object.keys(compiler.peerDependencies)).toStrictEqual([]);
   });
 });
 
 describe("package manifest dependencies and cycles", () => {
-  it("keeps framework adapters out of unplugin dependencies and marks them as optional peers", async () => {
+  it("keeps framework adapters out of build dependencies and marks them as optional peers", async () => {
+    const buildPkg = await readManifest("packages/build/package.json");
     const unplugin = await readManifest("packages/unplugin/package.json");
-    const deps = Object.keys(unplugin.dependencies);
-    const peers = Object.keys(unplugin.peerDependencies);
+    const deps = Object.keys(buildPkg.dependencies);
+    const peers = Object.keys(buildPkg.peerDependencies);
     expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
     expect(deps).not.toContain("@i18n-works/astro");
     expect(deps).not.toContain("@i18n-works/svelte");
     expect(deps).not.toContain("@i18n-works/vue");
     expect(peers).toStrictEqual(["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"]);
-    expect(optionalFlags(unplugin, peers)).toStrictEqual([true, true, true]);
+    expect(optionalFlags(buildPkg, peers)).toStrictEqual([true, true, true]);
+    expect(unplugin.dependencies).toHaveProperty("@i18n-works/build");
+    expect(Object.keys(unplugin.peerDependencies)).toStrictEqual([]);
   });
 
-  it("shares one version, pins internal dependencies, and has zero workspace dependency cycles", async () => {
+  it("shares one version, pins internal dependencies with caret ranges, and has zero workspace dependency cycles", async () => {
     const dirs = await listWorkspacePackageDirs();
     const manifests = await Promise.all(dirs.map((dir) => readManifest(`packages/${dir}/package.json`)));
     const root = await readManifest("package.json");
@@ -95,12 +105,15 @@ describe("package manifest dependencies and cycles", () => {
     }
     for (const manifest of manifests) {
       expect(manifest.version).toBe(expectedVersion);
-      const pins = [
+      for (const [, version] of internalEntries(manifest.devDependencies)) {
+        expect(version).toBe(expectedVersion);
+      }
+      for (const [, version] of [
         ...internalEntries(manifest.dependencies),
-        ...internalEntries(manifest.devDependencies),
         ...internalEntries(manifest.peerDependencies),
-      ];
-      for (const [, version] of pins) expect(version).toBe(expectedVersion);
+      ]) {
+        expect(version).toBe(`^${expectedVersion}`);
+      }
       const edges = [...Object.keys(manifest.dependencies), ...Object.keys(manifest.devDependencies)].filter((name) =>
         known.has(name),
       );

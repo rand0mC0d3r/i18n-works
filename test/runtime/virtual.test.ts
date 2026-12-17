@@ -3,8 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { createRuntimeModule } from "@i18n-works/build";
 import { createLocaleLoader } from "@i18n-works/runtime";
-import { createRuntimeModule } from "@i18n-works/unplugin";
 import type { Mock } from "vitest";
 
 type RuntimeModule = {

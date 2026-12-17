@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@i18n-works/astro": "1.2.0",
+    "@i18n-works/build": "1.2.0",
     "@i18n-works/compiler": "1.2.0",
     "@i18n-works/core": "1.2.0",
     "@i18n-works/next": "1.2.0",

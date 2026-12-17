@@ -1,12 +1,22 @@
+import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
+import { RUNTIME_MODULE_ID } from "@i18n-works/build";
 import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
-import { RUNTIME_MODULE_ID } from "@i18n-works/unplugin";
 import type { Plugin } from "vite";
 
 import i18nWorks from "../src/index.js";
 import { createTransformContext, GERMAN_PROVIDER, initPlugin, setupProject } from "./plugin.helpers.js";
 import type { LoadHook, ResolveIdHook, TransformObject } from "./plugin.helpers.js";
+
+const BUILT_RUNTIME_ENTRY = fileURLToPath(new URL("../../runtime/dist/index.js", import.meta.url));
+
+function isExpectedRuntimeId(resolved: string | undefined): boolean {
+  return existsSync(BUILT_RUNTIME_ENTRY)
+    ? typeof resolved === "string" && resolved.includes("runtime")
+    : resolved === undefined;
+}
 
 const COMPILED_APP_JS = `
 import { t, tt, tauto } from "virtual:i18n-works";
@@ -58,7 +68,7 @@ describe("createAnalogPlugin module resolution", () => {
 
       expect(resolveId(RUNTIME_MODULE)).toBe(RUNTIME_MODULE_ID);
       expect(resolveId(RUNTIME_MODULE_ID)).toBe(RUNTIME_MODULE_ID);
-      expect(resolveId(FORMAT_MODULE)).toContain("runtime");
+      expect(isExpectedRuntimeId(resolveId(FORMAT_MODULE))).toBeTruthy();
       expect(resolveId("./other.ts")).toBeUndefined();
       expect(load(RUNTIME_MODULE_ID)).toContain("export function t(");
       expect(load("./other.ts")).toBeUndefined();

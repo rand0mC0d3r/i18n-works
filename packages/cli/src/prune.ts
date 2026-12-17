@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 
+import { loadProjectConfig } from "@i18n-works/build";
 import {
   DEFAULT_ORPHAN_RETENTION_MINUTES,
   loadRegistry,
@@ -13,7 +14,6 @@ import {
   writeLocaleFile,
 } from "@i18n-works/core";
 import type { LocaleFile, Registry, RegistryEntry } from "@i18n-works/core";
-import { loadProjectConfig } from "@i18n-works/unplugin";
 
 import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
 import type { CatalogOptions } from "./common.js";

@@ -1,7 +1,8 @@
-import { safeParse, translationMapSchema } from "@i18n-works/core";
+import { safeParse } from "@i18n-works/core";
 import type { Catalog, TranslationRequest } from "@i18n-works/core";
 
 import { ProviderError } from "./http.js";
+import { translationMapSchema } from "./schemas.js";
 
 /**
  * Parses the model's text reply, which must be a JSON object mapping IDs to strings. Only strings for requested IDs are

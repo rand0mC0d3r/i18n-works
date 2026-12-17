@@ -1,10 +1,10 @@
 import { readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 
+import { loadProjectConfig, Syncer } from "@i18n-works/build";
+import type { Reporter } from "@i18n-works/build";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { validateOptions } from "@i18n-works/core";
-import { loadProjectConfig, Syncer } from "@i18n-works/unplugin";
-import type { Reporter } from "@i18n-works/unplugin";
 
 import { resolveCatalogLocation } from "./common.js";
 import type { CatalogLocation } from "./common.js";

@@ -128,6 +128,12 @@ export function loadRuntime(session: PluginSession, id: string): string | undefi
   );
 }
 
+/** Catalogues and config files watched so edits trigger a rebuild. */
+export function watchedFiles(session: PluginSession): string[] {
+  const config = session.configPath === "" ? [] : [session.configPath];
+  return [...Object.values(session.syncer.state.catalogFiles), ...config];
+}
+
 /** Serves a catalogue JSON file as a JavaScript module, for bundlers that cannot parse JSON without a plugin. */
 export async function loadCatalogue(session: PluginSession, id: string): Promise<string | undefined> {
   if (!Object.values(session.syncer.state.catalogFiles).includes(id)) return undefined;

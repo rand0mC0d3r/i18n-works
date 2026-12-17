@@ -1,4 +1,4 @@
-import { loadNativeConfig } from "@i18n-works/unplugin";
+import { loadNativeConfig } from "@i18n-works/build";
 
 import { withI18nWorks, withTurbopack } from "../src/index.js";
 import nextLoader from "../src/next-loader.js";
@@ -13,7 +13,7 @@ vi.mock(import("@i18n-works/unplugin"), async (importOriginal) => {
   return {
     ...actual,
     createI18nWorksUnplugin: vi.fn<() => ReturnType<typeof actual.createI18nWorksUnplugin>>(() => ({
-      ...actual.createI18nWorksUnplugin(actual.loadNativeConfig),
+      ...actual.createI18nWorksUnplugin(loadNativeConfig),
       webpack: mockWebpackPlugin,
     })),
   };

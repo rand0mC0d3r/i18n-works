@@ -1,7 +1,7 @@
+import type { BuildResult, Reporter } from "@i18n-works/build";
+import { reporterFor, reportLocales } from "@i18n-works/build";
 import { emptyLocaleFile } from "@i18n-works/core";
 import type { LocaleTranslation } from "@i18n-works/core";
-import type { BuildResult, Reporter } from "@i18n-works/unplugin";
-import { reporterFor, reportLocales } from "@i18n-works/unplugin";
 import type { Mock } from "vitest";
 
 const translation = (overrides: Partial<LocaleTranslation>): LocaleTranslation => ({

@@ -37,7 +37,7 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 ### Bundlers
 
-The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code live in `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli`. The bundler-neutral `i18n-works` umbrella package exports Vite, esbuild, Rollup, webpack, rspack and Bun plugins as subpaths (all bundler peers are optional); all of them share `@i18n-works/unplugin`.
+The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime, shared build orchestration and CLI code live in `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, `@i18n-works/build` and `@i18n-works/cli`. The bundler-neutral `i18n-works` umbrella package exports Vite, esbuild, Rollup, webpack, rspack and Bun plugins as subpaths (all bundler peers are optional); all of them share `@i18n-works/unplugin` and `@i18n-works/build`. Use `defineConfig` from `i18n-works` in `i18n-works.config.js` for typed configuration.
 
 | Bundler   | Plugin import / package      |
 | --------- | ---------------------------- |

@@ -23,8 +23,7 @@ export {
 export { locales } from "./locales.js";
 export { PLUGIN_PREFIX, pluginError, pluginMessage } from "./messages.js";
 
-export { CONFIG_FILE_NAME, configFilePath, type I18nWorksOptions, validateOptions } from "./options.js";
-export { anthropicMessageSchema, chatCompletionSchema, geminiResponseSchema, translationMapSchema } from "./schemas.js";
+export { CONFIG_FILE_NAME, configFilePath, defineConfig, type I18nWorksOptions, validateOptions } from "./options.js";
 export type * from "./types.js";
-export { safeParse } from "./validator.js";
-export type { Schema } from "./validator.js";
+export { array, literal, number, object, optional, record, safeParse, string, union } from "./validator.js";
+export type { ObjectOf, Schema } from "./validator.js";

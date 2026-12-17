@@ -8,9 +8,9 @@ const config = [
       "**/.next/**",
       "**/.output/**",
       "**/.svelte-kit/**",
-      "**/build/**",
       "**/dist/**",
       "**/node_modules/**",
+      "examples/**/build/**",
     ],
   },
   {

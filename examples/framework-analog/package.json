@@ -32,6 +32,7 @@
     "vite": "^8.4.4"
   },
   "overrides": {
+    "@i18n-works/build": "file:../../packages/build",
     "@i18n-works/cli": "file:../../packages/cli",
     "@i18n-works/compiler": "file:../../packages/compiler",
     "@i18n-works/core": "file:../../packages/core",

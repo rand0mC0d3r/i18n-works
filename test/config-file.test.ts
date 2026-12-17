@@ -2,7 +2,8 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks, { loadViteConfig } from "i18n-works/vite";
+import { loadViteConfig } from "@i18n-works/build";
+import i18nWorks from "i18n-works/vite";
 
 const env = { command: "build", mode: "test" } as const;
 

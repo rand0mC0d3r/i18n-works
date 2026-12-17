@@ -15,9 +15,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/vue",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/vue"
   },
   "files": [
     "dist"
@@ -41,7 +41,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "1.2.0"
+    "@i18n-works/compiler": "^1.2.0"
   },
   "devDependencies": {
     "vue": "3.5.47"

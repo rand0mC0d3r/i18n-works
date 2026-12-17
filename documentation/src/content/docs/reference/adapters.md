@@ -43,9 +43,9 @@ A source adapter parses a single-file format into the regions that hold JavaScri
 | Astro    | `.astro`                                                       | `@astrojs/compiler` `>=2.4.0`  | `@i18n-works/astro`  | Optional, auto-detected |
 | AnalogJS | `.ts`, `.mts`, `.cts` (plus inline/external Angular templates) | `@angular/compiler` `>=19.0.0` | `@i18n-works/analog` | Used via Vite plugin    |
 
-Install the adapter package only in projects that use that framework; `@i18n-works/unplugin` loads it automatically when it parses a matching file that imports `virtual:i18n-works`. Your own tool can also pass adapters directly to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
+Install the adapter package only in projects that use that framework; `@i18n-works/build` loads it automatically when it parses a matching file that imports `virtual:i18n-works`. Your own tool can also pass adapters directly to `extractMessages` through `@i18n-works/compiler` (or `i18n-works/compiler`). See [Packages](../packages/).
 
-Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/unplugin/src/adapters.ts).
+Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) and [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/build/src/adapters.ts).
 
 ## Bundler adapters
 
@@ -61,7 +61,7 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 | Turbopack | `@i18n-works/next/turbopack` | `next` `>=15.3.0`        | Supported, tested against 16.5.2     |
 | Next.js   | `@i18n-works/next`           | `next` `>=15.0.0`        | Supported with webpack and Turbopack |
 
-`@i18n-works/unplugin` holds the bundler-neutral build logic that the bundler plugins share. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
+`@i18n-works/build` holds the bundler-neutral build orchestration that all bundler and framework integrations share, while `@i18n-works/unplugin` adapts it to `unplugin` targets. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
 
 ## Framework platforms
 

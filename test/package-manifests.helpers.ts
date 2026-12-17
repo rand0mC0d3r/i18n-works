@@ -96,7 +96,7 @@ export async function listRepoPackageJsons(dir: string): Promise<string[]> {
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (!IGNORED_DIRS.has(entry.name)) {
+      if (!IGNORED_DIRS.has(entry.name) || path.relative(REPO_ROOT, dir) === "packages") {
         results.push(...(await listRepoPackageJsons(fullPath)));
       }
     } else if (entry.name === "package.json") {

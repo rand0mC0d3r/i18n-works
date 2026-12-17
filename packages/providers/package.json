@@ -15,9 +15,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/providers",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/providers"
   },
   "files": [
     "dist"
@@ -40,7 +40,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/core": "1.2.0"
+    "@i18n-works/core": "^1.2.0"
   },
   "engines": {
     "node": ">=22.18.0"
