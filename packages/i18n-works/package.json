@@ -33,9 +33,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/i18n-works",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/i18n-works"
   },
   "bin": {
     "i18n-works": "./dist/cli/bin.js"

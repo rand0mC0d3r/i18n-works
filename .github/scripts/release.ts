@@ -222,11 +222,12 @@ function setVersionCommand(version: string): void {
 
   for (const pkg of readPublishablePackages()) {
     pkg.manifest.version = version;
-    pkg.manifest.repository = {
-      directory: pkg.dir,
-      type: "git",
-      url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    };
+    // Preserve bun fmt's sortPackageJson key order (type, url, directory) without triggering sort-objects.
+    pkg.manifest.repository = Object.fromEntries([
+      ["type", "git"],
+      ["url", "git+https://github.com/rand0mC0d3r/i18n-works.git"],
+      ["directory", pkg.dir],
+    ]) as NonNullable<PackageJson["repository"]>;
     pinInternalDependencies(pkg.manifest, version);
     writeFileSync(pkg.file, `${JSON.stringify(pkg.manifest, null, 2)}\n`);
   }
