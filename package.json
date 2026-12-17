@@ -1,102 +1,18 @@
 {
-  "name": "i18n-works",
-  "version": "1.0.0",
-  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack, with adapters for Svelte, Vue and Astro sources",
-  "keywords": [
-    "ai",
-    "astro",
-    "bun",
-    "bundler",
-    "esbuild",
-    "i18n",
-    "internationalization",
-    "localization",
-    "parcel",
-    "parcel2",
-    "preact",
-    "react",
-    "rolldown",
-    "rollup",
-    "rspack",
-    "solid",
-    "svelte",
-    "translation",
-    "turbopack",
-    "vite",
-    "vite-plugin",
-    "vue",
-    "webpack"
-  ],
-  "homepage": "https://www.i18n-works.com/",
-  "bugs": {
-    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
-  },
+  "name": "i18n-works-monorepo",
+  "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
-  "bin": {
-    "i18n-works": "./dist/cli/bin.js"
-  },
   "workspaces": [
     "packages/*"
   ],
-  "files": [
-    "dist",
-    "llms.txt"
-  ],
   "type": "module",
-  "sideEffects": [
-    "./dist/cli/bin.js"
-  ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./bun": {
-      "types": "./dist/bun.d.ts",
-      "import": "./dist/bun.js"
-    },
-    "./cli": {
-      "types": "./dist/cli.d.ts",
-      "import": "./dist/cli.js"
-    },
-    "./client": {
-      "types": "./dist/client.d.ts"
-    },
-    "./esbuild": {
-      "types": "./dist/esbuild.d.ts",
-      "import": "./dist/esbuild.js"
-    },
-    "./rollup": {
-      "types": "./dist/rollup.d.ts",
-      "import": "./dist/rollup.js"
-    },
-    "./rspack": {
-      "types": "./dist/rspack.d.ts",
-      "import": "./dist/rspack.js"
-    },
-    "./runtime": {
-      "types": "./dist/runtime.d.ts",
-      "import": "./dist/runtime.js",
-      "default": "./dist/runtime.js"
-    },
-    "./vite": {
-      "types": "./dist/vite.d.ts",
-      "import": "./dist/vite.js"
-    },
-    "./webpack": {
-      "types": "./dist/webpack.d.ts",
-      "import": "./dist/webpack.js"
-    }
-  },
   "scripts": {
     "analyze": "ANALYZE=1 bun run build",
-    "build": "bun --filter './packages/*' build && tsdown",
+    "build": "bun --filter './packages/*' build",
     "build:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"build\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run build) || exit 1; fi; done",
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
     "check:all": "bun run check && bun run check:docs && bun run check:examples",
@@ -112,25 +28,20 @@
     "lint:fix": "bun lint --fix && bun run lint:package-json:fix",
     "lint:package-json": "bun --config=scripts/package-json.bunfig.toml lint --config scripts/package-json.eslint.config.mjs",
     "lint:package-json:fix": "bun --config=scripts/package-json.bunfig.toml lint --fix --config scripts/package-json.eslint.config.mjs",
-    "prepublishOnly": "bun run build",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage --coverage.include='index.ts' --coverage.include='runtime.ts' --coverage.include='cli.ts' --coverage.include='cli/**/*.ts' --coverage.include='vite.ts' --coverage.include='esbuild.ts' --coverage.include='rollup.ts' --coverage.include='webpack.ts' --coverage.include='rspack.ts' --coverage.include='bun.ts' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
-    "typecheck": "tsc --noEmit",
+    "test:coverage": "vitest run --coverage --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
+    "typecheck": "tsc --noEmit && tsc -p packages/runtime/tsconfig.build.json --noEmit && tsc -p packages/cms-wordpress/tsconfig.build.json --noEmit",
     "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
-  },
-  "dependencies": {
-    "@i18n-works/cli": "1.0.0",
-    "@i18n-works/compiler": "1.0.0",
-    "@i18n-works/core": "1.0.0",
-    "@i18n-works/providers": "1.0.0",
-    "@i18n-works/runtime": "1.0.0",
-    "@i18n-works/unplugin": "1.0.0"
   },
   "devDependencies": {
     "@i18n-works/astro": "1.0.0",
+    "@i18n-works/compiler": "1.0.0",
+    "@i18n-works/core": "1.0.0",
     "@i18n-works/next": "1.0.0",
     "@i18n-works/parcel": "1.0.0",
+    "@i18n-works/runtime": "1.0.0",
     "@i18n-works/svelte": "1.0.0",
+    "@i18n-works/unplugin": "1.0.0",
     "@i18n-works/vue": "1.0.0",
     "@parcel/config-default": "2.16.4",
     "@parcel/core": "2.16.4",
@@ -143,8 +54,10 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "i18n-works": "1.0.0",
     "knip": "^6.56.2",
     "rollup": "4.71.1",
+    "rollup-plugin-visualizer": "7.3.0",
     "svelte": "5.61.1",
     "tsdown": "0.23.10",
     "typescript": "7.1.1-rc",
@@ -152,30 +65,6 @@
     "vitest": "5.1.2",
     "vue": "3.5.47",
     "webpack": "5.113.0"
-  },
-  "peerDependencies": {
-    "@rspack/core": ">=2.0.0",
-    "esbuild": ">=0.17.0",
-    "rollup": ">=4.0.0",
-    "vite": ">=4.4.0",
-    "webpack": ">=5.61.0"
-  },
-  "peerDependenciesMeta": {
-    "@rspack/core": {
-      "optional": true
-    },
-    "esbuild": {
-      "optional": true
-    },
-    "rollup": {
-      "optional": true
-    },
-    "vite": {
-      "optional": true
-    },
-    "webpack": {
-      "optional": true
-    }
   },
   "overrides": {
     "@lezer/lr": "1.4.13"

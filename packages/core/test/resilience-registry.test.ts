@@ -1,5 +1,3 @@
-import { extractMessages } from "@i18n-works/compiler";
-
 import { pruneOrphans, reconcile } from "../src/identity/registry.js";
 import type { ExtractedMessage, Registry, RegistryEntry } from "../src/types.js";
 
@@ -19,9 +17,6 @@ const message = (start: number, source = "Save", fingerprint = "fp-save"): Extra
   source,
   start,
 });
-
-const code = (name: string): string =>
-  `import { t } from "virtual:i18n-works";\nexport const ${name} = () => t("Save");\n`;
 
 describe("registry identity", () => {
   it("keeps IDs in order when offsets cross a digit boundary", () => {
@@ -82,12 +77,6 @@ describe("registry identity across renames and reordering", () => {
     const second = reconcile(first.registry, reordered);
     expect(second.messages[0].id).toBe(first.messages[1].id);
     expect(second.messages[1].id).toBe(first.messages[0].id);
-  });
-
-  it("keeps the fingerprint stable when the t() call moves to another component", () => {
-    const [before] = extractMessages(code("A"), "A.tsx");
-    const [after] = extractMessages(code("Submit"), "A.tsx");
-    expect(after.fingerprint).toBe(before.fingerprint);
   });
 });
 

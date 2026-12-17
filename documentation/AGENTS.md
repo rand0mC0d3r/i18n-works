@@ -36,7 +36,7 @@ Run `bun run build` after any change to `src/` or `public/`. The build is the on
 
 - Do not invent version numbers, defaults, or CLI behaviour. Check the claim against the source in the repository root (for example `src/`, `.github/scripts/release.ts`, `package.json`) or against an existing page, and state the source.
 - Tested versions live in [framework-support](./src/content/docs/reference/framework-support.md) and [version-notes](./src/content/docs/reference/version-notes.md). The landing page cards in `index.mdx` must match the tables.
-- The release rules in [test coverage and release](./src/content/docs/contributing/test-coverage-and-release.md) and [versioning](./src/content/docs/reference/versioning.md) must match `.github/scripts/release.ts`. A `feat` commit is a patch release, and only breaking commits move the major version.
+- The release rules in [test coverage and release](./src/content/docs/contributing/test-coverage-and-release.md) and [versioning](./src/content/docs/reference/versioning.md) must match `.github/scripts/release.ts`. A `feat` commit is a minor release, `fix` and `perf` are patch releases, and breaking commits move the major version.
 
 ## Photos and screenshots
 

@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "i18n-works": "file:../..",
+    "i18n-works": "file:../../packages/i18n-works",
     "lit": "^3.3.3"
   },
   "devDependencies": {

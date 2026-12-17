@@ -7,7 +7,7 @@
     "build": "webpack"
   },
   "dependencies": {
-    "i18n-works": "file:../.."
+    "i18n-works": "file:../../packages/i18n-works"
   },
   "devDependencies": {
     "webpack": "5.113.0",

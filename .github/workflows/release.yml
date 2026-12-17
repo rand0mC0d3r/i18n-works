@@ -49,11 +49,11 @@ jobs:
 
       - run: bun run build
 
-      - run: npm pack --dry-run --json > package-pack.json
+      - run: (cd packages/i18n-works && npm pack --dry-run --json) > package-pack.json
 
-      - name: Dry-run pack each split package
+      - name: Dry-run pack each publishable package in dependency order
         run: |
-          for dir in packages/runtime packages/core packages/compiler packages/providers packages/unplugin packages/cli packages/svelte packages/vue packages/astro packages/analog packages/parcel packages/next packages/cms-wordpress; do
+          for dir in $(node .github/scripts/release.ts publish-order); do
             (cd "$dir" && npm pack --dry-run)
           done
 
@@ -141,7 +141,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          for dir in packages/runtime packages/core packages/compiler packages/providers packages/unplugin packages/cli packages/svelte packages/vue packages/astro packages/analog packages/parcel packages/next packages/cms-wordpress .; do
+          for dir in $(node .github/scripts/release.ts publish-order); do
             name=$(node -p "require('./$dir/package.json').name")
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then
               echo "$name@$VERSION is already published, skipping"
@@ -182,7 +182,7 @@ jobs:
         run: |
           node .github/scripts/release.ts changelog "$PREVIOUS_TAG" "$TAG" > release-notes.md
           node .github/scripts/release.ts coverage coverage-summary/coverage-summary.json >> release-notes.md
-          node .github/scripts/release-package.ts package-pack/package-pack.json package.json >> release-notes.md
+          node .github/scripts/release-package.ts package-pack/package-pack.json packages/i18n-works/package.json >> release-notes.md
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

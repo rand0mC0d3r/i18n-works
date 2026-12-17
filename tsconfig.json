@@ -1,20 +1,5 @@
 {
-  "include": [
-    "index.ts",
-    "runtime.ts",
-    "cli.ts",
-    "cli",
-    "vite.ts",
-    "esbuild.ts",
-    "rollup.ts",
-    "webpack.ts",
-    "rspack.ts",
-    "bun.ts",
-    "test",
-    "packages",
-    "scripts",
-    ".github/scripts"
-  ],
+  "include": ["test", "packages", "scripts", ".github/scripts"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
@@ -34,6 +19,15 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
     "paths": {
+      "i18n-works": ["./packages/i18n-works/src/index.ts"],
+      "i18n-works/bun": ["./packages/i18n-works/src/bun.ts"],
+      "i18n-works/cli": ["./packages/i18n-works/src/cli.ts"],
+      "i18n-works/esbuild": ["./packages/i18n-works/src/esbuild.ts"],
+      "i18n-works/rollup": ["./packages/i18n-works/src/rollup.ts"],
+      "i18n-works/rspack": ["./packages/i18n-works/src/rspack.ts"],
+      "i18n-works/runtime": ["./packages/i18n-works/src/runtime.ts"],
+      "i18n-works/vite": ["./packages/i18n-works/src/vite.ts"],
+      "i18n-works/webpack": ["./packages/i18n-works/src/webpack.ts"],
       "@i18n-works/core": ["./packages/core/src/index.ts"],
       "@i18n-works/runtime": ["./packages/runtime/src/index.ts"],
       "@i18n-works/compiler": ["./packages/compiler/src/index.ts"],

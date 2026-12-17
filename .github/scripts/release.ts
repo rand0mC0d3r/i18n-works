@@ -1,14 +1,5 @@
 #!/usr/bin/env node
-// Usage:
-//   Node .github/scripts/release.ts next-version
-//     Prints key=value lines (previous_tag, bump, version, tag) for $GITHUB_OUTPUT.
-//   Node .github/scripts/release.ts set-version <MAJOR.MINOR.PATCH>
-//     Sets the version of the root package and every packages/* manifest, and pins @i18n-works/* dependencies to it.
-//   Node .github/scripts/release.ts changelog <from-ref> <to-ref>
-//     Prints Markdown release notes for the commits in <from-ref>..<to-ref>.
-//   Node .github/scripts/release.ts coverage <coverage-summary.json>
-//     Prints a Markdown coverage table from a Vitest json-summary report.
-
+// Usage: release.ts next-version | set-version <MAJOR.MINOR.PATCH> | publish-order | changelog <from> <to> | coverage <file>
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,6 +9,9 @@ const RECORD = "\u001E";
 const TAG_PATTERN = /^v(\d+)\.(\d+)\.(\d+)$/u;
 const RELEASE_SUBJECT = /^chore\(release\): /u;
 const CONVENTIONAL = /^(?<type>[A-Za-z]+)(?:\([^)]*\))?(?<breaking>!)?:\s+(?<description>.+)$/u;
+const REPOSITORY_ROOT = join(import.meta.dirname, "../..");
+const INTERNAL_SCOPE = "@i18n-works/";
+const UMBRELLA_NAME = "i18n-works";
 type Bump = "major" | "minor" | "none" | "patch";
 
 interface RawCommit {
@@ -46,14 +40,23 @@ interface CoverageSummary {
 interface PackageJson {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
+  name?: string;
   peerDependencies?: Record<string, string>;
+  peerDependenciesMeta?: Partial<Record<string, { optional?: boolean }>>;
+  private?: boolean;
   repository?: { directory?: string; type: string; url: string };
   version?: string;
 }
+interface WorkspacePackage {
+  dir: string;
+  file: string;
+  manifest: PackageJson;
+  name: string;
+}
 
 const BUMP_RANK: Record<Bump, number> = { major: 3, minor: 2, none: 0, patch: 1 };
-
 const git = (...args: string[]): string => execFileSync("git", args, { encoding: "utf8" }).trim();
+const isInternal = (name: string): boolean => name === UMBRELLA_NAME || name.startsWith(INTERNAL_SCOPE);
 
 function fail(message: string): never {
   console.error(`::error::${message}`);
@@ -62,7 +65,8 @@ function fail(message: string): never {
 
 function bumpFor(commit: ParsedCommit): Bump {
   if (commit.breaking) return "major";
-  if (["feat", "fix", "perf"].includes(commit.type)) return "patch";
+  if (commit.type === "feat") return "minor";
+  if (["fix", "perf"].includes(commit.type)) return "patch";
   return "none";
 }
 
@@ -99,7 +103,6 @@ function changelogCommand(from: string, to: string): void {
   const commits = commitsBetween(`${from}..${to}`)
     .filter((commit) => !RELEASE_SUBJECT.test(commit.subject))
     .map(parseCommit);
-
   const sections: Section[] = [
     { include: (c) => c.breaking, title: "⚠ BREAKING CHANGES" },
     { include: (c) => !c.breaking && c.type === "feat", title: "Features" },
@@ -107,23 +110,20 @@ function changelogCommand(from: string, to: string): void {
     { include: (c) => !c.breaking && c.type === "perf", title: "Performance Improvements" },
     { include: (c) => !c.breaking && !["feat", "fix", "perf"].includes(c.type), title: "Other Changes" },
   ];
-
   const lines = [`## ${to}`, ""];
   for (const section of sections) {
     const items = commits.filter(section.include);
     if (items.length === 0) continue;
-    lines.push(`### ${section.title}`, "");
-    for (const item of items) {
-      lines.push(`- ${item.description} (${commitLink(item.sha)})`);
-    }
-    lines.push("");
+    lines.push(
+      `### ${section.title}`,
+      "",
+      ...items.map((item) => `- ${item.description} (${commitLink(item.sha)})`),
+      "",
+    );
   }
-
   if (commits.length === 0) lines.push("No notable changes.", "");
-
   const repository = process.env["GITHUB_REPOSITORY"] ?? "";
   if (repository) lines.push(`**Full Changelog**: https://github.com/${repository}/compare/${from}...${to}`, "");
-
   console.log(lines.join("\n"));
 }
 
@@ -135,20 +135,16 @@ function coverageCommand(file: string): void {
     ["Functions", total.functions],
     ["Lines", total.lines],
   ];
-
   const lines = [
     "## Test coverage",
     "",
-    "Measured on root entries and `packages/*/src/**` (V8) for the commit in this release.",
+    "Measured on `packages/*/src/**` (V8) for the commit in this release.",
     "",
     "| Metric | Coverage | Covered / Total |",
     "|---|---|---|",
+    ...metrics.map(([name, metric]) => `| ${name} | ${metric.pct}% | ${metric.covered} / ${metric.total} |`),
+    "",
   ];
-  for (const [name, metric] of metrics) {
-    lines.push(`| ${name} | ${metric.pct}% | ${metric.covered} / ${metric.total} |`);
-  }
-  lines.push("");
-
   console.log(lines.join("\n"));
 }
 
@@ -175,64 +171,110 @@ function nextVersionCommand(): void {
   if (previousTag === null) {
     fail("No vMAJOR.MINOR.PATCH tag found. Create a baseline tag (e.g. `git tag v0.6.0 <commit>`) and push it.");
   }
-
   const bump = commitsBetween(`${previousTag}..HEAD`)
     .map(parseCommit)
     .map(bumpFor)
     .reduce<Bump>((highest, current) => (BUMP_RANK[current] > BUMP_RANK[highest] ? current : highest), "none");
-
   const version = bump === "none" ? "" : nextVersion(previousTag, bump);
-  console.log(`previous_tag=${previousTag}`);
-  console.log(`bump=${bump}`);
-  console.log(`version=${version}`);
-  console.log(`tag=${version ? `v${version}` : ""}`);
+  console.log(`previous_tag=${previousTag}\nbump=${bump}\nversion=${version}\ntag=${version ? `v${version}` : ""}`);
 }
 
-// Every package in the repo ships at the same version. Internal @i18n-works/* dependencies are pinned exactly to it.
-const REPOSITORY_ROOT = join(import.meta.dirname, "../..");
-const MANIFESTS = [
-  join(REPOSITORY_ROOT, "package.json"),
-  ...readdirSync(join(REPOSITORY_ROOT, "packages"), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .toSorted((a, b) => a.name.localeCompare(b.name))
-    .map((entry) => join(REPOSITORY_ROOT, "packages", entry.name, "package.json"))
-    .filter((file) => {
-      try {
-        readFileSync(file);
-        return true;
-      } catch {
-        return false;
-      }
-    }),
-];
-const INTERNAL_SCOPE = "@i18n-works/";
+function readPublishablePackages(): WorkspacePackage[] {
+  const packagesDir = join(REPOSITORY_ROOT, "packages");
+  const packages: WorkspacePackage[] = [];
+  const entries = readdirSync(packagesDir, { withFileTypes: true }).toSorted((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const file = join(packagesDir, entry.name, "package.json");
+    let raw: string;
+    try {
+      raw = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    const manifest = JSON.parse(raw) as PackageJson;
+    if (manifest.private === true || manifest.name === undefined) continue;
+    packages.push({ dir: `packages/${entry.name}`, file, manifest, name: manifest.name });
+  }
+  return packages;
+}
+
+function pinInternalDependencies(manifest: PackageJson, version: string): void {
+  for (const dependencies of [
+    manifest.dependencies ?? {},
+    manifest.devDependencies ?? {},
+    manifest.peerDependencies ?? {},
+  ]) {
+    for (const name of Object.keys(dependencies)) {
+      if (isInternal(name)) dependencies[name] = version;
+    }
+  }
+}
 
 function setVersionCommand(version: string): void {
   if (!/^\d+\.\d+\.\d+$/u.test(version)) fail(`"${version}" is not a plain semver version (MAJOR.MINOR.PATCH).`);
-  for (const file of MANIFESTS) {
-    const manifest = JSON.parse(readFileSync(file, "utf8")) as PackageJson;
-    manifest.version = version;
-    if (file !== join(REPOSITORY_ROOT, "package.json")) {
-      const directory = file
-        .slice(join(REPOSITORY_ROOT, "packages").length + 1, -"/package.json".length)
-        .replaceAll("\\", "/");
-      manifest.repository = {
-        directory: `packages/${directory}`,
-        type: "git",
-        url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
-      };
-    }
-    for (const dependencies of [
-      manifest.dependencies ?? {},
-      manifest.devDependencies ?? {},
-      manifest.peerDependencies ?? {},
-    ]) {
-      for (const name of Object.keys(dependencies)) {
-        if (name.startsWith(INTERNAL_SCOPE)) dependencies[name] = version;
-      }
-    }
-    writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
+  const rootFile = join(REPOSITORY_ROOT, "package.json");
+  const rootManifest = JSON.parse(readFileSync(rootFile, "utf8")) as PackageJson;
+  if (rootManifest.private !== true) rootManifest.version = version;
+  pinInternalDependencies(rootManifest, version);
+  writeFileSync(rootFile, `${JSON.stringify(rootManifest, null, 2)}\n`);
+
+  for (const pkg of readPublishablePackages()) {
+    pkg.manifest.version = version;
+    pkg.manifest.repository = {
+      directory: pkg.dir,
+      type: "git",
+      url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    };
+    pinInternalDependencies(pkg.manifest, version);
+    writeFileSync(pkg.file, `${JSON.stringify(pkg.manifest, null, 2)}\n`);
   }
+}
+
+function internalRuntimeDeps(manifest: PackageJson, known: Set<string>): string[] {
+  const deps = new Set<string>();
+  for (const name of Object.keys(manifest.dependencies ?? {})) if (known.has(name)) deps.add(name);
+  for (const name of Object.keys(manifest.peerDependencies ?? {})) {
+    if (known.has(name) && manifest.peerDependenciesMeta?.[name]?.optional !== true) deps.add(name);
+  }
+  return [...deps];
+}
+
+function publishOrderCommand(): void {
+  const packages = readPublishablePackages();
+  const byName = new Map(packages.map((pkg) => [pkg.name, pkg]));
+  const known = new Set(byName.keys());
+  const inDegree = new Map<string, number>();
+  const dependents = new Map<string, string[]>();
+  for (const pkg of packages) {
+    const deps = internalRuntimeDeps(pkg.manifest, known);
+    inDegree.set(pkg.name, deps.length);
+    for (const dep of deps) {
+      const list = dependents.get(dep) ?? [];
+      list.push(pkg.name);
+      dependents.set(dep, list);
+    }
+  }
+  const ready = packages.filter((pkg) => (inDegree.get(pkg.name) ?? 0) === 0).map((pkg) => pkg.name);
+  const ordered: WorkspacePackage[] = [];
+  while (ready.length > 0) {
+    ready.sort((a, b) => (byName.get(a)?.dir ?? a).localeCompare(byName.get(b)?.dir ?? b));
+    const current = ready.shift();
+    if (current === undefined) break;
+    const pkg = byName.get(current);
+    if (pkg === undefined) continue;
+    ordered.push(pkg);
+    for (const dependent of dependents.get(current) ?? []) {
+      const nextDegree = (inDegree.get(dependent) ?? 1) - 1;
+      inDegree.set(dependent, nextDegree);
+      if (nextDegree === 0) ready.push(dependent);
+    }
+  }
+  if (ordered.length !== packages.length) {
+    const cyclic = packages.filter((pkg) => (inDegree.get(pkg.name) ?? 0) > 0).map((pkg) => pkg.name);
+    fail(`Circular workspace dependencies detected: ${cyclic.join(", ")}`);
+  }
+  for (const pkg of ordered) console.log(pkg.dir);
 }
 
 /* eslint-disable bun/no-side-effects-on-import -- script entry point: the switch dispatches the requested command */
@@ -250,10 +292,15 @@ switch (command) {
   case "next-version":
     nextVersionCommand();
     break;
+  case "publish-order":
+    publishOrderCommand();
+    break;
   case "set-version":
     if (args.length !== 1) fail("Usage: release.ts set-version <MAJOR.MINOR.PATCH>");
     setVersionCommand(args[0]);
     break;
   default:
-    fail("Usage: release.ts next-version | set-version <version> | changelog <from> <to> | coverage <file>");
+    fail(
+      "Usage: release.ts next-version | set-version <version> | publish-order | changelog <from> <to> | coverage <file>",
+    );
 }

@@ -10,7 +10,7 @@ icon: approve-check-circle
 
 From the repository root, `bun run check:all` runs the full repository check, documentation build and every example build/typecheck. Use `bun run check:docs` or `bun run check:examples` for one of the aggregate targets.
 
-Run the suite with coverage. The command covers the root entry points and each package's `packages/*/src/**`, with the V8 provider:
+Run the suite with coverage. The command covers each workspace package's `packages/*/src/**` (including `packages/i18n-works/src/**`), with the V8 provider:
 
 ```bash
 bun run test:coverage
@@ -21,7 +21,7 @@ bun run test:coverage
 [.github/workflows/compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml) runs on pull requests, on pushes to `main` and on manual runs. It is separate from the release pipeline, so it does not gate releases. It has three jobs:
 
 - **node-tests:** runs `bun run test` on Node 22.18, 24 and 26.
-- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs the umbrella package plus all split packages. The build target is `node22.18` in [tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
+- **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs all fourteen publishable packages in topological order (`node .github/scripts/release.ts publish-order`). The build target is `node22.18` (and `es2022` for browser-only packages) in [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
 - **consumer:** installs the packed packages into a new app with each row below. The split packages are pinned to each other through npm `overrides`, so the app resolves the packed copies rather than the registry. It builds the app with [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), then builds again with a seeded German catalogue and checks that the output contains the translated text.
 
 | Row                             | Node  | Vite   | Other bundlers                                      | Svelte                | Astro                   |
@@ -41,8 +41,8 @@ To run one row locally, build and pack all fourteen packages, then run the same 
 ```bash
 bun run build
 ROOT=$PWD
-mkdir -p compat-pack && npm pack --pack-destination compat-pack
-for dir in packages/runtime packages/core packages/compiler packages/providers packages/unplugin packages/cli packages/svelte packages/vue packages/astro packages/analog packages/parcel packages/next packages/cms-wordpress; do
+mkdir -p compat-pack
+for dir in $(node .github/scripts/release.ts publish-order); do
   (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
 done
 node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
@@ -53,9 +53,9 @@ node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; 
 Every push to `main` runs [.github/workflows/release.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/release.yml):
 
 1. **Checks.** `typecheck`, `test` (with coverage) and `build` run in parallel with the version calculation. The release continues only when all three pass.
-2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `feat`, `fix` and `perf` each bump the patch version. A `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. The script never bumps the minor version on its own. See [Versioning and releases](../../reference/versioning/) for what this means for users.
-3. **Set the version and tag.** `set-version` writes the new version to all fourteen `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
-4. **Publish** all fourteen packages to npm in dependency order: runtime, core, compiler, providers, unplugin and CLI; Svelte, Vue and Astro source adapters; AnalogJS, Parcel 2, Next.js and WordPress CMS integration; then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
+2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `fix` and `perf` bump the patch version, `feat` bumps the minor version, and a `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. See [Versioning and releases](../../reference/versioning/) for what this means for users.
+3. **Set the version and tag.** `set-version` writes the new version to all fourteen publishable `packages/*/package.json` manifests (and pins internal `devDependencies` in the private root `package.json`), `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
+4. **Publish** all fourteen packages to npm in topological dependency order computed by `node .github/scripts/release.ts publish-order` (dependencies before dependents, ending with `packages/i18n-works`). A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
 5. **Create a GitHub Release** whose notes list the changes since the previous tag, followed by the coverage and package sections.
 
 Pushes without a releasable commit do nothing.

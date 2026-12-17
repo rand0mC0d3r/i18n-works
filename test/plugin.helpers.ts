@@ -4,9 +4,8 @@ import path from "node:path";
 
 import type { TranslationProvider, TranslationRequest } from "@i18n-works/core";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import type { I18nWorksOptions } from "i18n-works";
 import type { Plugin } from "vite";
-
-import type { I18nWorksOptions } from "../index.js";
 
 export const IMPORT = `import { t } from "virtual:i18n-works";\n`;
 export const SOURCE = `${IMPORT}export function App() { return <button title={t("Save the file")}>{t("Save")}</button>; }\n`;

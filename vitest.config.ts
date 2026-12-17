@@ -7,6 +7,42 @@ export default defineConfig({
     // Point workspace package specifiers at their TypeScript sources during Vitest runs.
     alias: [
       {
+        find: /^i18n-works$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/bun$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/bun.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/cli$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/cli.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/esbuild$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/esbuild.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/rollup$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/rollup.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/rspack$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/rspack.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/runtime$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/runtime.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/vite$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/vite.ts", import.meta.url)),
+      },
+      {
+        find: /^i18n-works\/webpack$/u,
+        replacement: fileURLToPath(new URL("./packages/i18n-works/src/webpack.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/core$/u,
         replacement: fileURLToPath(new URL("./packages/core/src/index.ts", import.meta.url)),
       },

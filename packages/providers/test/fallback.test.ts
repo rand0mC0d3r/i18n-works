@@ -1,8 +1,8 @@
-import { FallbackProvider, resolveProvider } from "@i18n-works/providers";
+import { PartialTranslationError } from "@i18n-works/core";
+import type { Catalog, NamedProviders, TranslationProvider, TranslationRequest } from "@i18n-works/core";
 import type { Mock } from "vitest";
 
-import { PartialTranslationError } from "../src/errors.js";
-import type { Catalog, NamedProviders, TranslationProvider, TranslationRequest } from "../src/types.js";
+import { FallbackProvider, resolveProvider } from "../src/index.js";
 
 /** Narrows an optional provider for tests, failing loudly if resolution returned nothing. */
 function must<T>(value: T | undefined): T {

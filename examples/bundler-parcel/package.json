@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@i18n-works/parcel": "file:../../packages/parcel",
-    "i18n-works": "file:../.."
+    "i18n-works": "file:../../packages/i18n-works"
   },
   "devDependencies": {
     "parcel": "2.16.4"

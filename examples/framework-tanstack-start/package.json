@@ -16,7 +16,7 @@
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
-    "i18n-works": "file:../..",
+    "i18n-works": "file:../../packages/i18n-works",
     "nitro": "^3.0.261211-rc",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

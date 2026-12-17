@@ -9,7 +9,7 @@
     "rest",
     "wordpress"
   ],
-  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cms-wordpress",
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cms-wordpress#readme",
   "bugs": {
     "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
   },
@@ -23,6 +23,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -35,12 +36,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown --config ../../scripts/tsdown.config.ts",
     "prepublishOnly": "bun run build"
-  },
-  "devDependencies": {
-    "rollup-plugin-visualizer": "7.3.0",
-    "tsdown": "0.23.10"
   },
   "engines": {
     "node": ">=22.18.0"

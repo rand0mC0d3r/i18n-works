@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@i18n-works/svelte": "file:../../packages/svelte",
-    "i18n-works": "file:../..",
+    "i18n-works": "file:../../packages/i18n-works",
     "svelte": "^5.61.1"
   },
   "devDependencies": {

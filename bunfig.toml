@@ -3,7 +3,13 @@ printWidth = 120
 tabWidth = 2
 useTabs = false
 semi = true
-ignorePatterns = ["documentation/dist/**", "documentation/public/previews/**", ".agents/**"]
+ignorePatterns = [
+  "documentation/dist/**",
+  "documentation/public/previews/**",
+  ".agents/**",
+  "packages/i18n-works/README.md",
+  "packages/i18n-works/llms.txt",
+]
 singleQuote = false
 trailingComma = "all"
 

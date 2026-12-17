@@ -3,8 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { TranslationProvider } from "@i18n-works/core";
+import { PartialTranslationError } from "i18n-works";
 
-import { PartialTranslationError } from "../index.js";
 import {
   context,
   fakeProvider,

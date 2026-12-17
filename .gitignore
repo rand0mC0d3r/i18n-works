@@ -153,3 +153,8 @@ vite.config.ts.timestamp-*
 .i18n-works/*
 i18n-works.config.js
 !examples/*/i18n-works.config.js
+
+# Copied into the umbrella package at build time from repository root
+packages/i18n-works/llms.txt
+packages/i18n-works/README.md
+packages/i18n-works/LICENSE

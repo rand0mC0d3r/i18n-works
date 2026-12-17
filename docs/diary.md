@@ -1,5 +1,13 @@
 # Development diary
 
+## 2026-12-17: Phase 3 monorepo root isolation, unified tsdown config, isolated browser tsconfigs, and topological releases
+
+- Separated the private monorepo root (`i18n-works-monorepo`, `"private": true`) from the published `i18n-works` umbrella package in `packages/i18n-works/` (`src/` + `dist/`), and copied root `llms.txt`, `README.md`, and `LICENSE` into `packages/i18n-works/` in `onSuccess` (gitignored so builds do not dirty git status).
+- Relocated the two provider tests (`fallback.test.ts`, `resilience-openai.test.ts`) to `packages/providers/test/` and the `extractMessages` fingerprint test to `packages/compiler/test/extract.test.ts`, eliminating circular `devDependencies` from `packages/core/package.json`.
+- Replaced all 14 duplicated per-package `tsdown.config.ts` files with a single [scripts/tsdown.config.ts](../scripts/tsdown.config.ts) invoked via `tsdown --config ../../scripts/tsdown.config.ts`, hoisted `tsdown` and `rollup-plugin-visualizer` to root `devDependencies`, and set `cwd: process.cwd()` inside the shared config because `tsdown --config <path>` otherwise defaults `cwd` to the config file's directory (`scripts/`).
+- Browser-only packages (`packages/runtime` and `packages/cms-wordpress`) use `tsconfig.build.json` (`"types": []`, `src/**/*.ts`) instead of `tsconfig.json`, because `bun lint` (`typeAware = true`) resolves a package's `test/` files against the nearest `tsconfig.json` and loses `vitest/globals` when `tsconfig.json` sets `"types": []`. Both `bun run typecheck` and `tsdown` check `tsconfig.build.json` directly.
+- Added `publish-order` (deterministic Kahn's topological sort with cycle detection) and standard SemVer (`feat` → minor) to [.github/scripts/release.ts](../.github/scripts/release.ts), replacing hardcoded package lists in [.github/workflows/release.yml](../.github/workflows/release.yml) and [.github/workflows/compatibility.yml](../.github/workflows/compatibility.yml).
+
 ## 2026-12-17: Phase 2 package consolidation and short names
 
 - Consolidated the workspace from 21 packages to 14 packages: dropped the 6 thin `@i18n-works/bundler-{vite,webpack,esbuild,rollup,rspack,bun}` wrapper packages (users import from `i18n-works/vite`, `i18n-works/webpack`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/rspack`, and `i18n-works/bun`), renamed `@i18n-works/bundler-parcel` to `@i18n-works/parcel`, and renamed `@i18n-works/framework-{svelte,vue,astro,analog}` to `@i18n-works/{svelte,vue,astro,analog}`.

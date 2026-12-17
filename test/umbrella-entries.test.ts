@@ -3,14 +3,13 @@ import { fileURLToPath } from "node:url";
 
 import { FORMAT_MODULE } from "@i18n-works/compiler";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
-
-import bunPlugin from "../bun.js";
-import esbuildPlugin, { loadEsbuildConfig } from "../esbuild.js";
-import * as rootExports from "../index.js";
-import rollupPlugin, { loadRollupConfig } from "../rollup.js";
-import rspackPlugin from "../rspack.js";
-import vitePlugin, { loadViteConfig } from "../vite.js";
-import webpackPlugin, { createWebpackPlugin } from "../webpack.js";
+import * as rootExports from "i18n-works";
+import bunPlugin from "i18n-works/bun";
+import esbuildPlugin, { loadEsbuildConfig } from "i18n-works/esbuild";
+import rollupPlugin, { loadRollupConfig } from "i18n-works/rollup";
+import rspackPlugin from "i18n-works/rspack";
+import vitePlugin, { loadViteConfig } from "i18n-works/vite";
+import webpackPlugin, { createWebpackPlugin } from "i18n-works/webpack";
 
 /** Built runtime entry path; absent on a clean checkout before `bun run build`. */
 const BUILT_RUNTIME_ENTRY = fileURLToPath(new URL("../packages/runtime/dist/index.js", import.meta.url));

@@ -159,4 +159,10 @@ describe("component names", () => {
     const [fnProperty] = extract(`${RUNTIME}const view = { render: function () { return t("FnProp"); } };`);
     expect(fnProperty.component).toBe("<anonymous>");
   });
+
+  it("keeps the fingerprint stable when the t() call moves to another component", () => {
+    const [before] = extract(`${RUNTIME}export const A = () => t("Save");`);
+    const [after] = extract(`${RUNTIME}export const Submit = () => t("Save");`);
+    expect(after.fingerprint).toBe(before.fingerprint);
+  });
 });

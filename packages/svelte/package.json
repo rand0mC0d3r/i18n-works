@@ -23,6 +23,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -36,16 +37,14 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown --config ../../scripts/tsdown.config.ts",
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
     "@i18n-works/compiler": "1.0.0"
   },
   "devDependencies": {
-    "rollup-plugin-visualizer": "7.3.0",
-    "svelte": "5.61.1",
-    "tsdown": "0.23.10"
+    "svelte": "5.61.1"
   },
   "peerDependencies": {
     "svelte": ">=5.0.0"

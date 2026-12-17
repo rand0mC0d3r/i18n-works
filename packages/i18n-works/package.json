@@ -1,0 +1,144 @@
+{
+  "name": "i18n-works",
+  "version": "1.0.0",
+  "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack, with adapters for Svelte, Vue and Astro sources",
+  "keywords": [
+    "ai",
+    "astro",
+    "bun",
+    "bundler",
+    "esbuild",
+    "i18n",
+    "internationalization",
+    "localization",
+    "parcel",
+    "parcel2",
+    "preact",
+    "react",
+    "rolldown",
+    "rollup",
+    "rspack",
+    "solid",
+    "svelte",
+    "translation",
+    "turbopack",
+    "vite",
+    "vite-plugin",
+    "vue",
+    "webpack"
+  ],
+  "homepage": "https://www.i18n-works.com/",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/i18n-works"
+  },
+  "bin": {
+    "i18n-works": "./dist/cli/bin.js"
+  },
+  "files": [
+    "dist",
+    "llms.txt"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/cli/bin.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bun": {
+      "types": "./dist/bun.d.ts",
+      "import": "./dist/bun.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts"
+    },
+    "./esbuild": {
+      "types": "./dist/esbuild.d.ts",
+      "import": "./dist/esbuild.js"
+    },
+    "./rollup": {
+      "types": "./dist/rollup.d.ts",
+      "import": "./dist/rollup.js"
+    },
+    "./rspack": {
+      "types": "./dist/rspack.d.ts",
+      "import": "./dist/rspack.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js",
+      "default": "./dist/runtime.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.ts",
+      "import": "./dist/webpack.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown --config ../../scripts/tsdown.config.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/cli": "1.0.0",
+    "@i18n-works/compiler": "1.0.0",
+    "@i18n-works/core": "1.0.0",
+    "@i18n-works/providers": "1.0.0",
+    "@i18n-works/runtime": "1.0.0",
+    "@i18n-works/unplugin": "1.0.0"
+  },
+  "devDependencies": {
+    "@rspack/core": "2.3.7",
+    "esbuild": "0.28.2",
+    "rollup": "4.71.1",
+    "vite": "8.4.4",
+    "webpack": "5.113.0"
+  },
+  "peerDependencies": {
+    "@rspack/core": ">=2.0.0",
+    "esbuild": ">=0.17.0",
+    "rollup": ">=4.0.0",
+    "vite": ">=4.4.0",
+    "webpack": ">=5.61.0"
+  },
+  "peerDependenciesMeta": {
+    "@rspack/core": {
+      "optional": true
+    },
+    "esbuild": {
+      "optional": true
+    },
+    "rollup": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "webpack": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -129,8 +129,10 @@ export async function buildPreviewExample(
   }
 }
 
-async function readRootVersion(): Promise<string> {
-  const raw = JSON.parse(await readFile(path.join(REPO_ROOT, "package.json"), "utf8")) as { version: string };
+async function readUmbrellaVersion(): Promise<string> {
+  const raw = JSON.parse(await readFile(path.join(REPO_ROOT, "packages/i18n-works/package.json"), "utf8")) as {
+    version: string;
+  };
   return raw.version;
 }
 
@@ -174,7 +176,7 @@ function parseCliArgs(argv: string[]): CliFlags {
 /** CLI entry point invoked by `bun run docs:previews`. */
 export async function main(argv: string[] = []): Promise<void> {
   const { keys, outDir } = parseCliArgs(argv);
-  const version = await readRootVersion();
+  const version = await readUmbrellaVersion();
 
   if (outDir !== undefined) {
     for (const key of keys) {

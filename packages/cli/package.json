@@ -8,6 +8,10 @@
     "localization",
     "translation"
   ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
   "license": "MIT",
   "repository": {
     "directory": "packages/cli",
@@ -21,6 +25,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/bin.js"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -33,17 +40,13 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown --config ../../scripts/tsdown.config.ts",
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
     "@i18n-works/compiler": "1.0.0",
     "@i18n-works/core": "1.0.0",
     "@i18n-works/unplugin": "1.0.0"
-  },
-  "devDependencies": {
-    "rollup-plugin-visualizer": "7.3.0",
-    "tsdown": "0.23.10"
   },
   "engines": {
     "node": ">=22.18.0"

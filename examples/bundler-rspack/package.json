@@ -7,7 +7,7 @@
     "build": "rspack build"
   },
   "dependencies": {
-    "i18n-works": "file:../.."
+    "i18n-works": "file:../../packages/i18n-works"
   },
   "devDependencies": {
     "@rspack/cli": "2.3.7",

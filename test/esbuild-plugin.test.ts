@@ -6,8 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { build } from "esbuild";
 import type { BuildResult, Plugin } from "esbuild";
-
-import i18nWorks, { loadEsbuildConfig } from "../esbuild.js";
+import i18nWorks, { loadEsbuildConfig } from "i18n-works/esbuild";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;

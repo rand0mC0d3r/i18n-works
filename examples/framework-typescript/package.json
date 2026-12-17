@@ -11,7 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "i18n-works": "file:../.."
+    "i18n-works": "file:../../packages/i18n-works"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

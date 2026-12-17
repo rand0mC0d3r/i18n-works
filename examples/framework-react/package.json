@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "i18n-works": "file:../..",
+    "i18n-works": "file:../../packages/i18n-works",
     "react": "19.3.1",
     "react-dom": "^19.3.1"
   },

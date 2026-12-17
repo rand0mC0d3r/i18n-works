@@ -1,7 +1,7 @@
-import { OpenAICompatibleProvider } from "@i18n-works/providers";
+import type { TranslationRequest } from "@i18n-works/core";
 import type { Mock } from "vitest";
 
-import type { TranslationRequest } from "../src/types.js";
+import { OpenAICompatibleProvider } from "../src/index.js";
 
 const request = (id: string, source = "Save"): TranslationRequest => ({ context: "", id, source });
 

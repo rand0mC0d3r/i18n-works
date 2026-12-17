@@ -9,7 +9,7 @@
     "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
-    "i18n-works": "file:../.."
+    "i18n-works": "file:../../packages/i18n-works"
   },
   "devDependencies": {
     "vite": "^8.4.4"

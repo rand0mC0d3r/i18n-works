@@ -31,6 +31,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -43,7 +44,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown --config ../../scripts/tsdown.config.ts",
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
@@ -52,10 +53,6 @@
     "@i18n-works/providers": "1.0.0",
     "@i18n-works/runtime": "1.0.0",
     "unplugin": "3.7.0"
-  },
-  "devDependencies": {
-    "rollup-plugin-visualizer": "7.3.0",
-    "tsdown": "0.23.10"
   },
   "peerDependencies": {
     "@i18n-works/astro": "1.0.0",

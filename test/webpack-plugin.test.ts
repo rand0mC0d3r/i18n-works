@@ -3,10 +3,9 @@ import os from "node:os";
 import path from "node:path";
 
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import i18nWorks, { createWebpackPlugin } from "i18n-works/webpack";
 import { webpack } from "webpack";
 import type { Compiler, WebpackPluginInstance } from "webpack";
-
-import i18nWorks, { createWebpackPlugin } from "../webpack.js";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;
