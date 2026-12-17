@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Command-line tools for i18n-works",
   "keywords": [
     "i18n",
@@ -14,9 +14,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/cli",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/cli"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "bin": {
     "i18n-works": "./dist/bin.js"
@@ -44,9 +44,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "1.1.0",
-    "@i18n-works/core": "1.1.0",
-    "@i18n-works/unplugin": "1.1.0"
+    "@i18n-works/compiler": "1.1.1",
+    "@i18n-works/core": "1.1.1",
+    "@i18n-works/unplugin": "1.1.1"
   },
   "engines": {
     "node": ">=22.18.0"
