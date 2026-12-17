@@ -1,5 +1,5 @@
-import { svelteAdapter } from "@i18n-works/framework-svelte";
-import { vueAdapter } from "@i18n-works/framework-vue";
+import { svelteAdapter } from "@i18n-works/svelte";
+import { vueAdapter } from "@i18n-works/vue";
 
 import { REACT_EXAMPLE_STYLES } from "./react-styles";
 import { buildCatalogFiles, buildHtmlDocument, buildI18nConfig, EXAMPLE_LOCALES, previewPathFor } from "./shared";
@@ -210,7 +210,7 @@ export async function generateSvelteExample(version: string): Promise<GeneratedE
   ]);
   const pkg = JSON.stringify(
     {
-      dependencies: { "@i18n-works/framework-svelte": `^${version}`, "i18n-works": `^${version}`, svelte: "5.61.0" },
+      dependencies: { "@i18n-works/svelte": `^${version}`, "i18n-works": `^${version}`, svelte: "5.61.0" },
       devDependencies: { "@sveltejs/vite-plugin-svelte": "7.3.3", vite: "8.4.2" },
       name: "i18n-works-svelte-preview",
       private: true,
@@ -257,7 +257,7 @@ export async function generateVueExample(version: string): Promise<GeneratedExam
   const catalogs = await buildCatalogFiles({ "src/App.vue": VUE_APP, "src/Inbox.vue": VUE_INBOX }, [vueAdapter]);
   const pkg = JSON.stringify(
     {
-      dependencies: { "@i18n-works/framework-vue": `^${version}`, "i18n-works": `^${version}`, vue: "3.5.47" },
+      dependencies: { "@i18n-works/vue": `^${version}`, "i18n-works": `^${version}`, vue: "3.5.47" },
       devDependencies: { "@vitejs/plugin-vue": "6.1.1", vite: "8.4.2" },
       name: "i18n-works-vue-preview",
       private: true,

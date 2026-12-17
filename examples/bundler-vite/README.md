@@ -1,6 +1,6 @@
 # vite example
 
-Builds `src/main.js` with [Vite](https://vite.dev/) and the `@i18n-works/bundler-vite` plugin. The page shows two translated strings that follow the browser's language.
+Builds `src/main.js` with [Vite](https://vite.dev/) and `i18n-works/vite`. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

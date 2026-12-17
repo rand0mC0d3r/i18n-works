@@ -1,0 +1,72 @@
+{
+  "name": "@i18n-works/parcel",
+  "version": "1.0.0",
+  "description": "Parcel 2 plugin for i18n-works: extracts, translates and serves UI strings from source files",
+  "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "parcel",
+    "parcel-plugin",
+    "parcel2",
+    "translation"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/parcel#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/parcel"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resolver": {
+      "types": "./dist/resolver.d.cts",
+      "require": "./dist/resolver.cjs",
+      "default": "./dist/resolver.cjs"
+    },
+    "./transformer": {
+      "types": "./dist/transformer.d.cts",
+      "require": "./dist/transformer.cjs",
+      "default": "./dist/transformer.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/compiler": "1.0.0",
+    "@i18n-works/core": "1.0.0",
+    "@i18n-works/runtime": "1.0.0",
+    "@i18n-works/unplugin": "1.0.0",
+    "@parcel/plugin": "2.16.4",
+    "@parcel/source-map": "2.1.1"
+  },
+  "devDependencies": {
+    "rollup-plugin-visualizer": "7.3.0",
+    "tsdown": "0.23.10"
+  },
+  "peerDependencies": {
+    "@parcel/core": ">=2.9.0"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "parcel": ">=2.9.0"
+  }
+}

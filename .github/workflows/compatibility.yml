@@ -48,7 +48,7 @@ jobs:
         run: |
           mkdir -p compat-pack
           npm pack --pack-destination compat-pack
-          for dir in packages/core packages/runtime packages/compiler packages/providers packages/cli packages/framework-svelte packages/framework-vue packages/framework-astro packages/framework-next packages/framework-analog packages/cms-wordpress packages/unplugin packages/bundler-vite packages/bundler-bun packages/bundler-esbuild packages/bundler-parcel packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack packages/bundler-turbopack; do
+          for dir in packages/runtime packages/core packages/compiler packages/providers packages/unplugin packages/cli packages/svelte packages/vue packages/astro packages/analog packages/parcel packages/next packages/cms-wordpress; do
             (cd "$dir" && npm pack --pack-destination "$GITHUB_WORKSPACE/compat-pack")
           done
 
@@ -77,7 +77,7 @@ jobs:
             spec: '{"vite":"^8.4.0","esbuild":"^0.28.0","rollup":"^4.70.0","rspack":"^2.3.0","webpack":"^5.113.0"}'
           - name: umbrella-non-vite-bundlers
             node-version: "22.18"
-            spec: '{"subpath":true,"esbuild":"^0.28.0","rollup":"^4.70.0","rspack":"^2.3.0","webpack":"^5.113.0"}'
+            spec: '{"esbuild":"^0.28.0","rollup":"^4.70.0","rspack":"^2.3.0","webpack":"^5.113.0"}'
           - name: vite-5-svelte-astro-floor
             node-version: "22.18"
             spec: '{"vite":"^5.4.0","svelte":"5.0.0","vitePluginSvelte":"4.0.0","astro":"4.0.0","astroCompiler":"2.4.0"}'

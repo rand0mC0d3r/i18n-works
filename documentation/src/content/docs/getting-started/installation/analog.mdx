@@ -1,6 +1,6 @@
 ---
 title: Install in AnalogJS
-description: Set up i18n-works in an AnalogJS and Angular project with @i18n-works/framework-analog.
+description: Set up i18n-works in an AnalogJS and Angular project with @i18n-works/analog.
 icon: analog
 ---
 
@@ -8,26 +8,26 @@ import ExamplePreview from "../../../../components/ExamplePreview.astro";
 
 ![Four-step Hello World setup for AnalogJS with i18n-works](../../../../assets/i18n-works/installation/analog.jpg)
 
-Complete [steps 1 to 3](../) first. AnalogJS compiles Angular components from disk through `@analogjs/vite-plugin-angular`, which discards pre-compilation Vite transforms. `@i18n-works/framework-analog` replaces the default Vite plugin, extracts `t()`, `tt()` and `tauto()` calls from TypeScript and Angular component templates, and rewrites the compiled JavaScript after Angular emits it.
+Complete [steps 1 to 3](../) first. AnalogJS compiles Angular components from disk through `@analogjs/vite-plugin-angular`, which discards pre-compilation Vite transforms. `@i18n-works/analog` replaces the default Vite plugin, extracts `t()`, `tt()` and `tauto()` calls from TypeScript and Angular component templates, and rewrites the compiled JavaScript after Angular emits it.
 
 ## Install the adapter
 
 Install `i18n-works` and the AnalogJS adapter:
 
 ```sh
-npm install -D i18n-works @i18n-works/framework-analog
+npm install -D i18n-works @i18n-works/analog
 ```
 
 Tested with `@analogjs/platform` 3.1.0, `@analogjs/vite-plugin-angular` 3.1.0, `@angular/core` 22.3.3, TypeScript 6.0.3 and Vite 8.4.3 on Node.js 22.18 or later.
 
 ## Configure Vite
 
-Use `@i18n-works/framework-analog` in `vite.config.ts` instead of the default `i18n-works` Vite plugin:
+Use `@i18n-works/analog` in `vite.config.ts` instead of the default `i18n-works` Vite plugin:
 
 ```ts title="vite.config.ts"
 import analog from "@analogjs/platform";
 import angular from "@analogjs/vite-plugin-angular";
-import i18nWorks from "@i18n-works/framework-analog";
+import i18nWorks from "@i18n-works/analog";
 import { defineConfig } from "vite";
 
 export default defineConfig({

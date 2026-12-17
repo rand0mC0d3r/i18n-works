@@ -2,10 +2,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks from "@i18n-works/bundler-rspack";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { rspack } from "@rspack/core";
 import type { Compiler, RspackPluginInstance } from "@rspack/core";
+
+import i18nWorks from "../rspack.js";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;

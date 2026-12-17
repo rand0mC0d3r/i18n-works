@@ -30,7 +30,7 @@ interface BundlerSpec {
   eyebrow: string;
   key: ExampleKey;
   pkgScripts: Record<string, string>;
-  pluginPkg: string;
+  pluginPkg?: string;
   scriptTag: string;
   staticAssets?: readonly string[];
   title: string;
@@ -41,7 +41,10 @@ async function createBundlerExample(version: string, spec: BundlerSpec): Promise
   const catalogs = await buildCatalogFiles({ "src/main.js": mainJs });
   const pkg = JSON.stringify(
     {
-      dependencies: { "i18n-works": `^${version}`, [spec.pluginPkg]: `^${version}` },
+      dependencies: {
+        "i18n-works": `^${version}`,
+        ...(spec.pluginPkg === undefined ? {} : { [spec.pluginPkg]: `^${version}` }),
+      },
       devDependencies: spec.devDependencies,
       name: `i18n-works-${spec.key}-preview`,
       private: true,
@@ -83,7 +86,7 @@ export function generateEsbuildExample(version: string): Promise<GeneratedExampl
   return createBundlerExample(version, {
     buildCommand: "npm run build",
     configFiles: {
-      "build.mjs": `import i18nWorks from "@i18n-works/bundler-esbuild";
+      "build.mjs": `import i18nWorks from "i18n-works/esbuild";
 import * as esbuild from "esbuild";
 
 await esbuild.build({
@@ -103,7 +106,6 @@ await esbuild.build({
     eyebrow: "esbuild live example",
     key: "esbuild",
     pkgScripts: { build: "node build.mjs" },
-    pluginPkg: "@i18n-works/bundler-esbuild",
     scriptTag: '<script type="module" src="./main.js"></script>',
     title: "i18n-works — esbuild live example",
   });
@@ -113,7 +115,7 @@ export function generateRollupExample(version: string): Promise<GeneratedExample
   return createBundlerExample(version, {
     buildCommand: "npm run build",
     configFiles: {
-      "rollup.config.mjs": `import i18nWorks from "@i18n-works/bundler-rollup";
+      "rollup.config.mjs": `import i18nWorks from "i18n-works/rollup";
 import resolve from "@rollup/plugin-node-resolve";
 
 export default {
@@ -130,7 +132,6 @@ export default {
     eyebrow: "Rollup live example",
     key: "rollup",
     pkgScripts: { build: "rollup -c rollup.config.mjs" },
-    pluginPkg: "@i18n-works/bundler-rollup",
     scriptTag: '<script type="module" src="./main.js"></script>',
     title: "i18n-works — Rollup live example",
   });
@@ -141,7 +142,7 @@ export function generateWebpackExample(version: string): Promise<GeneratedExampl
     buildCommand: "npm run build",
     configFiles: {
       "webpack.config.mjs": `import { fileURLToPath } from "node:url";
-import i18nWorks from "@i18n-works/bundler-webpack";
+import i18nWorks from "i18n-works/webpack";
 
 export default {
   entry: "./src/main.js",
@@ -164,7 +165,6 @@ export default {
     eyebrow: "webpack live example",
     key: "webpack",
     pkgScripts: { build: "webpack --config webpack.config.mjs" },
-    pluginPkg: "@i18n-works/bundler-webpack",
     scriptTag: '<script defer src="./main.js"></script>',
     title: "i18n-works — webpack live example",
   });
@@ -175,7 +175,7 @@ export function generateRspackExample(version: string): Promise<GeneratedExample
     buildCommand: "npm run build",
     configFiles: {
       "rspack.config.mjs": `import { fileURLToPath } from "node:url";
-import i18nWorks from "@i18n-works/bundler-rspack";
+import i18nWorks from "i18n-works/rspack";
 
 export default {
   entry: "./src/main.js",
@@ -197,7 +197,6 @@ export default {
     eyebrow: "rspack live example",
     key: "rspack",
     pkgScripts: { build: "rspack build" },
-    pluginPkg: "@i18n-works/bundler-rspack",
     scriptTag: '<script defer src="./main.js"></script>',
     title: "i18n-works — rspack live example",
   });
@@ -210,12 +209,9 @@ export function generateParcelExample(version: string): Promise<GeneratedExample
       ".parcelrc": `${JSON.stringify(
         {
           extends: "@parcel/config-default",
-          resolvers: ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+          resolvers: ["./node_modules/@i18n-works/parcel/dist/resolver.cjs", "..."],
           transformers: {
-            "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
-              "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
-              "...",
-            ],
+            "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": ["./node_modules/@i18n-works/parcel/dist/transformer.cjs", "..."],
           },
         },
         null,
@@ -229,7 +225,7 @@ export function generateParcelExample(version: string): Promise<GeneratedExample
     eyebrow: "Parcel 2 live example",
     key: "parcel",
     pkgScripts: { build: "parcel build index.html --public-url ./ --no-cache" },
-    pluginPkg: "@i18n-works/bundler-parcel",
+    pluginPkg: "@i18n-works/parcel",
     scriptTag: '<script type="module" src="./src/main.js"></script>',
     staticAssets: [],
     title: "i18n-works — Parcel 2 live example",
@@ -240,7 +236,7 @@ export function generateBunExample(version: string): Promise<GeneratedExample> {
   return createBundlerExample(version, {
     buildCommand: "bun build.ts",
     configFiles: {
-      "build.ts": `import i18nWorks from "@i18n-works/bundler-bun";
+      "build.ts": `import i18nWorks from "i18n-works/bun";
 
 const result = await Bun.build({
   entrypoints: ["src/main.js"],
@@ -263,7 +259,6 @@ if (!result.success) {
     eyebrow: "Bun.build live example",
     key: "bun",
     pkgScripts: { build: "bun build.ts" },
-    pluginPkg: "@i18n-works/bundler-bun",
     scriptTag: '<script type="module" src="./main.js"></script>',
     title: "i18n-works — Bun.build live example",
   });

@@ -91,14 +91,12 @@ restriction = "error"
 "import/no-restricted-paths" = [
   "error",
   { zones = [
-    { target = "./packages/bundler-bun", from = ["./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-esbuild", from = ["./packages/bundler-bun", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-parcel", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-rollup", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-rspack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-turbopack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-turbopack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-vite", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-vite", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-webpack"], message = "Bundler packages must not import other bundler packages." },
-    { target = "./packages/bundler-webpack", from = ["./packages/bundler-bun", "./packages/bundler-esbuild", "./packages/bundler-parcel", "./packages/bundler-rollup", "./packages/bundler-rspack", "./packages/bundler-turbopack", "./packages/bundler-vite"], message = "Bundler packages must not import other bundler packages." },
+    { target = "./packages/analog", from = ["./packages/astro", "./packages/next", "./packages/parcel", "./packages/svelte", "./packages/vue"], message = "Integration packages must not import other integration packages." },
+    { target = "./packages/astro", from = ["./packages/analog", "./packages/next", "./packages/parcel", "./packages/svelte", "./packages/vue"], message = "Integration packages must not import other integration packages." },
+    { target = "./packages/next", from = ["./packages/analog", "./packages/astro", "./packages/parcel", "./packages/svelte", "./packages/vue"], message = "Integration packages must not import other integration packages." },
+    { target = "./packages/parcel", from = ["./packages/analog", "./packages/astro", "./packages/next", "./packages/svelte", "./packages/vue"], message = "Integration packages must not import other integration packages." },
+    { target = "./packages/svelte", from = ["./packages/analog", "./packages/astro", "./packages/next", "./packages/parcel", "./packages/vue"], message = "Integration packages must not import other integration packages." },
+    { target = "./packages/vue", from = ["./packages/analog", "./packages/astro", "./packages/next", "./packages/parcel", "./packages/svelte"], message = "Integration packages must not import other integration packages." },
   ] },
 ]
 

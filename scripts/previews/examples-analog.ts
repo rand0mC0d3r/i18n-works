@@ -117,7 +117,7 @@ const ANALOG_BASE = previewPathFor("analog");
 
 const ANALOG_VITE_CONFIG = `import analog from "@analogjs/platform";
 import angular from "@analogjs/vite-plugin-angular";
-import i18nWorks from "@i18n-works/framework-analog";
+import i18nWorks from "@i18n-works/analog";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -139,7 +139,7 @@ function buildAnalogPkg(version: string): string {
         "@angular/platform-browser": "22.3.3",
         "@angular/platform-server": "22.3.3",
         "@angular/router": "22.3.3",
-        "@i18n-works/framework-analog": `^${version}`,
+        "@i18n-works/analog": `^${version}`,
         "i18n-works": `^${version}`,
         rxjs: "7.8.2",
         tslib: "2.8.1",

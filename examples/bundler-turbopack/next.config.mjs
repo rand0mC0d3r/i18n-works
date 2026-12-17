@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import { withTurbopack } from "@i18n-works/bundler-turbopack";
+import { withTurbopack } from "@i18n-works/next";
 
 export default {
   reactStrictMode: true,

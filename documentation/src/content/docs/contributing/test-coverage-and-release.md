@@ -36,13 +36,13 @@ bun run test:coverage
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
-To run one row locally, build and pack all twenty-one packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
+To run one row locally, build and pack all fourteen packages, then run the same command the workflow runs. The packs go to `compat-pack/` at the repository root:
 
 ```bash
 bun run build
 ROOT=$PWD
 mkdir -p compat-pack && npm pack --pack-destination compat-pack
-for dir in packages/core packages/runtime packages/compiler packages/providers packages/cli packages/framework-svelte packages/framework-vue packages/framework-astro packages/framework-next packages/framework-analog packages/cms-wordpress packages/unplugin packages/bundler-vite packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack packages/bundler-bun packages/bundler-parcel packages/bundler-turbopack; do
+for dir in packages/runtime packages/core packages/compiler packages/providers packages/unplugin packages/cli packages/svelte packages/vue packages/astro packages/analog packages/parcel packages/next packages/cms-wordpress; do
   (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
 done
 node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
@@ -54,13 +54,13 @@ Every push to `main` runs [.github/workflows/release.yml](https://github.com/ran
 
 1. **Checks.** `typecheck`, `test` (with coverage) and `build` run in parallel with the version calculation. The release continues only when all three pass.
 2. **Version bump.** Computed from [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag. `feat`, `fix` and `perf` each bump the patch version. A `!` after the type or a `BREAKING CHANGE:` footer bumps the major version. Other types, such as `docs`, `chore` and `test`, do not release. The script never bumps the minor version on its own. See [Versioning and releases](../../reference/versioning/) for what this means for users.
-3. **Set the version and tag.** `set-version` writes the new version to all twenty-one `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
-4. **Publish** all twenty-one packages to npm in dependency order: core, runtime, compiler, providers and CLI; Svelte, Vue and Astro source adapters; unplugin; bundler adapters, AnalogJS, WordPress CMS integration and Next.js; then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
+3. **Set the version and tag.** `set-version` writes the new version to all fourteen `package.json` files, `bun install --lockfile-only` refreshes `bun.lock`, and the commit `chore(release): vX.Y.Z [skip ci]` is tagged and pushed to `main`.
+4. **Publish** all fourteen packages to npm in dependency order: runtime, core, compiler, providers, unplugin and CLI; Svelte, Vue and Astro source adapters; AnalogJS, Parcel 2, Next.js and WordPress CMS integration; then `i18n-works`. A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.
 5. **Create a GitHub Release** whose notes list the changes since the previous tag, followed by the coverage and package sections.
 
 Pushes without a releasable commit do nothing.
 
-The `test` job uploads `coverage-summary`, from `bun run test:coverage`. The `build` job writes `package-pack`, from `npm pack --dry-run --json`, for the umbrella `i18n-works` package only. The twenty split packages are dry-run packed too, but their reports are not in the notes.
+The `test` job uploads `coverage-summary`, from `bun run test:coverage`. The `build` job writes `package-pack`, from `npm pack --dry-run --json`, for the umbrella `i18n-works` package only. The thirteen split packages are dry-run packed too, but their reports are not in the notes.
 
 The GitHub Release notes end with three generated sections:
 

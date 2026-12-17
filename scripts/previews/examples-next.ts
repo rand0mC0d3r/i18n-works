@@ -113,7 +113,7 @@ function buildNextPkg(version: string): string {
   return `${JSON.stringify(
     {
       dependencies: {
-        "@i18n-works/framework-next": `^${version}`,
+        "@i18n-works/next": `^${version}`,
         "i18n-works": `^${version}`,
         next: "16.5.1",
         react: "19.3.1",
@@ -151,7 +151,7 @@ export async function generateNextExample(version: string): Promise<GeneratedExa
       "app/page.tsx": NEXT_PAGE_TSX,
       "i18n-works-virtual.d.ts": VIRTUAL_TYPES_DTS,
       "i18n-works.config.js": buildI18nConfig({ delivery: "build", include: ["app/**/*.{ts,tsx,js,jsx}"] }),
-      "next.config.mjs": `import { withI18nWorks } from "@i18n-works/framework-next";\n\nexport default withI18nWorks({\n  basePath: "${NEXT_BASE}",\n  images: { unoptimized: true },\n  output: "export",\n  reactStrictMode: true,\n});\n`,
+      "next.config.mjs": `import { withI18nWorks } from "@i18n-works/next";\n\nexport default withI18nWorks({\n  basePath: "${NEXT_BASE}",\n  images: { unoptimized: true },\n  output: "export",\n  reactStrictMode: true,\n});\n`,
       "package.json": buildNextPkg(version),
       "tsconfig.json": NEXT_TSCONFIG,
     },

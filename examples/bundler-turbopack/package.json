@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@i18n-works/bundler-turbopack": "file:../../packages/bundler-turbopack",
+    "@i18n-works/next": "file:../../packages/next",
     "i18n-works": "file:../..",
     "next": "16.5.2",
     "react": "19.3.1",
@@ -23,7 +23,6 @@
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
     "@i18n-works/cli": "file:../../packages/cli",
     "@i18n-works/compiler": "file:../../packages/compiler",
     "@i18n-works/core": "file:../../packages/core",

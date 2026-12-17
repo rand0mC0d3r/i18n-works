@@ -13,17 +13,11 @@
         "@i18n-works/unplugin": "1.0.0",
       },
       "devDependencies": {
-        "@i18n-works/bundler-bun": "1.0.0",
-        "@i18n-works/bundler-esbuild": "1.0.0",
-        "@i18n-works/bundler-parcel": "1.0.0",
-        "@i18n-works/bundler-rollup": "1.0.0",
-        "@i18n-works/bundler-rspack": "1.0.0",
-        "@i18n-works/bundler-turbopack": "1.0.0",
-        "@i18n-works/bundler-vite": "1.0.0",
-        "@i18n-works/bundler-webpack": "1.0.0",
-        "@i18n-works/framework-astro": "1.0.0",
-        "@i18n-works/framework-svelte": "1.0.0",
-        "@i18n-works/framework-vue": "1.0.0",
+        "@i18n-works/astro": "1.0.0",
+        "@i18n-works/next": "1.0.0",
+        "@i18n-works/parcel": "1.0.0",
+        "@i18n-works/svelte": "1.0.0",
+        "@i18n-works/vue": "1.0.0",
         "@parcel/config-default": "2.16.4",
         "@parcel/core": "2.16.4",
         "@parcel/source-map": "2.1.1",
@@ -60,111 +54,13 @@
         "webpack",
       ],
     },
-    "packages/bundler-bun": {
-      "name": "@i18n-works/bundler-bun",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "@types/bun": "1.4.5",
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-    },
-    "packages/bundler-esbuild": {
-      "name": "@i18n-works/bundler-esbuild",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "esbuild": "0.28.2",
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "esbuild": ">=0.17.0",
-      },
-    },
-    "packages/bundler-parcel": {
-      "name": "@i18n-works/bundler-parcel",
+    "packages/analog": {
+      "name": "@i18n-works/analog",
       "version": "1.0.0",
       "dependencies": {
         "@i18n-works/compiler": "1.0.0",
         "@i18n-works/core": "1.0.0",
         "@i18n-works/runtime": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-        "@parcel/plugin": "2.16.4",
-        "@parcel/source-map": "2.1.1",
-      },
-      "devDependencies": {
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "@parcel/core": ">=2.9.0",
-      },
-    },
-    "packages/bundler-rollup": {
-      "name": "@i18n-works/bundler-rollup",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "rollup": "4.71.1",
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "rollup": ">=4.0.0",
-      },
-    },
-    "packages/bundler-rspack": {
-      "name": "@i18n-works/bundler-rspack",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "@rspack/core": "2.3.7",
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "@rspack/core": ">=2.0.0",
-      },
-    },
-    "packages/bundler-turbopack": {
-      "name": "@i18n-works/bundler-turbopack",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/compiler": "1.0.0",
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/runtime": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "next": ">=15.3.0",
-      },
-      "optionalPeers": [
-        "next",
-      ],
-    },
-    "packages/bundler-vite": {
-      "name": "@i18n-works/bundler-vite",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/core": "1.0.0",
         "@i18n-works/unplugin": "1.0.0",
       },
       "devDependencies": {
@@ -173,24 +69,32 @@
         "vite": "8.4.4",
       },
       "peerDependencies": {
+        "@analogjs/vite-plugin-angular": ">=1.0.0",
+        "@angular/compiler": ">=19.0.0",
         "vite": ">=4.4.0",
       },
+      "optionalPeers": [
+        "@analogjs/vite-plugin-angular",
+        "@angular/compiler",
+      ],
     },
-    "packages/bundler-webpack": {
-      "name": "@i18n-works/bundler-webpack",
+    "packages/astro": {
+      "name": "@i18n-works/astro",
       "version": "1.0.0",
       "dependencies": {
-        "@i18n-works/core": "1.0.0",
-        "@i18n-works/unplugin": "1.0.0",
+        "@i18n-works/compiler": "1.0.0",
       },
       "devDependencies": {
+        "@astrojs/compiler": "4.0.0",
         "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.10",
-        "webpack": "5.113.0",
       },
       "peerDependencies": {
-        "webpack": ">=5.61.0",
+        "@astrojs/compiler": ">=2.4.0",
       },
+      "optionalPeers": [
+        "@astrojs/compiler",
+      ],
     },
     "packages/cli": {
       "name": "@i18n-works/cli",
@@ -234,7 +138,6 @@
       "version": "1.0.0",
       "dependencies": {
         "@formatjs/icu-messageformat-parser": "^3.5.23",
-        "@i18n-works/runtime": "1.0.0",
       },
       "devDependencies": {
         "@i18n-works/compiler": "1.0.0",
@@ -243,54 +146,14 @@
         "tsdown": "0.23.10",
       },
     },
-    "packages/framework-analog": {
-      "name": "@i18n-works/framework-analog",
+    "packages/next": {
+      "name": "@i18n-works/next",
       "version": "1.0.0",
       "dependencies": {
         "@i18n-works/compiler": "1.0.0",
         "@i18n-works/core": "1.0.0",
         "@i18n-works/runtime": "1.0.0",
         "@i18n-works/unplugin": "1.0.0",
-      },
-      "devDependencies": {
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-        "vite": "8.4.4",
-      },
-      "peerDependencies": {
-        "@analogjs/vite-plugin-angular": ">=1.0.0",
-        "@angular/compiler": ">=19.0.0",
-        "vite": ">=4.4.0",
-      },
-      "optionalPeers": [
-        "@analogjs/vite-plugin-angular",
-        "@angular/compiler",
-      ],
-    },
-    "packages/framework-astro": {
-      "name": "@i18n-works/framework-astro",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/compiler": "1.0.0",
-      },
-      "devDependencies": {
-        "@astrojs/compiler": "4.0.0",
-        "rollup-plugin-visualizer": "7.3.0",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "@astrojs/compiler": ">=2.4.0",
-      },
-      "optionalPeers": [
-        "@astrojs/compiler",
-      ],
-    },
-    "packages/framework-next": {
-      "name": "@i18n-works/framework-next",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/bundler-webpack": "1.0.0",
-        "@i18n-works/runtime": "1.0.0",
       },
       "devDependencies": {
         "rollup-plugin-visualizer": "7.3.0",
@@ -303,41 +166,24 @@
         "next",
       ],
     },
-    "packages/framework-svelte": {
-      "name": "@i18n-works/framework-svelte",
+    "packages/parcel": {
+      "name": "@i18n-works/parcel",
       "version": "1.0.0",
       "dependencies": {
         "@i18n-works/compiler": "1.0.0",
-      },
-      "devDependencies": {
-        "rollup-plugin-visualizer": "7.3.0",
-        "svelte": "5.61.1",
-        "tsdown": "0.23.10",
-      },
-      "peerDependencies": {
-        "svelte": ">=5.0.0",
-      },
-      "optionalPeers": [
-        "svelte",
-      ],
-    },
-    "packages/framework-vue": {
-      "name": "@i18n-works/framework-vue",
-      "version": "1.0.0",
-      "dependencies": {
-        "@i18n-works/compiler": "1.0.0",
+        "@i18n-works/core": "1.0.0",
+        "@i18n-works/runtime": "1.0.0",
+        "@i18n-works/unplugin": "1.0.0",
+        "@parcel/plugin": "2.16.4",
+        "@parcel/source-map": "2.1.1",
       },
       "devDependencies": {
         "rollup-plugin-visualizer": "7.3.0",
         "tsdown": "0.23.10",
-        "vue": "3.5.47",
       },
       "peerDependencies": {
-        "vue": ">=3.0.0",
+        "@parcel/core": ">=2.9.0",
       },
-      "optionalPeers": [
-        "vue",
-      ],
     },
     "packages/providers": {
       "name": "@i18n-works/providers",
@@ -361,6 +207,24 @@
         "tsdown": "0.23.10",
       },
     },
+    "packages/svelte": {
+      "name": "@i18n-works/svelte",
+      "version": "1.0.0",
+      "dependencies": {
+        "@i18n-works/compiler": "1.0.0",
+      },
+      "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
+        "svelte": "5.61.1",
+        "tsdown": "0.23.10",
+      },
+      "peerDependencies": {
+        "svelte": ">=5.0.0",
+      },
+      "optionalPeers": [
+        "svelte",
+      ],
+    },
     "packages/unplugin": {
       "name": "@i18n-works/unplugin",
       "version": "1.0.0",
@@ -376,14 +240,32 @@
         "tsdown": "0.23.10",
       },
       "peerDependencies": {
-        "@i18n-works/framework-astro": "1.0.0",
-        "@i18n-works/framework-svelte": "1.0.0",
-        "@i18n-works/framework-vue": "1.0.0",
+        "@i18n-works/astro": "1.0.0",
+        "@i18n-works/svelte": "1.0.0",
+        "@i18n-works/vue": "1.0.0",
       },
       "optionalPeers": [
-        "@i18n-works/framework-astro",
-        "@i18n-works/framework-svelte",
-        "@i18n-works/framework-vue",
+        "@i18n-works/astro",
+        "@i18n-works/svelte",
+        "@i18n-works/vue",
+      ],
+    },
+    "packages/vue": {
+      "name": "@i18n-works/vue",
+      "version": "1.0.0",
+      "dependencies": {
+        "@i18n-works/compiler": "1.0.0",
+      },
+      "devDependencies": {
+        "rollup-plugin-visualizer": "7.3.0",
+        "tsdown": "0.23.10",
+        "vue": "3.5.47",
+      },
+      "peerDependencies": {
+        "vue": ">=3.0.0",
+      },
+      "optionalPeers": [
+        "vue",
       ],
     },
   },
@@ -495,21 +377,9 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
-    "@i18n-works/bundler-bun": ["@i18n-works/bundler-bun@workspace:packages/bundler-bun"],
+    "@i18n-works/analog": ["@i18n-works/analog@workspace:packages/analog"],
 
-    "@i18n-works/bundler-esbuild": ["@i18n-works/bundler-esbuild@workspace:packages/bundler-esbuild"],
-
-    "@i18n-works/bundler-parcel": ["@i18n-works/bundler-parcel@workspace:packages/bundler-parcel"],
-
-    "@i18n-works/bundler-rollup": ["@i18n-works/bundler-rollup@workspace:packages/bundler-rollup"],
-
-    "@i18n-works/bundler-rspack": ["@i18n-works/bundler-rspack@workspace:packages/bundler-rspack"],
-
-    "@i18n-works/bundler-turbopack": ["@i18n-works/bundler-turbopack@workspace:packages/bundler-turbopack"],
-
-    "@i18n-works/bundler-vite": ["@i18n-works/bundler-vite@workspace:packages/bundler-vite"],
-
-    "@i18n-works/bundler-webpack": ["@i18n-works/bundler-webpack@workspace:packages/bundler-webpack"],
+    "@i18n-works/astro": ["@i18n-works/astro@workspace:packages/astro"],
 
     "@i18n-works/cli": ["@i18n-works/cli@workspace:packages/cli"],
 
@@ -519,21 +389,19 @@
 
     "@i18n-works/core": ["@i18n-works/core@workspace:packages/core"],
 
-    "@i18n-works/framework-analog": ["@i18n-works/framework-analog@workspace:packages/framework-analog"],
+    "@i18n-works/next": ["@i18n-works/next@workspace:packages/next"],
 
-    "@i18n-works/framework-astro": ["@i18n-works/framework-astro@workspace:packages/framework-astro"],
-
-    "@i18n-works/framework-next": ["@i18n-works/framework-next@workspace:packages/framework-next"],
-
-    "@i18n-works/framework-svelte": ["@i18n-works/framework-svelte@workspace:packages/framework-svelte"],
-
-    "@i18n-works/framework-vue": ["@i18n-works/framework-vue@workspace:packages/framework-vue"],
+    "@i18n-works/parcel": ["@i18n-works/parcel@workspace:packages/parcel"],
 
     "@i18n-works/providers": ["@i18n-works/providers@workspace:packages/providers"],
 
     "@i18n-works/runtime": ["@i18n-works/runtime@workspace:packages/runtime"],
 
+    "@i18n-works/svelte": ["@i18n-works/svelte@workspace:packages/svelte"],
+
     "@i18n-works/unplugin": ["@i18n-works/unplugin@workspace:packages/unplugin"],
+
+    "@i18n-works/vue": ["@i18n-works/vue@workspace:packages/vue"],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.0", "", {}, "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw=="],
 

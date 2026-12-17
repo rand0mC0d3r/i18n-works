@@ -1,6 +1,6 @@
 # Bun example
 
-Bundles `src/main.js` with `Bun.build` and the `@i18n-works/bundler-bun` plugin. The page shows two translated strings that follow the browser's language.
+Bundles `src/main.js` with `Bun.build` and `i18n-works/bun`. The page shows two translated strings that follow the browser's language.
 
 ## Run it
 

@@ -11,7 +11,7 @@ const VUE_SPEC: OptionalAdapterSpec = {
   exportName: "vueAdapter",
   extensions: [".vue"],
   kind: "Vue",
-  packageName: "@i18n-works/framework-vue",
+  packageName: "@i18n-works/vue",
 };
 
 const STUB_ADAPTER: SourceAdapter = {
@@ -42,9 +42,9 @@ async function createAdapterRoot(
 
 describe("findOptionalAdapterSpec", () => {
   it("matches Svelte, Vue and Astro extensions", () => {
-    expect(findOptionalAdapterSpec("src/App.svelte")?.packageName).toBe("@i18n-works/framework-svelte");
-    expect(findOptionalAdapterSpec("src/App.vue")?.packageName).toBe("@i18n-works/framework-vue");
-    expect(findOptionalAdapterSpec("src/pages/index.astro")?.packageName).toBe("@i18n-works/framework-astro");
+    expect(findOptionalAdapterSpec("src/App.svelte")?.packageName).toBe("@i18n-works/svelte");
+    expect(findOptionalAdapterSpec("src/App.vue")?.packageName).toBe("@i18n-works/vue");
+    expect(findOptionalAdapterSpec("src/pages/index.astro")?.packageName).toBe("@i18n-works/astro");
   });
 
   it("returns undefined for plain JavaScript and TypeScript files", () => {
@@ -57,13 +57,13 @@ describe("findOptionalAdapterSpec", () => {
 describe("loadOptionalAdapter resolution", () => {
   it("loads an adapter resolved from the project root", async () => {
     const root = await createAdapterRoot(
-      "@i18n-works/framework-fake",
+      "@i18n-works/fake",
       { ".": { default: "./index.js", import: "./index.js" } },
       `export const fakeAdapter = { extensions: [".fake"], importSlot: () => ({ format: (s) => s, offset: 0 }), parse: () => [] };\n`,
     );
     try {
       const adapter = await loadOptionalAdapter(
-        { exportName: "fakeAdapter", extensions: [".fake"], kind: "Fake", packageName: "@i18n-works/framework-fake" },
+        { exportName: "fakeAdapter", extensions: [".fake"], kind: "Fake", packageName: "@i18n-works/fake" },
         root,
       );
       expect(adapter.extensions).toStrictEqual([".fake"]);
@@ -77,9 +77,9 @@ describe("loadOptionalAdapter resolution", () => {
       Promise.resolve({ vueAdapter: STUB_ADAPTER }),
     );
     await expect(loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer)).resolves.toBe(STUB_ADAPTER);
-    expect(importer).toHaveBeenCalledWith("@i18n-works/framework-vue");
+    expect(importer).toHaveBeenCalledWith("@i18n-works/vue");
     const esmRoot = await createAdapterRoot(
-      "@i18n-works/framework-vue",
+      "@i18n-works/vue",
       { ".": { import: "./index.js" } },
       "export const vueAdapter = {};\n",
     );
@@ -93,7 +93,7 @@ describe("loadOptionalAdapter resolution", () => {
   it("rethrows unexpected resolution errors from root", async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-adapter-badpkg-"));
     try {
-      const pkgDir = path.join(root, "node_modules", "@i18n-works", "framework-vue");
+      const pkgDir = path.join(root, "node_modules", "@i18n-works", "vue");
       await mkdir(pkgDir, { recursive: true });
       await writeFile(path.join(pkgDir, "package.json"), "{ invalid json");
       await expect(loadOptionalAdapter(VUE_SPEC, root)).rejects.toThrow(/Invalid package config|JSON/u);
@@ -109,7 +109,7 @@ describe("loadOptionalAdapter errors", () => {
       Promise.reject(moduleNotFoundError("ERR_MODULE_NOT_FOUND")),
     );
     await expect(loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer)).rejects.toThrow(
-      'Vue files need the "@i18n-works/framework-vue" package. Install it with your package manager.',
+      'Vue files need the "@i18n-works/vue" package. Install it with your package manager.',
     );
   });
 
@@ -117,7 +117,7 @@ describe("loadOptionalAdapter errors", () => {
     const bunError = Object.assign(new Error("Cannot find module"), { name: "ResolveMessage" });
     const importer = vi.fn<(specifier: string) => Promise<Record<string, unknown>>>(() => Promise.reject(bunError));
     await expect(loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer)).rejects.toThrow(
-      'Vue files need the "@i18n-works/framework-vue" package.',
+      'Vue files need the "@i18n-works/vue" package.',
     );
   });
 
@@ -131,7 +131,7 @@ describe("loadOptionalAdapter errors", () => {
   it("throws when the loaded package does not export the expected adapter", async () => {
     const importer = vi.fn<(specifier: string) => Promise<Record<string, unknown>>>(() => Promise.resolve({}));
     await expect(loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer)).rejects.toThrow(
-      'package "@i18n-works/framework-vue" does not export "vueAdapter".',
+      'package "@i18n-works/vue" does not export "vueAdapter".',
     );
   });
 });
@@ -174,7 +174,7 @@ describe("resolveAdaptersForFile", () => {
       .mockResolvedValueOnce({ vueAdapter: STUB_ADAPTER });
     const resolvePackage = vi.fn<() => string | undefined>(() => undefined);
     await expect(resolveAdaptersForFile("src/A.vue", "/root", [], cache, importer, resolvePackage)).rejects.toThrow(
-      "@i18n-works/framework-vue",
+      "@i18n-works/vue",
     );
     const recovered = await resolveAdaptersForFile("src/A.vue", "/root", [], cache, importer, resolvePackage);
     expect(recovered).toStrictEqual([STUB_ADAPTER]);

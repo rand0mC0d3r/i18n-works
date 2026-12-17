@@ -1,6 +1,6 @@
 import analog from "@analogjs/platform";
 import angular from "@analogjs/vite-plugin-angular";
-import i18nWorks from "@i18n-works/framework-analog";
+import i18nWorks from "@i18n-works/analog";
 import { defineConfig } from "vite";
 
 export default defineConfig({

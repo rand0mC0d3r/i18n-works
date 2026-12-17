@@ -1,5 +1,5 @@
-import i18nWorks from "@i18n-works/bundler-rollup";
 import resolve from "@rollup/plugin-node-resolve";
+import i18nWorks from "i18n-works/rollup";
 
 export default {
   input: "src/main.js",

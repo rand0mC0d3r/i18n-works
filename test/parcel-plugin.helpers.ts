@@ -86,8 +86,8 @@ export async function buildParcelPlugins(root: string): Promise<{ resolverPath: 
     alias,
     bundle: true,
     entryPoints: [
-      path.join(REPO_ROOT, "packages/bundler-parcel/src/resolver.ts"),
-      path.join(REPO_ROOT, "packages/bundler-parcel/src/transformer.ts"),
+      path.join(REPO_ROOT, "packages/parcel/src/resolver.ts"),
+      path.join(REPO_ROOT, "packages/parcel/src/transformer.ts"),
     ],
     external: ["@parcel/source-map"],
     format: "cjs",

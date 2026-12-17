@@ -1,4 +1,4 @@
-import i18nWorks from "@i18n-works/bundler-bun";
+import i18nWorks from "i18n-works/bun";
 
 const result = await Bun.build({
   entrypoints: ["src/main.js"],

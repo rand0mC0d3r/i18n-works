@@ -137,7 +137,7 @@ export function generateAstroExample(version: string): GeneratedExample {
     {
       dependencies: {
         "@astrojs/compiler": "4.0.0",
-        "@i18n-works/framework-astro": `^${version}`,
+        "@i18n-works/astro": `^${version}`,
         astro: "^7.5.1",
         "i18n-works": `^${version}`,
       },

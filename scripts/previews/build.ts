@@ -77,10 +77,7 @@ function collectSourceSnapshot(example: GeneratedExample, workDir: string): Prom
 async function patchTurbopackPreviewConfig(workDir: string, rawConfig: string): Promise<void> {
   // Turbopack requires symlinked monorepo node_modules to live inside `turbopack.root`; the source snapshot keeps the clean user config.
   const patchedConfig = rawConfig
-    .replace(
-      'import i18nWorks from "@i18n-works/bundler-turbopack";',
-      'import { withTurbopack } from "@i18n-works/bundler-turbopack";',
-    )
+    .replace('import i18nWorks from "@i18n-works/next/turbopack";', 'import { withTurbopack } from "@i18n-works/next";')
     .replace("turbopack: i18nWorks(),", `turbopack: withTurbopack({ root: ${JSON.stringify(REPO_ROOT)} }),`);
   await writeFile(path.join(workDir, "next.config.mjs"), patchedConfig, "utf8");
 }

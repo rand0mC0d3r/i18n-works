@@ -1,5 +1,12 @@
 # Development diary
 
+## 2026-12-17: Phase 2 package consolidation and short names
+
+- Consolidated the workspace from 21 packages to 14 packages: dropped the 6 thin `@i18n-works/bundler-{vite,webpack,esbuild,rollup,rspack,bun}` wrapper packages (users import from `i18n-works/vite`, `i18n-works/webpack`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/rspack`, and `i18n-works/bun`), renamed `@i18n-works/bundler-parcel` to `@i18n-works/parcel`, and renamed `@i18n-works/framework-{svelte,vue,astro,analog}` to `@i18n-works/{svelte,vue,astro,analog}`.
+- Unified `@i18n-works/framework-next` and `@i18n-works/bundler-turbopack` into `@i18n-works/next` (`.`, `./webpack`, `./turbopack`, `./loader`, `./runtime-loader`, `./runtime`, `./virtual-runtime`), removing the `@i18n-works/bundler-webpack` dependency in favor of `@i18n-works/unplugin` directly and updating the Turbopack `virtual-runtime.js` path regex to `/next[/\\]dist[/\\]virtual-runtime\.js$/u`.
+- Dropped the `tpick` re-export and `@i18n-works/runtime` dependency from `@i18n-works/core`, giving `@i18n-works/core` zero internal dependencies (`tpick` lives in `@i18n-works/runtime` and `i18n-works/runtime`).
+- Fixed the topological publish order in [release.yml](../.github/workflows/release.yml) (`runtime` before `core`, `unplugin` before `cli`) and updated [package-manifests.test.ts](../test/package-manifests.test.ts) to enforce the 13 workspace packages and zero internal dependencies on `core`.
+
 ## 2026-12-17: Phase 1 package inheritance & bundler-neutral umbrella redesign
 
 - Decoupled `@i18n-works/compiler` from the umbrella package (`FORMAT_MODULE` changed from `"i18n-works/runtime"` to `"@i18n-works/runtime"`), resolved `@i18n-works/runtime` lazily inside `@i18n-works/unplugin` and `@i18n-works/bundler-parcel`, and added `"default"` + `"sideEffects": false` to `@i18n-works/runtime/package.json`.

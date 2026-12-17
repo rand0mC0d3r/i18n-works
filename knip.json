@@ -4,7 +4,7 @@
       "entry": ["scripts/check.ts", "scripts/previews/build.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
-    "packages/bundler-parcel": {
+    "packages/parcel": {
       "ignoreDependencies": ["@i18n-works/runtime"],
       "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
     },

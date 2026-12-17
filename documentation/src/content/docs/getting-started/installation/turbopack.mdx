@@ -1,6 +1,6 @@
 ---
 title: Install with Turbopack
-description: Set up i18n-works in a Next.js project that builds with Turbopack. Pass i18nWorks() from @i18n-works/bundler-turbopack to turbopack in next.config.mjs, then import t from virtual:i18n-works.
+description: Set up i18n-works in a Next.js project that builds with Turbopack. Pass i18nWorks() from @i18n-works/next/turbopack to turbopack in next.config.mjs, then import t from virtual:i18n-works.
 icon: turbopack
 ---
 
@@ -12,10 +12,10 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the Turbopack plugin
 
-Install `@i18n-works/bundler-turbopack` in your Next.js project (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
+Install `@i18n-works/next` in your Next.js project (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
 
 ```sh
-npm install -D @i18n-works/bundler-turbopack i18n-works
+npm install -D @i18n-works/next i18n-works
 ```
 
 Requires Next.js 15.3 or later (where the top-level `turbopack` config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.
@@ -40,7 +40,7 @@ export default {
 Pass `i18nWorks()` to the top-level `turbopack` option. It takes no arguments, and all options come from `i18n-works.config.js`:
 
 ```js title="next.config.mjs"
-import i18nWorks from "@i18n-works/bundler-turbopack";
+import i18nWorks from "@i18n-works/next/turbopack";
 
 export default {
   reactStrictMode: true,
@@ -51,7 +51,7 @@ export default {
 If your project already configures `turbopack.rules` or `turbopack.resolveAlias`, merge them with `withTurbopack()`:
 
 ```js title="next.config.mjs"
-import { withTurbopack } from "@i18n-works/bundler-turbopack";
+import { withTurbopack } from "@i18n-works/next";
 
 export default {
   reactStrictMode: true,
@@ -114,7 +114,7 @@ To switch languages in Client Components without rebuilding per locale, set `del
 
 ## Live preview
 
-Try the generated Next.js App Router + Turbopack example running `@i18n-works/bundler-turbopack` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated Next.js App Router + Turbopack example running `@i18n-works/next/turbopack` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="turbopack" />
 

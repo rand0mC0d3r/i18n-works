@@ -2,7 +2,7 @@
 
 The bundler-neutral build logic behind [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It provides the [unplugin](https://github.com/unjs/unplugin) hooks and the shared per-root bundler runner used by Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack.
 
-Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`), or install the standalone `@i18n-works/bundler-*` package for your bundler (including `@i18n-works/bundler-parcel` for Parcel 2 and `@i18n-works/bundler-turbopack` for Turbopack). Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
+Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`), or install [`@i18n-works/parcel`](../parcel/README.md) for Parcel 2 or [`@i18n-works/next`](../next/README.md) for Next.js (Turbopack and webpack). Install `@i18n-works/unplugin` directly only to build an integration for another bundler.
 
 ```sh
 npm install @i18n-works/unplugin
@@ -45,4 +45,4 @@ Vite-only behaviour, such as the dev server and HMR, is added on top of the shar
 
 ## Dependencies
 
-It depends on `@i18n-works/core`, `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, and `unplugin`. The Svelte, Vue and Astro adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`) are optional peer dependencies loaded on demand only when matching component files import `virtual:i18n-works`. Install the bundler and any framework adapter you use alongside it.
+It depends on `@i18n-works/core`, `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, and `unplugin`. The Svelte, Vue and Astro adapters (`@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`) are optional peer dependencies loaded on demand only when matching component files import `virtual:i18n-works`. Install the bundler and any framework adapter you use alongside it.

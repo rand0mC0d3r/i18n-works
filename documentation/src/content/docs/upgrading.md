@@ -4,6 +4,13 @@ description: Breaking entry-point, CLI binary, and runtime import changes when u
 icon: up-arrow
 ---
 
+## Package consolidation and short names
+
+- **Thin bundler packages removed.** `@i18n-works/bundler-vite`, `@i18n-works/bundler-esbuild`, `@i18n-works/bundler-rollup`, `@i18n-works/bundler-webpack`, `@i18n-works/bundler-rspack`, and `@i18n-works/bundler-bun` have been removed. Import directly from `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`.
+- **Next.js and Turbopack unified into `@i18n-works/next`.** `@i18n-works/framework-next` and `@i18n-works/bundler-turbopack` have merged into `@i18n-works/next`. Use `withI18nWorks()` from `@i18n-works/next` for webpack builds, `withTurbopack()` from `@i18n-works/next` or `@i18n-works/next/turbopack` for Turbopack builds, and `@i18n-works/next/runtime` for the Turbopack runtime alias.
+- **Parcel 2 and framework adapter packages renamed.** Replace `@i18n-works/bundler-parcel` with `@i18n-works/parcel` (including your `.parcelrc` resolver and transformer entries), and replace `@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, and `@i18n-works/framework-analog` with `@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, and `@i18n-works/analog`.
+- **`tpick` removed from `@i18n-works/core`.** `@i18n-works/core` has zero internal dependencies and no longer re-exports `tpick`. Import `tpick` from `i18n-works/runtime`, `@i18n-works/runtime`, or `i18n-works`.
+
 ## Bundler-neutral umbrella, CLI rename, and runtime imports
 
 - **Vite plugin import moved to `i18n-works/vite`.** `i18n-works` is now bundler-neutral and no longer has a default Vite export on `.`. Update `import i18nWorks from "i18n-works"` to `import i18nWorks from "i18n-works/vite"`. Other bundlers can also import directly from `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun` without pulling in Vite.

@@ -12,7 +12,7 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the rspack plugin
 
-Install `i18n-works` (and import the plugin from `i18n-works/rspack`) alongside `@rspack/core` and `@rspack/cli`. If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-rspack` instead:
+Install `i18n-works` alongside `@rspack/core` and `@rspack/cli` and import the plugin from `i18n-works/rspack`:
 
 ```sh
 npm install -D i18n-works @rspack/core @rspack/cli
@@ -112,7 +112,7 @@ node --env-file=.env.local node_modules/@rspack/cli/bin/rspack.js build --watch
 
 ## Live preview
 
-Try the generated rspack example running `@i18n-works/bundler-rspack` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated rspack example running `i18n-works/rspack` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="rspack" />
 

@@ -36,12 +36,12 @@ Source: [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 A source adapter parses a single-file format into the regions that hold JavaScript. Plain `.js`, `.jsx`, `.ts` and `.tsx` files need no adapter.
 
-| Adapter  | Extensions                                                     | Optional peer dependency       | Package                        | Loading mode            |
-| -------- | -------------------------------------------------------------- | ------------------------------ | ------------------------------ | ----------------------- |
-| Svelte   | `.svelte`                                                      | `svelte` `>=5.0.0`             | `@i18n-works/framework-svelte` | Optional, auto-detected |
-| Vue      | `.vue`                                                         | `vue` `>=3.0.0`                | `@i18n-works/framework-vue`    | Optional, auto-detected |
-| Astro    | `.astro`                                                       | `@astrojs/compiler` `>=2.4.0`  | `@i18n-works/framework-astro`  | Optional, auto-detected |
-| AnalogJS | `.ts`, `.mts`, `.cts` (plus inline/external Angular templates) | `@angular/compiler` `>=19.0.0` | `@i18n-works/framework-analog` | Used via Vite plugin    |
+| Adapter  | Extensions                                                     | Optional peer dependency       | Package              | Loading mode            |
+| -------- | -------------------------------------------------------------- | ------------------------------ | -------------------- | ----------------------- |
+| Svelte   | `.svelte`                                                      | `svelte` `>=5.0.0`             | `@i18n-works/svelte` | Optional, auto-detected |
+| Vue      | `.vue`                                                         | `vue` `>=3.0.0`                | `@i18n-works/vue`    | Optional, auto-detected |
+| Astro    | `.astro`                                                       | `@astrojs/compiler` `>=2.4.0`  | `@i18n-works/astro`  | Optional, auto-detected |
+| AnalogJS | `.ts`, `.mts`, `.cts` (plus inline/external Angular templates) | `@angular/compiler` `>=19.0.0` | `@i18n-works/analog` | Used via Vite plugin    |
 
 Install the adapter package only in projects that use that framework; `@i18n-works/unplugin` loads it automatically when it parses a matching file that imports `virtual:i18n-works`. Your own tool can also pass adapters directly to `extractMessages` through `@i18n-works/compiler`. See [Packages](../packages/).
 
@@ -49,17 +49,17 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Bundler adapters
 
-| Bundler   | Package                                         | Peer dependency          | Status                                                     |
-| --------- | ----------------------------------------------- | ------------------------ | ---------------------------------------------------------- |
-| Vite      | `i18n-works/vite` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x                               |
-| esbuild   | `@i18n-works/bundler-esbuild`                   | `esbuild` `>=0.17.0`     | Supported                                                  |
-| Rollup    | `@i18n-works/bundler-rollup`                    | `rollup` `>=4.0.0`       | Supported, tested against 4.71                             |
-| webpack   | `@i18n-works/bundler-webpack`                   | `webpack` `>=5.61.0`     | Supported, tested against 5.113                            |
-| rspack    | `@i18n-works/bundler-rspack`                    | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7                            |
-| Bun       | `@i18n-works/bundler-bun`                       | `bun` `>=1.2.22`         | Supported                                                  |
-| Parcel 2  | `@i18n-works/bundler-parcel`                    | `@parcel/core` `>=2.9.0` | Supported, tested against 2.16.4                           |
-| Turbopack | `@i18n-works/bundler-turbopack`                 | `next` `>=15.3.0`        | Supported, tested against 16.5.2                           |
-| Next.js   | `@i18n-works/framework-next`                    | `next` `>=15.0.0`        | Supported with webpack (see Turbopack above for Turbopack) |
+| Bundler   | Package                      | Peer dependency          | Status                               |
+| --------- | ---------------------------- | ------------------------ | ------------------------------------ |
+| Vite      | `i18n-works/vite`            | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x         |
+| esbuild   | `i18n-works/esbuild`         | `esbuild` `>=0.17.0`     | Supported                            |
+| Rollup    | `i18n-works/rollup`          | `rollup` `>=4.0.0`       | Supported, tested against 4.71       |
+| webpack   | `i18n-works/webpack`         | `webpack` `>=5.61.0`     | Supported, tested against 5.113      |
+| rspack    | `i18n-works/rspack`          | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7      |
+| Bun       | `i18n-works/bun`             | `bun` `>=1.2.22`         | Supported                            |
+| Parcel 2  | `@i18n-works/parcel`         | `@parcel/core` `>=2.9.0` | Supported, tested against 2.16.4     |
+| Turbopack | `@i18n-works/next/turbopack` | `next` `>=15.3.0`        | Supported, tested against 16.5.2     |
+| Next.js   | `@i18n-works/next`           | `next` `>=15.0.0`        | Supported with webpack and Turbopack |
 
 `@i18n-works/unplugin` holds the bundler-neutral build logic that the bundler plugins share. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
 
@@ -67,21 +67,21 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 Svelte, Vue, Astro and AnalogJS use source/template adapters, and Next.js uses its webpack configuration adapter. The other platforms use ordinary JavaScript or TypeScript files with no extra adapter. The Build and Runtime columns are the latest tested versions. See [Framework support](../framework-support/) for the full version tables.
 
-| Platform         | Source files                 | Extra adapter                  | Build             | Runtime               |
-| ---------------- | ---------------------------- | ------------------------------ | ----------------- | --------------------- |
-| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds (minimal only) |
-| Next.js          | `.tsx`, `.jsx`, `.ts`, `.js` | `withI18nWorks`                | Adapter available | Not verified          |
-| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds                |
-| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None                           | Passes            | Builds                |
-| Svelte           | `.svelte` and JavaScript     | `svelteAdapter`                | Passes            | Builds                |
-| Vue              | `.vue` and JavaScript        | `vueAdapter`                   | Passes            | Builds                |
-| Astro            | `.astro`                     | `astroAdapter`                 | Passes            | Not verified          |
-| AnalogJS         | `.ts` and Angular templates  | `@i18n-works/framework-analog` | Passes            | Builds                |
-| TanStack Start   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
-| React Router 8   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
-| Lit              | JavaScript and TypeScript    | None                           | Passes            | Builds                |
-| Web Components   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
-| Plain TypeScript | JavaScript and TypeScript    | None                           | Passes            | Builds                |
+| Platform         | Source files                 | Extra adapter        | Build             | Runtime               |
+| ---------------- | ---------------------------- | -------------------- | ----------------- | --------------------- |
+| React            | `.tsx`, `.jsx`, `.ts`, `.js` | None                 | Passes            | Builds (minimal only) |
+| Next.js          | `.tsx`, `.jsx`, `.ts`, `.js` | `withI18nWorks`      | Adapter available | Not verified          |
+| Preact           | `.tsx`, `.jsx`, `.ts`, `.js` | None                 | Passes            | Builds                |
+| Solid            | `.tsx`, `.jsx`, `.ts`, `.js` | None                 | Passes            | Builds                |
+| Svelte           | `.svelte` and JavaScript     | `svelteAdapter`      | Passes            | Builds                |
+| Vue              | `.vue` and JavaScript        | `vueAdapter`         | Passes            | Builds                |
+| Astro            | `.astro`                     | `astroAdapter`       | Passes            | Not verified          |
+| AnalogJS         | `.ts` and Angular templates  | `@i18n-works/analog` | Passes            | Builds                |
+| TanStack Start   | JavaScript and TypeScript    | None                 | Passes            | Builds                |
+| React Router 8   | JavaScript and TypeScript    | None                 | Passes            | Builds                |
+| Lit              | JavaScript and TypeScript    | None                 | Passes            | Builds                |
+| Web Components   | JavaScript and TypeScript    | None                 | Passes            | Builds                |
+| Plain TypeScript | JavaScript and TypeScript    | None                 | Passes            | Builds                |
 
 `oxc-parser` parses JavaScript and TypeScript directly inside `@i18n-works/compiler`, with no `rolldown` peer dependency required.
 

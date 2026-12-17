@@ -691,11 +691,11 @@ export default defineConfig({
 
     if (framework === "analog") {
       return {
-        command: `${prefix.dev} i18n-works @i18n-works/framework-analog`,
+        command: `${prefix.dev} i18n-works @i18n-works/analog`,
         configFile: "vite.config.ts",
         configCode: `import analog from "@analogjs/platform";
 import angular from "@analogjs/vite-plugin-angular";
-import i18nWorks from "@i18n-works/framework-analog";
+import i18nWorks from "@i18n-works/analog";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -710,9 +710,9 @@ export default defineConfig({
 
     if (framework === "next" && bundler !== "turbopack") {
       return {
-        command: `${prefix.prod} i18n-works @i18n-works/framework-next`,
+        command: `${prefix.prod} i18n-works @i18n-works/next`,
         configFile: "next.config.mjs",
-        configCode: `import { withI18nWorks } from "@i18n-works/framework-next";
+        configCode: `import { withI18nWorks } from "@i18n-works/next";
 
 export default withI18nWorks({
   reactStrictMode: true,
@@ -816,26 +816,26 @@ await Bun.build({
   plugins: [i18nWorks()],
 });`;
     } else if (bundler === "parcel") {
-      packages.push("@i18n-works/bundler-parcel", "parcel", "i18n-works");
+      packages.push("@i18n-works/parcel", "parcel", "i18n-works");
       noteHtml =
         "Requires Parcel 2.9+ and Node.js 22.18+. Registers the resolver and transformer in <code>.parcelrc</code>.";
       configFile = ".parcelrc";
       configCode = `{
   "extends": "@parcel/config-default",
-  "resolvers": ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+  "resolvers": ["./node_modules/@i18n-works/parcel/dist/resolver.cjs", "..."],
   "transformers": {
     "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
-      "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
+      "./node_modules/@i18n-works/parcel/dist/transformer.cjs",
       "..."
     ]
   }
 }`;
     } else if (bundler === "turbopack") {
-      packages.push("@i18n-works/bundler-turbopack", "i18n-works");
+      packages.push("@i18n-works/next", "i18n-works");
       noteHtml =
         "Requires Next.js 15.3+ (default in Next.js 16) and Node.js 22.18+. Wires Turbopack <code>rules</code> and <code>resolveAlias</code>.";
       configFile = "next.config.mjs";
-      configCode = `import i18nWorks from "@i18n-works/bundler-turbopack";
+      configCode = `import i18nWorks from "@i18n-works/next/turbopack";
 
 export default {
   turbopack: i18nWorks(),
@@ -843,7 +843,7 @@ export default {
     }
 
     if (framework === "svelte") {
-      packages.push("@i18n-works/framework-svelte");
+      packages.push("@i18n-works/svelte");
       if (bundler === "vite") {
         configFile = "vite.config.ts";
         configCode = `import { svelte } from "@sveltejs/vite-plugin-svelte";
@@ -861,7 +861,7 @@ export default defineConfig({
         noteHtml += " Adds the <code>.svelte</code> source adapter (requires Svelte 5.0+).";
       }
     } else if (framework === "vue") {
-      packages.push("@i18n-works/framework-vue");
+      packages.push("@i18n-works/vue");
       if (bundler === "vite") {
         configFile = "vite.config.ts";
         configCode = `import vue from "@vitejs/plugin-vue";
@@ -879,7 +879,7 @@ export default defineConfig({
         noteHtml += " Adds the <code>.vue</code> source adapter (requires Vue 3.0+).";
       }
     } else if (framework === "astro") {
-      packages.push("@i18n-works/framework-astro", "@astrojs/compiler");
+      packages.push("@i18n-works/astro", "@astrojs/compiler");
       if (bundler === "vite") {
         configFile = "astro.config.mjs";
         configCode = `import { defineConfig } from "astro/config";
@@ -891,7 +891,7 @@ export default defineConfig({
   },
 });`;
         noteHtml =
-          "Astro 7 requires <code>@astrojs/compiler</code> alongside <code>@i18n-works/framework-astro</code>. Build with <code>astro build</code>.";
+          "Astro 7 requires <code>@astrojs/compiler</code> alongside <code>@i18n-works/astro</code>. Build with <code>astro build</code>.";
         guideHref = "./getting-started/installation/astro/";
         guideLabel = "Open Astro install guide";
       } else {

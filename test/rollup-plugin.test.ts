@@ -2,10 +2,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks, { loadRollupConfig } from "@i18n-works/bundler-rollup";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { rollup } from "rollup";
 import type { OutputChunk, Plugin } from "rollup";
+
+import i18nWorks, { loadRollupConfig } from "../rollup.js";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en" };\n`;

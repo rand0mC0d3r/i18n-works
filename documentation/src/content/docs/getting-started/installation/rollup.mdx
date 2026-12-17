@@ -12,7 +12,7 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the Rollup plugin
 
-Install `i18n-works` (and import the plugin from `i18n-works/rollup`), `rollup`, and `@rollup/plugin-node-resolve` (which resolves `@i18n-works/runtime`'s formatter dependency in Rollup). If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-rollup` instead:
+Install `i18n-works`, `rollup`, and `@rollup/plugin-node-resolve` (which resolves `@i18n-works/runtime`'s formatter dependency in Rollup) and import the plugin from `i18n-works/rollup`:
 
 ```sh
 npm install -D i18n-works rollup @rollup/plugin-node-resolve
@@ -108,7 +108,7 @@ node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.
 
 ## Live preview
 
-Try the generated Rollup example running `@i18n-works/bundler-rollup` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated Rollup example running `i18n-works/rollup` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="rollup" />
 

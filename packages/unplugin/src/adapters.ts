@@ -23,19 +23,19 @@ export const OPTIONAL_ADAPTERS: readonly OptionalAdapterSpec[] = [
     exportName: "svelteAdapter",
     extensions: [".svelte"],
     kind: "Svelte",
-    packageName: "@i18n-works/framework-svelte",
+    packageName: "@i18n-works/svelte",
   },
   {
     exportName: "vueAdapter",
     extensions: [".vue"],
     kind: "Vue",
-    packageName: "@i18n-works/framework-vue",
+    packageName: "@i18n-works/vue",
   },
   {
     exportName: "astroAdapter",
     extensions: [".astro"],
     kind: "Astro",
-    packageName: "@i18n-works/framework-astro",
+    packageName: "@i18n-works/astro",
   },
 ];
 

@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks from "@i18n-works/bundler-bun";
 import type { PluginBuilder } from "bun";
+
+import i18nWorks from "../bun.js";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const CONFIG = `export default { locales: ["en", "de"], sourceLocale: "en", failOnMissingProvider: false };\n`;

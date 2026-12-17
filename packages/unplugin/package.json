@@ -23,9 +23,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/unplugin",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/unplugin"
   },
   "files": [
     "dist"
@@ -58,18 +58,18 @@
     "tsdown": "0.23.10"
   },
   "peerDependencies": {
-    "@i18n-works/framework-astro": "1.0.0",
-    "@i18n-works/framework-svelte": "1.0.0",
-    "@i18n-works/framework-vue": "1.0.0"
+    "@i18n-works/astro": "1.0.0",
+    "@i18n-works/svelte": "1.0.0",
+    "@i18n-works/vue": "1.0.0"
   },
   "peerDependenciesMeta": {
-    "@i18n-works/framework-astro": {
+    "@i18n-works/astro": {
       "optional": true
     },
-    "@i18n-works/framework-svelte": {
+    "@i18n-works/svelte": {
       "optional": true
     },
-    "@i18n-works/framework-vue": {
+    "@i18n-works/vue": {
       "optional": true
     }
   },

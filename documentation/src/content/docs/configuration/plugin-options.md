@@ -6,7 +6,7 @@ icon: list-format
 
 ![Overview of i18n-works.config.js options grouped by locales and delivery, files and storage, providers and tone, and checks and logs](../../../assets/i18n-works/plugin-options.jpg)
 
-Every option is set in `i18n-works.config.js`. `i18nWorks()` takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack plugins (`@i18n-works/bundler-esbuild`, `@i18n-works/bundler-rollup`, `@i18n-works/bundler-webpack`, `@i18n-works/bundler-rspack`, `@i18n-works/bundler-bun`, `@i18n-works/bundler-parcel` and `@i18n-works/bundler-turbopack`) read the same file, and their `i18nWorks()` also takes no arguments.
+Every option is set in `i18n-works.config.js`. `i18nWorks()` takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack plugins (`i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`, `@i18n-works/parcel` and `@i18n-works/next/turbopack`) read the same file, and their `i18nWorks()` also takes no arguments.
 
 If you upgrade from a version that took options in `vite.config.ts` (`i18nWorks({...})`), move that object into `i18n-works.config.js` as its default export and call `i18nWorks()` with no arguments.
 

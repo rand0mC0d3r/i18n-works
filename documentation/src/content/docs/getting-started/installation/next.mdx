@@ -8,14 +8,14 @@ import ExamplePreview from "../../../../components/ExamplePreview.astro";
 
 ![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)
 
-Complete [steps 1 to 3](../) first. This guide covers `@i18n-works/framework-next` using the webpack bundler (`next build --webpack`). To build Next.js 15.3+ or 16 with **Turbopack** instead, see the [Turbopack guide](../turbopack/).
+Complete [steps 1 to 3](../) first. This guide covers `@i18n-works/next` using the webpack bundler (`next build --webpack`). To build Next.js 15.3+ or 16 with **Turbopack** instead, see the [Turbopack guide](../turbopack/).
 
 ## Install the adapter
 
-Install i18n-works and the Next.js configuration adapter:
+Install `i18n-works` and the Next.js integration package:
 
 ```sh
-npm install i18n-works @i18n-works/framework-next
+npm install i18n-works @i18n-works/next
 ```
 
 The adapter requires Next.js 15 or later and Node.js 22.18 or later.
@@ -25,7 +25,7 @@ The adapter requires Next.js 15 or later and Node.js 22.18 or later.
 Wrap the existing Next.js config with `withI18nWorks()`:
 
 ```js title="next.config.mjs"
-import { withI18nWorks } from "@i18n-works/framework-next";
+import { withI18nWorks } from "@i18n-works/next";
 
 export default withI18nWorks({
   reactStrictMode: true,
@@ -45,7 +45,7 @@ export default withI18nWorks({
 
 ## Run webpack explicitly
 
-Next.js 16 selects Turbopack by default. Pass `--webpack` when using `@i18n-works/framework-next`, or switch to [`@i18n-works/bundler-turbopack`](../turbopack/) to keep Turbopack:
+Next.js 16 selects Turbopack by default. Pass `--webpack` when using `withI18nWorks()`, or switch to [`@i18n-works/next/turbopack`](../turbopack/) to keep Turbopack:
 
 ```sh
 next dev --webpack
@@ -111,7 +111,7 @@ Runtime delivery is not tested for Next.js server rendering. Use the default bui
 
 ## Live preview
 
-Try the generated Next.js App Router + webpack example running `@i18n-works/framework-next`:
+Try the generated Next.js App Router + webpack example running `@i18n-works/next`:
 
 <ExamplePreview example="next" />
 

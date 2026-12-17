@@ -124,7 +124,7 @@ function buildTurbopackPkg(version: string): string {
   return `${JSON.stringify(
     {
       dependencies: {
-        "@i18n-works/bundler-turbopack": `^${version}`,
+        "@i18n-works/next": `^${version}`,
         "i18n-works": `^${version}`,
         next: "16.5.2",
         react: "19.3.1",
@@ -163,7 +163,7 @@ export async function generateTurbopackExample(version: string): Promise<Generat
       "app/page.tsx": TURBOPACK_PAGE_TSX,
       "i18n-works-virtual.d.ts": VIRTUAL_TYPES_DTS,
       "i18n-works.config.js": buildI18nConfig({ include: ["app/**/*.{ts,tsx,js,jsx}"] }),
-      "next.config.mjs": `import i18nWorks from "@i18n-works/bundler-turbopack";\n\nexport default {\n  basePath: "${TURBOPACK_BASE}",\n  images: { unoptimized: true },\n  output: "export",\n  reactStrictMode: true,\n  turbopack: i18nWorks(),\n};\n`,
+      "next.config.mjs": `import i18nWorks from "@i18n-works/next/turbopack";\n\nexport default {\n  basePath: "${TURBOPACK_BASE}",\n  images: { unoptimized: true },\n  output: "export",\n  reactStrictMode: true,\n  turbopack: i18nWorks(),\n};\n`,
       "package.json": buildTurbopackPkg(version),
       "tsconfig.json": TURBOPACK_TSCONFIG,
     },

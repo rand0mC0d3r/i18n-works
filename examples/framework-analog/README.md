@@ -1,6 +1,6 @@
 # AnalogJS example
 
-AnalogJS 3 + Angular 22 app wired with `@i18n-works/framework-analog`. Uses an offline deterministic provider in `i18n-works.config.js` so builds require no API key.
+AnalogJS 3 + Angular 22 app wired with `@i18n-works/analog`. Uses an offline deterministic provider in `i18n-works.config.js` so builds require no API key.
 
 ## Run
 

@@ -8,14 +8,13 @@
     "dev": "parcel index.html"
   },
   "dependencies": {
-    "@i18n-works/bundler-parcel": "file:../../packages/bundler-parcel",
+    "@i18n-works/parcel": "file:../../packages/parcel",
     "i18n-works": "file:../.."
   },
   "devDependencies": {
     "parcel": "2.16.4"
   },
   "overrides": {
-    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
     "@i18n-works/cli": "file:../../packages/cli",
     "@i18n-works/compiler": "file:../../packages/compiler",
     "@i18n-works/core": "file:../../packages/core",

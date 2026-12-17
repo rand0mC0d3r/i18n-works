@@ -1,6 +1,6 @@
 ---
 title: Install with Parcel 2
-description: Set up i18n-works in a project that builds with Parcel 2. Add the @i18n-works/bundler-parcel resolver and transformer to .parcelrc, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with Parcel 2. Add the @i18n-works/parcel resolver and transformer to .parcelrc, then import t from virtual:i18n-works.
 icon: parcel
 ---
 
@@ -12,10 +12,10 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the Parcel 2 plugin
 
-Install `@i18n-works/bundler-parcel` and `parcel` (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
+Install `@i18n-works/parcel` and `parcel` (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
 
 ```sh
-npm install -D @i18n-works/bundler-parcel parcel i18n-works
+npm install -D @i18n-works/parcel parcel i18n-works
 ```
 
 Requires Parcel 2.9 or later and Node.js 22.18 or later. If your package manager resolves `@lezer/lr` `1.4.14` under `@parcel/core` `2.16.x`, pin `"overrides": { "@lezer/lr": "1.4.13" }` in `package.json` (see [Version notes](../../../reference/version-notes/)).
@@ -41,14 +41,14 @@ Create `.parcelrc` in the project root so Parcel resolves `virtual:i18n-works` a
 ```json title=".parcelrc"
 {
   "extends": "@parcel/config-default",
-  "resolvers": ["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."],
+  "resolvers": ["./node_modules/@i18n-works/parcel/dist/resolver.cjs", "..."],
   "transformers": {
-    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": ["./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs", "..."]
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": ["./node_modules/@i18n-works/parcel/dist/transformer.cjs", "..."]
   }
 }
 ```
 
-Parcel 2.9+ allows relative plugin paths in the project's `.parcelrc` without requiring separate `parcel-resolver-*` / `parcel-transformer-*` package names. You can also generate the same object programmatically with `i18nWorks().parcelrc(process.cwd())` from `@i18n-works/bundler-parcel`.
+Parcel 2.9+ allows relative plugin paths in the project's `.parcelrc` without requiring separate `parcel-resolver-*` / `parcel-transformer-*` package names. You can also generate the same object programmatically with `i18nWorks().parcelrc(process.cwd())` from `@i18n-works/parcel`.
 
 ## Use t() in your code
 
@@ -103,7 +103,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/parcel/lib/bin.js b
 
 ## Live preview
 
-Try the generated Parcel 2 example running `@i18n-works/bundler-parcel` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated Parcel 2 example running `@i18n-works/parcel` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="parcel" />
 

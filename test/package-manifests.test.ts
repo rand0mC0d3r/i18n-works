@@ -8,6 +8,21 @@ const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const IGNORED_DIRS = new Set([".astro", ".git", ".next", ".output", ".svelte-kit", "build", "dist", "node_modules"]);
 const PACKAGE_JSON_BUNFIG = path.join(REPO_ROOT, "scripts/package-json.bunfig.toml");
 const PACKAGE_JSON_ESLINT_CONFIG = path.join(REPO_ROOT, "scripts/package-json.eslint.config.mjs");
+const EXPECTED_WORKSPACE_PACKAGES = [
+  "analog",
+  "astro",
+  "cli",
+  "cms-wordpress",
+  "compiler",
+  "core",
+  "next",
+  "parcel",
+  "providers",
+  "runtime",
+  "svelte",
+  "unplugin",
+  "vue",
+];
 
 interface RawManifest {
   dependencies?: Record<string, string>;
@@ -75,34 +90,43 @@ function listCommandFiles(args: string[]): string[] {
 }
 
 describe("package manifests", () => {
-  it("keeps framework and bundler packages out of root dependencies and marks root peers optional", async () => {
+  it("keeps the consolidated 13 workspace packages and marks root peers optional", async () => {
     const root = await readManifest("package.json");
     const deps = Object.keys(root.dependencies);
     const peers = Object.keys(root.peerDependencies);
-    expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
+    const packageDirs = (await readdir(path.join(REPO_ROOT, "packages"), { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .toSorted();
+
+    expect(packageDirs).toStrictEqual(EXPECTED_WORKSPACE_PACKAGES);
     expect(deps.filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
+    expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
     expect(peers).toStrictEqual(["@rspack/core", "esbuild", "rollup", "vite", "webpack"]);
     expect(optionalFlags(root, peers)).toStrictEqual([true, true, true, true, true]);
   });
 
-  it("keeps bundler-vite out of cli dependencies and rolldown out of compiler peers", async () => {
+  it("keeps core free of internal dependencies, cli free of bundler packages, and rolldown out of compiler peers", async () => {
+    const core = await readManifest("packages/core/package.json");
     const cli = await readManifest("packages/cli/package.json");
     const compiler = await readManifest("packages/compiler/package.json");
+    expect(internalEntries(core.dependencies)).toStrictEqual([]);
     expect(Object.keys(cli.dependencies).filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
     expect(Object.keys(compiler.dependencies)).toContain("oxc-parser");
     expect(Object.keys(compiler.peerDependencies)).toStrictEqual([]);
   });
+});
 
+describe("package manifest dependencies", () => {
   it("keeps framework adapters out of unplugin dependencies and marks them as optional peers", async () => {
     const unplugin = await readManifest("packages/unplugin/package.json");
     const deps = Object.keys(unplugin.dependencies);
     const peers = Object.keys(unplugin.peerDependencies);
     expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
-    expect(peers).toStrictEqual([
-      "@i18n-works/framework-astro",
-      "@i18n-works/framework-svelte",
-      "@i18n-works/framework-vue",
-    ]);
+    expect(deps).not.toContain("@i18n-works/astro");
+    expect(deps).not.toContain("@i18n-works/svelte");
+    expect(deps).not.toContain("@i18n-works/vue");
+    expect(peers).toStrictEqual(["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"]);
     expect(optionalFlags(unplugin, peers)).toStrictEqual([true, true, true]);
   });
 

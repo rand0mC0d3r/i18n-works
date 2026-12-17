@@ -1,5 +1,5 @@
-import i18nWorks from "@i18n-works/bundler-esbuild";
 import * as esbuild from "esbuild";
+import i18nWorks from "i18n-works/esbuild";
 
 await esbuild.build({
   entryPoints: ["src/main.js"],

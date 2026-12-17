@@ -37,26 +37,26 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 ### Bundlers
 
-The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code live in `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli`. The bundler-neutral `i18n-works` umbrella package exports Vite, esbuild, Rollup, webpack, rspack and Bun plugins as subpaths (all bundler peers are optional), alongside standalone `@i18n-works/bundler-*` packages; all of them share `@i18n-works/unplugin`.
+The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code live in `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli`. The bundler-neutral `i18n-works` umbrella package exports Vite, esbuild, Rollup, webpack, rspack and Bun plugins as subpaths (all bundler peers are optional); all of them share `@i18n-works/unplugin`.
 
-| Bundler   | Plugin import / package                                |
-| --------- | ------------------------------------------------------ |
-| Vite      | `i18n-works/vite`, or `@i18n-works/bundler-vite`       |
-| esbuild   | `i18n-works/esbuild`, or `@i18n-works/bundler-esbuild` |
-| Rollup    | `i18n-works/rollup`, or `@i18n-works/bundler-rollup`   |
-| webpack   | `i18n-works/webpack`, or `@i18n-works/bundler-webpack` |
-| rspack    | `i18n-works/rspack`, or `@i18n-works/bundler-rspack`   |
-| Bun       | `i18n-works/bun`, or `@i18n-works/bundler-bun`         |
-| Parcel 2  | `@i18n-works/bundler-parcel`                           |
-| Turbopack | `@i18n-works/bundler-turbopack`                        |
+| Bundler   | Plugin import / package      |
+| --------- | ---------------------------- |
+| Vite      | `i18n-works/vite`            |
+| esbuild   | `i18n-works/esbuild`         |
+| Rollup    | `i18n-works/rollup`          |
+| webpack   | `i18n-works/webpack`         |
+| rspack    | `i18n-works/rspack`          |
+| Bun       | `i18n-works/bun`             |
+| Parcel 2  | `@i18n-works/parcel`         |
+| Turbopack | `@i18n-works/next/turbopack` |
 
-Next.js is supported with Turbopack through `@i18n-works/bundler-turbopack`, or with webpack through `@i18n-works/framework-next`.
+Next.js is supported through `@i18n-works/next` — using `@i18n-works/next/turbopack` for Turbopack, or `withI18nWorks()` from `@i18n-works/next` for webpack.
 
 ### Frameworks
 
 ![i18n-works](images/presentation/frameworks.png)
 
-The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages: `@i18n-works/framework-svelte` reads `.svelte` files, `@i18n-works/framework-vue` reads `.vue` files, `@i18n-works/framework-astro` reads `.astro` files, `@i18n-works/framework-analog` integrates AnalogJS / Angular with Vite (including inline and external templates), and `@i18n-works/framework-next` integrates Next.js with webpack. Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro, AnalogJS or Next.js packages.
+The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages: `@i18n-works/svelte` reads `.svelte` files, `@i18n-works/vue` reads `.vue` files, `@i18n-works/astro` reads `.astro` files, `@i18n-works/analog` integrates AnalogJS / Angular with Vite (including inline and external templates), and `@i18n-works/next` integrates Next.js (Turbopack and webpack). Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro, AnalogJS or Next.js packages.
 
 ---
 
@@ -113,7 +113,7 @@ tpick(
 ## Known Limitations
 
 - The project is currently in beta, so some configuration options and file formats may change.
-- Bundlers: Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack are supported. Next.js uses `@i18n-works/bundler-turbopack` for Turbopack builds or `@i18n-works/framework-next` for webpack builds.
+- Bundlers: Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack are supported. Next.js uses `@i18n-works/next` (`@i18n-works/next/turbopack` for Turbopack or `withI18nWorks()` for webpack).
 - Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://www.i18n-works.com/reference/framework-support/) for the frameworks that were tested.
 - Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
 - AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.

@@ -18,7 +18,7 @@
     "@angular/platform-browser": "22.3.3",
     "@angular/platform-server": "22.3.3",
     "@angular/router": "22.3.3",
-    "@i18n-works/framework-analog": "file:../../packages/framework-analog",
+    "@i18n-works/analog": "file:../../packages/analog",
     "i18n-works": "file:../..",
     "rxjs": "7.8.2",
     "tslib": "2.9.1"
@@ -32,7 +32,6 @@
     "vite": "^8.4.4"
   },
   "overrides": {
-    "@i18n-works/bundler-vite": "file:../../packages/bundler-vite",
     "@i18n-works/cli": "file:../../packages/cli",
     "@i18n-works/compiler": "file:../../packages/compiler",
     "@i18n-works/core": "file:../../packages/core",

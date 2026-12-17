@@ -8,16 +8,16 @@ i18n-works supports eight bundler integrations. This page lists what each one su
 
 ## Setup and versions
 
-| Bundler   | Plugin import / package                               | Peer range             | Lowest tested (CI)   | Latest tested (CI)    | Config file loaded by                                           |
-| --------- | ----------------------------------------------------- | ---------------------- | -------------------- | --------------------- | --------------------------------------------------------------- |
-| Vite      | `i18n-works/vite` or `@i18n-works/bundler-vite`       | `vite` >=4.4.0         | `vite` 4.4.0         | `vite` ^8.4.0         | Vite's own config loader                                        |
-| esbuild   | `i18n-works/esbuild` or `@i18n-works/bundler-esbuild` | `esbuild` >=0.17.0     | `esbuild` 0.17.0     | `esbuild` ^0.28.0     | esbuild, which bundles the file first                           |
-| Rollup    | `i18n-works/rollup` or `@i18n-works/bundler-rollup`   | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.71.0      | Rollup, which bundles the file first                            |
-| rspack    | `i18n-works/rspack` or `@i18n-works/bundler-rspack`   | `@rspack/core` >=2.0.0 | `@rspack/core` 2.0.0 | `@rspack/core` ^2.3.0 | Node's module loader, so plain ES module code only              |
-| webpack   | `i18n-works/webpack` or `@i18n-works/bundler-webpack` | `webpack` >=5.61.0     | `webpack` 5.61.0     | `webpack` ^5.113.0    | Node's module loader, so plain ES module code only              |
-| Bun       | `i18n-works/bun` or `@i18n-works/bundler-bun`         | `bun` >=1.2.22         | Not in CI yet        | Not in CI yet         | Bun's own loader, which runs TypeScript and ES modules natively |
-| Parcel 2  | `@i18n-works/bundler-parcel`                          | `@parcel/core` >=2.9.0 | Unit & example build | `parcel` 2.16.4       | Node's module loader, so plain ES module code only              |
-| Turbopack | `@i18n-works/bundler-turbopack`                       | `next` >=15.3.0        | Unit & example build | `next` 16.5.2         | Node's module loader, so plain ES module code only              |
+| Bundler   | Plugin import / package      | Peer range             | Lowest tested (CI)   | Latest tested (CI)    | Config file loaded by                                           |
+| --------- | ---------------------------- | ---------------------- | -------------------- | --------------------- | --------------------------------------------------------------- |
+| Vite      | `i18n-works/vite`            | `vite` >=4.4.0         | `vite` 4.4.0         | `vite` ^8.4.0         | Vite's own config loader                                        |
+| esbuild   | `i18n-works/esbuild`         | `esbuild` >=0.17.0     | `esbuild` 0.17.0     | `esbuild` ^0.28.0     | esbuild, which bundles the file first                           |
+| Rollup    | `i18n-works/rollup`          | `rollup` >=4.0.0       | `rollup` 4.0.0       | `rollup` ^4.71.0      | Rollup, which bundles the file first                            |
+| rspack    | `i18n-works/rspack`          | `@rspack/core` >=2.0.0 | `@rspack/core` 2.0.0 | `@rspack/core` ^2.3.0 | Node's module loader, so plain ES module code only              |
+| webpack   | `i18n-works/webpack`         | `webpack` >=5.61.0     | `webpack` 5.61.0     | `webpack` ^5.113.0    | Node's module loader, so plain ES module code only              |
+| Bun       | `i18n-works/bun`             | `bun` >=1.2.22         | Not in CI yet        | Not in CI yet         | Bun's own loader, which runs TypeScript and ES modules natively |
+| Parcel 2  | `@i18n-works/parcel`         | `@parcel/core` >=2.9.0 | Unit & example build | `parcel` 2.16.4       | Node's module loader, so plain ES module code only              |
+| Turbopack | `@i18n-works/next/turbopack` | `next` >=15.3.0        | Unit & example build | `next` 16.5.2         | Node's module loader, so plain ES module code only              |
 
 All Node-based bundlers need Node.js 22.18 or later. Bun needs Bun 1.2.22 or later and runs without Node.js. The lowest row is a fresh install of the packed tarballs with the lowest peer versions, and the latest row uses the current release of each bundler.
 

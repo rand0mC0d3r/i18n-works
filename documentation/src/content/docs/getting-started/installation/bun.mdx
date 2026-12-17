@@ -14,7 +14,7 @@ The plugin needs Bun 1.2.22 or later, because it uses the `bun` host of `unplugi
 
 ## Install the Bun plugin
 
-Install `i18n-works` (and import the plugin from `i18n-works/bun`). Bun has its own bundler, so no separate bundler package is needed; if you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-bun` instead:
+Install `i18n-works` and import the plugin from `i18n-works/bun`. Bun has its own bundler, so no separate bundler package is needed:
 
 ```sh
 bun add -d i18n-works
@@ -118,7 +118,7 @@ bun --watch build.ts
 
 ## Live preview
 
-Try the generated `Bun.build` example running `@i18n-works/bundler-bun` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated `Bun.build` example running `i18n-works/bun` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="bun" />
 

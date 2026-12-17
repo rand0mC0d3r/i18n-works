@@ -1,0 +1,61 @@
+{
+  "name": "@i18n-works/astro",
+  "version": "1.0.0",
+  "description": "Astro source adapter for i18n-works: extracts t() calls from .astro components",
+  "keywords": [
+    "astro",
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation"
+  ],
+  "homepage": "https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/astro#readme",
+  "bugs": {
+    "url": "https://github.com/rand0mC0d3r/i18n-works/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/astro"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@i18n-works/compiler": "1.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/compiler": "4.0.0",
+    "rollup-plugin-visualizer": "7.3.0",
+    "tsdown": "0.23.10"
+  },
+  "peerDependencies": {
+    "@astrojs/compiler": ">=2.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@astrojs/compiler": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

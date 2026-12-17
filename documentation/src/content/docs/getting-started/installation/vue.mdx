@@ -12,10 +12,10 @@ Complete [steps 1 to 3](../) first. This page covers the Vue part of step 4.
 
 ## Install the Vue adapter and Vite plugin
 
-Vue 3.5.47 with `@vitejs/plugin-vue` 6.1.1 is the tested combination. Install `@i18n-works/framework-vue` alongside `vue` and `@vitejs/plugin-vue`; the plugin loads the Vue adapter automatically when it parses a `.vue` file.
+Vue 3.5.47 with `@vitejs/plugin-vue` 6.1.1 is the tested combination. Install `@i18n-works/vue` alongside `vue` and `@vitejs/plugin-vue`; the plugin loads the Vue adapter automatically when it parses a `.vue` file.
 
 ```sh
-npm install -D @i18n-works/framework-vue vue @vitejs/plugin-vue
+npm install -D @i18n-works/vue vue @vitejs/plugin-vue
 ```
 
 ## Add the plugins
@@ -87,7 +87,7 @@ For more option sets, see [configuration examples](../../../configuration/exampl
 
 ## Limits
 
-- Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a `t()` string is kept as written, so `t('Tom &amp; Jerry')` has the message `Tom &amp; Jerry`. Write the character itself instead. An entity in place of a quote, such as `&quot;`, fails with a parse error. See the [adapter notes](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/framework-vue/README.md).
+- Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a `t()` string is kept as written, so `t('Tom &amp; Jerry')` has the message `Tom &amp; Jerry`. Write the character itself instead. An entity in place of a quote, such as `&quot;`, fails with a parse error. See the [adapter notes](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/vue/README.md).
 - A translation that contains `"`, `'` or `&` is escaped when it lands in a quoted attribute, such as `:title="t('Save')"`, so the output still compiles.
 
 ## Live preview

@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@i18n-works/framework-next": "file:../../packages/framework-next",
+    "@i18n-works/next": "file:../../packages/next",
     "i18n-works": "file:../..",
     "next": "^16.5.2",
     "react": "19.3.1",

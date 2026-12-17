@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@astrojs/compiler": "4.0.0",
-    "@i18n-works/framework-astro": "file:../../packages/framework-astro",
+    "@i18n-works/astro": "file:../../packages/astro",
     "astro": "^7.5.2",
     "i18n-works": "file:../.."
   },

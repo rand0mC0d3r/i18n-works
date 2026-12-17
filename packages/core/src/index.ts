@@ -28,4 +28,3 @@ export { anthropicMessageSchema, chatCompletionSchema, geminiResponseSchema, tra
 export type * from "./types.js";
 export { safeParse } from "./validator.js";
 export type { Schema } from "./validator.js";
-export { tpick } from "@i18n-works/runtime";

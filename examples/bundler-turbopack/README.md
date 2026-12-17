@@ -1,6 +1,6 @@
 # Turbopack example
 
-Next.js App Router example built with Turbopack (the default bundler in Next.js 16) and `@i18n-works/bundler-turbopack`.
+Next.js App Router example built with Turbopack (the default bundler in Next.js 16) and `@i18n-works/next/turbopack`.
 
 ```sh
 npm install

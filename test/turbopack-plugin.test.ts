@@ -2,17 +2,18 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import defaultLoader from "@i18n-works/next/loader";
+import { formatMessage } from "@i18n-works/next/runtime";
+import defaultRuntimeLoader from "@i18n-works/next/runtime-loader";
 import i18nWorks, {
   createTurbopackLoader,
   createTurbopackRuntimeLoader,
   TURBOPACK_RUNTIME_GLOB,
   TURBOPACK_SOURCE_GLOB,
   withTurbopack,
-} from "@i18n-works/bundler-turbopack";
-import type { TurbopackLoader, TurbopackLoaderContext } from "@i18n-works/bundler-turbopack";
-import defaultLoader from "@i18n-works/bundler-turbopack/loader";
-import { formatMessage } from "@i18n-works/bundler-turbopack/runtime";
-import defaultRuntimeLoader from "@i18n-works/bundler-turbopack/runtime-loader";
+} from "@i18n-works/next/turbopack";
+import type { TurbopackLoader, TurbopackLoaderContext } from "@i18n-works/next/turbopack";
+import { VIRTUAL_RUNTIME_PLACEHOLDER } from "@i18n-works/next/virtual-runtime";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
 const PLAIN_FILE = `export const answer = 42;\n`;
@@ -80,8 +81,9 @@ describe("turbopack plugin config", () => {
   it("returns Turbopack resolveAlias and loader rules and rejects legacy options", () => {
     const config = i18nWorks();
     expect(config.resolveAlias).toStrictEqual({
-      "virtual:i18n-works": "@i18n-works/bundler-turbopack/virtual-runtime",
+      "virtual:i18n-works": "@i18n-works/next/virtual-runtime",
     });
+    expect(VIRTUAL_RUNTIME_PLACEHOLDER).toBeTruthy();
     expect(config.rules?.[TURBOPACK_SOURCE_GLOB]).toBeDefined();
     expect(config.rules?.[TURBOPACK_RUNTIME_GLOB]).toBeDefined();
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(/no longer takes options/u);
@@ -89,7 +91,7 @@ describe("turbopack plugin config", () => {
 
   it("merges cleanly with existing Turbopack rules and aliases via withTurbopack", () => {
     const empty = withTurbopack();
-    expect(empty.resolveAlias?.["virtual:i18n-works"]).toBe("@i18n-works/bundler-turbopack/virtual-runtime");
+    expect(empty.resolveAlias?.["virtual:i18n-works"]).toBe("@i18n-works/next/virtual-runtime");
 
     const singleRule = { as: "*.js", loaders: ["custom-loader"] };
     const mergedSingle = withTurbopack({
@@ -100,7 +102,7 @@ describe("turbopack plugin config", () => {
       },
     });
     expect(mergedSingle.resolveAlias?.["@ui"]).toBe("./src/ui");
-    expect(mergedSingle.resolveAlias?.["virtual:i18n-works"]).toBe("@i18n-works/bundler-turbopack/virtual-runtime");
+    expect(mergedSingle.resolveAlias?.["virtual:i18n-works"]).toBe("@i18n-works/next/virtual-runtime");
     expect(mergedSingle.rules?.["*.svg"]).toBeDefined();
     expect(Array.isArray(mergedSingle.rules?.[TURBOPACK_SOURCE_GLOB])).toBeTruthy();
 
@@ -213,7 +215,7 @@ describe("turbopack runtime loader and CJS wrappers", () => {
 });
 
 describe("turbopack runtime subpath", () => {
-  it("rewrites compiler runtime imports to @i18n-works/bundler-turbopack/runtime", async () => {
+  it("rewrites compiler runtime imports to @i18n-works/next/runtime", async () => {
     const source = `import { t } from "virtual:i18n-works";\nconsole.log(t("Hello {name}", { name: "Ada" }));\n`;
     const root = await createProject(source);
     try {
@@ -221,9 +223,9 @@ describe("turbopack runtime subpath", () => {
         resourcePath: path.join(root, "src", "app.js"),
         rootContext: root,
       });
-      expect(result.code).toContain('from "@i18n-works/bundler-turbopack/runtime"');
+      expect(result.code).toContain('from "@i18n-works/next/runtime"');
       const runtime = await invokeLoader(createTurbopackRuntimeLoader(), "export {};\n", { rootContext: root });
-      expect(runtime.code).toContain('from "@i18n-works/bundler-turbopack/runtime"');
+      expect(runtime.code).toContain('from "@i18n-works/next/runtime"');
       expect(formatMessage("Hello {name}", "en", { name: "Ada" })).toBe("Hello Ada");
     } finally {
       await rm(root, { force: true, recursive: true });

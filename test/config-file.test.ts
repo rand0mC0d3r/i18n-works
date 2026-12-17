@@ -2,9 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import bundlerVite, { loadViteConfig } from "@i18n-works/bundler-vite";
-
-import i18nWorks from "../vite.js";
+import i18nWorks, { loadViteConfig } from "../vite.js";
 
 const env = { command: "build", mode: "test" } as const;
 
@@ -50,14 +48,10 @@ describe("loadViteConfig", () => {
 describe("i18nWorks()", () => {
   it("returns the plugin when called with no arguments", () => {
     expect(i18nWorks()).toMatchObject({ name: "i18n-works" });
-    expect(bundlerVite()).toMatchObject({ name: "i18n-works" });
   });
 
   it("throws when it is given options, which now belong in i18n-works.config.js", () => {
     expect(() => i18nWorks({ locales: ["en", "de"] } as never)).toThrow(
-      /no longer takes options.*i18n-works\.config\.js/su,
-    );
-    expect(() => bundlerVite({ locales: ["en", "de"] } as never)).toThrow(
       /no longer takes options.*i18n-works\.config\.js/su,
     );
   });

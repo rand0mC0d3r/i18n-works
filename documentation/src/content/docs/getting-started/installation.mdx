@@ -8,7 +8,7 @@ import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 ![Five-step installation flow for i18n-works across frameworks and bundlers](../../../assets/i18n-works/installation-overview.jpg)
 
-Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses webpack through `@i18n-works/framework-next`, and AnalogJS uses `@i18n-works/framework-analog`), while a bundler guide adds the plugin for that bundler directly.
+Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses `@i18n-works/next`, and AnalogJS uses `@i18n-works/analog`), while a bundler guide adds the plugin for that bundler directly.
 
 ## 1. Install the package
 
@@ -45,11 +45,11 @@ bun add -D i18n-works
   </TabItem>
 </Tabs>
 
-`i18n-works` is a bundler-neutral umbrella package: it includes bundler plugins (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), the engine, browser runtime helpers, `i18n-works/client` types, and the `i18n-works` CLI. Optional framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-analog`, `@i18n-works/framework-next`), Parcel 2, and Turbopack are installed only if you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
+`i18n-works` is a bundler-neutral umbrella package: it includes bundler plugins (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), the engine, browser runtime helpers, `i18n-works/client` types, and the `i18n-works` CLI. Optional framework adapters (`@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, `@i18n-works/analog`, `@i18n-works/next`) and Parcel 2 (`@i18n-works/parcel`) are installed only if you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
 
 - Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later**, **Bun 1.2.22 or later**, **Parcel 2.9 or later** or **Turbopack (Next.js 15.3+)**. All bundler peer dependencies on `i18n-works` are optional, and `@i18n-works/compiler` parses JS/TS directly with `oxc-parser`. Vite 8 is the most tested.
 - Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
-- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Parcel 2 and Turbopack install their dedicated bundler packages.
+- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Parcel 2 installs `@i18n-works/parcel`, and Turbopack uses `@i18n-works/next`.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
@@ -114,7 +114,7 @@ Pick the guide that matches your project. Frameworks and bundlers are separate c
 | Vue              | [Vue](./vue/)                       | [`examples/framework-vue/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue)                       |
 | Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
 
-Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before the framework's plugin, then import `t` from `virtual:i18n-works` in your components. AnalogJS places `i18nWorks()` from `@i18n-works/framework-analog` after `angular()`, and Next.js wraps `next.config.mjs` with `withI18nWorks()` from `@i18n-works/framework-next` using webpack.
+Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before the framework's plugin, then import `t` from `virtual:i18n-works` in your components. AnalogJS places `i18nWorks()` from `@i18n-works/analog` after `angular()`, and Next.js wraps `next.config.mjs` with `withI18nWorks()` from `@i18n-works/next` using webpack.
 
 ### CMS integrations
 

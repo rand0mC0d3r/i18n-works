@@ -20,14 +20,7 @@ const umbrellaName = "i18n-works";
 const internalScope = "@i18n-works/";
 const bundlerNames = ["esbuild", "rollup", "rspack", "webpack"];
 const frameworkNames = ["astro", "svelte", "vue"];
-const disallowedExtra = [
-  "bundler-bun",
-  "bundler-parcel",
-  "bundler-turbopack",
-  "bundler-vite",
-  "framework-analog",
-  "framework-next",
-];
+const disallowedExtra = ["analog", "cms-wordpress", "next", "parcel"];
 
 function addTarball(dependencies, packed, packageName, tarballs) {
   const entry = packed.find((candidate) => candidate.name === packageName);
@@ -37,11 +30,7 @@ function addTarball(dependencies, packed, packageName, tarballs) {
 
 function verifyInstalledPackages(root, spec) {
   const installed = new Set(readdirSync(join(root, "node_modules", "@i18n-works")));
-  const disallowed = [
-    ...disallowedExtra,
-    ...frameworkNames.filter((name) => !spec[name]).map((name) => `framework-${name}`),
-    ...bundlerNames.filter((name) => spec.subpath || !spec[name]).map((name) => `bundler-${name}`),
-  ];
+  const disallowed = [...disallowedExtra, ...frameworkNames.filter((name) => !spec[name])];
   const unexpected = disallowed.filter((name) => installed.has(name));
   if (unexpected.length > 0) throw new Error(`unexpected @i18n-works packages installed: ${unexpected.join(", ")}`);
   if (!spec.vite && existsSync(join(root, "node_modules", "vite"))) {
@@ -72,11 +61,8 @@ function installDependencies(root, spec, tarballs) {
   );
 
   const dependencies = { [umbrellaName]: `file:${umbrella.path}` };
-  for (const name of bundlerNames) {
-    if (!spec.subpath && spec[name]) addTarball(dependencies, packed, `${internalScope}bundler-${name}`, tarballs);
-  }
   for (const name of frameworkNames) {
-    if (spec[name]) addTarball(dependencies, packed, `${internalScope}framework-${name}`, tarballs);
+    if (spec[name]) addTarball(dependencies, packed, `${internalScope}${name}`, tarballs);
   }
   const peerMap = [
     ["vite", spec.vite],
@@ -182,9 +168,9 @@ await bundle.close();
   webpack: (pkg) => compilerBuildScript(pkg, 'import webpack from "webpack";', "webpack"),
 };
 
-function writeBundlerApp(root, name, subpath) {
+function writeBundlerApp(root, name) {
   const app = join(root, "apps", name);
-  const pluginImport = subpath ? `${umbrellaName}/${name}` : `${internalScope}bundler-${name}`;
+  const pluginImport = `${umbrellaName}/${name}`;
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "src", "main.js"),
@@ -272,7 +258,7 @@ export function main(args) {
       buildAndVerify(app, (env) => run(bin(root, "astro"), ["build"], app, env), null);
     }
     for (const name of bundlerNames.filter((candidate) => spec[candidate])) {
-      const app = writeBundlerApp(root, name, Boolean(spec.subpath));
+      const app = writeBundlerApp(root, name);
       buildAndVerify(app, (env) => run("node", ["build.mjs"], app, env), ["src/main.js"]);
     }
     console.log(`compat-smoke ok: ${JSON.stringify(spec)}`);

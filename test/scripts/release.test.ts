@@ -9,23 +9,23 @@ const SCRIPT = fileURLToPath(new URL("../../.github/scripts/release.ts", import.
 let dir: string;
 
 async function writePackageFixture(dir: string): Promise<void> {
-  await mkdir(path.join(dir, "packages/framework-next"), { recursive: true });
+  await mkdir(path.join(dir, "packages/next"), { recursive: true });
   await mkdir(path.join(dir, ".github/scripts"), { recursive: true });
   await cp(SCRIPT, path.join(dir, ".github/scripts/release.ts"));
 
   await writeFile(
     path.join(dir, "package.json"),
     JSON.stringify({
-      dependencies: { "@i18n-works/framework-next": "0.1.49", "@i18n-works/runtime": "0.1.49" },
+      dependencies: { "@i18n-works/next": "0.1.49", "@i18n-works/runtime": "0.1.49" },
       version: "0.1.49",
     }),
   );
   await writeFile(
-    path.join(dir, "packages/framework-next/package.json"),
+    path.join(dir, "packages/next/package.json"),
     JSON.stringify({
-      dependencies: { "@i18n-works/bundler-webpack": "0.1.49", "@i18n-works/runtime": "0.1.49" },
-      name: "@i18n-works/framework-next",
-      peerDependencies: { "@i18n-works/framework-vue": "0.1.49", next: ">=15.0.0" },
+      dependencies: { "@i18n-works/runtime": "0.1.49", "@i18n-works/unplugin": "0.1.49" },
+      name: "@i18n-works/next",
+      peerDependencies: { "@i18n-works/vue": "0.1.49", next: ">=15.0.0" },
       version: "0.1.49",
     }),
   );
@@ -54,7 +54,7 @@ afterEach(async () => {
 });
 
 describe("release set-version", () => {
-  it("updates every workspace package, including framework-next", async () => {
+  it("updates every workspace package, including next", async () => {
     await writePackageFixture(dir);
 
     const result = spawnSync(
@@ -68,23 +68,23 @@ describe("release set-version", () => {
 
     expect(result.status).toBe(0);
     const root = await readManifest(path.join(dir, "package.json"));
-    const frameworkNext = await readManifest(path.join(dir, "packages/framework-next/package.json"));
+    const nextPkg = await readManifest(path.join(dir, "packages/next/package.json"));
     expect(root.version).toBe("0.1.50");
     expect(root.dependencies).toStrictEqual({
-      "@i18n-works/framework-next": "0.1.50",
+      "@i18n-works/next": "0.1.50",
       "@i18n-works/runtime": "0.1.50",
     });
-    expect(frameworkNext.version).toBe("0.1.50");
-    expect(frameworkNext.dependencies).toStrictEqual({
-      "@i18n-works/bundler-webpack": "0.1.50",
+    expect(nextPkg.version).toBe("0.1.50");
+    expect(nextPkg.dependencies).toStrictEqual({
       "@i18n-works/runtime": "0.1.50",
+      "@i18n-works/unplugin": "0.1.50",
     });
-    expect(frameworkNext.peerDependencies).toStrictEqual({
-      "@i18n-works/framework-vue": "0.1.50",
+    expect(nextPkg.peerDependencies).toStrictEqual({
+      "@i18n-works/vue": "0.1.50",
       next: ">=15.0.0",
     });
-    expect(frameworkNext.repository).toStrictEqual({
-      directory: "packages/framework-next",
+    expect(nextPkg.repository).toStrictEqual({
+      directory: "packages/next",
       type: "git",
       url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
     });

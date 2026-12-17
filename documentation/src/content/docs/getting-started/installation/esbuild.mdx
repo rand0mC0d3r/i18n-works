@@ -12,7 +12,7 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the esbuild plugin
 
-Install `i18n-works` (and import the plugin from `i18n-works/esbuild`) alongside `esbuild`. If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-esbuild` instead:
+Install `i18n-works` alongside `esbuild` and import the plugin from `i18n-works/esbuild`:
 
 ```sh
 npm install -D i18n-works esbuild
@@ -122,7 +122,7 @@ await context.watch();
 
 ## Live preview
 
-Try the generated esbuild example running `@i18n-works/bundler-esbuild` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+Try the generated esbuild example running `i18n-works/esbuild` with pre-built `en`, `de`, `fr`, and `es` catalogues:
 
 <ExamplePreview example="esbuild" />
 

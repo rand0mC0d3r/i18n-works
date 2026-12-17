@@ -15,9 +15,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/core",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/core"
   },
   "files": [
     "dist"
@@ -39,8 +39,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@formatjs/icu-messageformat-parser": "^3.5.23",
-    "@i18n-works/runtime": "1.0.0"
+    "@formatjs/icu-messageformat-parser": "^3.5.23"
   },
   "devDependencies": {
     "@i18n-works/compiler": "1.0.0",

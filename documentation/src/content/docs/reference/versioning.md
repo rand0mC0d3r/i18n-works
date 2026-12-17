@@ -36,7 +36,7 @@ Releases run one at a time, so a later push waits for the earlier release to fin
 
 ## Packages
 
-The release publishes twenty-one packages, and they always share one version number. `i18n-works` pins the `@i18n-works/*` packages to that exact version, so installing one version of `i18n-works` always installs matching packages. The packages, their peer dependencies and how to install them are on the [Packages](../packages/) page.
+The release publishes fourteen packages, and they always share one version number. `i18n-works` pins the `@i18n-works/*` packages to that exact version, so installing one version of `i18n-works` always installs matching packages. The packages, their peer dependencies and how to install them are on the [Packages](../packages/) page.
 
 ## Upgrading between releases
 

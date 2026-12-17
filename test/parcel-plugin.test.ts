@@ -8,9 +8,9 @@ import i18nWorks, {
   createParcelTransformer,
   PARCEL_SOURCE_GLOB,
   VIRTUAL_RUNTIME_FILE,
-} from "@i18n-works/bundler-parcel";
-import defaultParcelResolver from "@i18n-works/bundler-parcel/resolver";
-import defaultParcelTransformer from "@i18n-works/bundler-parcel/transformer";
+} from "@i18n-works/parcel";
+import defaultParcelResolver from "@i18n-works/parcel/resolver";
+import defaultParcelTransformer from "@i18n-works/parcel/transformer";
 import SourceMap from "@parcel/source-map";
 
 import {
@@ -60,12 +60,12 @@ describe("parcel plugin config", () => {
   it("builds relative .parcelrc paths for nested plugin locations", () => {
     const nested = createParcelrc(
       root,
-      path.join(root, "node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs"),
-      path.join(root, "node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs"),
+      path.join(root, "node_modules/@i18n-works/parcel/dist/resolver.cjs"),
+      path.join(root, "node_modules/@i18n-works/parcel/dist/transformer.cjs"),
     );
-    expect(nested.resolvers).toStrictEqual(["./node_modules/@i18n-works/bundler-parcel/dist/resolver.cjs", "..."]);
+    expect(nested.resolvers).toStrictEqual(["./node_modules/@i18n-works/parcel/dist/resolver.cjs", "..."]);
     expect(nested.transformers[PARCEL_SOURCE_GLOB]).toStrictEqual([
-      "./node_modules/@i18n-works/bundler-parcel/dist/transformer.cjs",
+      "./node_modules/@i18n-works/parcel/dist/transformer.cjs",
       "...",
     ]);
   });
