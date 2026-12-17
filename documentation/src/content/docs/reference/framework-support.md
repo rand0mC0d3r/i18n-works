@@ -38,7 +38,7 @@ For the eight bundler integrations, what each one supports and how it is tested,
 
 Runtime delivery cells mean the runtime build completes and moves each locale into its own catalogue, so the main bundle does not contain the translated text. The runtime switcher was opened in a browser only for Preact, at its minimal and latest versions. For the other frameworks, check it in your own app before relying on it.
 
-Node.js 22.18, 24 and 26 are the tested versions. The [compatibility matrix](../../contributing/test-coverage-and-release/#compatibility-matrix) lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the TypeScript build config (`tsdown.config.ts`), so the package cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor. The React Router 8 example needs Node.js 22.22 or later.
+Node.js 22.18, 24 and 26 are the tested versions. The [compatibility matrix](../../contributing/test-coverage-and-release/#compatibility-matrix) lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the shared TypeScript build config (`scripts/tsdown.config.ts`), so the packages cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor. The React Router 8 example needs Node.js 22.22 or later.
 
 ## Combinations that are not tested
 
@@ -51,7 +51,7 @@ For why each minimum version is the lowest that works, and which releases fail, 
 
 ## Examples
 
-The repository contains one example per framework or platform. Each one installs the local `i18n-works` package with `file:../..`, so run `bun run build` in the repository root first. The package's `@i18n-works/*` dependencies come from npm at the same version, so the examples need that version to be published.
+The repository contains one example per framework or platform. Each one installs the local `i18n-works` package with `file:../../packages/i18n-works`, so run `bun run build` in the repository root first. The package's `@i18n-works/*` dependencies come from npm at the same version, so the examples need that version to be published.
 
 | Framework        | Example                                                                                                                                                            |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

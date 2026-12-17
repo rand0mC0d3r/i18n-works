@@ -1,5 +1,13 @@
 # Development diary
 
+## 2026-12-17: Post-consolidation documentation, npm READMEs, and diagram refresh
+
+- Fixed [edition.ts](../documentation/src/lib/edition.ts) to import `packages/i18n-works/package.json` instead of the versionless private root `package.json` (which otherwise rendered `vundefined` in `<LatestEdition />` on the docs homepage).
+- Added the 10-subpath umbrella export cheat sheet to [packages.md](../documentation/src/content/docs/reference/packages.md), added [monorepo-architecture.md](../documentation/src/content/docs/contributing/monorepo-architecture.md) to the Contributing section, and updated [next.mdx](../documentation/src/content/docs/getting-started/installation/next.mdx) to present Turbopack (default in Next.js 16) alongside webpack in tabs.
+- Updated [tsdown.config.ts](../scripts/tsdown.config.ts) (`writeNpmReadme`) to rewrite relative `images/` paths to raw GitHub URLs when copying root `README.md` into `packages/i18n-works/README.md`, and replaced relative `../` links in `packages/{next,parcel,unplugin}/README.md` with npmjs.com URLs.
+- Regenerated 21 stale diagrams (7 core docs diagrams, 12 installation diagrams, and 2 presentation graphics) so every diagram matches the 14-package layout, short package names, `i18n-works` CLI binary, `i18n-works/runtime` subpath, and 8 bundlers / 13 frameworks.
+- Updated [install-i18n-works.mjs](../scripts/install-i18n-works.mjs) to detect Vue, AnalogJS, Next.js, and React Router 8.
+
 ## 2026-12-17: Phase 3 monorepo root isolation, unified tsdown config, isolated browser tsconfigs, and topological releases
 
 - Separated the private monorepo root (`i18n-works-monorepo`, `"private": true`) from the published `i18n-works` umbrella package in `packages/i18n-works/` (`src/` + `dist/`), and copied root `llms.txt`, `README.md`, and `LICENSE` into `packages/i18n-works/` in `onSuccess` (gitignored so builds do not dirty git status).

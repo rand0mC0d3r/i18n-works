@@ -1,6 +1,6 @@
-import rootPackage from "../../../package.json";
+import umbrellaPackage from "../../../packages/i18n-works/package.json";
 
-const version = rootPackage.version;
+const version = umbrellaPackage.version;
 const tag = `v${version}`;
 
 export const LATEST_EDITION = {

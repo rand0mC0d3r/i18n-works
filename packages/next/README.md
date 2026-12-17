@@ -73,7 +73,7 @@ During `next dev`, the loaders register `.i18n-works/locales/*.json` and `i18n-w
 
 ## Dependencies
 
-It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`, and [`@i18n-works/unplugin`](../unplugin/README.md). Keep every `@i18n-works/*` package on the same version. They are released together.
+It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`, and [`@i18n-works/unplugin`](https://www.npmjs.com/package/@i18n-works/unplugin). Keep every `@i18n-works/*` package on the same version. They are released together.
 
 ## Peer dependencies
 

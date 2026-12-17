@@ -111,20 +111,51 @@ describe("install-i18n-works fallback and framework configs", () => {
     expect(output).toContain("Note: This snippet imports nitro and @vitejs/plugin-react");
   });
 
-  it("detects React Router 7 before React and adds the app/ include to the config step", async () => {
+  it("detects React Router 8 before React and adds the app/ include to the config step", async () => {
     await writeFile(
       path.join(dir, "package.json"),
       JSON.stringify({
-        dependencies: { react: "^19.2.0", "react-router": "^7.18.7" },
-        devDependencies: { "@react-router/dev": "^7.18.7" },
+        dependencies: { react: "^19.3.0", "react-router": "^8.5.4" },
+        devDependencies: { "@react-router/dev": "^8.5.4" },
       }),
     );
 
     const { output } = runInstaller(dir, "--skip-install");
 
-    expect(output).toContain("Framework: React Router 7");
+    expect(output).toContain("Framework: React Router 8");
     expect(output).toContain("export default defineConfig({ plugins: [i18nWorks(), reactRouter()] });");
     expect(output).toContain('include: ["app/**/*.{ts,tsx,js,jsx}"],');
+  });
+});
+
+describe("install-i18n-works Vue, AnalogJS, and Next.js", () => {
+  it("detects Vue, AnalogJS, and Next.js with their adapter config snippets", async () => {
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ dependencies: { vue: "^3.5.47" } }));
+    const vueRes = runInstaller(dir, "--skip-install");
+
+    expect(vueRes.output).toContain("Framework: Vue");
+    expect(vueRes.output).toContain("export default defineConfig({ plugins: [i18nWorks(), vue()] });");
+    expect(vueRes.output).toContain("@i18n-works/vue");
+
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { "@analogjs/platform": "^3.1.0" } }),
+    );
+    const analogRes = runInstaller(dir, "--skip-install");
+
+    expect(analogRes.output).toContain("Framework: AnalogJS");
+    expect(analogRes.output).toContain('import i18nWorks from "@i18n-works/analog";');
+    expect(analogRes.output).toContain("plugins: [analog(), angular(), i18nWorks()]");
+
+    await writeFile(
+      path.join(dir, "package.json"),
+      JSON.stringify({ dependencies: { next: "^16.5.2", react: "^19.3.1" } }),
+    );
+    const nextRes = runInstaller(dir, "--skip-install");
+
+    expect(nextRes.output).toContain("Framework: Next.js");
+    expect(nextRes.output).toContain('import i18nWorks from "@i18n-works/next/turbopack";');
+    expect(nextRes.output).toContain("export default { turbopack: i18nWorks() };");
   });
 });
 

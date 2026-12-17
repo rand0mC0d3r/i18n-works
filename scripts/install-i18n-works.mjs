@@ -9,7 +9,7 @@
 //   1. Detects the package manager from the packageManager field or the lockfile.
 //   2. Adds the plugin as a dev dependency, unless it is already listed.
 //   3. Makes sure .gitignore ignores .env.local, and creates a template .env.local if missing.
-//   4. Detects the framework (Astro, Svelte, Solid, Preact, TanStack Start, React Router 7 or React) and prints the config snippet to apply. The config is not edited automatically.
+//   4. Detects the framework (Astro, AnalogJS, Next.js, Svelte, Vue, Solid, Preact, TanStack Start, React Router 8 or React) and prints the config snippet to apply. The config is not edited automatically.
 
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -41,17 +41,27 @@ const LOCKFILES = [
   ["yarn.lock", "yarn"],
   ["package-lock.json", "npm"],
 ];
-// Checked in order, so Astro wins when it sits next to another framework. `plugins` are the Vite plugins that go
-// after i18n-works, in order. `include` is an extra i18n-works.config.js option, and `note` is printed after the
-// snippet. Astro configures Vite through astro.config instead, so it has no plugins. TanStack Start and React Router 7
-// both list React, so they come before the plain React entry. Preact is listed before React for the same reason: a
-// Preact project can also list react (for example through preact/compat aliases).
+// Checked in order so meta-frameworks win over plain React/Vite. `plugins` are Vite plugins placed after i18nWorks().
 const FRAMEWORKS = [
-  { dependency: "astro", name: "Astro" },
+  { dependency: "astro", name: "Astro", note: "Install @i18n-works/astro and @astrojs/compiler for .astro files." },
+  { dependency: "@analogjs/platform", name: "AnalogJS", note: "Install @i18n-works/analog for AnalogJS / Angular." },
+  {
+    dependency: "next",
+    include: 'include: ["app/**/*.{ts,tsx,js,jsx}", "pages/**/*.{ts,tsx,js,jsx}"],',
+    name: "Next.js",
+    note: "Install @i18n-works/next (uses Turbopack by default, or withI18nWorks() for --webpack).",
+  },
   {
     dependency: "svelte",
     name: "Svelte",
+    note: "Install @i18n-works/svelte for .svelte files.",
     plugins: [{ importLine: 'import { svelte } from "@sveltejs/vite-plugin-svelte";', call: "svelte()" }],
+  },
+  {
+    dependency: "vue",
+    name: "Vue",
+    note: "Install @i18n-works/vue for .vue files.",
+    plugins: [{ importLine: 'import vue from "@vitejs/plugin-vue";', call: "vue()" }],
   },
   {
     dependency: "solid-js",
@@ -75,7 +85,7 @@ const FRAMEWORKS = [
   },
   {
     dependency: "@react-router/dev",
-    name: "React Router 7",
+    name: "React Router 8",
     plugins: [{ importLine: 'import { reactRouter } from "@react-router/dev/vite";', call: "reactRouter()" }],
     include: 'include: ["app/**/*.{ts,tsx,js,jsx}"],',
   },
@@ -86,8 +96,27 @@ const FRAMEWORKS = [
   },
 ];
 
-/** Returns the config snippet for step 2. Astro gets astro.config.mjs; other frameworks get vite.config.ts. */
+/** Returns the config snippet for step 2. */
 function configSnippet(framework) {
+  if (framework?.dependency === "next") {
+    return [
+      "// next.config.mjs",
+      'import i18nWorks from "@i18n-works/next/turbopack";',
+      "",
+      "export default { turbopack: i18nWorks() };",
+    ].join("\n");
+  }
+  if (framework?.dependency === "@analogjs/platform") {
+    return [
+      "// vite.config.ts",
+      'import analog from "@analogjs/platform";',
+      'import angular from "@analogjs/vite-plugin-angular";',
+      'import i18nWorks from "@i18n-works/analog";',
+      'import { defineConfig } from "vite";',
+      "",
+      "export default defineConfig({ plugins: [analog(), angular(), i18nWorks()] });",
+    ].join("\n");
+  }
   const plugins = ["i18nWorks()"];
   const imports = [`import i18nWorks from "${PACKAGE_NAME}/vite";`];
   if (framework?.dependency === "astro") {

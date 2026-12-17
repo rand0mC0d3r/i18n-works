@@ -27,6 +27,23 @@ i18n-works is published as fourteen npm packages. The `i18n-works` umbrella pack
 | `@i18n-works/analog`        | Your project uses AnalogJS / Angular with Vite.                         | The AnalogJS Vite plugin and Angular template adapter.                                                                                                                              |
 | `@i18n-works/cms-wordpress` | Your JavaScript app reads content from WordPress.                       | A framework-neutral WordPress REST API client. No PHP runtime or PHP development tools are required.                                                                                |
 
+## Umbrella subpath exports (`i18n-works`)
+
+`i18n-works` exposes ten focused subpaths so build plugins, CLI tools, browser helpers and TypeScript declarations stay cleanly separated:
+
+| Subpath              | Where to use it                  | What it exports                                                                                                                                               |
+| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `i18n-works`         | `i18n-works.config.js`, Node     | Provider presets (`hosted`, `local`, `HostedService`, `LocalService`), provider classes, `locales` groups, `tpick`, `PartialTranslationError` and core types. |
+| `i18n-works/vite`    | `vite.config.ts`, `astro.config` | Default Vite plugin (`i18nWorks()`). Requires optional peer `vite`.                                                                                           |
+| `i18n-works/esbuild` | esbuild scripts                  | Default esbuild plugin (`i18nWorks()`). Requires optional peer `esbuild`.                                                                                     |
+| `i18n-works/rollup`  | `rollup.config.mjs`              | Default Rollup plugin (`i18nWorks()`). Requires optional peer `rollup`.                                                                                       |
+| `i18n-works/webpack` | `webpack.config.mjs`             | Default webpack plugin (`i18nWorks()`). Requires optional peer `webpack`.                                                                                     |
+| `i18n-works/rspack`  | `rspack.config.mjs`              | Default rspack plugin (`i18nWorks()`). Requires optional peer `@rspack/core`.                                                                                 |
+| `i18n-works/bun`     | `Bun.build()` scripts            | Default Bun plugin (`i18nWorks()`). Runs natively under Bun.                                                                                                  |
+| `i18n-works/runtime` | Browser & SSR app code           | Browser-safe helpers only: `tpick`, `formatMessage`, `formatAutoPluralMessage`, `createLocaleLoader`, `resolveLocale`, `unwrapDefault`.                       |
+| `i18n-works/client`  | `.d.ts` or `tsconfig.json`       | Ambient `declare module "virtual:i18n-works"` TypeScript declarations (`/// <reference types="i18n-works/client" />`).                                        |
+| `i18n-works/cli`     | Node scripts & CI tooling        | Programmatic CLI API: `browse`, `listLanguages`, `prune`, `stats`, `translate`.                                                                               |
+
 ## How they depend on each other
 
 ```text

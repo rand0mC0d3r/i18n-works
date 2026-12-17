@@ -215,7 +215,10 @@ export default defineConfig({
         },
         {
           label: "Contributing",
-          items: [{ label: "Test coverage and release", slug: "contributing/test-coverage-and-release" }],
+          items: [
+            { label: "Monorepo architecture", slug: "contributing/monorepo-architecture" },
+            { label: "Test coverage and release", slug: "contributing/test-coverage-and-release" },
+          ],
         },
       ],
     }),

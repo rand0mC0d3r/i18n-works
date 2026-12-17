@@ -44,10 +44,10 @@ Keep lessons from feature work in [docs/diary.md](../docs/diary.md). Read it bef
 
 ## Test coverage
 
-Keep statements, branches, functions and lines coverage of root entries and `packages/*/src/**` at or above 95%, and keep it up to date.
+Keep statements, branches, functions and lines coverage of `packages/*/src/**` (including `packages/i18n-works/src/**`) at or above 95%, and keep it up to date.
 
-- Measure with `bun run test:coverage`, which runs vitest with v8 coverage over root entries and `packages/*/src/**`.
-- Before finishing any change to root entry files or package code, or to tests that affect coverage, run the command and confirm all four metrics are at least 95%.
+- Measure with `bun run test:coverage`, which runs vitest with v8 coverage over `packages/*/src/**`.
+- Before finishing any change to package code, or to tests that affect coverage, run the command and confirm all four metrics are at least 95%.
 - If any metric is below 95%, write the missing unit tests yourself, without waiting to be asked. Start with the uncovered lines and branches in the coverage report, then re-run the command until every metric passes.
 - Add focused tests in the matching package `test/` file (mirror the `src/` path) for new or changed behaviour, and for any uncovered code you find. Write each case once and cover edge cases, such as error paths and empty inputs.
 - Do not write tests that only restate the implementation, check constants, or exercise language behaviour, since they inflate coverage without testing anything.

@@ -710,7 +710,7 @@ export default defineConfig({
 
     if (framework === "next" && bundler !== "turbopack") {
       return {
-        command: `${prefix.prod} i18n-works @i18n-works/next`,
+        command: `${prefix.dev} @i18n-works/next i18n-works`,
         configFile: "next.config.mjs",
         configCode: `import { withI18nWorks } from "@i18n-works/next";
 

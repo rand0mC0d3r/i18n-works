@@ -1,4 +1,4 @@
-import { copyFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { visualizer } from "rollup-plugin-visualizer";
@@ -64,6 +64,17 @@ function cjsConfig(pkgDir: string, overrides: Partial<UserConfig> = {}): UserCon
   };
 }
 
+const RAW_IMAGES_BASE = "https://raw.githubusercontent.com/rand0mC0d3r/i18n-works/main/images/";
+
+async function writeNpmReadme(pkgDir: string): Promise<void> {
+  const source = await readFile(path.join(REPO_ROOT, "README.md"), "utf8");
+  const rewritten = source
+    .replaceAll('src="images/', `src="${RAW_IMAGES_BASE}`)
+    .replaceAll('srcset="images/', `srcset="${RAW_IMAGES_BASE}`)
+    .replaceAll("](images/", `](${RAW_IMAGES_BASE}`);
+  await writeFile(path.join(pkgDir, "README.md"), rewritten, "utf8");
+}
+
 function umbrellaConfig(pkgDir: string): UserConfig {
   return esmConfig(pkgDir, {
     deps: { neverBundle: ["bun"] },
@@ -83,7 +94,7 @@ function umbrellaConfig(pkgDir: string): UserConfig {
       await writeFile(path.join(pkgDir, "dist/client.d.ts"), CLIENT_DTS, "utf8");
       await Promise.all([
         copyFile(path.join(REPO_ROOT, "llms.txt"), path.join(pkgDir, "llms.txt")),
-        copyFile(path.join(REPO_ROOT, "README.md"), path.join(pkgDir, "README.md")),
+        writeNpmReadme(pkgDir),
         copyFile(path.join(REPO_ROOT, "LICENSE"), path.join(pkgDir, "LICENSE")),
       ]);
     },

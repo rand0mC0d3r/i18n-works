@@ -52,7 +52,7 @@ Parcel 2 has no built-in loader for `i18n-works.config.js`, so the plugin loads 
 
 ## Dependencies
 
-It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`, [`@i18n-works/unplugin`](../unplugin/README.md), `@parcel/plugin`, and `@parcel/source-map`. Keep every `@i18n-works/*` package on the same version. They are released together.
+It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`, [`@i18n-works/unplugin`](https://www.npmjs.com/package/@i18n-works/unplugin), `@parcel/plugin`, and `@parcel/source-map`. Keep every `@i18n-works/*` package on the same version. They are released together.
 
 ## Peer dependencies
 
@@ -62,5 +62,5 @@ It depends on `@i18n-works/compiler`, `@i18n-works/core`, `@i18n-works/runtime`,
 
 ## Related
 
-- [`@i18n-works/next`](../next/README.md) provides the plugins for Next.js (Turbopack and webpack).
-- [`i18n-works`](../../README.md) provides `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, and `i18n-works/bun`.
+- [`@i18n-works/next`](https://www.npmjs.com/package/@i18n-works/next) provides the plugins for Next.js (Turbopack and webpack).
+- [`i18n-works`](https://www.npmjs.com/package/i18n-works) provides `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, and `i18n-works/bun`.
