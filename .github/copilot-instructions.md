@@ -5,8 +5,8 @@
 Keep every entry in `dependencies` and `devDependencies` in [package.json](../package.json), in [documentation/package.json](../documentation/package.json), and in every `package.json` under [examples/](../examples) on its latest version.
 
 - Perform this dependency audit at the start of every working day and keep all package manifests and lockfiles up to date on the latest available versions.
-- Run `bun outdated` at the repository root and in `examples/framework-react`, run `npm outdated` in `documentation/` and every other example with a `package-lock.json`, and compare the results before starting other work.
-- Check for updates before starting new work, and update any package that has a newer version. Use the package manager of each directory: `bun outdated` at the root and in `examples/framework-react` (bun.lock), and `npm outdated` in `documentation/` and the other examples (package-lock.json).
+- Run `bun outdated` at the repository root, in `documentation/`, and in every example with a `bun.lock` (such as `examples/framework-react` and `examples/bundler-bun`), run `npm outdated` in every other example with a `package-lock.json`, and compare the results before starting other work.
+- Check for updates before starting new work, and update any package that has a newer version. Use the package manager of each directory: `bun outdated` at the root, in `documentation/`, and in examples with a `bun.lock`, and `npm outdated` in the other examples (`package-lock.json`).
 - Update the examples and documentation together with the root packages, not as a separate task, so the whole repository stays on the latest versions.
 - If an update needs code changes or migrations (breaking API changes, config changes, renamed exports), stop all other active tasks and focus on the update first, with priority, until it is done.
 - Do not start other work until all new packages are installed and the project runs on the latest versions. Then run `bun run check`.
@@ -31,7 +31,7 @@ Always keep the documentation up to date with every change, including its photos
   - Whenever `browse` CLI screens, layout, wording, keybindings, colours, or `--list` / `--json` output change (or a new `browse` view is added), update [packages/cli/scripts/render-browse-photos.ts](../packages/cli/scripts/render-browse-photos.ts) / [packages/cli/scripts/fixture.ts](../packages/cli/scripts/fixture.ts) as needed and regenerate the terminal screenshots with `bun run docs:browse-photos`. Visually inspect every updated JPEG before rebuilding the docs.
   - Whenever other documented flows, options, providers, or framework setups change, update or regenerate any affected `1344×756` diagram in `documentation/src/assets/i18n-works/` as well.
 - When a framework is added, removed, or its tested versions change, also update the "Frameworks" cards in [documentation/src/content/docs/index.mdx](../documentation/src/content/docs/index.mdx) so they match the tested versions in `reference/framework-support.md`.
-- Follow [documentation/AGENTS.md](../documentation/AGENTS.md) for the site: use npm there, run `npm run build`, and check internal links in the built `dist/`.
+- Follow [documentation/AGENTS.md](../documentation/AGENTS.md) for the site: use bun there, run `bun run build`, and check internal links in the built `dist/`.
 - Report which documentation pages and photos you changed in your summary to the user.
 
 ## Performance work

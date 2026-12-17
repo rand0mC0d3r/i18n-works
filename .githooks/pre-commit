@@ -10,10 +10,10 @@ if [ -z "$changed" ]; then
 fi
 
 if [ ! -d "$DOCS/node_modules" ]; then
-  echo "pre-commit: $DOCS/node_modules is missing. Run 'npm ci' in $DOCS first." >&2
+  echo "pre-commit: $DOCS/node_modules is missing. Run 'bun install --frozen-lockfile' in $DOCS first." >&2
   exit 1
 fi
 
 echo "pre-commit: docs sources changed, rebuilding $DOCS"
-npm --prefix "$DOCS" run build
+bun run --cwd "$DOCS" build
 git add -A -- "$DOCS/dist"

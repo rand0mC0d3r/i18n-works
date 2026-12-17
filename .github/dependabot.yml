@@ -8,6 +8,7 @@ updates:
   - package-ecosystem: "bun"
     directories:
       - "/"
+      - "/documentation"
       - "/examples/bundler-bun"
       - "/examples/framework-react"
     schedule:
@@ -24,7 +25,6 @@ updates:
 
   - package-ecosystem: "npm"
     directories:
-      - "/documentation"
       - "/examples/bundler-esbuild"
       - "/examples/bundler-parcel"
       - "/examples/bundler-rollup"

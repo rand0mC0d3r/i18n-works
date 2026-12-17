@@ -1,6 +1,6 @@
 # Agent guide: i18n-works documentation
 
-This folder is the documentation site for i18n-works. It is an Astro 7 project with Starlight 0.43 and `astro-mermaid`. Use npm here, not bun, because the folder has a `package-lock.json`.
+This folder is the documentation site for i18n-works. It is an Astro 7 project with Starlight 0.43 and `astro-mermaid`. Use bun here, not npm, because the folder has a `bun.lock`.
 
 ## Development
 
@@ -14,11 +14,11 @@ Manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
 ## Validation
 
-Run `npm run build` after any change to `src/` or `public/`. The build is the only check for this site, and it must pass before you report the work as done. The build does not check internal links, so check the links you change (see below).
+Run `bun run build` after any change to `src/` or `public/`. The build is the only check for this site, and it must pass before you report the work as done. The build does not check internal links, so check the links you change (see below).
 
 ## Committed build output
 
-`dist/` is committed and published by the Deploy docs workflow without a rebuild. Never edit files in `dist/` by hand. Rebuild with `npm run build` and let the pre-commit hook stage the result, or stage `dist/` yourself in the same commit. See [README.md](./README.md#building-and-deploying).
+`dist/` is committed and published by the Deploy docs workflow without a rebuild. Never edit files in `dist/` by hand. Rebuild with `bun run build` and let the pre-commit hook stage the result, or stage `dist/` yourself in the same commit. See [README.md](./README.md#building-and-deploying).
 
 ## Pages and navigation
 
@@ -55,8 +55,8 @@ To regenerate them after changing `browse` output, keybindings, colours, columns
    ```
    The script automatically finds Playwright's `chrome-headless-shell` under `~/.cache/ms-playwright/`. If Chromium is installed elsewhere, pass `CHROME_BIN=/path/to/chrome-headless-shell bun run docs:browse-photos`.
 3. Visually inspect every generated JPEG in `src/assets/i18n-works/browse/` to confirm alignment, contrast, font sizing, and zero text clipping. Adjust `size`, `fontSizePx`, or `windowHeightPx` in `../packages/cli/scripts/render-browse-photos.ts` if a screen overflows.
-4. Rebuild the site from `documentation/` with `npm run build` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) so `dist/` and its optimized WebP assets are updated.
+4. Rebuild the site from `documentation/` with `bun run build` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) so `dist/` and its optimized WebP assets are updated.
 
 ### Updating illustrated diagrams
 
-For the non-terminal overview diagrams in `src/assets/i18n-works/` and `src/assets/i18n-works/installation/`, regenerate or update any affected diagram (`1344×756` JPEG, dark slate-navy style matching the existing set) whenever the documented workflow, options, providers, or framework setup changes, then rebuild `dist/` with `npm run build`.
+For the non-terminal overview diagrams in `src/assets/i18n-works/` and `src/assets/i18n-works/installation/`, regenerate or update any affected diagram (`1344×756` JPEG, dark slate-navy style matching the existing set) whenever the documented workflow, options, providers, or framework setup changes, then rebuild `dist/` with `bun run build`.
