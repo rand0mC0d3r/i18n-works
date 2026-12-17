@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/next",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Next.js integration for i18n-works: Turbopack loaders and webpack configuration adapter",
   "keywords": [
     "i18n",
@@ -19,9 +19,9 @@
   },
   "license": "MIT",
   "repository": {
+    "directory": "packages/next",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/next"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "files": [
     "dist"
@@ -73,11 +73,11 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/build": "^1.2.0",
-    "@i18n-works/compiler": "^1.2.0",
-    "@i18n-works/core": "^1.2.0",
-    "@i18n-works/runtime": "^1.2.0",
-    "@i18n-works/unplugin": "^1.2.0"
+    "@i18n-works/build": "^1.3.0",
+    "@i18n-works/compiler": "^1.3.0",
+    "@i18n-works/core": "^1.3.0",
+    "@i18n-works/runtime": "^1.3.0",
+    "@i18n-works/unplugin": "^1.3.0"
   },
   "peerDependencies": {
     "next": ">=15.0.0"
