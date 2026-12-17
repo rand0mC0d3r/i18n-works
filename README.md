@@ -1,4 +1,10 @@
-![i18n-works](images/sss5.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo-wordmark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="images/logo-wordmark-light.svg" />
+    <img src="images/sss5.png" alt="i18n-works" width="420" />
+  </picture>
+</p>
 
 <div align="center">
   <img src="https://img.shields.io/npm/v/i18n-works.svg" alt="npm version">

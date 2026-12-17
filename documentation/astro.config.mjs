@@ -26,6 +26,11 @@ export default defineConfig({
     mermaid(),
     starlight({
       title: "i18n-works",
+      favicon: "/favicon.svg",
+      logo: {
+        src: "./src/assets/i18n-works/logo.svg",
+        alt: "i18n-works",
+      },
       description:
         "AI-powered build-time and runtime localization for JavaScript applications, with stable message IDs and support for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2, Turbopack and major frameworks.",
       head: [
