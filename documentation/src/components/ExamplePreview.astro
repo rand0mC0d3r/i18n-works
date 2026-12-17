@@ -39,6 +39,7 @@ interface Props {
   height?: number;
 }
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { example, height = 480 } = Astro.props;
 const table = previews as Partial<Record<ExampleKey, PreviewEntry>>;
 const entry: PreviewEntry = table[example] ?? {
@@ -48,9 +49,10 @@ const entry: PreviewEntry = table[example] ?? {
   generatedAt: "",
   i18nWorksVersion: "0.1.64",
   locales: ["en", "de", "fr", "es"],
-  previewPath: `/i18n-works/previews/${example}/`,
+  previewPath: `${baseUrl}/previews/${example}/`,
   title: `i18n-works — ${example} live example`,
 };
+const previewUrl = `${baseUrl}${entry.previewPath.replace(/^\/i18n-works(?=\/previews\/)/, "")}`;
 
 const fileEntries = Object.entries(entry.files);
 const hasFiles = fileEntries.length > 0;
@@ -59,7 +61,7 @@ const previewTabId = `ex-tab-preview-${example}`;
 const sourceTabId = `ex-tab-source-${example}`;
 ---
 
-<i18n-example-preview class="not-content" data-preview-url={entry.previewPath}>
+<i18n-example-preview class="not-content" data-preview-url={previewUrl}>
   <section class="ex-card" aria-labelledby={headingId}>
     <header class="ex-bar">
       <div class="ex-heading">
@@ -106,7 +108,7 @@ const sourceTabId = `ex-tab-source-${example}`;
           )
         }
         <button type="button" class="ex-btn" data-role="reload">Reload</button>
-        <a class="ex-link" href={entry.previewPath} target="_blank" rel="noopener noreferrer">
+        <a class="ex-link" href={previewUrl} target="_blank" rel="noopener noreferrer">
           Open standalone
         </a>
       </div>
@@ -118,7 +120,7 @@ const sourceTabId = `ex-tab-source-${example}`;
           <iframe
             class="ex-iframe"
             data-role="frame"
-            src={entry.previewPath}
+            src={previewUrl}
             title={entry.title}
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"

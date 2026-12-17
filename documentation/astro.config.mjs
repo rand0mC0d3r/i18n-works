@@ -1,4 +1,8 @@
 // @ts-check
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { satteri } from "@astrojs/markdown-satteri";
 import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
@@ -10,6 +14,42 @@ import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.m
 const isVercel = process.env.VERCEL === "1";
 const siteUrl = isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io";
 const socialImageUrl = `${siteUrl}${isVercel ? "" : "/i18n-works"}/social-card.svg`;
+
+const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"]);
+
+/**
+ * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the docs site is deployed at root
+ * (`/`) on Vercel.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function rewritePreviewBaseForRoot() {
+  return {
+    name: "rewrite-preview-base-for-root",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        const previewsDir = path.join(fileURLToPath(dir), "previews");
+        const stack = [previewsDir];
+        while (stack.length > 0) {
+          const current = stack.pop();
+          if (!current) continue;
+          const entries = await readdir(current, { withFileTypes: true });
+          for (const entry of entries) {
+            const fullPath = path.join(current, entry.name);
+            if (entry.isDirectory()) {
+              stack.push(fullPath);
+            } else if (PREVIEW_TEXT_EXTENSIONS.has(path.extname(entry.name))) {
+              const content = await readFile(fullPath, "utf8");
+              if (content.includes("/i18n-works/previews")) {
+                await writeFile(fullPath, content.replaceAll("/i18n-works/previews", "/previews"), "utf8");
+              }
+            }
+          }
+        }
+      },
+    },
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -223,5 +263,6 @@ export default defineConfig({
         },
       ],
     }),
+    ...(isVercel ? [rewritePreviewBaseForRoot()] : []),
   ],
 });
