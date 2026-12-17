@@ -10,7 +10,6 @@
     "webpack.ts",
     "rspack.ts",
     "bun.ts",
-    "client.d.ts",
     "test",
     "packages",
     "scripts",

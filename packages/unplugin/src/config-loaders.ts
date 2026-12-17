@@ -141,7 +141,7 @@ export function createRollupConfigLoader(
   resolvePackage: ConfigPackageResolver = resolveFromRoot,
 ): OptionsLoader {
   return async (root: string): Promise<unknown> => {
-    const { rollup } = (await importRequiredBundler(
+    const rollupModule = (await importRequiredBundler(
       "rollup",
       "Rollup",
       root,
@@ -149,7 +149,7 @@ export function createRollupConfigLoader(
       resolvePackage,
     )) as unknown as RollupConfigModule;
     return loadOptionsFile(root, async (file) => {
-      const bundle = await rollup({
+      const bundle = await rollupModule.rollup({
         external: (id: string) => !id.startsWith(".") && !path.isAbsolute(id),
         input: file,
         logLevel: "silent",

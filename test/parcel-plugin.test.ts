@@ -71,6 +71,8 @@ describe("parcel plugin config", () => {
   });
 });
 
+const DIR_SYMLINK_TYPE = process.platform === "win32" ? "junction" : "dir";
+
 describe("parcel plugin resolver", () => {
   let root: string;
 
@@ -84,21 +86,19 @@ describe("parcel plugin resolver", () => {
     await rm(root, { force: true, recursive: true });
   });
 
-  it("resolves virtual:i18n-works with relative catalogue paths and watch invalidations", async () => {
+  it("resolves virtual:i18n-works and @i18n-works/runtime with relative catalogue paths and watch invalidations", async () => {
     const resolver = readPluginConfig(createParcelResolver()) as ResolverConfigShape;
     const logger = createLogger();
 
     await expect(
       resolver.resolve({ logger, options: { projectRoot: root }, specifier: "./local.js" }),
     ).resolves.toBeNull();
-
     const runtimeResolved = await resolver.resolve({
       logger,
       options: { projectRoot: root },
       specifier: "@i18n-works/runtime",
     });
     expect(runtimeResolved?.filePath).toMatch(/runtime/u);
-
     const resolved = await resolver.resolve({
       logger,
       options: { projectRoot: root },
@@ -109,6 +109,20 @@ describe("parcel plugin resolver", () => {
     expect(resolved?.invalidateOnEnvChange).toStrictEqual(["I18N_WORKS_LOCALE"]);
     expect(resolved?.invalidateOnFileChange).toContain(path.join(root, ".i18n-works", "locales", "de.json"));
     expect(resolved?.invalidateOnFileChange).toContain(path.join(root, "i18n-works.config.js"));
+  });
+});
+
+describe("parcel plugin resolver errors", () => {
+  let root: string;
+
+  beforeEach(async () => {
+    root = await createParcelProject();
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    await rm(root, { force: true, recursive: true });
   });
 
   it("fails cleanly when i18n-works.config.js is missing or an invalid locale is selected", async () => {
@@ -210,6 +224,14 @@ describe("parcel plugin transformer edge cases", () => {
   });
 });
 
+async function linkRootNodeModules(root: string): Promise<void> {
+  await symlink(
+    fileURLToPath(new URL("../node_modules", import.meta.url)),
+    path.join(root, "node_modules"),
+    DIR_SYMLINK_TYPE,
+  );
+}
+
 describe("parcel plugin end-to-end build", () => {
   let root: string;
 
@@ -223,11 +245,7 @@ describe("parcel plugin end-to-end build", () => {
   });
 
   it("bundles a real Parcel 2 project in both build and runtime delivery modes", async () => {
-    await symlink(
-      fileURLToPath(new URL("../node_modules", import.meta.url)),
-      path.join(root, "node_modules"),
-      process.platform === "win32" ? "junction" : "dir",
-    );
+    await linkRootNodeModules(root);
     const { resolverPath, transformerPath } = await buildParcelPlugins(root);
     await writeFile(path.join(root, "runtime-stub.js"), RUNTIME_STUB);
     await writeFile(path.join(root, ".parcelrc"), JSON.stringify(createParcelrc(root, resolverPath, transformerPath)));
@@ -240,7 +258,6 @@ describe("parcel plugin end-to-end build", () => {
         type: "module",
       }),
     );
-
     const builtOutput = await runParcelBuild(
       root,
       path.join(root, "dist-build"),
@@ -248,11 +265,9 @@ describe("parcel plugin end-to-end build", () => {
       true,
     );
     expect(builtOutput).toContain("Save");
-
     await seedGermanTranslation(root);
     await writeFile(path.join(root, "src", "app.js"), RUNTIME_ENTRY);
     await writeFile(path.join(root, "i18n-works.config.js"), RUNTIME_CONFIG);
-
     const runtimeOutput = await runParcelBuild(
       root,
       path.join(root, "dist-runtime"),

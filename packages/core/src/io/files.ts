@@ -36,12 +36,35 @@ export async function readJsonFile<T>(file: string, fallback: T, warn?: Warn): P
   }
 }
 
+const RETRYABLE_RENAME_CODES = new Set(["EACCES", "EBUSY", "EPERM"]);
+
+/** Renames `from` to `to`, retrying briefly on Windows file-lock errors (`EPERM`, `EBUSY`, `EACCES`). */
+export async function renameWithRetry(
+  from: string,
+  to: string,
+  renameFn: (oldPath: string, newPath: string) => Promise<void> = rename,
+  attempts = 5,
+): Promise<void> {
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      await renameFn(from, to);
+      return;
+    } catch (error) {
+      const { code = "" } = error as NodeJS.ErrnoException;
+      if (attempt === attempts || !RETRYABLE_RENAME_CODES.has(code)) throw error;
+      await new Promise((resolve) => {
+        setTimeout(resolve, attempt * 20);
+      });
+    }
+  }
+}
+
 /** Writes through a uniquely named temp file so concurrent builds never share an intermediate file. */
 export async function writeFileAtomic(file: string, content: string): Promise<void> {
   await mkdir(path.dirname(file), { recursive: true });
   const temp = `${file}.${process.pid}.${randomUUID()}.tmp`;
   await writeFile(temp, content, "utf8");
-  await rename(temp, file);
+  await renameWithRetry(temp, file);
 }
 
 /** Like writeFileAtomic, but leaves the file alone when it already holds this content, so watchers see no change. */

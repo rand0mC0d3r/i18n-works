@@ -2,7 +2,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { readJsonFile, writeFileAtomic } from "../src/io/files.js";
+import { readJsonFile, renameWithRetry, writeFileAtomic } from "../src/io/files.js";
 import { emptyLocaleFile, localeFilePath, pruneCatalog, readLocaleFile, writeLocaleFile } from "../src/io/store.js";
 
 let dir: string;
@@ -99,5 +99,35 @@ describe("pruneCatalog", () => {
     const input = { a: "1", b: "2" };
     pruneCatalog(input, new Set(["a"]));
     expect(input).toStrictEqual({ a: "1", b: "2" });
+  });
+});
+
+function errnoError(code?: string): NodeJS.ErrnoException {
+  return Object.assign(new Error(`rename failed (${code ?? "unknown"})`), code === undefined ? {} : { code });
+}
+
+describe("renameWithRetry", () => {
+  it("retries transient Windows lock errors and succeeds once unlocked", async () => {
+    const renameMock = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(errnoError("EPERM"))
+      .mockRejectedValueOnce(errnoError("EBUSY"))
+      .mockResolvedValueOnce(undefined);
+    await expect(renameWithRetry("a.tmp", "a.json", renameMock, 4)).resolves.toBeUndefined();
+    expect(renameMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("rethrows non-retryable errors immediately and stops after max attempts", async () => {
+    const enoentMock = vi.fn<() => Promise<void>>().mockRejectedValue(errnoError("ENOENT"));
+    await expect(renameWithRetry("a.tmp", "a.json", enoentMock, 3)).rejects.toThrow(/ENOENT/u);
+    expect(enoentMock).toHaveBeenCalledTimes(1);
+
+    const exhaustedMock = vi.fn<() => Promise<void>>().mockRejectedValue(errnoError("EPERM"));
+    await expect(renameWithRetry("a.tmp", "a.json", exhaustedMock, 2)).rejects.toThrow(/EPERM/u);
+    expect(exhaustedMock).toHaveBeenCalledTimes(2);
+
+    const codelessMock = vi.fn<() => Promise<void>>().mockRejectedValue(errnoError());
+    await expect(renameWithRetry("a.tmp", "a.json", codelessMock, 2)).rejects.toThrow(/unknown/u);
+    expect(codelessMock).toHaveBeenCalledTimes(1);
   });
 });

@@ -11,13 +11,6 @@ const umbrellaName = "i18n-works";
 const internalScope = "@i18n-works/";
 const bundlerNames = ["esbuild", "rollup", "rspack", "webpack"];
 const frameworkNames = ["astro", "svelte", "vue"];
-
-function addTarball(dependencies, packed, packageName, tarballs) {
-  const entry = packed.find((candidate) => candidate.name === packageName);
-  if (!entry) throw new Error(`no ${packageName} tarball among ${tarballs.join(", ")}`);
-  dependencies[packageName] = `file:${entry.path}`;
-}
-
 const disallowedExtra = [
   "bundler-bun",
   "bundler-parcel",
@@ -26,6 +19,12 @@ const disallowedExtra = [
   "framework-analog",
   "framework-next",
 ];
+
+function addTarball(dependencies, packed, packageName, tarballs) {
+  const entry = packed.find((candidate) => candidate.name === packageName);
+  if (!entry) throw new Error(`no ${packageName} tarball among ${tarballs.join(", ")}`);
+  dependencies[packageName] = `file:${entry.path}`;
+}
 
 function verifyInstalledPackages(root, spec) {
   const installed = new Set(readdirSync(join(root, "node_modules", "@i18n-works")));
@@ -214,15 +213,13 @@ function writeBundlerApp(root, name) {
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "src", "main.js"),
-    `import { t } from "virtual:i18n-works";\n\nconsole.log(t("Hello {name}, welcome to plain JavaScript", { name: "Ada" }));\nconsole.log(t("{count} files", { count: 3 }));\n`,
+    `import { t } from "virtual:i18n-works";\nconsole.log(t("Hello {name}, welcome to plain JavaScript", { name: "Ada" }));\nconsole.log(t("{count} files", { count: 3 }));\n`,
   );
   writeText(join(app, "build.mjs"), bundlerBuildScripts[name]);
   return app;
 }
 
-function bin(root, name) {
-  return join(root, "node_modules", ".bin", name);
-}
+const bin = (root, name) => join(root, "node_modules", ".bin", name);
 
 // Message IDs are random, so the German catalogue is seeded from the first build's registry, with a marker prefix.
 function seedGermanCatalogue(app) {
@@ -259,17 +256,14 @@ function literalFragment(source) {
     .toSorted((a, b) => b.length - a.length)[0];
 }
 
-// Every app source file must appear in some emitted source map, so the map chain survives the i18n-works transform.
 function verifySourceMaps(app, sourceFiles) {
   const maps = listFiles(join(app, "dist")).filter((path) => path.endsWith(".map"));
   if (maps.length === 0) throw new Error(`${app}: no source map was emitted`);
   const sources = maps.flatMap((path) => JSON.parse(readFileSync(path, "utf8")).sources);
-  for (const file of sourceFiles) {
-    if (!sources.some((source) => source.endsWith(file))) throw new Error(`${app}: no source map lists ${file}`);
-  }
+  const missing = sourceFiles.find((file) => !sources.some((source) => source.endsWith(file)));
+  if (missing) throw new Error(`${app}: no source map lists ${missing}`);
 }
 
-// Astro's static page ships no JavaScript, so sourceFiles is null and there is no map to check.
 function buildAndVerify(app, build, sourceFiles) {
   build({});
   const sources = seedGermanCatalogue(app);
@@ -277,10 +271,8 @@ function buildAndVerify(app, build, sourceFiles) {
   build({ I18N_WORKS_LOCALE: "de" });
   const output = readOutput(join(app, "dist"));
   if (!output.includes(translationPrefix)) throw new Error(`${app}: German marker missing from output`);
-  for (const source of sources) {
-    const fragment = literalFragment(source);
-    if (fragment && !output.includes(fragment)) throw new Error(`${app}: output lacks source "${fragment}"`);
-  }
+  const missing = sources.map(literalFragment).find((fragment) => fragment && !output.includes(fragment));
+  if (missing) throw new Error(`${app}: output lacks source "${missing}"`);
   if (sourceFiles) verifySourceMaps(app, sourceFiles);
 }
 

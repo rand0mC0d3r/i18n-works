@@ -67,20 +67,13 @@ interface RollupContext {
   warn(message: string): void;
 }
 
-/**
- * Catalogues are build inputs: a rebuild reads them back as the previous translations, so a hand edit is kept on the
- * next sync. The options file is read on each rebuild, so editing it also needs one. Watching both makes the bundler
- * rebuild when either changes.
- */
+/** Catalogues and config files watched so edits trigger a rebuild. */
 export function watchedFiles(session: PluginSession): string[] {
   const config = session.configPath === "" ? [] : [session.configPath];
   return [...Object.values(session.syncer.state.catalogFiles), ...config];
 }
 
-/**
- * Hash of the options file's contents, or undefined when there is no file, such as for a loader that builds options in
- * code.
- */
+/** Hash of the options file contents, or undefined when no config file exists. */
 async function optionsFingerprint(root: string): Promise<string | undefined> {
   try {
     return hashContent(await readFile(configFilePath(root), "utf8"));
@@ -89,11 +82,7 @@ async function optionsFingerprint(root: string): Promise<string | undefined> {
   }
 }
 
-/**
- * Returns a function that applies the options whenever the file differs from the last version applied. Each build calls
- * it, so edits to the config take effect on rebuild and a fixed file recovers from a broken one. A failed load is not
- * remembered, so the next build retries it. Concurrent calls queue, so each change is applied once.
- */
+/** Applies options whenever the file changes on disk; failed loads are retried on the next build. */
 function optionsReloader(session: PluginSession, loadOptions: OptionsLoader): () => Promise<void> {
   let applied: undefined | { fingerprint: string | undefined };
   let queue: Promise<void> = Promise.resolve();

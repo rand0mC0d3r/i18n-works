@@ -43,7 +43,6 @@
     "packages/*"
   ],
   "files": [
-    "client.d.ts",
     "dist",
     "llms.txt"
   ],
@@ -67,7 +66,7 @@
       "import": "./dist/cli.js"
     },
     "./client": {
-      "types": "./client.d.ts"
+      "types": "./dist/client.d.ts"
     },
     "./esbuild": {
       "types": "./dist/esbuild.d.ts",
