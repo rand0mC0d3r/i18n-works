@@ -269,6 +269,10 @@ nav.sidebar a {
   width: 350px;
 }
 
+.main-frame {
+  padding-inline-start: 350px;
+}
+
 /* Full-width reading mode toggled from the header */
 :root[data-full-width="true"],
 html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {

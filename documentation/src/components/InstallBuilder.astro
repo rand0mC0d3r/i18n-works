@@ -1,6 +1,7 @@
 ---
 import PageIcon from "./PageIcon.astro";
 import type { PageIconName } from "../lib/page-icons";
+import installWithAiDoc from "../content/docs/getting-started/installation-with-ai.md?raw";
 
 interface BundlerOption {
   id: string;
@@ -13,6 +14,11 @@ interface FrameworkOption {
   label: string;
   icon: PageIconName;
 }
+
+const OPERATORS = [
+  { id: "human", label: "Human" },
+  { id: "ai", label: "AI" },
+] as const;
 
 const PACKAGE_MANAGERS = [
   { id: "npm", label: "npm" },
@@ -65,6 +71,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [i18nWorks()],
 });`;
+const AI_INSTALL_PROMPT =
+  installWithAiDoc.match(/```text\r?\n([\s\S]*?)\r?\n```/)?.[1]?.trim() ?? "";
 ---
 
 <i18n-install-builder class="not-content">
@@ -81,6 +89,26 @@ export default defineConfig({
 
     <div class="builder-controls">
       <div class="control-row">
+        <span class="control-label" id="ib-operator-label">Operator</span>
+        <div class="pill-group" role="group" aria-labelledby="ib-operator-label">
+          {
+            OPERATORS.map((op, index) => (
+              <button
+                type="button"
+                class="pill-btn"
+                data-group="operator"
+                data-value={op.id}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <span class="pill-indicator" aria-hidden="true" />
+                <span>{op.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="control-row" data-operator-only="human">
         <span class="control-label" id="ib-pm-label">Package manager</span>
         <div class="pill-group" role="group" aria-labelledby="ib-pm-label">
           {
@@ -100,7 +128,7 @@ export default defineConfig({
         </div>
       </div>
 
-      <div class="control-row">
+      <div class="control-row" data-operator-only="human">
         <span class="control-label" id="ib-bundler-label">Bundler</span>
         <div class="pill-group" role="group" aria-labelledby="ib-bundler-label">
           {
@@ -120,7 +148,7 @@ export default defineConfig({
         </div>
       </div>
 
-      <div class="control-row">
+      <div class="control-row" data-operator-only="human">
         <span class="control-label" id="ib-framework-label">Framework adapter</span>
         <div class="pill-group" role="group" aria-labelledby="ib-framework-label">
           {
@@ -141,7 +169,7 @@ export default defineConfig({
       </div>
     </div>
 
-    <div class="builder-outputs">
+    <div class="builder-outputs" data-operator-only="human">
       <div class="terminal-box">
         <div class="terminal-bar">
           <div class="terminal-dots" aria-hidden="true">
@@ -347,7 +375,7 @@ export default defineConfig({
       </div>
     </div>
 
-    <div class="builder-footer">
+    <div class="builder-footer" data-operator-only="human">
       <p class="builder-note" data-role="note">
         Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.
       </p>
@@ -355,6 +383,62 @@ export default defineConfig({
         <span data-role="guide-label">Open Vite install guide</span>
         <span aria-hidden="true">→</span>
       </a>
+    </div>
+
+    <div id="ib-ai-panel" class="config-box ai-panel" data-operator-only="ai" hidden>
+      <div class="terminal-bar">
+        <span class="config-filename">AI Agent Prompt</span>
+        <span class="copy-wrap">
+          <button
+            type="button"
+            class="copy-btn"
+            command="--copy"
+            commandfor="ib-ai-prompt"
+            aria-label="Copy AI install prompt"
+          >
+            <svg
+              class="icon-copy"
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg
+              class="icon-check"
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="copy-btn-label">Copy</span>
+          </button>
+          <span class="copy-tip" role="status"></span>
+        </span>
+      </div>
+
+      <pre class="config-pre ai-prompt-pre" tabindex="0"><code id="ib-ai-prompt">{AI_INSTALL_PROMPT}</code></pre>
+
+      <div class="ai-panel-footer">
+        <span>Paste this prompt into your IDE or AI coding agent chat in your project root.</span>
+        <a class="ai-guide-link" href="./getting-started/installation-with-ai/">
+          Read AI install guide <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 </i18n-install-builder>
@@ -414,6 +498,53 @@ export default defineConfig({
       font-size: var(--sl-text-sm);
       line-height: 1.55;
       color: var(--sl-color-gray-3);
+    }
+
+    [data-operator-only][hidden] {
+      display: none;
+    }
+
+    .ai-panel {
+      width: 100%;
+    }
+
+    .ai-prompt-pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: visible;
+      font-family: var(--sl-font);
+      font-size: var(--sl-text-sm);
+      line-height: 1.6;
+      color: var(--sl-color-gray-1);
+    }
+
+    .ai-panel-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.6rem 1rem;
+      border-block-start: 1px solid var(--sl-color-hairline);
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-3);
+    }
+
+    .ai-guide-link {
+      color: var(--sl-color-accent-high);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .ai-guide-link:hover {
+      text-decoration: underline;
+    }
+
+    .ai-guide-link:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
     }
 
     .builder-controls {
@@ -780,6 +911,7 @@ export default defineConfig({
 </style>
 
 <script>
+  type Operator = "human" | "ai";
   type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
   type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun" | "parcel" | "turbopack";
   type Framework = "standard" | "svelte" | "vue" | "astro" | "analog" | "next";
@@ -1147,6 +1279,7 @@ export default defineConfig({
   }
 
   class I18nInstallBuilder extends HTMLElement {
+    private operator: Operator = "human";
     private pm: PackageManager = "npm";
     private bundler: Bundler = "vite";
     private framework: Framework = "standard";
@@ -1161,7 +1294,9 @@ export default defineConfig({
         const value = btn.dataset.value;
         if (!group || !value) return;
 
-        if (group === "pm") {
+        if (group === "operator") {
+          this.operator = value as Operator;
+        } else if (group === "pm") {
           this.pm = value as PackageManager;
         } else if (group === "bundler") {
           this.bundler = value as Bundler;
@@ -1193,6 +1328,17 @@ export default defineConfig({
     }
 
     private render(): void {
+      this.querySelectorAll<HTMLButtonElement>('button.pill-btn[data-group="operator"]').forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.operator));
+      });
+      this.querySelectorAll<HTMLElement>("[data-operator-only]").forEach((el) => {
+        if (el.dataset.operatorOnly === this.operator) {
+          el.removeAttribute("hidden");
+        } else {
+          el.setAttribute("hidden", "");
+        }
+      });
+
       this.querySelectorAll<HTMLButtonElement>('button.pill-btn[data-group="pm"]').forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.value === this.pm));
       });

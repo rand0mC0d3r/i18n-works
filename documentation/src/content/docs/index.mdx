@@ -1,19 +1,19 @@
 ---
-title: i18n-works
+title: i18n-works - Write Code. Ship in every language.
 description: AI-powered build-time and runtime localization for JavaScript applications. Extract t() strings, translate with AI providers and ship localized bundles or runtime catalogs.
 template: splash
 hero:
-  tagline: A bundler-independent i18n engine for t() strings, translated by AI providers, with build and run-time localization. Wrap user-facing copy in t(), and let the engine extract, identify and translate it.
+  tagline: AI-powered translations with a build-time or runtime pipeline. No manual translation keys. Minimal runtime. Works with your stack.
   image:
     file: ../../assets/i18n-works/logo.svg
     alt: i18n-works AI localization logo
   actions:
-    - text: Get started
-      link: ./getting-started/overview/
-      icon: right-arrow
-    - text: Quick install
+    - text: Get started in 2 min
       link: "#install-builder-heading"
       icon: rocket
+    - text: Read docs
+      link: ./getting-started/overview/
+      icon: right-arrow
       variant: secondary
     - text: View on GitHub
       link: https://github.com/rand0mC0d3r/i18n-works
@@ -47,13 +47,13 @@ import StackCard from "../../components/StackCard.astro";
   </ul>
 </div>
 
+<LivePipelinePreview />
+
 :::caution[Beta]
 Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](./reference/known-limitations/) before shipping to production. Pin the version while in beta.
 :::
 
 <InstallBuilder />
-
-<LivePipelinePreview />
 
 <ShowcaseCarousel />
 

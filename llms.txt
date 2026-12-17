@@ -117,7 +117,11 @@ export default defineConfig({ plugins: [i18nWorks(), svelte()] });
 
 ## What is extracted
 
-Only string literals passed to `t("...")`, imported from `virtual:i18n-works`, with an optional second argument of values. Variables, template literals, and spread values are not extracted. Values use ICU MessageFormat, for example `t("{count, plural, one {# file} other {# files}}", { count })`. A message that is not valid ICU fails the build. At runtime `t(source, values)` formats its source and otherwise returns it unchanged.
+Only string literals passed to `t("...")`, `tt("...", values, hint?)`, or `tauto("...", values, hint)` / `tauto("...", hint)` imported from `virtual:i18n-works` are extracted. Variables, template literals, and spread values are not extracted.
+
+- `t("...", values?)`: standard translation call. Values use ICU MessageFormat, for example `t("{count, plural, one {# file} other {# files}}", { count })`. A message that is not valid ICU fails the build. At runtime `t(source, values)` formats its source and otherwise returns it unchanged.
+- `tt("...", values, hint?)`: auto-plural call for natural-language count templates (e.g. `tt("{count} files", { count })`); asks providers to generate language-specific ICU plural branches, with an optional static `hint` string for count wording.
+- `tauto("...", values, hint)` / `tauto("...", hint)`: passes an optional static `hint` string to the AI provider for disambiguation or English context.
 
 ```tsx
 import { t } from "virtual:i18n-works";
@@ -132,7 +136,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 
 | Option                   | Default                                 | Meaning                                                                                                |
 | ------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `locales`                | _required_                              | `string[]` of BCP 47 codes. Spread the `locales` group exports to use presets.                          |
+| `locales`                | _required_                              | `string[]` of BCP 47 codes. Spread `locales` presets (`import { locales } from "i18n-works"`): `AFRICA`, `AMERICAS`, `ASEAN`, `ASIA`, `BALKANS`, `BALTIC`, `BENELUX`, `CAUCASUS`, `CENTRAL_AMERICA_CARIBBEAN`, `CENTRAL_ASIA`, `CIS`, `EAST_ASIA`, `EU`, `EUROPE`, `FRANCOPHONE`, `G7`, `GCC`, `MERCOSUR`, `MIDDLE_EAST`, `NORDIC`, `NORTH_AMERICA`, `OCEANIA`, `SOUTH_AMERICA`, `SOUTH_ASIA`, `SOUTHEAST_ASIA`, `WORLDWIDE_POPULAR`. |
 | `sourceLocale`           | `"en"`                                  | Language the `t()` strings are written in. Fallback when a translation is missing.                      |
 | `delivery`               | `"build"`                               | `"build"` or `"runtime"`.                                                                               |
 | `locale`                 | `sourceLocale`                          | Locale compiled in build delivery. `I18N_WORKS_LOCALE` is also read; this option wins.                    |
@@ -157,7 +161,9 @@ Every provider translates in batches, runs in parallel, times out, and retries. 
 Preset helpers return `undefined` when credentials are missing, so an entry is skipped:
 
 - `hosted(HostedService.X, apiKey, model?)` returns an `AnthropicProvider`, `GeminiProvider`, or `OpenAICompatibleProvider`. `HostedService` values: `Anthropic`, `Gemini`, `OpenAI`, `Mistral`, `Groq`, `DeepSeek`, `OpenRouter`, `XAI`, `Cerebras`, `Perplexity`, `Together`, `Fireworks`, `HuggingFace`, `DeepInfra`, `SambaNova`, `Moonshot`.
+- `hostedFromEnv(HostedService.X, { apiKey?, model? })` is the object-argument form of `hosted`, returning `undefined` when `apiKey` is unset or empty.
 - `local(LocalService.X, model, baseURL?)` for keyless local servers. Enabled by the model name you have loaded. `LocalService` values: `Ollama`, `LMStudio`, `LlamaCpp`, `VLLM`, `LocalAI`, `DockerModelRunner`.
+- `localFromEnv(LocalService.X, { model?, baseURL? })` is the object-argument form of `local`, returning `undefined` when `model` is unset or empty.
 
 Direct classes:
 
