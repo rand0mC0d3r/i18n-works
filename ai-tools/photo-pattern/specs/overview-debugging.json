@@ -1,0 +1,50 @@
+{
+  "badge": "Debugging",
+  "title": "Debug & Cost Observability",
+  "subtitle": "Trace every provider exchange in the console and record token and USD costs in registry.json.",
+  "layout": "columns",
+  "columns": 3,
+  "output": "documentation/src/assets/i18n-works/debugging.jpg",
+  "footer": "Both options are off by default · Enable during prompt tuning; estimates use built-in model price tables",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "debug: true",
+      "subtitle": "Console exchange log",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "[i18n-works debug]\nsent msg_a1 -> de\n\"Save document\"\nreceived msg_a1 <- de\n\"Dokument speichern\""
+        }
+      ]
+    },
+    {
+      "icon": "file",
+      "title": "costs: true",
+      "subtitle": "Stored in registry.json",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "\"call_01\": {\n  \"model\": \"gpt-4.1-mini\",\n  \"inputTokens\": 412,\n  \"outputTokens\": 298,\n  \"cost\": 0.00064\n}"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "Browse Costs View",
+      "subtitle": "Press c in i18n-works browse",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "`Totals: calls · tokens · USD`",
+            "Table grouped per model",
+            "Table grouped per UTC month",
+            "Shows +N unpriced or unknown",
+            "Read-only interactive summary"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "badge": "Installation",
+  "title": "Installation · 5 Simple Steps",
+  "subtitle": "One shared setup across every supported framework and bundler.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation-overview.jpg",
+  "footer": "Requires `Node.js 22.18+` · Works with 8 bundlers and 13 frameworks",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Package manager",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i -D i18n-works" }
+      ]
+    },
+    {
+      "icon": "key",
+      "title": "2. API Key",
+      "subtitle": ".env.local",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "OPENAI_API_KEY=...\nANTHROPIC_API_KEY=..."
+        }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "3. Configure",
+      "subtitle": "i18n-works.config.js",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "locales: [\"en\", \"de\", \"fr\"]\nprovider: { ... }"
+        }
+      ]
+    },
+    {
+      "icon": "box",
+      "title": "4. Plug In & Commit",
+      "subtitle": "Framework + .i18n-works/",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "plugins: [i18nWorks()]\n// commit registry.json\n// + locales/*.json"
+        }
+      ]
+    }
+  ]
+}

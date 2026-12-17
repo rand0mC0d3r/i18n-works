@@ -1,0 +1,58 @@
+{
+  "badge": "Astro",
+  "title": "Astro · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/astro.jpg",
+  "footer": "Requires `.env.local` + `i18n-works.config.js` · Build with `astro build` (not `vite build`)",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "npm i -D i18n-works\n  @i18n-works/astro\n  @astrojs/compiler"
+        }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "astro.config.mjs",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import i18nWorks\n  from \"i18n-works/vite\"\nvite: {\n  plugins: [i18nWorks()]\n}"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "src/pages/index.astro",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\n\n<h1>{t(\"Hello World\")}</h1>"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx astro build",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

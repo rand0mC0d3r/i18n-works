@@ -1,0 +1,57 @@
+{
+  "badge": "Pipeline",
+  "title": "The Translation Pipeline",
+  "subtitle": "From t(\"...\") strings to localized bundles across four deterministic phases.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/flow.jpg",
+  "footer": "Same 4 phases on every build and dev save · Commit `.i18n-works/` to reuse translations",
+  "cards": [
+    {
+      "icon": "code",
+      "title": "1. Extract",
+      "subtitle": "Source files · t(\"...\")",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["Parse AST & find marked strings", "Skip non-literal calls safely"]
+        }
+      ]
+    },
+    {
+      "icon": "key",
+      "title": "2. Identify",
+      "subtitle": "registry.json",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["Assign stable message IDs", "Track active & orphaned keys"]
+        }
+      ]
+    },
+    {
+      "icon": "languages",
+      "title": "3. Translate",
+      "subtitle": "locales/*.json · AI Provider",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["Send new or changed batches", "Merge with existing catalogues"]
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "4. Transform",
+      "subtitle": "Build or Runtime delivery",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "build", "label": "One bundle per locale" },
+            { "tag": "runtime", "label": "One bundle + catalogues" }
+          ]
+        }
+      ]
+    }
+  ]
+}

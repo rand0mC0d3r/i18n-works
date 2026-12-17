@@ -1,0 +1,53 @@
+{
+  "badge": "Reliability",
+  "title": "Built for Safe, Predictable Builds",
+  "subtitle": "Resilient batching, placeholder validation, and atomic catalogue writes.",
+  "layout": "columns",
+  "columns": 3,
+  "output": "documentation/src/assets/i18n-works/reliability.jpg",
+  "footer": "Set `failOnMissingProvider: true` for strict CI · Set `validation: true` for extra checks",
+  "cards": [
+    {
+      "icon": "layers",
+      "title": "Batching & Retries",
+      "blocks": [
+        { "type": "note", "text": "`batchSize: 40` · `concurrency: 4` · exponential backoff" }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "Placeholder Checks",
+      "blocks": [
+        { "type": "note", "text": "Rejects missing/extra `{vars}`, invalid ICU & empty output" }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "Partial Failures",
+      "blocks": [
+        { "type": "note", "text": "Keeps valid batches · Falls back to source text" }
+      ]
+    },
+    {
+      "icon": "file",
+      "title": "Atomic Writes",
+      "blocks": [
+        { "type": "note", "text": "No truncated JSON · Backs up corrupt files safely" }
+      ]
+    },
+    {
+      "icon": "key",
+      "title": "Privacy in Logs",
+      "blocks": [
+        { "type": "note", "text": "Logs HTTP status only · Discards API response bodies" }
+      ]
+    },
+    {
+      "icon": "cpu",
+      "title": "Incremental Cache",
+      "blocks": [
+        { "type": "note", "text": "Re-reads changed files only · Writes only on diff" }
+      ]
+    }
+  ]
+}

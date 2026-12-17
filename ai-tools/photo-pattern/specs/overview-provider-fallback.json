@@ -1,0 +1,58 @@
+{
+  "badge": "Fallback",
+  "title": "Multi-Provider Fallback",
+  "subtitle": "Combine hosted and local providers with automatic per-batch failover.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/provider-fallback.jpg",
+  "footer": "Configure with `hosted()` and `local()` helpers · Unset API keys are skipped automatically",
+  "cards": [
+    {
+      "icon": "layers",
+      "title": "1. Message Batch",
+      "subtitle": "New or changed strings",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "batchSize: 40\nlocale: \"de\""
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "2. Primary Provider",
+      "subtitle": "provider.primary",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "anthropic: hosted(...)\n// Tries first · Auto retries"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "3. Next Providers",
+      "subtitle": "Declaration order",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "openai: hosted(...)\nollama: local(...)\n// Only missing IDs move on"
+        }
+      ]
+    },
+    {
+      "icon": "check",
+      "title": "4. Safe Result",
+      "subtitle": ".i18n-works/locales/",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Keep translated entries",
+            "Fallback to source text",
+            "Retry missing next build"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "badge": "AnalogJS",
+  "title": "AnalogJS · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/analog.jpg",
+  "footer": "Requires `.env.local` + `i18n-works.config.js` · Place `i18nWorks()` after `angular()`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i -D i18n-works\n  @i18n-works/analog" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "vite.config.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import i18nWorks\n  from \"@i18n-works/analog\"\nplugins: [\n  analog(), angular(),\n  i18nWorks()\n]"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "index.page.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\n\n<h1>{{ t(\"Hello World\") }}</h1>"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx vite build",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

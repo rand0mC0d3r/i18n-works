@@ -1,0 +1,47 @@
+{
+  "badge": "Phase 1",
+  "title": "Extract & Persistent Identity",
+  "subtitle": "AST extraction paired with text-only fingerprints that survive moves and renames.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/extract-and-identify.jpg",
+  "footer": "Fingerprints hash source text only · Moving or renaming files keeps existing IDs",
+  "cards": [
+    {
+      "icon": "code",
+      "title": "1. Extract",
+      "subtitle": "src/Doc.tsx",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t } from \"virtual:i18n-works\"\n\n<button>{t(\"Save\")}</button>\n\n// fingerprint: \"1509f561...\""
+        }
+      ]
+    },
+    {
+      "icon": "key",
+      "title": "2. Identify",
+      "subtitle": ".i18n-works/registry.json",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "\"msg_a1\": {\n  \"source\": \"Save\",\n  \"status\": \"active\",\n  \"fingerprint\": \"1509f561...\"\n}"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "3. Lifecycle",
+      "subtitle": "Stable ID states",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "active", "label": "In source code" },
+            { "tag": "orphaned", "label": "Removed · ID kept 30d" },
+            { "tag": "restored", "label": "Same text = same ID" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "badge": "Architecture",
+  "title": "Modular Package Architecture",
+  "subtitle": "14 focused npm packages — one bundler-neutral umbrella, clean core layers, optional integrations.",
+  "layout": "columns",
+  "columns": 3,
+  "output": "documentation/src/assets/i18n-works/packages-architecture.jpg",
+  "footer": "All 14 packages share one locked version · Optional integrations install only when needed",
+  "cards": [
+    {
+      "icon": "box",
+      "title": "Umbrella Package",
+      "subtitle": "i18n-works subpath exports",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["i18n-works", "./vite", "./esbuild", "./rollup", "./webpack", "./rspack", "./bun", "./runtime", "./client", "./cli"]
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "Shared Engine",
+      "subtitle": "Layered core stack · 6 packages",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            "@i18n-works/unplugin",
+            "@i18n-works/core",
+            "@i18n-works/compiler",
+            "@i18n-works/providers",
+            "@i18n-works/runtime",
+            "@i18n-works/cli"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "Optional & CMS",
+      "subtitle": "Install only when needed · 7 packages",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            "@i18n-works/svelte",
+            "@i18n-works/vue",
+            "@i18n-works/astro",
+            "@i18n-works/analog",
+            "@i18n-works/next",
+            "@i18n-works/parcel",
+            "@i18n-works/cms-wordpress"
+          ]
+        }
+      ]
+    }
+  ]
+}

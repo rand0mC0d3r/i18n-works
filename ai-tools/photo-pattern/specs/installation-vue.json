@@ -1,0 +1,54 @@
+{
+  "badge": "Vue",
+  "title": "Vue · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/vue.jpg",
+  "footer": "Requires `.env.local` + `i18n-works.config.js` · Place `i18nWorks()` before `vue()`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i -D i18n-works vue\n  @i18n-works/vue\n  @vitejs/plugin-vue" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "vite.config.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import i18nWorks\n  from \"i18n-works/vite\"\nplugins: [\n  i18nWorks(),\n  vue()\n]"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "src/App.vue",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\n\n<h1>{{ t(\"Hello World\") }}</h1>"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx vite build",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

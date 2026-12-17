@@ -1,0 +1,75 @@
+{
+  "badge": "AI Setup",
+  "title": "Installation with an AI Agent",
+  "subtitle": "Paste one prompt into your coding agent to install, configure, and verify i18n-works.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation-with-ai.jpg",
+  "footer": "Or run the bundled script: `node install-i18n-works.mjs --dry-run`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Paste Prompt",
+      "subtitle": "In project root",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Agent reads `llms.txt`",
+            "Checks Node 22.18+ & bundler",
+            "Installs `i18n-works`"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "2. Pick Locales",
+      "subtitle": "Agent asks you first",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "[...locales.EUROPE]\n[...locales.NORDIC, \"et\"]\n[\"en\", \"de\", \"fr\"]"
+        },
+        {
+          "type": "note",
+          "text": "Never guesses your languages"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Writes Config",
+      "subtitle": "Safe local templates",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "`i18n-works.config.js`",
+            "`vite.config.ts` / framework",
+            "`.env.local` (empty keys)",
+            "`.gitignore` updated"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "key",
+      "title": "4. Add Key & Build",
+      "subtitle": "You stay in control",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "1. Review config diff",
+            "2. Paste API key in `.env.local`",
+            "3. Build & commit `.i18n-works/`"
+          ]
+        },
+        {
+          "type": "note",
+          "text": "No keys ever enter chat"
+        }
+      ]
+    }
+  ]
+}

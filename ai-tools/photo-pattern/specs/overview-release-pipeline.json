@@ -1,0 +1,69 @@
+{
+  "badge": "Release",
+  "title": "Checks & Automated Release",
+  "subtitle": "Every push to main verifies coverage, computes versions, and publishes all 14 packages.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/release-pipeline.jpg",
+  "footer": "Run `bun run check:all` locally · `docs`, `chore`, and `test` commits never trigger a release",
+  "cards": [
+    {
+      "icon": "shield",
+      "title": "1. Gate Checks",
+      "subtitle": "Parallel CI validation",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "bun run typecheck\nbun run test:coverage\nbun run build\n\nNode 22.18, 24 & 26"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "2. Version Bump",
+      "subtitle": "Conventional commits",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "fix/perf", "label": "Patch release" },
+            { "tag": "feat", "label": "Minor release" },
+            { "tag": "BREAKING", "label": "Major release" }
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "box",
+      "title": "3. npm Publish",
+      "subtitle": "Topological publish-order",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "`core` · `runtime` · `cms`",
+            "`compiler` · `providers`",
+            "`unplugin` · `cli` · adapters",
+            "`i18n-works` + provenance"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. GH Release",
+      "subtitle": "Generated summary",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Changelog since last tag",
+            "V8 test coverage totals",
+            "Tarball & unpacked size",
+            "Runtime & peer deps"
+          ]
+        }
+      ]
+    }
+  ]
+}

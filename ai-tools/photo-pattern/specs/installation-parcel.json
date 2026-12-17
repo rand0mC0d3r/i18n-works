@@ -1,0 +1,54 @@
+{
+  "badge": "Parcel 2",
+  "title": "Parcel 2 · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/parcel.jpg",
+  "footer": "Run with `node --env-file=.env.local` · Options in `i18n-works.config.js`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i -D @i18n-works/parcel\n  parcel i18n-works" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": ".parcelrc",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "\"resolvers\": [\n  \".../resolver.cjs\", \"...\"\n],\n\"transformers\": {\n  \"*.{js,ts}\": [\n    \".../transformer.cjs\",\n    \"...\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "src/main.js",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\ndocument.body.textContent =\n  t(\"Hello World\")"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx parcel build index.html",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

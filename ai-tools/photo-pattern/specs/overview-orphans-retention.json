@@ -1,0 +1,46 @@
+{
+  "badge": "Maintenance",
+  "title": "Orphans & Retention Lifecycle",
+  "subtitle": "Removed strings stay in registry.json so IDs are reused if copy returns.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/orphans-retention.jpg",
+  "footer": "Set `0` to delete immediately or `Infinity` to keep forever · Run `npx i18n-works prune` anytime",
+  "cards": [
+    {
+      "icon": "check",
+      "title": "1. Active",
+      "subtitle": "Found in source code",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "id: \"msg_a1\"\nstatus: \"active\"\n\n// Tracked in registry.json"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "2. Orphaned",
+      "subtitle": "Kept during retention window",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "status: \"orphaned\"\norphanRetentionMinutes\n\n// Default: 43200 (30 days)"
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "3. Resolution",
+      "subtitle": "Restore or prune",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "Returns", "label": "Restored as active · Same ID" },
+            { "tag": "Expired", "label": "Deleted from registry & locales" }
+          ]
+        }
+      ]
+    }
+  ]
+}

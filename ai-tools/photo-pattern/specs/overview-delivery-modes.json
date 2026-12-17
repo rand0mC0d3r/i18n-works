@@ -1,0 +1,50 @@
+{
+  "badge": "Delivery Modes",
+  "title": "Build vs Runtime Delivery",
+  "subtitle": "Choose zero-overhead per-locale bundles or instant in-browser language switching.",
+  "layout": "columns",
+  "columns": 2,
+  "output": "documentation/src/assets/i18n-works/delivery-modes.jpg",
+  "footer": "Switch modes in `i18n-works.config.js` · Both modes share the same `.i18n-works/` catalogues",
+  "cards": [
+    {
+      "icon": "box",
+      "title": "delivery: \"build\" (Default)",
+      "subtitle": "One compiled bundle per locale",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "I18N_WORKS_LOCALE=de vite build"
+        },
+        {
+          "type": "chips",
+          "items": ["dist/en/", "dist/de/", "dist/fr/"]
+        },
+        {
+          "type": "note",
+          "text": "Text baked as literals · Zero runtime lookup · Only chosen locale translated"
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "delivery: \"runtime\"",
+      "subtitle": "One bundle with on-demand catalogues",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "setLocale(\"de\") // switch in browser"
+        },
+        {
+          "type": "chips",
+          "items": ["dist/app.js", "locales/*.json"]
+        },
+        {
+          "type": "note",
+          "text": "All locales shipped · Live switcher via `subscribe()` · Source text fallback"
+        }
+      ]
+    }
+  ]
+}

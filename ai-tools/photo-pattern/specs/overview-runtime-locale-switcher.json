@@ -1,0 +1,57 @@
+{
+  "badge": "Runtime Switcher",
+  "title": "In-Browser Locale Switching",
+  "subtitle": "Reactive language switching powered by virtual:i18n-works.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/runtime-locale-switcher.jpg",
+  "footer": "Works with React, Vue, Svelte, Solid, and Preact · Module-level calls persist in `localStorage`",
+  "cards": [
+    {
+      "icon": "settings",
+      "title": "1. Enable Runtime",
+      "subtitle": "i18n-works.config.js",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "export default {\n  locales: [\"en\", \"de\", \"fr\"],\n  delivery: \"runtime\"\n}"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "2. Subscribe",
+      "subtitle": "LocaleSwitcher.tsx",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "useSyncExternalStore(\n  subscribe,\n  getVersion,\n  getVersion\n)"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Switch Locale",
+      "subtitle": "User picks language",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "<select value={getLocale()}\n  onChange={e =>\n    setLocale(e.target.value)\n  }>"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Live Re-render",
+      "subtitle": "Catalogue loaded on demand",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

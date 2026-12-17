@@ -1,0 +1,52 @@
+{
+  "badge": "Phase 3",
+  "title": "Transform · Before & After",
+  "subtitle": "How t() calls are rewritten for build-time bundles or runtime lookups.",
+  "layout": "columns",
+  "columns": 3,
+  "output": "documentation/src/assets/i18n-works/transform.jpg",
+  "footer": "Missing translations always show the source text · Nothing breaks while translations catch up",
+  "cards": [
+    {
+      "icon": "code",
+      "title": "Source Code",
+      "subtitle": "src/Doc.tsx",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t } from \"virtual:i18n-works\"\n\n<button>\n  {t(\"Save\")}\n</button>"
+        }
+      ]
+    },
+    {
+      "icon": "box",
+      "title": "delivery: \"build\"",
+      "subtitle": "Text baked directly into bundle (DE)",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "<button>\n  {\"Speichern\"}\n</button>"
+        },
+        {
+          "type": "note",
+          "text": "Zero runtime overhead"
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "delivery: \"runtime\"",
+      "subtitle": "ID lookup with source fallback",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { lookup as __t } ...\n<button>\n  {__t(\"msg_a2\", \"Save\")}\n</button>"
+        },
+        {
+          "type": "note",
+          "text": "Switches language in browser"
+        }
+      ]
+    }
+  ]
+}

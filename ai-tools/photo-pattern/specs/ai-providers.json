@@ -1,0 +1,82 @@
+{
+  "badge": "Providers",
+  "title": "Translate with Any AI Provider",
+  "subtitle": "Native APIs, OpenAI-compatible hosted services, local runtimes, or your own custom provider.",
+  "layout": "columns",
+  "columns": 4,
+  "output": "documentation/src/assets/i18n-works/ai.jpg",
+  "footer": "Only new or changed messages are sent · Source text is always the fallback",
+  "cards": [
+    {
+      "icon": "sparkles",
+      "title": "Native APIs",
+      "subtitle": "Dedicated SDK clients",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "label": "Anthropic", "value": "AnthropicProvider" },
+            { "label": "Gemini", "value": "GeminiProvider" }
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "cloud",
+      "title": "Hosted OpenAI-API",
+      "subtitle": "OpenAICompatibleProvider",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            "OpenAI",
+            "Mistral",
+            "Groq",
+            "DeepSeek",
+            "OpenRouter",
+            "xAI",
+            "Cerebras",
+            "Together AI",
+            "Perplexity",
+            "Fireworks AI",
+            "Hugging Face",
+            "DeepInfra"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "cpu",
+      "title": "Local Runtimes",
+      "subtitle": "No API key needed",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "`Ollama`",
+            "`LM Studio`",
+            "`llama.cpp`",
+            "`vLLM`",
+            "`LocalAI`",
+            "`Docker Model Runner`"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "Custom & Fallback",
+      "subtitle": "Extensible & resilient",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "label": "translate({ messages })" },
+            { "label": "Multi-provider failover" },
+            { "label": "Batched + auto retries" }
+          ]
+        }
+      ]
+    }
+  ]
+}

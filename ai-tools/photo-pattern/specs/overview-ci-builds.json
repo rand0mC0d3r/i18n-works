@@ -1,0 +1,38 @@
+{
+  "badge": "CI Matrix",
+  "title": "CI Builds Per Locale",
+  "subtitle": "Run parallel matrix jobs that translate and compile one target locale each.",
+  "layout": "columns",
+  "columns": 2,
+  "output": "documentation/src/assets/i18n-works/ci-builds.jpg",
+  "footer": "Set `failOnMissingProvider: true` to guard CI · Only the selected locale is translated per job",
+  "cards": [
+    {
+      "icon": "layers",
+      "title": "GitHub Actions Matrix",
+      "subtitle": ".github/workflows/build.yml",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "strategy:\n  matrix:\n    locale: [en, de, fr]\nrun: I18N_WORKS_LOCALE=${{ matrix.locale }}\n  npx vite build --outDir dist/${{ matrix.locale }}"
+        }
+      ]
+    },
+    {
+      "icon": "box",
+      "title": "Parallel Output Bundles",
+      "subtitle": "One compiled bundle per job",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Job: locale = en → dist/en/", "value": "Hello World" },
+            { "tag": "DE", "label": "Job: locale = de → dist/de/", "value": "Hallo Welt" },
+            { "tag": "FR", "label": "Job: locale = fr → dist/fr/", "value": "Bonjour le monde" }
+          ]
+        }
+      ]
+    }
+  ]
+}

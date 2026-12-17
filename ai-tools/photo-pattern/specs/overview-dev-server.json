@@ -1,0 +1,54 @@
+{
+  "badge": "Dev Server",
+  "title": "Dev Server · Incremental HMR",
+  "subtitle": "Save a file to re-read only what changed and push updated catalogues without a reload.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/dev-server.jpg",
+  "footer": "Unchanged locales are skipped · Adding or removing files runs a 150 ms debounced scan",
+  "cards": [
+    {
+      "icon": "file",
+      "title": "1. Save File",
+      "subtitle": "Developer edits code",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "src/Doc.tsx\nt(\"Save draft\")"
+        }
+      ]
+    },
+    {
+      "icon": "refresh",
+      "title": "2. Re-extract",
+      "subtitle": "Incremental scan",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["Re-read 1 file", "Reuse cached extractions"]
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "3. Translate Delta",
+      "subtitle": "Only new / changed",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["Update `registry.json`", "Write changed locales"]
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "4. HMR Push",
+      "subtitle": "Browser updates live",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": ["`i18n-works:update`", "Changed locales only", "No page reload"]
+        }
+      ]
+    }
+  ]
+}

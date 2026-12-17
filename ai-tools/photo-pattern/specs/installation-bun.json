@@ -1,0 +1,54 @@
+{
+  "badge": "Bun",
+  "title": "Bun · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/bun.jpg",
+  "footer": "Bun loads `.env.local` + `i18n-works.config.js` natively · Requires Bun 1.2.22+",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "bun add -d i18n-works" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "build.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import i18nWorks\n  from \"i18n-works/bun\"\nawait Bun.build({\n  entrypoints: [\"src/main.js\"],\n  plugins: [i18nWorks()]\n})"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "src/main.js",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\ndocument.body.textContent =\n  t(\"Hello World\")"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "bun build.ts",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

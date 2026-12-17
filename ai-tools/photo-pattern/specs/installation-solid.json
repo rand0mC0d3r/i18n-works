@@ -1,0 +1,51 @@
+{
+  "badge": "Solid",
+  "title": "Solid · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/solid.jpg",
+  "footer": "Keep `solid-js` on 1.x · Place `i18nWorks()` before `solid()`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i solid-js@^1.9.16\nnpm i -D i18n-works\n  vite-plugin-solid" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "vite.config.ts",
+      "blocks": [
+        { "type": "code", "code": "plugins: [\n  i18nWorks(),\n  solid()\n]" }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "src/main.tsx",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\n\n<h1>{t(\"Hello World\")}</h1>"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx vite build",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

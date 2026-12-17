@@ -1,0 +1,55 @@
+{
+  "badge": "Phase 0",
+  "title": "Writing Translatable Strings",
+  "subtitle": "Four helpers for plain copy, plurals, tone hints, and conditional picks.",
+  "layout": "columns",
+  "columns": 4,
+  "output": "documentation/src/assets/i18n-works/writing-strings.jpg",
+  "footer": "Import `t`, `tt`, `tauto` from `\"virtual:i18n-works\"` · Import `tpick` from `\"i18n-works/runtime\"`",
+  "cards": [
+    {
+      "icon": "code",
+      "title": "t()",
+      "subtitle": "Plain text & ICU",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "t(\"Save\")\n\nt(\"Hello {name}\", { name })"
+        }
+      ]
+    },
+    {
+      "icon": "languages",
+      "title": "tt()",
+      "subtitle": "Smart plurals",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "tt(\"{count} items\",\n  { count },\n  \"Use 'Now' when 0\")"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "tauto()",
+      "subtitle": "Tone & context",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "tauto(\"Hello {name}\",\n  { name },\n  \"Be very formal\")"
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "tpick()",
+      "subtitle": "Conditional pick",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "tpick({ role }, {\n  admin: t(\"Admin\"),\n  editor: t(\"Editor\")\n})"
+        }
+      ]
+    }
+  ]
+}

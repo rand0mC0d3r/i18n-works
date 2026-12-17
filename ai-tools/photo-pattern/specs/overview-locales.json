@@ -1,0 +1,55 @@
+{
+  "badge": "Locale Groups",
+  "title": "26 Ready-Made Locale Groups",
+  "subtitle": "Spread predefined regional, economic, and language lists directly into locales.",
+  "layout": "columns",
+  "columns": 4,
+  "output": "documentation/src/assets/i18n-works/locales.jpg",
+  "footer": "26 BCP 47 locale groups · Spread with `...locales.GROUP` and mix with custom codes",
+  "cards": [
+    {
+      "icon": "globe",
+      "title": "Europe",
+      "subtitle": "6 regional groups",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["EU", "EUROPE", "NORDIC", "BALTIC", "BALKANS", "BENELUX"]
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "Asia",
+      "subtitle": "6 regional groups",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["ASIA", "EAST_ASIA", "SOUTH_ASIA", "SOUTHEAST_ASIA", "CENTRAL_ASIA", "CAUCASUS"]
+        }
+      ]
+    },
+    {
+      "icon": "globe",
+      "title": "Americas & Oceania",
+      "subtitle": "5 regional groups",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["AMERICAS", "NORTH_AMERICA", "SOUTH_AMERICA", "CENTRAL_AMERICA_CARIBBEAN", "OCEANIA"]
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "Global & Blocs",
+      "subtitle": "9 groups",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["WORLDWIDE_POPULAR", "MIDDLE_EAST", "AFRICA", "ASEAN", "MERCOSUR", "GCC", "CIS", "G7", "FRANCOPHONE"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "badge": "Configuration",
+  "title": "Anatomy of i18n-works.config.js",
+  "subtitle": "One bundler-independent options file shared across Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 & Turbopack.",
+  "layout": "columns",
+  "columns": 4,
+  "output": "documentation/src/assets/i18n-works/plugin-options.jpg",
+  "footer": "`i18nWorks()` takes no arguments · Put all options in `i18n-works.config.js`",
+  "cards": [
+    {
+      "icon": "globe",
+      "title": "Locales & Mode",
+      "subtitle": "Targets & delivery",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "locales: [\"en\", \"de\"]\nsourceLocale: \"en\"\ndelivery: \"build\"\nlocale: \"de\""
+        }
+      ]
+    },
+    {
+      "icon": "file",
+      "title": "Files & Storage",
+      "subtitle": "Scan & retention",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "include: [\"src/**/*\"]\nexclude: [\"*.test.*\"]\ndirectory: \".i18n-works\"\norphanRetentionMinutes"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "Providers & Tone",
+      "subtitle": "AI & concurrency",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "provider: { primary }\nlocaleConcurrency: 2\ninstructions: \"Tone...\"\nguidance: \"Brand...\""
+        }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "Checks & Logs",
+      "subtitle": "Guards & observability",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "validation: true\nfailOnMissingProvider\nonAmbiguous: \"error\"\ndebug: true, costs: true"
+        }
+      ]
+    }
+  ]
+}

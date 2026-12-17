@@ -1,0 +1,54 @@
+{
+  "badge": "Turbopack",
+  "title": "Turbopack · Hello World Setup",
+  "subtitle": "4 simple steps to your first translated \"Hello World\".",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/turbopack.jpg",
+  "footer": "Next.js 15.3+ & 16 Turbopack · Options in `i18n-works.config.js`",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i -D @i18n-works/next\n  i18n-works" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Configure",
+      "subtitle": "next.config.mjs",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import i18nWorks from\n  \"@i18n-works/next/turbopack\"\nexport default {\n  turbopack: i18nWorks()\n}"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Write t()",
+      "subtitle": "app/page.tsx",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t }\n  from \"virtual:i18n-works\"\nexport default () => (\n  <h1>{t(\"Hello World\")}</h1>\n)"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Build",
+      "subtitle": "npx next build",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Hello World" },
+            { "tag": "DE", "label": "Hallo Welt" }
+          ]
+        }
+      ]
+    }
+  ]
+}

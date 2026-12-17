@@ -1,0 +1,68 @@
+{
+  "badge": "Phase 2",
+  "title": "Translate & Validate Catalogues",
+  "subtitle": "Only new or changed source strings are sent to providers, validated, and stored per locale.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/translate.jpg",
+  "footer": "Rejected translations fall back to source text · Requested again automatically on the next build",
+  "cards": [
+    {
+      "icon": "file",
+      "title": "1. Diff Sources",
+      "subtitle": "Compare against cache",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "New IDs → queued",
+            "Changed text → queued",
+            "Unchanged → skipped",
+            "Never overwrites silently"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "languages",
+      "title": "2. Provider Batch",
+      "subtitle": "Parallel & resilient",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "batchSize: 40\nconcurrency: 4"
+        },
+        {
+          "type": "note",
+          "text": "Retries + per-batch multi-provider fallback"
+        }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "3. Validate",
+      "subtitle": "Before storing",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Exact `{placeholder}` match",
+            "Valid ICU MessageFormat",
+            "Non-empty + `tt()` plurals",
+            "Optional length & copy check"
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "box",
+      "title": "4. Store JSON",
+      "subtitle": ".i18n-works/locales/de.json",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "\"messages\": {\n  \"msg_a2\": \"Speichern\"\n},\n\"sources\": {\n  \"msg_a2\": \"Save\"\n}"
+        }
+      ]
+    }
+  ]
+}

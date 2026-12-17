@@ -1,0 +1,57 @@
+{
+  "badge": "CLI",
+  "title": "Interactive Browse & Costs CLI",
+  "subtitle": "Inspect translations side by side, prune orphans, and track AI usage in your terminal.",
+  "layout": "columns",
+  "columns": 3,
+  "output": "documentation/src/assets/i18n-works/browse-cli.jpg",
+  "footer": "Default command for `npx i18n-works` · Use `--list --json` for CI stats reports",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "DE (target)",
+      "subtitle": "npx i18n-works browse",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "1", "label": "Speichern" },
+            { "tag": "2", "label": "Dokument speichern" },
+            { "tag": "3", "label": "(missing)", "value": "needs AI" }
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "languages",
+      "title": "EN (source)",
+      "subtitle": "Side-by-side comparison",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "1", "label": "Save" },
+            { "tag": "2", "label": "Save the current document" },
+            { "tag": "3", "label": "Delete draft" }
+          ]
+        }
+      ]
+    },
+    {
+      "icon": "file",
+      "title": "Details & Hotkeys",
+      "subtitle": "Active inspection",
+      "blocks": [
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "component: Doc\nstatus:    active\nfile:      src/Doc.tsx:15\n15 | <button>{t(\"Save\")}</button>"
+        },
+        {
+          "type": "chips",
+          "items": ["t translate", "f force", "x prune", "c costs", "p details", "q quit"]
+        }
+      ]
+    }
+  ]
+}

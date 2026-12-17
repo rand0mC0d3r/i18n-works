@@ -1,0 +1,54 @@
+{
+  "badge": "WordPress REST",
+  "title": "WordPress REST · Quick Setup",
+  "subtitle": "Read WordPress content over REST and localize your frontend without PHP tooling.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/installation/cms-wordpress.jpg",
+  "footer": "Framework-neutral REST client · No PHP runtime or server filesystem access required",
+  "cards": [
+    {
+      "icon": "terminal",
+      "title": "1. Install",
+      "subtitle": "Terminal",
+      "blocks": [
+        { "type": "code", "highlight": false, "code": "npm i i18n-works\n  @i18n-works/cms-wordpress" }
+      ]
+    },
+    {
+      "icon": "settings",
+      "title": "2. Connect",
+      "subtitle": "wordpress.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "createWordPressRestClient({\n  baseUrl:\n    \"https://example.com\",\n})"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "3. Fetch & t()",
+      "subtitle": "posts.ts",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "const posts =\n  await wp.getPosts({\n    lang: \"de\",\n  })\nt(\"Latest posts\")"
+        }
+      ]
+    },
+    {
+      "icon": "sparkles",
+      "title": "4. Render",
+      "subtitle": "Localized UI + CMS data",
+      "blocks": [
+        {
+          "type": "kv",
+          "items": [
+            { "tag": "EN", "label": "Latest posts" },
+            { "tag": "DE", "label": "Neueste Beiträge" }
+          ]
+        }
+      ]
+    }
+  ]
+}

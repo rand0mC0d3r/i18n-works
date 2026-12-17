@@ -1,0 +1,47 @@
+{
+  "badge": "Custom Provider",
+  "title": "Bring Your Own Provider",
+  "subtitle": "Implement a single translate() method to connect any translation API or in-house service.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/custom-providers.jpg",
+  "footer": "Pass as `provider: custom` or inside a multi-provider map · Empty or non-string values are dropped",
+  "cards": [
+    {
+      "icon": "file",
+      "title": "1. Request Input",
+      "subtitle": "TranslationRequest[]",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "{\n  sourceLocale: \"en\",\n  targetLocale: \"de\",\n  messages: [{\n    id, source, context\n  }]\n}"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "2. translate()",
+      "subtitle": "TranslationProvider",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "const custom = {\n  async translate({ messages }) {\n    const out = {};\n    for (const m of messages)\n      out[m.id] = await callAPI(m);\n    return out;\n  }\n}"
+        }
+      ]
+    },
+    {
+      "icon": "check",
+      "title": "3. Return Map",
+      "subtitle": "Record<string, string>",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "{\n  \"msg_a1\": \"Speichern\"\n}"
+        },
+        {
+          "type": "note",
+          "text": "Omitted IDs stay in source text · `throw PartialTranslationError` to preserve partial batches"
+        }
+      ]
+    }
+  ]
+}

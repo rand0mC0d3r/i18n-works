@@ -1,0 +1,55 @@
+{
+  "badge": "CMS Guide",
+  "title": "WordPress REST Integration",
+  "subtitle": "Keep CMS entries from WordPress REST separate from i18n-works UI strings.",
+  "layout": "steps",
+  "output": "documentation/src/assets/i18n-works/wordpress-rest.jpg",
+  "footer": "No PHP tooling required · Keep private tokens server-side and configure CORS for browser requests",
+  "cards": [
+    {
+      "icon": "globe",
+      "title": "1. WordPress Client",
+      "subtitle": "@i18n-works/cms-wordpress",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "const wp = createWordPressRestClient({\n  baseUrl: \"https://example.com\",\n  headers: { Authorization },\n})"
+        },
+        {
+          "type": "note",
+          "text": "Accepts site root or `/wp-json` · Subdirectory URLs"
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "2. Query Content",
+      "subtitle": "Posts, pages & custom types",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "wp.getPosts({ lang: \"fr\" })\nwp.getPostBySlug(\"hello-world\")\nwp.getPageBySlug(\"about\")\nwp.getCollection(\"wp/v2/projects\")"
+        },
+        {
+          "type": "note",
+          "text": "Returns `{ items, total, totalPages }`"
+        }
+      ]
+    },
+    {
+      "icon": "languages",
+      "title": "3. Localize App UI",
+      "subtitle": "UI copy via virtual:i18n-works",
+      "blocks": [
+        {
+          "type": "code",
+          "code": "import { t } from \"virtual:i18n-works\"\nconst heading = t(\"Latest posts\")"
+        },
+        {
+          "type": "note",
+          "text": "Keep locale in route or URL state · Sanitize `content.rendered` HTML safely"
+        }
+      ]
+    }
+  ]
+}
