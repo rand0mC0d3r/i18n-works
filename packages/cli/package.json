@@ -18,22 +18,18 @@
     "type": "git",
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
-  "bin": {
-    "i18n-works": "./dist/bin.js"
-  },
   "files": [
     "dist"
   ],
   "type": "module",
-  "sideEffects": [
-    "./dist/bin.js"
-  ],
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "publishConfig": {

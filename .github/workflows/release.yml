@@ -49,6 +49,8 @@ jobs:
 
       - run: bun run build
 
+      - run: bun run lint:publish
+
       - run: (cd packages/i18n-works && npm pack --dry-run --json) > package-pack.json
 
       - name: Dry-run pack each publishable package in dependency order

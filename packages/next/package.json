@@ -33,7 +33,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./client": {
       "types": "./dist/client.d.ts"
@@ -45,7 +46,8 @@
     },
     "./runtime": {
       "types": "./dist/runtime.d.ts",
-      "import": "./dist/runtime.js"
+      "import": "./dist/runtime.js",
+      "default": "./dist/runtime.js"
     },
     "./runtime-loader": {
       "types": "./dist/runtime-loader.d.cts",
@@ -54,15 +56,18 @@
     },
     "./turbopack": {
       "types": "./dist/turbopack.d.ts",
-      "import": "./dist/turbopack.js"
+      "import": "./dist/turbopack.js",
+      "default": "./dist/turbopack.js"
     },
     "./virtual-runtime": {
       "types": "./dist/virtual-runtime.d.ts",
-      "import": "./dist/virtual-runtime.js"
+      "import": "./dist/virtual-runtime.js",
+      "default": "./dist/virtual-runtime.js"
     },
     "./webpack": {
       "types": "./dist/webpack.d.ts",
-      "import": "./dist/webpack.js"
+      "import": "./dist/webpack.js",
+      "default": "./dist/webpack.js"
     }
   },
   "publishConfig": {

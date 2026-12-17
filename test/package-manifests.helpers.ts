@@ -130,6 +130,19 @@ export function findBadExportTypesOrder(manifest: NormalizedManifest): string[] 
   return bad;
 }
 
+/** Names of the executables a manifest declares, whether `bin` is a string or a map. */
+export function binNames(manifest: NormalizedManifest): string[] {
+  if (manifest.bin === undefined) return [];
+  return typeof manifest.bin === "string" ? [manifest.name] : Object.keys(manifest.bin);
+}
+
+/** Subpaths with an `import` condition but no `default`, which `require(esm)` and CommonJS configs cannot resolve. */
+export function findMissingDefaultCondition(manifest: NormalizedManifest): string[] {
+  return Object.entries(manifest.exports)
+    .filter(([, entry]) => typeof entry !== "string" && "import" in entry && !("default" in entry))
+    .map(([subpath]) => subpath);
+}
+
 export function findMissingDistTargets(pkgDir: string, manifest: NormalizedManifest): string[] {
   if (!existsSync(path.join(pkgDir, "dist"))) return [];
   const targets = new Set<string>();

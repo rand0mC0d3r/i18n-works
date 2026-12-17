@@ -4,7 +4,9 @@ import os from "node:os";
 import path from "node:path";
 
 import {
+  binNames,
   findBadExportTypesOrder,
+  findMissingDefaultCondition,
   findMissingDistTargets,
   findWorkspaceCycle,
   internalEntries,
@@ -54,8 +56,8 @@ describe("package manifests", () => {
     expect(umbrella.name).toBe("i18n-works");
     expect(deps.filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
     expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
-    expect(peers).toStrictEqual(["@rspack/core", "esbuild", "rollup", "vite", "webpack"]);
-    expect(optionalFlags(umbrella, peers)).toStrictEqual([true, true, true, true, true]);
+    expect(peers).toStrictEqual(["@rspack/core", "@types/bun", "esbuild", "rollup", "vite", "webpack"]);
+    expect(optionalFlags(umbrella, peers)).toStrictEqual([true, true, true, true, true, true]);
   });
 
   it("keeps core free of internal dependencies, cli/parcel/analog free of unplugin, and rolldown out of compiler peers", async () => {
@@ -139,8 +141,15 @@ describe("package manifest metadata and exports", () => {
         expect(Object.hasOwn(manifest.devDependencies, tool)).toBeFalsy();
       }
       expect(findBadExportTypesOrder(manifest)).toStrictEqual([]);
+      expect(findMissingDefaultCondition(manifest)).toStrictEqual([]);
       expect(findMissingDistTargets(pkgDir, manifest)).toStrictEqual([]);
     }
+  });
+
+  it("exposes each executable name from exactly one package", async () => {
+    const dirs = await listWorkspacePackageDirs();
+    const manifests = await Promise.all(dirs.map((dir) => readManifest(`packages/${dir}/package.json`)));
+    expect(manifests.flatMap((manifest) => binNames(manifest))).toStrictEqual(["i18n-works"]);
   });
 });
 

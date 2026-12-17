@@ -1,7 +1,7 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["scripts/check.ts", "scripts/previews/build.ts", "scripts/tsdown.config.ts"],
+      "entry": ["scripts/check.ts", "scripts/previews/build.ts", "scripts/publint.ts", "scripts/tsdown.config.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
     "packages/cli": {

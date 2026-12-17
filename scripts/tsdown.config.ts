@@ -1,4 +1,4 @@
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { visualizer } from "rollup-plugin-visualizer";
@@ -28,7 +28,7 @@ function esmConfig(pkgDir: string, overrides: Partial<UserConfig> = {}): UserCon
     failOnWarn: true,
     fixedExtension: false,
     format: "esm",
-    minify: true,
+    minify: false,
     plugins: analyzerPlugins(),
     suppressWarnings: [/TypeScript Go is experimental/u],
     target: "node22.18",
@@ -46,7 +46,7 @@ function cjsConfig(pkgDir: string, overrides: Partial<UserConfig> = {}): UserCon
     failOnWarn: true,
     fixedExtension: true,
     format: "cjs",
-    minify: true,
+    minify: false,
     suppressWarnings: [/TypeScript Go is experimental/u, /We recommend using the ESM format instead of CommonJS/u],
     target: "node22.18",
     treeshake: true,
@@ -87,7 +87,8 @@ function umbrellaConfig(pkgDir: string): UserConfig {
         copyClientDts(pkgDir),
         copyFile(path.join(REPO_ROOT, "llms.txt"), path.join(pkgDir, "llms.txt")),
         writeNpmReadme(pkgDir),
-        copyFile(path.join(REPO_ROOT, "LICENSE"), path.join(pkgDir, "LICENSE")),
+        // The CLI entry is a side-effect script with no public types.
+        rm(path.join(pkgDir, "dist/cli/bin.d.ts"), { force: true }),
       ]);
     },
   });
@@ -98,7 +99,7 @@ function packageConfigFor(pkgName: string, pkgDir: string): UserConfig | UserCon
     case "analog":
       return esmConfig(pkgDir, { onSuccess: () => copyClientDts(pkgDir) });
     case "cli":
-      return esmConfig(pkgDir, { entry: ["src/index.ts", "src/bin.ts"] });
+      return esmConfig(pkgDir);
     case "cms-wordpress":
       return esmConfig(pkgDir, { target: "es2022", tsconfig: "tsconfig.build.json" });
     case "i18n-works":
@@ -134,7 +135,23 @@ function packageConfigFor(pkgName: string, pkgDir: string): UserConfig | UserCon
   }
 }
 
+/** Every published tarball carries the repository LICENSE, so each package is self-contained on npm. */
+function withLicense(config: UserConfig, pkgDir: string): UserConfig {
+  const { onSuccess } = config;
+  return {
+    ...config,
+    async onSuccess(...args): Promise<void> {
+      await copyFile(path.join(REPO_ROOT, "LICENSE"), path.join(pkgDir, "LICENSE"));
+      if (typeof onSuccess === "function") await onSuccess(...args);
+    },
+  };
+}
+
 export default defineConfig(() => {
   const pkgDir = process.cwd();
-  return packageConfigFor(path.basename(pkgDir), pkgDir);
+  const config = packageConfigFor(path.basename(pkgDir), pkgDir);
+  // Only the first config copies the file, because parallel configs would race on the same destination.
+  return Array.isArray(config)
+    ? config.map((entry, index) => (index === 0 ? withLicense(entry, pkgDir) : entry))
+    : withLicense(config, pkgDir);
 });

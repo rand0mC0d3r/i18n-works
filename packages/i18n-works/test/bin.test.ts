@@ -1,7 +1,7 @@
-import { runCli } from "../src/run.js";
+import { runCli } from "@i18n-works/cli";
 
 const cli = vi.hoisted(() => ({ runCli: vi.fn<() => Promise<number>>(() => Promise.resolve(0)) }));
-vi.mock(import("../src/run.js"), () => ({ runCli: cli.runCli }));
+vi.mock(import("@i18n-works/cli"), () => ({ runCli: cli.runCli }));
 
 describe("i18n-works bin", () => {
   afterEach(() => {
@@ -15,7 +15,7 @@ describe("i18n-works bin", () => {
     process.argv = ["node", "i18n-works", "browse", "--list", "--json"];
     vi.mocked(runCli).mockResolvedValueOnce(3);
     try {
-      await import("../src/bin.js");
+      await import("../src/cli/bin.js");
     } finally {
       process.argv = argv;
     }

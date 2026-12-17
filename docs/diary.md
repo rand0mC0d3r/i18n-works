@@ -1,5 +1,15 @@
 # Development diary
 
+## 2026-12-17: Priority 2 packaging polish (readable dist, `default` conditions, LICENSE, single bin, publint)
+
+- Turned `minify` off in [tsdown.config.ts](../scripts/tsdown.config.ts) for ESM and CJS builds, so published stack traces stay readable. The umbrella build now deletes the empty `dist/cli/bin.d.ts`.
+- Added a `default` condition after `import` on every ESM export, so Node 22.18+ `require(esm)` works from CommonJS configs. [package-manifests.test.ts](../test/package-manifests.test.ts) enforces it through `findMissingDefaultCondition`.
+- Every package tarball now carries `LICENSE`. Only the first config of a multi-config package copies it (`next`, `parcel`), because parallel copies hit `EBUSY` on Windows. The copies are gitignored via `packages/*/LICENSE`.
+- `@i18n-works/cli` is library-only: its `bin`, `src/bin.ts` and `sideEffects` entry are gone, and `i18n-works` owns the one `i18n-works` executable (a test asserts that). The bin test moved to [packages/i18n-works/test/bin.test.ts](../packages/i18n-works/test/bin.test.ts).
+- `i18n-works` declares `@types/bun` as an optional peer, because `i18n-works/bun` types import `bun`.
+- Added `bun run lint:publish` ([scripts/publint.ts](../scripts/publint.ts), strict, suggestion level), run in the release workflow after `bun run build`. It runs under Node because Bun cannot resolve `@publint/pack` through its isolated install links.
+- `bun install --force` was needed once so `publint`'s dependencies were linked. In the sandbox, Vite's `realpath` fails with `EPERM` on `node_modules/.bun`, so run `bun run check` outside it.
+
 ## 2026-12-17: Priority 1 package-layering & umbrella cleanup
 
 - Extracted bundler-agnostic orchestration (`Syncer`, `BundlerRunner`, config loaders, optional adapter discovery, dev-server HMR, single-file transforms, `virtual:i18n-works` codegen, and unified runtime resolution `resolveInstalledPackage` / `resolvePackageEntry` / `resolveRuntimePackage`) out of `@i18n-works/unplugin` into `@i18n-works/build`, leaving `@i18n-works/unplugin` as a thin `unplugin` hook adapter (`createI18nWorksUnplugin`). Rewired `@i18n-works/cli`, `@i18n-works/analog`, and `@i18n-works/parcel` onto `@i18n-works/build` so none of them pull in `unplugin` or `webpack-virtual-modules`.
