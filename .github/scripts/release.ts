@@ -213,9 +213,11 @@ function setVersionCommand(version: string): void {
     const manifest = JSON.parse(readFileSync(file, "utf8")) as PackageJson;
     manifest.version = version;
     if (file !== join(REPOSITORY_ROOT, "package.json")) {
-      const directory = file.slice(join(REPOSITORY_ROOT, "packages").length + 1, -"/package.json".length);
+      const directory = file
+        .slice(join(REPOSITORY_ROOT, "packages").length + 1, -"/package.json".length)
+        .replaceAll("\\", "/");
       manifest.repository = {
-        directory: join("packages", directory),
+        directory: `packages/${directory}`,
         type: "git",
         url: "git+https://github.com/rand0mC0d3r/i18n-works.git",
       };

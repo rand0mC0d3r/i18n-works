@@ -19,9 +19,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/framework-analog",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/framework-analog"
   },
   "files": [
     "dist"
@@ -44,7 +44,6 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.73",
     "@i18n-works/compiler": "0.1.73",
     "@i18n-works/core": "0.1.73",
     "@i18n-works/runtime": "0.1.73",

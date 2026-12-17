@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import i18nWorks from "@i18n-works/bundler-webpack";
+import i18nWorks, { createWebpackPlugin } from "@i18n-works/bundler-webpack";
 import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
 import { webpack } from "webpack";
 import type { Compiler, WebpackPluginInstance } from "webpack";
@@ -31,7 +31,7 @@ function createCompiler(root: string, plugins: WebpackPluginInstance[]): Compile
     mode: "development",
     output: { filename: "bundle.js", path: path.join(root, "dist") },
     plugins,
-    resolve: { alias: { "i18n-works/runtime": path.join(root, "runtime-stub.js") } },
+    resolve: { alias: { "@i18n-works/runtime": path.join(root, "runtime-stub.js") } },
   });
 }
 
@@ -157,23 +157,22 @@ describe("webpack plugin watch mode", () => {
     expect(built?.fileDependencies.has(path.join(root, ".i18n-works", "locales", "de.json"))).toBeTruthy();
   });
 
-  it("limits transforms to indexed files when I18N_WORKS_NEXT is set", async () => {
-    vi.stubEnv("I18N_WORKS_NEXT", "1");
-    try {
-      const appPath = path.join(root, "src", "app.js");
-      const externalPath = path.join(root, "runtime-stub.js");
-      const plugin = createI18nWorksUnplugin(() => OPTIONS).raw(undefined, { framework: "esbuild", versions: {} });
-      const include = Reflect.get(plugin, "transformInclude") as (id: string) => boolean;
+  it("limits transforms to indexed files when onlyIndexed is enabled", async () => {
+    const appPath = path.join(root, "src", "app.js");
+    const externalPath = path.join(root, "runtime-stub.js");
+    const plugin = createI18nWorksUnplugin(() => OPTIONS, [], { onlyIndexed: true }).raw(undefined, {
+      framework: "esbuild",
+      versions: {},
+    });
+    const include = Reflect.get(plugin, "transformInclude") as (id: string) => boolean;
 
-      expect(include(appPath)).toBeFalsy();
-      plugin.esbuild?.config?.({ absWorkingDir: root });
-      await plugin.buildStart?.call({} as never);
+    expect(include(appPath)).toBeFalsy();
+    plugin.esbuild?.config?.({ absWorkingDir: root });
+    await plugin.buildStart?.call({} as never);
 
-      expect(include(appPath)).toBeTruthy();
-      expect(include(`${appPath}?next-loader`)).toBeTruthy();
-      expect(include(externalPath)).toBeFalsy();
-    } finally {
-      vi.unstubAllEnvs();
-    }
+    expect(include(appPath)).toBeTruthy();
+    expect(include(`${appPath}?next-loader`)).toBeTruthy();
+    expect(include(externalPath)).toBeFalsy();
+    expect(createWebpackPlugin({ onlyIndexed: true })).toHaveProperty("apply");
   });
 });

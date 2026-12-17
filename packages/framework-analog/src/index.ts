@@ -1,5 +1,5 @@
-import { loadViteConfig } from "@i18n-works/bundler-vite";
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
+import { loadViteConfig } from "@i18n-works/unplugin";
 import type { Plugin } from "vite";
 
 import { createAnalogPlugin } from "./plugin.js";

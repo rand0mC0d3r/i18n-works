@@ -112,7 +112,7 @@ const PREACT_TSCONFIG = `${JSON.stringify(
 
 function buildVitePluginConfig(importLine: string, pluginsExpr: string): string {
   return `${importLine}
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({

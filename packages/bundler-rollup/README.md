@@ -8,7 +8,7 @@ Use this package when your project builds with Rollup instead of Vite. It reads 
 npm install -D @i18n-works/bundler-rollup rollup i18n-works @rollup/plugin-node-resolve
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. Rollup leaves the bare `i18n-works/runtime` import external unless a plugin resolves it, so `@rollup/plugin-node-resolve` is required in the build. A Rollup build does not use Vite.
+The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Rollup leaves the bare `i18n-works/runtime` import external unless a plugin resolves it, so `@rollup/plugin-node-resolve` is required in the build. A Rollup build does not use Vite.
 
 ```js title="rollup.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rollup";

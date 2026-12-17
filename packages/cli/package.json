@@ -10,12 +10,12 @@
   ],
   "license": "MIT",
   "repository": {
-    "directory": "packages/cli",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/cli"
   },
   "bin": {
-    "vite-i18n": "./dist/bin.js"
+    "i18n-works": "./dist/bin.js"
   },
   "files": [
     "dist"
@@ -37,7 +37,6 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.73",
     "@i18n-works/compiler": "0.1.73",
     "@i18n-works/core": "0.1.73",
     "@i18n-works/unplugin": "0.1.73"

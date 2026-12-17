@@ -18,7 +18,14 @@ function addTarball(dependencies, packed, packageName, tarballs) {
   dependencies[packageName] = `file:${entry.path}`;
 }
 
-const disallowedExtra = ["bundler-bun", "bundler-parcel", "bundler-turbopack", "framework-analog", "framework-next"];
+const disallowedExtra = [
+  "bundler-bun",
+  "bundler-parcel",
+  "bundler-turbopack",
+  "bundler-vite",
+  "framework-analog",
+  "framework-next",
+];
 
 function verifyInstalledPackages(root, spec) {
   const installed = new Set(readdirSync(join(root, "node_modules", "@i18n-works")));
@@ -62,7 +69,6 @@ function installDependencies(root, spec, tarballs) {
   }
   const peerMap = [
     ["vite", spec.vite],
-    ["rolldown", spec.rolldown],
     ["svelte", spec.svelte],
     ["@sveltejs/vite-plugin-svelte", spec.vitePluginSvelte],
     ["astro", spec.astro],
@@ -100,7 +106,7 @@ function writeViteApp(root, spec) {
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "vite.config.mjs"),
-    `import i18nWorks from "i18n-works";\n${svelteImport}import { defineConfig } from "vite";\n\nexport default defineConfig({ build: { sourcemap: true }, plugins: [i18nWorks()${sveltePlugin}] });\n`,
+    `import i18nWorks from "i18n-works/vite";\n${svelteImport}import { defineConfig } from "vite";\n\nexport default defineConfig({ build: { sourcemap: true }, plugins: [i18nWorks()${sveltePlugin}] });\n`,
   );
   writeText(join(app, "index.html"), `<div id="app"></div>\n<script type="module" src="/src/main.ts"></script>\n`);
   writeText(
@@ -130,7 +136,7 @@ function writeAstroApp(root) {
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "astro.config.mjs"),
-    `import i18nWorks from "i18n-works";\nimport { defineConfig } from "astro/config";\nexport default defineConfig({ vite: { plugins: [i18nWorks()] } });\n`,
+    `import i18nWorks from "i18n-works/vite";\nimport { defineConfig } from "astro/config";\nexport default defineConfig({ vite: { plugins: [i18nWorks()] } });\n`,
   );
   writeText(
     join(app, "src", "pages", "index.astro"),

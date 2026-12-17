@@ -8,7 +8,7 @@ Use this package when your Next.js project builds with Turbopack instead of webp
 npm install -D @i18n-works/bundler-turbopack i18n-works
 ```
 
-The `i18n-works` package provides the runtime helpers and the `vite-i18n` CLI.
+The `i18n-works` package provides the runtime helpers and the `i18n-works` CLI.
 
 Pass `i18nWorks()` to the top-level `turbopack` option in `next.config.mjs` (or merge with existing Turbopack settings using `withTurbopack()`):
 
@@ -54,7 +54,7 @@ Turbopack has no built-in loader for `i18n-works.config.js`, so the plugin loads
 
 ## Cold builds and watch mode
 
-Because Turbopack's Rust filesystem graph resolves dynamic catalogue imports relative to `.i18n-works/locales/*.json`, run `npx vite-i18n translate` (or commit `.i18n-works/`) before the first `next build` if `.i18n-works/` does not exist yet.
+Because Turbopack's Rust filesystem graph resolves dynamic catalogue imports relative to `.i18n-works/locales/*.json`, run `npx i18n-works translate` (or commit `.i18n-works/`) before the first `next build` if `.i18n-works/` does not exist yet.
 
 During `next dev` (Turbopack), the loaders register `.i18n-works/locales/*.json` and `i18n-works.config.js` via `this.addDependency()`, so edits to catalogues or config trigger automatic reloads.
 

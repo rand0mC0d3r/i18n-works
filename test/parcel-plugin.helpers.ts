@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,6 +81,7 @@ export async function buildParcelPlugins(root: string): Promise<{ resolverPath: 
   const alias = Object.fromEntries(
     WORKSPACE_PACKAGES.map((pkg) => [`@i18n-works/${pkg}`, path.join(REPO_ROOT, "packages", pkg, "src", "index.ts")]),
   );
+  const oxcParserEntry = createRequire(path.join(REPO_ROOT, "packages/compiler/package.json")).resolve("oxc-parser");
   await esbuild.build({
     alias,
     bundle: true,
@@ -87,11 +89,19 @@ export async function buildParcelPlugins(root: string): Promise<{ resolverPath: 
       path.join(REPO_ROOT, "packages/bundler-parcel/src/resolver.ts"),
       path.join(REPO_ROOT, "packages/bundler-parcel/src/transformer.ts"),
     ],
-    external: ["@parcel/source-map", "rolldown"],
+    external: ["@parcel/source-map"],
     format: "cjs",
     outdir,
     outExtension: { ".js": ".cjs" },
     platform: "node",
+    plugins: [
+      {
+        name: "external-oxc-parser",
+        setup(build): void {
+          build.onResolve({ filter: /^oxc-parser$/ }, () => ({ external: true, path: oxcParserEntry }));
+        },
+      },
+    ],
     supported: { "dynamic-import": true },
     target: "node22",
   });

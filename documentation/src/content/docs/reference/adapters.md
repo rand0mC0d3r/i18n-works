@@ -49,17 +49,17 @@ Source: [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/package
 
 ## Bundler adapters
 
-| Bundler   | Package                                    | Peer dependency          | Status                                                     |
-| --------- | ------------------------------------------ | ------------------------ | ---------------------------------------------------------- |
-| Vite      | `i18n-works` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x                               |
-| esbuild   | `@i18n-works/bundler-esbuild`              | `esbuild` `>=0.17.0`     | Supported                                                  |
-| Rollup    | `@i18n-works/bundler-rollup`               | `rollup` `>=4.0.0`       | Supported, tested against 4.71                             |
-| webpack   | `@i18n-works/bundler-webpack`              | `webpack` `>=5.61.0`     | Supported, tested against 5.113                            |
-| rspack    | `@i18n-works/bundler-rspack`               | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7                            |
-| Bun       | `@i18n-works/bundler-bun`                  | `bun` `>=1.2.22`         | Supported                                                  |
-| Parcel 2  | `@i18n-works/bundler-parcel`               | `@parcel/core` `>=2.9.0` | Supported, tested against 2.16.4                           |
-| Turbopack | `@i18n-works/bundler-turbopack`            | `next` `>=15.3.0`        | Supported, tested against 16.5.2                           |
-| Next.js   | `@i18n-works/framework-next`               | `next` `>=15.0.0`        | Supported with webpack (see Turbopack above for Turbopack) |
+| Bundler   | Package                                         | Peer dependency          | Status                                                     |
+| --------- | ----------------------------------------------- | ------------------------ | ---------------------------------------------------------- |
+| Vite      | `i18n-works/vite` or `@i18n-works/bundler-vite` | `vite` `>=4.4.0`         | Supported, tested 4.4 to 8.x                               |
+| esbuild   | `@i18n-works/bundler-esbuild`                   | `esbuild` `>=0.17.0`     | Supported                                                  |
+| Rollup    | `@i18n-works/bundler-rollup`                    | `rollup` `>=4.0.0`       | Supported, tested against 4.71                             |
+| webpack   | `@i18n-works/bundler-webpack`                   | `webpack` `>=5.61.0`     | Supported, tested against 5.113                            |
+| rspack    | `@i18n-works/bundler-rspack`                    | `@rspack/core` `>=2.0.0` | Supported, tested against 2.3.7                            |
+| Bun       | `@i18n-works/bundler-bun`                       | `bun` `>=1.2.22`         | Supported                                                  |
+| Parcel 2  | `@i18n-works/bundler-parcel`                    | `@parcel/core` `>=2.9.0` | Supported, tested against 2.16.4                           |
+| Turbopack | `@i18n-works/bundler-turbopack`                 | `next` `>=15.3.0`        | Supported, tested against 16.5.2                           |
+| Next.js   | `@i18n-works/framework-next`                    | `next` `>=15.0.0`        | Supported with webpack (see Turbopack above for Turbopack) |
 
 `@i18n-works/unplugin` holds the bundler-neutral build logic that the bundler plugins share. `@i18n-works/core` holds shared catalogues and types, `@i18n-works/compiler` holds source extraction and transforms, and `@i18n-works/providers` holds AI providers. See [Packages](../packages/).
 
@@ -83,7 +83,7 @@ Svelte, Vue, Astro and AnalogJS use source/template adapters, and Next.js uses i
 | Web Components   | JavaScript and TypeScript    | None                           | Passes            | Builds                |
 | Plain TypeScript | JavaScript and TypeScript    | None                           | Passes            | Builds                |
 
-Rolldown parses JavaScript and TypeScript, as an optional peer dependency (`>=1.0.0-rc.4`).
+`oxc-parser` parses JavaScript and TypeScript directly inside `@i18n-works/compiler`, with no `rolldown` peer dependency required.
 
 ## CMS integrations
 
@@ -100,7 +100,7 @@ See [Install with WordPress REST](../../getting-started/installation/cms-wordpre
 - **Module-level translations.** Top-level `t()` calls store the locale under the `localStorage` key `i18n-works:locale`, and `setLocale()` reloads the page. See [Delivery modes](../../guides/delivery-modes/#module-level-translations).
 - **CI builds per locale.** A build matrix that runs one locale per job. See [CI builds](../../guides/ci-builds/).
 - **Dev server.** See [Dev server](../../how-it-works/dev-server/).
-- **`vite-i18n` CLI.** The `translate`, `prune`, `stats` and `browse` commands. See [CLI](../../maintenance/cli/), [Prune command](../../maintenance/prune-cli/) and [Browse command](../../maintenance/browse-cli/).
+- **`i18n-works` CLI.** The `translate`, `prune`, `stats` and `browse` commands. See [CLI](../../maintenance/cli/), [Prune command](../../maintenance/prune-cli/) and [Browse command](../../maintenance/browse-cli/).
 
 Source: [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) and the [CLI](https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cli/src) sources.
 

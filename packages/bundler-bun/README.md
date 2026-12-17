@@ -8,7 +8,7 @@ Use this package when your project builds with Bun's bundler. It reads the same 
 bun add -d @i18n-works/bundler-bun i18n-works
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. A Bun build does not use Vite, so no Vite install is needed.
+The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. A Bun build does not use Vite, so no Vite install is needed.
 
 ```ts title="build.ts"
 import i18nWorks from "@i18n-works/bundler-bun";

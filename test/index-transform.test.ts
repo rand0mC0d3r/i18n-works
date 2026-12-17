@@ -146,7 +146,7 @@ describe("transformSource in Astro and Svelte files", () => {
     const code = `---\nimport { t } from "virtual:i18n-works";\n---\n<p>{t("{count} files", { count: 2 })}</p>\n`;
     const out = values(code, "Files.astro");
     expect(
-      out.startsWith('---\nimport { formatMessage as __i18nWorksFormat } from "i18n-works/runtime";'),
+      out.startsWith('---\nimport { formatMessage as __i18nWorksFormat } from "@i18n-works/runtime";'),
     ).toBeTruthy();
     expect(out).toContain('"{count} Dateien"');
   });
@@ -190,7 +190,7 @@ describe("t() calls with values", () => {
     const { code } = transformSource(CODE, "Files.tsx", messages, "de", {
       msg_0: "{count, plural, one {# Datei} other {# Dateien}}",
     });
-    expect(code).toContain('import { formatMessage as __i18nWorksFormat } from "i18n-works/runtime";');
+    expect(code).toContain('import { formatMessage as __i18nWorksFormat } from "@i18n-works/runtime";');
     expect(code).toContain('__i18nWorksFormat("{count, plural, one {# Datei} other {# Dateien}}", "de", { count })');
   });
 

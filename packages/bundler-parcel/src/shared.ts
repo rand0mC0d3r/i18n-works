@@ -1,6 +1,7 @@
+import { createRequire } from "node:module";
 import path from "node:path";
 
-import { RUNTIME_MODULE } from "@i18n-works/compiler";
+import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { createBundlerRunner, loadNativeConfig, RUNTIME_MODULE_ID } from "@i18n-works/unplugin";
 import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/unplugin";
@@ -37,10 +38,19 @@ interface ParcelLoggerLike {
 }
 
 interface ParcelResolveResult {
-  code: string;
+  code?: string;
   filePath: string;
-  invalidateOnEnvChange: string[];
-  invalidateOnFileChange: string[];
+  invalidateOnEnvChange?: string[];
+  invalidateOnFileChange?: string[];
+}
+
+function resolveRuntimePackage(projectRoot: string): string | undefined {
+  const anchor = import.meta.url || path.join(projectRoot, "package.json");
+  try {
+    return createRequire(anchor).resolve(FORMAT_MODULE);
+  } catch {
+    return undefined;
+  }
 }
 
 function parcelReporter(logger: ParcelLoggerLike): Reporter {
@@ -89,6 +99,10 @@ export function createParcelResolver(
   const runner = sharedRunner ?? createBundlerRunner(loadOptions, adapters);
   return new Resolver({
     async resolve({ logger, options, specifier }): Promise<null | ParcelResolveResult> {
+      if (specifier === FORMAT_MODULE) {
+        const filePath = resolveRuntimePackage(options.projectRoot);
+        return filePath === undefined ? null : { filePath };
+      }
       if (specifier !== RUNTIME_MODULE && specifier !== RUNTIME_MODULE_ID) return null;
       const session = await runner.ensureSynced(options.projectRoot, {
         report: parcelReporter(logger),

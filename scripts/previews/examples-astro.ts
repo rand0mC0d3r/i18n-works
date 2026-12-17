@@ -121,7 +121,7 @@ render();
 const ASTRO_BASE = previewPathFor("astro").replace(/\/$/, "");
 
 const ASTRO_CONFIG = `import { defineConfig } from "astro/config";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 
 export default defineConfig({
   base: "${ASTRO_BASE}",

@@ -1,5 +1,13 @@
 # Development diary
 
+## 2026-12-17: Phase 1 package inheritance & bundler-neutral umbrella redesign
+
+- Decoupled `@i18n-works/compiler` from the umbrella package (`FORMAT_MODULE` changed from `"i18n-works/runtime"` to `"@i18n-works/runtime"`), resolved `@i18n-works/runtime` lazily inside `@i18n-works/unplugin` and `@i18n-works/bundler-parcel`, and added `"default"` + `"sideEffects": false` to `@i18n-works/runtime/package.json`.
+- Replaced the `rolldown` peer dependency in `@i18n-works/compiler` (and root `package.json`) with `oxc-parser` as a direct dependency of `@i18n-works/compiler`. In [parcel-plugin.helpers.ts](../test/parcel-plugin.helpers.ts), `oxc-parser` is resolved from `packages/compiler/package.json` as an external native addon because Bun does not hoist sub-package dependencies into root `node_modules`.
+- Moved lazy bundler config loaders (`loadViteConfig`, `loadEsbuildConfig`, `loadRollupConfig`, and bundler-agnostic `loadProjectConfig`) into `@i18n-works/unplugin/src/config-loaders.ts`, removing `@i18n-works/bundler-vite` from `@i18n-works/cli`, `@i18n-works/framework-analog`, and root `i18n-works` `dependencies`.
+- Replaced the `process.env["I18N_WORKS_NEXT"]` side-channel between `@i18n-works/framework-next` and `@i18n-works/unplugin` with an explicit `CreateUnpluginOptions.onlyIndexed` option passed through `createWebpackPlugin({ onlyIndexed: true })`.
+- Made `i18n-works` a bundler-neutral umbrella: dropped the default Vite export on `.`, dropped the `"browser"` condition on `.`, dropped `./tools` and `@i18n-works/core/runtime`, renamed the CLI binary from `vite-i18n` to `i18n-works`, added subpath exports (`./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./client`), and marked all bundler peer dependencies optional.
+
 ## 2026-12-14: `bun lint` requires Bun canary, and npm canary tags differ from `bun --revision`
 
 - Stable Bun `1.4.5` ships `bun fmt` and `bun check` but omits `bun lint`, causing `bun run lint:check` and [package-manifests.test.ts](../test/package-manifests.test.ts) to fail with `error: Script not found "lint"`. Switch back with `bun upgrade --canary`.

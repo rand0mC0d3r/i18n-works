@@ -69,14 +69,14 @@ describe("help and unknown commands", () => {
     "prints usage and exits 0 for %j",
     async (argv) => {
       await expect(runCli(argv)).resolves.toBe(0);
-      expect(printed(vi.mocked(console.log))).toContain("Usage: vite-i18n [command] [options]");
+      expect(printed(vi.mocked(console.log))).toContain("Usage: i18n-works [command] [options]");
     },
   );
 
   it("prints an error and usage and exits 1 for an unknown command", async () => {
     await expect(runCli(["bogus"])).resolves.toBe(1);
     expect(vi.mocked(console.error)).toHaveBeenCalledWith('i18n-works: unknown command "bogus"');
-    expect(printed(vi.mocked(console.error))).toContain("Usage: vite-i18n");
+    expect(printed(vi.mocked(console.error))).toContain("Usage: i18n-works");
   });
 });
 

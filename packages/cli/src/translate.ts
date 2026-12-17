@@ -1,10 +1,9 @@
 import { readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 
-import { loadViteConfig } from "@i18n-works/bundler-vite";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { validateOptions } from "@i18n-works/core";
-import { Syncer } from "@i18n-works/unplugin";
+import { loadProjectConfig, Syncer } from "@i18n-works/unplugin";
 import type { Reporter } from "@i18n-works/unplugin";
 
 import { resolveCatalogLocation } from "./common.js";
@@ -80,7 +79,7 @@ function collectWarnings(): { report: Reporter; warnings: string[] } {
  */
 export async function translate(options: TranslateOptions = {}): Promise<TranslateResult> {
   const { root } = resolveCatalogLocation(options);
-  const config: unknown = await loadViteConfig(root, { command: "build", mode: "production" });
+  const config: unknown = await loadProjectConfig(root, { command: "build", mode: "production" });
   validateOptions(config);
   const force = options.force === true;
   const syncer = new Syncer(

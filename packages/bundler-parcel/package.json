@@ -17,9 +17,9 @@
   },
   "license": "MIT",
   "repository": {
-    "directory": "packages/bundler-parcel",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
+    "directory": "packages/bundler-parcel"
   },
   "files": [
     "dist"
@@ -53,6 +53,7 @@
   "dependencies": {
     "@i18n-works/compiler": "0.1.73",
     "@i18n-works/core": "0.1.73",
+    "@i18n-works/runtime": "0.1.73",
     "@i18n-works/unplugin": "0.1.73",
     "@parcel/plugin": "2.16.4",
     "@parcel/source-map": "2.1.1"

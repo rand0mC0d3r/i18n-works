@@ -75,11 +75,22 @@ function listCommandFiles(args: string[]): string[] {
 }
 
 describe("package manifests", () => {
-  it("keeps framework packages and non-Vite bundlers out of root dependencies", async () => {
+  it("keeps framework and bundler packages out of root dependencies and marks root peers optional", async () => {
     const root = await readManifest("package.json");
     const deps = Object.keys(root.dependencies);
+    const peers = Object.keys(root.peerDependencies);
     expect(deps.filter((name) => name.startsWith("@i18n-works/framework-"))).toStrictEqual([]);
-    expect(deps.filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual(["@i18n-works/bundler-vite"]);
+    expect(deps.filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
+    expect(peers).toStrictEqual(["@rspack/core", "esbuild", "rollup", "vite", "webpack"]);
+    expect(optionalFlags(root, peers)).toStrictEqual([true, true, true, true, true]);
+  });
+
+  it("keeps bundler-vite out of cli dependencies and rolldown out of compiler peers", async () => {
+    const cli = await readManifest("packages/cli/package.json");
+    const compiler = await readManifest("packages/compiler/package.json");
+    expect(Object.keys(cli.dependencies).filter((name) => name.startsWith("@i18n-works/bundler-"))).toStrictEqual([]);
+    expect(Object.keys(compiler.dependencies)).toContain("oxc-parser");
+    expect(Object.keys(compiler.peerDependencies)).toStrictEqual([]);
   });
 
   it("keeps framework adapters out of unplugin dependencies and marks them as optional peers", async () => {
@@ -95,10 +106,12 @@ describe("package manifests", () => {
     expect(optionalFlags(unplugin, peers)).toStrictEqual([true, true, true]);
   });
 
-  it("pins internal @i18n-works/* dependencies to the manifest version", async () => {
-    const root = await readManifest("package.json");
-    const unplugin = await readManifest("packages/unplugin/package.json");
-    for (const manifest of [root, unplugin]) {
+  it("pins internal @i18n-works/* dependencies to the manifest version across all workspace packages", async () => {
+    const packageDirs = (await readdir(path.join(REPO_ROOT, "packages"), { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => `packages/${entry.name}/package.json`);
+    for (const manifestPath of ["package.json", ...packageDirs]) {
+      const manifest = await readManifest(manifestPath);
       const pins = [
         ...internalEntries(manifest.dependencies),
         ...internalEntries(manifest.devDependencies),

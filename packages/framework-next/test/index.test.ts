@@ -1,10 +1,12 @@
-import i18nWorks from "@i18n-works/bundler-webpack";
+import { createWebpackPlugin } from "@i18n-works/bundler-webpack";
 
 import { withI18nWorks } from "../src/index.js";
 import nextLoader from "../src/next-loader.js";
 
 vi.mock(import("@i18n-works/bundler-webpack"), () => ({
-  default: vi.fn<() => { apply: () => void }>((): { apply: () => void } => ({ apply: (): void => undefined })),
+  createWebpackPlugin: vi.fn<() => { apply: () => void }>((): { apply: () => void } => ({
+    apply: (): void => undefined,
+  })),
 }));
 
 const context = {
@@ -19,7 +21,7 @@ describe("withI18nWorks", () => {
     const nextConfig = withI18nWorks();
     const webpackConfig = nextConfig.webpack?.({}, context);
 
-    expect(i18nWorks).toHaveBeenCalledOnce();
+    expect(createWebpackPlugin).toHaveBeenCalledWith({ onlyIndexed: true });
     expect(webpackConfig?.plugins).toHaveLength(1);
     expect((webpackConfig?.plugins?.[0] as undefined | { apply?: unknown })?.apply).toBeTypeOf("function");
   });
@@ -49,7 +51,7 @@ describe("withI18nWorks", () => {
 
     expect(Array.isArray(rules)).toBeTruthy();
     expect(rules).toHaveLength(1);
-    expect(webpackConfig?.resolve?.alias?.["i18n-works/runtime"]).toBeTypeOf("string");
+    expect(webpackConfig?.resolve?.alias?.["@i18n-works/runtime"]).toBeTypeOf("string");
   });
 });
 

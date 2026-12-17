@@ -2,7 +2,7 @@
 
 The Vite plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module in dev and build.
 
-Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) instead, which re-exports this plugin as its default export and also ships the `vite-i18n` CLI. Install `@i18n-works/bundler-vite` directly only when you do not need the CLI.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) instead, which exposes this plugin at `i18n-works/vite` and also ships the `i18n-works` CLI. Install `@i18n-works/bundler-vite` directly only when you want only the standalone Vite plugin.
 
 ```sh
 npm install -D @i18n-works/bundler-vite vite

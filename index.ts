@@ -1,4 +1,3 @@
-export { default } from "@i18n-works/bundler-vite";
 export {
   extractMessages,
   findAdapter,

@@ -79,7 +79,6 @@ describe("turbopack plugin config", () => {
   it("returns Turbopack resolveAlias and loader rules and rejects legacy options", () => {
     const config = i18nWorks();
     expect(config.resolveAlias).toStrictEqual({
-      "i18n-works/runtime": "@i18n-works/runtime",
       "virtual:i18n-works": "@i18n-works/bundler-turbopack/virtual-runtime",
     });
     expect(config.rules?.[TURBOPACK_SOURCE_GLOB]).toBeDefined();

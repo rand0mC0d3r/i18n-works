@@ -31,7 +31,7 @@ function createCompiler(root: string, plugins: RspackPluginInstance[]): Compiler
     mode: "development",
     output: { filename: "bundle.js", path: path.join(root, "dist") },
     plugins,
-    resolve: { alias: { "i18n-works/runtime": path.join(root, "runtime-stub.js") } },
+    resolve: { alias: { "@i18n-works/runtime": path.join(root, "runtime-stub.js") } },
   });
 }
 

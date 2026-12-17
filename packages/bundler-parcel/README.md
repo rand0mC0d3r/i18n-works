@@ -8,7 +8,7 @@ Use this package when your project builds with Parcel 2 instead of Vite. It read
 npm install -D @i18n-works/bundler-parcel parcel i18n-works
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI.
+The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI.
 
 Configure `.parcelrc` at your project root so Parcel runs the i18n-works resolver for `virtual:i18n-works` and transforms JavaScript and TypeScript files before its default transformer:
 

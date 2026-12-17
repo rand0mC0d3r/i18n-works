@@ -39,16 +39,16 @@ Bundler support and framework support are separate. Pick the plugin for your bui
 
 The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime and CLI code are separate `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime` and `@i18n-works/cli` packages. Each bundler has its own plugin package, and all of them share `@i18n-works/unplugin`.
 
-| Bundler   | Plugin package                              |
-| --------- | ------------------------------------------- |
-| Vite      | `i18n-works`, or `@i18n-works/bundler-vite` |
-| esbuild   | `@i18n-works/bundler-esbuild`               |
-| Rollup    | `@i18n-works/bundler-rollup`                |
-| webpack   | `@i18n-works/bundler-webpack`               |
-| rspack    | `@i18n-works/bundler-rspack`                |
-| Bun       | `@i18n-works/bundler-bun`                   |
-| Parcel 2  | `@i18n-works/bundler-parcel`                |
-| Turbopack | `@i18n-works/bundler-turbopack`             |
+| Bundler   | Plugin import / package                                |
+| --------- | ------------------------------------------------------ |
+| Vite      | `i18n-works/vite`, or `@i18n-works/bundler-vite`       |
+| esbuild   | `i18n-works/esbuild`, or `@i18n-works/bundler-esbuild` |
+| Rollup    | `i18n-works/rollup`, or `@i18n-works/bundler-rollup`   |
+| webpack   | `i18n-works/webpack`, or `@i18n-works/bundler-webpack` |
+| rspack    | `i18n-works/rspack`, or `@i18n-works/bundler-rspack`   |
+| Bun       | `i18n-works/bun`, or `@i18n-works/bundler-bun`         |
+| Parcel 2  | `@i18n-works/bundler-parcel`                           |
+| Turbopack | `@i18n-works/bundler-turbopack`                        |
 
 Next.js is supported with Turbopack through `@i18n-works/bundler-turbopack`, or with webpack through `@i18n-works/framework-next`.
 
@@ -73,7 +73,7 @@ The plugin extracts the strings passed to the exposed functions (like `t()`, `tt
 **Imports** - _Use as needed_:
 
 ```ts
-import { tpick } from "i18n-works/tools";
+import { tpick } from "i18n-works/runtime";
 import { t, tauto, tt } from "virtual:i18n-works";
 ```
 

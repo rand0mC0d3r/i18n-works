@@ -99,13 +99,10 @@ Server Components, Client Components and Pages Router modules are ordinary TSX o
 
 ## Virtual module types
 
-Add a declaration file so TypeScript recognizes `virtual:i18n-works`:
+Reference the built-in client declarations so TypeScript recognizes `virtual:i18n-works`:
 
 ```ts title="i18n-works-virtual.d.ts"
-declare module "virtual:i18n-works" {
-  export function t(source: string, values?: Record<string, unknown>): string;
-  export function tt(source: string, values: Record<string, unknown>, context?: string): string;
-}
+/// <reference types="i18n-works/client" />
 ```
 
 ## Runtime delivery

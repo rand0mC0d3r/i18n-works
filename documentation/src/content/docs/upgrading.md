@@ -1,11 +1,21 @@
 ---
 title: Upgrading
-description: Move options to i18n-works.config.js and expect one re-translation after the message fingerprint change.
+description: Breaking entry-point, CLI binary, and runtime import changes when upgrading i18n-works.
 icon: up-arrow
 ---
 
+## Bundler-neutral umbrella, CLI rename, and runtime imports
+
+- **Vite plugin import moved to `i18n-works/vite`.** `i18n-works` is now bundler-neutral and no longer has a default Vite export on `.`. Update `import i18nWorks from "i18n-works"` to `import i18nWorks from "i18n-works/vite"`. Other bundlers can also import directly from `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun` without pulling in Vite.
+- **CLI binary renamed from `vite-i18n` to `i18n-works`.** Replace `npx vite-i18n` / `vite-i18n` in scripts and CI with `npx i18n-works` / `i18n-works`.
+- **Runtime helpers consolidated under `i18n-works/runtime` and `@i18n-works/runtime`.** The duplicate `i18n-works/tools` and `@i18n-works/core/runtime` subpaths have been removed. Update imports such as `import { tpick } from "i18n-works/tools"` to `import { tpick } from "i18n-works/runtime"` (or `from "i18n-works"` for `tpick`).
+- **Virtual module types available via `i18n-works/client`.** Add `/// <reference types="i18n-works/client" />` in a `.d.ts` file (or `"types": ["i18n-works/client"]` in `tsconfig.json`) instead of manually declaring `virtual:i18n-works`.
+- **No `rolldown` peer dependency.** `@i18n-works/compiler` now uses `oxc-parser` directly; remove manual `rolldown` installs added only for `i18n-works`.
+
+## Earlier migrations
+
 Options moved from `i18nWorks({...})` in `vite.config.ts` to `i18n-works.config.js`. Move the object to the config file's default export and change the call to `i18nWorks()`. The plugin throws if it still receives an argument.
 
-Message matching now uses a fingerprint of the source text alone, so every stored entry stops matching once and gets a new ID. The first build after upgrading re-translates every message and calls your provider again, which costs API spend. The old flat locale files and `*.sources.json` sidecars are not read and are deleted. Registry entries from before the upgrade become orphans and are pruned after `orphanRetentionMinutes`.
+Message matching uses a fingerprint of the source text alone, so every stored entry stops matching once and gets a new ID. The first build after upgrading re-translates every message and calls your provider again, which costs API spend. The old flat locale files and `*.sources.json` sidecars are not read and are deleted. Registry entries from before the upgrade become orphans and are pruned after `orphanRetentionMinutes`.
 
 This page covers the changes that need action. For a complete list, read the **BREAKING CHANGES** section of each [GitHub Release](https://github.com/rand0mC0d3r/i18n-works/releases). [Versioning and releases](../reference/versioning/) explains how a breaking change sets the version number.

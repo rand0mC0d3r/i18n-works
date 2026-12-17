@@ -4,20 +4,11 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    // The generated runtime module imports the package's own `./runtime` subpath. Point it at the source so tests that
-    // Load generated modules from temporary directories can resolve it.
+    // Point workspace package specifiers at their TypeScript sources during Vitest runs.
     alias: [
-      {
-        find: /^i18n-works\/runtime$/u,
-        replacement: fileURLToPath(new URL("./packages/runtime/src/index.ts", import.meta.url)),
-      },
       {
         find: /^@i18n-works\/core$/u,
         replacement: fileURLToPath(new URL("./packages/core/src/index.ts", import.meta.url)),
-      },
-      {
-        find: /^@i18n-works\/core\/runtime$/u,
-        replacement: fileURLToPath(new URL("./packages/core/src/runtime/index.ts", import.meta.url)),
       },
       {
         find: /^@i18n-works\/runtime$/u,

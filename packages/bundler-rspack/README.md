@@ -8,7 +8,7 @@ Use this package when your project builds with rspack instead of Vite. It reads 
 npm install -D @i18n-works/bundler-rspack @rspack/core i18n-works
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. Resolve `i18n-works/runtime` from `node_modules` as usual; rspack needs no extra resolver for it.
+The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Resolve `i18n-works/runtime` from `node_modules` as usual; rspack needs no extra resolver for it.
 
 ```js title="rspack.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rspack";

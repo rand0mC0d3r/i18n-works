@@ -8,7 +8,7 @@ Use this package when your project builds with esbuild instead of Vite. It reads
 npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `vite-i18n` CLI. The package also lists Vite as a peer dependency, which npm installs automatically. An esbuild build does not use Vite.
+The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. The package also lists Vite as a peer dependency, which npm installs automatically. An esbuild build does not use Vite.
 
 ```js title="build.mjs"
 import i18nWorks from "@i18n-works/bundler-esbuild";

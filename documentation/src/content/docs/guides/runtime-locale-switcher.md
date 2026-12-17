@@ -18,7 +18,7 @@ Keep `i18nWorks()` before your framework's Vite plugin in `vite.config.ts`. Reac
 ```ts
 // vite.config.ts
 import react from "@vitejs/plugin-react";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 
 export default { plugins: [i18nWorks(), react()] }; // keep i18nWorks before the framework plugin
 ```

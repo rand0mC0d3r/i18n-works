@@ -89,7 +89,7 @@ const FRAMEWORKS = [
 /** Returns the config snippet for step 2. Astro gets astro.config.mjs; other frameworks get vite.config.ts. */
 function configSnippet(framework) {
   const plugins = ["i18nWorks()"];
-  const imports = [`import i18nWorks from "${PACKAGE_NAME}";`];
+  const imports = [`import i18nWorks from "${PACKAGE_NAME}/vite";`];
   if (framework?.dependency === "astro") {
     return [
       "// astro.config.mjs",

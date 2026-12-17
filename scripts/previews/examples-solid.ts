@@ -122,7 +122,7 @@ const SOLID_TSCONFIG = `${JSON.stringify(
   2,
 )}\n`;
 
-const SOLID_VITE_CONFIG = `import i18nWorks from "i18n-works";
+const SOLID_VITE_CONFIG = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 

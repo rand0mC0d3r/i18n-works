@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 

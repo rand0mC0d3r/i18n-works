@@ -1,18 +1,18 @@
 ---
 title: createLocaleLoader()
-description: Examples of using createLocaleLoader() and the LocaleLoader type from i18n-works/tools to lazily load, cache, and prime locale catalogues.
+description: Examples of using createLocaleLoader() and the LocaleLoader type from i18n-works/runtime to lazily load, cache, and prime locale catalogues.
 icon: cloud-download
 ---
 
 `createLocaleLoader()` builds an async, LRU-cached catalogue loader from a map of per-locale dynamic import functions. It falls back to a default locale when an unknown code is requested, unwraps `{ default }` module exports, never caches failed loads, and exposes `.prime(locale, catalog)` to pre-populate the cache.
 
-Import it from `i18n-works/tools` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
 
 ## Signature
 
 ```ts
-import { createLocaleLoader } from "i18n-works/tools";
-import type { LocaleLoader } from "i18n-works/tools";
+import { createLocaleLoader } from "i18n-works/runtime";
+import type { LocaleLoader } from "i18n-works/runtime";
 
 type LocaleLoader = () => Promise<Record<string, string> | { default: Record<string, string> }>;
 
@@ -29,8 +29,8 @@ function createLocaleLoader(
 Pass a table of dynamic imports keyed by locale code. Repeated calls for the same locale share a single cached promise:
 
 ```ts title="src/catalog-loader.ts"
-import { createLocaleLoader } from "i18n-works/tools";
-import type { LocaleLoader } from "i18n-works/tools";
+import { createLocaleLoader } from "i18n-works/runtime";
+import type { LocaleLoader } from "i18n-works/runtime";
 
 const loaders: Record<string, LocaleLoader> = {
   en: () => import("./catalogs/en.json"),
@@ -50,7 +50,7 @@ const fallback = await loadCatalog("ja"); // unknown locale -> loads "en"
 Use `.prime(locale, catalog)` to inject an already-available catalogue (such as server-inlined initial messages or WebSocket/HMR updates) so `loadCatalog(locale)` resolves immediately without triggering a network request:
 
 ```ts title="src/hydrate-catalog.ts"
-import { createLocaleLoader } from "i18n-works/tools";
+import { createLocaleLoader } from "i18n-works/runtime";
 
 const loadCatalog = createLocaleLoader(
   {
@@ -72,7 +72,7 @@ const messages = await loadCatalog("de"); // resolves immediately, no fetch()
 Failed loads are automatically removed from the cache so a subsequent call tries the loader again:
 
 ```ts title="src/retry-load.ts"
-import { createLocaleLoader } from "i18n-works/tools";
+import { createLocaleLoader } from "i18n-works/runtime";
 
 const loadCatalog = createLocaleLoader({
   en: () => fetch("/locales/en.json").then((r) => r.json() as Promise<Record<string, string>>),

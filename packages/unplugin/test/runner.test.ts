@@ -64,7 +64,9 @@ describe("createBundlerRunner", () => {
     const runner = createBundlerRunner();
     const session = await runner.ensureSynced(root);
 
-    expect(runner.loadRuntimeCode(session)).toContain(path.join(root, ".i18n-works", "locales", "de.json"));
+    expect(runner.loadRuntimeCode(session)).toContain(
+      JSON.stringify(path.join(root, ".i18n-works", "locales", "de.json")),
+    );
     expect(runner.loadRuntimeCode(session, { relativeTo: root })).toContain('import("./.i18n-works/locales/de.json")');
     expect(runner.loadRuntimeCode(session, { relativeTo: path.join(root, "src") })).toContain(
       'import("../.i18n-works/locales/de.json")',

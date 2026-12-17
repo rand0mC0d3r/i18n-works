@@ -11,7 +11,7 @@ function analyzerPlugins(): VisualizerPlugin[] {
 export default defineConfig({
   clean: true,
   dts: true,
-  entry: ["src/index.ts", "src/runtime/index.ts"],
+  entry: ["src/index.ts"],
   failOnWarn: true,
   fixedExtension: false,
   format: "esm",

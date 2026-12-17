@@ -66,6 +66,6 @@ resolveSupported(["ja", "ko"]); // "en" (falls back to sourceLocale)
 
 ## Related
 
-- [`resolveLocale()`](../resolve-locale/) — standalone version from `i18n-works/tools` where you supply `supported` and `fallback`
+- [`resolveLocale()`](../resolve-locale/) — standalone version from `i18n-works/runtime` where you supply `supported` and `fallback`
 - [`setLocale()`](../set-locale/) — activate the resolved locale
 - [`locales`](../locales/) — the array of supported locales matched against

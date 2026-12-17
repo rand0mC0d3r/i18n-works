@@ -52,7 +52,6 @@ export default function i18nWorks(...legacyOptions: never[]): TurbopackOptions {
   }
   return {
     resolveAlias: {
-      "i18n-works/runtime": "@i18n-works/runtime",
       "virtual:i18n-works": VIRTUAL_RUNTIME_SPECIFIER,
     },
     rules: {

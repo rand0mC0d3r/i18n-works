@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
 import vue from "@vitejs/plugin-vue";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig(() => {

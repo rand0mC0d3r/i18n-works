@@ -13,14 +13,14 @@ const HELP_COMMANDS = new Set(["--help", "-h", "help"]);
 /** The command that runs when none is given, or when the arguments start with an option. */
 const DEFAULT_COMMAND = "browse";
 
-const USAGE = `Usage: vite-i18n [command] [options]
+const USAGE = `Usage: i18n-works [command] [options]
 
 Commands:
   prune    Remove orphaned registry entries and the locale files and keys they leave behind
   browse   Browse the translation files in an interactive terminal, with registry counts and coverage (default)
 
 Options shared by every command:
-  --root <dir>        Vite root that holds ${CONFIG_FILE_NAME} (default: the current directory)
+  --root <dir>        Project root that holds ${CONFIG_FILE_NAME} (default: the current directory)
   --directory <dir>   Catalogue directory, relative to --root (default: ${DEFAULT_CATALOG_DIRECTORY})
 
 prune:
@@ -108,9 +108,9 @@ async function runPrune(args: string[]): Promise<void> {
 }
 
 /**
- * Runs the `vite-i18n` command line with the arguments after the program name, and returns the exit code. Prints output
- * and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`. `adapters`
- * are the framework adapters that `browse` uses when it translates messages in framework files.
+ * Runs the `i18n-works` command line with the arguments after the program name, and returns the exit code. Prints
+ * output and errors itself. Errors are printed to stderr and give exit code 1. It never sets `process.exitCode`.
+ * `adapters` are the framework adapters that `browse` uses when it translates messages in framework files.
  */
 export async function runCli(argv: string[], adapters?: readonly SourceAdapter[]): Promise<number> {
   const [first = "", ...rest] = argv;

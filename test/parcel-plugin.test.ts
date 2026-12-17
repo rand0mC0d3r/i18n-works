@@ -92,6 +92,13 @@ describe("parcel plugin resolver", () => {
       resolver.resolve({ logger, options: { projectRoot: root }, specifier: "./local.js" }),
     ).resolves.toBeNull();
 
+    const runtimeResolved = await resolver.resolve({
+      logger,
+      options: { projectRoot: root },
+      specifier: "@i18n-works/runtime",
+    });
+    expect(runtimeResolved?.filePath).toMatch(/runtime/u);
+
     const resolved = await resolver.resolve({
       logger,
       options: { projectRoot: root },
@@ -216,14 +223,18 @@ describe("parcel plugin end-to-end build", () => {
   });
 
   it("bundles a real Parcel 2 project in both build and runtime delivery modes", async () => {
-    await symlink(fileURLToPath(new URL("../node_modules", import.meta.url)), path.join(root, "node_modules"), "dir");
+    await symlink(
+      fileURLToPath(new URL("../node_modules", import.meta.url)),
+      path.join(root, "node_modules"),
+      process.platform === "win32" ? "junction" : "dir",
+    );
     const { resolverPath, transformerPath } = await buildParcelPlugins(root);
     await writeFile(path.join(root, "runtime-stub.js"), RUNTIME_STUB);
     await writeFile(path.join(root, ".parcelrc"), JSON.stringify(createParcelrc(root, resolverPath, transformerPath)));
     await writeFile(
       path.join(root, "package.json"),
       JSON.stringify({
-        alias: { "i18n-works/runtime": "./runtime-stub.js" },
+        alias: { "@i18n-works/runtime": "./runtime-stub.js" },
         name: "parcel-e2e",
         private: true,
         type: "module",

@@ -1,17 +1,17 @@
 ---
 title: resolveLocale()
-description: Examples of using resolveLocale() from i18n-works/tools to match preferred BCP 47 language tags against supported locales.
+description: Examples of using resolveLocale() from i18n-works/runtime to match preferred BCP 47 language tags against supported locales.
 icon: approve-check
 ---
 
 `resolveLocale()` picks the best supported locale for an ordered list of preferred language tags (such as `navigator.languages` or a parsed HTTP `Accept-Language` header). For each candidate in priority order, it prefers an exact case-insensitive match over a base-language match, returning `fallback` when nothing matches.
 
-Import it from `i18n-works/tools` (or `i18n-works/runtime`). If you want to match against the current build's configured locales automatically, see [`resolveSupported()`](../resolve-supported/).
+Import it from `i18n-works/runtime` (or `i18n-works/runtime`). If you want to match against the current build's configured locales automatically, see [`resolveSupported()`](../resolve-supported/).
 
 ## Signature
 
 ```ts
-import { resolveLocale } from "i18n-works/tools";
+import { resolveLocale } from "i18n-works/runtime";
 
 function resolveLocale(
   preferred: string[],
@@ -23,7 +23,7 @@ function resolveLocale(
 ## Basic locale matching
 
 ```ts title="src/match-locale.ts"
-import { resolveLocale } from "i18n-works/tools";
+import { resolveLocale } from "i18n-works/runtime";
 
 // Exact match (case-insensitive)
 resolveLocale(["pt-br"], ["en", "pt-BR"]); // "pt-BR"
@@ -43,7 +43,7 @@ resolveLocale(["zh-Hans"], ["de", "fr"], "de"); // "de"
 Use `resolveLocale()` on the server or in edge middleware to pick a redirect or SSR locale:
 
 ```ts title="src/accept-language.ts"
-import { resolveLocale } from "i18n-works/tools";
+import { resolveLocale } from "i18n-works/runtime";
 
 const SUPPORTED = ["en", "de", "fr", "pt-BR"];
 
@@ -69,7 +69,7 @@ export function pickRequestLocale(acceptLanguage: string | null): string {
 ## Combining with `createLocaleLoader()`
 
 ```ts title="src/custom-runtime.ts"
-import { createLocaleLoader, resolveLocale } from "i18n-works/tools";
+import { createLocaleLoader, resolveLocale } from "i18n-works/runtime";
 
 const supported = ["en", "de", "fr"];
 const loadCatalog = createLocaleLoader(

@@ -12,7 +12,7 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the Turbopack plugin
 
-Install the plugin and the `i18n-works` package in your Next.js project. The `i18n-works` package provides the runtime helpers and the `vite-i18n` CLI:
+Install the plugin and the `i18n-works` package in your Next.js project. The `i18n-works` package provides the runtime helpers and the `i18n-works` CLI:
 
 ```sh
 npm install -D @i18n-works/bundler-turbopack i18n-works
@@ -65,17 +65,10 @@ export default {
 
 ## Virtual module types
 
-Add a declaration file so TypeScript recognizes `virtual:i18n-works`:
+Reference the built-in client declarations so TypeScript recognizes `virtual:i18n-works`:
 
 ```ts title="i18n-works-virtual.d.ts"
-declare module "virtual:i18n-works" {
-  export const locales: string[];
-  export function getLocale(): string;
-  export function setLocale(locale: string): Promise<void>;
-  export function subscribe(listener: (locale: string) => void): () => void;
-  export function t(source: string, values?: Record<string, unknown>): string;
-  export function tt(source: string, values: Record<string, unknown>, context?: string): string;
-}
+/// <reference types="i18n-works/client" />
 ```
 
 ## Use t() in your code
@@ -97,7 +90,7 @@ Server Components, Client Components and Pages Router modules are ordinary TSX o
 
 ## Scripts and cold builds
 
-Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` imports against files present when the build starts, run `npx vite-i18n translate` once (or commit `.i18n-works/`) before your first `next build` on a clean checkout:
+Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` imports against files present when the build starts, run `npx i18n-works translate` once (or commit `.i18n-works/`) before your first `next build` on a clean checkout:
 
 ```json title="package.json"
 {

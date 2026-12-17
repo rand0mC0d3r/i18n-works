@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { RUNTIME_MODULE } from "@i18n-works/compiler";
+import { FORMAT_MODULE, RUNTIME_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { configFilePath, hashContent } from "@i18n-works/core";
 import { createUnplugin } from "unplugin";
@@ -27,6 +28,17 @@ import type { TransformOutput } from "./transform.js";
 
 /** Bundlers without a config hook load their options as the CLI loads them: a production build. */
 const BUILD_ENV: LoadEnv = { command: "build", mode: "production" };
+
+/** Optional behavior flags for {@link createI18nWorksUnplugin}. */
+export interface CreateUnpluginOptions {
+  /** When true, only transform files that already have indexed messages (used by Next.js webpack integration). */
+  onlyIndexed?: boolean;
+}
+
+/** Resolves `@i18n-works/runtime` lazily so transformed files resolve without hoisting or umbrella dependencies. */
+function resolveRuntimePackage(): string | undefined {
+  return typeof import.meta.resolve === "function" ? fileURLToPath(import.meta.resolve(FORMAT_MODULE)) : undefined;
+}
 
 /** The parts of a webpack or rspack compiler that the plugin reads. Both expose them under `options`. */
 interface CompilerLike {
@@ -254,17 +266,14 @@ function rollupOverrides(session: PluginSession, reload: () => Promise<void>): N
 }
 
 /**
- * Builds the i18n-works plugin for Vite, esbuild, Rollup, webpack and rspack. The options come from `loadOptions`,
- * which each bundler entry point points at its config file. Tests pass their own loader so they can use provider
- * objects that a config file cannot hold. `adapters` parse the framework files, such as Svelte or Astro components,
- * that the plugin translates.
- *
- * Vite loads and validates the options in its `config` hook, so a bad configuration stops Vite before the build starts.
- * The other bundlers have no hook that runs before setup, so their options are loaded on the first build.
+ * Builds the i18n-works plugin for Vite, esbuild, Rollup, webpack, rspack and Bun. Options come from `loadOptions`,
+ * while `adapters` parse framework files (such as Svelte or Astro components). Vite validates options in its `config`
+ * hook; other bundlers load them on the first build.
  */
 export function createI18nWorksUnplugin(
   loadOptions: OptionsLoader,
   adapters: readonly SourceAdapter[] = [],
+  options: CreateUnpluginOptions = {},
 ): UnpluginInstance<undefined, false> {
   return createUnplugin<undefined, false>((): UnpluginOptions => {
     const session = createSession(adapters);
@@ -288,13 +297,15 @@ export function createI18nWorksUnplugin(
       loadInclude: (id): boolean => id === RUNTIME_MODULE_ID,
       name: "i18n-works",
       resolveId(id): string | undefined {
-        return id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID ? RUNTIME_MODULE_ID : undefined;
+        if (id === RUNTIME_MODULE || id === RUNTIME_MODULE_ID) return RUNTIME_MODULE_ID;
+        if (id === FORMAT_MODULE) return resolveRuntimePackage();
+        return undefined;
       },
       rollup: rollupOverrides(session, reload),
       rspack: compilerOverride(session),
       transform: transformCode,
       transformInclude(id): boolean {
-        if (process.env["I18N_WORKS_NEXT"] !== "1") return true;
+        if (options.onlyIndexed !== true) return true;
         const syncer = Reflect.get(session, "syncer") as Syncer | undefined;
         return syncer?.state.fileMessages.has(id.split("?")[0]) ?? false;
       },

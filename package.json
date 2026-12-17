@@ -37,12 +37,13 @@
     "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "bin": {
-    "vite-i18n": "./dist/cli/bin.js"
+    "i18n-works": "./dist/cli/bin.js"
   },
   "workspaces": [
     "packages/*"
   ],
   "files": [
+    "client.d.ts",
     "dist",
     "llms.txt"
   ],
@@ -55,23 +56,43 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "browser": {
-        "types": "./dist/runtime.d.ts",
-        "import": "./dist/runtime.js"
-      },
       "import": "./dist/index.js"
     },
-    "./runtime": {
-      "types": "./dist/runtime.d.ts",
-      "import": "./dist/runtime.js"
-    },
-    "./tools": {
-      "types": "./dist/runtime.d.ts",
-      "import": "./dist/runtime.js"
+    "./bun": {
+      "types": "./dist/bun.d.ts",
+      "import": "./dist/bun.js"
     },
     "./cli": {
       "types": "./dist/cli.d.ts",
       "import": "./dist/cli.js"
+    },
+    "./client": {
+      "types": "./client.d.ts"
+    },
+    "./esbuild": {
+      "types": "./dist/esbuild.d.ts",
+      "import": "./dist/esbuild.js"
+    },
+    "./rollup": {
+      "types": "./dist/rollup.d.ts",
+      "import": "./dist/rollup.js"
+    },
+    "./rspack": {
+      "types": "./dist/rspack.d.ts",
+      "import": "./dist/rspack.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js",
+      "default": "./dist/runtime.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
+    "./webpack": {
+      "types": "./dist/webpack.d.ts",
+      "import": "./dist/webpack.js"
     }
   },
   "scripts": {
@@ -94,12 +115,11 @@
     "lint:package-json:fix": "bun --config=scripts/package-json.bunfig.toml lint --fix --config scripts/package-json.eslint.config.mjs",
     "prepublishOnly": "bun run build",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage --coverage.include='index.ts' --coverage.include='runtime.ts' --coverage.include='cli.ts' --coverage.include='cli/**/*.ts' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
+    "test:coverage": "vitest run --coverage --coverage.include='index.ts' --coverage.include='runtime.ts' --coverage.include='cli.ts' --coverage.include='cli/**/*.ts' --coverage.include='vite.ts' --coverage.include='esbuild.ts' --coverage.include='rollup.ts' --coverage.include='webpack.ts' --coverage.include='rspack.ts' --coverage.include='bun.ts' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
     "typecheck": "tsc --noEmit",
     "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
   },
   "dependencies": {
-    "@i18n-works/bundler-vite": "0.1.73",
     "@i18n-works/cli": "0.1.73",
     "@i18n-works/compiler": "0.1.73",
     "@i18n-works/core": "0.1.73",
@@ -114,6 +134,7 @@
     "@i18n-works/bundler-rollup": "0.1.73",
     "@i18n-works/bundler-rspack": "0.1.73",
     "@i18n-works/bundler-turbopack": "0.1.73",
+    "@i18n-works/bundler-vite": "0.1.73",
     "@i18n-works/bundler-webpack": "0.1.73",
     "@i18n-works/framework-astro": "0.1.73",
     "@i18n-works/framework-svelte": "0.1.73",
@@ -130,7 +151,6 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.56.2",
-    "rolldown": "1.5.1",
     "rollup": "4.71.1",
     "svelte": "5.61.1",
     "tsdown": "0.23.10",
@@ -141,8 +161,28 @@
     "webpack": "5.113.0"
   },
   "peerDependencies": {
-    "rolldown": ">=1.0.0-rc.4",
-    "vite": ">=4.4.0"
+    "@rspack/core": ">=2.0.0",
+    "esbuild": ">=0.17.0",
+    "rollup": ">=4.0.0",
+    "vite": ">=4.4.0",
+    "webpack": ">=5.61.0"
+  },
+  "peerDependenciesMeta": {
+    "@rspack/core": {
+      "optional": true
+    },
+    "esbuild": {
+      "optional": true
+    },
+    "rollup": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "webpack": {
+      "optional": true
+    }
   },
   "overrides": {
     "@lezer/lr": "1.4.13"

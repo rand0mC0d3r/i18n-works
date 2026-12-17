@@ -4,9 +4,13 @@
       "entry": ["scripts/check.ts", "scripts/previews/build.ts"],
       "project": ["test/**/*.ts", "scripts/**/*.ts", "*.ts"]
     },
+    "packages/bundler-parcel": {
+      "ignoreDependencies": ["@i18n-works/runtime"],
+      "project": ["src/**/*.ts", "*.ts"]
+    },
     "packages/bundler-turbopack": {
       "ignoreDependencies": ["@i18n-works/runtime"],
-      "project": ["src/**/*.ts", "test/**/*.ts", "*.ts"]
+      "project": ["src/**/*.ts", "*.ts"]
     },
     "packages/cli": {
       "entry": ["scripts/render-browse-photos.ts"],

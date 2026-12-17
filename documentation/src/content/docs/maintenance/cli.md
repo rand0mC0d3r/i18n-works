@@ -1,10 +1,10 @@
 ---
 title: Command-line tool
-description: The vite-i18n command-line tool, its prune and browse subcommands, and the programmatic API exported from i18n-works/cli.
+description: The i18n-works command-line tool, its prune and browse subcommands, and the programmatic API exported from i18n-works/cli.
 icon: laptop
 ---
 
-The package ships one bin, `vite-i18n`, with two subcommands: [prune](../prune-cli/) and [browse](../browse-cli/). Run them from the project with `npx vite-i18n <command>` and the options on each page. With no command, `npx vite-i18n` runs `browse`, and so does `npx vite-i18n --source-locale de`, which gives options without a command.
+The package ships one bin, `i18n-works`, with two subcommands: [prune](../prune-cli/) and [browse](../browse-cli/). Run them from the project with `npx i18n-works <command>` and the options on each page. With no command, `npx i18n-works` runs `browse`, and so does `npx i18n-works --source-locale de`, which gives options without a command.
 
 The same functions are exported from `i18n-works/cli` for scripts and tooling. They take the options as an object, return data, and never read `process.argv`, set `process.exitCode`, or print on their own:
 

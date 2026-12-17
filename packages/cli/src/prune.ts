@@ -2,7 +2,6 @@ import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 
-import { loadViteConfig } from "@i18n-works/bundler-vite";
 import {
   DEFAULT_ORPHAN_RETENTION_MINUTES,
   loadRegistry,
@@ -14,6 +13,7 @@ import {
   writeLocaleFile,
 } from "@i18n-works/core";
 import type { LocaleFile, Registry, RegistryEntry } from "@i18n-works/core";
+import { loadProjectConfig } from "@i18n-works/unplugin";
 
 import { consoleWarning, listLocaleFiles, resolveCatalogLocation } from "./common.js";
 import type { CatalogOptions } from "./common.js";
@@ -62,7 +62,7 @@ export async function planPrune(options: PruneOptions = {}): Promise<PrunePlan> 
   }
   const retentionMinutes = options.retentionMinutes ?? DEFAULT_ORPHAN_RETENTION_MINUTES;
   if (!(retentionMinutes >= 0)) throw new Error("retentionMinutes must be a number of minutes, 0 or more");
-  const config = await loadViteConfig(root, { command: "build", mode: "production" });
+  const config = await loadProjectConfig(root, { command: "build", mode: "production" });
   validateOptions(config);
   const configuredLocales = new Set([config.sourceLocale ?? "en", ...config.locales]);
   const registry = await loadRegistry(registryFile, onWarning);

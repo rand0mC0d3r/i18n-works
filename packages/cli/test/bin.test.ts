@@ -3,7 +3,7 @@ import { runCli } from "../src/run.js";
 const cli = vi.hoisted(() => ({ runCli: vi.fn<() => Promise<number>>(() => Promise.resolve(0)) }));
 vi.mock(import("../src/run.js"), () => ({ runCli: cli.runCli }));
 
-describe("vite-i18n bin", () => {
+describe("i18n-works bin", () => {
   afterEach(() => {
     process.exitCode = undefined;
     vi.clearAllMocks();
@@ -12,7 +12,7 @@ describe("vite-i18n bin", () => {
 
   it("runs the command with the arguments after the program name and sets the exit code", async () => {
     const { argv } = process;
-    process.argv = ["node", "vite-i18n", "browse", "--list", "--json"];
+    process.argv = ["node", "i18n-works", "browse", "--list", "--json"];
     vi.mocked(runCli).mockResolvedValueOnce(3);
     try {
       await import("../src/bin.js");

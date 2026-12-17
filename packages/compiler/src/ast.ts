@@ -1,7 +1,7 @@
-import { parseSync } from "rolldown/utils";
-import type { ESTree } from "rolldown/utils";
+import { parseSync } from "oxc-parser";
+import type { Node as OxcNode, StringLiteral as OxcStringLiteral } from "oxc-parser";
 
-export type Node = ESTree.Node;
+export type Node = OxcNode;
 /** A parsed file, ready for AST traversal. */
 export interface ParsedSource {
   regions: SourceRegion[];
@@ -18,7 +18,7 @@ export interface SourceRegion {
   offset: number;
   root: Node;
 }
-export type StringLiteral = ESTree.StringLiteral;
+export type StringLiteral = OxcStringLiteral;
 
 /** Callback invoked by {@link walk} for every node, with its ancestors. Returning `false` skips the node's children. */
 export type Visitor = (node: Node, ancestors: Ancestors) => boolean | void;

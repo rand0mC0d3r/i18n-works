@@ -1,18 +1,18 @@
 ---
 title: formatMessage()
-description: Examples of using formatMessage() and the MessageValues type from i18n-works/tools to format ICU MessageFormat strings directly.
+description: Examples of using formatMessage() and the MessageValues type from i18n-works/runtime to format ICU MessageFormat strings directly.
 icon: pen
 ---
 
 `formatMessage()` formats an [ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/) string for a given locale and values object. It is the browser-safe formatter used by compiled [`t()`](../t/) calls, and you can call it directly when formatting dynamic or server-supplied ICU strings outside the compiler.
 
-Import it from `i18n-works/tools` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
 
 ## Signature
 
 ```ts
-import { formatMessage } from "i18n-works/tools";
-import type { MessageValues } from "i18n-works/tools";
+import { formatMessage } from "i18n-works/runtime";
+import type { MessageValues } from "i18n-works/runtime";
 
 function formatMessage(message: string, locale: string, values: MessageValues): string;
 ```
@@ -22,7 +22,7 @@ function formatMessage(message: string, locale: string, values: MessageValues): 
 ## Plurals and interpolation
 
 ```ts title="src/format-examples.ts"
-import { formatMessage } from "i18n-works/tools";
+import { formatMessage } from "i18n-works/runtime";
 
 formatMessage("Hello, {name}!", "en", { name: "Ada" });
 // "Hello, Ada!"
@@ -39,7 +39,7 @@ formatMessage("{count, plural, one {# Datei} other {# Dateien}}", "de", { count:
 Use `number, currency` to format using a default currency inferred from the locale's region, or pass a 3-letter ISO currency code such as `EUR` or `JPY`:
 
 ```ts title="src/pricing.ts"
-import { formatMessage } from "i18n-works/tools";
+import { formatMessage } from "i18n-works/runtime";
 
 formatMessage("Price: {price, number, currency}", "en-US", { price: 129.99 });
 // "Price: $129.99"
@@ -59,8 +59,8 @@ formatMessage("Progress: {ratio, number, percent}", "en", { ratio: 0.75 });
 Wrap `formatMessage()` with the active runtime locale from [`getLocale()`](../get-locale/):
 
 ```ts title="src/notifications.ts"
-import { formatMessage } from "i18n-works/tools";
-import type { MessageValues } from "i18n-works/tools";
+import { formatMessage } from "i18n-works/runtime";
+import type { MessageValues } from "i18n-works/runtime";
 import { getLocale } from "virtual:i18n-works";
 
 export function formatServerNotice(template: string, values: MessageValues): string {

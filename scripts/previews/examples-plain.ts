@@ -11,7 +11,7 @@ import {
 } from "./shared";
 import type { GeneratedExample } from "./types";
 
-const PLAIN_VITE_CONFIG = `import i18nWorks from "i18n-works";
+const PLAIN_VITE_CONFIG = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({

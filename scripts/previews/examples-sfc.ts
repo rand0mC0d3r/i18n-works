@@ -194,7 +194,7 @@ createApp(App).mount("#root");
 
 function viteConfig(importLine: string, pluginsExpr: string): string {
   return `${importLine}
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({

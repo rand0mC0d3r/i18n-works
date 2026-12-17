@@ -21,7 +21,7 @@ The plugin extracts the strings passed to the exposed functions (like `t()`, `tt
 **Imports** - _Use as needed_:
 
 ```ts
-import { tpick } from "i18n-works/tools";
+import { tpick } from "i18n-works/runtime";
 import { t, tauto, tt } from "virtual:i18n-works";
 ```
 
