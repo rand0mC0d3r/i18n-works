@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/cli",
-  "version": "0.1.73",
+  "version": "1.0.0",
   "description": "Command-line tools for i18n-works",
   "keywords": [
     "i18n",
@@ -10,9 +10,9 @@
   ],
   "license": "MIT",
   "repository": {
+    "directory": "packages/cli",
     "type": "git",
-    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git",
-    "directory": "packages/cli"
+    "url": "git+https://github.com/rand0mC0d3r/i18n-works.git"
   },
   "bin": {
     "i18n-works": "./dist/bin.js"
@@ -37,9 +37,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "0.1.73",
-    "@i18n-works/core": "0.1.73",
-    "@i18n-works/unplugin": "0.1.73"
+    "@i18n-works/compiler": "1.0.0",
+    "@i18n-works/core": "1.0.0",
+    "@i18n-works/unplugin": "1.0.0"
   },
   "devDependencies": {
     "rollup-plugin-visualizer": "7.3.0",
