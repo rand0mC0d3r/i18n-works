@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/unplugin",
-  "version": "0.1.72",
+  "version": "0.1.73",
   "description": "Bundler-neutral i18n-works build logic built on unplugin, shared by the Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack plugins",
   "keywords": [
     "bundler",
@@ -47,10 +47,10 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "0.1.72",
-    "@i18n-works/core": "0.1.72",
-    "@i18n-works/providers": "0.1.72",
-    "@i18n-works/runtime": "0.1.72",
+    "@i18n-works/compiler": "0.1.73",
+    "@i18n-works/core": "0.1.73",
+    "@i18n-works/providers": "0.1.73",
+    "@i18n-works/runtime": "0.1.73",
     "unplugin": "3.7.0"
   },
   "devDependencies": {
@@ -58,9 +58,9 @@
     "tsdown": "0.23.10"
   },
   "peerDependencies": {
-    "@i18n-works/framework-astro": "0.1.72",
-    "@i18n-works/framework-svelte": "0.1.72",
-    "@i18n-works/framework-vue": "0.1.72"
+    "@i18n-works/framework-astro": "0.1.73",
+    "@i18n-works/framework-svelte": "0.1.73",
+    "@i18n-works/framework-vue": "0.1.73"
   },
   "peerDependenciesMeta": {
     "@i18n-works/framework-astro": {
