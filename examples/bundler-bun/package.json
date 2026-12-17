@@ -13,17 +13,12 @@
     "@types/bun": "1.4.5"
   },
   "overrides": {
-    "@i18n-works/astro": "file:../../packages/astro",
     "@i18n-works/build": "file:../../packages/build",
     "@i18n-works/cli": "file:../../packages/cli",
     "@i18n-works/compiler": "file:../../packages/compiler",
     "@i18n-works/core": "file:../../packages/core",
-    "@i18n-works/next": "file:../../packages/next",
-    "@i18n-works/parcel": "file:../../packages/parcel",
     "@i18n-works/providers": "file:../../packages/providers",
     "@i18n-works/runtime": "file:../../packages/runtime",
-    "@i18n-works/svelte": "file:../../packages/svelte",
-    "@i18n-works/unplugin": "file:../../packages/unplugin",
-    "@i18n-works/vue": "file:../../packages/vue"
+    "@i18n-works/unplugin": "file:../../packages/unplugin"
   }
 }
