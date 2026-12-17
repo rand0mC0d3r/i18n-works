@@ -42,6 +42,22 @@ const FRAMEWORKS: FrameworkOption[] = [
 ];
 
 const INITIAL_CMD = "npm install -D i18n-works";
+const ENV_LOCAL_FILE = ".env.local";
+const ENV_LOCAL_SAMPLE = `# Keep .env.local out of git
+OPENAI_API_KEY=sk-...`;
+const I18N_CONFIG_FILE = "i18n-works.config.js";
+const INITIAL_I18N_CONFIG = `import { hosted, HostedService } from "i18n-works";
+import { loadEnv } from "vite";
+
+export default ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    locales: ["en", "de", "fr"],
+    sourceLocale: "en",
+    provider: hosted(HostedService.OpenAI, env.OPENAI_API_KEY, "gpt-4.1-mini"),
+  };
+};`;
 const INITIAL_CONFIG_FILE = "vite.config.ts";
 const INITIAL_CONFIG = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
@@ -59,7 +75,7 @@ export default defineConfig({
         <h2 id="install-builder-heading" class="builder-title">Build your exact install command</h2>
       </div>
       <p class="builder-subtitle">
-        Pick your package manager, bundler, and optional framework adapter. Copy the command and config wiring in one click.
+        Pick your package manager, bundler, and optional framework adapter. Copy the install command, .env.local, and config files in one click.
       </p>
     </div>
 
@@ -185,6 +201,104 @@ export default defineConfig({
 
       <div class="config-box">
         <div class="terminal-bar">
+          <span class="config-filename">{ENV_LOCAL_FILE}</span>
+          <span class="copy-wrap">
+            <button
+              type="button"
+              class="copy-btn"
+              command="--copy"
+              commandfor="ib-env-code"
+              aria-label="Copy .env.local"
+            >
+              <svg
+                class="icon-copy"
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg
+                class="icon-check"
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="copy-btn-label">Copy</span>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+
+        <pre class="config-pre" tabindex="0"><code id="ib-env-code">{ENV_LOCAL_SAMPLE}</code></pre>
+      </div>
+
+      <div class="config-box">
+        <div class="terminal-bar">
+          <span class="config-filename">{I18N_CONFIG_FILE}</span>
+          <span class="copy-wrap">
+            <button
+              type="button"
+              class="copy-btn"
+              command="--copy"
+              commandfor="ib-i18n-config-code"
+              aria-label="Copy i18n-works.config.js"
+            >
+              <svg
+                class="icon-copy"
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg
+                class="icon-check"
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="copy-btn-label">Copy</span>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+
+        <pre class="config-pre" tabindex="0"><code id="ib-i18n-config-code">{INITIAL_I18N_CONFIG}</code></pre>
+      </div>
+
+      <div class="config-box">
+        <div class="terminal-bar">
           <span class="config-filename" data-role="config-filename">{INITIAL_CONFIG_FILE}</span>
           <span class="copy-wrap">
             <button
@@ -192,7 +306,7 @@ export default defineConfig({
               class="copy-btn"
               command="--copy"
               commandfor="ib-config-code"
-              aria-label="Copy config snippet"
+              aria-label="Copy bundler config"
             >
               <svg
                 class="icon-copy"
@@ -406,7 +520,7 @@ export default defineConfig({
 
     @media (min-width: 60rem) {
       .builder-outputs {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -672,11 +786,48 @@ export default defineConfig({
 
   interface BuildResult {
     command: string;
+    i18nConfigCode: string;
     configFile: string;
     configCode: string;
     noteHtml: string;
     guideHref: string;
     guideLabel: string;
+  }
+
+  function computeI18nConfig(bundler: Bundler, framework: Framework): string {
+    if (bundler === "vite") {
+      return `import { hosted, HostedService } from "i18n-works";
+import { loadEnv } from "vite";
+
+export default ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    locales: ["en", "de", "fr"],
+    sourceLocale: "en",
+    provider: hosted(HostedService.OpenAI, env.OPENAI_API_KEY, "gpt-4.1-mini"),
+  };
+};`;
+    }
+
+    if (framework === "next") {
+      return `import { hosted, HostedService } from "i18n-works";
+
+export default {
+  locales: ["en", "de", "fr"],
+  sourceLocale: "en",
+  include: ["app/**/*.{ts,tsx,js,jsx}", "pages/**/*.{ts,tsx,js,jsx}"],
+  provider: hosted(HostedService.OpenAI, process.env.OPENAI_API_KEY, "gpt-4.1-mini"),
+};`;
+    }
+
+    return `import { hosted, HostedService } from "i18n-works";
+
+export default {
+  locales: ["en", "de", "fr"],
+  sourceLocale: "en",
+  provider: hosted(HostedService.OpenAI, process.env.OPENAI_API_KEY, "gpt-4.1-mini"),
+};`;
   }
 
   const PM_PREFIX: Record<PackageManager, { dev: string; prod: string }> = {
@@ -692,6 +843,7 @@ export default defineConfig({
     if (framework === "analog") {
       return {
         command: `${prefix.dev} i18n-works @i18n-works/analog`,
+        i18nConfigCode: computeI18nConfig("vite", "analog"),
         configFile: "vite.config.ts",
         configCode: `import analog from "@analogjs/platform";
 import angular from "@analogjs/vite-plugin-angular";
@@ -711,6 +863,7 @@ export default defineConfig({
     if (framework === "next" && bundler !== "turbopack") {
       return {
         command: `${prefix.dev} @i18n-works/next i18n-works`,
+        i18nConfigCode: computeI18nConfig(bundler, "next"),
         configFile: "next.config.mjs",
         configCode: `import { withI18nWorks } from "@i18n-works/next";
 
@@ -901,6 +1054,7 @@ export default defineConfig({
 
     return {
       command: `${prefix.dev} ${packages.join(" ")}`,
+      i18nConfigCode: computeI18nConfig(bundler, framework),
       configFile,
       configCode,
       noteHtml,
@@ -1053,6 +1207,9 @@ export default defineConfig({
 
       const cmdEl = this.querySelector<HTMLElement>("#ib-command-code");
       if (cmdEl) cmdEl.textContent = result.command;
+
+      const i18nConfigEl = this.querySelector<HTMLElement>("#ib-i18n-config-code");
+      if (i18nConfigEl) i18nConfigEl.textContent = result.i18nConfigCode;
 
       const fileEl = this.querySelector<HTMLElement>('[data-role="config-filename"]');
       if (fileEl) fileEl.textContent = result.configFile;
