@@ -1,2 +1,0 @@
-(0,globalThis.parcelRequire788e.register)("Xsams",function(e,a){e.exports=JSON.parse('{"messages":{"msg_6ebf43a7ad42432a":"Parcel 2 live example","msg_625fefa6127446d7":"Inbox","msg_599fdfe3b36d4887":"Inbox","msg_bc77fe4856c54ba7":"Hello {name}","msg_be309241d672462a":"{count} files","msg_e8035ed997cf4e23":"Name","msg_df98026730414212":"Count","msg_ee5d2a6e6da043bf":"Saved","msg_88b0186201a444c2":"Save","msg_51868f4088c8446f":"Language"},"sources":{}}')});
-//# sourceMappingURL=en.f7c56d14.js.map

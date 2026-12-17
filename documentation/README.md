@@ -21,7 +21,6 @@ Requirements: Node.js 22.18 or later, and Bun (this folder has a `bun.lock`).
 │       ├── contributing/
 │       └── reference/
 ├── public/                 # static files copied as-is (favicons, etc.)
-├── dist/                   # built site, committed to git (see below)
 └── package.json
 ```
 
@@ -52,11 +51,6 @@ When a page moves or is renamed, update its sidebar entry and every link to it. 
 
 ## Building and deploying
 
-`dist/` is committed to git, because the GitHub Pages workflow uploads it without building the site. Two pieces keep it in sync with the sources:
+`dist/` is gitignored and built by GitHub Actions. The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml) runs on pushes to `main` that touch `documentation/` (or the workflow itself), installs dependencies with Bun (`bun install --frozen-lockfile`), runs `bun run build`, and publishes `documentation/dist` to GitHub Pages.
 
-- The pre-commit hook in [.githooks/pre-commit](../.githooks/pre-commit) runs `bun run build` when a commit changes files in this folder outside `dist/`, then stages the new `dist/`. It stops the commit if `node_modules` is missing, so run `bun install --frozen-lockfile` here first.
-- The root `prepare` script sets `core.hooksPath` to `.githooks`. Run `bun install` in the repository root once so git uses the hook.
-
-The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml) runs when `dist/` changes. It uploads `dist/` to GitHub Pages and does not rebuild it. If you commit with the hook disabled (`--no-verify`), run `bun run build` yourself and commit `dist/` in the same commit, or the published site will not match the sources.
-
-Do not edit files in `dist/` by hand. They are overwritten by the next build.
+Run `bun run build` and `bun run preview` locally whenever you want to check the build output before pushing, and do not commit `dist/`.

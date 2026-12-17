@@ -16,9 +16,9 @@ Manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
 Run `bun run build` after any change to `src/` or `public/`. The build is the only check for this site, and it must pass before you report the work as done. The build does not check internal links, so check the links you change (see below).
 
-## Committed build output
+## Build output and deployment
 
-`dist/` is committed and published by the Deploy docs workflow without a rebuild. Never edit files in `dist/` by hand. Rebuild with `bun run build` and let the pre-commit hook stage the result, or stage `dist/` yourself in the same commit. See [README.md](./README.md#building-and-deploying).
+`dist/` is gitignored and built by the Deploy docs workflow in GitHub Actions ([.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml)) on pushes to `main` touching `documentation/`. Run `bun run build` locally to validate changes, and do not commit `dist/`. See [README.md](./README.md#building-and-deploying).
 
 ## Pages and navigation
 
@@ -55,8 +55,8 @@ To regenerate them after changing `browse` output, keybindings, colours, columns
    ```
    The script automatically finds Playwright's `chrome-headless-shell` under `~/.cache/ms-playwright/`. If Chromium is installed elsewhere, pass `CHROME_BIN=/path/to/chrome-headless-shell bun run docs:browse-photos`.
 3. Visually inspect every generated JPEG in `src/assets/i18n-works/browse/` to confirm alignment, contrast, font sizing, and zero text clipping. Adjust `size`, `fontSizePx`, or `windowHeightPx` in `../packages/cli/scripts/render-browse-photos.ts` if a screen overflows.
-4. Rebuild the site from `documentation/` with `bun run build` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) so `dist/` and its optimized WebP assets are updated.
+4. Run `bun run build` in `documentation/` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) to verify the updated assets build cleanly.
 
 ### Updating illustrated diagrams
 
-For the non-terminal overview diagrams in `src/assets/i18n-works/` and `src/assets/i18n-works/installation/`, regenerate or update any affected diagram (`1344×756` JPEG, dark slate-navy style matching the existing set) whenever the documented workflow, options, providers, or framework setup changes, then rebuild `dist/` with `bun run build`.
+For the non-terminal overview diagrams in `src/assets/i18n-works/` and `src/assets/i18n-works/installation/`, regenerate or update any affected diagram (`1344×756` JPEG, dark slate-navy style matching the existing set) whenever the documented workflow, options, providers, or framework setup changes, then verify the build with `bun run build`.

@@ -81,7 +81,6 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
-!documentation/dist/
 .output
 
 # Bundle analyzer report (bun run analyze)

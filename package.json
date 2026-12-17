@@ -92,7 +92,6 @@
     "lint:fix": "bun lint --fix && bun run lint:package-json:fix",
     "lint:package-json": "bun --config=scripts/package-json.bunfig.toml lint --config scripts/package-json.eslint.config.mjs",
     "lint:package-json:fix": "bun --config=scripts/package-json.bunfig.toml lint --fix --config scripts/package-json.eslint.config.mjs",
-    "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "bun run build",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.include='index.ts' --coverage.include='runtime.ts' --coverage.include='cli.ts' --coverage.include='cli/**/*.ts' --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
