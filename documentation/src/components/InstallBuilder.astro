@@ -43,7 +43,7 @@ const FRAMEWORKS: FrameworkOption[] = [
 
 const INITIAL_CMD = "npm install -D i18n-works";
 const INITIAL_CONFIG_FILE = "vite.config.ts";
-const INITIAL_CONFIG = `import i18nWorks from "i18n-works";
+const INITIAL_CONFIG = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -235,7 +235,7 @@ export default defineConfig({
 
     <div class="builder-footer">
       <p class="builder-note" data-role="note">
-        Installs the Vite plugin, shared engine, browser runtime, and <code>vite-i18n</code> CLI. Requires Vite 4.4+ and Node.js 22.18+.
+        Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.
       </p>
       <a class="builder-guide-link" data-role="guide-link" href="./getting-started/installation/vite/">
         <span data-role="guide-label">Open Vite install guide</span>
@@ -744,20 +744,20 @@ export default withI18nWorks({
     if (bundler === "vite") {
       packages.push("i18n-works");
       noteHtml =
-        "Installs the Vite plugin, shared engine, browser runtime, and <code>vite-i18n</code> CLI. Requires Vite 4.4+ and Node.js 22.18+.";
+        "Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.";
       configFile = "vite.config.ts";
-      configCode = `import i18nWorks from "i18n-works";
+      configCode = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [i18nWorks()],
 });`;
     } else if (bundler === "esbuild") {
-      packages.push("@i18n-works/bundler-esbuild", "esbuild", "i18n-works");
+      packages.push("i18n-works", "esbuild");
       noteHtml =
-        "Requires esbuild 0.17+ and Node.js 22.18+. Includes the shared runtime and <code>vite-i18n</code> CLI via <code>i18n-works</code>.";
+        "Requires esbuild 0.17+ and Node.js 22.18+. Imports directly from <code>i18n-works/esbuild</code> without pulling in Vite.";
       configFile = "build.mjs";
-      configCode = `import i18nWorks from "@i18n-works/bundler-esbuild";
+      configCode = `import i18nWorks from "i18n-works/esbuild";
 import * as esbuild from "esbuild";
 
 await esbuild.build({
@@ -767,11 +767,11 @@ await esbuild.build({
   plugins: [i18nWorks()],
 });`;
     } else if (bundler === "rollup") {
-      packages.push("@i18n-works/bundler-rollup", "rollup", "i18n-works", "@rollup/plugin-node-resolve");
+      packages.push("i18n-works", "rollup", "@rollup/plugin-node-resolve");
       noteHtml =
-        "Requires Rollup 4.0+ and Node.js 22.18+. Includes <code>@rollup/plugin-node-resolve</code> to resolve the runtime import.";
+        "Requires Rollup 4.0+ and Node.js 22.18+. Includes <code>@rollup/plugin-node-resolve</code> to resolve the runtime dependencies.";
       configFile = "rollup.config.mjs";
-      configCode = `import i18nWorks from "@i18n-works/bundler-rollup";
+      configCode = `import i18nWorks from "i18n-works/rollup";
 import resolve from "@rollup/plugin-node-resolve";
 
 export default {
@@ -780,11 +780,11 @@ export default {
   plugins: [i18nWorks(), resolve()],
 };`;
     } else if (bundler === "webpack") {
-      packages.push("@i18n-works/bundler-webpack", "webpack", "webpack-cli", "i18n-works");
+      packages.push("i18n-works", "webpack", "webpack-cli");
       noteHtml =
         "Requires webpack 5.61+ and Node.js 22.18+. Reads options from plain ESM <code>i18n-works.config.js</code>.";
       configFile = "webpack.config.mjs";
-      configCode = `import i18nWorks from "@i18n-works/bundler-webpack";
+      configCode = `import i18nWorks from "i18n-works/webpack";
 
 export default {
   mode: "production",
@@ -792,11 +792,11 @@ export default {
   plugins: [i18nWorks()],
 };`;
     } else if (bundler === "rspack") {
-      packages.push("@i18n-works/bundler-rspack", "@rspack/core", "@rspack/cli", "i18n-works");
+      packages.push("i18n-works", "@rspack/core", "@rspack/cli");
       noteHtml =
         "Requires rspack 2.0+ and Node.js 22.18+. Uses the same <code>i18n-works.config.js</code> as every other bundler.";
       configFile = "rspack.config.mjs";
-      configCode = `import i18nWorks from "@i18n-works/bundler-rspack";
+      configCode = `import i18nWorks from "i18n-works/rspack";
 
 export default {
   mode: "production",
@@ -804,11 +804,11 @@ export default {
   plugins: [i18nWorks()],
 };`;
     } else if (bundler === "bun") {
-      packages.push("@i18n-works/bundler-bun", "i18n-works");
+      packages.push("i18n-works");
       noteHtml =
         "Requires Bun 1.2.22+ with <code>Bun.build</code>. Bun reads <code>.env.local</code> and TypeScript config files natively.";
       configFile = "build.ts";
-      configCode = `import i18nWorks from "@i18n-works/bundler-bun";
+      configCode = `import i18nWorks from "i18n-works/bun";
 
 await Bun.build({
   entrypoints: ["src/main.js"],
@@ -847,7 +847,7 @@ export default {
       if (bundler === "vite") {
         configFile = "vite.config.ts";
         configCode = `import { svelte } from "@sveltejs/vite-plugin-svelte";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -865,7 +865,7 @@ export default defineConfig({
       if (bundler === "vite") {
         configFile = "vite.config.ts";
         configCode = `import vue from "@vitejs/plugin-vue";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -883,7 +883,7 @@ export default defineConfig({
       if (bundler === "vite") {
         configFile = "astro.config.mjs";
         configCode = `import { defineConfig } from "astro/config";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 
 export default defineConfig({
   vite: {

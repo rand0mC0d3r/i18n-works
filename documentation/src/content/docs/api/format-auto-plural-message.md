@@ -6,7 +6,7 @@ icon: notes
 
 `formatAutoPluralMessage()` turns a plain English `{count}` template into an ICU plural message (`=0`, `one`, `other`) with automatic noun and verb agreement, then formats it with [`formatMessage()`](../format-message/). It is the fallback formatter behind [`tt()`](../tt/).
 
-Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `@i18n-works/runtime`).
 
 ## Signature
 

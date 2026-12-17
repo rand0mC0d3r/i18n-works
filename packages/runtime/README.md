@@ -2,7 +2,7 @@
 
 Browser-safe locale loading, ICU MessageFormat formatting and message lookup helpers for [i18n-works](https://github.com/rand0mC0d3r/i18n-works).
 
-Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import browser helpers from `i18n-works/runtime` (or `i18n-works/runtime`).
+Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import browser helpers from `i18n-works/runtime`.
 
 ```sh
 npm install @i18n-works/runtime

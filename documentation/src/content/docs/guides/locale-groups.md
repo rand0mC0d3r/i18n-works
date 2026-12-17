@@ -31,7 +31,7 @@ The `locales` export from `virtual:i18n-works` (runtime delivery) is a different
 Each group is a plain array of BCP 47 codes. Spread a group so the shared object stays unchanged:
 
 ```ts
-import i18nWorks, { locales } from "i18n-works";
+import { locales } from "i18n-works";
 
 export default {
   locales: [...locales.EUROPE], // or ["en", ...locales.ASIA]

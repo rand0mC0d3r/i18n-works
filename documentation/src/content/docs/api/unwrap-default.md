@@ -6,7 +6,7 @@ icon: puzzle
 
 `unwrapDefault()` returns `module.default` when the given object has a `default` property, or returns `module` unchanged otherwise. It is useful when dynamically importing JSON catalogues or ESM/CJS modules whose shape can vary across bundlers and test stubs.
 
-Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `@i18n-works/runtime`).
 
 ## Signature
 

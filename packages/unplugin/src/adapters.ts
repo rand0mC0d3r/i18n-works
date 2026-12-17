@@ -1,10 +1,10 @@
-import { createRequire } from "node:module";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 
 import { findAdapter } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { pluginError } from "@i18n-works/core";
+
+import { defaultImport, isModuleNotFound, resolveFromRoot } from "./module-resolve.js";
 
 /** Metadata for a framework source adapter that is installed on demand rather than bundled by default. */
 export interface OptionalAdapterSpec {
@@ -38,30 +38,6 @@ export const OPTIONAL_ADAPTERS: readonly OptionalAdapterSpec[] = [
     packageName: "@i18n-works/framework-astro",
   },
 ];
-
-const MODULE_NOT_FOUND_CODES = new Set(["ERR_MODULE_NOT_FOUND", "MODULE_NOT_FOUND"]);
-
-function isModuleNotFound(error: unknown): boolean {
-  if (typeof error !== "object" || error === null) return false;
-  const { code, name } = error as { code?: unknown; name?: unknown };
-  if (typeof code === "string" && MODULE_NOT_FOUND_CODES.has(code)) return true;
-  // Bun throws a ResolveMessage when a dynamic import cannot locate a package.
-  return name === "ResolveMessage";
-}
-
-function defaultImport(specifier: string): Promise<Record<string, unknown>> {
-  return import(specifier) as Promise<Record<string, unknown>>;
-}
-
-function resolveFromRoot(packageName: string, root: string): string | undefined {
-  try {
-    const requireFromRoot = createRequire(path.join(root, "package.json"));
-    return pathToFileURL(requireFromRoot.resolve(packageName)).href;
-  } catch (error) {
-    if (isModuleNotFound(error)) return undefined;
-    throw error;
-  }
-}
 
 /** Finds the optional adapter specification matching `filename`'s extension, if any. */
 export function findOptionalAdapterSpec(filename: string): OptionalAdapterSpec | undefined {

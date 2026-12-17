@@ -1,6 +1,6 @@
 ---
 title: Install with Bun
-description: Set up i18n-works in a project that builds with Bun.build. Add the @i18n-works/bundler-bun plugin to your build, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with Bun.build. Add the i18n-works/bun plugin to your build, then import t from virtual:i18n-works.
 icon: bun
 ---
 
@@ -14,10 +14,10 @@ The plugin needs Bun 1.2.22 or later, because it uses the `bun` host of `unplugi
 
 ## Install the Bun plugin
 
-Install the plugin and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Bun has its own bundler, so there is no separate bundler package to install:
+Install `i18n-works` (and import the plugin from `i18n-works/bun`). Bun has its own bundler, so no separate bundler package is needed; if you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-bun` instead:
 
 ```sh
-bun add -d @i18n-works/bundler-bun i18n-works
+bun add -d i18n-works
 ```
 
 The plugin's types refer to Bun's types, so install `@types/bun` too if your editor cannot find them. Projects created with `bun init` already include it.
@@ -41,7 +41,7 @@ export default {
 Add `i18nWorks()` to the `plugins` list of `Bun.build`. It takes no arguments, and the options come from `i18n-works.config.js`:
 
 ```ts title="build.ts"
-import i18nWorks from "@i18n-works/bundler-bun";
+import i18nWorks from "i18n-works/bun";
 
 const result = await Bun.build({
   entrypoints: ["src/main.js"],

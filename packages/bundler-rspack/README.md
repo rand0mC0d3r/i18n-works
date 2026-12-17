@@ -2,13 +2,13 @@
 
 The rspack plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to rspack builds.
 
-Use this package when your project builds with rspack instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin, so the options do not change.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import from `i18n-works/rspack` instead, which also includes provider helpers, `i18n-works/client` types, and the `i18n-works` CLI without pulling in Vite. Install `@i18n-works/bundler-rspack` directly only when you want the standalone rspack plugin:
 
 ```sh
-npm install -D @i18n-works/bundler-rspack @rspack/core i18n-works
+npm install -D @i18n-works/bundler-rspack @rspack/core
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Resolve `i18n-works/runtime` from `node_modules` as usual; rspack needs no extra resolver for it.
+`@i18n-works/unplugin` resolves `@i18n-works/runtime` automatically, so standalone installs do not require `i18n-works` or Vite.
 
 ```js title="rspack.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rspack";

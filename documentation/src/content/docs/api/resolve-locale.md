@@ -6,7 +6,7 @@ icon: approve-check
 
 `resolveLocale()` picks the best supported locale for an ordered list of preferred language tags (such as `navigator.languages` or a parsed HTTP `Accept-Language` header). For each candidate in priority order, it prefers an exact case-insensitive match over a base-language match, returning `fallback` when nothing matches.
 
-Import it from `i18n-works/runtime` (or `i18n-works/runtime`). If you want to match against the current build's configured locales automatically, see [`resolveSupported()`](../resolve-supported/).
+Import it from `i18n-works/runtime` (or `@i18n-works/runtime`). If you want to match against the current build's configured locales automatically, see [`resolveSupported()`](../resolve-supported/).
 
 ## Signature
 

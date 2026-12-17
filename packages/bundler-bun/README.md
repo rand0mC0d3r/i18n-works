@@ -2,13 +2,13 @@
 
 The Bun bundler plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to `Bun.build`.
 
-Use this package when your project builds with Bun's bundler. It reads the same `i18n-works.config.js` as the other bundler plugins, so the options do not change between them.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import from `i18n-works/bun` instead, which also includes provider helpers, `i18n-works/client` types, and the `i18n-works` CLI without pulling in Vite. Install `@i18n-works/bundler-bun` directly only when you want the standalone Bun plugin:
 
 ```sh
-bun add -d @i18n-works/bundler-bun i18n-works
+bun add -d @i18n-works/bundler-bun
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. A Bun build does not use Vite, so no Vite install is needed.
+`@i18n-works/unplugin` resolves `@i18n-works/runtime` automatically, so standalone installs do not require `i18n-works` or Vite.
 
 ```ts title="build.ts"
 import i18nWorks from "@i18n-works/bundler-bun";

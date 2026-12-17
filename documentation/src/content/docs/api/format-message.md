@@ -6,7 +6,7 @@ icon: pen
 
 `formatMessage()` formats an [ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/) string for a given locale and values object. It is the browser-safe formatter used by compiled [`t()`](../t/) calls, and you can call it directly when formatting dynamic or server-supplied ICU strings outside the compiler.
 
-Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `@i18n-works/runtime`).
 
 ## Signature
 

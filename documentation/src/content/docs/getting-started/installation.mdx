@@ -45,11 +45,11 @@ bun add -D i18n-works
   </TabItem>
 </Tabs>
 
-You install `i18n-works` for the Vite plugin, engine, runtime and CLI. Framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-analog`, `@i18n-works/framework-next`) are optional and are not installed unless you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
+`i18n-works` is a bundler-neutral umbrella package: it includes bundler plugins (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), the engine, browser runtime helpers, `i18n-works/client` types, and the `i18n-works` CLI. Optional framework adapters (`@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, `@i18n-works/framework-analog`, `@i18n-works/framework-next`), Parcel 2, and Turbopack are installed only if you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
 
 - Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later**, **Bun 1.2.22 or later**, **Parcel 2.9 or later** or **Turbopack (Next.js 15.3+)**. All bundler peer dependencies on `i18n-works` are optional, and `@i18n-works/compiler` parses JS/TS directly with `oxc-parser`. Vite 8 is the most tested.
 - Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
-- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Bundler guides install their own bundler plugin.
+- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Parcel 2 and Turbopack install their dedicated bundler packages.
 
 See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
 
@@ -137,7 +137,7 @@ Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before 
 
 Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.
 
-If TypeScript reports that `virtual:i18n-works` cannot be found, add a declaration file. The [example app](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/framework-react/src/i18n-works-virtual.d.ts) has one. To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+If TypeScript reports that `virtual:i18n-works` cannot be found, add `/// <reference types="i18n-works/client" />` in a `.d.ts` file (or `"types": ["i18n-works/client"]` in `tsconfig.json`). To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
 ## 5. Commit the generated files
 

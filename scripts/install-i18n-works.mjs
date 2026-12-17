@@ -222,7 +222,7 @@ export function main(argv, { log = console.log, error = console.error } = {}) {
   log(`Project: ${root}`);
   log(`Package manager: ${packageManager}`);
   log(`Framework: ${framework?.name ?? "none detected"}`);
-  if (!hasDependency(pkg, "vite")) log("Warning: vite is not in package.json. The plugin needs Vite 7 or newer.");
+  if (!hasDependency(pkg, "vite")) log("Warning: vite is not in package.json. Vite builds need Vite 4.4 or newer.");
 
   if (hasDependency(pkg, PACKAGE_NAME)) {
     log(`${PACKAGE_NAME} is already installed.`);

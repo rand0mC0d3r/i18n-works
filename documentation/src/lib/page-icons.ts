@@ -114,7 +114,7 @@ export const SIDEBAR_GROUP_ICONS: Record<string, StarlightPageIconDefinition> = 
   "Getting started": { ...SECTION_PALETTES["getting-started"], starlight: "rocket" },
   Guides: { ...SECTION_PALETTES.guides, starlight: "open-book" },
   "How it works": { ...SECTION_PALETTES["how-it-works"], starlight: "code-branch" },
-  "i18n-works/tools": { ...SECTION_PALETTES.api, starlight: "puzzle" },
+  "i18n-works/runtime": { ...SECTION_PALETTES.api, starlight: "puzzle" },
   "Install by bundler": { ...SECTION_PALETTES["getting-started"], starlight: "puzzle" },
   "Install by framework": { ...SECTION_PALETTES["getting-started"], starlight: "window" },
   Maintenance: { ...SECTION_PALETTES.maintenance, starlight: "database" },

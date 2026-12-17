@@ -1576,7 +1576,7 @@
               </div>
               <pre><code>// 1. Mark user-facing strings anywhere
 import { t, tt, tauto } from "virtual:i18n-works";
-import { tpick } from "i18n-works/tools";
+import { tpick } from "i18n-works/runtime";
 
 t("Save changes");
 tt("{count} hours", { count: 5 }, "Use 'Many hours' when &gt;= 6");
@@ -1741,7 +1741,7 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               <g
                 class="arch-node"
                 data-layer="entry"
-                data-info="i18n-works: Umbrella package. Re-exports bundler-vite, compiler AST utilities, core types/locales, all AI providers, runtime tpick, and exposes bin vite-i18n + ./runtime ./tools ./cli subpaths."
+                data-info="i18n-works: Bundler-neutral umbrella package. Exports config/provider helpers on ., bundler plugins on ./vite ./esbuild ./rollup ./webpack ./rspack ./bun, runtime helpers on ./runtime, virtual module types on ./client, programmatic CLI on ./cli, and bin i18n-works."
               >
                 <rect
                   x="24"
@@ -1768,7 +1768,7 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               <g
                 class="arch-node"
                 data-layer="entry"
-                data-info="@i18n-works/cli: Provides the vite-i18n binary (browse TUI, --list, --json, prune) and programmatic browse/stats/prune/translate/listLanguages APIs. Depends on bundler-vite, compiler, core, unplugin."
+                data-info="@i18n-works/cli: Provides the i18n-works binary (browse TUI, --list, --json, prune) and programmatic browse/stats/prune/translate/listLanguages APIs. Depends on compiler, core, unplugin."
               >
                 <rect
                   x="295"
@@ -2116,7 +2116,7 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               <g
                 class="arch-node"
                 data-layer="foundation"
-                data-info="@i18n-works/compiler: 8 modules. Oxc AST parsing (via rolldown peer), t()/tt()/tauto() extraction, SourceAdapter contract, MagicString source-mapped rewrites."
+                data-info="@i18n-works/compiler: 8 modules. Oxc AST parsing (via oxc-parser), t()/tt()/tauto() extraction, SourceAdapter contract, MagicString source-mapped rewrites."
               >
                 <rect
                   x="344"
@@ -2137,7 +2137,7 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
                   font-size="13"
                   font-weight="700"
                 >
-                  @i18n-works/compiler (rolldown)
+                  @i18n-works/compiler (oxc-parser)
                 </text>
               </g>
               <g
@@ -2278,14 +2278,14 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               <p class="eyebrow">Slide 04 · Primary Entrypoint</p>
               <h2 class="slide-title"><code>i18n-works</code> — Umbrella Entrypoint</h2>
               <p class="slide-subtitle">
-                The default install for Vite projects (and the shared CLI + browser runtime anchor for every other
-                bundler). Designed to keep client bundles clean and avoid pulling in unused framework compilers.
+                The bundler-neutral umbrella package with optional bundler peers, subpath plugins, browser runtime
+                helpers, client types, and the <code>i18n-works</code> CLI.
               </p>
             </div>
             <div class="slide-meta-pills">
-              <span class="pill accent">7 internal deps</span>
-              <span class="pill green">4 subpath exports</span>
-              <span class="pill purple">bin: vite-i18n</span>
+              <span class="pill accent">6 internal deps</span>
+              <span class="pill green">10 subpath exports</span>
+              <span class="pill purple">bin: i18n-works</span>
             </div>
           </div>
 
@@ -2296,26 +2296,23 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
                 <span class="pill accent">package.json</span>
               </div>
               <dl class="kv-list">
-                <dt><code>i18n-works</code> (Node)</dt>
+                <dt><code>i18n-works</code></dt>
                 <dd>
-                  Default Vite plugin (<code>bundler-vite</code>), compiler AST exports, core types &amp;
-                  <code>locales</code>, all AI providers &amp; presets, <code>tpick</code>.
+                  Bundler-neutral entry: compiler AST exports, core types &amp; <code>locales</code>, all AI providers
+                  &amp; presets, and <code>tpick</code>.
                 </dd>
-                <dt><code>i18n-works</code> (Browser)</dt>
-                <dd>
-                  Conditional <code>"browser"</code> export automatically maps to <code>dist/runtime.js</code> so
-                  plugin/Node code never leaks into client chunks.
-                </dd>
+                <dt><code>i18n-works/{vite,esbuild,rollup,webpack,rspack,bun}</code></dt>
+                <dd>Bundler plugin subpaths with optional peer dependencies so non-Vite apps never pull in Vite.</dd>
                 <dt><code>i18n-works/runtime</code></dt>
                 <dd>
                   Browser-safe runtime helpers (re-exports <code>@i18n-works/runtime</code>): <code>tpick</code>,
                   <code>formatMessage</code>, <code>formatAutoPluralMessage</code>, <code>createLocaleLoader</code>,
                   <code>resolveLocale</code>, <code>unwrapDefault</code>.
                 </dd>
-                <dt><code>i18n-works/tools</code></dt>
+                <dt><code>i18n-works/client</code></dt>
                 <dd>
-                  Ergonomic alias to <code>dist/runtime.js</code> for client-side helpers such as
-                  <code>import { tpick } from "i18n-works/tools"</code>.
+                  Ambient TypeScript declarations for <code>virtual:i18n-works</code> via
+                  <code>/// &lt;reference types="i18n-works/client" /&gt;</code>.
                 </dd>
                 <dt><code>i18n-works/cli</code></dt>
                 <dd>
@@ -2338,16 +2335,17 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
                   bundlers read one source of truth.
                 </li>
                 <li>
-                  <strong>Lean dependency graph:</strong> Installs only <code>bundler-vite</code>,
-                  <code>unplugin</code>, <code>core</code>, <code>compiler</code>, <code>providers</code>,
-                  <code>runtime</code>, and <code>cli</code>. Never installs Vue, Svelte, Astro, Angular, or Next.js.
+                  <strong>Lean dependency graph:</strong> Installs only <code>unplugin</code>, <code>core</code>,
+                  <code>compiler</code>, <code>providers</code>, <code>runtime</code>, and <code>cli</code>. Never
+                  installs Vite, webpack, Vue, Svelte, Astro, Angular, or Next.js.
                 </li>
                 <li>
-                  <strong>Required peers:</strong> <code>vite &gt;= 4.4.0</code> and
-                  <code>rolldown &gt;= 1.0.0-rc.4</code> (for Oxc AST parsing).
+                  <strong>Optional peers:</strong> <code>vite</code>, <code>esbuild</code>, <code>rollup</code>,
+                  <code>webpack</code>, and <code>@rspack/core</code> are all optional peers (no
+                  <code>rolldown</code> peer needed).
                 </li>
                 <li>
-                  <strong>Built-in CLI binary:</strong> Exposes <code>vite-i18n</code> pointing to
+                  <strong>Built-in CLI binary:</strong> Exposes <code>i18n-works</code> pointing to
                   <code>./dist/cli/bin.js</code> (declared in <code>sideEffects</code>).
                 </li>
               </ul>
@@ -2380,7 +2378,7 @@ export default ({ mode }) =&gt; {
               <h3><code>vite.config.ts</code></h3>
               <pre><code>import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import i18nWorks from "i18n-works";
+import i18nWorks from "i18n-works/vite";
 
 export default defineConfig({
   plugins: [
@@ -2389,9 +2387,10 @@ export default defineConfig({
   ],
 });</code></pre>
               <div class="callout">
-                <strong>Non-Vite bundlers still install <code>i18n-works</code></strong> alongside their
-                <code>@i18n-works/bundler-*</code> package so <code>virtual:i18n-works</code> resolves the browser
-                runtime and <code>npx vite-i18n</code> works uniformly.
+                <strong>One package for 6 bundlers:</strong> Import directly from <code>i18n-works/esbuild</code>,
+                <code>i18n-works/rollup</code>, <code>i18n-works/webpack</code>, <code>i18n-works/rspack</code>, or
+                <code>i18n-works/bun</code> without pulling in Vite, or install standalone
+                <code>@i18n-works/bundler-*</code> packages.
               </div>
             </article>
           </div>
@@ -2588,8 +2587,8 @@ export default defineConfig({
               </div>
               <p>
                 Parses <code>.ts</code>, <code>.tsx</code>, <code>.js</code>, <code>.jsx</code> via
-                <strong>Oxc</strong> (from required peer <code>rolldown &gt;= 1.0.0-rc.4</code>) and delegates framework
-                SFCs to <code>SourceAdapter</code> plugins.
+                <strong>Oxc</strong> (<code>oxc-parser</code>) and delegates framework SFCs to
+                <code>SourceAdapter</code> plugins.
               </p>
               <dl class="kv-list">
                 <dt><code>parse.ts / ast.ts</code></dt>
@@ -3893,14 +3892,14 @@ const products = await wp.getCollection("wc/store/v1/products");</code></pre>
               <p class="eyebrow">Slide 15 · Developer &amp; CI Tooling</p>
               <h2 class="slide-title"><code>@i18n-works/cli</code> — Interactive Terminal Browser &amp; Automation</h2>
               <p class="slide-subtitle">
-                17 source modules and 18 test files powering both the <code>vite-i18n</code> binary and clean
+                17 source modules and 18 test files powering both the <code>i18n-works</code> binary and clean
                 programmatic automation APIs exported via <code>i18n-works/cli</code>.
               </p>
             </div>
             <div class="slide-meta-pills">
               <span class="pill accent">17 src modules</span>
               <span class="pill green">18 test suites</span>
-              <span class="pill purple">bin: vite-i18n</span>
+              <span class="pill purple">bin: i18n-works</span>
             </div>
           </div>
 
@@ -3939,16 +3938,16 @@ const products = await wp.getCollection("wc/store/v1/products");</code></pre>
                 <span class="pill green">non-interactive</span>
               </div>
               <pre><code># Human-readable language &amp; coverage summary
-npx vite-i18n browse --list
+npx i18n-works browse --list
 
 # Structured JSON report for CI gates
-npx vite-i18n browse --list --json
+npx i18n-works browse --list --json
 
 # Prune orphans older than N minutes (0 = now)
-npx vite-i18n prune --retention-minutes 0 --debug
+npx i18n-works prune --retention-minutes 0 --debug
 
 # Shared directory flags
-npx vite-i18n --root ./web --directory .i18n-works</code></pre>
+npx i18n-works --root ./web --directory .i18n-works</code></pre>
               <p class="small muted">
                 <code>--list --json</code> emits registry totals plus per-locale translated, coverage, missing,
                 outdated, and orphaned ID lists.
@@ -4190,10 +4189,11 @@ npx vite-i18n --root ./web --directory .i18n-works</code></pre>
             name: "i18n-works",
             tier: "orchestration",
             tierLabel: "Entrypoint",
-            internalDeps: "bundler-vite, cli, compiler, core, providers, runtime, unplugin",
-            peersAndExt: "peer: vite >=4.4.0, rolldown >=1.0.0-rc.4",
-            exports: "., ./runtime, ./tools, ./cli · bin: vite-i18n",
-            role: "Root umbrella package for Vite & shared runtime/CLI anchor. Conditional browser export keeps Node code out of client bundles.",
+            internalDeps: "cli, compiler, core, providers, runtime, unplugin",
+            peersAndExt: "opt peers: vite, esbuild, rollup, webpack, @rspack/core",
+            exports:
+              "., ./vite, ./esbuild, ./rollup, ./webpack, ./rspack, ./bun, ./runtime, ./client, ./cli · bin: i18n-works",
+            role: "Bundler-neutral umbrella package with subpath bundler plugins, config/provider helpers, browser runtime, client types, and CLI.",
           },
           {
             name: "@i18n-works/core",
@@ -4201,7 +4201,7 @@ npx vite-i18n --root ./web --directory .i18n-works</code></pre>
             tierLabel: "Foundation",
             internalDeps: "runtime",
             peersAndExt: "dep: @formatjs/icu-messageformat-parser ^3.5.23",
-            exports: "., ./runtime",
+            exports: ".",
             role: "Framework-neutral engine (23 src, 22 tests): fingerprinting, opaque msg_ IDs, registry, atomic store, ICU validation, cost estimates, 26 locale presets.",
           },
           {
@@ -4209,7 +4209,7 @@ npx vite-i18n --root ./web --directory .i18n-works</code></pre>
             tier: "foundation",
             tierLabel: "Foundation",
             internalDeps: "core",
-            peersAndExt: "dep: magic-string ^1.4.5 · peer: rolldown >=1.0.0-rc.4",
+            peersAndExt: "deps: magic-string ^1.4.5, oxc-parser ^0.163.0",
             exports: ".",
             role: "Source parsing & rewrites (8 src, 5 tests): Oxc AST extraction of t()/tt()/tauto(), SourceAdapter contract, MagicString high-res source maps.",
           },
@@ -4244,9 +4244,9 @@ npx vite-i18n --root ./web --directory .i18n-works</code></pre>
             name: "@i18n-works/cli",
             tier: "orchestration",
             tierLabel: "CLI",
-            internalDeps: "bundler-vite, compiler, core, unplugin",
+            internalDeps: "compiler, core, unplugin",
             peersAndExt: "none",
-            exports: ". · bin: vite-i18n",
+            exports: ". · bin: i18n-works",
             role: "Terminal TUI & CI tooling (17 src, 18 tests): interactive browse TUI (compare, costs, translate, force, prune), --list, --json, and pure programmatic APIs.",
           },
           {
@@ -4764,20 +4764,26 @@ npx vite-i18n --root ./web --directory .i18n-works</code></pre>
           const prodPkgs = new Set();
           const notes = [];
 
-          if (bundler !== "vite") {
+          if (bundler === "parcel" || bundler === "turbopack") {
             devPkgs.add(`@i18n-works/bundler-${bundler}`);
           }
           if (bundler === "rollup") {
             devPkgs.add("@rollup/plugin-node-resolve");
-            notes.push("Rollup needs @rollup/plugin-node-resolve to bundle i18n-works/runtime.");
+            notes.push(
+              "Import from i18n-works/rollup; Rollup needs @rollup/plugin-node-resolve for runtime dependencies.",
+            );
           } else if (bundler === "parcel") {
             notes.push("Register dist/resolver.cjs and dist/transformer.cjs in .parcelrc.");
           } else if (bundler === "turbopack") {
             notes.push("Add turbopack: i18nWorks() (or withTurbopack) to next.config.mjs (Next.js 15.3+ / 16).");
           } else if (bundler === "bun") {
-            notes.push("Pass i18nWorks() to Bun.build({ plugins: [...] }); no Node.js runtime needed.");
+            notes.push(
+              "Import from i18n-works/bun and pass i18nWorks() to Bun.build({ plugins: [...] }); no Node.js runtime needed.",
+            );
           } else if (bundler === "vite") {
-            notes.push("i18n-works re-exports @i18n-works/bundler-vite with full HMR and vite-i18n CLI.");
+            notes.push("Import from i18n-works/vite for full HMR and the i18n-works CLI.");
+          } else {
+            notes.push(`Import directly from i18n-works/${bundler} (no Vite peer required).`);
           }
 
           if (framework === "svelte") {

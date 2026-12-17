@@ -190,10 +190,10 @@ function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
   const { costs, inspector, jsonPreview, languages, notice, report } = fixture;
   const prompt = '<span class="prompt-user">~/my-app</span> <span class="prompt-sym">$</span> ';
   const listHtml = [
-    `${prompt}<span class="prompt-cmd">npx vite-i18n browse --list</span>`,
+    `${prompt}<span class="prompt-cmd">npx i18n-works browse --list</span>`,
     ansiToHtml(formatLanguageList(languages, "en", report, paint).join("\n")),
     "",
-    `${prompt}<span class="prompt-cmd">npx vite-i18n browse --list --json</span>`,
+    `${prompt}<span class="prompt-cmd">npx i18n-works browse --list --json</span>`,
     highlightJson(jsonPreview),
     `${prompt}<span style="background:#7ab3f0;color:#0e141d"> </span>`,
   ].join("\n");
@@ -208,7 +208,7 @@ function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
       fontSizePx,
       lineHeight,
       windowHeightPx,
-      windowTitle: "npx vite-i18n browse — ~/my-app",
+      windowTitle: "npx i18n-works browse — ~/my-app",
     }),
   );
 
@@ -226,15 +226,32 @@ function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
   ];
 }
 
-function loadSharp(): SharpFactory {
-  const docsRequire = createRequire(path.join(REPO_ROOT, "documentation/package.json"));
-  return docsRequire("sharp") as SharpFactory;
+type ConvertToJpeg = (pngPath: string, outPath: string) => Promise<void>;
+
+function createJpegConverter(): ConvertToJpeg {
+  const docsPackage = path.join(REPO_ROOT, "documentation/package.json");
+  try {
+    const docsRequire = createRequire(docsPackage);
+    const sharp = docsRequire("sharp") as SharpFactory;
+    return async (pngPath: string, outPath: string): Promise<void> => {
+      await sharp(pngPath).jpeg({ chromaSubsampling: "4:4:4", progressive: true, quality: 94 }).toFile(outPath);
+    };
+  } catch {
+    // When Bun and Node run different CPU architectures (for example arm64 Bun with x64 sharp), delegate to Node.
+    const sharpEntry = createRequire(docsPackage).resolve("sharp");
+    const script =
+      "const sharp = require(process.argv[1]); sharp(process.argv[2]).jpeg({ chromaSubsampling: '4:4:4', progressive: true, quality: 94 }).toFile(process.argv[3]).catch((e) => { console.error(e); process.exit(1); });";
+    return (pngPath: string, outPath: string): Promise<void> => {
+      execFileSync("node", ["-e", script, sharpEntry, pngPath, outPath], { stdio: "inherit" });
+      return Promise.resolve();
+    };
+  }
 }
 
 /** Regenerates the `browse` CLI terminal screenshots under `documentation/src/assets/i18n-works/browse/`. */
 export async function renderBrowsePhotos(): Promise<string[]> {
   const chromeBin = findHeadlessChrome();
-  const sharp = loadSharp();
+  const toJpeg = createJpegConverter();
   const shots = buildShots(createBrowsePhotoFixture(process.cwd()));
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "i18n-works-browse-photos-"));
   const profileDir = path.join(tempDir, "chrome-profile");
@@ -248,7 +265,7 @@ export async function renderBrowsePhotos(): Promise<string[]> {
       const outPath = path.join(OUTPUT_DIR, shot.filename);
       fs.writeFileSync(htmlPath, buildTerminalHtml(shot), "utf8");
       execFileSync(chromeBin, chromeArgs(chromeBin, profileDir, pngPath, htmlPath), { stdio: "pipe" });
-      await sharp(pngPath).jpeg({ chromaSubsampling: "4:4:4", progressive: true, quality: 94 }).toFile(outPath);
+      await toJpeg(pngPath, outPath);
       written.push(outPath);
     }
   } finally {

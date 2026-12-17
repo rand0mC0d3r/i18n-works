@@ -2,13 +2,13 @@
 
 The webpack plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to webpack builds.
 
-Use this package when your project builds with webpack instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin, so the options do not change.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import from `i18n-works/webpack` instead, which also includes provider helpers, `i18n-works/client` types, and the `i18n-works` CLI without pulling in Vite. Install `@i18n-works/bundler-webpack` directly only when you want the standalone webpack plugin:
 
 ```sh
-npm install -D @i18n-works/bundler-webpack webpack i18n-works
+npm install -D @i18n-works/bundler-webpack webpack
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Resolve `i18n-works/runtime` from `node_modules` as usual; webpack needs no extra resolver for it.
+`@i18n-works/unplugin` resolves `@i18n-works/runtime` automatically, so standalone installs do not require `i18n-works` or Vite.
 
 ```js title="webpack.config.mjs"
 import i18nWorks from "@i18n-works/bundler-webpack";

@@ -1,6 +1,6 @@
 ---
 title: Install with webpack
-description: Set up i18n-works in a project that builds with webpack. Add the @i18n-works/bundler-webpack plugin to your webpack config, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with webpack. Add the i18n-works/webpack plugin to your webpack config, then import t from virtual:i18n-works.
 icon: webpack
 ---
 
@@ -12,10 +12,10 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the webpack plugin
 
-Install the plugin, webpack, the webpack CLI and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI:
+Install `i18n-works` (and import the plugin from `i18n-works/webpack`) alongside `webpack` and `webpack-cli`. If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-webpack` instead:
 
 ```sh
-npm install -D @i18n-works/bundler-webpack webpack webpack-cli i18n-works
+npm install -D i18n-works webpack webpack-cli
 ```
 
 ## Create the options file
@@ -39,7 +39,7 @@ Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options 
 ```js title="webpack.config.mjs"
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "@i18n-works/bundler-webpack";
+import i18nWorks from "i18n-works/webpack";
 
 export default {
   mode: "production",

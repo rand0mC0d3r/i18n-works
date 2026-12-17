@@ -24,13 +24,15 @@ bun run test:coverage
 - **pack:** builds on Node 22.18, parses every emitted `.js` file with `node --check`, imports package entry points, and packs the umbrella package plus all split packages. The build target is `node22.18` in [tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/tsdown.config.ts), so the emitted JavaScript must run on the lowest supported Node.
 - **consumer:** installs the packed packages into a new app with each row below. The split packages are pinned to each other through npm `overrides`, so the app resolves the packed copies rather than the registry. It builds the app with [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), then builds again with a seeded German catalogue and checks that the output contains the translated text.
 
-| Row                             | Node  | Vite   | Rolldown   | Svelte                | Astro                   |
-| ------------------------------- | ----- | ------ | ---------- | --------------------- | ----------------------- |
-| Vite 4.4 floor                  | 22.18 | 4.4.0  | 1.0.0-rc.4 | — (TypeScript only)   | —                       |
-| Vite 5, Svelte and Astro floors | 22.18 | ^5.4.0 | ^1.0.0     | 5.0.0 (plugin 4.0.0)  | 4.0.0 (compiler 2.4.0)  |
-| Vite 6                          | 24    | ^6.3.0 | ^1.3.4     | ^5 (plugin ^5)        | ^5 (compiler ^2)        |
-| Vite 7                          | 24    | ^7.0.0 | ^1.3.4     | ^5 (plugin ^6)        | —                       |
-| Vite 8, latest                  | 26    | ^8.4.0 | ^1.3.4     | 5.60.2 (plugin 7.3.3) | 7.4.14 (compiler 4.0.0) |
+| Row                             | Node  | Vite   | Other bundlers                                      | Svelte                | Astro                   |
+| ------------------------------- | ----- | ------ | --------------------------------------------------- | --------------------- | ----------------------- |
+| Vite 4.4 floor                  | 22.18 | 4.4.0  | —                                                   | — (TypeScript only)   | —                       |
+| Bundlers floor                  | 22.18 | 4.4.0  | esbuild 0.17, Rollup 4, rspack 2, wp 5.61           | —                     | —                       |
+| Bundlers current                | 26    | ^8.4.0 | esbuild ^0.28, Rollup ^4.70, rspack ^2.3, wp ^5.113 | —                     | —                       |
+| Vite 5, Svelte and Astro floors | 22.18 | ^5.4.0 | —                                                   | 5.0.0 (plugin 4.0.0)  | 4.0.0 (compiler 2.4.0)  |
+| Vite 6                          | 24    | ^6.3.0 | —                                                   | ^5 (plugin ^5)        | ^5 (compiler ^2)        |
+| Vite 7                          | 24    | ^7.0.0 | —                                                   | ^5 (plugin ^6)        | —                       |
+| Vite 8, latest                  | 26    | ^8.4.0 | —                                                   | 5.60.2 (plugin 7.3.3) | 7.4.14 (compiler 4.0.0) |
 
 The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as [Version notes](../../reference/version-notes/) explains.
 
@@ -43,7 +45,7 @@ mkdir -p compat-pack && npm pack --pack-destination compat-pack
 for dir in packages/core packages/runtime packages/compiler packages/providers packages/cli packages/framework-svelte packages/framework-vue packages/framework-astro packages/framework-next packages/framework-analog packages/cms-wordpress packages/unplugin packages/bundler-vite packages/bundler-esbuild packages/bundler-rollup packages/bundler-webpack packages/bundler-rspack packages/bundler-bun packages/bundler-parcel packages/bundler-turbopack; do
   (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
 done
-node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","rolldown":"^1.3.4","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
+node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
 ```
 
 ## Release pipeline

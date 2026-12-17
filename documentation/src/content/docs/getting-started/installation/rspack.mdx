@@ -1,6 +1,6 @@
 ---
 title: Install with rspack
-description: Set up i18n-works in a project that builds with rspack. Add the @i18n-works/bundler-rspack plugin to your rspack config, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with rspack. Add the i18n-works/rspack plugin to your rspack config, then import t from virtual:i18n-works.
 icon: rspack
 ---
 
@@ -12,10 +12,10 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the rspack plugin
 
-Install the plugin, `@rspack/core`, the `@rspack/cli` build command and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI:
+Install `i18n-works` (and import the plugin from `i18n-works/rspack`) alongside `@rspack/core` and `@rspack/cli`. If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-rspack` instead:
 
 ```sh
-npm install -D @i18n-works/bundler-rspack @rspack/core @rspack/cli i18n-works
+npm install -D i18n-works @rspack/core @rspack/cli
 ```
 
 ## Create the options file
@@ -39,7 +39,7 @@ Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options 
 ```js title="rspack.config.mjs"
 import { fileURLToPath } from "node:url";
 
-import i18nWorks from "@i18n-works/bundler-rspack";
+import i18nWorks from "i18n-works/rspack";
 
 export default {
   mode: "production",

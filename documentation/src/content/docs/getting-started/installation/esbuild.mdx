@@ -1,6 +1,6 @@
 ---
 title: Install with esbuild
-description: Set up i18n-works in a project that builds with esbuild. Add the @i18n-works/bundler-esbuild plugin to your build, then import t from virtual:i18n-works.
+description: Set up i18n-works in a project that builds with esbuild. Add the i18n-works/esbuild plugin to your build, then import t from virtual:i18n-works.
 icon: esbuild
 ---
 
@@ -12,10 +12,10 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the esbuild plugin
 
-Install the plugin, esbuild, and the `i18n-works` package. The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI:
+Install `i18n-works` (and import the plugin from `i18n-works/esbuild`) alongside `esbuild`. If you prefer only the standalone plugin without the CLI or provider helpers, install `@i18n-works/bundler-esbuild` instead:
 
 ```sh
-npm install -D @i18n-works/bundler-esbuild esbuild i18n-works
+npm install -D i18n-works esbuild
 ```
 
 ## Create the options file
@@ -37,8 +37,8 @@ export default {
 Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `i18n-works.config.js`:
 
 ```js title="build.mjs"
-import i18nWorks from "@i18n-works/bundler-esbuild";
 import * as esbuild from "esbuild";
+import i18nWorks from "i18n-works/esbuild";
 
 await esbuild.build({
   entryPoints: ["src/main.js"],
@@ -106,8 +106,8 @@ Change the `outfile` in `build.mjs` to a locale-specific path, such as `dist/${p
 `esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
 
 ```js title="watch.mjs"
-import i18nWorks from "@i18n-works/bundler-esbuild";
 import * as esbuild from "esbuild";
+import i18nWorks from "i18n-works/esbuild";
 
 const context = await esbuild.context({
   entryPoints: ["src/main.js"],

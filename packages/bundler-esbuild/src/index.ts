@@ -1,10 +1,8 @@
 import { CONFIG_FILE_NAME, pluginError } from "@i18n-works/core";
-import { createI18nWorksUnplugin } from "@i18n-works/unplugin";
+import { createI18nWorksUnplugin, loadEsbuildConfig } from "@i18n-works/unplugin";
 import type { Plugin } from "esbuild";
 
-import { loadEsbuildConfig } from "./config-file.js";
-
-export { loadEsbuildConfig } from "./config-file.js";
+export { loadEsbuildConfig } from "@i18n-works/unplugin";
 
 /**
  * Esbuild plugin that extracts translatable strings from source files, translates them and serves the catalogues. Takes

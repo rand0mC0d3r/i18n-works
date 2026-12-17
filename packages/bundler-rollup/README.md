@@ -2,13 +2,13 @@
 
 The Rollup plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It extracts `t()` strings, translates them with your AI provider, and serves the `virtual:i18n-works` module to Rollup builds.
 
-Use this package when your project builds with Rollup instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin, so the options do not change.
+Most projects install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import from `i18n-works/rollup` instead, which also includes provider helpers, `i18n-works/client` types, and the `i18n-works` CLI without pulling in Vite. Install `@i18n-works/bundler-rollup` directly only when you want the standalone Rollup plugin:
 
 ```sh
-npm install -D @i18n-works/bundler-rollup rollup i18n-works @rollup/plugin-node-resolve
+npm install -D @i18n-works/bundler-rollup rollup @rollup/plugin-node-resolve
 ```
 
-The `i18n-works` package provides the runtime that `virtual:i18n-works` imports, and the `i18n-works` CLI. Rollup leaves the bare `i18n-works/runtime` import external unless a plugin resolves it, so `@rollup/plugin-node-resolve` is required in the build. A Rollup build does not use Vite.
+`@i18n-works/unplugin` resolves `@i18n-works/runtime` automatically; `@rollup/plugin-node-resolve` resolves `@i18n-works/runtime`'s formatter dependency in Rollup. Standalone installs do not require `i18n-works` or Vite.
 
 ```js title="rollup.config.mjs"
 import i18nWorks from "@i18n-works/bundler-rollup";

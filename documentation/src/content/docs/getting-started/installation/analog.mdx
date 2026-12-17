@@ -68,18 +68,10 @@ External templates referenced through `templateUrl: "./greeting.component.html"`
 
 ## Virtual module types
 
-Add a declaration file so TypeScript and Angular's strict template checker recognize `virtual:i18n-works`:
+Reference the built-in client declarations so TypeScript and Angular's strict template checker recognize `virtual:i18n-works`:
 
 ```ts title="src/i18n-works-virtual.d.ts"
-declare module "virtual:i18n-works" {
-  export const locales: readonly string[];
-  export function getLocale(): string;
-  export function setLocale(locale: string): Promise<void>;
-  export function subscribe(listener: (locale: string) => void): () => void;
-  export function t(source: string, values?: Record<string, unknown>): string;
-  export function tt(source: string, values: Record<string, unknown>, context?: string): string;
-  export function tauto(source: string, valuesOrHint?: Record<string, unknown> | string, hint?: string): string;
-}
+/// <reference types="i18n-works/client" />
 ```
 
 ## Runtime locale switching

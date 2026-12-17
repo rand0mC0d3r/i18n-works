@@ -6,7 +6,7 @@ icon: cloud-download
 
 `createLocaleLoader()` builds an async, LRU-cached catalogue loader from a map of per-locale dynamic import functions. It falls back to a default locale when an unknown code is requested, unwraps `{ default }` module exports, never caches failed loads, and exposes `.prime(locale, catalog)` to pre-populate the cache.
 
-Import it from `i18n-works/runtime` (or `i18n-works/runtime`).
+Import it from `i18n-works/runtime` (or `@i18n-works/runtime`).
 
 ## Signature
 

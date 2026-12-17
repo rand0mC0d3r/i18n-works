@@ -12,7 +12,7 @@ Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then 
 
 ## Install the Turbopack plugin
 
-Install the plugin and the `i18n-works` package in your Next.js project. The `i18n-works` package provides the runtime helpers and the `i18n-works` CLI:
+Install `@i18n-works/bundler-turbopack` in your Next.js project (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
 
 ```sh
 npm install -D @i18n-works/bundler-turbopack i18n-works
@@ -90,7 +90,7 @@ Server Components, Client Components and Pages Router modules are ordinary TSX o
 
 ## Scripts and cold builds
 
-Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` imports against files present when the build starts, run `npx i18n-works translate` once (or commit `.i18n-works/`) before your first `next build` on a clean checkout:
+Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` imports against files present when the build starts, commit `.i18n-works/` (or populate it once by calling `translate()` from `i18n-works/cli` or pressing `t` in `npx i18n-works browse`) before your first `next build` on a clean checkout:
 
 ```json title="package.json"
 {

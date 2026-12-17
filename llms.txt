@@ -14,7 +14,7 @@ When asked to add translations to a project that uses this plugin, follow these 
    - `npm install -D i18n-works`, `pnpm add -D ...`, `yarn add -D ...`, or `bun add -D ...`.
    - Or run `node install-i18n-works.mjs` (copy `scripts/install-i18n-works.mjs` into the project root first). It installs, git-ignores `.env.local`, and creates a template `.env.local`.
 2. Keep API keys out of git. Put them in `.env.local` and make sure `.gitignore` lists it (the install script adds it). Never write a key into `i18n-works.config.js`, `vite.config.ts`, or any tracked file. Read keys from the environment with `loadEnv`.
-3. Create `i18n-works.config.js` in the project root with the plugin options as its default export (see Minimal configuration). Add `i18nWorks()` with no arguments to the `plugins` array in `vite.config.ts`. Do not pass options to `i18nWorks()`: it throws if it receives any.
+3. Create `i18n-works.config.js` in the project root with the plugin options as its default export (see Minimal configuration). Import `i18nWorks` from `i18n-works/vite` (or `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`) and add `i18nWorks()` with no arguments to your bundler plugins. Do not pass options to `i18nWorks()`: it throws if it receives any.
 4. Wrap each user-facing string literal in `t("...")`, imported from `virtual:i18n-works`: `t("Save")`. Only these calls are extracted. JSX text and attributes are not translated unless they are wrapped in `t()`.
 5. Run `npx vite build` (or `bun run build`). This creates `.i18n-works/` with `registry.json` and `locales/<locale>.json`. Commit `.i18n-works/` so later builds reuse existing translations and do not re-request them.
 6. Check progress with `npx i18n-works browse --list` (add `--json` for a stats report in CI).
@@ -135,7 +135,7 @@ const items = [{ label: t("Shared with your team") }, { label: "Private" }]; // 
 | `sourceLocale`           | `"en"`                                  | Language the `t()` strings are written in. Fallback when a translation is missing.                      |
 | `delivery`               | `"build"`                               | `"build"` or `"runtime"`.                                                                               |
 | `locale`                 | `sourceLocale`                          | Locale compiled in build delivery. `I18N_WORKS_LOCALE` is also read; this option wins.                    |
-| `include`                | `["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"]` | Globs of source files to scan, relative to the Vite root. Set `["app/**/*.{ts,tsx,js,jsx}"]` for React Router 8.                                           |
+| `include`                | `["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"]` | Globs of source files to scan, relative to the project root. Set `["app/**/*.{ts,tsx,js,jsx}"]` for React Router 8.                                           |
 | `exclude`                | `["**/*.test.*", "**/node_modules/**"]` | Globs of files to skip.                                                                                 |
 | `directory`              | `".i18n-works"`                           | Folder for `registry.json` and `locales/`.                                                              |
 | `provider`               | `undefined`                             | One provider, or a map `{ primary?, [name]: provider \| undefined }`. `undefined` entries are skipped.  |

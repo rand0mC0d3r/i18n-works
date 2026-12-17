@@ -159,7 +159,7 @@ export default defineConfig({
               ],
             },
             {
-              label: "i18n-works/tools",
+              label: "i18n-works/runtime",
               items: [
                 { label: "tpick()", slug: "api/tpick" },
                 { label: "formatMessage()", slug: "api/format-message" },
