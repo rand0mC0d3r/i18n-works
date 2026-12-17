@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { formatLanguageList, renderScreen } from "../src/browse-model.js";
 import type { BrowseState, ScreenSize } from "../src/browse-model.js";
@@ -71,26 +72,117 @@ const TUI_SHOTS: readonly TuiShotConfig[] = [
   },
 ];
 
+const PLAYWRIGHT_HEADLESS_CANDIDATES: readonly [sub: string, bin: string][] = [
+  ["chrome-headless-shell-win64", "chrome-headless-shell.exe"],
+  ["chrome-headless-shell-win32", "chrome-headless-shell.exe"],
+  ["chrome-win", "headless_shell.exe"],
+  ["chrome-headless-shell-mac-arm64", "chrome-headless-shell"],
+  ["chrome-headless-shell-mac-x64", "chrome-headless-shell"],
+  ["chrome-headless-shell-linux-arm64", "chrome-headless-shell"],
+  ["chrome-headless-shell-linux64", "chrome-headless-shell"],
+];
+
+const PLAYWRIGHT_CHROMIUM_CANDIDATES: readonly [sub: string, bin: string][] = [
+  ["chrome-win64", "chrome.exe"],
+  ["chrome-win", "chrome.exe"],
+  ["chrome-mac-arm64", "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"],
+  ["chrome-mac-x64", "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"],
+  ["chrome-mac", "Chromium.app/Contents/MacOS/Chromium"],
+  ["chrome-linux64", "chrome"],
+  ["chrome-linux", "chrome"],
+];
+
+function playwrightCacheDirs(): string[] {
+  const dirs: string[] = [];
+  const custom = process.env["PLAYWRIGHT_BROWSERS_PATH"];
+  if (custom !== undefined && custom.length > 0 && custom !== "0") dirs.push(custom);
+  if (process.platform === "win32") {
+    const localAppData = process.env["LOCALAPPDATA"] ?? path.join(os.homedir(), "AppData/Local");
+    dirs.push(path.join(localAppData, "ms-playwright"));
+  } else if (process.platform === "darwin") {
+    dirs.push(path.join(os.homedir(), "Library/Caches/ms-playwright"));
+  }
+  dirs.push(path.join(os.homedir(), ".cache/ms-playwright"));
+  return dirs;
+}
+
+function findPlaywrightBinary(
+  cacheDir: string,
+  prefix: string,
+  candidates: readonly [sub: string, bin: string][],
+): string | undefined {
+  if (!fs.existsSync(cacheDir)) return undefined;
+  const dirs = fs
+    .readdirSync(cacheDir)
+    .filter((name) => name.startsWith(prefix))
+    .toSorted()
+    .toReversed();
+  for (const dir of dirs) {
+    for (const [sub, bin] of candidates) {
+      const candidate = path.join(cacheDir, dir, sub, bin);
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  return undefined;
+}
+
+function systemChromeCandidates(): string[] {
+  if (process.platform === "win32") {
+    const roots = [process.env["ProgramFiles"], process.env["ProgramFiles(x86)"], process.env["LOCALAPPDATA"]].filter(
+      (dir): dir is string => dir !== undefined && dir.length > 0,
+    );
+    return roots.flatMap((root) => [
+      path.join(root, "Google/Chrome/Application/chrome.exe"),
+      path.join(root, "Chromium/Application/chrome.exe"),
+      path.join(root, "Microsoft/Edge/Application/msedge.exe"),
+    ]);
+  }
+  if (process.platform === "darwin") {
+    return [
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/Applications/Chromium.app/Contents/MacOS/Chromium",
+      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    ];
+  }
+  return [
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/microsoft-edge",
+  ];
+}
+
 function findHeadlessChrome(): string {
   const override = process.env["CHROME_BIN"];
   if (override !== undefined && override.length > 0) return override;
-  const cacheDir = path.join(os.homedir(), ".cache/ms-playwright");
-  if (fs.existsSync(cacheDir)) {
-    const dirs = fs
-      .readdirSync(cacheDir)
-      .filter((name) => name.startsWith("chromium_headless_shell-"))
-      .toSorted()
-      .toReversed();
-    for (const dir of dirs) {
-      for (const sub of ["chrome-headless-shell-linux-arm64", "chrome-headless-shell-linux64"]) {
-        const candidate = path.join(cacheDir, dir, sub, "chrome-headless-shell");
-        if (fs.existsSync(candidate)) return candidate;
-      }
-    }
+  for (const cacheDir of playwrightCacheDirs()) {
+    const shell = findPlaywrightBinary(cacheDir, "chromium_headless_shell-", PLAYWRIGHT_HEADLESS_CANDIDATES);
+    if (shell !== undefined) return shell;
+    const chromium = findPlaywrightBinary(cacheDir, "chromium-", PLAYWRIGHT_CHROMIUM_CANDIDATES);
+    if (chromium !== undefined) return chromium;
+  }
+  for (const candidate of systemChromeCandidates()) {
+    if (fs.existsSync(candidate)) return candidate;
   }
   throw new Error(
-    "Could not find Playwright chrome-headless-shell under ~/.cache/ms-playwright. Set CHROME_BIN to a Chromium headless binary.",
+    "Could not find a headless Chromium binary (Playwright cache or system Chrome/Chromium/Edge). Set CHROME_BIN to a Chromium binary.",
   );
+}
+
+function chromeArgs(chromeBin: string, profileDir: string, pngPath: string, htmlPath: string): string[] {
+  const isHeadlessShell = /headless[_-]shell/i.test(path.basename(chromeBin));
+  return [
+    ...(isHeadlessShell ? [] : ["--headless=new"]),
+    "--no-sandbox",
+    "--disable-gpu",
+    "--force-device-scale-factor=1",
+    `--user-data-dir=${profileDir}`,
+    "--hide-scrollbars",
+    "--window-size=1344,756",
+    `--screenshot=${pngPath}`,
+    pathToFileURL(htmlPath).href,
+  ];
 }
 
 function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
@@ -155,19 +247,7 @@ export async function renderBrowsePhotos(): Promise<string[]> {
       const pngPath = path.join(tempDir, `${shot.filename}.png`);
       const outPath = path.join(OUTPUT_DIR, shot.filename);
       fs.writeFileSync(htmlPath, buildTerminalHtml(shot), "utf8");
-      execFileSync(
-        chromeBin,
-        [
-          "--no-sandbox",
-          "--disable-gpu",
-          `--user-data-dir=${profileDir}`,
-          "--hide-scrollbars",
-          "--window-size=1344,756",
-          `--screenshot=${pngPath}`,
-          `file://${htmlPath}`,
-        ],
-        { stdio: "pipe" },
-      );
+      execFileSync(chromeBin, chromeArgs(chromeBin, profileDir, pngPath, htmlPath), { stdio: "pipe" });
       await sharp(pngPath).jpeg({ chromaSubsampling: "4:4:4", progressive: true, quality: 94 }).toFile(outPath);
       written.push(outPath);
     }

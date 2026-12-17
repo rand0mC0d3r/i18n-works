@@ -53,7 +53,7 @@ To regenerate them after changing `browse` output, keybindings, colours, columns
    ```sh
    bun run docs:browse-photos
    ```
-   The script automatically finds Playwright's `chrome-headless-shell` under `~/.cache/ms-playwright/`. If Chromium is installed elsewhere, pass `CHROME_BIN=/path/to/chrome-headless-shell bun run docs:browse-photos`.
+   The script automatically finds Playwright's `chrome-headless-shell` / Chromium cache (Linux, macOS, and Windows) or a system Chrome, Chromium, or Edge binary. If Chromium is installed elsewhere, pass `CHROME_BIN=/path/to/chrome-headless-shell bun run docs:browse-photos`.
 3. Visually inspect every generated JPEG in `src/assets/i18n-works/browse/` to confirm alignment, contrast, font sizing, and zero text clipping. Adjust `size`, `fontSizePx`, or `windowHeightPx` in `../packages/cli/scripts/render-browse-photos.ts` if a screen overflows.
 4. Run `bun run build` in `documentation/` (set `ASTRO_TELEMETRY_DISABLED=1` if `~/.config/astro` is not writable) to verify the updated assets build cleanly.
 
