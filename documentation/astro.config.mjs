@@ -18,6 +18,57 @@ const socialImageUrl = `${siteUrl}${isVercel ? "" : "/i18n-works"}/social-card.s
 const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"]);
 
 /**
+ * Serves `public/previews/<key>/index.html` for `/previews/<key>/` requests in `astro dev` before Starlight's catch-all
+ * route intercepts them as missing doc pages.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function servePreviewIndexInDev() {
+  const basePrefix = isVercel ? "" : "/i18n-works";
+  return {
+    name: "serve-preview-index-in-dev",
+    hooks: {
+      "astro:server:setup": ({ server }) => {
+        server.middlewares.use(async (req, res, next) => {
+          const url = req.url?.split("?")[0];
+          const prefix = `${basePrefix}/previews/`;
+          if (!url?.startsWith(prefix)) {
+            next();
+            return;
+          }
+          const rest = url.slice(prefix.length);
+          const match = /^([a-z0-9-]+)\/?$/.exec(rest);
+          if (!match) {
+            next();
+            return;
+          }
+          if (!rest.endsWith("/")) {
+            res.writeHead(302, { Location: `${url}/` });
+            res.end();
+            return;
+          }
+          const indexPath = path.join(
+            fileURLToPath(new URL("./public/previews", import.meta.url)),
+            match[1],
+            "index.html",
+          );
+          try {
+            let html = await readFile(indexPath, "utf8");
+            if (isVercel) {
+              html = html.replaceAll("/i18n-works/previews", "/previews");
+            }
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(html);
+          } catch {
+            next();
+          }
+        });
+      },
+    },
+  };
+}
+
+/**
  * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the docs site is deployed at root
  * (`/`) on Vercel.
  *
@@ -263,6 +314,7 @@ export default defineConfig({
         },
       ],
     }),
+    servePreviewIndexInDev(),
     ...(isVercel ? [rewritePreviewBaseForRoot()] : []),
   ],
 });
