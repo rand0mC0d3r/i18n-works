@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/build",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Bundler-agnostic build orchestration, config loaders, Syncer, BundlerRunner and virtual runtime generation for i18n-works",
   "keywords": [
     "bundler",
@@ -41,15 +41,15 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "^1.5.0",
-    "@i18n-works/core": "^1.5.0",
-    "@i18n-works/providers": "^1.5.0",
-    "@i18n-works/runtime": "^1.5.0"
+    "@i18n-works/compiler": "^1.6.0",
+    "@i18n-works/core": "^1.6.0",
+    "@i18n-works/providers": "^1.6.0",
+    "@i18n-works/runtime": "^1.6.0"
   },
   "peerDependencies": {
-    "@i18n-works/astro": "^1.5.0",
-    "@i18n-works/svelte": "^1.5.0",
-    "@i18n-works/vue": "^1.5.0"
+    "@i18n-works/astro": "^1.6.0",
+    "@i18n-works/svelte": "^1.6.0",
+    "@i18n-works/vue": "^1.6.0"
   },
   "peerDependenciesMeta": {
     "@i18n-works/astro": {
