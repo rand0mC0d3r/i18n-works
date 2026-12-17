@@ -75,6 +75,9 @@ jobs:
           - name: bundlers-current
             node-version: "26"
             spec: '{"vite":"^8.4.0","esbuild":"^0.28.0","rollup":"^4.70.0","rspack":"^2.3.0","webpack":"^5.113.0"}'
+          - name: umbrella-non-vite-bundlers
+            node-version: "22.18"
+            spec: '{"subpath":true,"esbuild":"^0.28.0","rollup":"^4.70.0","rspack":"^2.3.0","webpack":"^5.113.0"}'
           - name: vite-5-svelte-astro-floor
             node-version: "22.18"
             spec: '{"vite":"^5.4.0","svelte":"5.0.0","vitePluginSvelte":"4.0.0","astro":"4.0.0","astroCompiler":"2.4.0"}'

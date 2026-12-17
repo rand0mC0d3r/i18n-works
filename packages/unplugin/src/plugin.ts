@@ -35,9 +35,13 @@ export interface CreateUnpluginOptions {
   onlyIndexed?: boolean;
 }
 
-/** Resolves `@i18n-works/runtime` lazily so transformed files resolve without hoisting or umbrella dependencies. */
+let cachedRuntimePackage: string | undefined;
+
+/** Resolves `@i18n-works/runtime` once so transformed files resolve without hoisting or umbrella dependencies. */
 function resolveRuntimePackage(): string | undefined {
-  return typeof import.meta.resolve === "function" ? fileURLToPath(import.meta.resolve(FORMAT_MODULE)) : undefined;
+  cachedRuntimePackage ??=
+    typeof import.meta.resolve === "function" ? fileURLToPath(import.meta.resolve(FORMAT_MODULE)) : undefined;
+  return cachedRuntimePackage;
 }
 
 /** The parts of a webpack or rspack compiler that the plugin reads. Both expose them under `options`. */

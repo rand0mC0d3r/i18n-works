@@ -44,13 +44,21 @@ interface ParcelResolveResult {
   invalidateOnFileChange?: string[];
 }
 
-function resolveRuntimePackage(projectRoot: string): string | undefined {
-  const anchor = import.meta.url || path.join(projectRoot, "package.json");
-  try {
-    return createRequire(anchor).resolve(FORMAT_MODULE);
-  } catch {
-    return undefined;
+/**
+ * Resolves `@i18n-works/runtime` from the plugin's own package first (tsdown shims `import.meta.url` in CJS), then
+ * `projectRoot`.
+ */
+export function resolveRuntimePackage(projectRoot: string, packageAnchor?: string): string | undefined {
+  const anchors = [packageAnchor ?? import.meta.url, path.join(projectRoot, "package.json")];
+  for (const anchor of anchors) {
+    if (!anchor) continue;
+    try {
+      return createRequire(anchor).resolve(FORMAT_MODULE);
+    } catch {
+      // Try the next resolution anchor.
+    }
   }
+  return undefined;
 }
 
 function parcelReporter(logger: ParcelLoggerLike): Reporter {

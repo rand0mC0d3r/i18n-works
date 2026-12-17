@@ -95,6 +95,10 @@ export default defineConfig({
         replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/loader.ts", import.meta.url)),
       },
       {
+        find: /^@i18n-works\/bundler-turbopack\/runtime$/u,
+        replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/runtime.ts", import.meta.url)),
+      },
+      {
         find: /^@i18n-works\/bundler-turbopack\/runtime-loader$/u,
         replacement: fileURLToPath(new URL("./packages/bundler-turbopack/src/runtime-loader.ts", import.meta.url)),
       },

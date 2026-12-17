@@ -91,6 +91,7 @@ export async function buildParcelPlugins(root: string): Promise<{ resolverPath: 
     ],
     external: ["@parcel/source-map"],
     format: "cjs",
+    logOverride: { "empty-import-meta": "silent" },
     outdir,
     outExtension: { ".js": ".cjs" },
     platform: "node",

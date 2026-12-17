@@ -18,13 +18,21 @@ export function defaultImport(specifier: string): Promise<Record<string, unknown
   return import(specifier) as Promise<Record<string, unknown>>;
 }
 
+function isRequireExportMismatch(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { code?: unknown }).code === "ERR_PACKAGE_PATH_NOT_EXPORTED"
+  );
+}
+
 /** Resolves `packageName` relative to `root`, returning its `file:` URL or `undefined` when not installed there. */
 export function resolveFromRoot(packageName: string, root: string): string | undefined {
   try {
     const requireFromRoot = createRequire(path.join(root, "package.json"));
     return pathToFileURL(requireFromRoot.resolve(packageName)).href;
   } catch (error) {
-    if (isModuleNotFound(error)) return undefined;
+    if (isModuleNotFound(error) || isRequireExportMismatch(error)) return undefined;
     throw error;
   }
 }

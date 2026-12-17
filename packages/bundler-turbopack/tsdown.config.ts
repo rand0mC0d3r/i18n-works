@@ -12,7 +12,7 @@ export default defineConfig([
   {
     clean: true,
     dts: true,
-    entry: ["src/index.ts", "src/virtual-runtime.ts"],
+    entry: ["src/index.ts", "src/runtime.ts", "src/virtual-runtime.ts"],
     failOnWarn: true,
     fixedExtension: false,
     format: "esm",

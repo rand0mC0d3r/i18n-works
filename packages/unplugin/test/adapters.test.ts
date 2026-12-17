@@ -24,23 +24,19 @@ function moduleNotFoundError(code: string): Error {
   return Object.assign(new Error("Cannot find package"), { code });
 }
 
-async function createFakeAdapterRoot(): Promise<string> {
+async function createAdapterRoot(
+  packageName: string,
+  exportsField: Record<string, Record<string, string>>,
+  source: string,
+): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), "i18n-works-adapter-root-"));
-  const pkgDir = path.join(root, "node_modules", "@i18n-works", "framework-fake");
+  const pkgDir = path.join(root, "node_modules", ...packageName.split("/"));
   await mkdir(pkgDir, { recursive: true });
   await writeFile(
     path.join(pkgDir, "package.json"),
-    JSON.stringify({
-      exports: { ".": { default: "./index.js", import: "./index.js" } },
-      name: "@i18n-works/framework-fake",
-      type: "module",
-      version: "1.0.0",
-    }),
+    JSON.stringify({ exports: exportsField, name: packageName, type: "module", version: "1.0.0" }),
   );
-  await writeFile(
-    path.join(pkgDir, "index.js"),
-    `export const fakeAdapter = { extensions: [".fake"], importSlot: () => ({ format: (s) => s, offset: 0 }), parse: () => [] };\n`,
-  );
+  await writeFile(path.join(pkgDir, "index.js"), source);
   return root;
 }
 
@@ -60,28 +56,38 @@ describe("findOptionalAdapterSpec", () => {
 
 describe("loadOptionalAdapter resolution", () => {
   it("loads an adapter resolved from the project root", async () => {
-    const root = await createFakeAdapterRoot();
+    const root = await createAdapterRoot(
+      "@i18n-works/framework-fake",
+      { ".": { default: "./index.js", import: "./index.js" } },
+      `export const fakeAdapter = { extensions: [".fake"], importSlot: () => ({ format: (s) => s, offset: 0 }), parse: () => [] };\n`,
+    );
     try {
-      const spec: OptionalAdapterSpec = {
-        exportName: "fakeAdapter",
-        extensions: [".fake"],
-        kind: "Fake",
-        packageName: "@i18n-works/framework-fake",
-      };
-      const adapter = await loadOptionalAdapter(spec, root);
+      const adapter = await loadOptionalAdapter(
+        { exportName: "fakeAdapter", extensions: [".fake"], kind: "Fake", packageName: "@i18n-works/framework-fake" },
+        root,
+      );
       expect(adapter.extensions).toStrictEqual([".fake"]);
     } finally {
       await rm(root, { force: true, recursive: true });
     }
   });
 
-  it("falls back to direct package import when the package is not under root", async () => {
+  it("falls back to direct package import when the package is not under root or is ESM-only", async () => {
     const importer = vi.fn<(specifier: string) => Promise<Record<string, unknown>>>(() =>
       Promise.resolve({ vueAdapter: STUB_ADAPTER }),
     );
-    const adapter = await loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer);
-    expect(adapter).toBe(STUB_ADAPTER);
+    await expect(loadOptionalAdapter(VUE_SPEC, "/nonexistent-root", importer)).resolves.toBe(STUB_ADAPTER);
     expect(importer).toHaveBeenCalledWith("@i18n-works/framework-vue");
+    const esmRoot = await createAdapterRoot(
+      "@i18n-works/framework-vue",
+      { ".": { import: "./index.js" } },
+      "export const vueAdapter = {};\n",
+    );
+    try {
+      await expect(loadOptionalAdapter(VUE_SPEC, esmRoot, importer)).resolves.toBe(STUB_ADAPTER);
+    } finally {
+      await rm(esmRoot, { force: true, recursive: true });
+    }
   });
 
   it("rethrows unexpected resolution errors from root", async () => {

@@ -1,7 +1,16 @@
 // Installs packed i18n-works tarballs into a throwaway consumer project and builds the apps named in --spec.
 // Pass the umbrella tarball and @i18n-works/* tarballs together so npm never resolves them from the registry.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -31,10 +40,13 @@ function verifyInstalledPackages(root, spec) {
   const disallowed = [
     ...disallowedExtra,
     ...frameworkNames.filter((name) => !spec[name]).map((name) => `framework-${name}`),
-    ...bundlerNames.filter((name) => !spec[name]).map((name) => `bundler-${name}`),
+    ...bundlerNames.filter((name) => spec.subpath || !spec[name]).map((name) => `bundler-${name}`),
   ];
   const unexpected = disallowed.filter((name) => installed.has(name));
   if (unexpected.length > 0) throw new Error(`unexpected @i18n-works packages installed: ${unexpected.join(", ")}`);
+  if (!spec.vite && existsSync(join(root, "node_modules", "vite"))) {
+    throw new Error("unexpected vite package installed in a non-Vite project");
+  }
 }
 
 function writeText(path, content) {
@@ -61,7 +73,7 @@ function installDependencies(root, spec, tarballs) {
 
   const dependencies = { [umbrellaName]: `file:${umbrella.path}` };
   for (const name of bundlerNames) {
-    if (spec[name]) addTarball(dependencies, packed, `${internalScope}bundler-${name}`, tarballs);
+    if (!spec.subpath && spec[name]) addTarball(dependencies, packed, `${internalScope}bundler-${name}`, tarballs);
   }
   for (const name of frameworkNames) {
     if (spec[name]) addTarball(dependencies, packed, `${internalScope}framework-${name}`, tarballs);
@@ -144,78 +156,41 @@ function writeAstroApp(root) {
   return app;
 }
 
-const bundlerBuildScripts = {
-  esbuild: `import i18nWorks from "@i18n-works/bundler-esbuild";
-import * as esbuild from "esbuild";
+const compilerBuildScript = (pluginPkg, bundlerImport, invoke) => `import { fileURLToPath } from "node:url";
+import i18nWorks from "${pluginPkg}";
+${bundlerImport}
+const config = {
+  context: process.cwd(), mode: "production", devtool: "source-map", entry: "./src/main.js",
+  output: { filename: "main.js", path: fileURLToPath(new URL("./dist", import.meta.url)) }, plugins: [i18nWorks()],
+};
+await new Promise((res, rej) => ${invoke}(config, (err, stats) => (err ? rej(err) : stats.hasErrors() ? rej(new Error(stats.toString("errors-only"))) : res())));
+`;
 
-await esbuild.build({
-  entryPoints: ["src/main.js"],
-  bundle: true,
-  outfile: "dist/main.js",
-  format: "esm",
-  minify: true,
-  sourcemap: true,
-  plugins: [i18nWorks()],
-});
+const bundlerBuildScripts = {
+  esbuild: (pkg) => `import i18nWorks from "${pkg}";
+import * as esbuild from "esbuild";
+await esbuild.build({ entryPoints: ["src/main.js"], bundle: true, outfile: "dist/main.js", format: "esm", minify: true, sourcemap: true, plugins: [i18nWorks()] });
 `,
-  rollup: `import i18nWorks from "@i18n-works/bundler-rollup";
+  rollup: (pkg) => `import i18nWorks from "${pkg}";
 import resolve from "@rollup/plugin-node-resolve";
 import { rollup } from "rollup";
-
 const bundle = await rollup({ input: "src/main.js", plugins: [i18nWorks(), resolve()] });
 await bundle.write({ file: "dist/main.js", format: "es", inlineDynamicImports: true, sourcemap: true });
 await bundle.close();
 `,
-  rspack: `import { fileURLToPath } from "node:url";
-import i18nWorks from "@i18n-works/bundler-rspack";
-import { rspack } from "@rspack/core";
-
-const config = {
-  context: process.cwd(),
-  mode: "production",
-  devtool: "source-map",
-  entry: "./src/main.js",
-  output: { filename: "main.js", path: fileURLToPath(new URL("./dist", import.meta.url)) },
-  plugins: [i18nWorks()],
-};
-await new Promise((resolve, reject) => {
-  rspack(config, (error, stats) => {
-    if (error) reject(error);
-    else if (stats.hasErrors()) reject(new Error(stats.toString("errors-only")));
-    else resolve();
-  });
-});
-`,
-  webpack: `import { fileURLToPath } from "node:url";
-import i18nWorks from "@i18n-works/bundler-webpack";
-import webpack from "webpack";
-
-const config = {
-  context: process.cwd(),
-  mode: "production",
-  devtool: "source-map",
-  entry: "./src/main.js",
-  output: { filename: "main.js", path: fileURLToPath(new URL("./dist", import.meta.url)) },
-  plugins: [i18nWorks()],
-};
-await new Promise((resolve, reject) => {
-  webpack(config, (error, stats) => {
-    if (error) reject(error);
-    else if (stats.hasErrors()) reject(new Error(stats.toString("errors-only")));
-    else resolve();
-  });
-});
-`,
+  rspack: (pkg) => compilerBuildScript(pkg, 'import { rspack } from "@rspack/core";', "rspack"),
+  webpack: (pkg) => compilerBuildScript(pkg, 'import webpack from "webpack";', "webpack"),
 };
 
-function writeBundlerApp(root, name) {
+function writeBundlerApp(root, name, subpath) {
   const app = join(root, "apps", name);
+  const pluginImport = subpath ? `${umbrellaName}/${name}` : `${internalScope}bundler-${name}`;
   writeText(join(app, "i18n-works.config.js"), i18nConfig);
   writeText(
     join(app, "src", "main.js"),
     `import { t } from "virtual:i18n-works";\nconsole.log(t("Hello {name}, welcome to plain JavaScript", { name: "Ada" }));\nconsole.log(t("{count} files", { count: 3 }));\n`,
   );
-  writeText(join(app, "build.mjs"), bundlerBuildScripts[name]);
+  writeText(join(app, "build.mjs"), bundlerBuildScripts[name](pluginImport));
   return app;
 }
 
@@ -297,7 +272,7 @@ export function main(args) {
       buildAndVerify(app, (env) => run(bin(root, "astro"), ["build"], app, env), null);
     }
     for (const name of bundlerNames.filter((candidate) => spec[candidate])) {
-      const app = writeBundlerApp(root, name);
+      const app = writeBundlerApp(root, name, Boolean(spec.subpath));
       buildAndVerify(app, (env) => run("node", ["build.mjs"], app, env), ["src/main.js"]);
     }
     console.log(`compat-smoke ok: ${JSON.stringify(spec)}`);

@@ -38,6 +38,10 @@
       "require": "./dist/loader.cjs",
       "default": "./dist/loader.cjs"
     },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
     "./runtime-loader": {
       "types": "./dist/runtime-loader.d.cts",
       "require": "./dist/runtime-loader.cjs",

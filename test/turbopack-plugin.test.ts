@@ -11,6 +11,7 @@ import i18nWorks, {
 } from "@i18n-works/bundler-turbopack";
 import type { TurbopackLoader, TurbopackLoaderContext } from "@i18n-works/bundler-turbopack";
 import defaultLoader from "@i18n-works/bundler-turbopack/loader";
+import { formatMessage } from "@i18n-works/bundler-turbopack/runtime";
 import defaultRuntimeLoader from "@i18n-works/bundler-turbopack/runtime-loader";
 
 const ENTRY = `import { t } from "virtual:i18n-works";\nconsole.log(t("Save"));\n`;
@@ -178,13 +179,13 @@ describe("turbopack runtime loader and CJS wrappers", () => {
       resourcePath: path.join(root, "virtual-runtime.js"),
       rootContext: root,
     });
-
     expect(result.code).toContain('import("./.i18n-works/locales/de.json")');
     expect(result.dependencies).toContain(path.join(root, ".i18n-works", "locales", "de.json"));
     expect(result.dependencies).toContain(path.join(root, "i18n-works.config.js"));
-
-    const fallbackResult = await invokeLoader(runtimeLoader, "export {};\n", { rootContext: root });
-    expect(fallbackResult.code).toContain('import("./.i18n-works/locales/de.json")');
+    await expect(invokeLoader(runtimeLoader, "export {};\n", { rootContext: root })).resolves.toHaveProperty(
+      "code",
+      expect.stringContaining('import("./.i18n-works/locales/de.json")'),
+    );
   });
 
   it("delegates from the default CJS loader wrappers to the ESM loaders", async () => {
@@ -199,15 +200,34 @@ describe("turbopack runtime loader and CJS wrappers", () => {
       rootContext: root,
     });
     expect(runtime.code).toContain('import("./.i18n-works/locales/de.json")');
-
-    const minimal = await invokeMinimalLoader(defaultLoader, ENTRY, {
-      resourcePath: path.join(root, "src", "app.js"),
-      rootContext: root,
-      sourceMap: true,
-    });
-    expect(minimal.code).toContain('console.log("Save")');
+    await expect(
+      invokeMinimalLoader(defaultLoader, ENTRY, {
+        resourcePath: path.join(root, "src", "app.js"),
+        rootContext: root,
+        sourceMap: true,
+      }),
+    ).resolves.toHaveProperty("code", expect.stringContaining('console.log("Save")'));
     await expect(invokeMinimalLoader(defaultLoader, PLAIN_FILE)).rejects.toThrow(/i18n-works\.config\.js/u);
     await expect(invokeMinimalLoader(defaultRuntimeLoader, "")).rejects.toThrow(/i18n-works\.config\.js/u);
+  });
+});
+
+describe("turbopack runtime subpath", () => {
+  it("rewrites compiler runtime imports to @i18n-works/bundler-turbopack/runtime", async () => {
+    const source = `import { t } from "virtual:i18n-works";\nconsole.log(t("Hello {name}", { name: "Ada" }));\n`;
+    const root = await createProject(source);
+    try {
+      const result = await invokeLoader(createTurbopackLoader(), source, {
+        resourcePath: path.join(root, "src", "app.js"),
+        rootContext: root,
+      });
+      expect(result.code).toContain('from "@i18n-works/bundler-turbopack/runtime"');
+      const runtime = await invokeLoader(createTurbopackRuntimeLoader(), "export {};\n", { rootContext: root });
+      expect(runtime.code).toContain('from "@i18n-works/bundler-turbopack/runtime"');
+      expect(formatMessage("Hello {name}", "en", { name: "Ada" })).toBe("Hello Ada");
+    } finally {
+      await rm(root, { force: true, recursive: true });
+    }
   });
 });
 

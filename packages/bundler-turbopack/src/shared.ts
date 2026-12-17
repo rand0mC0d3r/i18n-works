@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import { FORMAT_MODULE } from "@i18n-works/compiler";
 import type { SourceAdapter } from "@i18n-works/compiler";
 import { createBundlerRunner, loadNativeConfig } from "@i18n-works/unplugin";
 import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/unplugin";
@@ -8,6 +9,12 @@ import type { BundlerRunner, OptionsLoader, Reporter } from "@i18n-works/unplugi
 export const TURBOPACK_SOURCE_GLOB = "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}";
 /** Glob matching the sentinel file aliased from `virtual:i18n-works`. */
 export const TURBOPACK_RUNTIME_GLOB = "**/virtual-runtime.js";
+/** Package subpath that re-exports `@i18n-works/runtime` from this plugin's own dependencies for strict pnpm installs. */
+const TURBOPACK_RUNTIME_SPECIFIER = "@i18n-works/bundler-turbopack/runtime";
+
+function rewriteRuntimeSpecifier(code: string): string {
+  return code.replaceAll(`from "${FORMAT_MODULE}"`, `from "${TURBOPACK_RUNTIME_SPECIFIER}"`);
+}
 
 export type TurbopackLoaderItem =
   | string
@@ -97,7 +104,7 @@ async function runTransformLoader(
       finish(null, text);
       return;
     }
-    finish(null, result.code, result.map ?? undefined);
+    finish(null, rewriteRuntimeSpecifier(result.code), result.map ?? undefined);
   } catch (error: unknown) {
     finish(error instanceof Error ? error : new Error(String(error)));
   }
@@ -114,7 +121,7 @@ async function runRuntimeLoader(
   try {
     const session = await runner.ensureSynced(root, { report, sourcemap: false });
     registerDependencies(context, runner.watchedFiles(session));
-    const code = runner.loadRuntimeCode(session, { relativeTo: resourceDir });
+    const code = rewriteRuntimeSpecifier(runner.loadRuntimeCode(session, { relativeTo: resourceDir }));
     finish(null, code);
   } catch (error: unknown) {
     finish(error instanceof Error ? error : new Error(String(error)));
