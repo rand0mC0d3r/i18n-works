@@ -1,3 +1,7 @@
+---
+import { t } from "virtual:i18n-works";
+---
+
 <dialog
   id="i18n-image-lightbox"
   class="image-lightbox"
@@ -7,7 +11,7 @@
   <div class="lightbox-frame">
     <div class="lightbox-bar">
       <p id="i18n-lightbox-caption" class="lightbox-caption"></p>
-      <button type="button" class="lightbox-close" autofocus aria-label="Close fullscreen image">
+      <button type="button" class="lightbox-close" autofocus aria-label={t("Close fullscreen image")}>
         <svg
           aria-hidden="true"
           width="18"
@@ -22,7 +26,7 @@
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
-        <span>Close</span>
+        <span>{t("Close")}</span>
       </button>
     </div>
     <div class="lightbox-stage">

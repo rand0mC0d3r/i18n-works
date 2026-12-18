@@ -1,5 +1,6 @@
 ---
 import Default from "@astrojs/starlight/components/SiteTitle.astro";
+import { t } from "virtual:i18n-works";
 import { LATEST_EDITION } from "../lib/edition";
 ---
 
@@ -8,8 +9,8 @@ import { LATEST_EDITION } from "../lib/edition";
   <a
     href={LATEST_EDITION.releaseUrl}
     class="edition-badge"
-    aria-label={`Latest edition ${LATEST_EDITION.tag}`}
-    title={`Latest edition ${LATEST_EDITION.tag}`}
+    aria-label={`${t("Latest edition")} ${LATEST_EDITION.tag}`}
+    title={`${t("Latest edition")} ${LATEST_EDITION.tag}`}
     target="_blank"
     rel="noopener noreferrer"
   >

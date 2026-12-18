@@ -68,12 +68,12 @@ const INITIAL = previewData.locales.de;
             <span class="pane-badge pane-badge-out" data-role="output-badge">Build output · Final JS</span>
             <span class="pane-file" data-role="output-file">dist/de/Toolbar.js</span>
           </div>
-          <div class="toolbar-group pane-tabs" role="group" aria-label="Output stage">
+          <div class="toolbar-group pane-tabs" role="group" aria-label={t("Output stage")}>
             <button type="button" class="seg-btn pane-tab-btn" data-role="stage" data-value="js" aria-pressed="true">
-              Final JS
+              {t("Final JS")}
             </button>
             <button type="button" class="seg-btn pane-tab-btn" data-role="stage" data-value="tsx" aria-pressed="false">
-              Transformed TSX
+              {t("Transformed TSX")}
             </button>
             <button
               type="button"
@@ -82,7 +82,7 @@ const INITIAL = previewData.locales.de;
               data-value="catalog"
               aria-pressed="false"
             >
-              Catalogue
+              {t("Catalogue")}
             </button>
           </div>
         </div>
@@ -92,7 +92,7 @@ const INITIAL = previewData.locales.de;
 
     <div class="preview-strip">
       <div class="preview-meta">
-        <span class="preview-label">Live rendered component</span>
+        <span class="preview-label">{t("Live rendered component")}</span>
         <span class="preview-pill" data-role="mode-summary">
           Compiled for <code>de</code> · 0 B catalogue shipped (formatting uses <code>@i18n-works/runtime</code>)
         </span>
@@ -112,11 +112,11 @@ const INITIAL = previewData.locales.de;
           </button>
         </div>
 
-        <div class="count-stepper" role="group" aria-label="Adjust file count to test plurals">
+        <div class="count-stepper" role="group" aria-label={t("Adjust file count to test plurals")}>
           <span class="stepper-label"><code>count</code></span>
-          <button type="button" class="stepper-btn" data-role="count-dec" aria-label="Decrease count">−</button>
+          <button type="button" class="stepper-btn" data-role="count-dec" aria-label={t("Decrease count")}>−</button>
           <output class="stepper-value" data-role="count-value">3</output>
-          <button type="button" class="stepper-btn" data-role="count-inc" aria-label="Increase count">+</button>
+          <button type="button" class="stepper-btn" data-role="count-inc" aria-label={t("Increase count")}>+</button>
         </div>
       </div>
     </div>

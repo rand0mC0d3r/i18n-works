@@ -1,4 +1,6 @@
 ---
+import { t } from "virtual:i18n-works";
+
 interface Props {
   /** Keep visible text labels at all widths (for mobile drawer). */
   alwaysShowLabels?: boolean;
@@ -8,13 +10,13 @@ const { alwaysShowLabels = false } = Astro.props;
 ---
 
 <i18n-header-controls class:list={{ "always-show-labels": alwaysShowLabels }}>
-  <div class="header-controls" role="group" aria-label="Page display options">
+  <div class="header-controls" role="group" aria-label={t("Page display options")}>
     <button
       type="button"
       class="header-toggle"
       data-control="images"
       aria-pressed="true"
-      title="Show or hide documentation images"
+      title={t("Show or hide documentation images")}
     >
       <svg
         class="icon icon-on"
@@ -51,7 +53,7 @@ const { alwaysShowLabels = false } = Astro.props;
         <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"></path>
         <path d="M21 15V5a2 2 0 0 0-2-2H9"></path>
       </svg>
-      <span class="toggle-label">Images</span>
+      <span class="toggle-label">{t("Images")}</span>
     </button>
 
     <button
@@ -59,7 +61,7 @@ const { alwaysShowLabels = false } = Astro.props;
       class="header-toggle"
       data-control="full-width"
       aria-pressed="false"
-      title="Toggle full-width reading layout"
+      title={t("Toggle full-width reading layout")}
     >
       <svg
         class="icon icon-off"
@@ -98,7 +100,7 @@ const { alwaysShowLabels = false } = Astro.props;
         <path d="M10 12H3"></path>
         <path d="M14 12h7"></path>
       </svg>
-      <span class="toggle-label">Full width</span>
+      <span class="toggle-label">{t("Full width")}</span>
     </button>
   </div>
 </i18n-header-controls>

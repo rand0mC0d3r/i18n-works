@@ -1,5 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
+import { t } from "virtual:i18n-works";
 
 import browseCliImg from "../assets/i18n-works/browse-cli.jpg";
 import deliveryModesImg from "../assets/i18n-works/delivery-modes.jpg";
@@ -21,64 +22,70 @@ interface SlideItem {
 
 const SLIDES: SlideItem[] = [
   {
-    tag: "Pipeline",
-    title: "Four deterministic build phases",
-    summary:
+    tag: t("Pipeline"),
+    title: t("Four deterministic build phases"),
+    summary: t(
       "Extract strings from ASTs, assign persistent message IDs in registry.json, batch-translate only new or changed copy, and rewrite calls for your target delivery mode.",
+    ),
     href: "./how-it-works/overview/",
-    linkLabel: "How the pipeline works",
+    linkLabel: t("How the pipeline works"),
     image: flowImg,
-    alt: "Four-phase i18n-works translation pipeline: Extract, Identify, Translate, and Transform",
+    alt: t("Four-phase i18n-works translation pipeline: Extract, Identify, Translate, and Transform"),
   },
   {
-    tag: "Authoring",
-    title: "Four focused string helpers",
-    summary:
+    tag: t("Authoring"),
+    title: t("Four focused string helpers"),
+    summary: t(
       "Use t() for plain strings and placeholders, tt() for ICU plurals, tauto() for context-aware messages, and tpick() for selecting localized variants cleanly.",
+    ),
     href: "./how-it-works/writing-strings/",
-    linkLabel: "Writing strings guide",
+    linkLabel: t("Writing strings guide"),
     image: writingStringsImg,
-    alt: "Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()",
+    alt: t("Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()"),
   },
   {
-    tag: "Delivery",
-    title: "Build-time inlining or runtime switching",
-    summary:
+    tag: t("Delivery"),
+    title: t("Build-time inlining or runtime switching"),
+    summary: t(
       "Choose build delivery to compile one static bundle per locale (plain strings inline with 0 B runtime; ICU formatting uses @i18n-works/runtime), or runtime delivery to ship one bundle and load locale JSON catalogues on demand.",
+    ),
     href: "./guides/delivery-modes/",
-    linkLabel: "Compare delivery modes",
+    linkLabel: t("Compare delivery modes"),
     image: deliveryModesImg,
-    alt: "Comparison of build delivery and runtime delivery modes in i18n-works",
+    alt: t("Comparison of build delivery and runtime delivery modes in i18n-works"),
   },
   {
-    tag: "AI Providers",
-    title: "Pluggable providers with automatic fallback",
-    summary:
+    tag: t("AI Providers"),
+    title: t("Pluggable providers with automatic fallback"),
+    summary: t(
       "Connect Anthropic, Gemini, OpenAI, Mistral, Ollama, or any custom provider. Configure fallback chains to hand failed batches to the next provider and reduce outage impact.",
+    ),
     href: "./providers/multiple-providers/",
-    linkLabel: "Explore provider chains",
+    linkLabel: t("Explore provider chains"),
     image: providerFallbackImg,
-    alt: "Multi-provider translation setup with primary provider and automatic fallback chain",
+    alt: t("Multi-provider translation setup with primary provider and automatic fallback chain"),
   },
   {
-    tag: "Developer Experience",
-    title: "Incremental dev updates & Vite HMR",
-    summary:
+    tag: t("Developer Experience"),
+    title: t("Incremental dev updates & Vite HMR"),
+    summary: t(
       "Edit a t() string or tweak a JSON catalogue by hand while keeping existing translations intact. Vite pushes catalogue updates via HMR without a page reload; other bundlers rebuild on file changes.",
+    ),
     href: "./how-it-works/dev-server/",
-    linkLabel: "Dev server workflow",
+    linkLabel: t("Dev server workflow"),
     image: devServerImg,
-    alt: "Four-step incremental HMR update flow in the i18n-works dev server",
+    alt: t("Four-step incremental HMR update flow in the i18n-works dev server"),
   },
   {
-    tag: "CLI",
-    title: "Interactive browse, prune & cost tracking",
-    summary:
+    tag: t("CLI"),
+    title: t("Interactive browse, prune & cost tracking"),
+    summary: t(
       "Inspect translations side by side in your terminal with npx i18n-works browse, trigger on-demand translations, prune orphans, and review AI token spend.",
+    ),
     href: "./maintenance/browse-cli/",
-    linkLabel: "Explore the CLI",
+    linkLabel: t("Explore the CLI"),
     image: browseCliImg,
-    alt: "Interactive terminal view of npx i18n-works browse showing side-by-side translations and keybindings",
+    alt: t("Interactive terminal view of npx i18n-works browse showing side-by-side translations and keybindings"),
   },
 ];
 
@@ -89,12 +96,12 @@ const total = SLIDES.length;
   <section
     class="carousel"
     aria-roledescription="carousel"
-    aria-label="Visual walkthrough of i18n-works"
+    aria-label={t("Visual walkthrough of i18n-works")}
   >
     <div class="carousel-header">
       <div class="carousel-heading-group">
-        <span class="carousel-eyebrow">Visual walkthrough</span>
-        <h2 class="carousel-title">See how every piece fits together</h2>
+        <span class="carousel-eyebrow">{t("Visual walkthrough")}</span>
+        <h2 class="carousel-title">{t("See how every piece fits together")}</h2>
       </div>
       <div class="carousel-meta">
         <span class="carousel-counter" aria-hidden="true" data-role="counter">
@@ -109,7 +116,7 @@ const total = SLIDES.length;
           type="button"
           class="carousel-nav-btn"
           data-direction="previous"
-          aria-label="Previous slide"
+          aria-label={t("Previous slide")}
         >
           <svg
             aria-hidden="true"
@@ -130,7 +137,7 @@ const total = SLIDES.length;
           type="button"
           class="carousel-nav-btn"
           data-direction="next"
-          aria-label="Next slide"
+          aria-label={t("Next slide")}
         >
           <svg
             aria-hidden="true"
@@ -148,7 +155,7 @@ const total = SLIDES.length;
         </button>
       </div>
 
-      <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
+      <div class="carousel-track" tabindex="0" role="group" aria-label={t("Slides")}>
         {SLIDES.map((slide, index) => (
           <article
             class="carousel-slide"
@@ -190,7 +197,7 @@ const total = SLIDES.length;
       data-role="status"
     ></p>
 
-    <nav class="carousel-markers" aria-label="Choose a slide">
+    <nav class="carousel-markers" aria-label={t("Choose a slide")}>
       {SLIDES.map((slide, index) => (
         <button
           type="button"

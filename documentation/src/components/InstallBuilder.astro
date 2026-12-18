@@ -1,5 +1,6 @@
 ---
 import PageIcon from "./PageIcon.astro";
+import { t } from "virtual:i18n-works";
 import type { PageIconName } from "../lib/page-icons";
 import installWithAiDoc from "../content/docs/getting-started/installation-with-ai.md?raw";
 
@@ -16,8 +17,8 @@ interface FrameworkOption {
 }
 
 const OPERATORS = [
-  { id: "human", label: "Human" },
-  { id: "ai", label: "AI" },
+  { id: "human", label: t("Human") },
+  { id: "ai", label: t("AI") },
 ] as const;
 
 const PACKAGE_MANAGERS = [
@@ -79,17 +80,17 @@ const AI_INSTALL_PROMPT =
   <section class="builder-card" aria-labelledby="install-builder-heading">
     <div class="builder-header">
       <div class="builder-heading-group">
-        <span class="builder-eyebrow">Quick install builder</span>
-        <h2 id="install-builder-heading" class="builder-title">Build your exact install command</h2>
+        <span class="builder-eyebrow">{t("Quick install builder")}</span>
+        <h2 id="install-builder-heading" class="builder-title">{t("Build your exact install command")}</h2>
       </div>
       <p class="builder-subtitle">
-        Pick your package manager, bundler, and optional framework adapter. Copy the install command, .env.local, and config files in one click.
+        {t("Pick your package manager, bundler, and optional framework adapter. Copy the install command, .env.local, and config files in one click.")}
       </p>
     </div>
 
     <div class="builder-controls">
       <div class="control-row">
-        <span class="control-label" id="ib-operator-label">Operator</span>
+        <span class="control-label" id="ib-operator-label">{t("Operator")}</span>
         <div class="pill-group" role="group" aria-labelledby="ib-operator-label">
           {
             OPERATORS.map((op, index) => (
@@ -109,7 +110,7 @@ const AI_INSTALL_PROMPT =
       </div>
 
       <div class="control-row" data-operator-only="human">
-        <span class="control-label" id="ib-pm-label">Package manager</span>
+        <span class="control-label" id="ib-pm-label">{t("Package manager")}</span>
         <div class="pill-group" role="group" aria-labelledby="ib-pm-label">
           {
             PACKAGE_MANAGERS.map((pm, index) => (
@@ -129,7 +130,7 @@ const AI_INSTALL_PROMPT =
       </div>
 
       <div class="control-row" data-operator-only="human">
-        <span class="control-label" id="ib-bundler-label">Bundler</span>
+        <span class="control-label" id="ib-bundler-label">{t("Bundler")}</span>
         <div class="pill-group" role="group" aria-labelledby="ib-bundler-label">
           {
             BUNDLERS.map((bundler, index) => (
@@ -149,7 +150,7 @@ const AI_INSTALL_PROMPT =
       </div>
 
       <div class="control-row" data-operator-only="human">
-        <span class="control-label" id="ib-framework-label">Framework adapter</span>
+        <span class="control-label" id="ib-framework-label">{t("Framework adapter")}</span>
         <div class="pill-group" role="group" aria-labelledby="ib-framework-label">
           {
             FRAMEWORKS.map((fw, index) => (
@@ -177,14 +178,14 @@ const AI_INSTALL_PROMPT =
             <span></span>
             <span></span>
           </div>
-          <span class="terminal-title">Terminal</span>
+          <span class="terminal-title">{t("Terminal")}</span>
           <span class="copy-wrap">
             <button
               type="button"
               class="copy-btn"
               command="--copy"
               commandfor="ib-command-code"
-              aria-label="Copy install command"
+              aria-label={t("Copy install command")}
             >
               <svg
                 class="icon-copy"
@@ -215,7 +216,7 @@ const AI_INSTALL_PROMPT =
               >
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span class="copy-btn-label">Copy</span>
+              <span class="copy-btn-label">{t("Copy")}</span>
             </button>
             <span class="copy-tip" role="status"></span>
           </span>
@@ -236,7 +237,7 @@ const AI_INSTALL_PROMPT =
               class="copy-btn"
               command="--copy"
               commandfor="ib-env-code"
-              aria-label="Copy .env.local"
+              aria-label={t("Copy .env.local")}
             >
               <svg
                 class="icon-copy"
@@ -267,7 +268,7 @@ const AI_INSTALL_PROMPT =
               >
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span class="copy-btn-label">Copy</span>
+              <span class="copy-btn-label">{t("Copy")}</span>
             </button>
             <span class="copy-tip" role="status"></span>
           </span>
@@ -285,7 +286,7 @@ const AI_INSTALL_PROMPT =
               class="copy-btn"
               command="--copy"
               commandfor="ib-i18n-config-code"
-              aria-label="Copy i18n-works.config.js"
+              aria-label={t("Copy i18n-works.config.js")}
             >
               <svg
                 class="icon-copy"
@@ -316,7 +317,7 @@ const AI_INSTALL_PROMPT =
               >
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span class="copy-btn-label">Copy</span>
+              <span class="copy-btn-label">{t("Copy")}</span>
             </button>
             <span class="copy-tip" role="status"></span>
           </span>
@@ -334,7 +335,7 @@ const AI_INSTALL_PROMPT =
               class="copy-btn"
               command="--copy"
               commandfor="ib-config-code"
-              aria-label="Copy bundler config"
+              aria-label={t("Copy bundler config")}
             >
               <svg
                 class="icon-copy"
@@ -365,7 +366,7 @@ const AI_INSTALL_PROMPT =
               >
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span class="copy-btn-label">Copy</span>
+              <span class="copy-btn-label">{t("Copy")}</span>
             </button>
             <span class="copy-tip" role="status"></span>
           </span>
@@ -380,21 +381,21 @@ const AI_INSTALL_PROMPT =
         Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.
       </p>
       <a class="builder-guide-link" data-role="guide-link" href="./getting-started/installation/vite/">
-        <span data-role="guide-label">Open Vite install guide</span>
+        <span data-role="guide-label">{t("Open Vite install guide")}</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
     <div id="ib-ai-panel" class="config-box ai-panel" data-operator-only="ai" hidden>
       <div class="terminal-bar">
-        <span class="config-filename">AI Agent Prompt</span>
+        <span class="config-filename">{t("AI Agent Prompt")}</span>
         <span class="copy-wrap">
           <button
             type="button"
             class="copy-btn"
             command="--copy"
             commandfor="ib-ai-prompt"
-            aria-label="Copy AI install prompt"
+            aria-label={t("Copy AI install prompt")}
           >
             <svg
               class="icon-copy"
@@ -425,7 +426,7 @@ const AI_INSTALL_PROMPT =
             >
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span class="copy-btn-label">Copy</span>
+            <span class="copy-btn-label">{t("Copy")}</span>
           </button>
           <span class="copy-tip" role="status"></span>
         </span>
@@ -434,9 +435,9 @@ const AI_INSTALL_PROMPT =
       <pre class="config-pre ai-prompt-pre" tabindex="0"><code id="ib-ai-prompt">{AI_INSTALL_PROMPT}</code></pre>
 
       <div class="ai-panel-footer">
-        <span>Paste this prompt into your IDE or AI coding agent chat in your project root.</span>
+        <span>{t("Paste this prompt into your IDE or AI coding agent chat in your project root.")}</span>
         <a class="ai-guide-link" href="./getting-started/installation-with-ai/">
-          Read AI install guide <span aria-hidden="true">→</span>
+          {t("Read AI install guide")} <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>

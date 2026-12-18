@@ -1,4 +1,5 @@
 ---
+import { t } from "virtual:i18n-works";
 import previews from "../data/previews.json";
 
 interface PreviewEntry {
@@ -65,7 +66,7 @@ const sourceTabId = `ex-tab-source-${example}`;
   <section class="ex-card" aria-labelledby={headingId}>
     <header class="ex-bar">
       <div class="ex-heading">
-        <span class="ex-eyebrow">Live preview</span>
+        <span class="ex-eyebrow">{t("Live preview")}</span>
         <h3 id={headingId} class="ex-title">{entry.title}</h3>
       </div>
 
@@ -76,7 +77,7 @@ const sourceTabId = `ex-tab-source-${example}`;
               class="ex-tablist"
               focusgroup="tablist nomemory"
               role="tablist"
-              aria-label="Preview view"
+              aria-label={t("Preview view")}
               data-role="mode-tablist"
             >
               <button
@@ -90,7 +91,7 @@ const sourceTabId = `ex-tab-source-${example}`;
                 data-role="mode-tab"
                 data-target="preview"
               >
-                App preview
+                {t("App preview")}
               </button>
               <button
                 type="button"
@@ -102,14 +103,14 @@ const sourceTabId = `ex-tab-source-${example}`;
                 data-role="mode-tab"
                 data-target="source"
               >
-                Source files
+                {t("Source files")}
               </button>
             </div>
           )
         }
-        <button type="button" class="ex-btn" data-role="reload">Reload</button>
+        <button type="button" class="ex-btn" data-role="reload">{t("Reload")}</button>
         <a class="ex-link" href={previewUrl} target="_blank" rel="noopener noreferrer">
-          Open standalone
+          {t("Open standalone")}
         </a>
       </div>
     </header>
@@ -144,7 +145,7 @@ const sourceTabId = `ex-tab-source-${example}`;
                   class="ex-file-tablist"
                   focusgroup="tablist nomemory"
                   role="tablist"
-                  aria-label="Example source files"
+                  aria-label={t("Example source files")}
                   data-role="file-tablist"
                 >
                   {fileEntries.map(([filePath], index) => {
@@ -168,7 +169,7 @@ const sourceTabId = `ex-tab-source-${example}`;
                   })}
                 </div>
                 <button type="button" class="ex-btn ex-copy-btn" data-role="copy">
-                  Copy
+                  {t("Copy")}
                 </button>
               </div>
 
@@ -201,8 +202,8 @@ const sourceTabId = `ex-tab-source-${example}`;
     </div>
 
     <footer class="ex-footer">
-      <span>Locales: <code>{entry.locales.join(", ")}</code></span>
-      <span>Entry: <code>{entry.entryFile}</code></span>
+      <span>{t("Locales:")} <code>{entry.locales.join(", ")}</code></span>
+      <span>{t("Entry:")} <code>{entry.entryFile}</code></span>
       <span><code>i18n-works@{entry.i18nWorksVersion}</code></span>
     </footer>
   </section>
