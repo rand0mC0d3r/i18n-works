@@ -7,24 +7,25 @@ icon: next
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)
 
-Complete [steps 1 to 3](../) first. `@i18n-works/next` supports both **Turbopack** (default in Next.js 16, available from Next.js 15.3+) and **webpack** (`next build --webpack`).
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first.")} `@i18n-works/next` {t("supports both")} **Turbopack** {t("(default in Next.js 16, available from Next.js 15.3+) and")} **webpack** (`next build --webpack`).
 
 ## Install the integration
 
-Install `@i18n-works/next` alongside `i18n-works` (for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
+{t("Install")} `@i18n-works/next` {t("alongside")} `i18n-works` {t("(for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
 ```sh
 npm install -D @i18n-works/next i18n-works
 ```
 
-Requires Next.js 15 or later (Next.js 15.3+ for Turbopack) and Node.js 22.18 or later.
+{t("Requires Next.js 15 or later (Next.js 15.3+ for Turbopack) and Node.js 22.18 or later.")}
 
 ## Configure Next.js
 
-Choose the bundler your Next.js project uses:
+{t("Choose the bundler your Next.js project uses:")}
 
 <Tabs>
   <TabItem label="Turbopack (default in Next.js 16)">
@@ -82,7 +83,7 @@ If you already define a `webpack` hook, `withI18nWorks()` calls it first and add
 
 ## Create the options file
 
-Create `i18n-works.config.js` at the project root:
+{t("Create")} `i18n-works.config.js` {t("at the project root:")}
 
 ```js title="i18n-works.config.js"
 export default {
@@ -127,7 +128,7 @@ With Turbopack, set `delivery: "runtime"` in `i18n-works.config.js` to emit each
 
 ## Live preview
 
-Try the generated Next.js App Router + webpack example running `@i18n-works/next` (or open the [Turbopack guide](../turbopack/#live-preview) for the Turbopack live preview):
+{t("Try the generated Next.js App Router + webpack example running")} `@i18n-works/next` {t("(or open the")} [{t("Turbopack guide")}](../turbopack/#live-preview) {t("for the Turbopack live preview):")}
 
 <ExamplePreview example="next" />
 

@@ -5,10 +5,11 @@ icon: preact
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for Preact with i18n-works](../../../../assets/i18n-works/installation/preact.jpg)
 
-Complete [steps 1 to 3](../) first. This page covers the Preact part of step 4.
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Preact part of step 4.")}
 
 ## Install Preact and its Vite preset
 
@@ -23,7 +24,7 @@ These commands install the latest versions. To pin the minimum tested versions i
 
 ## Add the plugins
 
-Add `i18nWorks()` before `preact()`:
+{t("Add")} `i18nWorks()` {t("before")} `preact()`:
 
 ```ts title="vite.config.ts"
 import preact from "@preact/preset-vite";
@@ -55,11 +56,11 @@ function App() {
 render(<App />, document.getElementById("root")!);
 ```
 
-To let visitors switch languages in the browser, see [Runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("To let visitors switch languages in the browser, see")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 ## Values and plurals
 
-Pass values as the second argument. `tt()` chooses the plural form from `count`:
+{t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
 ```tsx title="src/Inbox.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -74,18 +75,18 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 }
 ```
 
-For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 ## Live preview
 
-Try the generated Preact + Vite example running `i18n-works` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated Preact + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="preact" />
 
 ## Example
 
-The [Preact example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact) in the repository uses this setup. It uses an offline fake provider, so it builds without an API key.
+{t("The")} [{t("Preact example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact) {t("in the repository uses this setup. It uses an offline fake provider, so it builds without an API key.")}
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

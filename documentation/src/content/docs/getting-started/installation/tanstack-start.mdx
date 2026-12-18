@@ -5,14 +5,15 @@ icon: tanstack-start
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for TanStack Start with i18n-works](../../../../assets/i18n-works/installation/tanstack-start.jpg)
 
-Complete [steps 1 to 3](../) first. This page covers the TanStack Start part of step 4.
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the TanStack Start part of step 4.")}
 
 ## Install TanStack Start and its Vite plugin
 
-Install TanStack Start, its Vite plugin and Nitro, which the example uses for the server. The example pins `@tanstack/react-start` 1.170.1 and `@tanstack/react-router` 1.171.0 with React 19.3.1.
+{t("Install TanStack Start, its Vite plugin and Nitro, which the example uses for the server. The example pins")} `@tanstack/react-start` {t("1.170.1 and")} `@tanstack/react-router` {t("1.171.0 with React 19.3.1.")}
 
 ```sh
 npm install @tanstack/react-start @tanstack/react-router nitro
@@ -21,7 +22,7 @@ npm install -D @vitejs/plugin-react
 
 ## Add the plugins
 
-Keep `i18nWorks()` first, ahead of `nitro()`, `tanstackStart()` and `viteReact()`, as the example does.
+{t("Keep")} `i18nWorks()` {t("first, ahead of")} `nitro()`, `tanstackStart()` {t("and")} `viteReact()`{t(", as the example does.")}
 
 ```ts title="vite.config.ts"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -47,7 +48,7 @@ export function Save() {
 
 ## Values and plurals
 
-Pass values as the second argument. `tt()` chooses the plural form from `count`:
+{t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
 ```tsx title="src/components/Inbox.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -62,18 +63,18 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 }
 ```
 
-For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 ## Live preview
 
-Try the generated TanStack Start + Vite example running `i18n-works` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated TanStack Start + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="tanstack-start" />
 
 ## Example
 
-The [TanStack Start example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) in the repository uses this setup. It ships committed translations, so it builds without an API key.
+{t("The")} [{t("TanStack Start example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) {t("in the repository uses this setup. It ships committed translations, so it builds without an API key.")}
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

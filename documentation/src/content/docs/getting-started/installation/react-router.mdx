@@ -5,10 +5,11 @@ icon: react-router
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for React Router 8 with i18n-works](../../../../assets/i18n-works/installation/react-router.jpg)
 
-Complete [steps 1 to 3](../) first. This page covers the React Router 8 part of step 4.
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the React Router 8 part of step 4.")}
 
 ## Install React Router 8 and its Vite plugin
 
@@ -21,7 +22,7 @@ npm install -D @react-router/dev
 
 ## Add the plugins
 
-Add `i18nWorks()` before `reactRouter()`:
+{t("Add")} `i18nWorks()` {t("before")} `reactRouter()`:
 
 ```ts title="vite.config.ts"
 import { reactRouter } from "@react-router/dev/vite";
@@ -35,7 +36,7 @@ export default defineConfig({
 
 ## Scan the app/ folder
 
-React Router keeps route code in `app/`, but the default `include` only scans `src/`. Set `include` in `i18n-works.config.js`, or the registry stays empty:
+{t("React Router keeps route code in")} `app/`{t(", but the default")} `include` {t("only scans")} `src/`. {t("Set")} `include` {t("in")} `i18n-works.config.js`{t(", or the registry stays empty:")}
 
 ```js title="i18n-works.config.js"
 export default {
@@ -57,7 +58,7 @@ export function Save() {
 
 ## Values and plurals
 
-Pass values as the second argument. `tt()` chooses the plural form from `count`:
+{t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
 ```tsx title="app/components/Inbox.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -72,18 +73,18 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 }
 ```
 
-For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 ## Live preview
 
-Try the generated React Router 8 + Vite example running `i18n-works` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated React Router 8 + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="react-router" />
 
 ## Example
 
-The [React Router 8 example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router) in the repository uses this setup. It ships committed translations, so it builds without an API key.
+{t("The")} [{t("React Router 8 example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router) {t("in the repository uses this setup. It ships committed translations, so it builds without an API key.")}
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).
