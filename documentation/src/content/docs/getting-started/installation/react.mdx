@@ -5,14 +5,15 @@ icon: react
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for React with i18n-works](../../../../assets/i18n-works/installation/react.jpg)
 
-Complete [steps 1 to 3](../) first. This page covers the React part of step 4.
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the React part of step 4.")}
 
 ## Install the React Vite plugin
 
-React 19.0.0 with `@vitejs/plugin-react` 6.0.0 is the minimum tested combination.
+{t("React 19.0.0 with")} `@vitejs/plugin-react` {t("6.0.0 is the minimum tested combination.")}
 
 ```sh
 npm install -D @vitejs/plugin-react
@@ -20,7 +21,7 @@ npm install -D @vitejs/plugin-react
 
 ## Add the plugins
 
-Add `i18nWorks()` before `react()`:
+{t("Add")} `i18nWorks()` {t("before")} `react()`:
 
 ```ts title="vite.config.ts"
 import react from "@vitejs/plugin-react";
@@ -54,7 +55,7 @@ createRoot(document.getElementById("root")!).render(<App />);
 
 ## Values and plurals
 
-Pass values as the second argument. `tt()` chooses the plural form from `count`:
+{t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
 ```tsx title="src/Inbox.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -69,18 +70,18 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 }
 ```
 
-For more option sets, see [configuration examples](../../../configuration/examples/). To let users switch languages at runtime, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 ## Live preview
 
-Try the generated React + Vite example running `i18n-works` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated React + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="react" />
 
 ## Example
 
-The [React example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react) in the repository uses this setup. It uses hosted providers, so it needs API keys in `.env.local`.
+{t("The")} [{t("React example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react) {t("in the repository uses this setup. It uses hosted providers, so it needs API keys in")} `.env.local`.
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

@@ -5,6 +5,7 @@ icon: download
 ---
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
+import { t } from "virtual:i18n-works";
 
 ![Five-step installation flow for i18n-works across frameworks and bundlers](../../../assets/i18n-works/installation-overview.jpg)
 
@@ -12,7 +13,7 @@ Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a
 
 ## 1. Install the package
 
-In your project, run the command for your package manager:
+{t("In your project, run the command for your package manager:")}
 
 <Tabs>
   <TabItem label="npm">
@@ -55,14 +56,14 @@ See [Framework support](../../reference/framework-support/) for the versions tes
 
 ## 2. Add your API key
 
-Put the key in `.env.local` and keep that file out of git:
+{t("Put the key in")} `.env.local` {t("and keep that file out of git:")}
 
-| Provider                            | Variable                                                        |
-| ----------------------------------- | --------------------------------------------------------------- |
-| OpenAI or any OpenAI-compatible API | `OPENAI_API_KEY`                                                |
-| Anthropic (Claude)                  | `ANTHROPIC_API_KEY`                                             |
-| Gemini                              | `GEMINI_API_KEY`                                                |
-| Other services                      | See [Choosing a provider](../../providers/choosing-a-provider/) |
+| {t("Provider")} | {t("Variable")} |
+| --- | --- |
+| {t("OpenAI or any OpenAI-compatible API")} | `OPENAI_API_KEY` |
+| {t("Anthropic (Claude)")} | `ANTHROPIC_API_KEY` |
+| Gemini | `GEMINI_API_KEY` |
+| {t("Other services")} | {t("See")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/) |
 
 ## 3. Create the options file
 
@@ -95,11 +96,11 @@ See [Plugin options](../../configuration/plugin-options/) for every option, and 
 
 ## 4. Choose a framework or a bundler
 
-Pick the guide that matches your project. Frameworks and bundlers are separate choices: a framework guide adds its own Vite plugin to the Vite build, and a bundler guide adds the plugin for that bundler. Each guide covers one setup.
+{t("Pick the guide that matches your project. Frameworks and bundlers are separate choices: a framework guide adds its own Vite plugin to the Vite build, and a bundler guide adds the plugin for that bundler. Each guide covers one setup.")}
 
 ### Install by framework
 
-| Framework        | Guide                               | Example                                                                                                                       |
+| {t("Framework")} | {t("Guide")} | {t("Example")} |
 | ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | AnalogJS         | [AnalogJS](./analog/)               | [`examples/framework-analog/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog)                 |
 | Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
@@ -118,32 +119,32 @@ Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before 
 
 ### CMS integrations
 
-| CMS       | Guide                                  | Use it when                                                                                         |
-| --------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| WordPress | [WordPress REST API](./cms-wordpress/) | A JavaScript frontend reads posts or pages from an existing WordPress REST API without PHP tooling. |
+| CMS | {t("Guide")} | {t("Use it when")} |
+| --- | --- | --- |
+| WordPress | [WordPress REST API](./cms-wordpress/) | {t("A JavaScript frontend reads posts or pages from an existing WordPress REST API without PHP tooling.")} |
 
 ### Install by bundler
 
-| Bundler   | Guide                     | Use it when                                                                     | Example                                                                                                         |
-| --------- | ------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Vite      | [Vite](./vite/)           | You want the default bundler, or no framework plugin.                           | [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite)           |
-| esbuild   | [esbuild](./esbuild/)     | You build with esbuild, for example a script or a small bundle.                 | [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild)     |
-| Rollup    | [Rollup](./rollup/)       | You build a library or an app with a Rollup config.                             | [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup)       |
-| webpack   | [webpack](./webpack/)     | Your project already has a webpack config.                                      | [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack)     |
-| rspack    | [rspack](./rspack/)       | You build with rspack, a webpack-compatible bundler written in Rust.            | [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack)       |
-| Bun       | [Bun](./bun/)             | You build with `Bun.build`, the bundler built into the Bun runtime.             | [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun)             |
-| Parcel 2  | [Parcel 2](./parcel/)     | You build with Parcel 2 and `.parcelrc`.                                        | [`examples/bundler-parcel/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-parcel)       |
-| Turbopack | [Turbopack](./turbopack/) | You build Next.js 15.3+ or 16 with Turbopack instead of `next build --webpack`. | [`examples/bundler-turbopack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) |
+| {t("Bundler")} | {t("Guide")} | {t("Use it when")} | {t("Example")} |
+| --- | --- | --- | --- |
+| Vite | [Vite](./vite/) | {t("You want the default bundler, or no framework plugin.")} | [`examples/bundler-vite/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-vite) |
+| esbuild | [esbuild](./esbuild/) | {t("You build with esbuild, for example a script or a small bundle.")} | [`examples/bundler-esbuild/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-esbuild) |
+| Rollup | [Rollup](./rollup/) | {t("You build a library or an app with a Rollup config.")} | [`examples/bundler-rollup/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rollup) |
+| webpack | [webpack](./webpack/) | {t("Your project already has a webpack config.")} | [`examples/bundler-webpack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-webpack) |
+| rspack | [rspack](./rspack/) | {t("You build with rspack, a webpack-compatible bundler written in Rust.")} | [`examples/bundler-rspack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) |
+| Bun | [Bun](./bun/) | {t("You build with")} `Bun.build`{t(", the bundler built into the Bun runtime.")} | [`examples/bundler-bun/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun) |
+| Parcel 2 | [Parcel 2](./parcel/) | {t("You build with Parcel 2 and")} `.parcelrc`. | [`examples/bundler-parcel/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-parcel) |
+| Turbopack | [Turbopack](./turbopack/) | {t("You build Next.js 15.3+ or 16 with Turbopack instead of")} `next build --webpack`. | [`examples/bundler-turbopack/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) |
 
-Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.
+{t("Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.")}
 
 If TypeScript reports that `virtual:i18n-works` cannot be found, add `/// <reference types="i18n-works/client" />` in a `.d.ts` file (or `"types": ["i18n-works/client"]` in `tsconfig.json`). To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
 
 ## 5. Commit the generated files
 
-The build writes `.i18n-works/` (registry and catalogues). Commit it so existing translations are reused instead of requested again. ✅
+{t("The build writes")} `.i18n-works/` {t("(registry and catalogues). Commit it so existing translations are reused instead of requested again.")} ✅
 
-Then wrap user-facing strings in `t()`:
+{t("Then wrap user-facing strings in")} `t()`:
 
 ```tsx
 import { t } from "virtual:i18n-works";
@@ -155,7 +156,7 @@ See [Writing strings](../../how-it-works/writing-strings/) for the full set of h
 
 ## Set up with an AI agent or a script
 
-To let an AI coding agent or a bundled install script do steps 1 to 3, see [Installation with AI](../installation-with-ai/).
+{t("To let an AI coding agent or a bundled install script do steps 1 to 3, see")} [{t("Installation with AI")}](../installation-with-ai/).
 
 ## Try the bundled examples
 

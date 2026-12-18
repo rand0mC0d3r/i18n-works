@@ -5,14 +5,15 @@ icon: vue
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for Vue with i18n-works](../../../../assets/i18n-works/installation/vue.jpg)
 
-Complete [steps 1 to 3](../) first. This page covers the Vue part of step 4.
+{t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Vue part of step 4.")}
 
 ## Install the Vue adapter and Vite plugin
 
-Vue 3.5.47 with `@vitejs/plugin-vue` 6.1.1 is the tested combination. Install `@i18n-works/vue` alongside `vue` and `@vitejs/plugin-vue`; the plugin loads the Vue adapter automatically when it parses a `.vue` file.
+{t("Vue 3.5.47 with")} `@vitejs/plugin-vue` {t("6.1.1 is the tested combination. Install")} `@i18n-works/vue` {t("alongside")} `vue` {t("and")} `@vitejs/plugin-vue`; {t("the plugin loads the Vue adapter automatically when it parses a")} `.vue` {t("file.")}
 
 ```sh
 npm install -D @i18n-works/vue vue @vitejs/plugin-vue
@@ -20,7 +21,7 @@ npm install -D @i18n-works/vue vue @vitejs/plugin-vue
 
 ## Add the plugins
 
-Add `i18nWorks()` before `vue()`:
+{t("Add")} `i18nWorks()` {t("before")} `vue()`:
 
 ```ts title="vite.config.ts"
 import vue from "@vitejs/plugin-vue";
@@ -64,7 +65,7 @@ import { t } from "virtual:i18n-works";
 
 ## Values and plurals
 
-Pass values as the second argument. `tt()` chooses the plural form from `count`:
+{t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
 ```vue title="src/Inbox.vue"
 <script setup>
@@ -83,7 +84,7 @@ defineProps({ name: String, count: Number });
 
 Build delivery bakes the locale into each bundle, so there is nothing to subscribe to. With runtime delivery, `t()` reads the current locale when it renders. A component then updates after `setLocale()` only if it reads a reactive value that changes. The [Vue example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) binds `getVersion()` in its template and calls `subscribe()` to update the ref. For the full pattern, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
 
-For more option sets, see [configuration examples](../../../configuration/examples/).
+{t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/).
 
 ## Limits
 
@@ -92,14 +93,14 @@ For more option sets, see [configuration examples](../../../configuration/exampl
 
 ## Live preview
 
-Try the generated Vue 3 + Vite example running `i18n-works` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated Vue 3 + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="vue" />
 
 ## Example
 
-The [Vue example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) in the repository uses this setup. It uses an offline fake provider, so it builds without an API key. It has `build:de` and `build:runtime` scripts.
+{t("The")} [{t("Vue example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) {t("in the repository uses this setup. It uses an offline fake provider, so it builds without an API key. It has")} `build:de` {t("and")} `build:runtime` {t("scripts.")}
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).
