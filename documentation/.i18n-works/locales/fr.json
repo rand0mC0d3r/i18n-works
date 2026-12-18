@@ -1,12 +1,12 @@
 {
   "messages": {
-    "msg_8364e920b373449b": "Prêt à livrer des versions localisées ?",
+    "msg_8364e920b373449b": "Prêt à livrer des builds localisés ?",
     "msg_43aa7734bbf343ec": "Commencez par la vue d'ensemble de l'architecture, suivez un guide d'installation étape par étape, ou laissez un agent IA le configurer pour vous.",
     "msg_c37ee3f977114620": "Lire la vue d'ensemble →",
     "msg_44175b347f21462b": "Guide d'installation",
     "msg_efc0817a21e04195": "Installer avec l'IA",
     "msg_6d179cb5991d4507": "Dernière édition",
-    "msg_f5127c4c971b44e3": "Gestion des versions et des sorties",
+    "msg_f5127c4c971b44e3": "Versions et releases",
     "msg_a42debe72d874641": "Aperçu interactif",
     "msg_872f838f47aa4ee8": "Langue cible",
     "msg_a6a858497be94f63": "Mode de livraison",

@@ -7,6 +7,7 @@ export default ({ mode }) => {
     locales: ["en", "fr"],
     sourceLocale: "en",
     delivery: "runtime",
+    costs: true,
     provider: {
       openai: hosted(HostedService.OpenAI, env.OPENAI_API_KEY),
     },
