@@ -8,7 +8,7 @@ import { t } from "virtual:i18n-works";
 
 {t("This page lists everything i18n-works can plug into, in one place. Each section names the source it was checked against. For the versions tested, see")} [{t("Framework support")}](../framework-support/).
 
-## Translation providers
+<h2 id="translation-providers">{t("Translation providers")}</h2>
 
 {t("Providers translate new or changed messages. They are configured in the plugin options. See")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/) {t("for the key variables and base URLs.")}
 
@@ -34,7 +34,7 @@ import { t } from "virtual:i18n-works";
 
 {t("Source:")} [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/presets.ts) {t("and")} [fallback.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/fallback.ts).
 
-## Source adapters
+<h2 id="source-adapters">{t("Source adapters")}</h2>
 
 {t("A source adapter parses a single-file format into the regions that hold JavaScript. Plain")} `.js`, `.jsx`, `.ts` {t("and")} `.tsx` {t("files need no adapter.")}
 
@@ -49,7 +49,7 @@ import { t } from "virtual:i18n-works";
 
 {t("Source:")} [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) {t("and")} [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/build/src/adapters.ts).
 
-## Bundler adapters
+<h2 id="bundler-adapters">{t("Bundler adapters")}</h2>
 
 | {t("Bundler")} | {t("Package")} | {t("Peer dependency")} | {t("Status")} |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ import { t } from "virtual:i18n-works";
 
 `@i18n-works/build` {t("holds the bundler-neutral build orchestration that all bundler and framework integrations share, while")} `@i18n-works/unplugin` {t("adapts it to")} `unplugin` {t("targets.")} `@i18n-works/core` {t("holds shared catalogues and types,")} `@i18n-works/compiler` {t("holds source extraction and transforms, and")} `@i18n-works/providers` {t("holds AI providers. See")} [{t("Packages")}](../packages/).
 
-## Framework platforms
+<h2 id="framework-platforms">{t("Framework platforms")}</h2>
 
 {t("Svelte, Vue, Astro and AnalogJS use source/template adapters, and Next.js uses its webpack configuration adapter. The other platforms use ordinary JavaScript or TypeScript files with no extra adapter. The Build and Runtime columns are the latest tested versions. See")} [{t("Framework support")}](../framework-support/) {t("for the full version tables.")}
 
@@ -87,7 +87,7 @@ import { t } from "virtual:i18n-works";
 
 `oxc-parser` {t("parses JavaScript and TypeScript directly inside")} `@i18n-works/compiler`{t(", with no")} `rolldown` {t("peer dependency required.")}
 
-## CMS integrations
+<h2 id="cms-integrations">{t("CMS integrations")}</h2>
 
 | CMS | {t("Package")} | {t("Runtime dependency")} | {t("Notes")} |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ import { t } from "virtual:i18n-works";
 
 {t("See")} [{t("Install with WordPress REST")}](../../getting-started/installation/cms-wordpress/) {t("and the")} [{t("WordPress REST API guide")}](../../guides/wordpress-rest/).
 
-## Delivery modes and tools
+<h2 id="delivery-modes-and-tools">{t("Delivery modes and tools")}</h2>
 
 - **{t("Build delivery (default).")}** {t("One bundle per locale, with the text baked in. Choose the locale with the")} `locale` {t("option or")} `I18N_WORKS_LOCALE`{t(". An unknown locale fails the build. See")} [{t("Delivery modes")}](../../guides/delivery-modes/).
 - **{t("Runtime delivery.")}** {t("Each")} `t()` {t("becomes a")} `lookup` {t("call, catalogues load on demand, and the locale is switched with")} `setLocale()` {t("from")} `virtual:i18n-works`{t(". See")} [{t("Delivery modes")}](../../guides/delivery-modes/) {t("and")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
@@ -106,7 +106,7 @@ import { t } from "virtual:i18n-works";
 
 {t("Source:")} [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) {t("and the")} [{t("CLI")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cli/src) {t("sources.")}
 
-## Planned or unsupported
+<h2 id="planned-or-unsupported">{t("Planned or unsupported")}</h2>
 
 {t("These are documented as unsupported or untested. The repository has no roadmap, so this list reflects only what the docs state. See")} [{t("Known limitations")}](../known-limitations/).
 
@@ -119,6 +119,6 @@ import { t } from "virtual:i18n-works";
 - **{t("Output formats.")}** `.po` {t("and XLIFF catalogues are not produced. See")} [{t("Comparison")}](../comparison/).
 - **{t("Custom source adapters in the Vite plugin.")}** {t("The plugin has no option to add them. See")} [{t("Packages")}](../packages/).
 
-## Compared, not integrated
+<h2 id="compared-not-integrated">{t("Compared, not integrated")}</h2>
 
 [{t("Comparison")}](../comparison/) {t("covers these libraries. They have no adapter in i18n-works: i18next, react-intl, vue-i18n, Lingui, next-intl and Paraglide JS.")}

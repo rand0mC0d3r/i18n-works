@@ -8,7 +8,7 @@ import { t } from "virtual:i18n-works";
 
 {t("i18n-works supports eight bundler integrations. This page lists what each one supports, how each behaviour is checked, and which versions CI covers. For the frameworks that run on top of Vite, see")} [{t("Framework support")}](../framework-support/).
 
-## Setup and versions
+<h2 id="setup-and-versions">{t("Setup and versions")}</h2>
 
 | {t("Bundler")} | {t("Plugin import / package")} | {t("Peer range")} | {t("Lowest tested (CI)")} | {t("Latest tested (CI)")} | {t("Config file loaded by")} |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ import { t } from "virtual:i18n-works";
 
 {t("webpack 5.61.0 is the lowest version that works on Node 17 and later. Earlier 5.x releases hash modules with MD4, which OpenSSL 3 rejects. Parcel 2.9.0 is the lowest version that allows relative plugin paths in")} `.parcelrc`{t(". Next.js 15.3.0 is the lowest release that exposes the top-level")} `turbopack` {t("config key. See")} [{t("Version notes")}](../version-notes/).
 
-## What each bundler supports
+<h2 id="what-each-bundler-supports">{t("What each bundler supports")}</h2>
 
 {t("Each row shows what happens. The last column names how the behaviour is checked. 'Real watch run' means the behaviour was seen in a live watch session, and CI does not repeat it.")}
 
@@ -41,7 +41,7 @@ import { t } from "virtual:i18n-works";
 | {t("Production output has no dev-only listener (")} `import.meta.hot`{t(")")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Vite: build tests. Others: built output checked in smoke/unit tests")} |
 | {t("Installs from a published tarball, not the workspace")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Not in CI yet")} | {t("Yes")} | {t("Not in CI yet")} | {t("CI tarball smoke, per row")} |
 
-## How the watch behaviour works
+<h2 id="how-the-watch-behaviour-works">{t("How the watch behaviour works")}</h2>
 
 - **Vite** {t("runs the plugin in the dev server. When a catalogue changes, the plugin sends an update to the page. Changes to the config file restart the dev server, because Vite loads the config only once.")}
 - **{t("esbuild, Rollup, rspack and webpack")}** {t("register the source files, the catalogues and")} `i18n-works.config.js` {t("as watch files. A change to any of them triggers a rebuild, and the next rebuild uses the new options. The page is not updated in place, so reload it after each rebuild.")}
@@ -50,11 +50,11 @@ import { t } from "virtual:i18n-works";
 - **Bun** {t("has no watch mode in")} `Bun.build`{t(". Run the build script with")} `bun --watch`{t(", which restarts the process on a change, so the options are read again. The Bun plugin is not in the CI consumer rows, so it is covered by the unit tests in")} `test/bun-plugin.test.ts` {t("and by the example build.")}
 - **{t("Hand edits.")}** {t("A hand edit to a catalogue is kept as that locale's translation on the next rebuild, as long as the source text does not change. See")} [{t("Known limitations")}](../known-limitations/).
 
-## Production builds
+<h2 id="production-builds">{t("Production builds")}</h2>
 
 {t("In a production build, the plugin does not emit the hot-update listener. This is checked for each bundler in the built output. Source maps are written when the bundler's own setting is on. For Astro pages that ship no JavaScript, no map is written, so the smoke check skips the map check for them. For approximate")} `dist/` {t("sizes and shipped runtime bundle costs per bundler and framework, see")} [{t("Dist & bundle footprint")}](../dist-footprint/).
 
-## Where the checks run
+<h2 id="where-the-checks-run">{t("Where the checks run")}</h2>
 
 - **{t("CI consumer rows")}** {t("install the packed tarballs into a clean project, build each bundler with its lowest peer versions and its latest versions, and check the German output and source maps. The rows are")} `bundlers-floor` {t("(Node 22.18) and")} `bundlers-current` {t("(Node 26) in")} [compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml).
 - **{t("Unit and integration tests")}** {t("run on Node 22.18, 24 and 26. They cover watch-file registration, the runtime module, and real Parcel 2, Rollup, webpack and rspack builds, plus Turbopack loader and config tests.")}

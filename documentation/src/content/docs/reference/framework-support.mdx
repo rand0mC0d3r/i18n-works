@@ -10,7 +10,7 @@ import { t } from "virtual:i18n-works";
 
 {t("For the eight bundler integrations, what each one supports and how it is tested, see the")} [{t("Bundler matrix")}](../bundler-matrix/).
 
-## Where it runs
+<h2 id="where-it-runs">{t("Where it runs")}</h2>
 
 | {t("Requirement")} | {t("Supported")} |
 | --- | --- |
@@ -20,7 +20,7 @@ import { t } from "virtual:i18n-works";
 | {t("Platforms")} | {t("React, Preact, Next.js, Svelte, Solid, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Vue and AnalogJS are supported through their optional framework adapters.")} |
 | {t("Server rendering")} | {t("TanStack Start and React Router 8 server bundles and Astro output are checked at build time for translated text. Runtime switching on the server is not tested.")} |
 
-## Tested combinations
+<h2 id="tested-combinations">{t("Tested combinations")}</h2>
 
 | {t("Framework")} | {t("Minimal tested")} | {t("Latest tested")} | {t("Build delivery")} | {t("Runtime delivery")} |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ import { t } from "virtual:i18n-works";
 
 {t("Node.js 22.18, 24 and 26 are the tested versions. The")} [{t("compatibility matrix")}](../../contributing/test-coverage-and-release/#compatibility-matrix) {t("lists the Vite, Svelte and Astro versions tested on each. Node 22.12 to 22.17 cannot load the shared TypeScript build config (")} `scripts/tsdown.config.ts`{t("), so the packages cannot be built from source there. Node 22.12 runs the tests and the example builds, but it is not a supported floor. The React Router 8 example needs Node.js 22.22 or later.")}
 
-## Combinations that are not tested
+<h2 id="combinations-that-are-not-tested">{t("Combinations that are not tested")}</h2>
 
 {t("For why each minimum version is the lowest that works, and which releases fail, see")} [{t("Version notes")}](../version-notes/).
 
@@ -51,7 +51,7 @@ import { t } from "virtual:i18n-works";
 - {t("Minimal versions of AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions in the table were tested.")}
 - {t("Frameworks and bundlers not listed above, such as Qwik.")}
 
-## Examples
+<h2 id="examples">{t("Examples")}</h2>
 
 {t("The repository contains one example per framework or platform. Each one installs the local")} `i18n-works` {t("package with")} `file:../../packages/i18n-works`{t(", so run")} `bun run build` {t("in the repository root first. The package's")} `@i18n-works/*` {t("dependencies come from npm at the same version, so the examples need that version to be published.")}
 

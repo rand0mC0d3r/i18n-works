@@ -8,7 +8,7 @@ import { t } from "virtual:i18n-works";
 
 {t("i18n-works uses")} [{t("semantic versioning")}](https://semver.org/). {t("The version number comes from the commit messages on")} `main`{t(", not from a manual choice, so the commit type decides what users see.")}
 
-## How the version number changes
+<h2 id="how-the-version-number-changes">{t("How the version number changes")}</h2>
 
 {t("Each push to")} `main` {t("compares the commits since the last")} `v*` {t("tag with")} [{t("conventional commits")}](https://www.conventionalcommits.org/):
 
@@ -23,7 +23,7 @@ import { t } from "virtual:i18n-works";
 
 {t("If no commit since the last tag is releasable, the push does not publish anything.")}
 
-## What a release contains
+<h2 id="what-a-release-contains">{t("What a release contains")}</h2>
 
 {t("Each release is published to npm and gets a GitHub Release. The release notes group the commits in this order:")}
 
@@ -37,16 +37,16 @@ import { t } from "virtual:i18n-works";
 
 {t("Releases run one at a time, so a later push waits for the earlier release to finish.")}
 
-## Packages
+<h2 id="packages">{t("Packages")}</h2>
 
 {t("The release publishes fifteen packages, and they always share one release version number. Internal")} `@i18n-works/*` `dependencies` {t("and")} `peerDependencies` {t("use compatible caret (")} `^` {t(") ranges against that version so patch updates resolve cleanly without duplicate engine copies. The packages, their peer dependencies and how to install them are on the")} [{t("Packages")}](../packages/) {t("page.")}
 
-## Upgrading between releases
+<h2 id="upgrading-between-releases">{t("Upgrading between releases")}</h2>
 
 {t("Read the")} **{t("BREAKING CHANGES")}** {t("section of the GitHub Release before you upgrade, and follow the steps in")} [{t("Upgrading")}](../../upgrading/). {t("That page covers the changes that need action in your project.")}
 
 {t("A change that breaks existing setups must be committed as a breaking change. That places it under BREAKING CHANGES and moves the version to the next major.")}
 
-## Pinning a version
+<h2 id="pinning-a-version">{t("Pinning a version")}</h2>
 
 {t("Because minor and patch releases can include new features, bug fixes and performance changes, pin the version in your lockfile and upgrade on purpose. Check the release notes for each release you take.")}

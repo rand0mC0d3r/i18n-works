@@ -17,7 +17,7 @@ import { t } from "virtual:i18n-works";
 - **{t("Framework adapters (")} `svelte`, `vue`, `astro`, `analog`, `next`{t("):")}** **0 B** {t("added to client bundles (strictly build-time).")}
 - **{t("Installed")} `@i18n-works/*` `dist/` {t("across all 48 permutations:")}** **168.85 KB – 185.48 KB**, {t("collapsing into 13 distinct package sets.")}
 
-## Shipped application dist/ (browser bundle cost)
+<h2 id="shipped-application-dist-browser-bundle-cost">{t("Shipped application dist/ (browser bundle cost)")}</h2>
 
 {t("All framework adapters and bundler plugins execute only at build time. What lands in your application's")} `dist/` {t("depends almost entirely on")} [{t("delivery mode")}](../../guides/delivery-modes/) {t("and whether ICU interpolation or plurals are used:")}
 
@@ -39,7 +39,7 @@ import { t } from "virtual:i18n-works";
 - **`build` {t("delivery scaling:")}** {t("Plain strings add zero runtime overhead, while total output on disk or CDN scales as 1× full app bundle per built locale. Astro static pages without client islands ship")} **0 B** {t("of JavaScript in")} `build` {t("delivery.")}
 - **{t("Framework and production parity:")}** {t("Framework adapters add")} **0 B** {t("to client bundles (")} `@i18n-works/analog` {t("runs with")} `order: "post"` {t("after")} `@analogjs/vite-plugin-angular` {t("and emits the same baked literals or")} `lookup()` {t("calls). Production builds omit the dev-only")} `import.meta.hot` {t("listener on all eight bundlers.")}
 
-## Installed package dist/ by bundler and framework
+<h2 id="installed-package-dist-by-bundler-and-framework">{t("Installed package dist/ by bundler and framework")}</h2>
 
 {t("Because")} `i18n-works` {t("is a bundler-neutral umbrella package exposing")} `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, {t("and")} `./bun`{t(", all 48 bundler × framework permutations collapse into")} **13 {t("distinct")} `@i18n-works/*` {t("package sets")}**.
 
@@ -61,7 +61,7 @@ import { t } from "virtual:i18n-works";
 | Turbopack | Astro | `next`, `astro` | 10 | 63 | 98.84 | 86.01 | **184.85 KB** | +16.00 KB |
 | Turbopack | Vue | `next`, `vue` | 10 | 63 | 99.20 | 86.28 | **185.48 KB** | +16.63 KB |
 
-## What is inside each package's dist/
+<h2 id="what-is-inside-each-packages-dist">{t("What is inside each package's dist/")}</h2>
 
 {t("All 15 workspace packages build minified ESM outputs and")} `.d.ts` {t("declarations through the shared")} `tsdown` {t("configuration (")} `@i18n-works/next` {t("and")} `@i18n-works/parcel` {t("also ship")} `.cjs` / `.d.cts` {t("loader shims):")}
 
@@ -83,7 +83,7 @@ import { t } from "virtual:i18n-works";
 | `@i18n-works/svelte` | {t("Optional")} | `.svelte` {t("component source adapter (")} `index.js`, `index.d.ts`) | 2 | 0.77 | 0.42 | **1.19 KB** |
 | `@i18n-works/cms-wordpress` | CMS | {t("Standalone browser-safe (")} `es2022`) {t("WordPress REST API client (")} `index.js`, `index.d.ts`) | 2 | 2.17 | 2.11 | **4.29 KB** |
 
-## Transitive third-party node_modules footprint
+<h2 id="transitive-third-party-node_modules-footprint">{t("Transitive third-party node_modules footprint")}</h2>
 
 {t("While")} `@i18n-works/*` `dist/` {t("totals stay under 180 KB, install-time")} `node_modules` {t("size is dominated by third-party build-time dependencies:")}
 
@@ -94,7 +94,7 @@ import { t } from "virtual:i18n-works";
 - **`@i18n-works/parcel`:** {t("adds direct dependencies on")} `@parcel/plugin` {t("and")} `@parcel/source-map` {t("(~4.05 MB, plus")} `@parcel/rust-*` {t("~55.6 MB transitively if not already shared with the project's")} `parcel` {t("install).")}
 - **{t("Framework adapters (")} `svelte`, `vue`, `astro`, `analog`, `next`{t("):")}** {t("add")} **0** {t("new third-party dependencies — they declare only peer dependencies on compilers the project already installs.")}
 
-## See also
+<h2 id="see-also">{t("See also")}</h2>
 
 - [{t("Packages")}](../packages/) — {t("Package roles, exports, and internal dependency graph")}
 - [{t("Bundler matrix")}](../bundler-matrix/) — {t("Supported versions, chunking, watch mode, and source maps per bundler")}
