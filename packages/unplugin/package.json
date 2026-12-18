@@ -50,7 +50,7 @@
     "@i18n-works/build": "^1.6.0",
     "@i18n-works/compiler": "^1.6.0",
     "@i18n-works/core": "^1.6.0",
-    "unplugin": "3.7.0"
+    "unplugin": "3.8.0"
   },
   "engines": {
     "node": ">=22.18.0"
