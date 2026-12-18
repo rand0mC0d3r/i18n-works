@@ -1,6 +1,6 @@
 {
   "name": "i18n-works",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Bundler-independent AI localization for strings marked with t(). Plugins for Vite, Bun, esbuild, Parcel 2, Rollup, rspack, Turbopack and webpack, with adapters for Svelte, Vue and Astro sources",
   "keywords": [
     "ai",
@@ -113,13 +113,13 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/build": "^1.9.0",
-    "@i18n-works/cli": "^1.9.0",
-    "@i18n-works/compiler": "^1.9.0",
-    "@i18n-works/core": "^1.9.0",
-    "@i18n-works/providers": "^1.9.0",
-    "@i18n-works/runtime": "^1.9.0",
-    "@i18n-works/unplugin": "^1.9.0"
+    "@i18n-works/build": "^1.10.0",
+    "@i18n-works/cli": "^1.10.0",
+    "@i18n-works/compiler": "^1.10.0",
+    "@i18n-works/core": "^1.10.0",
+    "@i18n-works/providers": "^1.10.0",
+    "@i18n-works/runtime": "^1.10.0",
+    "@i18n-works/unplugin": "^1.10.0"
   },
   "devDependencies": {
     "@rspack/core": "2.3.7",
