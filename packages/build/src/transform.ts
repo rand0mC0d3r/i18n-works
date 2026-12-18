@@ -50,7 +50,10 @@ export async function transformFile(
     await syncer.runSync(session.report, file);
   }
   const messages = syncer.state.fileMessages.get(file);
-  const compiledAstro = file.endsWith(".astro") && messages !== undefined && codeHash !== syncer.state.hashOf(file);
+  const compiledAstro =
+    (file.endsWith(".astro") || file.endsWith(".mdx")) &&
+    messages !== undefined &&
+    codeHash !== syncer.state.hashOf(file);
   const activeMessages = compiledAstro ? remapCompiledAstroMessages(code, file, messages) : messages;
   if (!activeMessages || (!compiledAstro && codeHash !== syncer.state.hashOf(file))) {
     if (!syncer.state.warnedFiles.has(file)) {

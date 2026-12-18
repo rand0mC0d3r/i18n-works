@@ -45,6 +45,7 @@ describe("findOptionalAdapterSpec", () => {
     expect(findOptionalAdapterSpec("src/App.svelte")?.packageName).toBe("@i18n-works/svelte");
     expect(findOptionalAdapterSpec("src/App.vue")?.packageName).toBe("@i18n-works/vue");
     expect(findOptionalAdapterSpec("src/pages/index.astro")?.packageName).toBe("@i18n-works/astro");
+    expect(findOptionalAdapterSpec("src/content/docs/guide.mdx")?.packageName).toBe("@i18n-works/astro");
   });
 
   it("returns undefined for plain JavaScript and TypeScript files", () => {

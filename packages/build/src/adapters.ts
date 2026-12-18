@@ -33,7 +33,7 @@ export const OPTIONAL_ADAPTERS: readonly OptionalAdapterSpec[] = [
   },
   {
     exportName: "astroAdapter",
-    extensions: [".astro"],
+    extensions: [".astro", ".mdx"],
     kind: "Astro",
     packageName: "@i18n-works/astro",
   },

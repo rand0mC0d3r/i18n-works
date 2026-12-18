@@ -48,10 +48,7 @@
       "at": "2026-12-18T22:21:57.296Z",
       "cost": 0.0002324,
       "id": "call_6356b4514bc84952",
-      "ids": [
-        "msg_3ddbed6d99094b7f",
-        "msg_ba5e30ddab604c96"
-      ],
+      "ids": ["msg_3ddbed6d99094b7f", "msg_ba5e30ddab604c96"],
       "inputTokens": 405,
       "locale": "fr",
       "model": "gpt-4.1-mini",
@@ -63,10 +60,7 @@
       "at": "2026-12-18T22:21:58.530Z",
       "cost": 0.00023440000000000003,
       "id": "call_1dcdb9a6e5264a30",
-      "ids": [
-        "msg_4061092680fd483b",
-        "msg_e4542de829f14128"
-      ],
+      "ids": ["msg_4061092680fd483b", "msg_e4542de829f14128"],
       "inputTokens": 402,
       "locale": "fr",
       "model": "gpt-4.1-mini",
@@ -78,10 +72,7 @@
       "at": "2026-12-18T22:22:00.188Z",
       "cost": 0.00022280000000000002,
       "id": "call_33455d3df47d40bb",
-      "ids": [
-        "msg_0029110dc4c84718",
-        "msg_3c2c18727dfa409b"
-      ],
+      "ids": ["msg_0029110dc4c84718", "msg_3c2c18727dfa409b"],
       "inputTokens": 401,
       "locale": "fr",
       "model": "gpt-4.1-mini",
@@ -252,7 +243,7 @@
       "fingerprint": "f2b14396151a464fa5a2e08f",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_8364e920b373449b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:135",
       "source": "Ready to ship localized builds?",
       "status": "active"
@@ -262,7 +253,7 @@
       "fingerprint": "0613a60ef52f1c123c1b24af",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_43aa7734bbf343ec",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:195",
       "source": "Start with the architecture overview, follow a step-by-step install guide, or let an AI agent wire it up for you.",
       "status": "active"
@@ -272,7 +263,7 @@
       "fingerprint": "4f7d28c968a64643876081da",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_c37ee3f977114620",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:452",
       "source": "Read the overview →",
       "status": "active"
@@ -282,7 +273,7 @@
       "fingerprint": "a8a4c6ffd7a415154d51884f",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_44175b347f21462b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:574",
       "source": "Installation guide",
       "status": "active"
@@ -292,7 +283,7 @@
       "fingerprint": "3dc6d83269a252ff2acfa0cd",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_efc0817a21e04195",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:703",
       "source": "Install with AI",
       "status": "active"
@@ -302,7 +293,7 @@
       "fingerprint": "a7202785c19f6f92f37e2102",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_6d179cb5991d4507",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LatestEdition.astro:174",
       "source": "Latest edition",
       "status": "active"
@@ -312,7 +303,7 @@
       "fingerprint": "2b7b95f93459da5ec88d1074",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_f5127c4c971b44e3",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LatestEdition.astro:481",
       "source": "Versioning & releases",
       "status": "active"
@@ -322,7 +313,7 @@
       "fingerprint": "e6ea18ac42f5a37901cd6466",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_a42debe72d874641",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:672",
       "source": "Interactive preview",
       "status": "active"
@@ -332,7 +323,7 @@
       "fingerprint": "933afae5c3cdd32f5f589756",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_872f838f47aa4ee8",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:943",
       "source": "Target locale",
       "status": "active"
@@ -342,7 +333,7 @@
       "fingerprint": "1644c38c4cea02e0e32f46d4",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_a6a858497be94f63",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:1560",
       "source": "Delivery mode",
       "status": "active"
@@ -352,7 +343,7 @@
       "fingerprint": "2f557d5a1351997cbdeb8ab7",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_371e96d8914a4745",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:2123",
       "source": "You write",
       "status": "active"
@@ -362,7 +353,7 @@
       "fingerprint": "93193bde9ddc3f8a56ac12b7",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_f9ff8084e9ba4729",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LocaleSelect.astro:677",
       "source": "Select language",
       "status": "active"
@@ -372,7 +363,7 @@
       "fingerprint": "93193bde9ddc3f8a56ac12b7",
       "firstSeen": "2026-12-18T17:48:34.789Z",
       "id": "msg_ededba5d356c4833",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LocaleSelect.astro:844",
       "source": "Select language",
       "status": "active"
@@ -382,7 +373,7 @@
       "fingerprint": "a33e4d941b76b2ca070ee873",
       "firstSeen": "2026-12-18T22:21:52.803Z",
       "id": "msg_4e12534c9aa848bc",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\HeaderControls.astro:367",
       "source": "Page display options",
       "status": "active"
@@ -392,7 +383,7 @@
       "fingerprint": "fac6fee61daffa6101bd02e7",
       "firstSeen": "2026-12-18T22:21:52.803Z",
       "id": "msg_22e69e0585ca4f5b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\HeaderControls.astro:528",
       "source": "Show or hide documentation images",
       "status": "active"
@@ -402,7 +393,7 @@
       "fingerprint": "1b5df6384928e60188ad5e3c",
       "firstSeen": "2026-12-18T22:21:52.803Z",
       "id": "msg_0f6b852da3a045b9",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\HeaderControls.astro:1792",
       "source": "Images",
       "status": "active"
@@ -412,7 +403,7 @@
       "fingerprint": "40d8667fa073064bfa3665f0",
       "firstSeen": "2026-12-18T22:21:52.803Z",
       "id": "msg_c644b313878141a9",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\HeaderControls.astro:1967",
       "source": "Toggle full-width reading layout",
       "status": "active"
@@ -422,7 +413,7 @@
       "fingerprint": "02cb30568138fb9b5627a985",
       "firstSeen": "2026-12-18T22:21:52.803Z",
       "id": "msg_57e20c06f5484d83",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\HeaderControls.astro:3074",
       "source": "Full width",
       "status": "active"
@@ -432,7 +423,7 @@
       "fingerprint": "9036174dcd3b1a277aa62194",
       "firstSeen": "2026-12-18T22:21:55.758Z",
       "id": "msg_3ddbed6d99094b7f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ImageLightbox.astro:384",
       "source": "Close fullscreen image",
       "status": "active"
@@ -442,7 +433,7 @@
       "fingerprint": "735502a25ec7b0ce6689c2bc",
       "firstSeen": "2026-12-18T22:21:55.758Z",
       "id": "msg_ba5e30ddab604c96",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ImageLightbox.astro:840",
       "source": "Close",
       "status": "active"
@@ -452,7 +443,7 @@
       "fingerprint": "08de510cc3aa5d0f98cb5ea6",
       "firstSeen": "2026-12-18T22:21:57.336Z",
       "id": "msg_4061092680fd483b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LightboxImage.astro:380",
       "source": "Open fullscreen image",
       "status": "active"
@@ -462,7 +453,7 @@
       "fingerprint": "08de510cc3aa5d0f98cb5ea6",
       "firstSeen": "2026-12-18T22:21:57.336Z",
       "id": "msg_e4542de829f14128",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LightboxImage.astro:429",
       "source": "Open fullscreen image",
       "status": "active"
@@ -472,7 +463,7 @@
       "fingerprint": "a7202785c19f6f92f37e2102",
       "firstSeen": "2026-12-18T22:21:58.555Z",
       "id": "msg_0029110dc4c84718",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\SiteTitle.astro:329",
       "source": "Latest edition",
       "status": "active"
@@ -482,7 +473,7 @@
       "fingerprint": "a7202785c19f6f92f37e2102",
       "firstSeen": "2026-12-18T22:21:58.555Z",
       "id": "msg_3c2c18727dfa409b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\SiteTitle.astro:389",
       "source": "Latest edition",
       "status": "active"
@@ -492,7 +483,7 @@
       "fingerprint": "1fe8ab49a5942dadda119dc2",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_2d9f99d62da641e2",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:2759",
       "source": "Output stage",
       "status": "active"
@@ -502,7 +493,7 @@
       "fingerprint": "1b8ae0bd116ec1a8c1de5f25",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_0226d0316e664fd3",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:2914",
       "source": "Final JS",
       "status": "active"
@@ -512,7 +503,7 @@
       "fingerprint": "4b68d11fee17b3d078ee2f80",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_6090ddc86aa648d0",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:3089",
       "source": "Transformed TSX",
       "status": "active"
@@ -522,7 +513,7 @@
       "fingerprint": "bc9e1fd3b23522661dc583e5",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_009e7cceeb924e3f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:3364",
       "source": "Catalogue",
       "status": "active"
@@ -532,7 +523,7 @@
       "fingerprint": "60c1617d6c76c8eba38abe21",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_538b5f2873094c41",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:3676",
       "source": "Live rendered component",
       "status": "active"
@@ -542,7 +533,7 @@
       "fingerprint": "0c895b4327d877f781de488e",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_d318360278a54901",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:4475",
       "source": "Adjust file count to test plurals",
       "status": "active"
@@ -552,7 +543,7 @@
       "fingerprint": "000afb598bed2011c3161064",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_ec911823c0b840a5",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:4668",
       "source": "Decrease count",
       "status": "active"
@@ -562,7 +553,7 @@
       "fingerprint": "7b1ecfd5654a14268ec119ea",
       "firstSeen": "2026-12-18T22:22:01.390Z",
       "id": "msg_c21c3d38d68b426a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:4863",
       "source": "Increase count",
       "status": "active"
@@ -572,7 +563,7 @@
       "fingerprint": "ae830084d2b35a76916c0998",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_1bd3d5a584ec418d",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:1775",
       "source": "Live preview",
       "status": "active"
@@ -582,7 +573,7 @@
       "fingerprint": "d55151fa3adaf05aabbc6fdc",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_1b967cece7034baf",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:2104",
       "source": "Preview view",
       "status": "active"
@@ -592,7 +583,7 @@
       "fingerprint": "f448567bf03e4679d1acd647",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_b5dd345e58e54f75",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:2543",
       "source": "App preview",
       "status": "active"
@@ -602,7 +593,7 @@
       "fingerprint": "5837a66fd3fb795fbcffc467",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_cd3e088878a44c55",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:2915",
       "source": "Source files",
       "status": "active"
@@ -612,7 +603,7 @@
       "fingerprint": "4f4a6ab2a59c5d457b7482ae",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_bafed8ca221e4562",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:3069",
       "source": "Reload",
       "status": "active"
@@ -622,7 +613,7 @@
       "fingerprint": "a1780a8ab2bfef8cf04b67a0",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_75f24d16b3204ab9",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:3192",
       "source": "Open standalone",
       "status": "active"
@@ -632,7 +623,7 @@
       "fingerprint": "40b972e2c960d92b7cff7b6e",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_e0526a829d484d0e",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:4361",
       "source": "Example source files",
       "status": "active"
@@ -642,7 +633,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_63fa9ed33a2d4ed0",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:5418",
       "source": "Copy",
       "status": "active"
@@ -652,7 +643,7 @@
       "fingerprint": "8a9d6672045b8a414518a133",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_8e40367f59dc4f1b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:6509",
       "source": "Locales:",
       "status": "active"
@@ -662,7 +653,7 @@
       "fingerprint": "88dd3f6e825a076e2ee004ee",
       "firstSeen": "2026-12-18T22:22:04.642Z",
       "id": "msg_a160c8e3d7854709",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ExamplePreview.astro:6585",
       "source": "Entry:",
       "status": "active"
@@ -672,7 +663,7 @@
       "fingerprint": "239c3a3c951906403dcccdb3",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_79c4649d824b49e3",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:894",
       "source": "Measured performance",
       "status": "active"
@@ -682,7 +673,7 @@
       "fingerprint": "4fa4a9d50dc9d33c00f8768c",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_38dfa8a48f1942ea",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:1026",
       "source": "Zero runtime for plain strings. Predictable overhead when you opt in.",
       "status": "active"
@@ -692,7 +683,7 @@
       "fingerprint": "58f593a3cbad8a6a524540cd",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_7e930b23f0524243",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:1221",
       "source": "Dist & bundle footprint →",
       "status": "active"
@@ -702,7 +693,7 @@
       "fingerprint": "04d5a399b4677aab1cb529e9",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_3def0f87f2d54558",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:1317",
       "source": "Library comparison →",
       "status": "active"
@@ -712,7 +703,7 @@
       "fingerprint": "806e01c94b8b21d57416763b",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_943bc159f1a04369",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:1595",
       "source": "Plain string runtime",
       "status": "active"
@@ -722,7 +713,7 @@
       "fingerprint": "06985e224b0d1122bbfa62c4",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_264fee6c889b45a2",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:1954",
       "source": "ICU formatting, gzip",
       "status": "active"
@@ -732,7 +723,7 @@
       "fingerprint": "272799296d28dd0451431cf3",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_74245498f95e4e04",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:2319",
       "source": "Runtime mode, gzip",
       "status": "active"
@@ -742,7 +733,7 @@
       "fingerprint": "6ecb07ca1aa2329967d8b264",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_fb13500096ab478e",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:2646",
       "source": "Framework adapters",
       "status": "active"
@@ -752,7 +743,7 @@
       "fingerprint": "1ea35314eec5a0db9a39a722",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_436f31793d2f4906",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:2941",
       "source": "Browser bundle overhead (minified & gzip)",
       "status": "active"
@@ -762,7 +753,7 @@
       "fingerprint": "b573455282fa9f15f4e8219f",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_ce29c31506da4869",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:3035",
       "source": "Browser bundle overhead by feature",
       "status": "active"
@@ -772,7 +763,7 @@
       "fingerprint": "b02c4286062a6e5dcaf2492f",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_cbf3d63654a742fc",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:4097",
       "source": "Incremental translation",
       "status": "active"
@@ -782,7 +773,7 @@
       "fingerprint": "d1b07ed60ecdb0543afa60d3",
       "firstSeen": "2026-12-18T22:22:08.236Z",
       "id": "msg_ccb4d364abc0418f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\PerformanceEvidence.astro:4790",
       "source": "Framework adapter overhead",
       "status": "active"
@@ -792,7 +783,7 @@
       "fingerprint": "4b173a25b8853c4fa75ebcdd",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_419c219826654068",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:765",
       "source": "Pipeline",
       "status": "active"
@@ -802,7 +793,7 @@
       "fingerprint": "944f0a5d561df60f62e3581a",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_a68044f7849f449f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:792",
       "source": "Four deterministic build phases",
       "status": "active"
@@ -812,7 +803,7 @@
       "fingerprint": "f3a69ff5287cb694d8dfa961",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_7439500b6bd343df",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:844",
       "source": "Extract strings from ASTs, assign persistent message IDs in registry.json, batch-translate only new or changed copy, and rewrite calls for your target delivery mode.",
       "status": "active"
@@ -822,7 +813,7 @@
       "fingerprint": "040f7d44021272a7f8ad162b",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_fa5fbe515404413e",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1086",
       "source": "How the pipeline works",
       "status": "active"
@@ -832,7 +823,7 @@
       "fingerprint": "7f8b3f51d8126310a7ab9209",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_84e6b6b88d594f0a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1146",
       "source": "Four-phase i18n-works translation pipeline: Extract, Identify, Translate, and Transform",
       "status": "active"
@@ -842,7 +833,7 @@
       "fingerprint": "cd89fbdfa7436ce91124e004",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_5bf2bd9e08644ccd",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1261",
       "source": "Authoring",
       "status": "active"
@@ -852,7 +843,7 @@
       "fingerprint": "8a5b8ecc9f202b75f3e5e6f9",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_b7ffe1ce6e4847ce",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1289",
       "source": "Four focused string helpers",
       "status": "active"
@@ -862,7 +853,7 @@
       "fingerprint": "74be8af32e05eaa6ebb29a3b",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_e47cab8dd9f5405c",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1337",
       "source": "Use t() for plain strings and placeholders, tt() for ICU plurals, tauto() for context-aware messages, and tpick() for selecting localized variants cleanly.",
       "status": "active"
@@ -872,7 +863,7 @@
       "fingerprint": "772108b7c58f9b6a66d66c89",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_1951d5783a354e8f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1576",
       "source": "Writing strings guide",
       "status": "active"
@@ -882,7 +873,7 @@
       "fingerprint": "b57ae455d46588857d0d71a3",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_11724c730e0a4e5f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1645",
       "source": "Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()",
       "status": "active"
@@ -892,7 +883,7 @@
       "fingerprint": "b63eee4cc71228aba872b346",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_695845a404434367",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1751",
       "source": "Delivery",
       "status": "active"
@@ -902,7 +893,7 @@
       "fingerprint": "1f878874a4747bcb16b3a99a",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_e2a5b1ea95124409",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1778",
       "source": "Build-time inlining or runtime switching",
       "status": "active"
@@ -912,7 +903,7 @@
       "fingerprint": "ce9d7c6187b4508f1fc5b16e",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_0a627a8752364d5d",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:1839",
       "source": "Choose build delivery to compile one static bundle per locale (plain strings inline with 0 B runtime; ICU formatting uses @i18n-works/runtime), or runtime delivery to ship one bundle and load locale JSON catalogues on demand.",
       "status": "active"
@@ -922,7 +913,7 @@
       "fingerprint": "392f004b1067a5fb86bbaff1",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_81e6486e3940415b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2141",
       "source": "Compare delivery modes",
       "status": "active"
@@ -932,7 +923,7 @@
       "fingerprint": "cc23c351d7c83cf988ce259a",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_382f697ed6c743a4",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2210",
       "source": "Comparison of build delivery and runtime delivery modes in i18n-works",
       "status": "active"
@@ -942,7 +933,7 @@
       "fingerprint": "bf4472169448e9e14970a3bf",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_fb5d94dcdd5b4fb5",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2307",
       "source": "AI Providers",
       "status": "active"
@@ -952,7 +943,7 @@
       "fingerprint": "383b793068beb2f8ba254253",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_5e23963e0dd7489f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2338",
       "source": "Pluggable providers with automatic fallback",
       "status": "active"
@@ -962,7 +953,7 @@
       "fingerprint": "a099de3bc47f5972bb6dd161",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_11d9026de2db4a1f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2402",
       "source": "Connect Anthropic, Gemini, OpenAI, Mistral, Ollama, or any custom provider. Configure fallback chains to hand failed batches to the next provider and reduce outage impact.",
       "status": "active"
@@ -972,7 +963,7 @@
       "fingerprint": "26a924ceec6d4bd56812edc9",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_a98d8afd85054eb4",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2657",
       "source": "Explore provider chains",
       "status": "active"
@@ -982,7 +973,7 @@
       "fingerprint": "a15323434a1c714ff21227c6",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_9c5061dd054e4a27",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2730",
       "source": "Multi-provider translation setup with primary provider and automatic fallback chain",
       "status": "active"
@@ -992,7 +983,7 @@
       "fingerprint": "e87e9def1062a3c15555b17a",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_88d79e13a4ba4bbf",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2841",
       "source": "Developer Experience",
       "status": "active"
@@ -1002,7 +993,7 @@
       "fingerprint": "a6ea2edc76a6785ed55d113f",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_a59df6328f224fa0",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2880",
       "source": "Incremental dev updates & Vite HMR",
       "status": "active"
@@ -1012,7 +1003,7 @@
       "fingerprint": "72315b3d310da2fc382606b2",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_c0b9a269aabd4300",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:2935",
       "source": "Edit a t() string or tweak a JSON catalogue by hand while keeping existing translations intact. Vite pushes catalogue updates via HMR without a page reload; other bundlers rebuild on file changes.",
       "status": "active"
@@ -1022,7 +1013,7 @@
       "fingerprint": "3c304a88ec7d3ea4192f7b06",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_fa916c6a3c4e4699",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3210",
       "source": "Dev server workflow",
       "status": "active"
@@ -1032,7 +1023,7 @@
       "fingerprint": "b671e3a870373bdc4faf62db",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_d91318e727e1461a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3272",
       "source": "Four-step incremental HMR update flow in the i18n-works dev server",
       "status": "active"
@@ -1042,7 +1033,7 @@
       "fingerprint": "0e172bee0d6d9ab1bb853e3a",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_f8a5440489a748eb",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3366",
       "source": "CLI",
       "status": "active"
@@ -1052,7 +1043,7 @@
       "fingerprint": "d382a82a9238e8bdf0b4a30b",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_d83030f5f75c42bf",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3388",
       "source": "Interactive browse, prune & cost tracking",
       "status": "active"
@@ -1062,7 +1053,7 @@
       "fingerprint": "e78e4c5809a79b5cddebf68b",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_259aad3ddc9648a4",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3450",
       "source": "Inspect translations side by side in your terminal with npx i18n-works browse, trigger on-demand translations, prune orphans, and review AI token spend.",
       "status": "active"
@@ -1072,7 +1063,7 @@
       "fingerprint": "b2fffd19868856665192a9a1",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_7f8ba541b4b4485c",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3680",
       "source": "Explore the CLI",
       "status": "active"
@@ -1082,7 +1073,7 @@
       "fingerprint": "cdca95bdb76052552852641c",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_d338dd24f9bf4155",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:3738",
       "source": "Interactive terminal view of npx i18n-works browse showing side-by-side translations and keybindings",
       "status": "active"
@@ -1092,7 +1083,7 @@
       "fingerprint": "ea3a3094a0ccde640dfc1116",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_d8c922d8155440a9",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:4028",
       "source": "Visual walkthrough of i18n-works",
       "status": "active"
@@ -1102,7 +1093,7 @@
       "fingerprint": "8f04df545dc351a80bcb764c",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_cdb96f5e654f442d",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:4192",
       "source": "Visual walkthrough",
       "status": "active"
@@ -1112,7 +1103,7 @@
       "fingerprint": "766449963a9af43f3dc0d9f4",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_0f5dbc8c402c4829",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:4261",
       "source": "See how every piece fits together",
       "status": "active"
@@ -1122,7 +1113,7 @@
       "fingerprint": "b30d28a84bc2842c88bbc2da",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_d8207dff993848b1",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:4717",
       "source": "Previous slide",
       "status": "active"
@@ -1132,7 +1123,7 @@
       "fingerprint": "6cb95ab6ab480e6c25b3d55c",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_069f851d83874e15",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:5290",
       "source": "Next slide",
       "status": "active"
@@ -1142,7 +1133,7 @@
       "fingerprint": "824edc71ecc5e18be5d9a518",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_55fd40e439964a5a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:5811",
       "source": "Slides",
       "status": "active"
@@ -1152,7 +1143,7 @@
       "fingerprint": "4ef50427ea62c04ef358cc7c",
       "firstSeen": "2026-12-18T22:22:12.994Z",
       "id": "msg_47ea3530032842ca",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\ShowcaseCarousel.astro:7196",
       "source": "Choose a slide",
       "status": "active"
@@ -1162,7 +1153,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_3211983f164945d7",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:7694",
       "source": "Copy",
       "status": "active"
@@ -1172,7 +1163,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_4f3e5d291dc645d7",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:9555",
       "source": "Copy",
       "status": "active"
@@ -1182,7 +1173,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_319823d970f84b46",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:11311",
       "source": "Copy",
       "status": "active"
@@ -1192,7 +1183,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_e46c280af0bf4f2a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:13098",
       "source": "Copy",
       "status": "active"
@@ -1202,7 +1193,7 @@
       "fingerprint": "24c77d7980dd24a77162b34c",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_3ad52b6f058648dc",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:15369",
       "source": "Copy",
       "status": "active"
@@ -1212,7 +1203,7 @@
       "fingerprint": "2dd558e4524a57a549da1d07",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_0d3a0963237f420c",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:462",
       "source": "Human",
       "status": "active"
@@ -1222,7 +1213,7 @@
       "fingerprint": "1c9b93460ec15cfda44b2a08",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_0a0cbafb100e4602",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:498",
       "source": "AI",
       "status": "active"
@@ -1232,7 +1223,7 @@
       "fingerprint": "dd80c49e9ad70f997f8e5e96",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_1e7bd6f66a394d15",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:2697",
       "source": "Quick install builder",
       "status": "active"
@@ -1242,7 +1233,7 @@
       "fingerprint": "e37428f01df2080473dd5a7a",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_d503285d601c4675",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:2797",
       "source": "Build your exact install command",
       "status": "active"
@@ -1252,7 +1243,7 @@
       "fingerprint": "a5e150726c27259b1b5ce176",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_40ac29cfa89346e4",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:2901",
       "source": "Pick your package manager, bundler, and optional framework adapter. Copy the install command, .env.local, and config files in one click.",
       "status": "active"
@@ -1262,7 +1253,7 @@
       "fingerprint": "f6064fc8f1350b909c01a39a",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_474cc4d8d44c4b16",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:3200",
       "source": "Operator",
       "status": "active"
@@ -1272,7 +1263,7 @@
       "fingerprint": "2af529c5fb334a0e8b9f2219",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_c86569cdf01d473b",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:3915",
       "source": "Package manager",
       "status": "active"
@@ -1282,7 +1273,7 @@
       "fingerprint": "33e19b26a2ea3e9c8aef6338",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_e6bcd731c3fa48db",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:4637",
       "source": "Bundler",
       "status": "active"
@@ -1292,7 +1283,7 @@
       "fingerprint": "b00ace38b0aa3c52fa7b05a7",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_2e3cb71664d44007",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:5367",
       "source": "Framework adapter",
       "status": "active"
@@ -1302,7 +1293,7 @@
       "fingerprint": "53da293b2839a30a6c062124",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_b1370e5d7e0c474f",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:6313",
       "source": "Terminal",
       "status": "active"
@@ -1312,7 +1303,7 @@
       "fingerprint": "168bf5db7c54ee0abdc4b472",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_a45949ddcf0e44a6",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:6556",
       "source": "Copy install command",
       "status": "active"
@@ -1322,7 +1313,7 @@
       "fingerprint": "f48d7026db5cfb74805609cd",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_45edaaa8d76d47db",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:8422",
       "source": "Copy .env.local",
       "status": "active"
@@ -1332,7 +1323,7 @@
       "fingerprint": "62bafce9068f6cd277789ca3",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_e7bfa94fbdf441b2",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:10168",
       "source": "Copy i18n-works.config.js",
       "status": "active"
@@ -1342,7 +1333,7 @@
       "fingerprint": "2991492cc3beea74dc5a525f",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_d087a969bfc84026",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:11961",
       "source": "Copy bundler config",
       "status": "active"
@@ -1352,7 +1343,7 @@
       "fingerprint": "3207ed143ff192c15fb78201",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_9649b1945ee34f76",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:13791",
       "source": "Open Vite install guide",
       "status": "active"
@@ -1362,7 +1353,7 @@
       "fingerprint": "c1d5c819eaaa9070e169d315",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_efe9ac6daa054163",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:14058",
       "source": "AI Agent Prompt",
       "status": "active"
@@ -1372,7 +1363,7 @@
       "fingerprint": "22fefb7dd80f249152ff0bda",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_045a24edbacf4d3a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:14291",
       "source": "Copy AI install prompt",
       "status": "active"
@@ -1382,7 +1373,7 @@
       "fingerprint": "25e91364841ad2dbde18d9b6",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_76b1faf22ba64b5a",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:15667",
       "source": "Paste this prompt into your IDE or AI coding agent chat in your project root.",
       "status": "active"
@@ -1392,7 +1383,7 @@
       "fingerprint": "c95432197a20a04ed269fdae",
       "firstSeen": "2026-12-18T22:22:27.524Z",
       "id": "msg_66d46baf7b234f11",
-      "lastSeen": "2026-12-18T22:22:46.180Z",
+      "lastSeen": "2026-12-18T22:32:51.961Z",
       "location": "V:\\git\\i18n-works\\documentation\\src\\components\\InstallBuilder.astro:15852",
       "source": "Read AI install guide",
       "status": "active"

@@ -6,6 +6,10 @@ import type { DiagnosticSeverity } from "@astrojs/compiler/types";
 import { loadPeer, parseScript } from "@i18n-works/compiler";
 import type { SourceAdapter, SourceRegion } from "@i18n-works/compiler";
 
+import { mdxFrontmatterEnd, parseMdx } from "./mdx.js";
+
+export { parseMdx } from "./mdx.js";
+
 const requireFrom = createRequire(import.meta.url);
 
 /** The subset of Astro's AST that extraction reads. Each field is only present on the node kinds that use it. */
@@ -130,9 +134,18 @@ export function parseAstro(code: string, filename: string): SourceRegion[] {
  */
 const ASTRO_IMPORT_OFFSET = FENCE_LENGTH;
 
-/** Handles `.astro` components: frontmatter and markup expressions are searched, and imports go after the opening fence. */
+/**
+ * Handles `.astro` components and `.mdx` documents: frontmatter/ESM and markup expressions are searched. Imports go
+ * after the opening `---` fence in `.astro` files, and after YAML frontmatter (or at offset `0`) in `.mdx`.
+ */
 export const astroAdapter: SourceAdapter = {
-  extensions: [".astro"],
-  importSlot: () => ({ format: (imports) => `\n${imports}`, offset: ASTRO_IMPORT_OFFSET }),
-  parse: parseAstro,
+  extensions: [".astro", ".mdx"],
+  importSlot: (code, filename) => {
+    if (extname(filename) === ".mdx") {
+      const offset = mdxFrontmatterEnd(code);
+      return { format: (imports) => (offset === 0 ? `${imports}\n` : `\n${imports}\n`), offset };
+    }
+    return { format: (imports) => `\n${imports}`, offset: ASTRO_IMPORT_OFFSET };
+  },
+  parse: (code, filename) => (extname(filename) === ".mdx" ? parseMdx(code, filename) : parseAstro(code, filename)),
 };

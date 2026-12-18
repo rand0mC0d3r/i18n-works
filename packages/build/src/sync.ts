@@ -29,7 +29,7 @@ import { reportLocales } from "./sync-report.js";
 import type { BuildResult, Reporter } from "./sync-report.js";
 
 /** Default source globs scanned for translatable text. */
-const DEFAULT_INCLUDE = ["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"];
+const DEFAULT_INCLUDE = ["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro,mdx}"];
 /** Default globs skipped during scanning: tests and dependencies. */
 const DEFAULT_EXCLUDE = ["**/*.test.*", "**/node_modules/**"];
 /** Source files read at once while indexing, so large projects do not open every file together. */

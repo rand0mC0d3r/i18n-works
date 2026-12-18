@@ -8,6 +8,11 @@ const ASTRO_SOURCE = `---\nimport { t } from "virtual:i18n-works";\n---\n<span>{
 const ASTRO_COMPILED = `import { t } from "virtual:i18n-works";\nexport function render() { return t("Save"); }\n`;
 const OPTIONS = { failOnMissingProvider: false, locale: "de", locales: ["en", "de"], sourceLocale: "en" };
 
+function requireFirstEntry<T>(entries: T[] | undefined): T {
+  if (!entries || entries.length === 0) throw new Error("Expected at least one indexed entry.");
+  return entries[0];
+}
+
 describe("transformFile", () => {
   let root: string;
 
@@ -28,7 +33,7 @@ describe("transformFile", () => {
 
     const runner = createBundlerRunner(() => Promise.resolve(OPTIONS));
     const session = await runner.ensureSynced(root);
-    const [entry] = session.syncer.state.fileMessages.get(astroFile) ?? [];
+    const entry = requireFirstEntry(session.syncer.state.fileMessages.get(astroFile));
     await writeFile(
       path.join(root, ".i18n-works", "locales", "de.json"),
       JSON.stringify({ messages: { [entry.id]: "Speichern" }, sources: { [entry.id]: entry.source } }),
@@ -39,7 +44,7 @@ describe("transformFile", () => {
     const warn = vi.fn<(message: string) => void>();
     const output = await transformFile(session, ASTRO_COMPILED, forwardSlashId, warn);
 
-    expect(warn.mock.calls).toHaveLength(0);
+    expect(warn).toHaveBeenCalledTimes(0);
     expect(output?.code).toContain('"Speichern"');
   });
 });
