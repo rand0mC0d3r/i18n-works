@@ -20,33 +20,33 @@ import { t } from "virtual:i18n-works";
 - {t("Add the plugin for your bundler (")} `i18n-works/vite`, `i18n-works/webpack`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/rspack`, `i18n-works/bun`, {t("Parcel 2, or Turbopack), and put the options in")} `i18n-works.config.js`. {t("Add an AI key, configure the target languages, and let it happen.")}
 - {t("Wrap your user-facing strings simply with")} `t()` {t("and that's it.")}
 
-**Imports** - _Use as needed_:
+**{t("Imports")}** - _{t("Use as needed")}_:
 
 ```ts
 import { tpick } from "i18n-works/runtime";
 import { t, tauto, tt } from "virtual:i18n-works";
 ```
 
-**t()** - _Write anything user-facing that needs to be localized_:
+**t()** - _{t("Write anything user-facing that needs to be localized")}_:
 
 ```ts
 t("Hello, world!");
 ```
 
-**tt()** - _Translate strings with pluralization support. Provide template and count, and optionally a context for the translation_:
+**tt()** - _{t("Translate strings with pluralization support. Provide template and count, and optionally a context for the translation")}_:
 
 ```ts
 tt("{count} hours", { count: 5 }, "Use 'Many many hours' when count >= 6");
 ```
 
-**tauto()** - _Translate templates with context-aware instructions_:
+**tauto()** - _{t("Translate templates with context-aware instructions")}_:
 
 ```ts
 tauto("Hello, {name}!", { name: "cat" }, "Act silly");
 tauto("Hello  user!", "Greet a child");
 ```
 
-**tpick()** - _Like select as devex-sugar, concise conditional translation selection_:
+**tpick()** - _{t("Like select as devex-sugar, concise conditional translation selection")}_:
 
 ```ts
 tpick(

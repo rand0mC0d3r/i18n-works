@@ -9,7 +9,7 @@ import { t } from "virtual:i18n-works";
 
 ![Five-step installation flow for i18n-works across frameworks and bundlers](../../../assets/i18n-works/installation-overview.jpg)
 
-Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses `@i18n-works/next`, and AnalogJS uses `@i18n-works/analog`), while a bundler guide adds the plugin for that bundler directly.
+{t("Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses")} `@i18n-works/next`{t(", and AnalogJS uses")} `@i18n-works/analog`{t("), while a bundler guide adds the plugin for that bundler directly.")}
 
 ## 1. Install the package
 
@@ -105,7 +105,7 @@ export default {
 | AnalogJS         | [AnalogJS](./analog/)               | [`examples/framework-analog/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog)                 |
 | Astro            | [Astro](./astro/)                   | [`examples/framework-astro/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro)                   |
 | Next.js          | [Next.js](./next/)                  | [`examples/framework-next/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next)                     |
-| Plain TypeScript | [Plain TypeScript](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
+| {t("Plain TypeScript")} | [{t("Plain TypeScript")}](./typescript/)   | [`examples/framework-typescript/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-typescript)         |
 | Preact           | [Preact](./preact/)                 | [`examples/framework-preact/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact)                 |
 | React            | [React](./react/)                   | [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react)                   |
 | React Router 8   | [React Router 8](./react-router/)   | [`examples/framework-react-router/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router)     |
@@ -115,7 +115,7 @@ export default {
 | Vue              | [Vue](./vue/)                       | [`examples/framework-vue/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue)                       |
 | Web Components   | [Web Components](./web-components/) | [`examples/framework-web-components/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-web-components) |
 
-Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before the framework's plugin, then import `t` from `virtual:i18n-works` in your components. AnalogJS places `i18nWorks()` from `@i18n-works/analog` after `angular()`, and Next.js wraps `next.config.mjs` with `withI18nWorks()` from `@i18n-works/next` using webpack.
+{t("Most Vite framework guides add")} `i18nWorks()` {t("to the Vite")} `plugins` {t("array before the framework's plugin, then import")} `t` {t("from")} `virtual:i18n-works` {t("in your components. AnalogJS places")} `i18nWorks()` {t("from")} `@i18n-works/analog` {t("after")} `angular()`{t(", and Next.js wraps")} `next.config.mjs` {t("with")} `withI18nWorks()` {t("from")} `@i18n-works/next` {t("using webpack.")}
 
 ### CMS integrations
 
@@ -138,7 +138,7 @@ Most Vite framework guides add `i18nWorks()` to the Vite `plugins` array before 
 
 {t("Each bundler guide installs its plugin, creates the options file, adds the plugin to the build, and shows how to run it in watch mode.")}
 
-If TypeScript reports that `virtual:i18n-works` cannot be found, add `/// <reference types="i18n-works/client" />` in a `.d.ts` file (or `"types": ["i18n-works/client"]` in `tsconfig.json`). To let visitors switch languages in the browser, see [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+{t("If TypeScript reports that")} `virtual:i18n-works` {t("cannot be found, add")} `/// <reference types="i18n-works/client" />` {t("in a")} `.d.ts` {t("file (or")} `"types": ["i18n-works/client"]` {t("in")} `tsconfig.json`{t("). To let visitors switch languages in the browser, see")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
 
 ## 5. Commit the generated files
 
@@ -160,7 +160,7 @@ import { t } from "virtual:i18n-works";
 
 ## Try the bundled examples
 
-The React example, [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react), is a separate project with its own `package.json`. It installs `i18n-works` from this repository with `file:../../packages/i18n-works`, so build the workspace from the repository root first:
+{t("The React example,")} [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react){t(", is a separate project with its own")} `package.json`{t(". It installs")} `i18n-works` {t("from this repository with")} `file:../../packages/i18n-works`{t(", so build the workspace from the repository root first:")}
 
 ```sh
 bun run build                 # in the repository root
@@ -170,6 +170,6 @@ bun run dev      # dev server
 bun run build    # production build into examples/framework-react/dist
 ```
 
-The example reads provider keys from `examples/framework-react/.env.local`.
+{t("The example reads provider keys from")} `examples/framework-react/.env.local`.
 
-The other framework examples, including Next.js, the bundler examples (`examples/bundler-vite/`, `examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/`, `examples/bundler-rspack/`, `examples/bundler-bun/`, `examples/bundler-parcel/` and `examples/bundler-turbopack/`), and how they build without API keys, are listed in [Framework support](../../reference/framework-support/#examples).
+{t("The other framework examples, including Next.js, the bundler examples (")} `examples/bundler-vite/`, `examples/bundler-esbuild/`, `examples/bundler-rollup/`, `examples/bundler-webpack/`, `examples/bundler-rspack/`, `examples/bundler-bun/`, `examples/bundler-parcel/` {t("and")} `examples/bundler-turbopack/`{t("), and how they build without API keys, are listed in")} [{t("Framework support")}](../../reference/framework-support/#examples).

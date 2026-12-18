@@ -25,7 +25,7 @@ bun add -d i18n-works
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). Bun loads the file natively, so it can import other modules, and it reads the `.env.local` file for you, so `process.env` already has the keys:
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Bun loads the file natively, so it can import other modules, and it reads the")} `.env.local` {t("file for you, so")} `process.env` {t("already has the keys:")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -101,17 +101,17 @@ document.body.textContent = t("Save");
 
 ## One locale per CI job
 
-With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and write each build to its own folder. See [CI builds per locale](../../../guides/ci-builds/):
+{t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and write each build to its own folder. See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
 ```sh
 I18N_WORKS_LOCALE=de bun build.ts
 ```
 
-Change the `outdir` in `build.ts` to a locale-specific path, such as `` `dist/${process.env.I18N_WORKS_LOCALE}` ``, so each job keeps its output.
+{t("Change the")} `outdir` {t("in")} `build.ts` {t("to a locale-specific path, such as")} `` `dist/${process.env.I18N_WORKS_LOCALE}` ``{t(", so each job keeps its output.")}
 
 ## Watch mode
 
-Bun has no watch option for `Bun.build`, so run the build script with `bun --watch`. It restarts the process when a source file or `i18n-works.config.js` changes, so the options are read again and the build runs again. Reload the page after each build, because Bun has no hot module replacement for this output:
+{t("Bun has no watch option for")} `Bun.build`{t(", so run the build script with")} `bun --watch`{t(". It restarts the process when a source file or")} `i18n-works.config.js` {t("changes, so the options are read again and the build runs again. Reload the page after each build, because Bun has no hot module replacement for this output:")}
 
 ```sh
 bun --watch build.ts

@@ -4,7 +4,7 @@ import { loadEnv } from "vite";
 export default ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
-    locales: ["en", "fr"],
+    locales: ["en", "fr", "de"],
     sourceLocale: "en",
     delivery: "runtime",
     costs: true,

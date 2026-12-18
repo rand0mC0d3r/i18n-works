@@ -13,7 +13,7 @@ import { t } from "virtual:i18n-works";
 
 ## Install the Rollup plugin
 
-Install `i18n-works`, `rollup`, and `@rollup/plugin-node-resolve` (which resolves `@i18n-works/runtime`'s formatter dependency in Rollup) and import the plugin from `i18n-works/rollup`:
+{t("Install")} `i18n-works`, `rollup`, {t("and")} `@rollup/plugin-node-resolve` {t("(which resolves")} `@i18n-works/runtime`{t("'s formatter dependency in Rollup) and import the plugin from")} `i18n-works/rollup`:
 
 ```sh
 npm install -D i18n-works rollup @rollup/plugin-node-resolve
@@ -21,7 +21,7 @@ npm install -D i18n-works rollup @rollup/plugin-node-resolve
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with Rollup before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". The file is bundled with Rollup before it is loaded, so it can import other modules. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach")} `process.env`:
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -48,7 +48,7 @@ export default {
 };
 ```
 
-Rollup has no working-directory option, so run the build from the project root. The plugin reads `i18n-works.config.js` and the `src/` folder from the current directory, as the Rollup CLI does.
+{t("Rollup has no working-directory option, so run the build from the project root. The plugin reads")} `i18n-works.config.js` {t("and the")} `src/` {t("folder from the current directory, as the Rollup CLI does.")}
 
 ## Use t() in your code
 
@@ -76,7 +76,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 }
 ```
 
-Run the scripts from the project root, because the plugin reads `i18n-works.config.js` and `src/` from the current directory.
+{t("Run the scripts from the project root, because the plugin reads")} `i18n-works.config.js` {t("and")} `src/` {t("from the current directory.")}
 
 ## Runtime delivery
 
@@ -93,7 +93,7 @@ document.body.textContent = t("Save");
 
 ## One locale per CI job
 
-With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and change the `file` in `rollup.config.mjs` to a locale-specific path, such as `dist/${process.env.I18N_WORKS_LOCALE}/main.js`. See [CI builds per locale](../../../guides/ci-builds/):
+{t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and change the")} `file` {t("in")} `rollup.config.mjs` {t("to a locale-specific path, such as")} `dist/${process.env.I18N_WORKS_LOCALE}/main.js`{t(". See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
 ```sh
 I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs
@@ -101,7 +101,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/rollup/dist/bin/rol
 
 ## Watch mode
 
-`rollup --watch` rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
+`rollup --watch` {t("rebuilds on file changes, and each rebuild syncs the source files again. Rollup has no hot module replacement, so reload the page after a rebuild. A change to")} `i18n-works.config.js` {t("reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to")} `.i18n-works/locales/<locale>.json` {t("is kept as that locale's translation on the next rebuild:")}
 
 ```sh
 node --env-file=.env.local node_modules/rollup/dist/bin/rollup -c rollup.config.mjs --watch

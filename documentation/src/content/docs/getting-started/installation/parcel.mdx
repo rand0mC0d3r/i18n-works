@@ -19,11 +19,11 @@ import { t } from "virtual:i18n-works";
 npm install -D @i18n-works/parcel parcel i18n-works
 ```
 
-Requires Parcel 2.9 or later and Node.js 22.18 or later. If your package manager resolves `@lezer/lr` `1.4.14` under `@parcel/core` `2.16.x`, pin `"overrides": { "@lezer/lr": "1.4.13" }` in `package.json` (see [Version notes](../../../reference/version-notes/)).
+{t("Requires Parcel 2.9 or later and Node.js 22.18 or later. If your package manager resolves")} `@lezer/lr` `1.4.14` {t("under")} `@parcel/core` `2.16.x`{t(", pin")} `"overrides": { "@lezer/lr": "1.4.13" }` {t("in")} `package.json` {t("(see")} [{t("Version notes")}](../../../reference/version-notes/){t(").")}
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). Parcel 2 has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Parcel 2 has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach")} `process.env`:
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -37,7 +37,7 @@ export default {
 
 ## Add the plugin to `.parcelrc`
 
-Create `.parcelrc` in the project root so Parcel resolves `virtual:i18n-works` and runs the i18n-works transformer before its default JavaScript/TypeScript transformer:
+{t("Create")} `.parcelrc` {t("in the project root so Parcel resolves")} `virtual:i18n-works` {t("and runs the i18n-works transformer before its default JavaScript/TypeScript transformer:")}
 
 ```json title=".parcelrc"
 {
@@ -49,7 +49,7 @@ Create `.parcelrc` in the project root so Parcel resolves `virtual:i18n-works` a
 }
 ```
 
-Parcel 2.9+ allows relative plugin paths in the project's `.parcelrc` without requiring separate `parcel-resolver-*` / `parcel-transformer-*` package names. You can also generate the same object programmatically with `i18nWorks().parcelrc(process.cwd())` from `@i18n-works/parcel`.
+{t("Parcel 2.9+ allows relative plugin paths in the project's")} `.parcelrc` {t("without requiring separate")} `parcel-resolver-*` / `parcel-transformer-*` {t("package names. You can also generate the same object programmatically with")} `i18nWorks().parcelrc(process.cwd())` {t("from")} `@i18n-works/parcel`.
 
 ## Use t() in your code
 
@@ -79,7 +79,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 ## Runtime delivery
 
-To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Parcel splits each `.i18n-works/locales/<locale>.json` catalogue into its own lazy chunk. Import `setLocale` from the same virtual module:
+{t("To ship every locale and switch in the browser, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`{t(". Parcel splits each")} `.i18n-works/locales/<locale>.json` {t("catalogue into its own lazy chunk. Import")} `setLocale` {t("from the same virtual module:")}
 
 ```js title="src/main.js"
 import { setLocale, t } from "virtual:i18n-works";
@@ -92,7 +92,7 @@ document.body.textContent = t("Save");
 
 ## One locale per CI job
 
-With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and pass `--dist-dir dist/$I18N_WORKS_LOCALE` to `parcel build`. Both the resolver and transformer register `I18N_WORKS_LOCALE` as an environment invalidation key so Parcel's cache refreshes automatically. See [CI builds per locale](../../../guides/ci-builds/):
+{t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and pass")} `--dist-dir dist/$I18N_WORKS_LOCALE` {t("to")} `parcel build`{t(". Both the resolver and transformer register")} `I18N_WORKS_LOCALE` {t("as an environment invalidation key so Parcel's cache refreshes automatically. See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
 ```sh
 I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/parcel/lib/bin.js build index.html --dist-dir dist/de
@@ -100,7 +100,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/parcel/lib/bin.js b
 
 ## Watch mode
 
-`parcel index.html` and `parcel watch index.html` rebuild when source files, `.i18n-works/locales/<locale>.json`, or `i18n-works.config.js` change. A change to `i18n-works.config.js` reloads the options automatically, and a hand edit to a catalogue file is kept as that locale's translation on the next rebuild.
+`parcel index.html` {t("and")} `parcel watch index.html` {t("rebuild when source files,")} `.i18n-works/locales/<locale>.json`{t(", or")} `i18n-works.config.js` {t("change. A change to")} `i18n-works.config.js` {t("reloads the options automatically, and a hand edit to a catalogue file is kept as that locale's translation on the next rebuild.")}
 
 ## Live preview
 

@@ -82,13 +82,13 @@ defineProps({ name: String, count: Number });
 
 ## Reactivity and runtime switching
 
-Build delivery bakes the locale into each bundle, so there is nothing to subscribe to. With runtime delivery, `t()` reads the current locale when it renders. A component then updates after `setLocale()` only if it reads a reactive value that changes. The [Vue example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) binds `getVersion()` in its template and calls `subscribe()` to update the ref. For the full pattern, see the [runtime locale switcher](../../../guides/runtime-locale-switcher/).
+{t("Build delivery bakes the locale into each bundle, so there is nothing to subscribe to. With runtime delivery,")} `t()` {t("reads the current locale when it renders. A component then updates after")} `setLocale()` {t("only if it reads a reactive value that changes. The")} [{t("Vue example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) {t("binds")} `getVersion()` {t("in its template and calls")} `subscribe()` {t("to update the ref. For the full pattern, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/).
 
 ## Limits
 
-- Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a `t()` string is kept as written, so `t('Tom &amp; Jerry')` has the message `Tom &amp; Jerry`. Write the character itself instead. An entity in place of a quote, such as `&quot;`, fails with a parse error. See the [adapter notes](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/vue/README.md).
+- {t("Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a")} `t()` {t("string is kept as written, so")} `t('Tom &amp; Jerry')` {t("has the message")} `Tom &amp; Jerry`{t(". Write the character itself instead. An entity in place of a quote, such as")} `&quot;`{t(", fails with a parse error. See the")} [{t("adapter notes")}](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/vue/README.md).
 - {t("A translation that contains")} `"`, `'` {t("or")} `&` {t("is escaped when it lands in a quoted attribute, such as")} `:title="t('Save')"`{t(", so the output still compiles.")}
 
 ## Live preview

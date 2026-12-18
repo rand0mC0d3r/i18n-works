@@ -21,7 +21,7 @@ npm install -D i18n-works esbuild
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). The file is bundled with esbuild before it is loaded, so it can import other modules. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". The file is bundled with esbuild before it is loaded, so it can import other modules. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach")} `process.env`:
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -94,17 +94,17 @@ document.body.textContent = t("Save");
 
 ## One locale per CI job
 
-With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and write each build to its own folder. See [CI builds per locale](../../../guides/ci-builds/):
+{t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and write each build to its own folder. See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
 ```sh
 I18N_WORKS_LOCALE=de node --env-file=.env.local build.mjs
 ```
 
-Change the `outfile` in `build.mjs` to a locale-specific path, such as `dist/${process.env.I18N_WORKS_LOCALE}/main.js`, so each job keeps its output.
+{t("Change the")} `outfile` {t("in")} `build.mjs` {t("to a locale-specific path, such as")} `dist/${process.env.I18N_WORKS_LOCALE}/main.js`{t(", so each job keeps its output.")}
 
 ## Watch mode
 
-`esbuild.context()` and the `watch` option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
+`esbuild.context()` {t("and the")} `watch` {t("option rebuild on file changes. esbuild has no hot module replacement, so reload the page after a rebuild. A change to")} `i18n-works.config.js` {t("reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to")} `.i18n-works/locales/<locale>.json` {t("is kept as that locale's translation on the next rebuild:")}
 
 ```js title="watch.mjs"
 import * as esbuild from "esbuild";

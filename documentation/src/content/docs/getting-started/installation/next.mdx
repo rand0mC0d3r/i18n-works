@@ -28,7 +28,7 @@ npm install -D @i18n-works/next i18n-works
 {t("Choose the bundler your Next.js project uses:")}
 
 <Tabs>
-  <TabItem label="Turbopack (default in Next.js 16)">
+  <TabItem label={t("Turbopack (default in Next.js 16)")}>
 
 {t("Pass")} `i18nWorks()` {t("from")} `@i18n-works/next/turbopack` {t("to the top-level")} `turbopack` {t("option in")} `next.config.mjs`:
 
@@ -41,7 +41,7 @@ export default {
 };
 ```
 
-If you already configure `turbopack.rules` or `turbopack.resolveAlias`, merge them with `withTurbopack()` from `@i18n-works/next`. See the [Turbopack guide](../turbopack/) for cold builds, watch mode, and runtime delivery details.
+{t("If you already configure")} `turbopack.rules` {t("or")} `turbopack.resolveAlias`{t(", merge them with")} `withTurbopack()` {t("from")} `@i18n-works/next`{t(". See the")} [{t("Turbopack guide")}](../turbopack/) {t("for cold builds, watch mode, and runtime delivery details.")}
 
 ```json title="package.json"
 {
@@ -54,7 +54,7 @@ If you already configure `turbopack.rules` or `turbopack.resolveAlias`, merge th
 ```
 
   </TabItem>
-  <TabItem label="webpack (next --webpack)">
+  <TabItem label={t("webpack (next --webpack)")}>
 
 {t("Wrap your existing Next.js config with")} `withI18nWorks()` {t("from")} `@i18n-works/next`:
 
@@ -66,7 +66,7 @@ export default withI18nWorks({
 });
 ```
 
-If you already define a `webpack` hook, `withI18nWorks()` calls it first and adds the i18n-works plugin afterward. Next.js 16 selects Turbopack by default, so pass `--webpack` explicitly:
+{t("If you already define a")} `webpack` {t("hook,")} `withI18nWorks()` {t("calls it first and adds the i18n-works plugin afterward. Next.js 16 selects Turbopack by default, so pass")} `--webpack` {t("explicitly:")}
 
 ```json title="package.json"
 {
@@ -95,7 +95,7 @@ export default {
 };
 ```
 
-Set `failOnMissingProvider: false` for a repository that already commits translations. With a provider, follow [Choosing a provider](../../../providers/choosing-a-provider/) and configure its API key in `.env.local` (Next.js loads `.env.local` automatically).
+{t("Set")} `failOnMissingProvider: false` {t("for a repository that already commits translations. With a provider, follow")} [{t("Choosing a provider")}](../../../providers/choosing-a-provider/) {t("and configure its API key in")} `.env.local` {t("(Next.js loads")} `.env.local` {t("automatically).")}
 
 ## Use t() in App Router or Pages Router code
 
@@ -124,7 +124,7 @@ export default function Home() {
 
 ## Runtime delivery
 
-With Turbopack, set `delivery: "runtime"` in `i18n-works.config.js` to emit each locale catalogue into its own lazy chunk for Client Components (see the [Turbopack guide](../turbopack/#runtime-delivery)). Server-side runtime switching is not tested for Next.js; use build delivery for server-rendered pages.
+{t("With Turbopack, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js` {t("to emit each locale catalogue into its own lazy chunk for Client Components (see the")} [{t("Turbopack guide")}](../turbopack/#runtime-delivery){t("). Server-side runtime switching is not tested for Next.js; use build delivery for server-rendered pages.")}
 
 ## Live preview
 
@@ -134,5 +134,5 @@ With Turbopack, set `delivery: "runtime"` in `i18n-works.config.js` to emit each
 
 ## Examples
 
-- [Next.js webpack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next) — App Router with `withI18nWorks()` and committed English and German catalogues.
-- [Next.js Turbopack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) — Next.js 16 App Router with `@i18n-works/next/turbopack`.
+- [{t("Next.js webpack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next) — {t("App Router with")} `withI18nWorks()` {t("and committed English and German catalogues.")}
+- [{t("Next.js Turbopack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) — {t("Next.js 16 App Router with")} `@i18n-works/next/turbopack`.

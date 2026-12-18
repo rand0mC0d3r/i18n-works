@@ -19,11 +19,11 @@ import { t } from "virtual:i18n-works";
 npm install -D @i18n-works/next i18n-works
 ```
 
-Requires Next.js 15.3 or later (where the top-level `turbopack` config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.
+{t("Requires Next.js 15.3 or later (where the top-level")} `turbopack` {t("config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.")}
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). Include `app/**` or `pages/**` if your Next.js files do not live under `src/`. Turbopack has no loader for this file, so the plugin loads it with Node's own module loader (plain ES module code only):
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Include")} `app/**` {t("or")} `pages/**` {t("if your Next.js files do not live under")} `src/`{t(". Turbopack has no loader for this file, so the plugin loads it with Node's own module loader (plain ES module code only):")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -49,7 +49,7 @@ export default {
 };
 ```
 
-If your project already configures `turbopack.rules` or `turbopack.resolveAlias`, merge them with `withTurbopack()`:
+{t("If your project already configures")} `turbopack.rules` {t("or")} `turbopack.resolveAlias`{t(", merge them with")} `withTurbopack()`:
 
 ```js title="next.config.mjs"
 import { withTurbopack } from "@i18n-works/next";
@@ -91,7 +91,7 @@ export default function Home() {
 
 ## Scripts and cold builds
 
-Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` imports against files present when the build starts, commit `.i18n-works/` (or populate it once by calling `translate()` from `i18n-works/cli` or pressing `t` in `npx i18n-works browse`) before your first `next build` on a clean checkout:
+{t("Because Turbopack's Rust filesystem graph resolves")} `.i18n-works/locales/*.json` {t("imports against files present when the build starts, commit")} `.i18n-works/` {t("(or populate it once by calling")} `translate()` {t("from")} `i18n-works/cli` {t("or pressing")} `t` {t("in")} `npx i18n-works browse`{t(") before your first")} `next build` {t("on a clean checkout:")}
 
 ```json title="package.json"
 {
@@ -103,15 +103,15 @@ Because Turbopack's Rust filesystem graph resolves `.i18n-works/locales/*.json` 
 }
 ```
 
-Next.js loads `.env.local` automatically, so provider keys placed there are available during `next dev` and `next build`.
+{t("Next.js loads")} `.env.local` {t("automatically, so provider keys placed there are available during")} `next dev` {t("and")} `next build`.
 
 ## Runtime delivery
 
-To switch languages in Client Components without rebuilding per locale, set `delivery: "runtime"` in `i18n-works.config.js`. Turbopack emits each `.i18n-works/locales/<locale>.json` catalogue into its own lazy chunk, and Client Components can subscribe with `subscribe()` and call `setLocale()`. See [Runtime locale switcher](../../../guides/runtime-locale-switcher/) for a full switcher.
+{t("To switch languages in Client Components without rebuilding per locale, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`{t(". Turbopack emits each")} `.i18n-works/locales/<locale>.json` {t("catalogue into its own lazy chunk, and Client Components can subscribe with")} `subscribe()` {t("and call")} `setLocale()`{t(". See")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/) {t("for a full switcher.")}
 
 ## Watch mode
 
-`next dev` (Turbopack) registers `.i18n-works/locales/<locale>.json` and `i18n-works.config.js` via `this.addDependency()`. Editing a catalogue file or `i18n-works.config.js` triggers a rebuild and reloads the options automatically.
+`next dev` {t("(Turbopack) registers")} `.i18n-works/locales/<locale>.json` {t("and")} `i18n-works.config.js` {t("via")} `this.addDependency()`{t(". Editing a catalogue file or")} `i18n-works.config.js` {t("triggers a rebuild and reloads the options automatically.")}
 
 ## Live preview
 

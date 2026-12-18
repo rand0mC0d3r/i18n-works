@@ -13,7 +13,7 @@ import { t } from "virtual:i18n-works";
 
 ## Install the rspack plugin
 
-Install `i18n-works` alongside `@rspack/core` and `@rspack/cli` and import the plugin from `i18n-works/rspack`:
+{t("Install")} `i18n-works` {t("alongside")} `@rspack/core` {t("and")} `@rspack/cli` {t("and import the plugin from")} `i18n-works/rspack`:
 
 ```sh
 npm install -D i18n-works @rspack/core @rspack/cli
@@ -21,7 +21,7 @@ npm install -D i18n-works @rspack/core @rspack/cli
 
 ## Create the options file
 
-Create `i18n-works.config.js` in the project root, as described in [step 3](../#3-create-the-options-file). rspack has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach `process.env`:
+{t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". rspack has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach")} `process.env`:
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -54,7 +54,7 @@ export default {
 };
 ```
 
-The plugin takes the rspack `context` as the project root and reads `i18n-works.config.js` from there. Without a `context`, it uses the current working directory, so set `context` when you run rspack from another folder.
+{t("The plugin takes the rspack")} `context` {t("as the project root and reads")} `i18n-works.config.js` {t("from there. Without a")} `context`{t(", it uses the current working directory, so set")} `context` {t("when you run rspack from another folder.")}
 
 ## Use t() in your code
 
@@ -97,7 +97,7 @@ document.body.textContent = t("Save");
 
 ## One locale per CI job
 
-With the default `delivery: "build"`, each job builds one locale. Set `I18N_WORKS_LOCALE` and change the `path` in `rspack.config.mjs` to a locale-specific folder, such as `dist/${process.env.I18N_WORKS_LOCALE}`. See [CI builds per locale](../../../guides/ci-builds/):
+{t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and change the")} `path` {t("in")} `rspack.config.mjs` {t("to a locale-specific folder, such as")} `dist/${process.env.I18N_WORKS_LOCALE}`{t(". See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
 ```sh
 I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/@rspack/cli/bin/rspack.js build
@@ -105,7 +105,7 @@ I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/@rspack/cli/bin/rsp
 
 ## Watch mode
 
-`rspack build --watch` rebuilds on file changes, and each rebuild syncs the source files again. A change to `i18n-works.config.js` reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to `.i18n-works/locales/<locale>.json` is kept as that locale's translation on the next rebuild:
+`rspack build --watch` {t("rebuilds on file changes, and each rebuild syncs the source files again. A change to")} `i18n-works.config.js` {t("reloads the options and rebuilds, so you do not need to restart the watcher. A hand edit to")} `.i18n-works/locales/<locale>.json` {t("is kept as that locale's translation on the next rebuild:")}
 
 ```sh
 node --env-file=.env.local node_modules/@rspack/cli/bin/rspack.js build --watch
