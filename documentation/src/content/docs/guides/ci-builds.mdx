@@ -4,9 +4,17 @@ description: Build one bundle per locale in a CI matrix by setting the locale or
 icon: server
 ---
 
-![Parallel CI matrix building one localized bundle per locale with i18n-works](../../../assets/i18n-works/ci-builds.jpg)
+import { t } from "virtual:i18n-works";
+import ciBuildsImg from "../../../assets/i18n-works/ci-builds.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
 
-Set `locale` or the `I18N_WORKS_LOCALE` variable. Only that locale is translated and compiled:
+<LightboxImage
+  src={ciBuildsImg}
+  alt={t("Parallel CI matrix building one localized bundle per locale with i18n-works")}
+  loading="eager"
+/>
+
+{t("Set")} `locale` {t("or the")} `I18N_WORKS_LOCALE` {t("variable. Only that locale is translated and compiled:")}
 
 ```js
 // i18n-works.config.js
@@ -29,4 +37,4 @@ steps:
   - run: I18N_WORKS_LOCALE=${{ matrix.locale }} npx vite build --outDir dist/${{ matrix.locale }}
 ```
 
-Each job writes its own bundle into `dist/<locale>`. See [Delivery modes](../../guides/delivery-modes/#build-delivery) for the rules that apply to build delivery.
+{t("Each job writes its own bundle into")} `dist/<locale>`. {t("See")} [{t("Delivery modes")}](../../guides/delivery-modes/#build-delivery) {t("for the rules that apply to build delivery.")}

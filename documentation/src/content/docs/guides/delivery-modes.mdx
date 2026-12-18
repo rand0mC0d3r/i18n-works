@@ -1,0 +1,66 @@
+---
+title: Delivery modes
+description: Choose between build delivery (one bundle per locale) and runtime delivery (one bundle, locale switched in the browser), and handle module-level translations.
+icon: cloud-download
+---
+
+import { t } from "virtual:i18n-works";
+import deliveryModesImg from "../../../assets/i18n-works/delivery-modes.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={deliveryModesImg}
+  alt={t("Comparison of build delivery and runtime delivery modes in i18n-works")}
+  loading="eager"
+/>
+
+```mermaid
+flowchart TD
+    start["Transform source"] --> mode{"delivery?"}
+    mode -->|"build (default)"| b["Bake one locale's text into the code<br/>set by locale or I18N_WORKS_LOCALE"]
+    mode -->|"runtime"| r["Wrap text in lookups<br/>catalogues loaded on demand"]
+    b --> bout["One bundle per locale"]
+    r --> rout["One bundle, switch with setLocale()"]
+```
+
+| | `build` ({t("default")}) | `runtime` |
+| --- | --- | --- |
+| {t("Bundles")} | {t("One per locale")} | {t("One for all locales")} |
+| {t("Locale chosen")} | {t("At build time")} (`locale` {t("or")} `I18N_WORKS_LOCALE`) | {t("In the browser")} (`setLocale()`) |
+| {t("Only the chosen locale is translated")} | {t("Yes, when a locale is set explicitly")} | {t("No, all configured locales")} |
+| {t("Unknown locale")} | {t("Fails the build")} | — |
+
+{t("For shipped browser bundle sizes and")} `dist/` {t("footprint across bundlers and frameworks, see")} [{t("Dist & bundle footprint")}](../../reference/dist-footprint/).
+
+<h2 id="build-delivery">{t("Build delivery")}</h2>
+
+{t("Use")} `I18N_WORKS_LOCALE=de vite build` ({t("on Windows,")} `cross-env I18N_WORKS_LOCALE=de vite build`) {t("or")} `locale: "de"` {t("in the plugin options, typically in a CI build matrix. When a locale is set explicitly, only that locale is translated during the build. Without one, all configured locales are translated. An unknown locale fails the build.")}
+
+{t("See")} [{t("CI builds per locale")}](../../guides/ci-builds/) {t("for a matrix example.")}
+
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
+
+{t("Each")} `t("...")` {t("string is replaced with a")} `lookup(id, source)` {t("call, and catalogues are fetched on demand. Import the API from the virtual module:")}
+
+```ts
+import { getLocale, locales, resolveSupported, setLocale, subscribe, t } from "virtual:i18n-works";
+
+setLocale(resolveSupported(navigator.languages)); // call before first render
+```
+
+- `tpick`, `createLocaleLoader` {t("and")} `resolveLocale` {t("are also exported from the")} `i18n-works/runtime` {t("subpath, which holds only the browser-safe runtime helpers, so plugin code stays out of client bundles. Import")} `tpick` {t("from there in client code.")} `tpick(variable, options, fallback = "other")` {t("returns the option whose key equals the value of a single variable, for example")} `tpick({ status }, { online: t("Online"), other: t("Unknown") })`.
+- `subscribe(listener)` {t("returns an unsubscribe function.")}
+- `getVersion()` {t("changes whenever the locale or the catalogues change, so")} `useSyncExternalStore(subscribe, getVersion, getVersion)` {t("re-renders components that read")} `t()` {t("during render.")}
+
+{t("For a complete component, see")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
+
+<h2 id="module-level-translations">{t("Module-level translations")}</h2>
+
+{t("A")} `t()` {t("call outside any function, for example")} `const title = t("Documents");` {t("at the top of a file, runs while the module is imported, before anything can call")} `setLocale()`. {t("When the build contains such calls, the plugin changes how the locale is chosen:")}
+
+- {t("The locale is stored in")} `localStorage` {t("under")} `i18n-works:locale`. {t("On startup, the stored locale is applied if it is in")} `locales`, {t("otherwise")} `resolveSupported(navigator.languages)` {t("is used. This happens before any module is evaluated, using top-level await.")}
+- `setLocale(code)` {t("saves the choice and reloads the page, so module-level calls are re-evaluated in the new locale.")}
+- {t("Do not call")} `setLocale(...)` {t("at startup. It would overwrite the saved choice on every load. Let the plugin choose the starting locale, and call")} `setLocale()` {t("only from a language switcher.")}
+- {t("Top-level await must be supported by your build target. Apps without module-level calls keep the behaviour above.")}
+- {t("Components wrapped in")} `memo` {t("must subscribe themselves, or they keep the old text until their props change.")}
+- {t("Add")} `/// <reference types="i18n-works/client" />` {t("in a")} `.d.ts` {t("file (or")} `"types": ["i18n-works/client"]` {t("in")} `tsconfig.json`; {t("also exported by")} `@i18n-works/runtime/client`, `@i18n-works/next/client`, `@i18n-works/parcel/client`, {t("and")} `@i18n-works/analog/client`) {t("so TypeScript recognizes")} `virtual:i18n-works` ({t("see")} [examples/framework-react/src/i18n-works-virtual.d.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/examples/framework-react/src/i18n-works-virtual.d.ts)). {t("The example app uses this mode with a locale switcher.")}

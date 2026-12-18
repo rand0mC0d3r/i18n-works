@@ -4,11 +4,13 @@ description: Copy-pasteable options files for common setups, from a single hoste
 icon: document
 ---
 
-Each example is a complete `i18n-works.config.js` (or `.ts`) file. Put it in the project root and adjust it to your project. The options are described in [Plugin options](../plugin-options/). Every example works with any bundler in the [installation guides](../../getting-started/installation/). The examples that use `loadEnv` need Vite. The others read `process.env`, so run them with `node --env-file=.env.local` when you use a bundler other than Vite.
+import { t } from "virtual:i18n-works";
 
-## Single hosted provider
+{t("Each example is a complete")} `i18n-works.config.js` ({t("or")} `.ts`) {t("file. Put it in the project root and adjust it to your project. The options are described in")} [{t("Plugin options")}](../plugin-options/). {t("Every example works with any bundler in the")} [{t("installation guides")}](../../getting-started/installation/). {t("The examples that use")} `loadEnv` {t("need Vite. The others read")} `process.env`, {t("so run them with")} `node --env-file=.env.local` {t("when you use a bundler other than Vite.")}
 
-The smallest useful file. It translates into three locales with Claude, and the source text is used as the fallback when a translation is missing.
+<h2 id="single-hosted-provider">{t("Single hosted provider")}</h2>
+
+{t("The smallest useful file. It translates into three locales with Claude, and the source text is used as the fallback when a translation is missing.")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -20,11 +22,11 @@ export default {
 };
 ```
 
-`hosted()` returns `undefined` when the key is missing, so the build runs without translations instead of failing. Add `failOnMissingProvider: true` if a missing key should stop the build.
+`hosted()` {t("returns")} `undefined` {t("when the key is missing, so the build runs without translations instead of failing. Add")} `failOnMissingProvider: true` {t("if a missing key should stop the build.")}
 
-## Several providers with a primary and fallback
+<h2 id="several-providers-with-a-primary-and-fallback">{t("Several providers with a primary and fallback")}</h2>
 
-Each named entry is optional. Set `PRIMARY_PROVIDER` to choose which one is tried first. Without a `primary`, providers are tried in declaration order. See [Multiple providers and fallback](../../providers/multiple-providers/) for how fallback works.
+{t("Each named entry is optional. Set")} `PRIMARY_PROVIDER` {t("to choose which one is tried first. Without a")} `primary`, {t("providers are tried in declaration order. See")} [{t("Multiple providers and fallback")}](../../providers/multiple-providers/) {t("for how fallback works.")}
 
 ```js title="i18n-works.config.js"
 import { hosted, hostedFromEnv, HostedService, local, LocalService } from "i18n-works";
@@ -42,9 +44,9 @@ export default {
 };
 ```
 
-A local model is a useful last resort: when hosted providers are rate-limited, the messages they missed move to Ollama. `local()` is only enabled when `OLLAMA_MODEL` is set, so you can keep the entry in every environment.
+{t("A local model is a useful last resort: when hosted providers are rate-limited, the messages they missed move to Ollama.")} `local()` {t("is only enabled when")} `OLLAMA_MODEL` {t("is set, so you can keep the entry in every environment.")}
 
-To use your own provider class, pass an instance directly. Pass `undefined` to skip it. Leave out `primary` here, because a `primary` that is not configured fails the build:
+{t("To use your own provider class, pass an instance directly. Pass")} `undefined` {t("to skip it. Leave out")} `primary` {t("here, because a")} `primary` {t("that is not configured fails the build:")}
 
 ```js title="i18n-works.config.js"
 import { AnthropicProvider, GeminiProvider } from "i18n-works";
@@ -62,9 +64,9 @@ export default {
 };
 ```
 
-## Runtime delivery with no provider
+<h2 id="runtime-delivery-with-no-provider">{t("Runtime delivery with no provider")}</h2>
 
-Use this when translations are already in the repository and the app should not call a provider. `delivery: "runtime"` ships every locale catalogue in the bundle, and `setLocale()` switches between them in the browser. See [Runtime locale switcher](../../guides/runtime-locale-switcher/).
+{t("Use this when translations are already in the repository and the app should not call a provider.")} `delivery: "runtime"` {t("ships every locale catalogue in the bundle, and")} `setLocale()` {t("switches between them in the browser. See")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
 
 ```js title="i18n-works.config.js"
 export default {
@@ -74,9 +76,9 @@ export default {
 };
 ```
 
-## One locale per CI job
+<h2 id="one-locale-per-ci-job">{t("One locale per CI job")}</h2>
 
-With `delivery: "build"`, which is the default, each build compiles a single locale. Set `I18N_WORKS_LOCALE` in each job. The option `locale` wins when both are set, so only set it when the config should always build one locale. See [CI builds](../../guides/ci-builds/) for a full workflow.
+{t("With")} `delivery: "build"`, {t("which is the default, each build compiles a single locale. Set")} `I18N_WORKS_LOCALE` {t("in each job. The option")} `locale` {t("wins when both are set, so only set it when the config should always build one locale. See")} [{t("CI builds")}](../../guides/ci-builds/) {t("for a full workflow.")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -93,9 +95,9 @@ export default {
 I18N_WORKS_LOCALE=de npx vite build --outDir dist/de
 ```
 
-## Choosing which files to scan
+<h2 id="choosing-which-files-to-scan">{t("Choosing which files to scan")}</h2>
 
-`include` and `exclude` are glob patterns, relative to the project root. The default `include` covers `src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}`. Change it when your strings live somewhere else, such as a React Router app that uses `app/`:
+`include` {t("and")} `exclude` {t("are glob patterns, relative to the project root. The default")} `include` {t("covers")} `src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}`. {t("Change it when your strings live somewhere else, such as a React Router app that uses")} `app/`:
 
 ```js title="i18n-works.config.js"
 export default {
@@ -106,11 +108,11 @@ export default {
 };
 ```
 
-`directory` is where `registry.json` and `locales/` are written. Keep the default unless you have a reason to move them, and commit the folder either way.
+`directory` {t("is where")} `registry.json` {t("and")} `locales/` {t("are written. Keep the default unless you have a reason to move them, and commit the folder either way.")}
 
-## Strict production settings
+<h2 id="strict-production-settings">{t("Strict production settings")}</h2>
 
-For a release build where a silent fallback to the source text is a bug. These settings make the build fail when a translation is missing, when two identical strings become ambiguous, or when a provider is not configured:
+{t("For a release build where a silent fallback to the source text is a bug. These settings make the build fail when a translation is missing, when two identical strings become ambiguous, or when a provider is not configured:")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -126,12 +128,12 @@ export default {
 };
 ```
 
-- `validation: true` rejects AI output that is unchanged from the source, or far outside its length, and asks for a new translation on the next build.
-- `orphanRetentionMinutes: 0` deletes messages that no longer appear in the code on the next build. The default keeps them for 30 days, which is useful when a branch is still in review.
+- `validation: true` {t("rejects AI output that is unchanged from the source, or far outside its length, and asks for a new translation on the next build.")}
+- `orphanRetentionMinutes: 0` {t("deletes messages that no longer appear in the code on the next build. The default keeps them for 30 days, which is useful when a branch is still in review.")}
 
-## Debugging and cost tracking
+<h2 id="debugging-and-cost-tracking">{t("Debugging and cost tracking")}</h2>
 
-Turn on `debug` while you are tuning prompts, and `costs` to record each AI request in `registry.json`. Both are off by default. Use them in development, not in every CI run, because they add output and write to the registry.
+{t("Turn on")} `debug` {t("while you are tuning prompts, and")} `costs` {t("to record each AI request in")} `registry.json`. {t("Both are off by default. Use them in development, not in every CI run, because they add output and write to the registry.")}
 
 ```js title="i18n-works.config.js"
 import { hosted, HostedService } from "i18n-works";
@@ -144,11 +146,11 @@ export default {
 };
 ```
 
-See [Debugging](../../debugging/) for what the logs show.
+{t("See")} [{t("Debugging")}](../../debugging/) {t("for what the logs show.")}
 
-## Using locale groups
+<h2 id="using-locale-groups">{t("Using locale groups")}</h2>
 
-The `locales` export has ready-made lists by region or organization. Spread a group into the array and add the extra locales you need:
+{t("The")} `locales` {t("export has ready-made lists by region or organization. Spread a group into the array and add the extra locales you need:")}
 
 ```js title="i18n-works.config.js"
 import { locales } from "i18n-works";
@@ -159,9 +161,9 @@ export default {
 };
 ```
 
-## Maximal configuration
+<h2 id="maximal-configuration">{t("Maximal configuration")}</h2>
 
-Every plugin option in `i18n-works.config.js` together with every built-in provider option, with defaults marked in comments. Options that have a default value are set to that default; options whose default is `undefined` (`provider`, `instructions`, `guidance`) are shown with example values so you can copy the file and delete the keys you do not need.
+{t("Every plugin option in")} `i18n-works.config.js` {t("together with every built-in provider option, with defaults marked in comments. Options that have a default value are set to that default; options whose default is")} `undefined` (`provider`, `instructions`, `guidance`) {t("are shown with example values so you can copy the file and delete the keys you do not need.")}
 
 ```js title="i18n-works.config.js"
 import { AnthropicProvider, GeminiProvider, local, LocalService, OpenAICompatibleProvider } from "i18n-works";
@@ -238,10 +240,10 @@ export default {
 };
 ```
 
-See [Plugin options](../plugin-options/) for every top-level option and [Built-in provider options](../../providers/provider-options/) for every provider setting.
+{t("See")} [{t("Plugin options")}](../plugin-options/) {t("for every top-level option and")} [{t("Built-in provider options")}](../../providers/provider-options/) {t("for every provider setting.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
-- Start from the [installation guide](../../getting-started/installation/) for your framework or bundler.
-- Read [Choosing a provider](../../providers/choosing-a-provider/) for the models and keys each provider needs.
-- Read [Custom providers](../../providers/custom-providers/) to plug in a provider that is not built in.
+- {t("Start from the")} [{t("installation guide")}](../../getting-started/installation/) {t("for your framework or bundler.")}
+- {t("Read")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/) {t("for the models and keys each provider needs.")}
+- {t("Read")} [{t("Custom providers")}](../../providers/custom-providers/) {t("to plug in a provider that is not built in.")}

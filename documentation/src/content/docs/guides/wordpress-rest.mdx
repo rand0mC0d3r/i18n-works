@@ -1,0 +1,113 @@
+---
+title: WordPress REST API
+description: Read WordPress posts and pages from a JavaScript app and localize the app with i18n-works without PHP tooling.
+icon: server
+---
+
+import { t } from "virtual:i18n-works";
+import wordpressRestImg from "../../../assets/i18n-works/wordpress-rest.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={wordpressRestImg}
+  alt={t("Three-stage WordPress REST integration: create REST client, query posts and pages, and localize app UI with i18n-works")}
+  loading="eager"
+/>
+
+{t("The")} `@i18n-works/cms-wordpress` {t("package is a framework-neutral REST client for JavaScript applications. It does not install or run PHP and does not require access to a WordPress server's filesystem.")}
+
+<h2 id="install">{t("Install")}</h2>
+
+```sh
+npm install @i18n-works/cms-wordpress
+```
+
+{t("Create the client with the public WordPress site URL:")}
+
+```ts
+import { createWordPressRestClient } from "@i18n-works/cms-wordpress";
+
+export const wordpress = createWordPressRestClient({
+  baseUrl: "https://example.com",
+});
+```
+
+{t("Both")} `https://example.com` {t("and")} `https://example.com/wp-json` {t("are accepted. WordPress installations under a subdirectory are supported.")}
+
+<h2 id="read-content">{t("Read content")}</h2>
+
+{t("Fetch collections with pagination metadata:")}
+
+```ts
+const posts = await wordpress.getPosts({
+  _embed: true,
+  per_page: 20,
+  page: 1,
+});
+
+console.log(posts.items);
+console.log(posts.total);
+console.log(posts.totalPages);
+```
+
+{t("Fetch a page or post by slug:")}
+
+```ts
+const post = await wordpress.getPostBySlug("hello-world", {
+  _embed: true,
+});
+
+const page = await wordpress.getPageBySlug("about");
+```
+
+{t("Use")} `get(path, query)` {t("or")} `getCollection(path, query)` {t("for custom post types and plugins:")}
+
+```ts
+const projects = await wordpress.getCollection("wp/v2/projects", {
+  _embed: true,
+  per_page: 50,
+});
+```
+
+{t("The REST API must expose the endpoint and allow requests from the frontend origin. Public content needs CORS enabled for cross-origin browser requests. For protected endpoints, pass")} `headers`, `credentials`, {t("or a custom")} `fetch` {t("implementation:")}
+
+```ts
+const wordpress = createWordPressRestClient({
+  baseUrl: "https://example.com",
+  credentials: "include",
+  headers: {
+    Authorization: `Bearer ${process.env.WORDPRESS_TOKEN}`,
+  },
+});
+```
+
+{t("Keep server secrets in server-side environment variables. Never expose application passwords or long-lived tokens in browser code.")}
+
+<h2 id="localize-the-app">{t("Localize the app")}</h2>
+
+{t("Keep WordPress content separate from i18n-works UI strings:")}
+
+- {t("Wrap application copy in")} `t()`, `tt()` {t("or")} `tauto()` {t("and let i18n-works generate the app locale catalogs.")}
+- {t("Fetch translated WordPress content according to the selected locale or the site's multilingual REST extension.")}
+- {t("Preserve each locale in the route, URL or locale state rather than storing it only in browser memory.")}
+
+```ts
+import { t } from "virtual:i18n-works";
+
+const heading = t("Latest posts");
+```
+
+{t("If WordPress's REST plugin exposes a")} `lang` {t("or")} `_locale` {t("query parameter, pass it through:")}
+
+```ts
+const posts = await wordpress.getPosts({
+  lang: "fr",
+  per_page: 20,
+});
+```
+
+{t("WordPress multilingual plugins use different REST conventions. This package deliberately accepts arbitrary query parameters instead of assuming one plugin's API.")}
+
+<h2 id="rendering-wordpress-html">{t("Rendering WordPress HTML")}</h2>
+
+{t("WordPress entity fields such as")} `content.rendered` {t("contain HTML. Your framework should render that HTML through its normal trusted-HTML or sanitization mechanism, never by concatenating strings. Sanitize data from untrusted WordPress users before inserting it into the DOM.")}

@@ -4,16 +4,24 @@ description: Ship every locale in one bundle and let users switch language in th
 icon: translate
 ---
 
-![Four-step in-browser runtime locale switching flow in i18n-works](../../../assets/i18n-works/runtime-locale-switcher.jpg)
+import { t } from "virtual:i18n-works";
+import runtimeLocaleSwitcherImg from "../../../assets/i18n-works/runtime-locale-switcher.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
 
-Use runtime delivery with a switcher component. Configure the plugin so every locale ships in one bundle:
+<LightboxImage
+  src={runtimeLocaleSwitcherImg}
+  alt={t("Four-step in-browser runtime locale switching flow in i18n-works")}
+  loading="eager"
+/>
+
+{t("Use runtime delivery with a switcher component. Configure the plugin so every locale ships in one bundle:")}
 
 ```js
 // i18n-works.config.js
 export default { locales: ["en", "de", "fr"], delivery: "runtime" }; // no provider: source text is shown until translations exist
 ```
 
-Keep `i18nWorks()` before your framework's Vite plugin in `vite.config.ts`. React is shown here:
+{t("Keep")} `i18nWorks()` {t("before your framework's Vite plugin in")} `vite.config.ts`. {t("React is shown here:")}
 
 ```ts
 // vite.config.ts
@@ -23,7 +31,7 @@ import i18nWorks from "i18n-works/vite";
 export default { plugins: [i18nWorks(), react()] }; // keep i18nWorks before the framework plugin
 ```
 
-Then render a select that calls `setLocale()`:
+{t("Then render a select that calls")} `setLocale()`:
 
 ```tsx
 // src/LocaleSwitcher.tsx
@@ -45,7 +53,7 @@ export function LocaleSwitcher() {
 }
 ```
 
-Solid, Svelte, Vue and Preact use the same `subscribe`, `getVersion` and `setLocale` exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:
+{t("Solid, Svelte, Vue and Preact use the same")} `subscribe`, `getVersion` {t("and")} `setLocale` {t("exports. Solid keeps the version in a signal, and Svelte exposes it as a readable store:")}
 
 ```tsx
 // Solid: src/LocaleSwitcher.tsx
@@ -87,7 +95,7 @@ export function LocaleSwitcher() {
 </select>
 ```
 
-Preact also uses hooks, but it re-renders only the component that holds state. Subscribe in a root component that renders the switcher and the rest of the page, so the translated text updates too:
+{t("Preact also uses hooks, but it re-renders only the component that holds state. Subscribe in a root component that renders the switcher and the rest of the page, so the translated text updates too:")}
 
 ```tsx
 // src/Root.tsx
@@ -126,7 +134,7 @@ export function Switcher() {
 }
 ```
 
-Vue uses the same pattern in `<script setup>`. The ref it updates is read in the template, so the component re-renders when the catalogue changes:
+{t("Vue uses the same pattern in")} `<script setup>`. {t("The ref it updates is read in the template, so the component re-renders when the catalogue changes:")}
 
 ```vue
 <!-- src/LocaleSwitcher.vue -->
@@ -149,8 +157,8 @@ onUnmounted(unsubscribe);
 </template>
 ```
 
-Astro components run on the server, so a switcher only works as a client-side island. Use build delivery for Astro until runtime delivery is verified there.
+{t("Astro components run on the server, so a switcher only works as a client-side island. Use build delivery for Astro until runtime delivery is verified there.")}
 
 :::note
-If the component's `t()` calls run at module level, read [Module-level translations](../../guides/delivery-modes/#module-level-translations) first.
+{t("If the component's")} `t()` {t("calls run at module level, read")} [{t("Module-level translations")}](../../guides/delivery-modes/#module-level-translations) {t("first.")}
 :::

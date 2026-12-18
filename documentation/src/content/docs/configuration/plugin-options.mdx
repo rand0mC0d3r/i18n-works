@@ -1,0 +1,124 @@
+---
+title: Plugin options
+description: Every option in i18n-works.config.js, with its type, default and meaning.
+icon: list-format
+---
+
+import { t } from "virtual:i18n-works";
+import pluginOptionsImg from "../../../assets/i18n-works/plugin-options.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={pluginOptionsImg}
+  alt={t("Overview of i18n-works.config.js options grouped by locales and delivery, files and storage, providers and tone, and checks and logs")}
+  loading="eager"
+/>
+
+{t("Every option is set in")} `i18n-works.config.js`. `i18nWorks()` {t("takes no arguments. Passing an object to it throws an error that says to move the options to the config file. The esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack plugins")} (`i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`, `@i18n-works/parcel` {t("and")} `@i18n-works/next/turbopack`) {t("read the same file, and their")} `i18nWorks()` {t("also takes no arguments.")}
+
+{t("If you upgrade from a version that took options in")} `vite.config.ts` (`i18nWorks({...})`), {t("move that object into")} `i18n-works.config.js` {t("as its default export and call")} `i18nWorks()` {t("with no arguments.")}
+
+| {t("Option")} | {t("Type")} | {t("Default")} | {t("Description")} |
+| --- | --- | --- | --- |
+| `locales` | `string[]` | _{t("required")}_ | {t("Locales the app ships, for example")} `["en", "de", "fr"]`. {t("The source locale is never translated, so including it is harmless.")} |
+| `sourceLocale` | `string` | `"en"` | {t("Language the")} `t()` {t("strings are written in. Used as the fallback when a translation is missing.")} |
+| `delivery` | `"build" \| "runtime"` | `"build"` | `build` {t("compiles one locale per build.")} `runtime` {t("ships every catalogue and switches locale in the browser with")} `setLocale()`. |
+| `locale` | `string` | `sourceLocale` | {t("Locale to compile in")} `build` {t("delivery. Also read from")} `I18N_WORKS_LOCALE`; {t("the option wins when both are set.")} |
+| `include` | `string[]` | `["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"]` | {t("Glob patterns of source files to scan, relative to the Vite root.")} |
+| `exclude` | `string[]` | `["**/*.test.*", "**/node_modules/**"]` | {t("Glob patterns of files to skip, relative to the Vite root.")} |
+| `directory` | `string` | `".i18n-works"` | {t("Folder for")} `registry.json` {t("and")} `locales/`, {t("relative to the Vite root.")} |
+| `provider` | `TranslationProvider \| { primary?, [name]: TranslationProvider \| undefined }` | `undefined` | {t("Translates missing and changed messages. One provider, or named providers with a")} `primary`. {t("Without one, untranslated messages show the source text.")} |
+| `failOnMissingProvider` | `boolean` | `false` | {t("When")} `true`, {t("the build fails if a locale has untranslated messages and no")} `provider` {t("is set.")} |
+| `onAmbiguous` | `"warn" \| "error"` | `"warn"` | {t("What to do when duplicated identical texts change their occurrence count, so their IDs may have moved.")} `"error"` {t("fails the build.")} |
+| `orphanRetentionMinutes` | `number` | `43200` ({t("30 days")}) | {t("Minutes an orphaned message is kept before deletion.")} `0` {t("deletes on the next build;")} `Infinity` {t("keeps forever.")} |
+| `localeConcurrency` | `number` | `2` | {t("Integer number of locales translated at the same time. Values below 1 are raised to 1, and fractions are rounded down; invalid or infinite values become 1.")} |
+| `debug` | `boolean` | `false` | {t("Logs each message sent to the provider, each translation received, and each removed orphan, with timestamps. See")} [{t("Debugging")}](../../debugging/). |
+| `costs` | `boolean` | `false` | {t("Logs each AI request that produced translations and stores it in")} `costs` {t("in")} `registry.json`: {t("time, message IDs, model, tokens and estimated cost. See")} [{t("Debugging")}](../../debugging/). |
+| `validation` | `boolean` | `false` | {t("Rejects AI translations that are the source text unchanged in another language, or far outside the source's length, and flags translations shared by different messages. Placeholder, ICU and empty checks always run, and rejected messages are requested again on the next build.")} |
+| `instructions` | `string` | `undefined` | {t("Project-wide guidance appended to every built-in translation prompt. Use it for tone, terminology, audience or brand rules.")} |
+| `guidance` | `string` | `undefined` | {t("Alias for")} `instructions`. {t("When both are set, both blocks are included.")} |
+
+<h2 id="maximal-configuration">{t("Maximal configuration")}</h2>
+
+{t("Every option accepted in")} `i18n-works.config.js`, {t("with defaults marked in comments. Options that have a default value are shown with that default; options whose default is")} `undefined` (`provider`, `instructions`, `guidance`) {t("are shown with example values.")}
+
+```js title="i18n-works.config.js"
+import { hosted, HostedService, local, LocalService } from "i18n-works";
+
+/** @type {import("i18n-works").I18nWorksOptions} */
+export default {
+  // Locales and delivery
+  locales: ["en", "de", "fr"], // required
+  sourceLocale: "en", // default: "en"
+  delivery: "build", // default: "build" ("build" | "runtime")
+  locale: process.env.I18N_WORKS_LOCALE || undefined, // default: sourceLocale (reads I18N_WORKS_LOCALE when unset; used when delivery is "build")
+
+  // Files and storage
+  include: ["src/**/*.{tsx,jsx,ts,js,svelte,vue,astro}"], // default
+  exclude: ["**/*.test.*", "**/node_modules/**"], // default
+  directory: ".i18n-works", // default: ".i18n-works"
+
+  // Providers and tone
+  provider: {
+    // default: undefined (no provider; untranslated messages fall back to sourceLocale)
+    primary: process.env.PRIMARY_PROVIDER || undefined, // default: undefined (declaration order)
+    anthropic: hosted(HostedService.Anthropic, process.env.ANTHROPIC_API_KEY, "claude-haiku-5-5"),
+    openai: hosted(HostedService.OpenAI, process.env.OPENAI_API_KEY, "gpt-4.1-mini"),
+    ollama: local(LocalService.Ollama, process.env.OLLAMA_MODEL, process.env.OLLAMA_BASE_URL),
+  },
+  instructions: "Use formal address and keep button labels concise.", // default: undefined
+  guidance: "Never translate the brand name Acme.", // default: undefined (alias for instructions; both are included if set)
+
+  // Checks, concurrency and logs
+  failOnMissingProvider: false, // default: false
+  onAmbiguous: "warn", // default: "warn" ("warn" | "error")
+  orphanRetentionMinutes: 43200, // default: 43200 (30 days; 0 deletes next build, Infinity keeps forever)
+  localeConcurrency: 2, // default: 2 (integer >= 1)
+  validation: false, // default: false
+  debug: false, // default: false
+  costs: false, // default: false
+};
+```
+
+{t("For a maximal file that also expands every provider class option and its defaults, see")} [{t("Maximal configuration")}](../examples/#maximal-configuration) {t("and")} [{t("Built-in provider options")}](../../providers/provider-options/).
+
+<h2 id="translation-checks">{t("Translation checks")}</h2>
+
+{t("Every AI translation is checked before it is stored. A translation that fails a check is rejected, so the message shows the source text, and it is requested again on the next build. The build reports the rejections by reason:")}
+
+```text
+i18n-works: de translations were rejected: missing {username} (2), length out of range (1). They will be requested again on the next build.
+```
+
+{t("These checks always run:")}
+
+- **{t("Placeholders:")}** {t("every")} `{name}` {t("in the source must be in the translation, and the translation must not add placeholders that the source does not have.")}
+- **{t("ICU:")}** {t("every translation must parse as ICU MessageFormat. Arguments inside plural and select branches count as placeholders too.")}
+- **{t("Empty output:")}** {t("a blank translation is rejected.")}
+- **{t("Auto-plural:")}** {t("a")} `tt()` {t("translation must contain plural branches.")}
+
+{t("Set")} `validation: true` {t("to add these checks:")}
+
+- **{t("Source text left as is:")}** {t("a translation that matches the source in a different language is rejected. This applies when the source has at least 4 letters. Brand names and single words that are the same in both languages can be rejected too, so turn this option on only when you want the check.")}
+- **{t("Suspicious length:")}** {t("sources of at least 10 characters are checked. A translation more than 3 times as long as the source, or under 1/6 of its length, is rejected.")}
+- **{t("Shared translations:")}** {t("when messages with different sources receive the same text, the build warns with the count. These are flagged and not rejected, because some shared translations are correct.")}
+
+```js
+import { hosted, HostedService } from "i18n-works";
+// i18n-works.config.js
+import { loadEnv } from "vite";
+
+export default ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+  return {
+    locales: ["en", "de", "fr"],
+    sourceLocale: "en",
+    provider: { openai: hosted(HostedService.OpenAI, env.OPENAI_API_KEY) },
+    validation: true,
+  };
+};
+```
+
+{t("Placeholder examples are in")} [{t("Placeholders and validation")}](../../how-it-works/writing-strings/#placeholders-and-validation).
+
+{t("To pick the")} `locales` {t("list from ready-made groups such as")} `EUROPE` {t("or")} `ASIA`, {t("see")} [{t("Locale groups")}](../../guides/locale-groups/).
