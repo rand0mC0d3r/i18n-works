@@ -20,7 +20,7 @@
     "totalSourceMessages": 10,
     "unchangedProviderCalls": 0
   },
-  "measuredRelease": "1.6.0",
+  "measuredRelease": "1.7.0",
   "methodology": {
     "bundler": "esbuild",
     "bundlerVersion": "0.28.2",
