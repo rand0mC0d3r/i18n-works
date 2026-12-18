@@ -1,0 +1,83 @@
+---
+title: formatMessage()
+description: Examples of using formatMessage() and the MessageValues type from i18n-works/runtime to format ICU MessageFormat strings directly.
+icon: pen
+---
+
+import { t } from "virtual:i18n-works";
+
+`formatMessage()` {t("formats an")} [{t("ICU MessageFormat")}](https://unicode-org.github.io/icu/userguide/format_parse/messages/) {t("string for a given locale and values object. It is the browser-safe formatter used by compiled")} [`t()`](../t/) {t("calls, and you can call it directly when formatting dynamic or server-supplied ICU strings outside the compiler.")}
+
+{t("Import it from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { formatMessage } from "i18n-works/runtime";
+import type { MessageValues } from "i18n-works/runtime";
+
+function formatMessage(message: string, locale: string, values: MessageValues): string;
+```
+
+`MessageValues` {t("is re-exported from")} [`intl-messageformat`](https://formatjs.io/docs/intl-messageformat/) {t("and represents the record of placeholder values accepted by the formatter.")}
+
+<h2 id="plurals-and-interpolation">{t("Plurals and interpolation")}</h2>
+
+```ts title="src/format-examples.ts"
+import { formatMessage } from "i18n-works/runtime";
+
+formatMessage("Hello, {name}!", "en", { name: "Ada" });
+// "Hello, Ada!"
+
+formatMessage("{count, plural, one {# file} other {# files}}", "en", { count: 1 });
+// "1 file"
+
+formatMessage("{count, plural, one {# Datei} other {# Dateien}}", "de", { count: 3 });
+// "3 Dateien"
+```
+
+<h2 id="currency-and-percentage-number-formats">{t("Currency and percentage number formats")}</h2>
+
+{t("Use")} `number, currency` {t("to format using a default currency inferred from the locale's region, or pass a 3-letter ISO currency code such as")} `EUR` {t("or")} `JPY`:
+
+```ts title="src/pricing.ts"
+import { formatMessage } from "i18n-works/runtime";
+
+formatMessage("Price: {price, number, currency}", "en-US", { price: 129.99 });
+// "Price: $129.99"
+
+formatMessage("Price: {price, number, currency}", "de-DE", { price: 129.99 });
+// "Price: 129,99 €"
+
+formatMessage("Price: {price, number, EUR}", "en", { price: 129.99 });
+// "Price: €129.99"
+
+formatMessage("Progress: {ratio, number, percent}", "en", { ratio: 0.75 });
+// "Progress: 75%"
+```
+
+<h2 id="formatting-a-server-loaded-template-safely">{t("Formatting a server-loaded template safely")}</h2>
+
+{t("Wrap")} `formatMessage()` {t("with the active runtime locale from")} [`getLocale()`](../get-locale/):
+
+```ts title="src/notifications.ts"
+import { formatMessage } from "i18n-works/runtime";
+import type { MessageValues } from "i18n-works/runtime";
+import { getLocale } from "virtual:i18n-works";
+
+export function formatServerNotice(template: string, values: MessageValues): string {
+  return formatMessage(template, getLocale(), values);
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Safe failure fallback.")}** {t("If")} `message` {t("is not valid ICU syntax or a required placeholder value is missing,")} `formatMessage()` {t("logs a warning with")} `console.warn` {t("and returns")} `message` {t("unchanged so a broken translation never crashes the UI. Parse failures are cached so they are logged only once per")} `(locale, message)` {t("pair.")}
+- **{t("Literal HTML tags.")}** {t("Messages are parsed with")} `{ ignoreTag: true }`, {t("keeping angle-bracket text literal instead of treating it as rich-text XML tags.")}
+- **{t("Bounded LRU cache.")}** {t("Up to 500 compiled")} `IntlMessageFormat` {t("instances are cached in memory and reused across renders.")}
+- **{t("Locale-based default currencies.")}** {t("Generic")} `{amount, number, currency}` {t("resolves the currency from")} `new Intl.Locale(locale).maximize().region` ({t("Eurozone regions →")} `EUR`, `GB` → `GBP`, `JP` → `JPY`, `CA` → `CAD`, `AU` → `AUD`, `CN` → `CNY`, `IN` → `INR`, {t("otherwise")} `USD`) {t("rather than depending on the host OS locale.")}
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`formatAutoPluralMessage()`](../format-auto-plural-message/) — {t("English count-template fallback formatter")}
+- [`t()`](../t/) — {t("build-time extracted strings that call")} `formatMessage()` {t("when values are present")}

@@ -1,0 +1,82 @@
+---
+title: unwrapDefault()
+description: Examples of using unwrapDefault() from i18n-works/runtime to normalize dynamically imported modules with or without a default export.
+icon: puzzle
+---
+
+import { t } from "virtual:i18n-works";
+
+`unwrapDefault()` {t("returns")} `module.default` {t("when the given object has a")} `default` {t("property, or returns")} `module` {t("unchanged otherwise. It is useful when dynamically importing JSON catalogues or ESM/CJS modules whose shape can vary across bundlers and test stubs.")}
+
+{t("Import it from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { unwrapDefault } from "i18n-works/runtime";
+
+function unwrapDefault(module: object): unknown;
+```
+
+<h2 id="unwrapping-dynamic-json-catalogue-imports">{t("Unwrapping dynamic JSON catalogue imports")}</h2>
+
+{t("Extract the catalogue payload consistently whether a bundler wraps JSON under")} `default` {t("or returns the object directly:")}
+
+```ts title="src/load-json.ts"
+import { unwrapDefault } from "i18n-works/runtime";
+
+interface CatalogFile {
+  locale: string;
+  messages: Record<string, string>;
+}
+
+export async function readCatalogMessages(loader: () => Promise<object>): Promise<Record<string, string>> {
+  const mod = await loader();
+  const data = unwrapDefault(mod) as CatalogFile;
+  return data.messages;
+}
+```
+
+<h2 id="handling-both-esm-default-exports-and-plain-objects">{t("Handling both ESM default exports and plain objects")}</h2>
+
+```ts title="src/unwrap-examples.ts"
+import { unwrapDefault } from "i18n-works/runtime";
+
+unwrapDefault({ default: { save: "Save" } });
+// { save: "Save" }
+
+unwrapDefault({ save: "Save" });
+// { save: "Save" }
+```
+
+<h2 id="writing-custom-loaders-for-createlocaleloader">{t("Writing custom loaders for")} `createLocaleLoader()`</h2>
+
+{t("If your catalogue files wrap strings in a")} `{ locale, messages }` {t("envelope (the format stored in")} `.i18n-works/locales/<locale>.json`), {t("combine")} `unwrapDefault()` {t("with")} [`createLocaleLoader()`](../create-locale-loader/):
+
+```ts title="src/envelope-loader.ts"
+import { createLocaleLoader, unwrapDefault } from "i18n-works/runtime";
+
+interface LocaleFileEnvelope {
+  messages: Record<string, string>;
+}
+
+const loadMessages = (importer: () => Promise<object>) => () =>
+  importer().then((mod) => (unwrapDefault(mod) as LocaleFileEnvelope).messages);
+
+export const loadCatalog = createLocaleLoader(
+  {
+    en: loadMessages(() => import("../.i18n-works/locales/en.json")),
+    de: loadMessages(() => import("../.i18n-works/locales/de.json")),
+  },
+  "en",
+);
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Uses the")} `"default" in module` {t("check.")}** {t("If")} `module` {t("has a")} `default` {t("property (even if inherited),")} `module.default` {t("is returned; otherwise")} `module` {t("itself is returned.")}
+- **{t("Self-contained.")}** `unwrapDefault()` {t("has no external dependencies and is embedded directly into the generated")} `virtual:i18n-works` {t("module.")}
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`createLocaleLoader()`](../create-locale-loader/) — {t("cached loader that unwraps default exports for plain message maps automatically")}

@@ -1,0 +1,88 @@
+---
+title: setLocale()
+description: Examples of using setLocale() from virtual:i18n-works to load a locale catalogue on demand and switch the active language at runtime.
+icon: random
+---
+
+import { t } from "virtual:i18n-works";
+
+`setLocale()` {t("asynchronously loads the requested locale's catalogue, activates it, increments the runtime version, and notifies every")} [`subscribe()`](../subscribe/) {t("listener. Import it from")} `virtual:i18n-works` {t("in projects configured with")} `delivery: "runtime"`.
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { setLocale } from "virtual:i18n-works";
+
+function setLocale(locale: string): Promise<void>;
+```
+
+<h2 id="detecting-and-applying-the-browser-locale-before-first-render">{t("Detecting and applying the browser locale before first render")}</h2>
+
+{t("Resolve")} `navigator.languages` {t("against the build's supported locales with")} [`resolveSupported()`](../resolve-supported/) {t("and await")} `setLocale()` {t("before mounting the UI:")}
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client";
+import { resolveSupported, setLocale } from "virtual:i18n-works";
+
+import { App } from "./App";
+
+async function start(): Promise<void> {
+  const saved = localStorage.getItem("preferred-locale");
+  const initial = saved ? resolveSupported([saved, ...navigator.languages]) : resolveSupported(navigator.languages);
+  await setLocale(initial);
+  createRoot(document.getElementById("root")!).render(<App />);
+}
+
+void start();
+```
+
+<h2 id="switching-locales-with-a-loading-indicator">{t("Switching locales with a loading indicator")}</h2>
+
+{t("Because")} `setLocale()` {t("returns a")} `Promise<void>`, {t("you can disable the control or show pending state while the catalogue chunk downloads:")}
+
+```tsx title="src/LocaleSwitcher.tsx"
+import { useState, useSyncExternalStore } from "react";
+import { getLocale, getVersion, locales, setLocale, subscribe, t } from "virtual:i18n-works";
+
+export function LocaleSwitcher() {
+  useSyncExternalStore(subscribe, getVersion, getVersion);
+  const [switching, setSwitching] = useState(false);
+
+  async function handleChange(nextLocale: string): Promise<void> {
+    setSwitching(true);
+    try {
+      await setLocale(nextLocale);
+      localStorage.setItem("preferred-locale", nextLocale);
+    } finally {
+      setSwitching(false);
+    }
+  }
+
+  return (
+    <label>
+      {t("Language")}
+      <select disabled={switching} value={getLocale()} onChange={(e) => void handleChange(e.target.value)}>
+        {locales.map((code) => (
+          <option key={code} value={code} translate="no">
+            {code}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Unknown locales fall back to")} `sourceLocale`.** {t("If")} `locale` {t("is not in")} [`locales`](../locales/), `setLocale()` {t("loads")} `sourceLocale` {t("instead.")}
+- **{t("Race-condition safe.")}** {t("If a user clicks German and then immediately clicks French, an internal request counter ignores the slower German response so the most recent choice always wins.")}
+- **{t("Resilient to load failures.")}** {t("If fetching the requested catalogue fails,")} `setLocale()` {t("logs a warning and falls back to")} `sourceLocale`. {t("If")} `sourceLocale` {t("also fails to load, it logs an error and keeps the current locale and messages intact.")}
+- **{t("Module-level translations reload the page.")}** {t("When the build contains top-level")} `t()` {t("calls outside any function,")} `setLocale()` {t("writes the chosen locale to")} `localStorage` {t("under")} `i18n-works:locale` {t("and calls")} `location.reload()` ({t("unless")} `locale` {t("is already active). In that mode, do")} **{t("not")}** {t("call")} `setLocale()` {t("on startup — the runtime already loads the stored or browser locale automatically before modules evaluate. See")} [{t("Module-level translations")}](../../guides/delivery-modes/#module-level-translations).
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`getLocale()`](../get-locale/) — {t("read the active locale code")}
+- [`resolveSupported()`](../resolve-supported/) — {t("pick the best supported locale from user preferences")}
+- [`subscribe()`](../subscribe/) — {t("react when")} `setLocale()` {t("finishes")}
+- [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/)

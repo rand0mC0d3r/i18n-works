@@ -1,0 +1,108 @@
+---
+title: t()
+description: Examples of using t() from virtual:i18n-works to mark strings and ICU messages for build-time extraction and translation.
+icon: translate
+---
+
+import { t } from "virtual:i18n-works";
+
+`t()` {t("marks a user-facing string literal for extraction and translation. Import it from")} `virtual:i18n-works` {t("so the compiler recognises the call and replaces it with either the compiled string")} (`delivery: "build"`) {t("or a runtime catalogue lookup")} (`delivery: "runtime"`).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { t } from "virtual:i18n-works";
+
+function t(source: string, values?: Record<string, unknown>): string;
+```
+
+<h2 id="plain-strings">{t("Plain strings")}</h2>
+
+{t("Pass a string literal directly. Wrap every user-facing piece of text, including element attributes such as")} `title`, `alt`, {t("or")} `aria-label`:
+
+```tsx title="src/SaveButton.tsx"
+import { t } from "virtual:i18n-works";
+
+export function SaveButton({ onSave }: { onSave: () => void }) {
+  return (
+    <button type="button" title={t("Save the current document")} onClick={onSave}>
+      {t("Save")}
+    </button>
+  );
+}
+```
+
+<h2 id="interpolation-with-placeholders">{t("Interpolation with placeholders")}</h2>
+
+{t("Pass an object as the second argument to fill in named placeholders using")} [{t("ICU MessageFormat")}](https://unicode-org.github.io/icu/userguide/format_parse/messages/):
+
+```tsx title="src/Greeting.tsx"
+import { t } from "virtual:i18n-works";
+
+export function Greeting({ name, unread }: { name: string; unread: number }) {
+  return (
+    <header>
+      <h1>{t("Welcome back, {name}", { name })}</h1>
+      <p>{t("You have {unread, number} unread messages", { unread })}</p>
+    </header>
+  );
+}
+```
+
+<h2 id="icu-plurals-select-and-currency">{t("ICU plurals, select, and currency")}</h2>
+
+{t("Full ICU syntax is validated at build time and formatted with the active locale at runtime:")}
+
+```tsx title="src/OrderSummary.tsx"
+import { t } from "virtual:i18n-works";
+
+export function OrderSummary({
+  count,
+  price,
+  status,
+}: {
+  count: number;
+  price: number;
+  status: "paid" | "pending" | "refunded";
+}) {
+  return (
+    <section>
+      <p>{t("{count, plural, one {# item in cart} other {# items in cart}}", { count })}</p>
+      <p>{t("Total: {price, number, currency}", { price })}</p>
+      <p>{t("Order total in euro: {price, number, EUR}", { price })}</p>
+      <p>
+        {t("{status, select, paid {Paid} pending {Awaiting payment} refunded {Refunded} other {Unknown}}", { status })}
+      </p>
+    </section>
+  );
+}
+```
+
+:::tip
+{t("For simple count phrases where you do not want to hand-write ICU plural branches, see")} [`tt()`](../tt/). {t("For mapping a variable to separate")} `t()` {t("calls, see")} [`tpick()`](../tpick/).
+:::
+
+<h2 id="aliasing-the-import">{t("Aliasing the import")}</h2>
+
+{t("The compiler tracks the local binding imported from")} `virtual:i18n-works`, {t("so renaming the import works while unrelated")} `t()` {t("functions from other libraries are left untouched:")}
+
+```ts title="src/labels.ts"
+import { t as translate } from "virtual:i18n-works";
+
+export function pageTitle(): string {
+  return translate("Account settings");
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("String literals only.")}** {t("Only calls whose first argument is a string literal containing at least one ASCII letter are extracted. Variables, template literals, and spread")} `values` {t("arguments are skipped by the extractor; at runtime")} `t(source, values)` {t("formats")} `source` {t("with")} `values` ({t("if given")}) {t("or returns")} `source` {t("unchanged.")}
+- **{t("Invalid ICU fails the build.")}** {t("When a")} `t()` {t("call has a")} `values` {t("argument, its source string is parsed as ICU MessageFormat during extraction and invalid syntax stops the build with the filename.")}
+- **{t("Module-level calls.")}** {t("Calling")} `t()` {t("inside a component or function lets runtime locale switches re-render without a page reload. Calling")} `t()` {t("at module top level in runtime delivery activates automatic")} `localStorage` {t("persistence and reloads the page on")} [`setLocale()`](../set-locale/).
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`tt()`](../tt/) — {t("automatic count-based pluralization with optional AI hints")}
+- [`tauto()`](../tauto/) — {t("context-aware messages with tone and audience hints")}
+- [`tpick()`](../tpick/) — {t("choose a translated label by a variable value")}
+- [{t("Phase 0 - Writing strings")}](../../how-it-works/writing-strings/)

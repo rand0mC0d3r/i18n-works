@@ -1,0 +1,72 @@
+---
+title: formatAutoPluralMessage()
+description: Examples of using formatAutoPluralMessage() from i18n-works/runtime to format plain {count} templates with automatic English singular, zero, and plural forms.
+icon: notes
+---
+
+import { t } from "virtual:i18n-works";
+
+`formatAutoPluralMessage()` {t("turns a plain English")} `{count}` {t("template into an ICU plural message")} (`=0`, `one`, `other`) {t("with automatic noun and verb agreement, then formats it with")} [`formatMessage()`](../format-message/). {t("It is the fallback formatter behind")} [`tt()`](../tt/).
+
+{t("Import it from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { formatAutoPluralMessage } from "i18n-works/runtime";
+import type { MessageValues } from "i18n-works/runtime";
+
+function formatAutoPluralMessage(message: string, locale: string, values: MessageValues): string;
+```
+
+<h2 id="basic-english-count-templates">{t("Basic English count templates")}</h2>
+
+```ts title="src/counts.ts"
+import { formatAutoPluralMessage } from "i18n-works/runtime";
+
+formatAutoPluralMessage("{count} items", "en", { count: 0 }); // "No items"
+formatAutoPluralMessage("{count} items", "en", { count: 1 }); // "1 item"
+formatAutoPluralMessage("{count} items", "en", { count: 5 }); // "5 items"
+```
+
+<h2 id="verb-agreement-and-irregular-nouns">{t("Verb agreement and irregular nouns")}</h2>
+
+{t("Prefixes beginning with")} `"There "` {t("conjugate common auxiliary verbs")} (`is`/`are`, `was`/`were`, `has`/`have`, `does`/`do`), {t("and common irregular nouns")} (`child`/`children`, `person`/`people`, `mouse`/`mice`, `foot`/`feet`, `goose`/`geese`, `man`/`men`, `woman`/`women`, `tooth`/`teeth`) {t("as well as")} `-ies` / `-es` {t("rules are handled while preserving casing:")}
+
+```ts title="src/english-agreement.ts"
+import { formatAutoPluralMessage } from "i18n-works/runtime";
+
+formatAutoPluralMessage("There are {count} files", "en", { count: 0 }); // "There are no files"
+formatAutoPluralMessage("There are {count} files", "en", { count: 1 }); // "There is 1 file"
+formatAutoPluralMessage("There are {count} files", "en", { count: 4 }); // "There are 4 files"
+
+formatAutoPluralMessage("There are {count} people", "en", { count: 1 }); // "There is 1 person"
+formatAutoPluralMessage("{count} categories", "en", { count: 1 }); // "1 category"
+formatAutoPluralMessage("{count} CATEGORY", "en", { count: 2 }); // "2 CATEGORIES"
+```
+
+<h2 id="non-english-locales-and-non-numeric-values">{t("Non-English locales and non-numeric values")}</h2>
+
+{t("Auto-plural synthesis applies to English locales")} (`en`, `en-US`, `en-GB`, {t("etc.")}) {t("when")} `message` {t("contains")} `"{count}"` {t("and")} `values.count` {t("is a")} `number`. {t("In all other cases it delegates straight to")} [`formatMessage()`](../format-message/):
+
+```ts title="src/fallback-passthrough.ts"
+import { formatAutoPluralMessage } from "i18n-works/runtime";
+
+// Non-English locale: formats the template as-is (expects a translated ICU catalogue entry in production)
+formatAutoPluralMessage("{count, plural, one {# Datei} other {# Dateien}}", "de", { count: 2 });
+// "2 Dateien"
+
+// Non-numeric count: delegates directly to formatMessage()
+formatAutoPluralMessage("{count} items", "en", { count: "many" });
+// "many items"
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Template caching.")}** {t("Synthesized ICU plural templates are cached in a 500-entry LRU cache keyed by")} `(locale, message)`, {t("and the compiled ICU formatter is cached by")} [`formatMessage()`](../format-message/).
+- **{t("Already-ICU messages pass through cleanly.")}** {t("If a translated catalogue entry is already a full ICU plural message (no literal")} `"{count}"` {t("substring),")} `formatAutoPluralMessage()` {t("hands it straight to")} `formatMessage()`.
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`tt()`](../tt/) — {t("compile-time marker that pairs AI plural translations with")} `formatAutoPluralMessage()`
+- [`formatMessage()`](../format-message/) — {t("underlying ICU MessageFormat formatter")}

@@ -4,11 +4,13 @@ description: Examples of using getVersion() from virtual:i18n-works to trigger r
 icon: clock
 ---
 
-`getVersion()` returns a monotonically increasing number that increments every time the active locale changes or the Vite dev server pushes an updated catalogue for the active locale via HMR. Import it from `virtual:i18n-works`.
+import { t } from "virtual:i18n-works";
 
-Using `getVersion()` instead of [`getLocale()`](../get-locale/) as your reactive snapshot ensures components also re-render during development when a translation changes while the locale code itself stays the same.
+`getVersion()` {t("returns a monotonically increasing number that increments every time the active locale changes or the Vite dev server pushes an updated catalogue for the active locale via HMR. Import it from")} `virtual:i18n-works`.
 
-## Signature
+{t("Using")} `getVersion()` {t("instead of")} [`getLocale()`](../get-locale/) {t("as your reactive snapshot ensures components also re-render during development when a translation changes while the locale code itself stays the same.")}
+
+<h2 id="signature">{t("Signature")}</h2>
 
 ```ts
 import { getVersion } from "virtual:i18n-works";
@@ -16,9 +18,9 @@ import { getVersion } from "virtual:i18n-works";
 function getVersion(): number;
 ```
 
-## React with `useSyncExternalStore`
+<h2 id="react-with-usesyncexternalstore">{t("React with")} `useSyncExternalStore`</h2>
 
-Wrap `subscribe` and `getVersion` in a small hook so any component (including `React.memo` components) re-renders on locale switches and catalogue HMR updates:
+{t("Wrap")} `subscribe` {t("and")} `getVersion` {t("in a small hook so any component (including")} `React.memo` {t("components) re-renders on locale switches and catalogue HMR updates:")}
 
 ```tsx title="src/useI18n.ts"
 import { useSyncExternalStore } from "react";
@@ -42,7 +44,7 @@ export const Header = memo(function Header() {
 });
 ```
 
-## Solid signal
+<h2 id="solid-signal">{t("Solid signal")}</h2>
 
 ```tsx title="src/i18n-signal.ts"
 import { createSignal, onCleanup } from "solid-js";
@@ -55,7 +57,7 @@ export function useI18nVersion(): () => number {
 }
 ```
 
-## Svelte readable store
+<h2 id="svelte-readable-store">{t("Svelte readable store")}</h2>
 
 ```ts title="src/i18n-store.ts"
 import { readable } from "svelte/store";
@@ -64,7 +66,7 @@ import { getVersion, subscribe } from "virtual:i18n-works";
 export const i18nVersion = readable(getVersion(), (set) => subscribe(() => set(getVersion())));
 ```
 
-## Vue composable
+<h2 id="vue-composable">{t("Vue composable")}</h2>
 
 ```ts title="src/useI18nVersion.ts"
 import { getVersion, subscribe } from "virtual:i18n-works";
@@ -81,9 +83,9 @@ export function useI18nVersion(): Ref<number> {
 }
 ```
 
-## Preact root subscription
+<h2 id="preact-root-subscription">{t("Preact root subscription")}</h2>
 
-Preact only re-renders the component that owns the state, so read `getVersion()` in a root component that wraps the page:
+{t("Preact only re-renders the component that owns the state, so read")} `getVersion()` {t("in a root component that wraps the page:")}
 
 ```tsx title="src/Root.tsx"
 import { useEffect, useState } from "preact/hooks";
@@ -97,14 +99,14 @@ export function Root() {
 }
 ```
 
-## Behaviour and notes
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
 
-- **Starts at `0`.** Increments by `1` each time [`setLocale()`](../set-locale/) activates a loaded catalogue or the dev server pushes a matching `"i18n-works:update"` event.
-- **Stable between updates.** Returning the same primitive number between updates satisfies `useSyncExternalStore`'s snapshot stability requirement without extra allocations.
+- **{t("Starts at")} `0`.** {t("Increments by")} `1` {t("each time")} [`setLocale()`](../set-locale/) {t("activates a loaded catalogue or the dev server pushes a matching")} `"i18n-works:update"` {t("event.")}
+- **{t("Stable between updates.")}** {t("Returning the same primitive number between updates satisfies")} `useSyncExternalStore`{t("'s snapshot stability requirement without extra allocations.")}
 
-## Related
+<h2 id="related">{t("Related")}</h2>
 
-- [`subscribe()`](../subscribe/) — register a listener for version updates
-- [`getLocale()`](../get-locale/) — read the current locale code
-- [`setLocale()`](../set-locale/) — switch locales and advance the version
-- [Runtime locale switcher](../../guides/runtime-locale-switcher/)
+- [`subscribe()`](../subscribe/) — {t("register a listener for version updates")}
+- [`getLocale()`](../get-locale/) — {t("read the current locale code")}
+- [`setLocale()`](../set-locale/) — {t("switch locales and advance the version")}
+- [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/)

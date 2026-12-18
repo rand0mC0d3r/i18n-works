@@ -1,0 +1,79 @@
+---
+title: Test coverage and release
+description: Run the test suite with coverage, and how the release pipeline verifies, versions and publishes the package.
+icon: approve-check-circle
+---
+
+import { t } from "virtual:i18n-works";
+import releasePipelineImg from "../../../assets/i18n-works/release-pipeline.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={releasePipelineImg}
+  alt={t("Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes")}
+  loading="eager"
+/>
+
+<h2 id="test-coverage">{t("Test coverage")}</h2>
+
+{t("From the repository root,")} `bun run check:all` {t("runs the full repository check, documentation build and every example build/typecheck. Use")} `bun run check:docs` {t("or")} `bun run check:examples` {t("for one of the aggregate targets.")}
+
+{t("Run the suite with coverage. The command covers each workspace package's")} `packages/*/src/**` ({t("including")} `packages/i18n-works/src/**`), {t("with the V8 provider:")}
+
+```bash
+bun run test:coverage
+```
+
+<h2 id="compatibility-matrix">{t("Compatibility matrix")}</h2>
+
+[.github/workflows/compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml) {t("runs on pull requests, on pushes to")} `main` {t("and on manual runs. It is separate from the release pipeline, so it does not gate releases. It has three jobs:")}
+
+- **`node-tests`:** {t("runs")} `bun run test` {t("on Node 22.18, 24 and 26.")}
+- **`pack`:** {t("builds on Node 22.18, parses every emitted")} `.js` {t("file with")} `node --check`, {t("imports package entry points, and packs all fifteen publishable packages in topological order")} (`node .github/scripts/release.ts publish-order`). {t("The build target is")} `node22.18` ({t("and")} `es2022` {t("for browser-only packages) in")} [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts), {t("so the emitted JavaScript must run on the lowest supported Node.")}
+- **`consumer`:** {t("installs the packed packages into a new app with each row below. The split packages are pinned to each other through npm")} `overrides`, {t("so the app resolves the packed copies rather than the registry. It builds the app with")} [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), {t("then builds again with a seeded German catalogue and checks that the output contains the translated text.")}
+
+| {t("Row")} | Node | Vite | {t("Other bundlers")} | Svelte | Astro |
+| --- | --- | --- | --- | --- | --- |
+| {t("Vite 4.4 floor")} | 22.18 | 4.4.0 | — | — ({t("TypeScript only")}) | — |
+| {t("Bundlers floor")} | 22.18 | 4.4.0 | esbuild 0.17, Rollup 4, rspack 2, wp 5.61 | — | — |
+| {t("Bundlers current")} | 26 | ^8.4.0 | esbuild ^0.28, Rollup ^4.70, rspack ^2.3, wp ^5.113 | — | — |
+| {t("Vite 5, Svelte and Astro floors")} | 22.18 | ^5.4.0 | — | 5.0.0 ({t("plugin")} 4.0.0) | 4.0.0 ({t("compiler")} 2.4.0) |
+| Vite 6 | 24 | ^6.3.0 | — | ^5 ({t("plugin")} ^5) | ^5 ({t("compiler")} ^2) |
+| Vite 7 | 24 | ^7.0.0 | — | ^5 ({t("plugin")} ^6) | — |
+| {t("Vite 8, latest")} | 26 | ^8.4.0 | — | 5.60.2 ({t("plugin")} 7.3.3) | 7.4.14 ({t("compiler")} 4.0.0) |
+
+{t("The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as")} [{t("Version notes")}](../../reference/version-notes/) {t("explains.")}
+
+{t("To run one row locally, build and pack all fifteen packages, then run the same command the workflow runs. The packs go to")} `compat-pack/` {t("at the repository root:")}
+
+```bash
+bun run build
+ROOT=$PWD
+mkdir -p compat-pack
+for dir in $(node .github/scripts/release.ts publish-order); do
+  (cd "$dir" && npm pack --pack-destination "$ROOT/compat-pack")
+done
+node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; process.exit(main(process.argv.slice(1)));" -- compat-pack/i18n-works-*.tgz --spec '{"vite":"^8.4.0","svelte":"5.60.2","vitePluginSvelte":"7.3.3","astro":"7.4.14","astroCompiler":"4.0.0"}'
+```
+
+<h2 id="release-pipeline">{t("Release pipeline")}</h2>
+
+{t("Every push to")} `main` {t("runs")} [.github/workflows/release.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/release.yml):
+
+1. **{t("Checks.")}** `typecheck`, `test` ({t("with coverage")}) {t("and")} `build` {t("run in parallel with the version calculation. The release continues only when all three pass.")}
+2. **{t("Version bump.")}** {t("Computed from")} [{t("conventional commits")}](https://www.conventionalcommits.org/) {t("since the last")} `v*` {t("tag.")} `fix` {t("and")} `perf` {t("bump the patch version,")} `feat` {t("bumps the minor version, and a")} `!` {t("after the type or a")} `BREAKING CHANGE:` {t("footer bumps the major version. Other types, such as")} `docs`, `chore` {t("and")} `test`, {t("do not release. See")} [{t("Versioning and releases")}](../../reference/versioning/) {t("for what this means for users.")}
+3. **{t("Set the version and tag.")}** `set-version` {t("writes the new version to all fifteen publishable")} `packages/*/package.json` {t("manifests (updating internal")} `dependencies` {t("and")} `peerDependencies` {t("to")} `^X.Y.Z` {t("and pinning internal")} `devDependencies` {t("in the private root")} `package.json`), `bun install --lockfile-only` {t("refreshes")} `bun.lock`, {t("and the commit")} `chore(release): vX.Y.Z [skip ci]` {t("is tagged and pushed to")} `main`.
+4. **{t("Publish")}** {t("all fifteen packages to npm in topological dependency order computed by")} `node .github/scripts/release.ts publish-order` ({t("dependencies before dependents, ending with")} `packages/i18n-works`). {t("A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.")}
+5. **{t("Create a GitHub Release")}** {t("whose notes list the changes since the previous tag, followed by the coverage and package sections.")}
+
+{t("Pushes without a releasable commit do nothing.")}
+
+{t("The")} `test` {t("job uploads")} `coverage-summary`, {t("from")} `bun run test:coverage`. {t("The")} `build` {t("job writes")} `package-pack`, {t("from")} `npm pack --dry-run --json`, {t("for the umbrella")} `i18n-works` {t("package only. The fourteen split packages are dry-run packed too, but their reports are not in the notes.")}
+
+{t("The GitHub Release notes end with three generated sections:")}
+
+- **{t("Test coverage:")}** {t("statements, branches, functions and lines for the released commit.")}
+- **{t("Package:")}** {t("tarball size, unpacked size, file count, and distribution by location and type, for the")} `i18n-works` {t("package.")}
+- **{t("Dependencies:")}** {t("runtime and peer dependencies from the")} `i18n-works` `package.json`. {t("Dependencies are not bundled into")} `dist/`.
+
+{t("No coverage threshold is enforced and no size limit is checked. A drop in coverage or an increase in package size does not block a release. To check coverage before pushing, run the command in")} [{t("Test coverage")}](#test-coverage) {t("locally.")}

@@ -1,0 +1,104 @@
+---
+title: tpick()
+description: Examples of using tpick() from i18n-works/runtime to select a translated message based on a runtime variable value.
+icon: code-branch
+---
+
+import { t } from "virtual:i18n-works";
+
+`tpick()` {t("selects the entry from an")} `options` {t("map whose key matches the value of a single-property")} `variable` {t("object. It is concise shorthand for choosing between separate")} [`t()`](../t/) {t("calls (such as roles, statuses, or step numbers) without writing an ICU")} `select` {t("block by hand.")}
+
+{t("Import")} `tpick` {t("from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`) {t("in client code so build-time plugin code stays out of browser bundles.")}
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { tpick } from "i18n-works/runtime";
+
+function tpick(
+  variable: Record<string, number | string>,
+  options: Record<string, string>,
+  fallback?: string, // default: "other"
+): string;
+```
+
+<h2 id="picking-a-translated-label-by-status-or-role">{t("Picking a translated label by status or role")}</h2>
+
+{t("Wrap each option value in")} [`t()`](../t/) {t("so the compiler extracts and translates every branch individually:")}
+
+```tsx title="src/RoleBadge.tsx"
+import { tpick } from "i18n-works/runtime";
+import { t } from "virtual:i18n-works";
+
+export function RoleBadge({ role }: { role: string }) {
+  const label = tpick(
+    { role },
+    {
+      admin: t("Administrator"),
+      editor: t("Editor"),
+      viewer: t("Viewer"),
+      other: t("Member"),
+    },
+  );
+
+  return <span className="badge">{label}</span>;
+}
+```
+
+<h2 id="using-a-custom-fallback-key">{t("Using a custom fallback key")}</h2>
+
+{t("Pass a third argument to choose which key is used when the variable does not match any entry in")} `options`:
+
+```tsx title="src/ConnectionStatus.tsx"
+import { tpick } from "i18n-works/runtime";
+import { t } from "virtual:i18n-works";
+
+export function ConnectionStatus({ state }: { state: string }) {
+  return (
+    <span>
+      {tpick(
+        { state },
+        {
+          online: t("Online"),
+          offline: t("Offline"),
+          reconnecting: t("Reconnecting…"),
+        },
+        "offline",
+      )}
+    </span>
+  );
+}
+```
+
+<h2 id="matching-numeric-values">{t("Matching numeric values")}</h2>
+
+{t("Numeric values are converted to strings before lookup:")}
+
+```ts title="src/priority.ts"
+import { tpick } from "i18n-works/runtime";
+import { t } from "virtual:i18n-works";
+
+export function priorityLabel(level: number): string {
+  return tpick(
+    { level },
+    {
+      "1": t("Low"),
+      "2": t("Medium"),
+      "3": t("High"),
+      other: t("Normal"),
+    },
+  );
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Fallback chain.")}** {t("If")} `options` {t("has an own property matching the variable's value, that string is returned. Otherwise, if")} `options` {t("has an own property matching")} `fallback` ({t("default")} `"other"`), {t("that string is returned. If neither exists,")} `tpick()` {t("returns")} `"Unknown"`.
+- **{t("Prototype-safe lookup.")}** {t("Lookups use")} `Object.hasOwn()`, {t("so inherited property names such as")} `"toString"` {t("or")} `"constructor"` {t("never match")} `Object.prototype` {t("methods.")}
+- **{t("Single-key variable object.")}** `tpick()` {t("reads the first own key from")} `variable` (`Object.keys(variable)[0]`). {t("Passing an empty object")} `{}` {t("resolves to the fallback entry.")}
+- **{t("Browser-safe import paths.")}** `tpick` {t("is exported from")} `i18n-works/runtime`, `@i18n-works/runtime`, {t("and the root")} `i18n-works` {t("package. Prefer")} `i18n-works/runtime` {t("in application code.")}
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`t()`](../t/) — {t("mark each option string for extraction and translation")}
+- [{t("Phase 0 - Writing strings")}](../../how-it-works/writing-strings/)

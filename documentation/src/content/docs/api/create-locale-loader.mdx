@@ -1,0 +1,103 @@
+---
+title: createLocaleLoader()
+description: Examples of using createLocaleLoader() and the LocaleLoader type from i18n-works/runtime to lazily load, cache, and prime locale catalogues.
+icon: cloud-download
+---
+
+import { t } from "virtual:i18n-works";
+
+`createLocaleLoader()` {t("builds an async, LRU-cached catalogue loader from a map of per-locale dynamic import functions. It falls back to a default locale when an unknown code is requested, unwraps")} `{ default }` {t("module exports, never caches failed loads, and exposes")} `.prime(locale, catalog)` {t("to pre-populate the cache.")}
+
+{t("Import it from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { createLocaleLoader } from "i18n-works/runtime";
+import type { LocaleLoader } from "i18n-works/runtime";
+
+type LocaleLoader = () => Promise<Record<string, string> | { default: Record<string, string> }>;
+
+function createLocaleLoader(
+  loaders: Record<string, LocaleLoader>,
+  fallback?: string, // default: "en"
+): ((locale: string) => Promise<Record<string, string>>) & {
+  prime: (locale: string, catalog: Record<string, string>) => void;
+};
+```
+
+<h2 id="lazy-loading-locale-json-chunks">{t("Lazy-loading locale JSON chunks")}</h2>
+
+{t("Pass a table of dynamic imports keyed by locale code. Repeated calls for the same locale share a single cached promise:")}
+
+```ts title="src/catalog-loader.ts"
+import { createLocaleLoader } from "i18n-works/runtime";
+import type { LocaleLoader } from "i18n-works/runtime";
+
+const loaders: Record<string, LocaleLoader> = {
+  en: () => import("./catalogs/en.json"),
+  de: () => import("./catalogs/de.json"),
+  fr: () => import("./catalogs/fr.json"),
+};
+
+export const loadCatalog = createLocaleLoader(loaders, "en");
+
+const german = await loadCatalog("de"); // fetches de.json once
+const germanAgain = await loadCatalog("de"); // served from cache
+const fallback = await loadCatalog("ja"); // unknown locale -> loads "en"
+```
+
+<h2 id="priming-the-cache-from-ssr-data-or-push-updates">{t("Priming the cache from SSR data or push updates")}</h2>
+
+{t("Use")} `.prime(locale, catalog)` {t("to inject an already-available catalogue (such as server-inlined initial messages or WebSocket/HMR updates) so")} `loadCatalog(locale)` {t("resolves immediately without triggering a network request:")}
+
+```ts title="src/hydrate-catalog.ts"
+import { createLocaleLoader } from "i18n-works/runtime";
+
+const loadCatalog = createLocaleLoader(
+  {
+    en: () => fetch("/locales/en.json").then((r) => r.json() as Promise<Record<string, string>>),
+    de: () => fetch("/locales/de.json").then((r) => r.json() as Promise<Record<string, string>>),
+  },
+  "en",
+);
+
+// Prime from an inline script or server payload before the first load:
+declare const __INITIAL_CATALOG__: Record<string, string>;
+loadCatalog.prime("de", __INITIAL_CATALOG__);
+
+const messages = await loadCatalog("de"); // resolves immediately, no fetch()
+```
+
+<h2 id="retrying-after-transient-network-failures">{t("Retrying after transient network failures")}</h2>
+
+{t("Failed loads are automatically removed from the cache so a subsequent call tries the loader again:")}
+
+```ts title="src/retry-load.ts"
+import { createLocaleLoader } from "i18n-works/runtime";
+
+const loadCatalog = createLocaleLoader({
+  en: () => fetch("/locales/en.json").then((r) => r.json() as Promise<Record<string, string>>),
+});
+
+try {
+  await loadCatalog("en");
+} catch {
+  // Next call retries the loader instead of replaying the rejected promise
+  const catalog = await loadCatalog("en");
+  console.log(Object.keys(catalog).length);
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Missing fallback rejects.")}** {t("If neither the requested")} `locale` {t("nor")} `fallback` {t("exists as an own property of")} `loaders`, {t("the returned function rejects with")} `Error('No catalogue loader for locale "<selected>"')`.
+- **{t("Automatic default-export unwrapping.")}** {t("Loaders can return either")} `{ default: { ... } }` ({t("standard ESM JSON import")}) {t("or a plain")} `{ ... }` {t("object.")}
+- **{t("LRU cache bound.")}** {t("The internal cache keeps up to 500 entries and promotes accessed entries on cache hits.")}
+- **{t("Race-safe priming.")}** {t("If an older in-flight load fails after")} `.prime(locale, catalog)` {t("has already stored a fresher catalogue, the primed entry stays in the cache.")}
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`unwrapDefault()`](../unwrap-default/) — {t("unwrap")} `{ default }` {t("module exports standalone")}
+- [`resolveLocale()`](../resolve-locale/) — {t("pick a supported locale code before loading its catalogue")}
+- [`setLocale()`](../set-locale/) — {t("built-in runtime switcher powered by")} `createLocaleLoader()`

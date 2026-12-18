@@ -1,0 +1,26 @@
+---
+title: Reliability
+description: How batching, retries, parallelism, missing messages, failed batches and safe file writes behave.
+icon: padlock
+---
+
+import { t } from "virtual:i18n-works";
+import reliabilityImg from "../../assets/i18n-works/reliability.jpg";
+import LightboxImage from "../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={reliabilityImg}
+  alt={t("Six reliability safeguards in i18n-works: batching and retries, placeholder checks, partial failure handling, atomic writes, log privacy, and incremental caching")}
+  loading="eager"
+/>
+
+- **{t("Batching and retries.")}** {t("Built-in providers send messages in batches")} (`batchSize`, {t("default")} 40), {t("run up to")} `concurrency` {t("batches at once")} ({t("default")} 4), {t("abort after")} `timeoutMs` ({t("default")} 60000), {t("and retry up to")} `maxRetries` {t("times")} ({t("default")} 2) {t("with exponential backoff from")} `retryDelayMs` ({t("default")} 500). {t("Other 4xx errors fail immediately.")}
+- **{t("Limited parallelism.")}** {t("The plugin translates up to")} `localeConcurrency` {t("locales at once")} ({t("default")} 2). {t("The provider's")} `concurrency` {t("is shared by all locales, so at most")} `concurrency` {t("batches are in flight per provider instance, not")} `localeConcurrency × concurrency`. {t("Lower")} `concurrency` {t("if your provider rate-limits your account.")}
+- **{t("Missing messages.")}** {t("If a provider omits some messages, the rest are kept. The missing ones stay in the source language until the next build retries them, and the build logs how many were left untranslated.")}
+- **{t("Failed batches.")}** {t("If a batch fails, the other batches are still stored, and the failed messages fall back to the source text until the next build. If every batch for a locale fails, that locale keeps its previous file, and the build reports the error after writing the other locales.")}
+- **{t("Rejected translations.")}** {t("A translation that loses or adds a placeholder, is not valid ICU, or is empty is not stored. The message shows the source text and is requested again on the next build. The build warns with the count and the reason. With")} `validation: true`, {t("untranslated and oddly long translations are rejected too. See")} [{t("Translation checks")}](../configuration/plugin-options/#translation-checks).
+- **{t("Missing provider.")}** {t("With")} `failOnMissingProvider: true`, {t("the build fails when a locale is missing translations and no provider is configured, instead of silently shipping English.")}
+- **{t("Ambiguous matches.")}** {t("Duplicate identical strings whose count changed are logged as warnings. Set")} `onAmbiguous: "error"` {t("to fail the build instead. When a message is paired by fingerprint, the component name breaks ties between identical strings, so reordering or renaming components keeps existing IDs.")}
+- **{t("Privacy in logs.")}** {t("Provider errors report only the HTTP status (for example")} `Translation API failed (500)`). {t("The response body is discarded so provider output is not written to logs.")}
+- **{t("Incremental writes.")}** {t("In dev, saving an indexed source file re-reads only that file and reuses cached extractions for the rest of the project. Adding or removing a file runs a full scan. Catalogue and registry files are written only when their content actually changes.")}
+- **{t("Safe files.")}** {t("Writes are atomic, so an interrupted build does not leave a truncated file. Corrupt")} `registry.json` {t("or catalogue files are renamed to")} `<file>.corrupt-<timestamp>` {t("with a warning, and the plugin continues with an empty state.")}

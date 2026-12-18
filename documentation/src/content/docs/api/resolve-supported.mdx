@@ -1,0 +1,73 @@
+---
+title: resolveSupported()
+description: Examples of using resolveSupported() from virtual:i18n-works to match user language preferences against the build's supported locales.
+icon: magnifier
+---
+
+import { t } from "virtual:i18n-works";
+
+`resolveSupported()` {t("picks the best supported locale from a list of preferred language tags (such as")} `navigator.languages`), {t("matching against the build's")} [`locales`](../locales/) {t("and falling back to")} `sourceLocale`. {t("Import it from")} `virtual:i18n-works`.
+
+{t("Under the hood, it calls")} [`resolveLocale(preferred, locales, sourceLocale)`](../resolve-locale/).
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { resolveSupported } from "virtual:i18n-works";
+
+function resolveSupported(preferred: readonly string[]): string;
+```
+
+<h2 id="matching-navigatorlanguages-at-startup">{t("Matching")} `navigator.languages` {t("at startup")}</h2>
+
+```ts title="src/bootstrap.ts"
+import { resolveSupported, setLocale } from "virtual:i18n-works";
+
+export async function detectInitialLocale(): Promise<void> {
+  const best = resolveSupported(navigator.languages);
+  await setLocale(best);
+}
+```
+
+<h2 id="combining-url-parameter-saved-preference-and-browser-languages">{t("Combining URL parameter, saved preference, and browser languages")}</h2>
+
+{t("Pass candidates in priority order so an explicit user choice wins over browser defaults while still falling back safely when a tag is unsupported:")}
+
+```ts title="src/locale-priority.ts"
+import { resolveSupported, setLocale } from "virtual:i18n-works";
+
+export async function applyPreferredLocale(): Promise<string> {
+  const fromQuery = new URLSearchParams(window.location.search).get("lang");
+  const fromStorage = localStorage.getItem("preferred-locale");
+
+  const candidates = [...(fromQuery ? [fromQuery] : []), ...(fromStorage ? [fromStorage] : []), ...navigator.languages];
+
+  const chosen = resolveSupported(candidates);
+  await setLocale(chosen);
+  return chosen;
+}
+```
+
+<h2 id="normalizing-regional-tags-eg-de-at--de">{t("Normalizing regional tags (e.g.")} `de-AT` → `de`)</h2>
+
+{t("If your build configures")} `locales: ["en", "de", "fr", "pt-BR"]` {t("with")} `sourceLocale: "en"`:
+
+```ts
+import { resolveSupported } from "virtual:i18n-works";
+
+resolveSupported(["pt-br"]); // "pt-BR" (case-insensitive exact match)
+resolveSupported(["de-AT", "en-US"]); // "de" (base-language match on first candidate)
+resolveSupported(["ja", "fr-CA"]); // "fr" (skips unsupported "ja", matches "fr")
+resolveSupported(["ja", "ko"]); // "en" (falls back to sourceLocale)
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Exact match beats base-language match.")}** {t("For each candidate in")} `preferred`, `resolveSupported()` {t("first looks for a case-insensitive exact match in")} `locales`, {t("then checks for a matching base language subtag")} (`candidate.split("-")[0]`).
+- **{t("Module-level startup uses this automatically.")}** {t("When your build has top-level")} `t()` {t("calls, the generated runtime already calls")} `resolveSupported(navigator.languages)` {t("when no saved locale exists in")} `localStorage`.
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`resolveLocale()`](../resolve-locale/) — {t("standalone version from")} `i18n-works/runtime` {t("where you supply")} `supported` {t("and")} `fallback`
+- [`setLocale()`](../set-locale/) — {t("activate the resolved locale")}
+- [`locales`](../locales/) — {t("the array of supported locales matched against")}

@@ -1,0 +1,30 @@
+---
+title: Upgrading
+description: Breaking entry-point, CLI binary, and runtime import changes when upgrading i18n-works.
+icon: up-arrow
+---
+
+import { t } from "virtual:i18n-works";
+
+<h2 id="package-consolidation-and-short-names">{t("Package consolidation and short names")}</h2>
+
+- **{t("Thin bundler packages removed.")}** `@i18n-works/bundler-vite`, `@i18n-works/bundler-esbuild`, `@i18n-works/bundler-rollup`, `@i18n-works/bundler-webpack`, `@i18n-works/bundler-rspack`, {t("and")} `@i18n-works/bundler-bun` {t("have been removed. Import directly from")} `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, {t("or")} `i18n-works/bun`.
+- **{t("Next.js and Turbopack unified into")} `@i18n-works/next`.** `@i18n-works/framework-next` {t("and")} `@i18n-works/bundler-turbopack` {t("have merged into")} `@i18n-works/next`. {t("Use")} `withI18nWorks()` {t("from")} `@i18n-works/next` {t("for webpack builds,")} `withTurbopack()` {t("from")} `@i18n-works/next` {t("or")} `@i18n-works/next/turbopack` {t("for Turbopack builds, and")} `@i18n-works/next/runtime` {t("for the Turbopack runtime alias.")}
+- **{t("Parcel 2 and framework adapter packages renamed.")}** {t("Replace")} `@i18n-works/bundler-parcel` {t("with")} `@i18n-works/parcel` ({t("including your")} `.parcelrc` {t("resolver and transformer entries")}), {t("and replace")} `@i18n-works/framework-svelte`, `@i18n-works/framework-vue`, `@i18n-works/framework-astro`, {t("and")} `@i18n-works/framework-analog` {t("with")} `@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, {t("and")} `@i18n-works/analog`.
+- **`tpick` {t("and compiler helpers moved off the root")} `i18n-works` {t("entry.")}** {t("Import")} `tpick` {t("from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`), {t("and import source extraction/transform helpers from")} `i18n-works/compiler` ({t("or")} `@i18n-works/compiler`). {t("The root")} `i18n-works` {t("entry now stays lightweight for")} `i18n-works.config.js` (`defineConfig`, {t("provider helpers,")} `locales`, `PartialTranslationError` {t("and types")}).
+
+<h2 id="bundler-neutral-umbrella-cli-rename-and-runtime-imports">{t("Bundler-neutral umbrella, CLI rename, and runtime imports")}</h2>
+
+- **{t("Vite plugin import moved to")} `i18n-works/vite`.** `i18n-works` {t("is now bundler-neutral and no longer has a default Vite export on")} `.`. {t("Update")} `import i18nWorks from "i18n-works"` {t("to")} `import i18nWorks from "i18n-works/vite"`. {t("Other bundlers can also import directly from")} `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, {t("or")} `i18n-works/bun` {t("without pulling in Vite. Internal config loaders")} (`loadViteConfig`, `loadEsbuildConfig`, `loadRollupConfig`) {t("and")} `createWebpackPlugin` {t("are no longer exposed on bundler subpaths; custom integrations import build orchestration from")} `@i18n-works/build`.
+- **{t("CLI binary renamed from")} `vite-i18n` {t("to")} `i18n-works`.** {t("Replace")} `npx vite-i18n` / `vite-i18n` {t("in scripts and CI with")} `npx i18n-works` / `i18n-works`.
+- **{t("Runtime helpers consolidated under")} `i18n-works/runtime` {t("and")} `@i18n-works/runtime`.** {t("The duplicate")} `i18n-works/tools` {t("and")} `@i18n-works/core/runtime` {t("subpaths have been removed. Update imports such as")} `import { tpick } from "i18n-works/tools"` {t("to")} `import { tpick } from "i18n-works/runtime"`.
+- **{t("Virtual module types available via")} `i18n-works/client`.** {t("Add")} `/// <reference types="i18n-works/client" />` {t("in a")} `.d.ts` {t("file (or")} `"types": ["i18n-works/client"]` {t("in")} `tsconfig.json`; {t("also available on")} `@i18n-works/runtime/client`, `@i18n-works/next/client`, `@i18n-works/parcel/client`, {t("and")} `@i18n-works/analog/client`) {t("instead of manually declaring")} `virtual:i18n-works`.
+- **{t("No")} `rolldown` {t("peer dependency.")}** `@i18n-works/compiler` {t("now uses")} `oxc-parser` {t("directly; remove manual")} `rolldown` {t("installs added only for")} `i18n-works`.
+
+<h2 id="earlier-migrations">{t("Earlier migrations")}</h2>
+
+{t("Options moved from")} `i18nWorks({...})` {t("in")} `vite.config.ts` {t("to")} `i18n-works.config.js`. {t("Move the object to the config file's default export and change the call to")} `i18nWorks()`. {t("The plugin throws if it still receives an argument.")}
+
+{t("Message matching uses a fingerprint of the source text alone, so every stored entry stops matching once and gets a new ID. The first build after upgrading re-translates every message and calls your provider again, which costs API spend. The old flat locale files and")} `*.sources.json` {t("sidecars are not read and are deleted. Registry entries from before the upgrade become orphans and are pruned after")} `orphanRetentionMinutes`.
+
+{t("This page covers the changes that need action. For a complete list, read the")} **{t("BREAKING CHANGES")}** {t("section of each")} [{t("GitHub Release")}](https://github.com/rand0mC0d3r/i18n-works/releases). [{t("Versioning and releases")}](../reference/versioning/) {t("explains how a breaking change sets the version number.")}

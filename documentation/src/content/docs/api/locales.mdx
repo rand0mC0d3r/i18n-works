@@ -4,13 +4,15 @@ description: Examples of using the locales array exported from virtual:i18n-work
 icon: open-book
 ---
 
-`locales` is a runtime array containing every BCP 47 locale code whose catalogue is wired into the current build, matching the `locales` option in `i18n-works.config.js`. Import it from `virtual:i18n-works`.
+import { t } from "virtual:i18n-works";
+
+`locales` {t("is a runtime array containing every BCP 47 locale code whose catalogue is wired into the current build, matching the")} `locales` {t("option in")} `i18n-works.config.js`. {t("Import it from")} `virtual:i18n-works`.
 
 :::note
-`i18n-works` also exports a separate `locales` preset object (such as `locales.EUROPE`) for use inside `i18n-works.config.js`. See [Locale groups](../../guides/locale-groups/) for that configuration export.
+`i18n-works` {t("also exports a separate")} `locales` {t("preset object (such as")} `locales.EUROPE`) {t("for use inside")} `i18n-works.config.js`. {t("See")} [{t("Locale groups")}](../../guides/locale-groups/) {t("for that configuration export.")}
 :::
 
-## Signature
+<h2 id="signature">{t("Signature")}</h2>
 
 ```ts
 import { locales } from "virtual:i18n-works";
@@ -18,9 +20,9 @@ import { locales } from "virtual:i18n-works";
 const locales: string[];
 ```
 
-## Rendering a language dropdown with human-readable names
+<h2 id="rendering-a-language-dropdown-with-human-readable-names">{t("Rendering a language dropdown with human-readable names")}</h2>
 
-Combine `locales` with `Intl.DisplayNames` to display each supported language in its own native name:
+{t("Combine")} `locales` {t("with")} `Intl.DisplayNames` {t("to display each supported language in its own native name:")}
 
 ```tsx title="src/LanguageSelect.tsx"
 import { useSyncExternalStore } from "react";
@@ -49,9 +51,9 @@ export function LanguageSelect() {
 }
 ```
 
-## Validating a locale from a URL query or route parameter
+<h2 id="validating-a-locale-from-a-url-query-or-route-parameter">{t("Validating a locale from a URL query or route parameter")}</h2>
 
-Check incoming URL parameters against `locales` before calling [`setLocale()`](../set-locale/):
+{t("Check incoming URL parameters against")} `locales` {t("before calling")} [`setLocale()`](../set-locale/):
 
 ```ts title="src/url-locale.ts"
 import { locales, setLocale } from "virtual:i18n-works";
@@ -64,7 +66,7 @@ export async function applyLocaleFromUrl(search = window.location.search): Promi
 }
 ```
 
-## Rendering a button bar of supported locales
+<h2 id="rendering-a-button-bar-of-supported-locales">{t("Rendering a button bar of supported locales")}</h2>
 
 ```ts title="src/switcher.ts"
 import { getLocale, locales, setLocale, subscribe } from "virtual:i18n-works";
@@ -89,14 +91,14 @@ export function mountLanguageButtons(container: HTMLElement): () => void {
 }
 ```
 
-## Behaviour and notes
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
 
-- **Derived from configured catalogues.** `locales` is constructed as `Object.keys(loaders)` inside the generated virtual module, so it always reflects the exact set of locale catalogues available to the runtime.
-- **Treat as read-only.** Do not mutate the array in place; internal helpers such as [`resolveSupported()`](../resolve-supported/) read from it.
+- **{t("Derived from configured catalogues.")}** `locales` {t("is constructed as")} `Object.keys(loaders)` {t("inside the generated virtual module, so it always reflects the exact set of locale catalogues available to the runtime.")}
+- **{t("Treat as read-only.")}** {t("Do not mutate the array in place; internal helpers such as")} [`resolveSupported()`](../resolve-supported/) {t("read from it.")}
 
-## Related
+<h2 id="related">{t("Related")}</h2>
 
-- [`getLocale()`](../get-locale/) — read the currently active locale
-- [`setLocale()`](../set-locale/) — switch to another locale from `locales`
-- [`resolveSupported()`](../resolve-supported/) — match browser preferences against `locales`
-- [Runtime locale switcher](../../guides/runtime-locale-switcher/)
+- [`getLocale()`](../get-locale/) — {t("read the currently active locale")}
+- [`setLocale()`](../set-locale/) — {t("switch to another locale from")} `locales`
+- [`resolveSupported()`](../resolve-supported/) — {t("match browser preferences against")} `locales`
+- [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/)

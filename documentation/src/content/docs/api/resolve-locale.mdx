@@ -4,11 +4,13 @@ description: Examples of using resolveLocale() from i18n-works/runtime to match 
 icon: approve-check
 ---
 
-`resolveLocale()` picks the best supported locale for an ordered list of preferred language tags (such as `navigator.languages` or a parsed HTTP `Accept-Language` header). For each candidate in priority order, it prefers an exact case-insensitive match over a base-language match, returning `fallback` when nothing matches.
+import { t } from "virtual:i18n-works";
 
-Import it from `i18n-works/runtime` (or `@i18n-works/runtime`). If you want to match against the current build's configured locales automatically, see [`resolveSupported()`](../resolve-supported/).
+`resolveLocale()` {t("picks the best supported locale for an ordered list of preferred language tags (such as")} `navigator.languages` {t("or a parsed HTTP")} `Accept-Language` {t("header). For each candidate in priority order, it prefers an exact case-insensitive match over a base-language match, returning")} `fallback` {t("when nothing matches.")}
 
-## Signature
+{t("Import it from")} `i18n-works/runtime` ({t("or")} `@i18n-works/runtime`). {t("If you want to match against the current build's configured locales automatically, see")} [`resolveSupported()`](../resolve-supported/).
+
+<h2 id="signature">{t("Signature")}</h2>
 
 ```ts
 import { resolveLocale } from "i18n-works/runtime";
@@ -20,7 +22,7 @@ function resolveLocale(
 ): string;
 ```
 
-## Basic locale matching
+<h2 id="basic-locale-matching">{t("Basic locale matching")}</h2>
 
 ```ts title="src/match-locale.ts"
 import { resolveLocale } from "i18n-works/runtime";
@@ -38,9 +40,9 @@ resolveLocale(["ja", "fr-CA"], ["en", "fr"]); // "fr"
 resolveLocale(["zh-Hans"], ["de", "fr"], "de"); // "de"
 ```
 
-## Parsing an HTTP `Accept-Language` header
+<h2 id="parsing-an-http-accept-language-header">{t("Parsing an HTTP")} `Accept-Language` {t("header")}</h2>
 
-Use `resolveLocale()` on the server or in edge middleware to pick a redirect or SSR locale:
+{t("Use")} `resolveLocale()` {t("on the server or in edge middleware to pick a redirect or SSR locale:")}
 
 ```ts title="src/accept-language.ts"
 import { resolveLocale } from "i18n-works/runtime";
@@ -66,7 +68,7 @@ export function pickRequestLocale(acceptLanguage: string | null): string {
 }
 ```
 
-## Combining with `createLocaleLoader()`
+<h2 id="combining-with-createlocaleloader">{t("Combining with")} `createLocaleLoader()`</h2>
 
 ```ts title="src/custom-runtime.ts"
 import { createLocaleLoader, resolveLocale } from "i18n-works/runtime";
@@ -88,12 +90,12 @@ export async function loadPreferredCatalog(): Promise<{ locale: string; messages
 }
 ```
 
-## Behaviour and notes
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
 
-- **Priority follows `preferred`.** Each entry in `preferred` is checked in order. The first candidate that has an exact match or a base-language match (`split("-")[0]`) wins.
-- **Preserves canonical casing from `supported`.** The returned string always comes from `supported` (or `fallback`), so `"pt-br"` resolves to `"pt-BR"`.
+- **{t("Priority follows")} `preferred`.** {t("Each entry in")} `preferred` {t("is checked in order. The first candidate that has an exact match or a base-language match")} (`split("-")[0]`) {t("wins.")}
+- **{t("Preserves canonical casing from")} `supported`.** {t("The returned string always comes from")} `supported` ({t("or")} `fallback`), {t("so")} `"pt-br"` {t("resolves to")} `"pt-BR"`.
 
-## Related
+<h2 id="related">{t("Related")}</h2>
 
-- [`resolveSupported()`](../resolve-supported/) — shorthand from `virtual:i18n-works` pre-bound to the build's `locales` and `sourceLocale`
-- [`createLocaleLoader()`](../create-locale-loader/) — load and cache the catalogue for the resolved locale
+- [`resolveSupported()`](../resolve-supported/) — {t("shorthand from")} `virtual:i18n-works` {t("pre-bound to the build's")} `locales` {t("and")} `sourceLocale`
+- [`createLocaleLoader()`](../create-locale-loader/) — {t("load and cache the catalogue for the resolved locale")}

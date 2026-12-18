@@ -1,0 +1,93 @@
+---
+title: subscribe()
+description: Examples of using subscribe() from virtual:i18n-works to listen for locale switches and dev-server catalogue updates.
+icon: rocket
+---
+
+import { t } from "virtual:i18n-works";
+
+`subscribe()` {t("registers a listener that runs whenever the active locale changes or the dev server pushes an updated catalogue for the active locale. It returns an unsubscribe function. Import it from")} `virtual:i18n-works`.
+
+<h2 id="signature">{t("Signature")}</h2>
+
+```ts
+import { subscribe } from "virtual:i18n-works";
+
+function subscribe(listener: (locale: string) => void): () => void;
+```
+
+<h2 id="re-rendering-a-vanilla-typescript-view">{t("Re-rendering a vanilla TypeScript view")}</h2>
+
+{t("Re-render DOM nodes whenever the locale changes, and keep the returned cleanup callback for teardown:")}
+
+```ts title="src/banner.ts"
+import { subscribe, t } from "virtual:i18n-works";
+
+export function mountBanner(target: HTMLElement): () => void {
+  const render = () => {
+    target.textContent = t("All changes saved");
+  };
+
+  render();
+  return subscribe(() => render());
+}
+```
+
+<h2 id="updating-a-web-component-on-connect-and-disconnect">{t("Updating a Web Component on connect and disconnect")}</h2>
+
+{t("Subscribe in")} `connectedCallback` {t("and call the returned unsubscribe function in")} `disconnectedCallback` {t("to avoid leaking listeners:")}
+
+```ts title="src/LocalizedBadge.ts"
+import { subscribe, t } from "virtual:i18n-works";
+
+export class LocalizedBadge extends HTMLElement {
+  private unsubscribe?: () => void;
+
+  connectedCallback(): void {
+    this.render();
+    this.unsubscribe = subscribe(() => this.render());
+  }
+
+  disconnectedCallback(): void {
+    this.unsubscribe?.();
+    this.unsubscribe = undefined;
+  }
+
+  private render(): void {
+    this.textContent = t("Beta");
+  }
+}
+
+customElements.define("localized-badge", LocalizedBadge);
+```
+
+<h2 id="keeping-title-and-html-lang-in-sync">{t("Keeping")} `<title>` {t("and")} `<html lang>` {t("in sync")}</h2>
+
+{t("The listener receives the newly active")} `locale` {t("code as its argument:")}
+
+```ts title="src/head.ts"
+import { getLocale, subscribe, t } from "virtual:i18n-works";
+
+function syncHead(locale: string): void {
+  document.documentElement.lang = locale;
+  document.title = t("Workspace — Acme");
+}
+
+export function initHeadSync(): () => void {
+  syncHead(getLocale());
+  return subscribe(syncHead);
+}
+```
+
+<h2 id="behaviour-and-notes">{t("Behaviour and notes")}</h2>
+
+- **{t("Deduplicated in a")} `Set`.** {t("Registering the exact same listener reference twice only invokes it once per update.")}
+- **{t("No immediate invocation.")}** `subscribe()` {t("does not call")} `listener` {t("when registered; render once initially (or pair with")} [`getVersion()`](../get-version/) {t("in")} `useSyncExternalStore`).
+- **{t("Fires on both switches and HMR.")}** {t("In development, editing a string or catalogue file pushes an")} `"i18n-works:update"` {t("event; if the active locale is updated, every subscriber is notified with the current locale.")}
+
+<h2 id="related">{t("Related")}</h2>
+
+- [`getVersion()`](../get-version/) — {t("monotonic counter that advances before subscribers run")}
+- [`setLocale()`](../set-locale/) — {t("triggers subscribers after loading a catalogue")}
+- [`getLocale()`](../get-locale/) — {t("read the current locale outside a listener")}
+- [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/)

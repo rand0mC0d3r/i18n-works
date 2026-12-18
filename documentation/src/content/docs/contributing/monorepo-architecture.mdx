@@ -1,0 +1,79 @@
+---
+title: Monorepo architecture
+description: How the i18n-works workspace separates its private monorepo root from the fifteen publishable packages, shares build configuration, and enforces manifest invariants.
+icon: setting
+---
+
+import { t } from "virtual:i18n-works";
+import packagesArchitectureImg from "../../../assets/i18n-works/packages-architecture.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={packagesArchitectureImg}
+  alt={t("Modular architecture of the 15 i18n-works npm packages across umbrella bundler subpaths, shared engine, framework integrations and CMS integrations")}
+  loading="eager"
+/>
+
+{t("The repository is structured as a private Bun workspace monorepo")} (`i18n-works-monorepo`) {t("containing fifteen publishable packages under")} `packages/`. {t("Keeping the workspace root private separates repo-wide development tooling, tests and scripts from the published")} `i18n-works` {t("umbrella package.")}
+
+<h2 id="workspace-layout">{t("Workspace layout")}</h2>
+
+| {t("Directory")} | {t("Role")} |
+| --- | --- |
+| `package.json` ({t("root")}) | {t("Private monorepo coordinator")} (`"private": true`, {t("no")} `"version"`). {t("Holds workspace scripts, hoisted build/lint/test tools and repo-wide dev dependencies.")} |
+| `packages/i18n-works/` | {t("The published")} `i18n-works` {t("umbrella package")} (`./compiler`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./client`, `./cli`). |
+| `packages/build/` | {t("Bundler-agnostic build orchestration")} (`Syncer`, `BundlerRunner`, {t("config loaders, optional adapter discovery, runtime resolution and")} `virtual:i18n-works` {t("codegen")}). |
+| `packages/core/` | {t("Zero-internal-dependency engine: registries, catalogues, options")} (`defineConfig`, `validateOptions`), {t("locales and shared types.")} |
+| `packages/runtime/` | {t("Zero-internal-dependency browser runtime")} (`es2022`, {t("browser-isolated TypeScript build")}) {t("and single-source")} `client.d.ts`. |
+| `packages/compiler/` | {t("Source parser")} (`oxc-parser`), {t("message extraction, source transforms and adapter contract.")} |
+| `packages/providers/` | {t("Hosted, local and fallback AI translation providers and response schemas.")} |
+| `packages/unplugin/` | {t("Thin")} `unplugin` {t("hook adapter delegating orchestration to")} `@i18n-works/build`. |
+| `packages/cli/` | {t("Interactive")} `browse`, `prune`, `stats` {t("and")} `translate` {t("CLI and programmatic API (depends on")} `@i18n-works/build`, {t("no")} `unplugin`). |
+| `packages/{svelte,vue,astro,analog}/` | {t("Optional framework source/template adapters")} (`@i18n-works/analog` {t("also exports")} `./client`). |
+| `packages/{next,parcel}/` | {t("Dedicated integrations for Next.js (Turbopack + webpack) and Parcel 2 (both export")} `./client`). |
+| `packages/cms-wordpress/` | {t("Standalone browser-safe WordPress REST client")} (`es2022`, {t("browser-isolated TypeScript build")}). |
+| `scripts/tsdown.config.ts` | {t("Single shared")} `tsdown` {t("build configuration used by all fifteen packages.")} |
+| `documentation/` | {t("Astro + Starlight documentation site (managed with Bun, excluded from root workspace builds).")} |
+| `examples/` | {t("Standalone framework and bundler example apps pointing at")} `file:../../packages/i18n-works`. |
+
+<h2 id="dependency-rules">{t("Dependency rules")}</h2>
+
+{t("The internal package graph is strictly acyclic across")} **{t("both")}** `dependencies` {t("and")} `devDependencies`:
+
+- `@i18n-works/core`, `@i18n-works/runtime`, {t("and")} `@i18n-works/cms-wordpress` {t("have")} **{t("zero")}** {t("internal")} `@i18n-works/*` {t("dependencies.")}
+- `@i18n-works/cli`, `@i18n-works/analog`, {t("and")} `@i18n-works/parcel` {t("depend on")} `@i18n-works/build` {t("and never pull in")} `unplugin`.
+- {t("Tests that exercise multiple packages belong in the dependent package (for example, provider fallback tests live in")} `packages/providers/test/` {t("and extraction tests live in")} `packages/compiler/test/`), {t("or in the root")} `test/` {t("directory — never by adding circular")} `devDependencies` {t("back onto")} `@i18n-works/core`.
+- {t("All fifteen publishable packages share one release version number; internal")} `@i18n-works/*` `dependencies` {t("and")} `peerDependencies` {t("use caret")} (`^`) {t("ranges against that version.")}
+- {t("Build order and publish order are computed dynamically from the workspace graph via")} `node .github/scripts/release.ts publish-order` ({t("deterministic Kahn's topological sort with cycle detection")}).
+
+<h2 id="shared-build-and-browser-isolation">{t("Shared build and browser isolation")}</h2>
+
+{t("All fifteen packages build through one shared config instead of per-package build files:")}
+
+```json
+{
+  "scripts": {
+    "build": "tsdown --config ../../scripts/tsdown.config.ts"
+  }
+}
+```
+
+- `tsdown` {t("and")} `rollup-plugin-visualizer` {t("are hoisted to the root")} `devDependencies` {t("rather than duplicated across package manifests.")}
+- [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts) {t("inspects")} `path.basename(process.cwd())` {t("to pick package-specific entries and formats:")}
+  - {t("Standard Node packages target")} `node22.18` (ESM).
+  - `@i18n-works/parcel` {t("and")} `@i18n-works/next` {t("also emit CommonJS wrappers")} (`.cjs`) {t("required by Parcel 2 and Turbopack loader resolution.")}
+  - `packages/runtime/client.d.ts` {t("is the single source of truth for")} `virtual:i18n-works` {t("ambient types and is copied into")} `dist/client.d.ts` {t("for")} `runtime`, `i18n-works`, `analog`, `next`, {t("and")} `parcel`.
+  - `packages/i18n-works` {t("emits all eleven subpaths and copies")} `llms.txt`, `README.md` ({t("with absolute image URLs for npm")}) {t("and")} `LICENSE` {t("into")} `packages/i18n-works/` {t("during build.")}
+- {t("Browser-safe packages")} (`packages/runtime` {t("and")} `packages/cms-wordpress`) {t("each carry a")} `tsconfig.build.json` {t("extending the root config with")} `"compilerOptions": { "types": [] }` {t("and build with")} `target: "es2022"`. `bun run typecheck` {t("checks both configs alongside the root workspace so accidental Node.js globals fail immediately without breaking test globals in")} `bun lint`.
+
+<h2 id="automated-manifest-invariants">{t("Automated manifest invariants")}</h2>
+
+[test/package-manifests.test.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/test/package-manifests.test.ts) {t("runs as part of")} `bun run check` {t("and enforces the workspace structure automatically:")}
+
+- {t("Root")} `package.json` {t("stays")} `"private": true`, {t("omits")} `"version"`, `"bin"`, `"exports"`, {t("and")} `"files"`, {t("and declares workspace packages only as")} `devDependencies`.
+- {t("All fifteen packages under")} `packages/` {t("share one version, use")} `^` {t("ranges for internal")} `dependencies` {t("and")} `peerDependencies`, {t("declare")} `"types"` {t("first in every")} `exports` {t("entry, and normalize")} `homepage`, `bugs`, `license`, `repository`, `publishConfig`, {t("and")} `sideEffects`.
+- {t("No internal dependency cycles exist across")} `dependencies` {t("and")} `devDependencies`.
+- {t("Build tools")} (`tsdown`, `rollup-plugin-visualizer`) {t("remain hoisted to the root manifest.")}
+- {t("Every declared")} `main`, `types`, `bin`, {t("and")} `exports` {t("path resolves to a real file in")} `dist/` {t("after")} `bun run build`.
+
+{t("See")} [{t("Test coverage and release")}](../test-coverage-and-release/) {t("for running the check suite, compatibility matrix and release pipeline.")}
