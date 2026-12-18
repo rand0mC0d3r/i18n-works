@@ -4,9 +4,17 @@ description: How saving a file in the Vite dev server re-runs the phases and pus
 icon: laptop
 ---
 
-![Four-step incremental HMR update flow in the i18n-works dev server](../../../assets/i18n-works/dev-server.jpg)
+import { t } from "virtual:i18n-works";
+import devServerImg from "../../../assets/i18n-works/dev-server.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
 
-Saving a file re-reads only that file, reuses the cached extraction for the rest of the project, and pushes only the catalogues that changed to the browser, so the page updates without a reload.
+<LightboxImage
+  src={devServerImg}
+  alt={t("Four-step incremental HMR update flow in the i18n-works dev server")}
+  loading="eager"
+/>
+
+{t("Saving a file re-reads only that file, reuses the cached extraction for the rest of the project, and pushes only the catalogues that changed to the browser, so the page updates without a reload.")}
 
 ```mermaid
 sequenceDiagram
@@ -24,4 +32,4 @@ sequenceDiagram
     Browser->>Browser: Re-render with new text
 ```
 
-Locales that did not change are not sent. Adding or removing a file runs a full project scan instead, debounced by 150 ms.
+{t("Locales that did not change are not sent. Adding or removing a file runs a full project scan instead, debounced by 150 ms.")}

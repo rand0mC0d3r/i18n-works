@@ -1,0 +1,41 @@
+---
+title: Overview
+description: The four phases every build runs, shown as a sequence of steps.
+icon: list-format
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("Every build, and every save in the dev server, runs four phases: extract, identify, translate and transform. The pages in this section follow one component through them:")}
+
+1. [{t("Writing strings")}](../../how-it-works/writing-strings/): {t("the source you write, with")} `t()`, `tt()` {t("and")} `tauto()`.
+2. [{t("Extract and identify")}](../../how-it-works/extract-and-identify/): {t("finding the strings and matching them to stable IDs.")}
+3. [{t("Translate")}](../../how-it-works/translate/): {t("sending new or changed messages to a provider.")}
+4. [{t("Transform")}](../../how-it-works/transform/): {t("rewriting the source for the chosen")} [{t("delivery mode")}](../../guides/delivery-modes/).
+
+{t("The")} [{t("dev server")}](../../how-it-works/dev-server/) {t("runs the same phases on each save.")}
+
+<h2 id="build-at-a-glance">{t("Build at a glance")}</h2>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Src as Source files
+    participant Plugin as i18nWorks plugin
+    participant Reg as registry.json
+    participant Cat as locales/*.json
+    participant AI as Provider
+
+    Src->>Plugin: Files matching include
+    Plugin->>Plugin: Extract messages and fingerprints
+    Plugin->>Reg: Load previous IDs
+    Plugin->>Plugin: Reconcile IDs, mark orphans, prune expired
+    Plugin->>Cat: Load previous translations
+    Plugin->>AI: Send only new or changed messages (batches)
+    AI-->>Plugin: Translations
+    Plugin->>Cat: Write catalogues (atomic)
+    Plugin->>Reg: Write registry (atomic)
+    Plugin->>Src: Transform code for the delivery mode
+```
+
+{t("The examples in these pages use one component,")} `Doc`{t(", from start to finish. IDs are shortened for readability; real IDs look like")} `msg_6f5e12bdbc7a4804`.

@@ -4,13 +4,21 @@ description: How the source is rewritten for build and runtime delivery, with be
 icon: pen
 ---
 
-![Before and after source transform for build and runtime delivery in i18n-works](../../../assets/i18n-works/transform.jpg)
+import { t } from "virtual:i18n-works";
+import transformImg from "../../../assets/i18n-works/transform.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
 
-The source is rewritten according to `delivery`.
+<LightboxImage
+  src={transformImg}
+  alt={t("Before and after source transform for build and runtime delivery in i18n-works")}
+  loading="eager"
+/>
 
-## Build delivery
+{t("The source is rewritten according to")} `delivery`.
 
-`delivery: "build"` bakes the German text into the code, and the `t()` call is replaced by a string literal. The `virtual:i18n-works` import is left in place:
+<h2 id="build-delivery">{t("Build delivery")}</h2>
+
+`delivery: "build"` {t("bakes the German text into the code, and the")} `t()` {t("call is replaced by a string literal. The")} `virtual:i18n-works` {t("import is left in place:")}
 
 ```diff
  // src/Doc.tsx
@@ -30,9 +38,9 @@ The source is rewritten according to `delivery`.
  }
 ```
 
-## Runtime delivery
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 
-`delivery: "runtime"` replaces each call with a lookup by ID. The source text stays in the code as the fallback. The plugin adds the `lookup` import at the top of the file:
+`delivery: "runtime"` {t("replaces each call with a lookup by ID. The source text stays in the code as the fallback. The plugin adds the")} `lookup` {t("import at the top of the file:")}
 
 ```diff
 +import { lookup as __i18nWorksT } from "virtual:i18n-works";
@@ -52,6 +60,6 @@ The source is rewritten according to `delivery`.
  }
 ```
 
-If a locale has no translation for an ID, the source text is shown. Nothing breaks while translations are missing.
+{t("If a locale has no translation for an ID, the source text is shown. Nothing breaks while translations are missing.")}
 
-See [Delivery modes](../../guides/delivery-modes/) for how to choose between the two.
+{t("See")} [{t("Delivery modes")}](../../guides/delivery-modes/) {t("for how to choose between the two.")}
