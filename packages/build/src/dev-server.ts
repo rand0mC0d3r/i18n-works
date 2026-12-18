@@ -62,7 +62,7 @@ export function configureDevServer(session: PluginSession, devServer: DevServer)
     if (session.syncer.isSourceCandidate(file)) scheduleRetranslate(session);
   });
   devServer.watcher.on("unlink", (file): void => {
-    if (session.syncer.state.fileMessages.has(file)) scheduleRetranslate(session);
+    if (session.syncer.state.fileMessages.has(path.resolve(file))) scheduleRetranslate(session);
   });
   // Options are read when the server starts, so saving the options file restarts the server to pick them up.
   devServer.watcher.on("change", (file): void => void restartForConfigChange(session, devServer, file));
@@ -74,20 +74,22 @@ export function configureDevServer(session: PluginSession, devServer: DevServer)
  */
 async function isHandEditedCatalogue(session: PluginSession, file: string): Promise<boolean> {
   const { catalogFiles, catalogs } = session.syncer.state;
-  const locale = Object.keys(catalogFiles).find((name) => catalogFiles[name] === file);
+  const resolved = path.resolve(file);
+  const locale = Object.keys(catalogFiles).find((name) => catalogFiles[name] === resolved);
   if (locale === undefined) return false;
-  const onDisk = await readLocaleFile(file);
+  const onDisk = await readLocaleFile(resolved);
   return !sameCatalog(catalogs.get(locale), onDisk.messages);
 }
 
 export async function hotUpdate(session: PluginSession, file: string): Promise<[] | undefined> {
+  const resolved = path.resolve(file);
   // Catalogue writes must not trigger a reload; the new data is pushed over the custom event instead.
   // A hand edit that differs from memory is re-synced, so it is read back as the translation, as other bundlers do on rebuild.
-  if (file.startsWith(session.syncer.localesDir() + path.sep)) {
-    if (await isHandEditedCatalogue(session, file)) scheduleRetranslate(session);
+  if (resolved.startsWith(session.syncer.localesDir() + path.sep)) {
+    if (await isHandEditedCatalogue(session, resolved)) scheduleRetranslate(session);
     return [];
   }
-  if (!session.syncer.state.fileMessages.has(file)) return undefined;
-  await retranslate(session, file);
+  if (!session.syncer.state.fileMessages.has(resolved)) return undefined;
+  await retranslate(session, resolved);
   return undefined;
 }
