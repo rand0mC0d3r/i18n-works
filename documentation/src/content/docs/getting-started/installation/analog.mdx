@@ -43,7 +43,7 @@ export default defineConfig({
 
 ## Use t() in components and templates
 
-Call `t()`, `tt()` and `tauto()` directly in TypeScript fields, methods or Angular signals. To call them inside an inline `template` or external `templateUrl` file, expose the imported helper on the component class (for example `protected readonly t = t`):
+{t("Call")} `t()`, `tt()` {t("and")} `tauto()` {t("directly in TypeScript fields, methods or Angular signals. To call them inside an inline")} `template` {t("or external")} `templateUrl` {t("file, expose the imported helper on the component class (for example")} `protected readonly t = t`):
 
 ```ts title="src/app/pages/index.page.ts"
 import { Component, computed, signal } from "@angular/core";
@@ -65,11 +65,11 @@ export default class HomePage {
 }
 ```
 
-External templates referenced through `templateUrl: "./greeting.component.html"` are extracted automatically when the component class binds `t`, `tt` or `tauto`, and edits to those `.html` files re-index the owning component in dev mode.
+{t("External templates referenced through")} `templateUrl: "./greeting.component.html"` {t("are extracted automatically when the component class binds")} `t`, `tt` {t("or")} `tauto`{t(", and edits to those")} `.html` {t("files re-index the owning component in dev mode.")}
 
 ## Virtual module types
 
-Reference the built-in client declarations so TypeScript and Angular's strict template checker recognize `virtual:i18n-works`:
+{t("Reference the built-in client declarations so TypeScript and Angular's strict template checker recognize")} `virtual:i18n-works`:
 
 ```ts title="src/i18n-works-virtual.d.ts"
 /// <reference types="i18n-works/client" />
@@ -77,7 +77,7 @@ Reference the built-in client declarations so TypeScript and Angular's strict te
 
 ## Runtime locale switching
 
-With `delivery: "runtime"`, subscribe to locale changes with a signal so Angular updates templates reactively:
+{t("With")} `delivery: "runtime"`{t(", subscribe to locale changes with a signal so Angular updates templates reactively:")}
 
 ```ts
 import { DestroyRef, inject, signal } from "@angular/core";
@@ -91,7 +91,7 @@ public constructor() {
 }
 ```
 
-Read `this.locale()` inside any `computed()` that calls `t()` or `tt()`, and call `setLocale(code)` when the user selects another language.
+{t("Read")} `this.locale()` {t("inside any")} `computed()` {t("that calls")} `t()` {t("or")} `tt()`{t(", and call")} `setLocale(code)` {t("when the user selects another language.")}
 
 ## Live preview
 

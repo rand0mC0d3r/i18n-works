@@ -30,7 +30,7 @@ npm install -D @i18n-works/next i18n-works
 <Tabs>
   <TabItem label="Turbopack (default in Next.js 16)">
 
-Pass `i18nWorks()` from `@i18n-works/next/turbopack` to the top-level `turbopack` option in `next.config.mjs`:
+{t("Pass")} `i18nWorks()` {t("from")} `@i18n-works/next/turbopack` {t("to the top-level")} `turbopack` {t("option in")} `next.config.mjs`:
 
 ```js title="next.config.mjs"
 import i18nWorks from "@i18n-works/next/turbopack";
@@ -56,7 +56,7 @@ If you already configure `turbopack.rules` or `turbopack.resolveAlias`, merge th
   </TabItem>
   <TabItem label="webpack (next --webpack)">
 
-Wrap your existing Next.js config with `withI18nWorks()` from `@i18n-works/next`:
+{t("Wrap your existing Next.js config with")} `withI18nWorks()` {t("from")} `@i18n-works/next`:
 
 ```js title="next.config.mjs"
 import { withI18nWorks } from "@i18n-works/next";
@@ -112,11 +112,11 @@ export default function Home() {
 }
 ```
 
-Server Components, Client Components and Pages Router modules are ordinary TSX or JSX sources. Keep each call to one string literal.
+{t("Server Components, Client Components and Pages Router modules are ordinary TSX or JSX sources. Keep each call to one string literal.")}
 
 ## Virtual module types
 
-Reference the built-in client declarations so TypeScript recognizes `virtual:i18n-works`:
+{t("Reference the built-in client declarations so TypeScript recognizes")} `virtual:i18n-works`:
 
 ```ts title="i18n-works-virtual.d.ts"
 /// <reference types="i18n-works/client" />

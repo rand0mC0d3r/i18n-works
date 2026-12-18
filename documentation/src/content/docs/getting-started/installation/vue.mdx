@@ -50,7 +50,7 @@ createApp(App).mount("#root");
 
 ## Use t() in your components
 
-`t()` works in `<script setup>`, in a plain `<script>`, and in the template, including `{{ }}` interpolations, directive values such as `:title`, and `@` handlers:
+`t()` {t("works in")} `<script setup>`{t(", in a plain")} `<script>`{t(", and in the template, including")} `{{ }}` {t("interpolations, directive values such as")} `:title`{t(", and")} `@` {t("handlers:")}
 
 ```vue title="src/App.vue"
 <script setup>
@@ -89,7 +89,7 @@ Build delivery bakes the locale into each bundle, so there is nothing to subscri
 ## Limits
 
 - Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a `t()` string is kept as written, so `t('Tom &amp; Jerry')` has the message `Tom &amp; Jerry`. Write the character itself instead. An entity in place of a quote, such as `&quot;`, fails with a parse error. See the [adapter notes](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/vue/README.md).
-- A translation that contains `"`, `'` or `&` is escaped when it lands in a quoted attribute, such as `:title="t('Save')"`, so the output still compiles.
+- {t("A translation that contains")} `"`, `'` {t("or")} `&` {t("is escaped when it lands in a quoted attribute, such as")} `:title="t('Save')"`{t(", so the output still compiles.")}
 
 ## Live preview
 

@@ -13,14 +13,14 @@ import { t } from "virtual:i18n-works";
 
 ## Install Preact and its Vite preset
 
-`preact` 10.5.2 with `@preact/preset-vite` 2.5.0 and Vite 4.4.0 is the minimum tested combination. `preact` 10.5.0 and 10.5.1 do not build, because their `preact/jsx-runtime` export points to a file that is not in the package. Preact 11.3.0 with `@preact/preset-vite` 2.10.6 and Vite 8.4.3 is the latest tested.
+`preact` {t("10.5.2 with")} `@preact/preset-vite` {t("2.5.0 and Vite 4.4.0 is the minimum tested combination.")} `preact` {t("10.5.0 and 10.5.1 do not build, because their")} `preact/jsx-runtime` {t("export points to a file that is not in the package. Preact 11.3.0 with")} `@preact/preset-vite` {t("2.10.6 and Vite 8.4.3 is the latest tested.")}
 
 ```sh
 npm install preact
 npm install -D @preact/preset-vite
 ```
 
-These commands install the latest versions. To pin the minimum tested versions instead, run `npm install preact@10.5.2` and `npm install -D @preact/preset-vite@2.5.0`.
+{t("These commands install the latest versions. To pin the minimum tested versions instead, run")} `npm install preact@10.5.2` {t("and")} `npm install -D @preact/preset-vite@2.5.0`.
 
 ## Add the plugins
 

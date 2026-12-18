@@ -13,7 +13,7 @@ import { t } from "virtual:i18n-works";
 
 ## Install the esbuild plugin
 
-Install `i18n-works` alongside `esbuild` and import the plugin from `i18n-works/esbuild`:
+{t("Install")} `i18n-works` {t("alongside")} `esbuild` {t("and import the plugin from")} `i18n-works/esbuild`:
 
 ```sh
 npm install -D i18n-works esbuild
@@ -35,7 +35,7 @@ export default {
 
 ## Add the plugin to the build
 
-Add `i18nWorks()` to the `plugins` list. It takes no arguments, and the options come from `i18n-works.config.js`:
+{t("Add")} `i18nWorks()` {t("to the")} `plugins` {t("list. It takes no arguments, and the options come from")} `i18n-works.config.js`:
 
 ```js title="build.mjs"
 import * as esbuild from "esbuild";
@@ -66,7 +66,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 ## Scripts
 
-Add the build to `package.json`, and read `.env.local` for the keys:
+{t("Add the build to")} `package.json`{t(", and read")} `.env.local` {t("for the keys:")}
 
 ```json title="package.json"
 {
@@ -77,11 +77,11 @@ Add the build to `package.json`, and read `.env.local` for the keys:
 }
 ```
 
-Then run `npm run build`. The output is in `dist/`.
+{t("Then run")} `npm run build`. {t("The output is in")} `dist/`.
 
 ## Runtime delivery
 
-To ship every locale and switch in the browser, set `delivery: "runtime"` in `i18n-works.config.js`. Then import `setLocale` from the same virtual module:
+{t("To ship every locale and switch in the browser, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`. {t("Then import")} `setLocale` {t("from the same virtual module:")}
 
 ```js title="src/main.js"
 import { setLocale, t } from "virtual:i18n-works";

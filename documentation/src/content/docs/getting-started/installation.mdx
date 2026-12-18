@@ -46,13 +46,13 @@ bun add -D i18n-works
   </TabItem>
 </Tabs>
 
-`i18n-works` is a bundler-neutral umbrella package: it includes bundler plugins (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), the engine, browser runtime helpers, `i18n-works/client` types, and the `i18n-works` CLI. Optional framework adapters (`@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, `@i18n-works/analog`, `@i18n-works/next`) and Parcel 2 (`@i18n-works/parcel`) are installed only if you add them in step 4. See [Packages](../../reference/packages/) for what each package holds.
+`i18n-works` {t("is a bundler-neutral umbrella package: it includes bundler plugins (")} `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), {t("the engine, browser runtime helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI. Optional framework adapters (")} `@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, `@i18n-works/analog`, `@i18n-works/next`) {t("and Parcel 2 (")} `@i18n-works/parcel`) {t("are installed only if you add them in step 4. See")} [{t("Packages")}](../../reference/packages/) {t("for what each package holds.")}
 
-- Requires a supported bundler: **Vite 4.4 or later**, **esbuild 0.17 or later**, **Rollup 4.0 or later**, **webpack 5.61 or later**, **rspack 2.0 or later**, **Bun 1.2.22 or later**, **Parcel 2.9 or later** or **Turbopack (Next.js 15.3+)**. All bundler peer dependencies on `i18n-works` are optional, and `@i18n-works/compiler` parses JS/TS directly with `oxc-parser`. Vite 8 is the most tested.
-- Requires **Node.js 22.18 or later** (tested on 22.18, 24 and 26).
-- Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Parcel 2 installs `@i18n-works/parcel`, and Turbopack uses `@i18n-works/next`.
+- {t("Requires a supported bundler:")} **Vite 4.4 {t("or later")}**, **esbuild 0.17 {t("or later")}**, **Rollup 4.0 {t("or later")}**, **webpack 5.61 {t("or later")}**, **rspack 2.0 {t("or later")}**, **Bun 1.2.22 {t("or later")}**, **Parcel 2.9 {t("or later")}** {t("or")} **Turbopack (Next.js 15.3+)**. {t("All bundler peer dependencies on")} `i18n-works` {t("are optional, and")} `@i18n-works/compiler` {t("parses JS/TS directly with")} `oxc-parser`. {t("Vite 8 is the most tested.")}
+- {t("Requires")} **Node.js 22.18 {t("or later")}** ({t("tested on 22.18, 24 and 26")}).
+- {t("Your framework's Vite plugin, optional framework adapter (for Vue, Svelte, Astro, AnalogJS or Next.js), and any compiler it needs are installed in the guide for your framework in step 4. Parcel 2 installs")} `@i18n-works/parcel`{t(", and Turbopack uses")} `@i18n-works/next`.
 
-See [Framework support](../../reference/framework-support/) for the versions tested, the combinations that are not covered, and the examples.
+{t("See")} [{t("Framework support")}](../../reference/framework-support/) {t("for the versions tested, the combinations that are not covered, and the examples.")}
 
 ## 2. Add your API key
 
@@ -67,9 +67,9 @@ See [Framework support](../../reference/framework-support/) for the versions tes
 
 ## 3. Create the options file
 
-All plugin options go in an `i18n-works.config.js` file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 or Turbopack. The config file can export an object, or (with Vite) a function that receives `{ mode }` and returns one. The plugin itself takes no arguments, so `i18nWorks()` is always called as `i18nWorks()`.
+{t("All plugin options go in an")} `i18n-works.config.js` {t("file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 or Turbopack. The config file can export an object, or (with Vite) a function that receives")} `{ mode }` {t("and returns one. The plugin itself takes no arguments, so")} `i18nWorks()` {t("is always called as")} `i18nWorks()`.
 
-The example below reads keys from the environment. Run the build with `node --env-file=.env.local` so the keys in `.env.local` reach the process:
+{t("The example below reads keys from the environment. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach the process:")}
 
 ```js
 // i18n-works.config.js
@@ -86,13 +86,13 @@ export default {
 };
 ```
 
-`hosted()` returns `undefined` when its key is missing, so an unset provider is skipped instead of failing the build.
+`hosted()` {t("returns")} `undefined` {t("when its key is missing, so an unset provider is skipped instead of failing the build.")}
 
-With Vite, the config file can use `loadEnv` instead, which reads `.env.local` for you. The [Install with Vite](../installation/vite/) page shows that form.
+{t("With Vite, the config file can use")} `loadEnv` {t("instead, which reads")} `.env.local` {t("for you. The")} [{t("Install with Vite")}](../installation/vite/) {t("page shows that form.")}
 
-If `i18n-works.config.js` is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as `provder` for `provider` shows up immediately.
+{t("If")} `i18n-works.config.js` {t("is missing or invalid, the build stops with a message that says what to add or fix. Unknown option names are rejected, so a typo such as")} `provder` {t("for")} `provider` {t("shows up immediately.")}
 
-See [Plugin options](../../configuration/plugin-options/) for every option, and [Configuration examples](../../configuration/examples/) for complete setups.
+{t("See")} [{t("Plugin options")}](../../configuration/plugin-options/) {t("for every option, and")} [{t("Configuration examples")}](../../configuration/examples/) {t("for complete setups.")}
 
 ## 4. Choose a framework or a bundler
 
@@ -152,7 +152,7 @@ import { t } from "virtual:i18n-works";
 <button title={t("Save the current document")}>{t("Save")}</button>;
 ```
 
-See [Writing strings](../../how-it-works/writing-strings/) for the full set of helpers.
+{t("See")} [{t("Writing strings")}](../../how-it-works/writing-strings/) {t("for the full set of helpers.")}
 
 ## Set up with an AI agent or a script
 

@@ -13,7 +13,7 @@ import { t } from "virtual:i18n-works";
 
 ## Install the Turbopack plugin
 
-Install `@i18n-works/next` in your Next.js project (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
+{t("Install")} `@i18n-works/next` {t("in your Next.js project (add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
 ```sh
 npm install -D @i18n-works/next i18n-works
@@ -38,7 +38,7 @@ export default {
 
 ## Add the plugin to `next.config.mjs`
 
-Pass `i18nWorks()` to the top-level `turbopack` option. It takes no arguments, and all options come from `i18n-works.config.js`:
+{t("Pass")} `i18nWorks()` {t("to the top-level")} `turbopack` {t("option. It takes no arguments, and all options come from")} `i18n-works.config.js`:
 
 ```js title="next.config.mjs"
 import i18nWorks from "@i18n-works/next/turbopack";
@@ -66,7 +66,7 @@ export default {
 
 ## Virtual module types
 
-Reference the built-in client declarations so TypeScript recognizes `virtual:i18n-works`:
+{t("Reference the built-in client declarations so TypeScript recognizes")} `virtual:i18n-works`:
 
 ```ts title="i18n-works-virtual.d.ts"
 /// <reference types="i18n-works/client" />

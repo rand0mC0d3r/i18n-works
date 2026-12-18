@@ -13,7 +13,7 @@ import { t } from "virtual:i18n-works";
 
 ## Install the Parcel 2 plugin
 
-Install `@i18n-works/parcel` and `parcel` (add `i18n-works` too for provider helpers, `i18n-works/client` types, and the `i18n-works` CLI):
+{t("Install")} `@i18n-works/parcel` {t("and")} `parcel` {t("(add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
 ```sh
 npm install -D @i18n-works/parcel parcel i18n-works
@@ -66,7 +66,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 ## Scripts
 
-Add the build and dev scripts to `package.json`, and read `.env.local` for the keys:
+{t("Add the build and dev scripts to")} `package.json`{t(", and read")} `.env.local` {t("for the keys:")}
 
 ```json title="package.json"
 {
