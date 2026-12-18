@@ -5,10 +5,11 @@ icon: rspack
 ---
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
+import { t } from "virtual:i18n-works";
 
 ![Four-step Hello World setup for rspack with i18n-works](../../../../assets/i18n-works/installation/rspack.jpg)
 
-Complete [step 2](../#2-add-your-api-key) first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the [installation guide](../#1-install-the-package) apply to every bundler, so the options file is the same `i18n-works.config.js`, and you only need the rspack-specific steps on this page.
+{t("Complete")} [{t("step 2")}](../#2-add-your-api-key) {t("first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the")} [{t("installation guide")}](../#1-install-the-package) {t("apply to every bundler, so the options file is the same")} `i18n-works.config.js`{t(", and you only need the rspack-specific steps on this page.")}
 
 ## Install the rspack plugin
 
@@ -66,7 +67,7 @@ const count = 3;
 document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt("{count} files", { count })}`;
 ```
 
-Keep each `t()` call to one string literal. See [Writing strings](../../../how-it-works/writing-strings/) for the rest of the helpers.
+{t("Keep each")} `t()` {t("call to one string literal. See")} [{t("Writing strings")}](../../../how-it-works/writing-strings/) {t("for the rest of the helpers.")}
 
 ## Scripts
 
@@ -92,7 +93,7 @@ document.querySelector("#de").addEventListener("click", () => setLocale("de"));
 document.body.textContent = t("Save");
 ```
 
-See [Runtime locale switcher](../../../guides/runtime-locale-switcher/) for a full switcher.
+{t("See")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/) {t("for a full switcher.")}
 
 ## One locale per CI job
 
@@ -112,14 +113,14 @@ node --env-file=.env.local node_modules/@rspack/cli/bin/rspack.js build --watch
 
 ## Live preview
 
-Try the generated rspack example running `i18n-works/rspack` with pre-built `en`, `de`, `fr`, and `es` catalogues:
+{t("Try the generated rspack example running")} `i18n-works/rspack` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="rspack" />
 
 ## Example
 
-The [rspack example](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) in the repository builds a small page with this setup.
+{t("The")} [{t("rspack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-rspack) {t("in the repository builds a small page with this setup.")}
 
 ## Next steps
 
-Commit the generated `.i18n-works/` folder, as described in [step 5](../#5-commit-the-generated-files).
+{t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).
