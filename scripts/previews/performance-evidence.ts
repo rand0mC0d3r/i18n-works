@@ -290,7 +290,7 @@ export async function generatePerformanceEvidenceData(): Promise<PerformanceEvid
   };
 }
 
-export function performanceEvidenceJsonPath(): string {
+function performanceEvidenceJsonPath(): string {
   return path.join(REPO_ROOT, "documentation/src/data/performance-evidence.json");
 }
 
