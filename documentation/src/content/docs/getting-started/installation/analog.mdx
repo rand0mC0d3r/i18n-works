@@ -6,12 +6,18 @@ icon: analog
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import analogImg from "../../../../assets/i18n-works/installation/analog.jpg";
 
-![Four-step Hello World setup for AnalogJS with i18n-works](../../../../assets/i18n-works/installation/analog.jpg)
+<LightboxImage
+  src={analogImg}
+  alt={t("Four-step Hello World setup for AnalogJS with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. AnalogJS compiles Angular components from disk through")} `@analogjs/vite-plugin-angular`{t(", which discards pre-compilation Vite transforms.")} `@i18n-works/analog` {t("replaces the default Vite plugin, extracts")} `t()`, `tt()` {t("and")} `tauto()` {t("calls from TypeScript and Angular component templates, and rewrites the compiled JavaScript after Angular emits it.")}
 
-## Install the adapter
+<h2 id="install-the-adapter">{t("Install the adapter")}</h2>
 
 {t("Install")} `i18n-works` {t("and the AnalogJS adapter:")}
 
@@ -21,7 +27,7 @@ npm install -D i18n-works @i18n-works/analog
 
 {t("Tested with")} `@analogjs/platform` {t("3.1.0,")} `@analogjs/vite-plugin-angular` {t("3.1.0,")} `@angular/core` {t("22.3.3, TypeScript 6.0.3 and Vite 8.4.3 on Node.js 22.18 or later.")}
 
-## Configure Vite
+<h2 id="configure-vite">{t("Configure Vite")}</h2>
 
 {t("Use")} `@i18n-works/analog` {t("in")} `vite.config.ts` {t("instead of the default")} `i18n-works` {t("Vite plugin:")}
 
@@ -41,7 +47,7 @@ export default defineConfig({
 
 {t("All options live in")} `i18n-works.config.js` {t("at the project root. Call")} `i18nWorks()` {t("with no arguments.")}
 
-## Use t() in components and templates
+<h2 id="use-t-in-components-and-templates">{t("Use t() in components and templates")}</h2>
 
 {t("Call")} `t()`, `tt()` {t("and")} `tauto()` {t("directly in TypeScript fields, methods or Angular signals. To call them inside an inline")} `template` {t("or external")} `templateUrl` {t("file, expose the imported helper on the component class (for example")} `protected readonly t = t`):
 
@@ -67,7 +73,7 @@ export default class HomePage {
 
 {t("External templates referenced through")} `templateUrl: "./greeting.component.html"` {t("are extracted automatically when the component class binds")} `t`, `tt` {t("or")} `tauto`{t(", and edits to those")} `.html` {t("files re-index the owning component in dev mode.")}
 
-## Virtual module types
+<h2 id="virtual-module-types">{t("Virtual module types")}</h2>
 
 {t("Reference the built-in client declarations so TypeScript and Angular's strict template checker recognize")} `virtual:i18n-works`:
 
@@ -75,7 +81,7 @@ export default class HomePage {
 /// <reference types="i18n-works/client" />
 ```
 
-## Runtime locale switching
+<h2 id="runtime-locale-switching">{t("Runtime locale switching")}</h2>
 
 {t("With")} `delivery: "runtime"`{t(", subscribe to locale changes with a signal so Angular updates templates reactively:")}
 
@@ -93,12 +99,12 @@ public constructor() {
 
 {t("Read")} `this.locale()` {t("inside any")} `computed()` {t("that calls")} `t()` {t("or")} `tt()`{t(", and call")} `setLocale(code)` {t("when the user selects another language.")}
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated AnalogJS + Angular + Vite example running")} `i18n-works` {t("with")} `en`, `de`, `fr`, {t("and")} `es` {t("runtime locale switching:")}
 
 <ExamplePreview example="analog" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("AnalogJS example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-analog) {t("demonstrates TypeScript calls, inline templates, external")} `templateUrl` {t("files, build delivery (")} `build:de` {t(") and runtime delivery (")} `build:runtime` {t(") using an offline deterministic provider.")}

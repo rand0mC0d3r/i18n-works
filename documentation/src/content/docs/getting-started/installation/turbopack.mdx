@@ -6,12 +6,18 @@ icon: turbopack
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import turbopackImg from "../../../../assets/i18n-works/installation/turbopack.jpg";
 
-![Four-step Hello World setup for Turbopack with i18n-works](../../../../assets/i18n-works/installation/turbopack.jpg)
+<LightboxImage
+  src={turbopackImg}
+  alt={t("Four-step Hello World setup for Turbopack with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("step 2")}](../#2-add-your-api-key) {t("first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the")} [{t("installation guide")}](../#1-install-the-package) {t("apply to every bundler, so the options file is the same")} `i18n-works.config.js`{t(", and you only need the Turbopack steps on this page.")}
 
-## Install the Turbopack plugin
+<h2 id="install-the-turbopack-plugin">{t("Install the Turbopack plugin")}</h2>
 
 {t("Install")} `@i18n-works/next` {t("in your Next.js project (add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
@@ -21,7 +27,7 @@ npm install -D @i18n-works/next i18n-works
 
 {t("Requires Next.js 15.3 or later (where the top-level")} `turbopack` {t("config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.")}
 
-## Create the options file
+<h2 id="create-the-options-file">{t("Create the options file")}</h2>
 
 {t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Include")} `app/**` {t("or")} `pages/**` {t("if your Next.js files do not live under")} `src/`{t(". Turbopack has no loader for this file, so the plugin loads it with Node's own module loader (plain ES module code only):")}
 
@@ -36,7 +42,7 @@ export default {
 };
 ```
 
-## Add the plugin to `next.config.mjs`
+<h2 id="add-the-plugin-to-nextconfigmjs">{t("Add the plugin to")} <code>next.config.mjs</code></h2>
 
 {t("Pass")} `i18nWorks()` {t("to the top-level")} `turbopack` {t("option. It takes no arguments, and all options come from")} `i18n-works.config.js`:
 
@@ -64,7 +70,7 @@ export default {
 };
 ```
 
-## Virtual module types
+<h2 id="virtual-module-types">{t("Virtual module types")}</h2>
 
 {t("Reference the built-in client declarations so TypeScript recognizes")} `virtual:i18n-works`:
 
@@ -72,7 +78,7 @@ export default {
 /// <reference types="i18n-works/client" />
 ```
 
-## Use t() in your code
+<h2 id="use-t-in-your-code">{t("Use t() in your code")}</h2>
 
 ```tsx title="app/page.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -89,7 +95,7 @@ export default function Home() {
 
 {t("Server Components, Client Components and Pages Router modules are ordinary TSX or JSX sources. Keep each")} `t()` {t("call to one string literal. See")} [{t("Writing strings")}](../../../how-it-works/writing-strings/) {t("for the rest of the helpers.")}
 
-## Scripts and cold builds
+<h2 id="scripts-and-cold-builds">{t("Scripts and cold builds")}</h2>
 
 {t("Because Turbopack's Rust filesystem graph resolves")} `.i18n-works/locales/*.json` {t("imports against files present when the build starts, commit")} `.i18n-works/` {t("(or populate it once by calling")} `translate()` {t("from")} `i18n-works/cli` {t("or pressing")} `t` {t("in")} `npx i18n-works browse`{t(") before your first")} `next build` {t("on a clean checkout:")}
 
@@ -105,24 +111,24 @@ export default function Home() {
 
 {t("Next.js loads")} `.env.local` {t("automatically, so provider keys placed there are available during")} `next dev` {t("and")} `next build`.
 
-## Runtime delivery
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 
 {t("To switch languages in Client Components without rebuilding per locale, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`{t(". Turbopack emits each")} `.i18n-works/locales/<locale>.json` {t("catalogue into its own lazy chunk, and Client Components can subscribe with")} `subscribe()` {t("and call")} `setLocale()`{t(". See")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/) {t("for a full switcher.")}
 
-## Watch mode
+<h2 id="watch-mode">{t("Watch mode")}</h2>
 
 `next dev` {t("(Turbopack) registers")} `.i18n-works/locales/<locale>.json` {t("and")} `i18n-works.config.js` {t("via")} `this.addDependency()`{t(". Editing a catalogue file or")} `i18n-works.config.js` {t("triggers a rebuild and reloads the options automatically.")}
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Next.js App Router + Turbopack example running")} `@i18n-works/next/turbopack` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="turbopack" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Turbopack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) {t("in the repository builds a Next.js 16 App Router page with Turbopack and committed English and German catalogues.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

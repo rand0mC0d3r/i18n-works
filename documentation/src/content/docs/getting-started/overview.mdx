@@ -5,14 +5,17 @@ icon: information
 ---
 
 import { t } from "virtual:i18n-works";
+import { Aside } from "@astrojs/starlight/components";
+import LightboxImage from "../../../components/LightboxImage.astro";
+import flowImg from "../../../assets/i18n-works/flow.jpg";
 
 **{t("Build/Run-time localization for")} `t()` {t("strings.")}** {t("Wrap user-facing copy in")} `t("...")` {t("imported from")} `virtual:i18n-works`. {t("The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus:")} `tauto()` {t("and")} `tpick()` {t("helpers for context-aware and conditional translations.")}
 
-:::caution[Beta]
+<Aside type="caution" title={t("Beta")}>
 {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](../../reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
-:::
+</Aside>
 
-## TL;DR
+<h2 id="tldr">{t("TL;DR")}</h2>
 
 {t("The plugin extracts the strings passed to the exposed functions (like")} `t()`, `tt()`, `tauto()`, {t("and")} `tpick()`), {t("assigns stable IDs, and translates them with your chosen AI provider. Use the build or runtime delivery mode to get localized bundles.")}
 
@@ -60,9 +63,13 @@ tpick(
 
 {t("See")} [{t("Writing strings")}](../../how-it-works/writing-strings/) {t("for the details of each helper.")}
 
-## Overview
+<h2 id="overview">{t("Overview")}</h2>
 
-![Flow from source strings through extract, identify, translate and transform to the delivery bundles](../../../assets/i18n-works/flow.jpg)
+<LightboxImage
+  src={flowImg}
+  alt={t("Flow from source strings through extract, identify, translate and transform to the delivery bundles")}
+  loading="eager"
+/>
 
 ```mermaid
 flowchart LR

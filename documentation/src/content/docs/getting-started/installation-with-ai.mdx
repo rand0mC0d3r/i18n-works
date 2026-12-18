@@ -5,8 +5,14 @@ icon: star
 ---
 
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../components/LightboxImage.astro";
+import installationWithAiImg from "../../../assets/i18n-works/installation-with-ai.jpg";
 
-![Four-step AI-assisted installation flow: paste prompt, pick locales, generate config and templates, then add your API key and build](../../../assets/i18n-works/installation-with-ai.jpg)
+<LightboxImage
+  src={installationWithAiImg}
+  alt={t("Four-step AI-assisted installation flow: paste prompt, pick locales, generate config and templates, then add your API key and build")}
+  loading="eager"
+/>
 
 {t("Open your AI coding agent in the root of your project (React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components or plain TypeScript), then paste the prompt below into its chat. The agent reads the package's agent reference, installs the right packages for your framework and bundler, asks which languages you want translated, and writes the configuration files. Answer its language question in the chat. It follows the same steps as")} [{t("Installation")}](../../getting-started/installation/).
 

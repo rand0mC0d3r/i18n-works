@@ -6,12 +6,18 @@ icon: download
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../components/LightboxImage.astro";
+import installationOverviewImg from "../../../assets/i18n-works/installation-overview.jpg";
 
-![Five-step installation flow for i18n-works across frameworks and bundlers](../../../assets/i18n-works/installation-overview.jpg)
+<LightboxImage
+  src={installationOverviewImg}
+  alt={t("Five-step installation flow for i18n-works across frameworks and bundlers")}
+  loading="eager"
+/>
 
 {t("Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses")} `@i18n-works/next`{t(", and AnalogJS uses")} `@i18n-works/analog`{t("), while a bundler guide adds the plugin for that bundler directly.")}
 
-## 1. Install the package
+<h2 id="1-install-the-package">{t("1. Install the package")}</h2>
 
 {t("In your project, run the command for your package manager:")}
 
@@ -54,7 +60,7 @@ bun add -D i18n-works
 
 {t("See")} [{t("Framework support")}](../../reference/framework-support/) {t("for the versions tested, the combinations that are not covered, and the examples.")}
 
-## 2. Add your API key
+<h2 id="2-add-your-api-key">{t("2. Add your API key")}</h2>
 
 {t("Put the key in")} `.env.local` {t("and keep that file out of git:")}
 
@@ -65,7 +71,7 @@ bun add -D i18n-works
 | Gemini | `GEMINI_API_KEY` |
 | {t("Other services")} | {t("See")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/) |
 
-## 3. Create the options file
+<h2 id="3-create-the-options-file">{t("3. Create the options file")}</h2>
 
 {t("All plugin options go in an")} `i18n-works.config.js` {t("file in the project root. Every bundler reads this file, so the options are the same whether you use Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 or Turbopack. The config file can export an object, or (with Vite) a function that receives")} `{ mode }` {t("and returns one. The plugin itself takes no arguments, so")} `i18nWorks()` {t("is always called as")} `i18nWorks()`.
 
@@ -94,11 +100,11 @@ export default {
 
 {t("See")} [{t("Plugin options")}](../../configuration/plugin-options/) {t("for every option, and")} [{t("Configuration examples")}](../../configuration/examples/) {t("for complete setups.")}
 
-## 4. Choose a framework or a bundler
+<h2 id="4-choose-a-framework-or-a-bundler">{t("4. Choose a framework or a bundler")}</h2>
 
 {t("Pick the guide that matches your project. Frameworks and bundlers are separate choices: a framework guide adds its own Vite plugin to the Vite build, and a bundler guide adds the plugin for that bundler. Each guide covers one setup.")}
 
-### Install by framework
+<h3 id="install-by-framework">{t("Install by framework")}</h3>
 
 | {t("Framework")} | {t("Guide")} | {t("Example")} |
 | ---------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -117,13 +123,13 @@ export default {
 
 {t("Most Vite framework guides add")} `i18nWorks()` {t("to the Vite")} `plugins` {t("array before the framework's plugin, then import")} `t` {t("from")} `virtual:i18n-works` {t("in your components. AnalogJS places")} `i18nWorks()` {t("from")} `@i18n-works/analog` {t("after")} `angular()`{t(", and Next.js wraps")} `next.config.mjs` {t("with")} `withI18nWorks()` {t("from")} `@i18n-works/next` {t("using webpack.")}
 
-### CMS integrations
+<h3 id="cms-integrations">{t("CMS integrations")}</h3>
 
 | CMS | {t("Guide")} | {t("Use it when")} |
 | --- | --- | --- |
 | WordPress | [WordPress REST API](./cms-wordpress/) | {t("A JavaScript frontend reads posts or pages from an existing WordPress REST API without PHP tooling.")} |
 
-### Install by bundler
+<h3 id="install-by-bundler">{t("Install by bundler")}</h3>
 
 | {t("Bundler")} | {t("Guide")} | {t("Use it when")} | {t("Example")} |
 | --- | --- | --- | --- |
@@ -140,7 +146,7 @@ export default {
 
 {t("If TypeScript reports that")} `virtual:i18n-works` {t("cannot be found, add")} `/// <reference types="i18n-works/client" />` {t("in a")} `.d.ts` {t("file (or")} `"types": ["i18n-works/client"]` {t("in")} `tsconfig.json`{t("). To let visitors switch languages in the browser, see")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
 
-## 5. Commit the generated files
+<h2 id="5-commit-the-generated-files">{t("5. Commit the generated files")}</h2>
 
 {t("The build writes")} `.i18n-works/` {t("(registry and catalogues). Commit it so existing translations are reused instead of requested again.")} ✅
 
@@ -154,11 +160,11 @@ import { t } from "virtual:i18n-works";
 
 {t("See")} [{t("Writing strings")}](../../how-it-works/writing-strings/) {t("for the full set of helpers.")}
 
-## Set up with an AI agent or a script
+<h2 id="set-up-with-an-ai-agent-or-a-script">{t("Set up with an AI agent or a script")}</h2>
 
 {t("To let an AI coding agent or a bundled install script do steps 1 to 3, see")} [{t("Installation with AI")}](../installation-with-ai/).
 
-## Try the bundled examples
+<h2 id="try-the-bundled-examples">{t("Try the bundled examples")}</h2>
 
 {t("The React example,")} [`examples/framework-react/`](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react){t(", is a separate project with its own")} `package.json`{t(". It installs")} `i18n-works` {t("from this repository with")} `file:../../packages/i18n-works`{t(", so build the workspace from the repository root first:")}
 

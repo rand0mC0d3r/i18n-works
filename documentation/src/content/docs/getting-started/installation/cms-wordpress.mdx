@@ -5,12 +5,18 @@ icon: wordpress
 ---
 
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import cmsWordpressImg from "../../../../assets/i18n-works/installation/cms-wordpress.jpg";
 
-![Four-step setup for reading WordPress REST content alongside i18n-works](../../../../assets/i18n-works/installation/cms-wordpress.jpg)
+<LightboxImage
+  src={cmsWordpressImg}
+  alt={t("Four-step setup for reading WordPress REST content alongside i18n-works")}
+  loading="eager"
+/>
 
 {t("Use")} `@i18n-works/cms-wordpress` {t("when a JavaScript frontend reads content from an existing WordPress REST API. This package is framework-neutral and does not install or run PHP.")}
 
-## Install
+<h2 id="install">{t("Install")}</h2>
 
 {t("From the JavaScript project root:")}
 
@@ -26,7 +32,7 @@ node install-i18n-works.mjs --cms wordpress
 
 {t("Use the package manager and bundler guide for the frontend framework. The CMS package only provides the REST client.")}
 
-## Configure WordPress
+<h2 id="configure-wordpress">{t("Configure WordPress")}</h2>
 
 ```ts
 import { createWordPressRestClient } from "@i18n-works/cms-wordpress";
@@ -38,7 +44,7 @@ export const wordpress = createWordPressRestClient({
 
 {t("For public content, the WordPress REST API must be reachable from the frontend. For browser requests to another origin, configure CORS on WordPress. Keep private tokens out of browser code.")}
 
-## Read content
+<h2 id="read-content">{t("Read content")}</h2>
 
 ```ts
 const posts = await wordpress.getPosts({

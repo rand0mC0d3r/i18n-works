@@ -6,14 +6,20 @@ icon: astro
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import astroImg from "../../../../assets/i18n-works/installation/astro.jpg";
 
-![Four-step Hello World setup for Astro with i18n-works](../../../../assets/i18n-works/installation/astro.jpg)
+<LightboxImage
+  src={astroImg}
+  alt={t("Four-step Hello World setup for Astro with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Astro part of step 4.")}
 
 {t("Astro 7.0.0 is the minimum tested version.")}
 
-## Install the Astro adapter and compiler
+<h2 id="install-the-astro-adapter-and-compiler">{t("Install the Astro adapter and compiler")}</h2>
 
 {t("Astro 7 does not install the compiler that parses")} `.astro` {t("files, so install")} `@i18n-works/astro` {t("and")} `@astrojs/compiler` {t("yourself (4.0.0 is tested). The plugin loads the Astro adapter automatically when it parses a")} `.astro` {t("file, and reports whichever package is missing.")}
 
@@ -21,7 +27,7 @@ import { t } from "virtual:i18n-works";
 npm install -D @i18n-works/astro @astrojs/compiler
 ```
 
-## Add the plugin
+<h2 id="add-the-plugin">{t("Add the plugin")}</h2>
 
 {t("Astro takes Vite plugins through")} `astro.config`. {t("You do not need a framework Vite plugin.")}
 
@@ -36,7 +42,7 @@ export default defineConfig({
 });
 ```
 
-## Use t() in your pages
+<h2 id="use-t-in-your-pages">{t("Use t() in your pages")}</h2>
 
 ```astro title="src/pages/index.astro"
 ---
@@ -52,7 +58,7 @@ import { t } from "virtual:i18n-works";
 
 {t("Build with")} `astro build` ({t("or run")} `astro dev`). {t("Do not run")} `vite build` {t("on an Astro project, because it cannot find the page entry.")}
 
-## Values and plurals
+<h2 id="values-and-plurals">{t("Values and plurals")}</h2>
 
 {t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
@@ -70,16 +76,16 @@ const count = 3;
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Astro + Vite example running")} `i18n-works` {t("with")} `en`, `de`, `fr`, {t("and")} `es` {t("runtime locale switching:")}
 
 <ExamplePreview example="astro" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Astro example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-astro) {t("in the repository uses this setup. It uses an offline fake provider, so it builds without an API key.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

@@ -6,12 +6,18 @@ icon: parcel
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import parcelImg from "../../../../assets/i18n-works/installation/parcel.jpg";
 
-![Four-step Hello World setup for Parcel 2 with i18n-works](../../../../assets/i18n-works/installation/parcel.jpg)
+<LightboxImage
+  src={parcelImg}
+  alt={t("Four-step Hello World setup for Parcel 2 with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("step 2")}](../#2-add-your-api-key) {t("first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the")} [{t("installation guide")}](../#1-install-the-package) {t("apply to every bundler, so the options file is the same")} `i18n-works.config.js`{t(", and you only need the Parcel 2 steps on this page.")}
 
-## Install the Parcel 2 plugin
+<h2 id="install-the-parcel-2-plugin">{t("Install the Parcel 2 plugin")}</h2>
 
 {t("Install")} `@i18n-works/parcel` {t("and")} `parcel` {t("(add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
@@ -21,7 +27,7 @@ npm install -D @i18n-works/parcel parcel i18n-works
 
 {t("Requires Parcel 2.9 or later and Node.js 22.18 or later. If your package manager resolves")} `@lezer/lr` `1.4.14` {t("under")} `@parcel/core` `2.16.x`{t(", pin")} `"overrides": { "@lezer/lr": "1.4.13" }` {t("in")} `package.json` {t("(see")} [{t("Version notes")}](../../../reference/version-notes/){t(").")}
 
-## Create the options file
+<h2 id="create-the-options-file">{t("Create the options file")}</h2>
 
 {t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Parcel 2 has no loader for this file, so the plugin loads it with Node's own module loader. The file must be plain ES module code, and it can import only installed packages. Run the build with")} `node --env-file=.env.local` {t("so the keys in")} `.env.local` {t("reach")} `process.env`:
 
@@ -35,7 +41,7 @@ export default {
 };
 ```
 
-## Add the plugin to `.parcelrc`
+<h2 id="add-the-plugin-to-parcelrc">{t("Add the plugin to")} <code>.parcelrc</code></h2>
 
 {t("Create")} `.parcelrc` {t("in the project root so Parcel resolves")} `virtual:i18n-works` {t("and runs the i18n-works transformer before its default JavaScript/TypeScript transformer:")}
 
@@ -51,7 +57,7 @@ export default {
 
 {t("Parcel 2.9+ allows relative plugin paths in the project's")} `.parcelrc` {t("without requiring separate")} `parcel-resolver-*` / `parcel-transformer-*` {t("package names. You can also generate the same object programmatically with")} `i18nWorks().parcelrc(process.cwd())` {t("from")} `@i18n-works/parcel`.
 
-## Use t() in your code
+<h2 id="use-t-in-your-code">{t("Use t() in your code")}</h2>
 
 ```js title="src/main.js"
 import { t, tt } from "virtual:i18n-works";
@@ -64,7 +70,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 {t("Keep each")} `t()` {t("call to one string literal. See")} [{t("Writing strings")}](../../../how-it-works/writing-strings/) {t("for the rest of the helpers.")}
 
-## Scripts
+<h2 id="scripts">{t("Scripts")}</h2>
 
 {t("Add the build and dev scripts to")} `package.json`{t(", and read")} `.env.local` {t("for the keys:")}
 
@@ -77,7 +83,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 }
 ```
 
-## Runtime delivery
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 
 {t("To ship every locale and switch in the browser, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`{t(". Parcel splits each")} `.i18n-works/locales/<locale>.json` {t("catalogue into its own lazy chunk. Import")} `setLocale` {t("from the same virtual module:")}
 
@@ -90,7 +96,7 @@ document.body.textContent = t("Save");
 
 {t("See")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/) {t("for a full switcher.")}
 
-## One locale per CI job
+<h2 id="one-locale-per-ci-job">{t("One locale per CI job")}</h2>
 
 {t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and pass")} `--dist-dir dist/$I18N_WORKS_LOCALE` {t("to")} `parcel build`{t(". Both the resolver and transformer register")} `I18N_WORKS_LOCALE` {t("as an environment invalidation key so Parcel's cache refreshes automatically. See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
@@ -98,20 +104,20 @@ document.body.textContent = t("Save");
 I18N_WORKS_LOCALE=de node --env-file=.env.local node_modules/parcel/lib/bin.js build index.html --dist-dir dist/de
 ```
 
-## Watch mode
+<h2 id="watch-mode">{t("Watch mode")}</h2>
 
 `parcel index.html` {t("and")} `parcel watch index.html` {t("rebuild when source files,")} `.i18n-works/locales/<locale>.json`{t(", or")} `i18n-works.config.js` {t("change. A change to")} `i18n-works.config.js` {t("reloads the options automatically, and a hand edit to a catalogue file is kept as that locale's translation on the next rebuild.")}
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Parcel 2 example running")} `@i18n-works/parcel` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="parcel" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Parcel 2 example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-parcel) {t("in the repository builds a small page with this setup.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

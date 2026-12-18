@@ -21,7 +21,8 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
+import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
+import { t } from "virtual:i18n-works";
 
 import InstallBuilder from "../../components/InstallBuilder.astro";
 import LandingCta from "../../components/LandingCta.astro";
@@ -33,18 +34,18 @@ import StackCard from "../../components/StackCard.astro";
 
 <div class="landing-top-row not-content">
   <LatestEdition />
-  <ul class="landing-highlights" aria-label="Key capabilities">
+  <ul class="landing-highlights" aria-label={t("Key capabilities")}>
     <li>
-      <strong>8</strong> bundlers
+      <strong>8</strong> {t("bundlers")}
     </li>
     <li>
-      <strong>13</strong> tested frameworks · <strong>5</strong> adapters
+      <strong>13</strong> {t("tested frameworks")} · <strong>5</strong> {t("adapters")}
     </li>
     <li>
-      <strong>Build</strong> &amp; <strong>runtime</strong> delivery
+      <strong>{t("Build")}</strong> &amp; <strong>{t("runtime")}</strong> {t("delivery")}
     </li>
     <li>
-      <strong>Committed</strong> <code>.i18n-works/</code> cache
+      <strong>{t("Committed")}</strong> <code>.i18n-works/</code> {t("cache")}
     </li>
   </ul>
 </div>
@@ -53,75 +54,75 @@ import StackCard from "../../components/StackCard.astro";
 
 <PerformanceEvidence />
 
-:::caution[Beta]
-Configuration options and `.i18n-works/` file formats are meant to stay stable, but review the [known limitations](./reference/known-limitations/) before shipping to production. Pin the version while in beta.
-:::
+<Aside type="caution" title={t("Beta")}>
+  {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](./reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
+</Aside>
 
 <InstallBuilder />
 
 <ShowcaseCarousel />
 
-## Bundlers
+<h2 id="bundlers">{t("Bundlers")}</h2>
 
-Each bundler has its own plugin, and all of them share the same engine and `i18n-works.config.js`. Click any card to open its setup guide.
+{t("Each bundler has its own plugin, and all of them share the same engine and")} `i18n-works.config.js`. {t("Click any card to open its setup guide.")}
 
 <div class="stack-grid not-content">
   <StackCard title="Vite" icon="vite" badge="4.4 – 8.4" href="./getting-started/installation/vite/">
-    Tested with Vite 4.4.0 to 8.4.4. Import from <code>i18n-works/vite</code>.
+    {t("Tested with Vite 4.4.0 to 8.4.4. Import from")} <code>i18n-works/vite</code>.
   </StackCard>
   <StackCard title="Bun" icon="bun" badge="1.2.22+" href="./getting-started/installation/bun/">
-    Requires Bun 1.2.22 or later with <code>Bun.build</code>. Import from <code>i18n-works/bun</code>.
+    {t("Requires Bun 1.2.22 or later with")} <code>Bun.build</code>. {t("Import from")} <code>i18n-works/bun</code>.
   </StackCard>
   <StackCard title="esbuild" icon="esbuild" badge="0.17+" href="./getting-started/installation/esbuild/">
-    Requires esbuild 0.17.0 or later (tested against 0.28). Import from <code>i18n-works/esbuild</code>.
+    {t("Requires esbuild 0.17.0 or later (tested against 0.28). Import from")} <code>i18n-works/esbuild</code>.
   </StackCard>
   <StackCard title="Parcel 2" icon="parcel" badge="2.9+" href="./getting-started/installation/parcel/">
-    Requires Parcel 2.9 or later, through <code>@i18n-works/parcel</code>. Tested against 2.16.4.
+    {t("Requires Parcel 2.9 or later, through")} <code>@i18n-works/parcel</code>. {t("Tested against 2.16.4.")}
   </StackCard>
   <StackCard title="Rollup" icon="rollup" badge="4.0+" href="./getting-started/installation/rollup/">
-    Requires Rollup 4.0.0 or later (tested against 4.71). Import from <code>i18n-works/rollup</code>.
+    {t("Requires Rollup 4.0.0 or later (tested against 4.71). Import from")} <code>i18n-works/rollup</code>.
   </StackCard>
   <StackCard title="rspack" icon="rspack" badge="2.0+" href="./getting-started/installation/rspack/">
-    Requires rspack 2.0.0 or later (tested against 2.3.7). Import from <code>i18n-works/rspack</code>.
+    {t("Requires rspack 2.0.0 or later (tested against 2.3.7). Import from")} <code>i18n-works/rspack</code>.
   </StackCard>
   <StackCard title="Turbopack" icon="turbopack" badge="Next 15.3+" href="./getting-started/installation/turbopack/">
-    Requires Next.js 15.3+ (default in Next.js 16), through <code>@i18n-works/next/turbopack</code>.
+    {t("Requires Next.js 15.3+ (default in Next.js 16), through")} <code>@i18n-works/next/turbopack</code>.
   </StackCard>
   <StackCard title="webpack" icon="webpack" badge="5.61+" href="./getting-started/installation/webpack/">
-    Requires webpack 5.61.0 or later (tested against 5.113). Import from <code>i18n-works/webpack</code>.
+    {t("Requires webpack 5.61.0 or later (tested against 5.113). Import from")} <code>i18n-works/webpack</code>.
   </StackCard>
 </div>
 
-## Frameworks
+<h2 id="frameworks">{t("Frameworks")}</h2>
 
-Framework support is separate from bundler support. These 13 frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Five have dedicated adapters (Vue, Svelte, Astro, AnalogJS, and Next.js); the remaining eight use standard JS/TS/JSX parsing with no framework-specific adapter.
+{t("Framework support is separate from bundler support. These 13 frameworks were tested with the bundler builds listed in")} [{t("framework support")}](./reference/framework-support/). {t("Five have dedicated adapters (Vue, Svelte, Astro, AnalogJS, and Next.js); the remaining eight use standard JS/TS/JSX parsing with no framework-specific adapter.")}
 
 <div class="stack-grid stack-grid-frameworks not-content">
   <StackCard title="AnalogJS" icon="analog" badge="3.1.0" href="./getting-started/installation/analog/">
-    Tested with AnalogJS 3.1.0 and Angular 22.3.3 on Vite 8.4.3.
+    {t("Tested with AnalogJS 3.1.0 and Angular 22.3.3 on Vite 8.4.3.")}
   </StackCard>
   <StackCard title="Astro" icon="astro" badge="7.0 – 7.5" href="./getting-started/installation/astro/">
-    Tested with Astro 7.0.0 to 7.5.1.
+    {t("Tested with Astro 7.0.0 to 7.5.1.")}
   </StackCard>
   <StackCard title="Lit" icon="web-components" badge="3.3.3" href="./reference/framework-support/">
-    Tested with Vite, no framework plugin needed.
+    {t("Tested with Vite, no framework plugin needed.")}
   </StackCard>
   <StackCard title="Next.js" icon="next" badge="15+" href="./getting-started/installation/next/">
-    Supported via <code>@i18n-works/next</code> with webpack or Turbopack (<code>@i18n-works/next/turbopack</code>).
+    {t("Supported via")} <code>@i18n-works/next</code> {t("with webpack or Turbopack (")}<code>@i18n-works/next/turbopack</code>).
   </StackCard>
   <StackCard
-    title="Plain TypeScript"
+    title={t("Plain TypeScript")}
     icon="typescript"
     badge="TS 7.0.2"
     href="./getting-started/installation/typescript/"
   >
-    Tested with Vite and TypeScript 7.0.2.
+    {t("Tested with Vite and TypeScript 7.0.2.")}
   </StackCard>
   <StackCard title="Preact" icon="preact" badge="10.5 – 11.3" href="./getting-started/installation/preact/">
-    Tested with Preact 10.5.2 to 11.3.0.
+    {t("Tested with Preact 10.5.2 to 11.3.0.")}
   </StackCard>
   <StackCard title="React" icon="react" badge="19.0 – 19.3" href="./getting-started/installation/react/">
-    Tested with React 19.0.0 to 19.3.1.
+    {t("Tested with React 19.0.0 to 19.3.1.")}
   </StackCard>
   <StackCard
     title="React Router 8"
@@ -129,13 +130,13 @@ Framework support is separate from bundler support. These 13 frameworks were tes
     badge="8.5.4"
     href="./getting-started/installation/react-router/"
   >
-    Tested with React Router 8.5.4.
+    {t("Tested with React Router 8.5.4.")}
   </StackCard>
   <StackCard title="Solid" icon="solid" badge="1.9.16 – 1.9.20" href="./getting-started/installation/solid/">
-    Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.
+    {t("Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.")}
   </StackCard>
   <StackCard title="Svelte" icon="svelte" badge="5.0 – 5.61" href="./getting-started/installation/svelte/">
-    Tested with Svelte 5.0.0 to 5.61.0.
+    {t("Tested with Svelte 5.0.0 to 5.61.0.")}
   </StackCard>
   <StackCard
     title="TanStack Start"
@@ -143,10 +144,10 @@ Framework support is separate from bundler support. These 13 frameworks were tes
     badge="1.170.1"
     href="./getting-started/installation/tanstack-start/"
   >
-    Tested with TanStack Start 1.170.1.
+    {t("Tested with TanStack Start 1.170.1.")}
   </StackCard>
   <StackCard title="Vue" icon="vue" badge="3.5.47" href="./getting-started/installation/vue/">
-    Tested with Vue 3.5.47 and <code>@vitejs/plugin-vue</code> 6.1.1.
+    {t("Tested with Vue 3.5.47 and")} <code>@vitejs/plugin-vue</code> 6.1.1.
   </StackCard>
   <StackCard
     title="Web Components"
@@ -154,107 +155,101 @@ Framework support is separate from bundler support. These 13 frameworks were tes
     badge="Vite"
     href="./getting-started/installation/web-components/"
   >
-    Tested with Vite, no framework plugin needed.
+    {t("Tested with Vite, no framework plugin needed.")}
   </StackCard>
 </div>
 
-## CMS integrations
+<h2 id="cms-integrations">{t("CMS integrations")}</h2>
 
-Fetch headless CMS content alongside i18n-works UI strings without tying your frontend to server-side CMS tooling.
+{t("Fetch headless CMS content alongside i18n-works UI strings without tying your frontend to server-side CMS tooling.")}
 
 <div class="stack-grid not-content">
   <StackCard
     title="WordPress REST"
     icon="wordpress"
-    badge="No PHP"
+    badge={t("No PHP")}
     href="./getting-started/installation/cms-wordpress/"
   >
-    Framework-neutral REST client (<code>@i18n-works/cms-wordpress</code>) for posts, pages and custom endpoints without
-    PHP tooling.
+    {t("Framework-neutral REST client (")}<code>@i18n-works/cms-wordpress</code>{t(") for posts, pages and custom endpoints without PHP tooling.")}
   </StackCard>
 </div>
 
-## AI providers
+<h2 id="ai-providers">{t("AI providers")}</h2>
 
-Every provider translates only new or changed strings in parallel batches with retries and validation. Pick a native API, any OpenAI-compatible service, a keyless local runtime, fallback chains, or your own custom provider.
+{t("Every provider translates only new or changed strings in parallel batches with retries and validation. Pick a native API, any OpenAI-compatible service, a keyless local runtime, fallback chains, or your own custom provider.")}
 
 <div class="stack-grid not-content">
   <StackCard
     title="Anthropic (Claude)"
     icon="star"
-    badge="Native API"
+    badge={t("Native API")}
     docId="providers/choosing-a-provider"
     href="./providers/choosing-a-provider/"
   >
-    Native <code>AnthropicProvider</code> and <code>hosted(HostedService.Anthropic, ...)</code> preset for Claude
-    models.
+    {t("Native")} <code>AnthropicProvider</code> {t("and")} <code>hosted(HostedService.Anthropic, ...)</code> {t("preset for Claude models.")}
   </StackCard>
   <StackCard
-    title="Google Gemini"
+    title={t("Google Gemini")}
     icon="rocket"
-    badge="Native API"
+    badge={t("Native API")}
     docId="providers/choosing-a-provider"
     href="./providers/choosing-a-provider/"
   >
-    Native <code>GeminiProvider</code> and <code>hosted(HostedService.Gemini, ...)</code> preset for Gemini models.
+    {t("Native")} <code>GeminiProvider</code> {t("and")} <code>hosted(HostedService.Gemini, ...)</code> {t("preset for Gemini models.")}
   </StackCard>
   <StackCard
-    title="OpenAI &amp; hosted APIs"
+    title={t("OpenAI & hosted APIs")}
     icon="server"
-    badge="14 presets"
+    badge={t("14 presets")}
     docId="providers/choosing-a-provider"
     href="./providers/choosing-a-provider/"
   >
-    <code>OpenAICompatibleProvider</code> with presets for OpenAI, Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras,
-    Perplexity, Together AI, Fireworks AI, Hugging Face, DeepInfra, SambaNova and Moonshot (Kimi).
+    <code>OpenAICompatibleProvider</code> {t("with presets for OpenAI, Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras, Perplexity, Together AI, Fireworks AI, Hugging Face, DeepInfra, SambaNova and Moonshot (Kimi).")}
   </StackCard>
   <StackCard
-    title="Local runtimes"
+    title={t("Local runtimes")}
     icon="laptop"
-    badge="6 keyless"
+    badge={t("6 keyless")}
     docId="providers/choosing-a-provider"
     href="./providers/choosing-a-provider/"
   >
-    No API key needed via <code>local(LocalService.X, model)</code> for Ollama, LM Studio, llama.cpp{" "}
-    <code>llama-server</code>, vLLM, LocalAI and Docker Model Runner.
+    {t("No API key needed via")} <code>local(LocalService.X, model)</code> {t("for Ollama, LM Studio, llama.cpp")}{" "}
+    <code>llama-server</code>{t(", vLLM, LocalAI and Docker Model Runner.")}
   </StackCard>
   <StackCard
-    title="Multiple providers"
+    title={t("Multiple providers")}
     icon="random"
-    badge="Fallback"
+    badge={t("Fallback")}
     docId="providers/multiple-providers"
     href="./providers/multiple-providers/"
   >
-    Combine several services in one named map with an explicit <code>primary</code> and automatic per-batch fallback.
+    {t("Combine several services in one named map with an explicit")} <code>primary</code> {t("and automatic per-batch fallback.")}
   </StackCard>
   <StackCard
-    title="Custom providers"
+    title={t("Custom providers")}
     icon="puzzle"
-    badge="Any API"
+    badge={t("Any API")}
     docId="providers/custom-providers"
     href="./providers/custom-providers/"
   >
-    Connect any translation API or in-house service by implementing a single <code>translate()</code> method.
+    {t("Connect any translation API or in-house service by implementing a single")} <code>translate()</code> {t("method.")}
   </StackCard>
 </div>
 
-## Features
+<h2 id="features">{t("Features")}</h2>
 
 <CardGrid>
-  <Card title="Extraction" icon="pencil">
-    String literals passed to `t("...")` imported from `virtual:i18n-works` are extracted. Nothing else is, so JSX text
-    and attributes need `t()` too.
+  <Card title={t("Extraction")} icon="pencil">
+    {t("String literals passed to")} `t("...")` {t("imported from")} `virtual:i18n-works` {t("are extracted. Nothing else is, so JSX text and attributes need")} `t()` {t("too.")}
   </Card>
-  <Card title="Identity" icon="approve-check">
-    Opaque, persistent message IDs stored in `.i18n-works/registry.json`. Moving or renaming files and components does
-    not change IDs.
+  <Card title={t("Identity")} icon="approve-check">
+    {t("Opaque, persistent message IDs stored in")} `.i18n-works/registry.json`. {t("Moving or renaming files and components does not change IDs.")}
   </Card>
-  <Card title="Translation" icon="rocket">
-    Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent.
-    Configured source text is always the fallback.
+  <Card title={t("Translation")} icon="rocket">
+    {t("Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent. Configured source text is always the fallback.")}
   </Card>
-  <Card title="Delivery" icon="setting">
-    `build` produces one compiled bundle per locale. `runtime` produces one bundle, with locales loaded on demand.
+  <Card title={t("Delivery")} icon="setting">
+    `build` {t("produces one compiled bundle per locale.")} `runtime` {t("produces one bundle, with locales loaded on demand.")}
   </Card>
 </CardGrid>
 

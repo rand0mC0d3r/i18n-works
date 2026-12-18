@@ -6,12 +6,18 @@ icon: tanstack-start
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import tanstackStartImg from "../../../../assets/i18n-works/installation/tanstack-start.jpg";
 
-![Four-step Hello World setup for TanStack Start with i18n-works](../../../../assets/i18n-works/installation/tanstack-start.jpg)
+<LightboxImage
+  src={tanstackStartImg}
+  alt={t("Four-step Hello World setup for TanStack Start with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the TanStack Start part of step 4.")}
 
-## Install TanStack Start and its Vite plugin
+<h2 id="install-tanstack-start-and-its-vite-plugin">{t("Install TanStack Start and its Vite plugin")}</h2>
 
 {t("Install TanStack Start, its Vite plugin and Nitro, which the example uses for the server. The example pins")} `@tanstack/react-start` {t("1.170.1 and")} `@tanstack/react-router` {t("1.171.0 with React 19.3.1.")}
 
@@ -20,7 +26,7 @@ npm install @tanstack/react-start @tanstack/react-router nitro
 npm install -D @vitejs/plugin-react
 ```
 
-## Add the plugins
+<h2 id="add-the-plugins">{t("Add the plugins")}</h2>
 
 {t("Keep")} `i18nWorks()` {t("first, ahead of")} `nitro()`, `tanstackStart()` {t("and")} `viteReact()`{t(", as the example does.")}
 
@@ -36,7 +42,7 @@ export default defineConfig({
 });
 ```
 
-## Use t() in your components
+<h2 id="use-t-in-your-components">{t("Use t() in your components")}</h2>
 
 ```tsx title="src/components/Save.tsx"
 import { t } from "virtual:i18n-works";
@@ -46,7 +52,7 @@ export function Save() {
 }
 ```
 
-## Values and plurals
+<h2 id="values-and-plurals">{t("Values and plurals")}</h2>
 
 {t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
@@ -65,16 +71,16 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated TanStack Start + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="tanstack-start" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("TanStack Start example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-tanstack-start) {t("in the repository uses this setup. It ships committed translations, so it builds without an API key.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

@@ -6,12 +6,18 @@ icon: vue
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import vueImg from "../../../../assets/i18n-works/installation/vue.jpg";
 
-![Four-step Hello World setup for Vue with i18n-works](../../../../assets/i18n-works/installation/vue.jpg)
+<LightboxImage
+  src={vueImg}
+  alt={t("Four-step Hello World setup for Vue with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Vue part of step 4.")}
 
-## Install the Vue adapter and Vite plugin
+<h2 id="install-the-vue-adapter-and-vite-plugin">{t("Install the Vue adapter and Vite plugin")}</h2>
 
 {t("Vue 3.5.47 with")} `@vitejs/plugin-vue` {t("6.1.1 is the tested combination. Install")} `@i18n-works/vue` {t("alongside")} `vue` {t("and")} `@vitejs/plugin-vue`; {t("the plugin loads the Vue adapter automatically when it parses a")} `.vue` {t("file.")}
 
@@ -19,7 +25,7 @@ import { t } from "virtual:i18n-works";
 npm install -D @i18n-works/vue vue @vitejs/plugin-vue
 ```
 
-## Add the plugins
+<h2 id="add-the-plugins">{t("Add the plugins")}</h2>
 
 {t("Add")} `i18nWorks()` {t("before")} `vue()`:
 
@@ -48,7 +54,7 @@ import App from "./App.vue";
 createApp(App).mount("#root");
 ```
 
-## Use t() in your components
+<h2 id="use-t-in-your-components">{t("Use t() in your components")}</h2>
 
 `t()` {t("works in")} `<script setup>`{t(", in a plain")} `<script>`{t(", and in the template, including")} `{{ }}` {t("interpolations, directive values such as")} `:title`{t(", and")} `@` {t("handlers:")}
 
@@ -63,7 +69,7 @@ import { t } from "virtual:i18n-works";
 </template>
 ```
 
-## Values and plurals
+<h2 id="values-and-plurals">{t("Values and plurals")}</h2>
 
 {t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
@@ -80,27 +86,27 @@ defineProps({ name: String, count: Number });
 </template>
 ```
 
-## Reactivity and runtime switching
+<h2 id="reactivity-and-runtime-switching">{t("Reactivity and runtime switching")}</h2>
 
 {t("Build delivery bakes the locale into each bundle, so there is nothing to subscribe to. With runtime delivery,")} `t()` {t("reads the current locale when it renders. A component then updates after")} `setLocale()` {t("only if it reads a reactive value that changes. The")} [{t("Vue example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) {t("binds")} `getVersion()` {t("in its template and calls")} `subscribe()` {t("to update the ref. For the full pattern, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/).
 
-## Limits
+<h2 id="limits">{t("Limits")}</h2>
 
 - {t("Template expressions are read from the raw attribute text, not the decoded value. An HTML entity inside a")} `t()` {t("string is kept as written, so")} `t('Tom &amp; Jerry')` {t("has the message")} `Tom &amp; Jerry`{t(". Write the character itself instead. An entity in place of a quote, such as")} `&quot;`{t(", fails with a parse error. See the")} [{t("adapter notes")}](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/vue/README.md).
 - {t("A translation that contains")} `"`, `'` {t("or")} `&` {t("is escaped when it lands in a quoted attribute, such as")} `:title="t('Save')"`{t(", so the output still compiles.")}
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Vue 3 + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="vue" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Vue example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-vue) {t("in the repository uses this setup. It uses an offline fake provider, so it builds without an API key. It has")} `build:de` {t("and")} `build:runtime` {t("scripts.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

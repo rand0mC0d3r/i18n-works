@@ -8,12 +8,18 @@ import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import nextImg from "../../../../assets/i18n-works/installation/next.jpg";
 
-![Four-step Hello World setup for Next.js with i18n-works](../../../../assets/i18n-works/installation/next.jpg)
+<LightboxImage
+  src={nextImg}
+  alt={t("Four-step Hello World setup for Next.js with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first.")} `@i18n-works/next` {t("supports both")} **Turbopack** {t("(default in Next.js 16, available from Next.js 15.3+) and")} **webpack** (`next build --webpack`).
 
-## Install the integration
+<h2 id="install-the-integration">{t("Install the integration")}</h2>
 
 {t("Install")} `@i18n-works/next` {t("alongside")} `i18n-works` {t("(for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI):")}
 
@@ -23,7 +29,7 @@ npm install -D @i18n-works/next i18n-works
 
 {t("Requires Next.js 15 or later (Next.js 15.3+ for Turbopack) and Node.js 22.18 or later.")}
 
-## Configure Next.js
+<h2 id="configure-nextjs">{t("Configure Next.js")}</h2>
 
 {t("Choose the bundler your Next.js project uses:")}
 
@@ -81,7 +87,7 @@ export default withI18nWorks({
   </TabItem>
 </Tabs>
 
-## Create the options file
+<h2 id="create-the-options-file">{t("Create the options file")}</h2>
 
 {t("Create")} `i18n-works.config.js` {t("at the project root:")}
 
@@ -97,7 +103,7 @@ export default {
 
 {t("Set")} `failOnMissingProvider: false` {t("for a repository that already commits translations. With a provider, follow")} [{t("Choosing a provider")}](../../../providers/choosing-a-provider/) {t("and configure its API key in")} `.env.local` {t("(Next.js loads")} `.env.local` {t("automatically).")}
 
-## Use t() in App Router or Pages Router code
+<h2 id="use-t-in-app-router-or-pages-router-code">{t("Use t() in App Router or Pages Router code")}</h2>
 
 ```tsx title="app/page.tsx"
 import { t, tt } from "virtual:i18n-works";
@@ -114,7 +120,7 @@ export default function Home() {
 
 {t("Server Components, Client Components and Pages Router modules are ordinary TSX or JSX sources. Keep each call to one string literal.")}
 
-## Virtual module types
+<h2 id="virtual-module-types">{t("Virtual module types")}</h2>
 
 {t("Reference the built-in client declarations so TypeScript recognizes")} `virtual:i18n-works`:
 
@@ -122,17 +128,17 @@ export default function Home() {
 /// <reference types="i18n-works/client" />
 ```
 
-## Runtime delivery
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 
 {t("With Turbopack, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js` {t("to emit each locale catalogue into its own lazy chunk for Client Components (see the")} [{t("Turbopack guide")}](../turbopack/#runtime-delivery){t("). Server-side runtime switching is not tested for Next.js; use build delivery for server-rendered pages.")}
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Next.js App Router + webpack example running")} `@i18n-works/next` {t("(or open the")} [{t("Turbopack guide")}](../turbopack/#live-preview) {t("for the Turbopack live preview):")}
 
 <ExamplePreview example="next" />
 
-## Examples
+<h2 id="examples">{t("Examples")}</h2>
 
 - [{t("Next.js webpack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-next) — {t("App Router with")} `withI18nWorks()` {t("and committed English and German catalogues.")}
 - [{t("Next.js Turbopack example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-turbopack) — {t("Next.js 16 App Router with")} `@i18n-works/next/turbopack`.

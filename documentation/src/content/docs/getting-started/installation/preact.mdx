@@ -6,12 +6,18 @@ icon: preact
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import preactImg from "../../../../assets/i18n-works/installation/preact.jpg";
 
-![Four-step Hello World setup for Preact with i18n-works](../../../../assets/i18n-works/installation/preact.jpg)
+<LightboxImage
+  src={preactImg}
+  alt={t("Four-step Hello World setup for Preact with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Preact part of step 4.")}
 
-## Install Preact and its Vite preset
+<h2 id="install-preact-and-its-vite-preset">{t("Install Preact and its Vite preset")}</h2>
 
 `preact` {t("10.5.2 with")} `@preact/preset-vite` {t("2.5.0 and Vite 4.4.0 is the minimum tested combination.")} `preact` {t("10.5.0 and 10.5.1 do not build, because their")} `preact/jsx-runtime` {t("export points to a file that is not in the package. Preact 11.3.0 with")} `@preact/preset-vite` {t("2.10.6 and Vite 8.4.3 is the latest tested.")}
 
@@ -22,7 +28,7 @@ npm install -D @preact/preset-vite
 
 {t("These commands install the latest versions. To pin the minimum tested versions instead, run")} `npm install preact@10.5.2` {t("and")} `npm install -D @preact/preset-vite@2.5.0`.
 
-## Add the plugins
+<h2 id="add-the-plugins">{t("Add the plugins")}</h2>
 
 {t("Add")} `i18nWorks()` {t("before")} `preact()`:
 
@@ -43,7 +49,7 @@ export default defineConfig({
 </body>
 ```
 
-## Use t() in your components
+<h2 id="use-t-in-your-components">{t("Use t() in your components")}</h2>
 
 ```tsx title="src/main.tsx"
 import { render } from "preact";
@@ -58,7 +64,7 @@ render(<App />, document.getElementById("root")!);
 
 {t("To let visitors switch languages in the browser, see")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
-## Values and plurals
+<h2 id="values-and-plurals">{t("Values and plurals")}</h2>
 
 {t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
@@ -77,16 +83,16 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated Preact + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="preact" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Preact example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-preact) {t("in the repository uses this setup. It uses an offline fake provider, so it builds without an API key.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

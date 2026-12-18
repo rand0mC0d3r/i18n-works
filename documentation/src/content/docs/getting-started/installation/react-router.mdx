@@ -6,12 +6,18 @@ icon: react-router
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import reactRouterImg from "../../../../assets/i18n-works/installation/react-router.jpg";
 
-![Four-step Hello World setup for React Router 8 with i18n-works](../../../../assets/i18n-works/installation/react-router.jpg)
+<LightboxImage
+  src={reactRouterImg}
+  alt={t("Four-step Hello World setup for React Router 8 with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the React Router 8 part of step 4.")}
 
-## Install React Router 8 and its Vite plugin
+<h2 id="install-react-router-8-and-its-vite-plugin">{t("Install React Router 8 and its Vite plugin")}</h2>
 
 {t("The example pins")} `react-router` {t("8.5.4 with React 19.3.1. React Router 8 needs Node.js 22.22 or later, which is higher than the 22.18 floor for i18n-works itself.")}
 
@@ -20,7 +26,7 @@ npm install react-router @react-router/node
 npm install -D @react-router/dev
 ```
 
-## Add the plugins
+<h2 id="add-the-plugins">{t("Add the plugins")}</h2>
 
 {t("Add")} `i18nWorks()` {t("before")} `reactRouter()`:
 
@@ -34,7 +40,7 @@ export default defineConfig({
 });
 ```
 
-## Scan the app/ folder
+<h2 id="scan-the-app-folder">{t("Scan the app/ folder")}</h2>
 
 {t("React Router keeps route code in")} `app/`{t(", but the default")} `include` {t("only scans")} `src/`. {t("Set")} `include` {t("in")} `i18n-works.config.js`{t(", or the registry stays empty:")}
 
@@ -46,7 +52,7 @@ export default {
 };
 ```
 
-## Use t() in your components
+<h2 id="use-t-in-your-components">{t("Use t() in your components")}</h2>
 
 ```tsx title="app/components/Save.tsx"
 import { t } from "virtual:i18n-works";
@@ -56,7 +62,7 @@ export function Save() {
 }
 ```
 
-## Values and plurals
+<h2 id="values-and-plurals">{t("Values and plurals")}</h2>
 
 {t("Pass values as the second argument.")} `tt()` {t("chooses the plural form from")} `count`:
 
@@ -75,16 +81,16 @@ export function Inbox({ name, count }: { name: string; count: number }) {
 
 {t("For more option sets, see")} [{t("configuration examples")}](../../../configuration/examples/). {t("To let users switch languages at runtime, see the")} [{t("runtime locale switcher")}](../../../guides/runtime-locale-switcher/).
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated React Router 8 + Vite example running")} `i18n-works` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="react-router" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("React Router 8 example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/framework-react-router) {t("in the repository uses this setup. It ships committed translations, so it builds without an API key.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).

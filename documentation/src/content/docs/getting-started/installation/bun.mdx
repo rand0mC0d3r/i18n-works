@@ -6,14 +6,20 @@ icon: bun
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+import LightboxImage from "../../../../components/LightboxImage.astro";
+import bunImg from "../../../../assets/i18n-works/installation/bun.jpg";
 
-![Four-step Hello World setup for Bun with i18n-works](../../../../assets/i18n-works/installation/bun.jpg)
+<LightboxImage
+  src={bunImg}
+  alt={t("Four-step Hello World setup for Bun with i18n-works")}
+  loading="eager"
+/>
 
 {t("Complete")} [{t("step 2")}](../#2-add-your-api-key) {t("first, which covers the API key. Then follow the steps below. Steps 1 and 3 of the")} [{t("installation guide")}](../#1-install-the-package) {t("apply to every bundler, so the options file is the same")} `i18n-works.config.js`{t(", and you only need the Bun-specific steps on this page.")}
 
 {t("The plugin needs Bun 1.2.22 or later, because it uses the")} `bun` {t("host of")} `unplugin`{t(", which Bun added in that release.")}
 
-## Install the Bun plugin
+<h2 id="install-the-bun-plugin">{t("Install the Bun plugin")}</h2>
 
 {t("Install")} `i18n-works` {t("and import the plugin from")} `i18n-works/bun`. {t("Bun has its own bundler, so no separate bundler package is needed:")}
 
@@ -23,7 +29,7 @@ bun add -d i18n-works
 
 {t("The plugin's types refer to Bun's types, so install")} `@types/bun` {t("too if your editor cannot find them. Projects created with")} `bun init` {t("already include it.")}
 
-## Create the options file
+<h2 id="create-the-options-file">{t("Create the options file")}</h2>
 
 {t("Create")} `i18n-works.config.js` {t("in the project root, as described in")} [{t("step 3")}](../#3-create-the-options-file){t(". Bun loads the file natively, so it can import other modules, and it reads the")} `.env.local` {t("file for you, so")} `process.env` {t("already has the keys:")}
 
@@ -37,7 +43,7 @@ export default {
 };
 ```
 
-## Add the plugin to the build
+<h2 id="add-the-plugin-to-the-build">{t("Add the plugin to the build")}</h2>
 
 {t("Add")} `i18nWorks()` {t("to the")} `plugins` {t("list of")} `Bun.build`. {t("It takes no arguments, and the options come from")} `i18n-works.config.js`:
 
@@ -58,7 +64,7 @@ if (!result.success) {
 }
 ```
 
-## Use t() in your code
+<h2 id="use-t-in-your-code">{t("Use t() in your code")}</h2>
 
 ```js title="src/main.js"
 import { t, tt } from "virtual:i18n-works";
@@ -71,7 +77,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 {t("Keep each")} `t()` {t("call to one string literal. See")} [{t("Writing strings")}](../../../how-it-works/writing-strings/) {t("for the rest of the helpers.")}
 
-## Scripts
+<h2 id="scripts">{t("Scripts")}</h2>
 
 {t("Add the build to")} `package.json`. {t("Bun reads")} `.env.local` {t("on its own, so the script needs no extra flag:")}
 
@@ -86,7 +92,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 
 {t("Then run")} `bun run build`. {t("The output is in")} `dist/`.
 
-## Runtime delivery
+<h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 
 {t("To ship every locale and switch in the browser, set")} `delivery: "runtime"` {t("in")} `i18n-works.config.js`. {t("Then import")} `setLocale` {t("from the same virtual module:")}
 
@@ -99,7 +105,7 @@ document.body.textContent = t("Save");
 
 {t("See")} [{t("Runtime locale switcher")}](../../../guides/runtime-locale-switcher/) {t("for a full switcher.")}
 
-## One locale per CI job
+<h2 id="one-locale-per-ci-job">{t("One locale per CI job")}</h2>
 
 {t("With the default")} `delivery: "build"`{t(", each job builds one locale. Set")} `I18N_WORKS_LOCALE` {t("and write each build to its own folder. See")} [{t("CI builds per locale")}](../../../guides/ci-builds/):
 
@@ -109,7 +115,7 @@ I18N_WORKS_LOCALE=de bun build.ts
 
 {t("Change the")} `outdir` {t("in")} `build.ts` {t("to a locale-specific path, such as")} `` `dist/${process.env.I18N_WORKS_LOCALE}` ``{t(", so each job keeps its output.")}
 
-## Watch mode
+<h2 id="watch-mode">{t("Watch mode")}</h2>
 
 {t("Bun has no watch option for")} `Bun.build`{t(", so run the build script with")} `bun --watch`{t(". It restarts the process when a source file or")} `i18n-works.config.js` {t("changes, so the options are read again and the build runs again. Reload the page after each build, because Bun has no hot module replacement for this output:")}
 
@@ -117,16 +123,16 @@ I18N_WORKS_LOCALE=de bun build.ts
 bun --watch build.ts
 ```
 
-## Live preview
+<h2 id="live-preview">{t("Live preview")}</h2>
 
 {t("Try the generated")} `Bun.build` {t("example running")} `i18n-works/bun` {t("with pre-built")} `en`, `de`, `fr`, {t("and")} `es` {t("catalogues:")}
 
 <ExamplePreview example="bun" />
 
-## Example
+<h2 id="example">{t("Example")}</h2>
 
 {t("The")} [{t("Bun example")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/examples/bundler-bun) {t("in the repository uses this setup. It keeps the source text unless you set")} `OLLAMA_MODEL` {t("to translate with a local Ollama server.")}
 
-## Next steps
+<h2 id="next-steps">{t("Next steps")}</h2>
 
 {t("Commit the generated")} `.i18n-works/` {t("folder, as described in")} [{t("step 5")}](../#5-commit-the-generated-files).
