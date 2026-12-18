@@ -24,6 +24,7 @@ hero:
 import { Card, CardGrid } from "@astrojs/starlight/components";
 
 import InstallBuilder from "../../components/InstallBuilder.astro";
+import LandingCta from "../../components/LandingCta.astro";
 import LatestEdition from "../../components/LatestEdition.astro";
 import LivePipelinePreview from "../../components/LivePipelinePreview.astro";
 import PerformanceEvidence from "../../components/PerformanceEvidence.astro";
@@ -257,22 +258,4 @@ Every provider translates only new or changed strings in parallel batches with r
   </Card>
 </CardGrid>
 
-<div class="landing-cta not-content">
-  <div class="landing-cta-copy">
-    <h2>Ready to ship localized builds?</h2>
-    <p>
-      Start with the architecture overview, follow a step-by-step install guide, or let an AI agent wire it up for you.
-    </p>
-  </div>
-  <div class="landing-cta-actions">
-    <a class="landing-cta-primary" href="./getting-started/overview/">
-      Read the overview →
-    </a>
-    <a class="landing-cta-secondary" href="./getting-started/installation/">
-      Installation guide
-    </a>
-    <a class="landing-cta-secondary" href="./getting-started/installation-with-ai/">
-      Install with AI
-    </a>
-  </div>
-</div>
+<LandingCta />

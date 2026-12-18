@@ -1,5 +1,136 @@
 {
   "costs": {},
-  "entries": {},
+  "entries": {
+    "msg_8364e920b373449b": {
+      "component": "LandingCta",
+      "fingerprint": "f2b14396151a464fa5a2e08f",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_8364e920b373449b",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:129",
+      "source": "Ready to ship localized builds?",
+      "status": "active"
+    },
+    "msg_43aa7734bbf343ec": {
+      "component": "LandingCta",
+      "fingerprint": "0613a60ef52f1c123c1b24af",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_43aa7734bbf343ec",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:187",
+      "source": "Start with the architecture overview, follow a step-by-step install guide, or let an AI agent wire it up for you.",
+      "status": "active"
+    },
+    "msg_c37ee3f977114620": {
+      "component": "LandingCta",
+      "fingerprint": "4f7d28c968a64643876081da",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_c37ee3f977114620",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:439",
+      "source": "Read the overview →",
+      "status": "active"
+    },
+    "msg_44175b347f21462b": {
+      "component": "LandingCta",
+      "fingerprint": "a8a4c6ffd7a415154d51884f",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_44175b347f21462b",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:558",
+      "source": "Installation guide",
+      "status": "active"
+    },
+    "msg_efc0817a21e04195": {
+      "component": "LandingCta",
+      "fingerprint": "3dc6d83269a252ff2acfa0cd",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_efc0817a21e04195",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LandingCta.astro:684",
+      "source": "Install with AI",
+      "status": "active"
+    },
+    "msg_6d179cb5991d4507": {
+      "component": "LatestEdition",
+      "fingerprint": "a7202785c19f6f92f37e2102",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_6d179cb5991d4507",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LatestEdition.astro:174",
+      "source": "Latest edition",
+      "status": "active"
+    },
+    "msg_f5127c4c971b44e3": {
+      "component": "LatestEdition",
+      "fingerprint": "2b7b95f93459da5ec88d1074",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_f5127c4c971b44e3",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LatestEdition.astro:481",
+      "source": "Versioning & releases",
+      "status": "active"
+    },
+    "msg_a42debe72d874641": {
+      "component": "LivePipelinePreview",
+      "fingerprint": "e6ea18ac42f5a37901cd6466",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_a42debe72d874641",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:672",
+      "source": "Interactive preview",
+      "status": "active"
+    },
+    "msg_872f838f47aa4ee8": {
+      "component": "LivePipelinePreview",
+      "fingerprint": "933afae5c3cdd32f5f589756",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_872f838f47aa4ee8",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:943",
+      "source": "Target locale",
+      "status": "active"
+    },
+    "msg_a6a858497be94f63": {
+      "component": "LivePipelinePreview",
+      "fingerprint": "1644c38c4cea02e0e32f46d4",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_a6a858497be94f63",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:1560",
+      "source": "Delivery mode",
+      "status": "active"
+    },
+    "msg_371e96d8914a4745": {
+      "component": "LivePipelinePreview",
+      "fingerprint": "2f557d5a1351997cbdeb8ab7",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_371e96d8914a4745",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LivePipelinePreview.astro:2123",
+      "source": "You write",
+      "status": "active"
+    },
+    "msg_f9ff8084e9ba4729": {
+      "component": "LocaleSelect",
+      "fingerprint": "93193bde9ddc3f8a56ac12b7",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_f9ff8084e9ba4729",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LocaleSelect.astro:1079",
+      "source": "Select language",
+      "status": "active"
+    },
+    "msg_ededba5d356c4833": {
+      "component": "LocaleSelect",
+      "fingerprint": "93193bde9ddc3f8a56ac12b7",
+      "firstSeen": "2026-12-18T17:48:34.789Z",
+      "id": "msg_ededba5d356c4833",
+      "lastSeen": "2026-12-18T17:59:05.649Z",
+      "location": "V:\\git\\i18n-works\\documentation\\src\\components\\LocaleSelect.astro:1246",
+      "source": "Select language",
+      "status": "active"
+    }
+  },
   "version": 1
 }

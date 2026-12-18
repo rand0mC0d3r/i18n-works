@@ -1,0 +1,161 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { getLocale, locales, t } from "virtual:i18n-works";
+
+const currentLocale = process.env.I18N_WORKS_LOCALE || getLocale();
+const baseLocale = locales[0] ?? "en";
+const rawBaseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const localeSuffix = currentLocale !== baseLocale ? `/${currentLocale}` : "";
+const baseUrl =
+  localeSuffix && rawBaseUrl.endsWith(localeSuffix)
+    ? rawBaseUrl.slice(0, -localeSuffix.length)
+    : rawBaseUrl;
+
+function formatLocaleLabel(code: string): string {
+  try {
+    const display = new Intl.DisplayNames([code], { type: "language" }).of(code);
+    if (display) {
+      return display.charAt(0).toUpperCase() + display.slice(1);
+    }
+  } catch {
+    // Fallback to uppercase code when Intl.DisplayNames rejects a subtag.
+  }
+  return code.toUpperCase();
+}
+---
+
+{
+  locales.length > 1 && (
+    <i18n-locale-select
+      data-current-locale={currentLocale}
+      data-base-locale={locales[0] ?? "en"}
+      data-base-url={baseUrl}
+    >
+      <label style="--sl-select-width: 7em">
+        <span class="sr-only">{t("Select language")}</span>
+        <span class="icon label-icon">
+          <Icon name="translate" />
+        </span>
+        <select autocomplete="off" aria-label={t("Select language")}>
+          {locales.map((code) => (
+            <option value={code} selected={code === currentLocale}>
+              {formatLocaleLabel(code)}
+            </option>
+          ))}
+        </select>
+        <Icon name="down-caret" class="icon caret" />
+      </label>
+    </i18n-locale-select>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    label {
+      --sl-label-icon-size: 0.875rem;
+      --sl-caret-size: 1.25rem;
+      --sl-inline-padding: 0.5rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--sl-color-gray-2);
+    }
+
+    label:hover {
+      color: var(--sl-color-white);
+    }
+
+    .icon {
+      display: flex;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    select {
+      border: 0;
+      padding-block: 0.625rem;
+      padding-inline: calc(var(--sl-label-icon-size) + var(--sl-inline-padding) + 0.25rem)
+        calc(var(--sl-caret-size) + var(--sl-inline-padding) + 0.25rem);
+      margin-inline: calc(var(--sl-inline-padding) * -1);
+      width: calc(var(--sl-select-width) + var(--sl-inline-padding) * 2);
+      background-color: transparent;
+      text-overflow: ellipsis;
+      color: inherit;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    option {
+      background-color: var(--sl-color-bg-nav);
+      color: var(--sl-color-gray-1);
+    }
+
+    @media (min-width: 50rem) {
+      select {
+        font-size: var(--sl-text-sm);
+      }
+    }
+  }
+
+  @layer starlight.components {
+    .label-icon {
+      font-size: var(--sl-label-icon-size);
+      inset-inline-start: 0;
+    }
+
+    .caret {
+      font-size: var(--sl-caret-size);
+      inset-inline-end: 0;
+    }
+  }
+</style>
+
+<script>
+  class I18nLocaleSelect extends HTMLElement {
+    constructor() {
+      super();
+      const select = this.querySelector("select");
+      if (!select) return;
+
+      const currentLocale = this.dataset.currentLocale || "en";
+      const baseLocale = this.dataset.baseLocale || "en";
+      const baseUrl = this.dataset.baseUrl || "";
+
+      select.addEventListener("change", (event) => {
+        if (!(event.currentTarget instanceof HTMLSelectElement)) return;
+        const nextLocale = event.currentTarget.value;
+        if (!nextLocale || nextLocale === currentLocale) return;
+
+        let pathname = window.location.pathname;
+        if (baseUrl && pathname.startsWith(baseUrl)) {
+          pathname = pathname.slice(baseUrl.length) || "/";
+        }
+
+        const localePrefix = `/${currentLocale}`;
+        if (pathname === localePrefix || pathname.startsWith(`${localePrefix}/`)) {
+          pathname = pathname.slice(localePrefix.length) || "/";
+        }
+
+        const targetPath =
+          nextLocale === baseLocale
+            ? `${baseUrl}${pathname}`
+            : `${baseUrl}/${nextLocale}${pathname === "/" ? "/" : pathname}`;
+
+        window.location.pathname = targetPath;
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        const selectedOption = select.querySelector<HTMLOptionElement>("option[selected]");
+        if (selectedOption && selectedOption.index !== select.selectedIndex) {
+          select.selectedIndex = selectedOption.index;
+        }
+      });
+    }
+  }
+
+  if (!customElements.get("i18n-locale-select")) {
+    customElements.define("i18n-locale-select", I18nLocaleSelect);
+  }
+</script>

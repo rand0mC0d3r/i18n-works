@@ -14,6 +14,10 @@ import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.m
 
 const isVercel = process.env.VERCEL === "1";
 const siteUrl = isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io";
+const rootBase = isVercel ? "" : "/i18n-works";
+const activeLocale = process.env.I18N_WORKS_LOCALE;
+const localePath = activeLocale && activeLocale !== "en" ? `/${activeLocale}` : "";
+const basePath = `${rootBase}${localePath}` || "/";
 const socialImageUrl = `${siteUrl}${isVercel ? "" : "/i18n-works"}/social-card.svg`;
 
 const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"]);
@@ -106,7 +110,7 @@ function rewritePreviewBaseForRoot() {
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
-  base: isVercel ? "/" : "/i18n-works",
+  base: basePath,
   markdown: {
     processor: satteri({
       hastPlugins: [satteriLightboxImagesPlugin()],

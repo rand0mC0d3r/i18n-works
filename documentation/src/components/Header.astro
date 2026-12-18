@@ -7,6 +7,7 @@ import SiteTitle from "virtual:starlight/components/SiteTitle";
 import SocialIcons from "virtual:starlight/components/SocialIcons";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 import HeaderControls from "./HeaderControls.astro";
+import LocaleSelect from "./LocaleSelect.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import Analytics from '@vercel/analytics/astro'
 
@@ -21,7 +22,7 @@ const shouldRenderSearch =
     <HeaderControls />
     <div class="sl-flex social-icons"><SocialIcons /></div>
     <ThemeSelect />
-    <LanguageSelect />
+    <LocaleSelect />
   </div>
 </div>
 <SpeedInsights />

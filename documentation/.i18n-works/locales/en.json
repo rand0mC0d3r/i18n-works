@@ -1,4 +1,18 @@
 {
-  "messages": {},
+  "messages": {
+    "msg_8364e920b373449b": "Ready to ship localized builds?",
+    "msg_43aa7734bbf343ec": "Start with the architecture overview, follow a step-by-step install guide, or let an AI agent wire it up for you.",
+    "msg_c37ee3f977114620": "Read the overview →",
+    "msg_44175b347f21462b": "Installation guide",
+    "msg_efc0817a21e04195": "Install with AI",
+    "msg_6d179cb5991d4507": "Latest edition",
+    "msg_f5127c4c971b44e3": "Versioning & releases",
+    "msg_a42debe72d874641": "Interactive preview",
+    "msg_872f838f47aa4ee8": "Target locale",
+    "msg_a6a858497be94f63": "Delivery mode",
+    "msg_371e96d8914a4745": "You write",
+    "msg_f9ff8084e9ba4729": "Select language",
+    "msg_ededba5d356c4833": "Select language"
+  },
   "sources": {}
 }
