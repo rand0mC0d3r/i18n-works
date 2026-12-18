@@ -1,0 +1,57 @@
+---
+title: Custom providers
+description: Write your own translation provider with a translate method, return partial results, and handle errors.
+icon: puzzle
+---
+
+import { t } from "virtual:i18n-works";
+import customProvidersImg from "../../../assets/i18n-works/custom-providers.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={customProvidersImg}
+  alt={t("Three-step custom TranslationProvider flow from TranslationRequest input through translate() to a returned translation map or PartialTranslationError")}
+  loading="eager"
+/>
+
+{t("Any object with a")} `translate` {t("method works:")}
+
+```ts
+import type { TranslationProvider } from "i18n-works";
+
+const custom: TranslationProvider = {
+  async translate({ sourceLocale, targetLocale, messages }) {
+    const out: Record<string, string> = {};
+    for (const m of messages) {
+      out[m.id] = await callYourService(m.source, targetLocale);
+    }
+    return out;
+  },
+};
+```
+
+{t("Return only the IDs you translated. Empty or non-string values are dropped. Throw")} `PartialTranslationError` {t("to keep a partial result.")}
+
+<h2 id="interface">{t("Interface")}</h2>
+
+{t("Any object with this shape can be passed as")} `provider`:
+
+```ts
+interface TranslationProvider {
+  translate(input: {
+    sourceLocale: string;
+    targetLocale: string;
+    messages: TranslationRequest[];
+  }): Promise<Record<string, string>>; // message ID -> translated text
+}
+
+interface TranslationRequest {
+  id: string; // opaque ID to echo back in the result
+  source: string; // English text
+  context: string; // component the call sits in, or "<module>" at top level
+}
+```
+
+- {t("Return only the IDs you translated. Omitted IDs stay in the source language and are requested again on the next build.")}
+- {t("To keep partial results, throw")} `PartialTranslationError` ({t("exported from the package")}) {t("with the translations you have and the number of failed messages.")}
+- {t("Any other error fails the whole locale, which keeps its previous file.")}

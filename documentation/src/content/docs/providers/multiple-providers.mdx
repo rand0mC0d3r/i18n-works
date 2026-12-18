@@ -1,0 +1,75 @@
+---
+title: Multiple providers and fallback
+description: Use the helper functions to build named provider maps, set a primary provider, and understand how fallback works.
+icon: random
+---
+
+import { t } from "virtual:i18n-works";
+import providerFallbackImg from "../../../assets/i18n-works/provider-fallback.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={providerFallbackImg}
+  alt={t("Multi-provider per-batch failover flow in i18n-works")}
+  loading="eager"
+/>
+
+<h2 id="helpers-for-named-provider-maps">{t("Helpers for named provider maps")}</h2>
+
+{t("Instead of writing")} `env.X ? new Provider(...) : undefined` {t("for each service, use the helpers exported from the package. Each returns")} `undefined` {t("when its credentials are missing, so the entry is skipped. They take values, not environment names, so the library still reads no environment variables and never receives the whole")} `env` {t("object: you pick the keys and pass only those values.")}
+
+| {t("Helper")} | {t("Enum")} | {t("Enabled by")} | {t("Returns")} |
+| --- | --- | --- | --- |
+| `hosted(HostedService.X, apiKey, model?)` | `HostedService` ({t("Anthropic and Gemini included")}) | `apiKey` | `AnthropicProvider`, `GeminiProvider`, {t("or")} `OpenAICompatibleProvider` |
+| `local(LocalService.X, model, baseURL?)` | `LocalService` | `model` ({t("you have loaded it")}) | `OpenAICompatibleProvider` |
+| `hostedFromEnv(HostedService.X, { apiKey, model })` | `HostedService` | `apiKey` | {t("Same as")} `hosted` |
+| `localFromEnv(LocalService.X, { model, baseURL })` | `LocalService` | `model` | {t("Same as")} `local` |
+
+{t("The")} `*FromEnv` {t("helpers are")} `hosted` {t("and")} `local` {t("with the values passed as an object, so you can pass only the variables you read.")}
+
+```js
+import { hosted, hostedFromEnv, HostedService, local, localFromEnv, LocalService } from "i18n-works";
+// i18n-works.config.js
+import { loadEnv } from "vite";
+
+export default ({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    provider: {
+      primary: env.PRIMARY_PROVIDER || undefined,
+      mistral: hosted(HostedService.Mistral, env.MISTRAL_API_KEY, env.MISTRAL_MODEL),
+      ollama: local(LocalService.Ollama, env.OLLAMA_MODEL, env.OLLAMA_BASE_URL),
+      anthropic: hostedFromEnv(HostedService.Anthropic, { apiKey: env.ANTHROPIC_API_KEY, model: env.ANTHROPIC_MODEL }),
+      llamacpp: localFromEnv(LocalService.LlamaCpp, { model: env.LLAMACPP_MODEL, baseURL: env.LLAMACPP_BASE_URL }),
+    },
+  };
+};
+```
+
+{t("The")} `model` {t("and")} `baseURL` {t("arguments override the defaults. Passing")} `undefined` {t("keeps the default.")}
+
+<h2 id="multiple-providers-and-fallback">{t("Multiple providers and fallback")}</h2>
+
+{t("Pass")} `provider` {t("as an object with one entry per provider.")}
+
+- **`primary`** {t("names the provider tried first. It is never inferred: set it yourself, or leave it out to try providers in declaration order.")}
+- {t("Entries set to")} `undefined` {t("are skipped, so you can keep every provider in the config and enable each one by its key.")}
+
+```ts
+provider: {
+  primary: "anthropic",
+  anthropic: env.ANTHROPIC_API_KEY ? new AnthropicProvider({ apiKey: env.ANTHROPIC_API_KEY, model: "claude-haiku-5-5" }) : undefined,
+  openai: env.OPENAI_API_KEY ? new OpenAICompatibleProvider({ apiKey: env.OPENAI_API_KEY, model: "gpt-4.1-mini" }) : undefined,
+  gemini: env.GEMINI_API_KEY ? new GeminiProvider({ apiKey: env.GEMINI_API_KEY, model: "gemini-3.5-flash-lite" }) : undefined
+}
+```
+
+<h3 id="how-fallback-works">{t("How fallback works")}</h3>
+
+- {t("If the primary fails (for example a bad key, an outage, or rate limits that survive the retries), the messages it did not translate go to the next configured provider, in declaration order.")}
+- {t("Fallback happens per batch. A partial result keeps the translations that came back, and only the missing messages move on.")}
+- {t("The build logs a warning each time it falls back.")}
+- {t("If every provider fails, the locale keeps its previous file, as with a single provider.")}
+- {t("Naming a")} `primary` {t("that is not configured fails the build with a clear error.")}
+- {t("Passing a single provider instance")} (`provider: new AnthropicProvider(...)`) {t("still works and needs no map.")}

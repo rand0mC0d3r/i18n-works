@@ -1,0 +1,23 @@
+---
+title: Command-line tool
+description: The i18n-works command-line tool, its prune and browse subcommands, and the programmatic API exported from i18n-works/cli.
+icon: laptop
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("The package ships one bin,")} `i18n-works`, {t("with two subcommands:")} [{t("prune")}](../prune-cli/) {t("and")} [{t("browse")}](../browse-cli/). {t("Run them from the project with")} `npx i18n-works <command>` {t("and the options on each page. With no command,")} `npx i18n-works` {t("runs")} `browse`, {t("and so does")} `npx i18n-works --source-locale de`, {t("which gives options without a command.")}
+
+{t("The same functions are exported from")} `i18n-works/cli` {t("for scripts and tooling. They take the options as an object, return data, and never read")} `process.argv`, {t("set")} `process.exitCode`, {t("or print on their own:")}
+
+```ts
+import { listLanguages, prune, stats, translate } from "i18n-works/cli";
+
+const result = await prune({ root: process.cwd(), retentionMinutes: 0 });
+const { report } = await stats({ root: process.cwd() });
+const { languages } = await listLanguages({ root: process.cwd() });
+const { changedLocales, warnings } = await translate({ root: process.cwd() });
+const forced = await translate({ force: true, root: process.cwd() });
+```
+
+`prune` {t("returns the removed entries, the catalogue keys removed per file and the removed locale files.")} `stats` {t("returns the")} `StatsReport` ({t("or")} `undefined` {t("when there is no registry")}), {t("the same figures that")} `browse` {t("shows in its language list.")} `translate` {t("translates every missing or stale message in every locale, the same way a build does, and returns the locales whose text changed and any warnings. Pass")} `force: true` {t("to wipe every translation catalogue except the base")} (`sourceLocale`) {t("language and re-trigger a full translation of all configured target locales. A locale whose provider call fails rejects after the locales that finished are written.")} `browse` {t("needs an interactive terminal, so use")} `listLanguages`, `stats` {t("or")} `translate` {t("for scripts.")}

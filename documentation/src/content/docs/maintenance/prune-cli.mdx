@@ -1,0 +1,30 @@
+---
+title: Prune command
+description: Remove orphaned registry entries, stale catalogue keys and unconfigured locale files with i18n-works prune, without running a build.
+icon: approve-check
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("The")} `prune` {t("subcommand removes orphans without running a build. Run it from the project with")} `npx i18n-works prune` {t("and the options below. The same behaviour is available from code as")} `prune()` {t("in")} [i18n-works/cli](../cli/).
+
+```sh
+cd examples/framework-react                       # example app
+npx i18n-works prune --retention-minutes 1440 --debug
+```
+
+| {t("Option")} | {t("Default")} | {t("Description")} |
+| --- | --- | --- |
+| `--root` | {t("current directory")} | {t("Project root.")} `i18n-works.config.js` {t("is read from here, and")} `--directory` {t("is relative to it.")} |
+| `--directory` | `.i18n-works` | {t("Relative to")} `--root`. |
+| `--retention-minutes` | `43200` ({t("30 days")}) | {t("Same meaning as the plugin option.")} |
+| `--debug` | {t("off")} | {t("Prints each removed entry, locale file and key, with its source text and last-seen time.")} |
+
+- {t("In")} `examples/framework-react/`, `npx i18n-works prune --retention-minutes 0` {t("runs the CLI on the example app's")} `.i18n-works/`, {t("so every orphan is removed.")}
+- {t("The CLI also removes any key from the")} `messages` {t("and")} `sources` {t("maps of")} `locales/*.json` {t("that is no longer an active registry entry, so the catalogues match the registry.")}
+- {t("The CLI deletes every")} `locales/*.json` {t("file whose locale is not in the configuration: the")} `sourceLocale` ({t("default")} `en`) {t("and the")} `locales` {t("list in")} `i18n-works.config.js`. {t("For example, removing")} `"ro"` {t("from")} `locales` {t("deletes")} `locales/ro.json` {t("on the next prune.")}
+- {t("The configuration must load. If")} `i18n-works.config.js` {t("is missing or invalid, the CLI reports the error and changes nothing.")}
+- {t("If no registry exists at that path, the CLI says so and changes nothing.")}
+- {t("Installed packages run")} `npx i18n-works prune` {t("with the same options.")}
+
+{t("The")} [{t("browse command")}](../browse-cli/) {t("shows the same evaluation before you confirm a prune from its language list.")}

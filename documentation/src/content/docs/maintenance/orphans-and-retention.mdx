@@ -1,0 +1,19 @@
+---
+title: Orphans and retention
+description: What happens to messages removed from the source, and how orphanRetentionMinutes controls when they are deleted.
+icon: clock
+---
+
+import { t } from "virtual:i18n-works";
+import orphansRetentionImg from "../../../assets/i18n-works/orphans-retention.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={orphansRetentionImg}
+  alt={t("Orphan and retention lifecycle showing active messages, orphaned retention window, ID reuse on return, and pruning")}
+  loading="eager"
+/>
+
+{t("Messages removed from the source are kept as orphans in")} `registry.json`, {t("so their IDs can be reused if the text returns. Orphans not seen for")} `orphanRetentionMinutes` ({t("default")} `43200`, {t("i.e. 30 days")}) {t("are deleted on the next build, and the build logs how many were removed. Use")} `0` {t("to delete them immediately or")} `Infinity` {t("to keep them forever. Once deleted, a returning message gets a new ID and is translated again.")}
+
+{t("To remove orphans without running a build, see the")} [{t("prune command")}](../prune-cli/).

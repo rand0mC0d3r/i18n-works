@@ -1,0 +1,64 @@
+---
+title: Choosing a provider
+description: Which AI services i18n-works supports, how to configure them, and the provider requirement for translations.
+icon: magnifier
+---
+
+import { t } from "virtual:i18n-works";
+import aiImg from "../../../assets/i18n-works/ai.jpg";
+import LightboxImage from "../../../components/LightboxImage.astro";
+
+<LightboxImage
+  src={aiImg}
+  alt={t("AI Providers used by the plugin")}
+  loading="eager"
+/>
+
+{t("Every service is either a native API (Anthropic, Gemini), or speaks the OpenAI Chat Completions protocol and is used through")} `OpenAICompatibleProvider` {t("with a different")} `baseURL`. {t("The library reads no environment variables itself; the key names below are what the example config uses.")}
+
+| {t("Service")} | {t("Class")} | {t("Key variable")} | {t("Base URL")} | {t("Example default model")} |
+| --- | --- | --- | --- | --- |
+| Anthropic (Claude) | `AnthropicProvider` | `ANTHROPIC_API_KEY` | `https://api.anthropic.com/v1` | `claude-haiku-5-5` |
+| Gemini | `GeminiProvider` | `GEMINI_API_KEY` | `https://generativelanguage.googleapis.com/v1beta` | `gemini-3.5-flash-lite` |
+| OpenAI | `OpenAICompatibleProvider` | `OPENAI_API_KEY` | `https://api.openai.com/v1` ({t("default")}) | `gpt-4.1-mini` |
+| Mistral | `OpenAICompatibleProvider` | `MISTRAL_API_KEY` | `https://api.mistral.ai/v1` | `mistral-small-latest` |
+| Groq | `OpenAICompatibleProvider` | `GROQ_API_KEY` | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| DeepSeek | `OpenAICompatibleProvider` | `DEEPSEEK_API_KEY` | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| OpenRouter | `OpenAICompatibleProvider` | `OPENROUTER_API_KEY` | `https://openrouter.ai/api/v1` | `openai/gpt-4.1-mini` |
+| xAI | `OpenAICompatibleProvider` | `XAI_API_KEY` | `https://api.x.ai/v1` | `grok-3-mini` |
+| Cerebras | `OpenAICompatibleProvider` | `CEREBRAS_API_KEY` | `https://api.cerebras.ai/v1` | `llama-3.3-70b` |
+| Perplexity | `OpenAICompatibleProvider` | `PERPLEXITY_API_KEY` | `https://api.perplexity.ai` | `sonar` |
+| Together AI | `OpenAICompatibleProvider` | `TOGETHER_API_KEY` | `https://api.together.xyz/v1` | `meta-llama/Llama-3.3-70B-Instruct-Turbo` |
+| Fireworks AI | `OpenAICompatibleProvider` | `FIREWORKS_API_KEY` | `https://api.fireworks.ai/inference/v1` | `accounts/fireworks/models/llama-v3p3-70b-instruct` |
+| Hugging Face | `OpenAICompatibleProvider` | `HUGGINGFACE_API_KEY` | `https://router.huggingface.co/v1` | `meta-llama/Llama-3.3-70B-Instruct` |
+| DeepInfra | `OpenAICompatibleProvider` | `DEEPINFRA_API_KEY` | `https://api.deepinfra.com/v1/openai` | `meta-llama/Meta-Llama-3.1-70B-Instruct` |
+| SambaNova | `OpenAICompatibleProvider` | `SAMBANOVA_API_KEY` | `https://api.sambanova.ai/v1` | `Meta-Llama-3.3-70B-Instruct` |
+| Moonshot (Kimi) | `OpenAICompatibleProvider` | `MOONSHOT_API_KEY` | `https://api.moonshot.ai/v1` | `moonshot-v1-8k` |
+| Ollama ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:11434/v1` | {t("none, you must set one")} |
+| LM Studio ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:1234/v1` | {t("none, you must set one")} |
+| llama.cpp `llama-server` ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:8080/v1` | {t("none, you must set one")} |
+| vLLM ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:8000/v1` | {t("none, you must set one")} |
+| LocalAI ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:8080/v1` | {t("none, you must set one")} |
+| Docker Model Runner ({t("local, no key")}) | `OpenAICompatibleProvider` | {t("none")} | `http://localhost:12434/engines/v1` | {t("none, you must set one")} |
+
+- **{t("Model names change often.")}** {t("The defaults are examples; set")} `model` {t("to any name the service currently offers.")}
+- **{t("Hosted services")}** {t("are enabled in the example config only when their key variable is set.")} `<NAME>_MODEL` {t("also overrides the default model (for example")} `MISTRAL_MODEL`).
+- **{t("Local runtimes")}** {t("have no key. They are enabled by")} `<NAME>_MODEL` ({t("the model you have loaded, for example")} `OLLAMA_MODEL` {t("or")} `LMSTUDIO_MODEL`), {t("with")} `<NAME>_BASE_URL` {t("to override the server address (for example")} `LLAMACPP_BASE_URL`).
+- **{t("Keyless servers:")}** {t("omit")} `apiKey`. {t("The")} `Authorization` {t("header is then not sent.")}
+- **{t("Use a model that reliably returns JSON.")}** {t("Small local models often do not. Malformed replies are retried, then left untranslated.")}
+- {t("The Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras, Ollama and other services added after them were checked against their documentation and with stubbed HTTP responses only, not against live services. Local runtimes default to their standard ports, which can differ per install.")}
+
+```ts
+new OpenAICompatibleProvider({
+  apiKey: env.GROQ_API_KEY!,
+  baseURL: "https://api.groq.com/openai/v1",
+  model: "llama-3.3-70b-versatile",
+});
+new OpenAICompatibleProvider({ baseURL: "http://localhost:11434/v1", model: "qwen2.5:7b" }); // Ollama, no key
+```
+
+{t("See")} [{t("Built-in provider options")}](../../providers/provider-options/) {t("for the settings each class accepts, and")} [{t("Multiple providers")}](../../providers/multiple-providers/) {t("to combine several services with fallback.")}
+
+<h2 id="provider-requirement">{t("Provider requirement")}</h2>
+
+{t("Translations need a provider. Without one, untranslated messages show the source text; set")} `failOnMissingProvider: true` {t("to make that a build error.")}
