@@ -1,0 +1,126 @@
+{
+  "locales": {
+    "de": {
+      "build": {
+        "js": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormat(\"Hallo {name}\", \"de\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormatAutoPlural(\"{count, plural, =0 {Keine Dateien} one {# Datei} other {# Dateien}}\", \"de\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: \"Dokument speichern\", children: \"Speichern\" })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksFormat(\"Hallo {name}\", \"de\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksFormatAutoPlural(\"{count, plural, =0 {Keine Dateien} one {# Datei} other {# Dateien}}\", \"de\", { count })}</span>\n      <button title={\"Dokument speichern\"}>\n        {\"Speichern\"}\n      </button>\n    </header>\n  );\n}"
+      },
+      "catalogJson": "{\n  \"messages\": {\n    \"msg_665d6853bffa2a8c\": \"Hallo {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count, plural, =0 {Keine Dateien} one {# Datei} other {# Dateien}}\",\n    \"msg_65449487326f85ac\": \"Dokument speichern\",\n    \"msg_ce7f4baf4f08d357\": \"Speichern\"\n  },\n  \"sources\": {\n    \"msg_665d6853bffa2a8c\": \"Hello {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count} files\",\n    \"msg_65449487326f85ac\": \"Save the current document\",\n    \"msg_ce7f4baf4f08d357\": \"Save\"\n  }\n}",
+      "catalogPath": ".i18n-works/locales/de.json",
+      "rendered": {
+        "filesPluralTemplate": "{count, plural, =0 {Keine Dateien} one {# Datei} other {# Dateien}}",
+        "filesSamples": {
+          "0": "Keine Dateien",
+          "1": "1 Datei",
+          "2": "2 Dateien",
+          "100": "100 Dateien"
+        },
+        "greeting": "Hallo Ada",
+        "save": "Speichern",
+        "tooltip": "Dokument speichern"
+      },
+      "runtime": {
+        "js": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: __i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\"), children: __i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\") })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count })}</span>\n      <button title={__i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\")}>\n        {__i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\")}\n      </button>\n    </header>\n  );\n}"
+      }
+    },
+    "fr": {
+      "build": {
+        "js": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormat(\"Bonjour {name}\", \"fr\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormatAutoPlural(\"{count, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}\", \"fr\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: \"Enregistrer le document actuel\", children: \"Enregistrer\" })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksFormat(\"Bonjour {name}\", \"fr\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksFormatAutoPlural(\"{count, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}\", \"fr\", { count })}</span>\n      <button title={\"Enregistrer le document actuel\"}>\n        {\"Enregistrer\"}\n      </button>\n    </header>\n  );\n}"
+      },
+      "catalogJson": "{\n  \"messages\": {\n    \"msg_665d6853bffa2a8c\": \"Bonjour {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}\",\n    \"msg_65449487326f85ac\": \"Enregistrer le document actuel\",\n    \"msg_ce7f4baf4f08d357\": \"Enregistrer\"\n  },\n  \"sources\": {\n    \"msg_665d6853bffa2a8c\": \"Hello {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count} files\",\n    \"msg_65449487326f85ac\": \"Save the current document\",\n    \"msg_ce7f4baf4f08d357\": \"Save\"\n  }\n}",
+      "catalogPath": ".i18n-works/locales/fr.json",
+      "rendered": {
+        "filesPluralTemplate": "{count, plural, =0 {Aucun fichier} one {# fichier} other {# fichiers}}",
+        "filesSamples": {
+          "0": "Aucun fichier",
+          "1": "1 fichier",
+          "2": "2 fichiers",
+          "100": "100 fichiers"
+        },
+        "greeting": "Bonjour Ada",
+        "save": "Enregistrer",
+        "tooltip": "Enregistrer le document actuel"
+      },
+      "runtime": {
+        "js": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: __i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\"), children: __i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\") })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count })}</span>\n      <button title={__i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\")}>\n        {__i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\")}\n      </button>\n    </header>\n  );\n}"
+      }
+    },
+    "es": {
+      "build": {
+        "js": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormat(\"Hola {name}\", \"es\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormatAutoPlural(\"{count, plural, =0 {Sin archivos} one {# archivo} other {# archivos}}\", \"es\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: \"Guardar el documento actual\", children: \"Guardar\" })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksFormat(\"Hola {name}\", \"es\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksFormatAutoPlural(\"{count, plural, =0 {Sin archivos} one {# archivo} other {# archivos}}\", \"es\", { count })}</span>\n      <button title={\"Guardar el documento actual\"}>\n        {\"Guardar\"}\n      </button>\n    </header>\n  );\n}"
+      },
+      "catalogJson": "{\n  \"messages\": {\n    \"msg_665d6853bffa2a8c\": \"Hola {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count, plural, =0 {Sin archivos} one {# archivo} other {# archivos}}\",\n    \"msg_65449487326f85ac\": \"Guardar el documento actual\",\n    \"msg_ce7f4baf4f08d357\": \"Guardar\"\n  },\n  \"sources\": {\n    \"msg_665d6853bffa2a8c\": \"Hello {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count} files\",\n    \"msg_65449487326f85ac\": \"Save the current document\",\n    \"msg_ce7f4baf4f08d357\": \"Save\"\n  }\n}",
+      "catalogPath": ".i18n-works/locales/es.json",
+      "rendered": {
+        "filesPluralTemplate": "{count, plural, =0 {Sin archivos} one {# archivo} other {# archivos}}",
+        "filesSamples": {
+          "0": "Sin archivos",
+          "1": "1 archivo",
+          "2": "2 archivos",
+          "100": "100 archivos"
+        },
+        "greeting": "Hola Ada",
+        "save": "Guardar",
+        "tooltip": "Guardar el documento actual"
+      },
+      "runtime": {
+        "js": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: __i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\"), children: __i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\") })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count })}</span>\n      <button title={__i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\")}>\n        {__i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\")}\n      </button>\n    </header>\n  );\n}"
+      }
+    },
+    "ja": {
+      "build": {
+        "js": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormat(\"こんにちは、{name}\", \"ja\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormatAutoPlural(\"{count, plural, other {# 件のファイル}}\", \"ja\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: \"現在のドキュメントを保存\", children: \"保存\" })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksFormat(\"こんにちは、{name}\", \"ja\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksFormatAutoPlural(\"{count, plural, other {# 件のファイル}}\", \"ja\", { count })}</span>\n      <button title={\"現在のドキュメントを保存\"}>\n        {\"保存\"}\n      </button>\n    </header>\n  );\n}"
+      },
+      "catalogJson": "{\n  \"messages\": {\n    \"msg_665d6853bffa2a8c\": \"こんにちは、{name}\",\n    \"msg_6275fc8fe1992c84\": \"{count, plural, other {# 件のファイル}}\",\n    \"msg_65449487326f85ac\": \"現在のドキュメントを保存\",\n    \"msg_ce7f4baf4f08d357\": \"保存\"\n  },\n  \"sources\": {\n    \"msg_665d6853bffa2a8c\": \"Hello {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count} files\",\n    \"msg_65449487326f85ac\": \"Save the current document\",\n    \"msg_ce7f4baf4f08d357\": \"Save\"\n  }\n}",
+      "catalogPath": ".i18n-works/locales/ja.json",
+      "rendered": {
+        "filesPluralTemplate": "{count, plural, other {# 件のファイル}}",
+        "filesSamples": {
+          "0": "0 件のファイル",
+          "1": "1 件のファイル",
+          "2": "2 件のファイル",
+          "100": "100 件のファイル"
+        },
+        "greeting": "こんにちは、Ada",
+        "save": "保存",
+        "tooltip": "現在のドキュメントを保存"
+      },
+      "runtime": {
+        "js": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: __i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\"), children: __i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\") })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count })}</span>\n      <button title={__i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\")}>\n        {__i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\")}\n      </button>\n    </header>\n  );\n}"
+      }
+    },
+    "en": {
+      "build": {
+        "js": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormat(\"Hello {name}\", \"en\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksFormatAutoPlural(\"{count} files\", \"en\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: \"Save the current document\", children: \"Save\" })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { formatMessage as __i18nWorksFormat } from \"@i18n-works/runtime\";\nimport { formatAutoPluralMessage as __i18nWorksFormatAutoPlural } from \"@i18n-works/runtime\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksFormat(\"Hello {name}\", \"en\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksFormatAutoPlural(\"{count} files\", \"en\", { count })}</span>\n      <button title={\"Save the current document\"}>\n        {\"Save\"}\n      </button>\n    </header>\n  );\n}"
+      },
+      "catalogJson": "{\n  \"messages\": {\n    \"msg_665d6853bffa2a8c\": \"Hello {name}\",\n    \"msg_6275fc8fe1992c84\": \"{count} files\",\n    \"msg_65449487326f85ac\": \"Save the current document\",\n    \"msg_ce7f4baf4f08d357\": \"Save\"\n  },\n  \"sources\": {}\n}",
+      "catalogPath": ".i18n-works/locales/en.json",
+      "rendered": {
+        "filesPluralTemplate": "{count, plural, =0 {No files} one {# file} other {# files}}",
+        "filesSamples": {
+          "0": "No files",
+          "1": "1 file",
+          "2": "2 files",
+          "100": "100 files"
+        },
+        "greeting": "Hello Ada",
+        "save": "Save",
+        "tooltip": "Save the current document"
+      },
+      "runtime": {
+        "js": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nfunction Toolbar({ count }) {\n  return /* @__PURE__ */ jsxs(\"header\", { children: [\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" }) }),\n    /* @__PURE__ */ jsx(\"span\", { children: __i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count }) }),\n    /* @__PURE__ */ jsx(\"button\", { title: __i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\"), children: __i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\") })\n  ] });\n}\nexport {\n  Toolbar\n};",
+        "tsx": "import { lookup as __i18nWorksT } from \"virtual:i18n-works\";\nimport { lookupAutoPlural as __i18nWorksLookupAutoPlural } from \"virtual:i18n-works\";\nimport { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{__i18nWorksT(\"msg_665d6853bffa2a8c\", \"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{__i18nWorksLookupAutoPlural(\"msg_6275fc8fe1992c84\", \"{count} files\", { count })}</span>\n      <button title={__i18nWorksT(\"msg_65449487326f85ac\", \"Save the current document\")}>\n        {__i18nWorksT(\"msg_ce7f4baf4f08d357\", \"Save\")}\n      </button>\n    </header>\n  );\n}"
+      }
+    }
+  },
+  "sourceCode": "import { t, tt } from \"virtual:i18n-works\";\n\nexport function Toolbar({ count }: { count: number }) {\n  return (\n    <header>\n      <span>{t(\"Hello {name}\", { name: \"Ada\" })}</span>\n      <span>{tt(\"{count} files\", { count })}</span>\n      <button title={t(\"Save the current document\")}>\n        {t(\"Save\")}\n      </button>\n    </header>\n  );\n}",
+  "sourceFile": "src/Toolbar.tsx"
+}

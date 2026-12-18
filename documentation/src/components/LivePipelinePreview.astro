@@ -1,4 +1,6 @@
 ---
+import previewData from "../data/pipeline-preview.json";
+
 const LOCALES = [
   { code: "de", label: "DE", name: "Deutsch" },
   { code: "fr", label: "FR", name: "Français" },
@@ -7,34 +9,7 @@ const LOCALES = [
   { code: "en", label: "EN", name: "English (source)" },
 ] as const;
 
-const SOURCE_CODE = `import { t, tt } from "virtual:i18n-works";
-
-export function Toolbar({ count }: { count: number }) {
-  return (
-    <header>
-      <span>{t("Hello {name}", { name: "Ada" })}</span>
-      <span>{tt("{count} files", { count })}</span>
-      <button title={t("Save the current document")}>
-        {t("Save")}
-      </button>
-    </header>
-  );
-}`;
-
-const INITIAL_COMPILED = `// dist/de/Toolbar.js — delivery: "build" (zero runtime catalogue)
-import { t, tt } from "virtual:i18n-works";
-
-export function Toolbar({ count }: { count: number }) {
-  return (
-    <header>
-      <span>{"Hallo Ada"}</span>
-      <span>{count === 1 ? "1 Datei" : \`\${count} Dateien\`}</span>
-      <button title={"Dokument speichern"}>
-        {"Speichern"}
-      </button>
-    </header>
-  );
-}`;
+const INITIAL = previewData.locales.de;
 ---
 
 <i18n-live-pipeline class="not-content">
@@ -78,18 +53,39 @@ export function Toolbar({ count }: { count: number }) {
     <div class="pipeline-split">
       <div class="code-pane">
         <div class="pane-bar">
-          <span class="pane-badge pane-badge-source">You write</span>
-          <span class="pane-file">src/Toolbar.tsx</span>
+          <div class="pane-bar-meta">
+            <span class="pane-badge pane-badge-source">You write</span>
+            <span class="pane-file">{previewData.sourceFile}</span>
+          </div>
         </div>
-        <pre class="pane-pre" tabindex="0"><code>{SOURCE_CODE}</code></pre>
+        <pre class="pane-pre" tabindex="0"><code>{previewData.sourceCode}</code></pre>
       </div>
 
       <div class="code-pane code-pane-output">
         <div class="pane-bar">
-          <span class="pane-badge pane-badge-out" data-role="output-badge">Build output</span>
-          <span class="pane-file" data-role="output-file">dist/de/Toolbar.js</span>
+          <div class="pane-bar-meta">
+            <span class="pane-badge pane-badge-out" data-role="output-badge">Build output · Final JS</span>
+            <span class="pane-file" data-role="output-file">dist/de/Toolbar.js</span>
+          </div>
+          <div class="toolbar-group pane-tabs" role="group" aria-label="Output stage">
+            <button type="button" class="seg-btn pane-tab-btn" data-role="stage" data-value="js" aria-pressed="true">
+              Final JS
+            </button>
+            <button type="button" class="seg-btn pane-tab-btn" data-role="stage" data-value="tsx" aria-pressed="false">
+              Transformed TSX
+            </button>
+            <button
+              type="button"
+              class="seg-btn pane-tab-btn"
+              data-role="stage"
+              data-value="catalog"
+              aria-pressed="false"
+            >
+              Catalogue
+            </button>
+          </div>
         </div>
-        <pre class="pane-pre" tabindex="0"><code data-role="output-code">{INITIAL_COMPILED}</code></pre>
+        <pre class="pane-pre" tabindex="0"><code data-role="output-code">{INITIAL.build.js}</code></pre>
       </div>
     </div>
 
@@ -291,12 +287,30 @@ export function Toolbar({ count }: { count: number }) {
 
     .pane-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.5rem 0.75rem;
       padding: 0.55rem 0.9rem;
       border-block-end: 1px solid var(--sl-color-hairline);
       background-color: var(--sl-color-gray-6);
+    }
+
+    .pane-bar-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-inline-size: 0;
+    }
+
+    .pane-tabs {
+      padding: 0.16rem;
+    }
+
+    .pane-tab-btn {
+      min-block-size: 1.65rem;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.72rem;
     }
 
     .pane-badge {
@@ -519,148 +533,103 @@ export function Toolbar({ count }: { count: number }) {
 </style>
 
 <script>
-  type LocaleCode = "de" | "fr" | "es" | "ja" | "en";
-  type DeliveryMode = "build" | "runtime";
+  import previewData from "../data/pipeline-preview.json";
 
-  interface LocalePack {
-    greeting: string;
-    save: string;
-    tooltip: string;
-    filesOne: string;
-    filesOther: (count: number) => string;
-    pluralExpr: string;
-    catalogueFiles: string;
+  type LocaleCode = keyof typeof previewData.locales;
+  type DeliveryMode = "build" | "runtime";
+  type OutputStage = "js" | "tsx" | "catalog";
+
+  const pluralRulesCache = new Map<string, Intl.PluralRules>();
+
+  function pluralRulesFor(locale: LocaleCode): Intl.PluralRules {
+    let rules = pluralRulesCache.get(locale);
+    if (!rules) {
+      rules = new Intl.PluralRules(locale);
+      pluralRulesCache.set(locale, rules);
+    }
+    return rules;
   }
 
-  const PACKS: Record<LocaleCode, LocalePack> = {
-    en: {
-      greeting: "Hello Ada",
-      save: "Save",
-      tooltip: "Save the current document",
-      filesOne: "1 file",
-      filesOther: (n) => `${n} files`,
-      pluralExpr: `count === 1 ? "1 file" : \`\${count} files\``,
-      catalogueFiles: "{count, plural, one {# file} other {# files}}",
-    },
-    de: {
-      greeting: "Hallo Ada",
-      save: "Speichern",
-      tooltip: "Dokument speichern",
-      filesOne: "1 Datei",
-      filesOther: (n) => `${n} Dateien`,
-      pluralExpr: `count === 1 ? "1 Datei" : \`\${count} Dateien\``,
-      catalogueFiles: "{count, plural, one {# Datei} other {# Dateien}}",
-    },
-    fr: {
-      greeting: "Bonjour Ada",
-      save: "Enregistrer",
-      tooltip: "Enregistrer le document actuel",
-      filesOne: "1 fichier",
-      filesOther: (n) => `${n} fichiers`,
-      pluralExpr: `count <= 1 ? \`\${count} fichier\` : \`\${count} fichiers\``,
-      catalogueFiles: "{count, plural, one {# fichier} other {# fichiers}}",
-    },
-    es: {
-      greeting: "Hola Ada",
-      save: "Guardar",
-      tooltip: "Guardar el documento actual",
-      filesOne: "1 archivo",
-      filesOther: (n) => `${n} archivos`,
-      pluralExpr: `count === 1 ? "1 archivo" : \`\${count} archivos\``,
-      catalogueFiles: "{count, plural, one {# archivo} other {# archivos}}",
-    },
-    ja: {
-      greeting: "こんにちは、Ada",
-      save: "保存",
-      tooltip: "現在のドキュメントを保存",
-      filesOne: "1 件のファイル",
-      filesOther: (n) => `${n} 件のファイル`,
-      pluralExpr: `\`\${count} 件のファイル\``,
-      catalogueFiles: "{count, plural, other {# 件のファイル}}",
-    },
-  };
+  function extractPluralBranches(template: string): Record<string, string> {
+    const branches: Record<string, string> = {};
+    const bodyMatch = /^\{count,\s*plural,\s*([\s\S]*)\}$/u.exec(template.trim());
+    if (!bodyMatch) return branches;
+    const body = bodyMatch[1];
+    const branchRe = /(=\d+|zero|one|two|few|many|other)\s*\{([^{}]*)\}/gu;
+    for (const match of body.matchAll(branchRe)) {
+      branches[match[1]] = match[2];
+    }
+    return branches;
+  }
 
   function formatFiles(locale: LocaleCode, count: number): string {
-    const pack = PACKS[locale];
-    if (locale === "fr") {
-      return count <= 1 ? `${count} fichier` : `${count} fichiers`;
+    const { filesSamples, filesPluralTemplate } = previewData.locales[locale].rendered;
+    const key = String(count);
+    if (Object.hasOwn(filesSamples, key)) {
+      return filesSamples[key as keyof typeof filesSamples];
     }
-    if (locale === "ja") {
-      return pack.filesOther(count);
-    }
-    return count === 1 ? pack.filesOne : pack.filesOther(count);
+    const branches = extractPluralBranches(filesPluralTemplate);
+    const exact = branches[`=${count}`];
+    const category = pluralRulesFor(locale).select(count);
+    const pattern = exact ?? branches[category] ?? branches.other ?? `${count}`;
+    return pattern.replaceAll("#", key);
   }
 
-  function renderOutput(locale: LocaleCode, delivery: DeliveryMode): {
+  function renderOutput(
+    locale: LocaleCode,
+    delivery: DeliveryMode,
+    stage: OutputStage,
+  ): {
     badge: string;
     file: string;
     code: string;
     summaryHtml: string;
   } {
-    const pack = PACKS[locale];
+    const pack = previewData.locales[locale];
+    const summaryHtml =
+      delivery === "build"
+        ? `Compiled for <code>${locale}</code> · 0 B catalogue shipped`
+        : `Single bundle · loads <code>${locale}.json</code> on demand`;
 
-    if (delivery === "build") {
+    if (stage === "catalog") {
       return {
-        badge: "Build output",
-        file: `dist/${locale}/Toolbar.js`,
-        code: `// dist/${locale}/Toolbar.js — delivery: "build" (zero runtime catalogue)
-import { t, tt } from "virtual:i18n-works";
-
-export function Toolbar({ count }: { count: number }) {
-  return (
-    <header>
-      <span>{${JSON.stringify(pack.greeting)}}</span>
-      <span>{${pack.pluralExpr}}</span>
-      <button title={${JSON.stringify(pack.tooltip)}}>
-        {${JSON.stringify(pack.save)}}
-      </button>
-    </header>
-  );
-}`,
-        summaryHtml: `Compiled for <code>${locale}</code> · 0 B catalogue shipped`,
+        badge: delivery === "build" ? "Build-time catalogue" : "Runtime catalogue",
+        file: pack.catalogPath,
+        code: pack.catalogJson,
+        summaryHtml,
       };
     }
 
-    const cataloguePreview =
-      locale === "en"
-        ? `// Source locale ("en") uses the embedded fallbacks directly`
-        : `// .i18n-works/locales/${locale}.json (loaded on demand)
-// {
-//   "msg_a1": ${JSON.stringify(pack.greeting.replace("Ada", "{name}"))},
-//   "msg_a2": ${JSON.stringify(pack.catalogueFiles)},
-//   "msg_a3": ${JSON.stringify(pack.tooltip)},
-//   "msg_a4": ${JSON.stringify(pack.save)}
-// }`;
+    if (stage === "tsx") {
+      return {
+        badge: delivery === "build" ? "Build · Intermediate TSX" : "Runtime · Intermediate TSX",
+        file: "src/Toolbar.tsx (after transformSource)",
+        code: delivery === "build" ? pack.build.tsx : pack.runtime.tsx,
+        summaryHtml,
+      };
+    }
+
+    if (delivery === "build") {
+      return {
+        badge: "Build output · Final JS",
+        file: `dist/${locale}/Toolbar.js`,
+        code: pack.build.js,
+        summaryHtml,
+      };
+    }
 
     return {
-      badge: "Runtime output",
-      file: "dist/Toolbar.js + locales/*.json",
-      code: `import { lookup as __i18nWorksT } from "virtual:i18n-works";
-import { t, tt } from "virtual:i18n-works";
-
-export function Toolbar({ count }: { count: number }) {
-  return (
-    <header>
-      <span>{__i18nWorksT("msg_a1", "Hello {name}", { name: "Ada" })}</span>
-      <span>{__i18nWorksT("msg_a2", "{count} files", { count })}</span>
-      <button title={__i18nWorksT("msg_a3", "Save the current document")}>
-        {__i18nWorksT("msg_a4", "Save")}
-      </button>
-    </header>
-  );
-}
-
-${cataloguePreview}`,
-      summaryHtml:
-        locale === "en"
-          ? `Single bundle · source <code>en</code> fallback embedded`
-          : `Single bundle · loads <code>${locale}.json</code> on demand`,
+      badge: "Runtime output · Final JS",
+      file: "dist/Toolbar.js",
+      code: pack.runtime.js,
+      summaryHtml,
     };
   }
 
   class I18nLivePipeline extends HTMLElement {
     private locale: LocaleCode = "de";
     private delivery: DeliveryMode = "build";
+    private stage: OutputStage = "js";
     private count = 3;
 
     connectedCallback(): void {
@@ -672,17 +641,20 @@ ${cataloguePreview}`,
         const role = button.dataset.role;
         const value = button.dataset.value;
 
-        if (role === "locale" && value) {
+        if (role === "locale" && value && value in previewData.locales) {
           this.locale = value as LocaleCode;
           this.render();
-        } else if (role === "delivery" && value) {
-          this.delivery = value as DeliveryMode;
+        } else if (role === "delivery" && (value === "build" || value === "runtime")) {
+          this.delivery = value;
+          this.render();
+        } else if (role === "stage" && (value === "js" || value === "tsx" || value === "catalog")) {
+          this.stage = value;
           this.render();
         } else if (role === "count-dec") {
           this.count = Math.max(0, this.count - 1);
           this.render();
         } else if (role === "count-inc") {
-          this.count = Math.min(99, this.count + 1);
+          this.count = Math.min(100, this.count + 1);
           this.render();
         }
       });
@@ -697,9 +669,12 @@ ${cataloguePreview}`,
       this.querySelectorAll<HTMLButtonElement>('button[data-role="delivery"]').forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.value === this.delivery));
       });
+      this.querySelectorAll<HTMLButtonElement>('button[data-role="stage"]').forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.stage));
+      });
 
-      const out = renderOutput(this.locale, this.delivery);
-      const pack = PACKS[this.locale];
+      const out = renderOutput(this.locale, this.delivery, this.stage);
+      const rendered = previewData.locales[this.locale].rendered;
 
       const badgeEl = this.querySelector<HTMLElement>('[data-role="output-badge"]');
       if (badgeEl) badgeEl.textContent = out.badge;
@@ -717,15 +692,15 @@ ${cataloguePreview}`,
       if (toolbarEl) toolbarEl.lang = this.locale;
 
       const greetingEl = this.querySelector<HTMLElement>('[data-role="mock-greeting"]');
-      if (greetingEl) greetingEl.textContent = pack.greeting;
+      if (greetingEl) greetingEl.textContent = rendered.greeting;
 
       const filesEl = this.querySelector<HTMLElement>('[data-role="mock-files"]');
       if (filesEl) filesEl.textContent = formatFiles(this.locale, this.count);
 
       const saveEl = this.querySelector<HTMLButtonElement>('[data-role="mock-save"]');
       if (saveEl) {
-        saveEl.textContent = pack.save;
-        saveEl.title = pack.tooltip;
+        saveEl.textContent = rendered.save;
+        saveEl.title = rendered.tooltip;
       }
 
       const countEl = this.querySelector<HTMLElement>('[data-role="count-value"]');
