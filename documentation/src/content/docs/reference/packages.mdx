@@ -1,0 +1,221 @@
+---
+title: Packages
+description: The npm packages behind i18n-works, what each one holds, how they depend on each other, their peer dependencies, and which ones to install.
+icon: npm
+---
+
+import { t } from "virtual:i18n-works";
+
+![Modular architecture of the 14 i18n-works npm packages across umbrella bundler subpaths, shared engine, framework integrations and CMS integrations](../../../assets/i18n-works/packages-architecture.jpg)
+
+{t("i18n-works is published as fifteen npm packages. The")} `i18n-works` {t("umbrella package is bundler-neutral: install")} `i18n-works` {t("and import your bundler plugin from")} `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, {t("or")} `i18n-works/bun` {t("(all bundler peers are optional). Framework adapters, Parcel 2, Next.js and CMS integrations are installed only when you use them. For exact package")} `dist/` {t("sizes, transitive")} `node_modules` {t("weight, and browser bundle costs across bundler and framework permutations, see")} [{t("Dist & bundle footprint")}](../dist-footprint/).
+
+## The packages
+
+| {t("Package")} | {t("Install it when")} | {t("What it holds")} |
+| --- | --- | --- |
+| `i18n-works` | {t("You want one bundler-neutral package with plugins, CLI and types.")} | {t("Config/provider helpers and")} `defineConfig` {t("on")} `.`, {t("compiler tools on")} `./compiler`, {t("bundler plugins on")} `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./client`, `./cli`, {t("and the")} `i18n-works` {t("CLI.")} |
+| `@i18n-works/build` | {t("You build a bundler, framework or CLI integration on the sync pipeline.")} | {t("Bundler-agnostic build orchestration:")} `Syncer`, `BundlerRunner`, {t("config loaders, optional adapter discovery, single-file transforms and")} `virtual:i18n-works` {t("codegen.")} |
+| `@i18n-works/unplugin` | {t("You write an integration for another")} `unplugin` {t("target.")} | {t("Thin")} [unplugin](https://github.com/unjs/unplugin) {t("hook adapter (")} `createI18nWorksUnplugin`) {t("backed by")} `@i18n-works/build`. |
+| `@i18n-works/core` | {t("You write a tool on the shared catalogue engine.")} | {t("The framework-neutral engine: catalogues, registries, locale files, options (")} `defineConfig`, `validateOptions`) {t("and shared types.")} |
+| `@i18n-works/runtime` | {t("You need browser locale loading or formatting without the build engine.")} | {t("The browser runtime: locale loaders, ICU formatting,")} `tpick`, {t("message lookup and")} `./client` {t("virtual module types.")} |
+| `@i18n-works/compiler` | {t("You build a source extractor or transform.")} | {t("Source parsing (via")} `oxc-parser`), {t("extraction, source adapters and source rewrites.")} |
+| `@i18n-works/providers` | {t("You configure or implement AI translation providers.")} | {t("Anthropic, Gemini, OpenAI-compatible and fallback provider implementations and response schemas.")} |
+| `@i18n-works/cli` | {t("You use or embed the")} `i18n-works` {t("command-line tools.")} | {t("Browse, translate, prune and report commands.")} |
+| `@i18n-works/parcel` | {t("Your project builds with Parcel 2.")} | {t("The Parcel 2 resolver, transformer,")} `i18nWorks()` {t("config helper and")} `./client` {t("types.")} |
+| `@i18n-works/next` | {t("Your project uses Next.js (Turbopack or webpack).")} | {t("The")} `withI18nWorks()` {t("webpack adapter,")} `withTurbopack()`, {t("Turbopack loaders (")} `./turbopack`) {t("and")} `./client` {t("types.")} |
+| `@i18n-works/svelte` | {t("Your project extracts")} `t()` {t("calls from")} `.svelte` {t("files.")} | {t("The Svelte source adapter.")} |
+| `@i18n-works/vue` | {t("Your project extracts")} `t()` {t("calls from")} `.vue` {t("files.")} | {t("The Vue source adapter.")} |
+| `@i18n-works/astro` | {t("Your project extracts")} `t()` {t("calls from")} `.astro` {t("files.")} | {t("The Astro source adapter.")} |
+| `@i18n-works/analog` | {t("Your project uses AnalogJS / Angular with Vite.")} | {t("The AnalogJS Vite plugin, Angular template adapter and")} `./client` {t("types.")} |
+| `@i18n-works/cms-wordpress` | {t("Your JavaScript app reads content from WordPress.")} | {t("A framework-neutral WordPress REST API client. No PHP runtime or PHP development tools are required.")} |
+
+## Umbrella subpath exports (`i18n-works`)
+
+`i18n-works` {t("exposes eleven focused subpaths so build plugins, compiler utilities, CLI tools, browser helpers and TypeScript declarations stay cleanly separated:")}
+
+| {t("Subpath")} | {t("Where to use it")} | {t("What it exports")} |
+| --- | --- | --- |
+| `i18n-works` | `i18n-works.config.js`, Node | `defineConfig`, {t("provider presets (")} `hosted`, `local`, `HostedService`, `LocalService`), {t("provider classes,")} `locales` {t("groups,")} `PartialTranslationError` {t("and core types.")} |
+| `i18n-works/compiler` | {t("Build & extraction scripts")} | {t("Source parsing and transform helpers:")} `extractMessages`, `parseSource`, `transformSource`, `findAdapter` {t("and AST/adapter types.")} |
+| `i18n-works/vite` | `vite.config.ts`, `astro.config` | {t("Default Vite plugin (")} `i18nWorks()`). {t("Requires optional peer")} `vite`. |
+| `i18n-works/esbuild` | {t("esbuild scripts")} | {t("Default esbuild plugin (")} `i18nWorks()`). {t("Requires optional peer")} `esbuild`. |
+| `i18n-works/rollup` | `rollup.config.mjs` | {t("Default Rollup plugin (")} `i18nWorks()`). {t("Requires optional peer")} `rollup`. |
+| `i18n-works/webpack` | `webpack.config.mjs` | {t("Default webpack plugin (")} `i18nWorks()`). {t("Requires optional peer")} `webpack`. |
+| `i18n-works/rspack` | `rspack.config.mjs` | {t("Default rspack plugin (")} `i18nWorks()`). {t("Requires optional peer")} `@rspack/core`. |
+| `i18n-works/bun` | `Bun.build()` {t("scripts")} | {t("Default Bun plugin (")} `i18nWorks()`). {t("Runs natively under Bun.")} |
+| `i18n-works/runtime` | {t("Browser & SSR app code")} | {t("Browser-safe helpers only:")} `tpick`, `formatMessage`, `formatAutoPluralMessage`, `createLocaleLoader`, `resolveLocale`, `unwrapDefault`. |
+| `i18n-works/client` | `.d.ts` {t("or")} `tsconfig.json` | {t("Ambient")} `declare module "virtual:i18n-works"` {t("TypeScript declarations (")} `/// <reference types="i18n-works/client" />`; {t("also on")} `@i18n-works/{runtime,next,parcel,analog}/client`). |
+| `i18n-works/cli` | {t("Node scripts & CI tooling")} | {t("Programmatic CLI API:")} `browse`, `listLanguages`, `prune`, `stats`, `translate`. |
+
+## How they depend on each other
+
+```text
+i18n-works (exports ./compiler, ./vite, ./esbuild, ./rollup, ./webpack, ./rspack, ./bun, ./runtime, ./client, ./cli)
+├── @i18n-works/unplugin ──> @i18n-works/build, @i18n-works/compiler, @i18n-works/core
+├── @i18n-works/build    ──> @i18n-works/core, @i18n-works/compiler, @i18n-works/providers, @i18n-works/runtime
+├── @i18n-works/core     ──> no internal dependencies
+├── @i18n-works/runtime  ──> no internal dependencies
+├── @i18n-works/compiler ──> @i18n-works/core (uses oxc-parser directly)
+├── @i18n-works/providers──> @i18n-works/core
+└── @i18n-works/cli      ──> @i18n-works/build, @i18n-works/compiler, @i18n-works/core
+
+Optional integrations (install only when needed):
+@i18n-works/svelte        ──> @i18n-works/compiler
+@i18n-works/vue           ──> @i18n-works/compiler
+@i18n-works/astro         ──> @i18n-works/compiler
+@i18n-works/analog        ──> @i18n-works/build, @i18n-works/compiler, @i18n-works/core
+@i18n-works/parcel        ──> @i18n-works/build, @i18n-works/compiler, @i18n-works/core
+@i18n-works/next          ──> @i18n-works/build, @i18n-works/compiler, @i18n-works/core, @i18n-works/runtime, @i18n-works/unplugin
+@i18n-works/cms-wordpress ──> no i18n-works runtime dependency
+```
+
+`i18n-works` {t("installs only the engine, compiler, providers, runtime, shared build orchestration (")} `@i18n-works/build`), {t("unplugin adapter (")} `@i18n-works/unplugin`) {t("and CLI. It does not pull in Vite, webpack, Vue, Svelte, Astro, AnalogJS or Next.js packages. When you install")} `@i18n-works/svelte`, `@i18n-works/vue` {t("or")} `@i18n-works/astro`, `@i18n-works/build` {t("loads the matching adapter automatically when it parses files of that kind.")} [`i18n-works.config.js`](../../configuration/plugin-options/) {t("has no option for adding custom adapters.")}
+
+{t("All fifteen packages share one release version number, and internal")} `dependencies` {t("and")} `peerDependencies` {t("declare compatible caret (")} `^`{t(") ranges against that version so patch bumps resolve cleanly without duplicate engine copies. See")} [{t("Versioning and releases")}](../versioning/).
+
+## Peer dependencies
+
+{t("Peer dependencies are not installed as part of i18n-works. Your package manager normally installs required peers for you. Install an optional peer yourself when your project uses that bundler or framework.")}
+
+| {t("Package")} | {t("Peer dependency")} | {t("Required")} | {t("Needed for")} |
+| --- | --- | --- | --- |
+| `i18n-works` | `vite` `>=4.4.0` | {t("No")} | {t("Using")} `i18n-works/vite`. |
+| `i18n-works` | `esbuild` `>=0.17.0` | {t("No")} | {t("Using")} `i18n-works/esbuild`. |
+| `i18n-works` | `rollup` `>=4.0.0` | {t("No")} | {t("Using")} `i18n-works/rollup`. |
+| `i18n-works` | `webpack` `>=5.61.0` | {t("No")} | {t("Using")} `i18n-works/webpack`. |
+| `i18n-works` | `@rspack/core` `>=2.0.0` | {t("No")} | {t("Using")} `i18n-works/rspack`. |
+| `@i18n-works/build` | `@i18n-works/astro` `^1.2.0` | {t("No")} | `.astro` {t("files that import")} `t()`. |
+| `@i18n-works/build` | `@i18n-works/svelte` `^1.2.0` | {t("No")} | `.svelte` {t("files that import")} `t()`. |
+| `@i18n-works/build` | `@i18n-works/vue` `^1.2.0` | {t("No")} | `.vue` {t("files that import")} `t()`. |
+| `@i18n-works/parcel` | `@parcel/core` `>=2.9.0` | {t("Yes")} | {t("Running the Parcel 2 build.")} |
+| `@i18n-works/next` | `next` `>=15.0.0` | {t("No")} | {t("Next.js webpack and Turbopack builds.")} |
+| `@i18n-works/svelte` | `svelte` `>=5.0.0` | {t("No")} | `.svelte` {t("files that import")} `t()`. |
+| `@i18n-works/vue` | `vue` `>=3.0.0` | {t("No")} | `.vue` {t("files that import")} `t()`. |
+| `@i18n-works/astro` | `@astrojs/compiler` `>=2.4.0` | {t("No")} | `.astro` {t("files that import")} `t()`. |
+| `@i18n-works/analog` | `vite` `>=4.4.0` | {t("Yes")} | {t("Running the AnalogJS Vite build.")} |
+| `@i18n-works/analog` | `@analogjs/vite-plugin-angular` `>=1.0` | {t("No")} | {t("AnalogJS / Angular Vite compilation.")} |
+| `@i18n-works/analog` | `@angular/compiler` `>=19.0.0` | {t("No")} | {t("Inline and external Angular templates.")} |
+
+{t("An optional peer is loaded only when a file of its kind is parsed. If it is missing, the build fails with a message that names the package to install.")}
+
+## Install
+
+### A Vite project
+
+{t("Install")} `i18n-works`, {t("import the plugin from")} `i18n-works/vite`, {t("and follow the")} [{t("installation guide")}](../../getting-started/installation/) {t("for your framework:")}
+
+```sh
+npm install -D i18n-works
+```
+
+{t("If the project has")} `.svelte`, `.vue` {t("or")} `.astro` {t("files that import")} `t()`, {t("install the matching framework adapter and compiler covered in the framework guide:")} [Svelte](../../getting-started/installation/svelte/), [Vue](../../getting-started/installation/vue/) {t("or")} [Astro](../../getting-started/installation/astro/).
+
+### An esbuild project
+
+{t("Install")} `i18n-works` {t("alongside")} `esbuild` {t("and import from")} `i18n-works/esbuild`:
+
+```sh
+npm install -D i18n-works esbuild
+```
+
+{t("Add the plugin to your esbuild build. The")} [{t("esbuild guide")}](../../getting-started/installation/esbuild/) {t("has the full setup.")}
+
+### A Rollup project
+
+{t("Install")} `i18n-works`, `rollup`, {t("and")} `@rollup/plugin-node-resolve` {t("and import from")} `i18n-works/rollup`:
+
+```sh
+npm install -D i18n-works rollup @rollup/plugin-node-resolve
+```
+
+{t("Add the plugin to your Rollup build. The")} [{t("Rollup guide")}](../../getting-started/installation/rollup/) {t("has the full setup.")}
+
+### A webpack project
+
+{t("Install")} `i18n-works` {t("alongside")} `webpack` {t("and import from")} `i18n-works/webpack`:
+
+```sh
+npm install -D i18n-works webpack
+```
+
+{t("Add the plugin to your webpack config. The")} [{t("webpack guide")}](../../getting-started/installation/webpack/) {t("has the full setup.")}
+
+### An rspack project
+
+{t("Install")} `i18n-works` {t("alongside")} `@rspack/core` {t("and import from")} `i18n-works/rspack`:
+
+```sh
+npm install -D i18n-works @rspack/core
+```
+
+{t("Add the plugin to your rspack config. The")} [{t("rspack guide")}](../../getting-started/installation/rspack/) {t("has the full setup.")}
+
+### A Bun project
+
+{t("Install")} `i18n-works` {t("and import from")} `i18n-works/bun`. {t("Bun has its own bundler, so no separate bundler package is needed:")}
+
+```sh
+bun add -d i18n-works
+```
+
+{t("Add the plugin to your")} `Bun.build` {t("call. The")} [{t("Bun guide")}](../../getting-started/installation/bun/) {t("has the full setup.")}
+
+### A Parcel 2 project
+
+{t("Install")} `@i18n-works/parcel` {t("and")} `parcel` {t("(add")} `i18n-works` {t("too if you want provider helpers and the")} `i18n-works` {t("CLI):")}
+
+```sh
+npm install -D @i18n-works/parcel parcel i18n-works
+```
+
+{t("Register the resolver and transformer in")} `.parcelrc`. {t("The")} [{t("Parcel 2 guide")}](../../getting-started/installation/parcel/) {t("has the full setup.")}
+
+### A Next.js project (Turbopack or webpack)
+
+{t("Install")} `@i18n-works/next` {t("(add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI) in your Next.js 15+ or 16 project:")}
+
+```sh
+npm install -D @i18n-works/next i18n-works
+```
+
+{t("Pass")} `i18nWorks()` {t("from")} `@i18n-works/next/turbopack` {t("to")} `turbopack` {t("in")} `next.config.mjs` {t("(see the")} [{t("Turbopack guide")}](../../getting-started/installation/turbopack/) {t("), or wrap your config with")} `withI18nWorks()` {t("from")} `@i18n-works/next` {t("for webpack (see the")} [{t("Next.js guide")}](../../getting-started/installation/next/)).
+
+### A WordPress REST frontend
+
+{t("Install the framework-neutral CMS package alongside the frontend framework and bundler:")}
+
+```sh
+npm install @i18n-works/cms-wordpress i18n-works
+```
+
+{t("Or use the repository installer:")}
+
+```sh
+node install-i18n-works.mjs --cms wordpress
+```
+
+{t("The package reads WordPress REST data and does not install or run PHP. See")} [{t("WordPress REST API")}](../../getting-started/installation/cms-wordpress/).
+
+### Your own tool on the engine
+
+{t("Install")} `@i18n-works/core` {t("for catalogues and shared types. Add")} `@i18n-works/compiler` {t("for source extraction:")}
+
+```sh
+npm install @i18n-works/core @i18n-works/compiler
+```
+
+{t("The shared core exports catalogue building and registry functions such as")} `buildCatalogs`; `@i18n-works/compiler` {t("exports")} `extractMessages` {t("and")} `transformSource`. {t("To extract from")} `.svelte` {t("files, add the adapter and pass it to")} `extractMessages` {t("as the fourth argument:")}
+
+```sh
+npm install @i18n-works/svelte svelte
+```
+
+```js
+import { extractMessages } from "@i18n-works/compiler";
+import { svelteAdapter } from "@i18n-works/svelte";
+
+const messages = extractMessages(source, "Button.svelte", undefined, [svelteAdapter]);
+```
+
+{t("If the project also installs")} `i18n-works`, {t("keep compatible major/minor versions across")} `@i18n-works/*`.

@@ -1,0 +1,52 @@
+---
+title: Versioning and releases
+description: How i18n-works picks version numbers from commit messages, what each release contains, and where breaking changes are listed.
+icon: code-branch
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("i18n-works uses")} [{t("semantic versioning")}](https://semver.org/). {t("The version number comes from the commit messages on")} `main`{t(", not from a manual choice, so the commit type decides what users see.")}
+
+## How the version number changes
+
+{t("Each push to")} `main` {t("compares the commits since the last")} `v*` {t("tag with")} [{t("conventional commits")}](https://www.conventionalcommits.org/):
+
+| {t("Commit")} | {t("Release")} |
+| --- | --- |
+| `!` {t("after the type, or a")} `BREAKING CHANGE:` {t("footer")} | {t("Major")} |
+| `feat` | {t("Minor")} |
+| `fix`, `perf` | {t("Patch")} |
+| {t("Any other type, such as")} `docs`, `test` {t("or")} `chore` | {t("No release")} |
+
+{t("When several commits are included, the largest bump wins. A")} `feat` {t("commit bumps the minor version,")} `fix` {t("and")} `perf` {t("commits bump the patch version, and a breaking change moves the version to the next major (so a")} `0.x` {t("release with a breaking change becomes")} `1.0.0`{t(").")}
+
+{t("If no commit since the last tag is releasable, the push does not publish anything.")}
+
+## What a release contains
+
+{t("Each release is published to npm and gets a GitHub Release. The release notes group the commits in this order:")}
+
+1. **⚠ {t("BREAKING CHANGES")}**
+2. **{t("Features")}**
+3. **{t("Bug Fixes")}**
+4. **{t("Performance Improvements")}**
+5. **{t("Other Changes")}**
+
+{t("The notes also include the test coverage, the package size and the dependencies for the released commit. These are reported for information only. A release is not blocked by a coverage drop or a larger package.")}
+
+{t("Releases run one at a time, so a later push waits for the earlier release to finish.")}
+
+## Packages
+
+{t("The release publishes fifteen packages, and they always share one release version number. Internal")} `@i18n-works/*` `dependencies` {t("and")} `peerDependencies` {t("use compatible caret (")} `^` {t(") ranges against that version so patch updates resolve cleanly without duplicate engine copies. The packages, their peer dependencies and how to install them are on the")} [{t("Packages")}](../packages/) {t("page.")}
+
+## Upgrading between releases
+
+{t("Read the")} **{t("BREAKING CHANGES")}** {t("section of the GitHub Release before you upgrade, and follow the steps in")} [{t("Upgrading")}](../../upgrading/). {t("That page covers the changes that need action in your project.")}
+
+{t("A change that breaks existing setups must be committed as a breaking change. That places it under BREAKING CHANGES and moves the version to the next major.")}
+
+## Pinning a version
+
+{t("Because minor and patch releases can include new features, bug fixes and performance changes, pin the version in your lockfile and upgrade on purpose. Check the release notes for each release you take.")}

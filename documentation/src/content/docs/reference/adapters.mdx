@@ -1,0 +1,124 @@
+---
+title: Adapters
+description: Every translation provider, source adapter, bundler adapter, framework platform, CMS integration, delivery mode and planned or unsupported target in i18n-works, in one list.
+icon: puzzle
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("This page lists everything i18n-works can plug into, in one place. Each section names the source it was checked against. For the versions tested, see")} [{t("Framework support")}](../framework-support/).
+
+## Translation providers
+
+{t("Providers translate new or changed messages. They are configured in the plugin options. See")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/) {t("for the key variables and base URLs.")}
+
+**{t("Native APIs")}**
+
+- Anthropic (`AnthropicProvider`, `ANTHROPIC_API_KEY`)
+- Gemini (`GeminiProvider`, `GEMINI_API_KEY`)
+
+**{t("Hosted, OpenAI-compatible")}** (`OpenAICompatibleProvider`)
+
+- OpenAI, Mistral, Groq, DeepSeek, OpenRouter, xAI, Cerebras, Perplexity, Together AI, Fireworks AI, Hugging Face, DeepInfra, SambaNova, Moonshot (Kimi)
+
+**{t("Local, no key")}** (`OpenAICompatibleProvider`, {t("enabled by the name of the model you have loaded")})
+
+- Ollama, LM Studio, llama.cpp `llama-server`, vLLM, LocalAI, Docker Model Runner
+
+{t("The hosted services other than OpenAI, and the local runtimes, were checked against their documentation and with stubbed HTTP responses only. See")} [{t("Choosing a provider")}](../../providers/choosing-a-provider/).
+
+**{t("Other")}**
+
+- {t("Custom providers: any object with a")} `translate` {t("method. See")} [{t("Custom providers")}](../../providers/custom-providers/).
+- {t("Fallback: several providers combined in one named map. See")} [{t("Multiple providers")}](../../providers/multiple-providers/).
+
+{t("Source:")} [presets.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/presets.ts) {t("and")} [fallback.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/providers/src/fallback.ts).
+
+## Source adapters
+
+{t("A source adapter parses a single-file format into the regions that hold JavaScript. Plain")} `.js`, `.jsx`, `.ts` {t("and")} `.tsx` {t("files need no adapter.")}
+
+| {t("Adapter")} | {t("Extensions")} | {t("Optional peer dependency")} | {t("Package")} | {t("Loading mode")} |
+| --- | --- | --- | --- | --- |
+| Svelte | `.svelte` | `svelte` `>=5.0.0` | `@i18n-works/svelte` | {t("Optional, auto-detected")} |
+| Vue | `.vue` | `vue` `>=3.0.0` | `@i18n-works/vue` | {t("Optional, auto-detected")} |
+| Astro | `.astro` | `@astrojs/compiler` `>=2.4.0` | `@i18n-works/astro` | {t("Optional, auto-detected")} |
+| AnalogJS | `.ts`, `.mts`, `.cts` {t("(plus inline/external Angular templates)")} | `@angular/compiler` `>=19.0.0` | `@i18n-works/analog` | {t("Used via Vite plugin")} |
+
+{t("Install the adapter package only in projects that use that framework;")} `@i18n-works/build` {t("loads it automatically when it parses a matching file that imports")} `virtual:i18n-works`{t(". Your own tool can also pass adapters directly to")} `extractMessages` {t("through")} `@i18n-works/compiler` {t("(or")} `i18n-works/compiler`{t("). See")} [{t("Packages")}](../packages/).
+
+{t("Source:")} [adapter.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/compiler/src/adapter.ts) {t("and")} [adapters.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/packages/build/src/adapters.ts).
+
+## Bundler adapters
+
+| {t("Bundler")} | {t("Package")} | {t("Peer dependency")} | {t("Status")} |
+| --- | --- | --- | --- |
+| Vite | `i18n-works/vite` | `vite` `>=4.4.0` | {t("Supported, tested 4.4 to 8.x")} |
+| esbuild | `i18n-works/esbuild` | `esbuild` `>=0.17.0` | {t("Supported")} |
+| Rollup | `i18n-works/rollup` | `rollup` `>=4.0.0` | {t("Supported, tested against 4.71")} |
+| webpack | `i18n-works/webpack` | `webpack` `>=5.61.0` | {t("Supported, tested against 5.113")} |
+| rspack | `i18n-works/rspack` | `@rspack/core` `>=2.0.0` | {t("Supported, tested against 2.3.7")} |
+| Bun | `i18n-works/bun` | `bun` `>=1.2.22` | {t("Supported")} |
+| Parcel 2 | `@i18n-works/parcel` | `@parcel/core` `>=2.9.0` | {t("Supported, tested against 2.16.4")} |
+| Turbopack | `@i18n-works/next/turbopack` | `next` `>=15.3.0` | {t("Supported, tested against 16.5.2")} |
+| Next.js | `@i18n-works/next` | `next` `>=15.0.0` | {t("Supported with webpack and Turbopack")} |
+
+`@i18n-works/build` {t("holds the bundler-neutral build orchestration that all bundler and framework integrations share, while")} `@i18n-works/unplugin` {t("adapts it to")} `unplugin` {t("targets.")} `@i18n-works/core` {t("holds shared catalogues and types,")} `@i18n-works/compiler` {t("holds source extraction and transforms, and")} `@i18n-works/providers` {t("holds AI providers. See")} [{t("Packages")}](../packages/).
+
+## Framework platforms
+
+{t("Svelte, Vue, Astro and AnalogJS use source/template adapters, and Next.js uses its webpack configuration adapter. The other platforms use ordinary JavaScript or TypeScript files with no extra adapter. The Build and Runtime columns are the latest tested versions. See")} [{t("Framework support")}](../framework-support/) {t("for the full version tables.")}
+
+| {t("Platform")} | {t("Source files")} | {t("Extra adapter")} | {t("Build")} | {t("Runtime")} |
+| --- | --- | --- | --- | --- |
+| React | `.tsx`, `.jsx`, `.ts`, `.js` | {t("None")} | {t("Passes")} | {t("Builds (minimal only)")} |
+| Next.js | `.tsx`, `.jsx`, `.ts`, `.js` | `withI18nWorks` | {t("Adapter available")} | {t("Not verified")} |
+| Preact | `.tsx`, `.jsx`, `.ts`, `.js` | {t("None")} | {t("Passes")} | {t("Builds")} |
+| Solid | `.tsx`, `.jsx`, `.ts`, `.js` | {t("None")} | {t("Passes")} | {t("Builds")} |
+| Svelte | `.svelte` {t("and JavaScript")} | `svelteAdapter` | {t("Passes")} | {t("Builds")} |
+| Vue | `.vue` {t("and JavaScript")} | `vueAdapter` | {t("Passes")} | {t("Builds")} |
+| Astro | `.astro` | `astroAdapter` | {t("Passes")} | {t("Not verified")} |
+| AnalogJS | `.ts` {t("and Angular templates")} | `@i18n-works/analog` | {t("Passes")} | {t("Builds")} |
+| TanStack Start | {t("JavaScript and TypeScript")} | {t("None")} | {t("Passes")} | {t("Builds")} |
+| React Router 8 | {t("JavaScript and TypeScript")} | {t("None")} | {t("Passes")} | {t("Builds")} |
+| Lit | {t("JavaScript and TypeScript")} | {t("None")} | {t("Passes")} | {t("Builds")} |
+| Web Components | {t("JavaScript and TypeScript")} | {t("None")} | {t("Passes")} | {t("Builds")} |
+| {t("Plain TypeScript")} | {t("JavaScript and TypeScript")} | {t("None")} | {t("Passes")} | {t("Builds")} |
+
+`oxc-parser` {t("parses JavaScript and TypeScript directly inside")} `@i18n-works/compiler`{t(", with no")} `rolldown` {t("peer dependency required.")}
+
+## CMS integrations
+
+| CMS | {t("Package")} | {t("Runtime dependency")} | {t("Notes")} |
+| --- | --- | --- | --- |
+| WordPress | `@i18n-works/cms-wordpress` | {t("None")} | {t("Framework-neutral REST client for WordPress posts, pages and custom endpoints. No PHP required.")} |
+
+{t("See")} [{t("Install with WordPress REST")}](../../getting-started/installation/cms-wordpress/) {t("and the")} [{t("WordPress REST API guide")}](../../guides/wordpress-rest/).
+
+## Delivery modes and tools
+
+- **{t("Build delivery (default).")}** {t("One bundle per locale, with the text baked in. Choose the locale with the")} `locale` {t("option or")} `I18N_WORKS_LOCALE`{t(". An unknown locale fails the build. See")} [{t("Delivery modes")}](../../guides/delivery-modes/).
+- **{t("Runtime delivery.")}** {t("Each")} `t()` {t("becomes a")} `lookup` {t("call, catalogues load on demand, and the locale is switched with")} `setLocale()` {t("from")} `virtual:i18n-works`{t(". See")} [{t("Delivery modes")}](../../guides/delivery-modes/) {t("and")} [{t("Runtime locale switcher")}](../../guides/runtime-locale-switcher/).
+- **{t("Module-level translations.")}** {t("Top-level")} `t()` {t("calls store the locale under the")} `localStorage` {t("key")} `i18n-works:locale`{t(", and")} `setLocale()` {t("reloads the page. See")} [{t("Delivery modes")}](../../guides/delivery-modes/#module-level-translations).
+- **{t("CI builds per locale.")}** {t("A build matrix that runs one locale per job. See")} [{t("CI builds")}](../../guides/ci-builds/).
+- **{t("Dev server.")}** {t("See")} [{t("Dev server")}](../../how-it-works/dev-server/).
+- **`i18n-works` CLI.** {t("The")} `translate`, `prune`, `stats` {t("and")} `browse` {t("commands. See")} [{t("CLI")}](../../maintenance/cli/), [{t("Prune command")}](../../maintenance/prune-cli/) {t("and")} [{t("Browse command")}](../../maintenance/browse-cli/).
+
+{t("Source:")} [delivery-modes.md](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/guides/delivery-modes.md) {t("and the")} [{t("CLI")}](https://github.com/rand0mC0d3r/i18n-works/tree/main/packages/cli/src) {t("sources.")}
+
+## Planned or unsupported
+
+{t("These are documented as unsupported or untested. The repository has no roadmap, so this list reflects only what the docs state. See")} [{t("Known limitations")}](../known-limitations/).
+
+- **Qwik.** {t("Not tested.")}
+- **{t("Astro runtime delivery.")}** {t("Needs a client island, which has not been built.")}
+- **{t("Server-side runtime switching.")}** {t("Not tested.")}
+- **{t("Two frameworks in one project.")}** {t("Not tested.")}
+- **{t("Minimal versions")}** {t("of AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript. Only the latest versions are tested.")}
+- **{t("Extraction beyond")} `t()`.** {t("JSX text and attributes, template literals, Markdown and rich-text components are not extracted.")}
+- **{t("Output formats.")}** `.po` {t("and XLIFF catalogues are not produced. See")} [{t("Comparison")}](../comparison/).
+- **{t("Custom source adapters in the Vite plugin.")}** {t("The plugin has no option to add them. See")} [{t("Packages")}](../packages/).
+
+## Compared, not integrated
+
+[{t("Comparison")}](../comparison/) {t("covers these libraries. They have no adapter in i18n-works: i18next, react-intl, vue-i18n, Lingui, next-intl and Paraglide JS.")}

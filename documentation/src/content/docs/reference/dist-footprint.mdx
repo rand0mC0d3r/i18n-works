@@ -1,0 +1,102 @@
+---
+title: Dist & bundle footprint
+description: Approximate package dist/, transitive node_modules, and shipped browser bundle sizes across all bundler, framework, and delivery-mode permutations.
+icon: database
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("This page consolidates both the")} **{t("shipped browser bundle (")} `dist/`{t(") cost")}** {t("(what users download) and the")} **{t("installed package")} `dist/` {t("and")} `node_modules` {t("footprint")}** {t("across all eight bundlers × six framework adapters (48 permutations from the")} [{t("installation builder")}](../../getting-started/installation/)).
+
+{t("Measurements below reflect")} `i18n-works` `1.1.0` {t("built with")} `tsdown`{t(", with client bundle payloads measured using")} `esbuild --bundle --minify --target=es2022`.
+
+{t("At a glance:")}
+
+- **{t("Plain")} `t("...")` {t("in")} `build` {t("delivery:")}** **0 B** {t("shipped runtime (calls compile to string literals).")}
+- **`runtime` {t("delivery:")}** **~38.2 KB min (~11.8 KB gzip)** {t("for the shared")} `virtual:i18n-works` {t("runtime + FormatJS ICU formatter, plus per-locale catalogue chunks.")}
+- **{t("Framework adapters (")} `svelte`, `vue`, `astro`, `analog`, `next`{t("):")}** **0 B** {t("added to client bundles (strictly build-time).")}
+- **{t("Installed")} `@i18n-works/*` `dist/` {t("across all 48 permutations:")}** **168.85 KB – 185.48 KB**, {t("collapsing into 13 distinct package sets.")}
+
+## Shipped application dist/ (browser bundle cost)
+
+{t("All framework adapters and bundler plugins execute only at build time. What lands in your application's")} `dist/` {t("depends almost entirely on")} [{t("delivery mode")}](../../guides/delivery-modes/) {t("and whether ICU interpolation or plurals are used:")}
+
+| {t("Scenario in app")} `dist/` | {t("What is inside the bundle")} | {t("Minified")} | Gzip |
+| --- | --- | ---: | ---: |
+| **`build` {t("delivery — plain")} `t("...")` {t("only")}** | {t("Rewritten directly to string literals (for example")} `"Hallo"`{t("). No i18n-works code is emitted.")} | **0 B** | **0 B** |
+| **`build` {t("delivery —")} `tpick()` {t("only")}** | {t("Tree-shaken")} `tpick` {t("helper from")} `@i18n-works/runtime`. | **0.52 KB** | **0.30 KB** |
+| **`build` {t("delivery —")} `t(..., values)` (ICU)** | `formatMessage` + `intl-messageformat` + `@formatjs/icu-messageformat-parser` + `@formatjs/icu-skeleton-parser` + `@formatjs/fast-memoize`. | **34.46 KB** | **10.38 KB** |
+| **`build` {t("delivery —")} `tt()` / {t("auto-plural")}** | {t("Same FormatJS stack +")} `formatAutoPluralMessage` {t("heuristic wrapper.")} | **36.40 KB** | **11.16 KB** |
+| **`runtime` {t("delivery — standard (2 locales)")}** | {t("Generated")} `virtual:i18n-works` {t("glue (")} `lookup`, `setLocale`, `subscribe`, `createLocaleLoader`, `resolveLocale`, `loaders` {t("map) +")} `@i18n-works/runtime`. | **38.21 KB** | **11.83 KB** |
+| **`runtime` {t("delivery — module-scope")} `persistLocale` {t("(2 locales)")}** | {t("Same as standard +")} `localStorage` {t("persistence and top-level")} `await applyLocale(...)` {t("bootstrap.")} | **38.62 KB** | **11.99 KB** |
+| **`runtime` {t("delivery — 10 locales")}** | {t("Same as standard + 8 extra dynamic")} `import()` {t("entries (~55 B min / ~7 B gzip per extra locale).")} | **38.67 KB** | **11.89 KB** |
+| **{t("Per-locale catalogue chunk (")} `runtime` {t("mode)")}** | `{ "messages": { "<id>": "<text>" } }` {t("JSON/JS chunk per locale.")} | {t("Scales with strings")} | {t("~30–40% of raw JSON")} |
+
+- **{t("Why")} `runtime` {t("delivery always includes ~34 KB min (~10.4 KB gzip) of ICU formatting:")}** {t("The generated")} `virtual:i18n-works` {t("module imports")} `formatMessage` {t("and")} `formatAutoPluralMessage` {t("for")} `lookup()` {t("and")} `lookupAutoPlural()`{t(", so")} `intl-messageformat` {t("and its FormatJS parser are bundled even when an app only calls plain")} `t("...")` {t("without variables. Without the ICU formatter, the loader/resolver glue itself is")} **1.12 KB min (0.53 KB gzip)**.
+- **{t("Catalogue chunk splitting by bundler:")}**
+  - **Vite, Parcel 2, Turbopack (Next.js)** {t("emit separate lazy-loaded chunks per locale out of the box, so browsers download only the active locale.")}
+  - **esbuild, Rollup, webpack, rspack, Bun** {t("emit the shared")} `virtual:i18n-works` {t("module with")} `() => import("<locale>.json")` {t("and split chunks according to your bundler configuration (for example,")} `splitting: true` {t("with")} `outdir` {t("in esbuild, or")} `output.dir` {t("in Rollup).")}
+- **`build` {t("delivery scaling:")}** {t("Plain strings add zero runtime overhead, while total output on disk or CDN scales as 1× full app bundle per built locale. Astro static pages without client islands ship")} **0 B** {t("of JavaScript in")} `build` {t("delivery.")}
+- **{t("Framework and production parity:")}** {t("Framework adapters add")} **0 B** {t("to client bundles (")} `@i18n-works/analog` {t("runs with")} `order: "post"` {t("after")} `@analogjs/vite-plugin-angular` {t("and emits the same baked literals or")} `lookup()` {t("calls). Production builds omit the dev-only")} `import.meta.hot` {t("listener on all eight bundlers.")}
+
+## Installed package dist/ by bundler and framework
+
+{t("Because")} `i18n-works` {t("is a bundler-neutral umbrella package exposing")} `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, {t("and")} `./bun`{t(", all 48 bundler × framework permutations collapse into")} **13 {t("distinct")} `@i18n-works/*` {t("package sets")}**.
+
+{t("Every permutation installs the")} **{t("8-package base")}** (`i18n-works` + `core`, `compiler`, `runtime`, `providers`, `build`, `unplugin`, `cli`): **168.85 KB** {t("across")} **41 {t("files")}** (`92.48 KB` {t("minified JS +")} `76.36 KB` `.d.ts`).
+
+| {t("Bundler")} | {t("Framework")} | {t("Extra")} `@i18n-works/*` {t("pkg(s)")} | {t("Pkgs")} | {t("Files")} | JS (KB) | `.d.ts` (KB) | {t("Total")} `dist/` | {t("Delta vs base")} |
+| --- | --- | --- | ---: | ----: | ------: | -----------: | ------------: | ------------: |
+| Vite, esbuild, Rollup, webpack, rspack, Bun | React / TSX / JS | — | 8 | 41 | 92.48 | 76.36 | **168.85 KB** | — |
+| Vite, esbuild, Rollup, webpack, rspack, Bun | Svelte | `svelte` | 9 | 43 | 93.25 | 76.78 | **170.04 KB** | +1.19 KB |
+| Vite, esbuild, Rollup, webpack, rspack, Bun | Astro | `astro` | 9 | 43 | 94.05 | 77.13 | **171.18 KB** | +2.33 KB |
+| Vite, esbuild, Rollup, webpack, rspack, Bun | Vue | `vue` | 9 | 43 | 94.40 | 77.40 | **171.81 KB** | +2.96 KB |
+| Parcel 2 | React / TSX / JS | `parcel` | 9 | 49 | 97.52 | 80.35 | **177.88 KB** | +9.03 KB |
+| Parcel 2 | Svelte | `parcel`, `svelte` | 10 | 51 | 98.29 | 80.77 | **179.06 KB** | +10.21 KB |
+| Parcel 2 | Astro | `parcel`, `astro` | 10 | 51 | 99.09 | 81.12 | **180.20 KB** | +11.36 KB |
+| Parcel 2 | Vue | `parcel`, `vue` | 10 | 51 | 99.44 | 81.39 | **180.83 KB** | +11.99 KB |
+| {t("Any bundler (")} `next`{t(") or Turbopack + React / TSX / JS")} | Next.js / React / TSX / JS | `next` | 9 | 61 | 97.28 | 85.25 | **182.52 KB** | +13.67 KB |
+| Turbopack | Svelte | `next`, `svelte` | 10 | 63 | 98.05 | 85.66 | **183.71 KB** | +14.86 KB |
+| {t("Any bundler")} _({t("overrides to Vite")})_ | AnalogJS | `analog` | 9 | 44 | 104.11 | 80.23 | **184.35 KB** | +15.50 KB |
+| Turbopack | Astro | `next`, `astro` | 10 | 63 | 98.84 | 86.01 | **184.85 KB** | +16.00 KB |
+| Turbopack | Vue | `next`, `vue` | 10 | 63 | 99.20 | 86.28 | **185.48 KB** | +16.63 KB |
+
+## What is inside each package's dist/
+
+{t("All 15 workspace packages build minified ESM outputs and")} `.d.ts` {t("declarations through the shared")} `tsdown` {t("configuration (")} `@i18n-works/next` {t("and")} `@i18n-works/parcel` {t("also ship")} `.cjs` / `.d.cts` {t("loader shims):")}
+
+| {t("Package")} | {t("Group")} | {t("Contents in")} `dist/` | {t("Files")} | JS (KB) | `.d.ts` (KB) | {t("Total")} `dist/` |
+| --- | --- | --- | ----: | ------: | -----------: | ------------: |
+| `@i18n-works/core` | {t("Base")} | {t("Catalogue & registry engine, locale files,")} `defineConfig`, {t("ICU validation, cost calculation (")} `index.js`, `index.d.ts`) | 2 | 19.63 | 26.05 | **45.69 KB** |
+| `@i18n-works/build` | {t("Base")} | {t("Bundler-agnostic")} `Syncer`, `BundlerRunner`, {t("dev-server HMR,")} `virtual:i18n-works` {t("codegen, config loaders, adapter/runtime resolution (")} `index.js`, `index.d.ts`) | 2 | 21.39 | 14.17 | **35.57 KB** |
+| `@i18n-works/cli` | {t("Base")} | `browse`, `translate`, `prune`, `stats` {t("CLI & programmatic API (")} `bin.js`, `index.js`, `run-*.js`, 2 `.d.ts`) | 5 | 23.37 | 7.18 | **30.55 KB** |
+| `@i18n-works/providers` | {t("Base")} | {t("Anthropic, Gemini, OpenAI-compatible, local, and fallback translation providers + response schemas (")} `index.js`, `index.d.ts`) | 2 | 12.09 | 9.72 | **21.81 KB** |
+| `@i18n-works/compiler` | {t("Base")} | `oxc-parser` {t("AST extractor,")} `MagicString` {t("source rewriter, adapter contract (")} `index.js`, `index.d.ts`) | 2 | 5.14 | 8.57 | **13.71 KB** |
+| `i18n-works` | {t("Base")} | {t("Thin umbrella re-exports for")} `.`, `./compiler`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./cli`, `./cli/bin`, {t("plus")} `client.d.ts` | 23 | 3.45 | 5.82 | **9.27 KB** |
+| `@i18n-works/runtime` | {t("Base")} | {t("Browser-safe (")} `es2022`) `formatMessage`, `formatAutoPluralMessage`, `createLocaleLoader`, `resolveLocale`, `tpick`, `unwrapDefault`, {t("plus")} `client.d.ts` | 3 | 4.43 | 3.93 | **8.36 KB** |
+| `@i18n-works/unplugin` | {t("Base")} | {t("Thin")} `unplugin` {t("hook adapter (")} `createI18nWorksUnplugin`) {t("delegating orchestration to")} `@i18n-works/build` (`index.js`, `index.d.ts`) | 2 | 2.98 | 0.91 | **3.89 KB** |
+| `@i18n-works/analog` | {t("Optional")} | {t("Dedicated Vite")} `post`{t("-order plugin, Angular inline/external template extractor, compiled-JS remapper (")} `index.js`, `index.d.ts`, `client.d.ts`) | 3 | 11.63 | 3.87 | **15.50 KB** |
+| `@i18n-works/next` | {t("Optional")} | `withI18nWorks()` {t("webpack wrapper,")} `turbopack` {t("config helper, ESM + CJS loaders (")} `loader.cjs`, `runtime-loader.cjs`, `next-loader.js`), `virtual-runtime.js`, `runtime.js`, `client.d.ts` | 20 | 4.79 | 8.88 | **13.67 KB** |
+| `@i18n-works/parcel` | {t("Optional")} | `i18nWorks()` `.parcelrc` {t("helper + CJS")} `resolver.cjs`, `transformer.cjs`, {t("shared")} `BundlerRunner` {t("chunk,")} `client.d.ts` | 8 | 5.04 | 3.99 | **9.03 KB** |
+| `@i18n-works/vue` | {t("Optional")} | `.vue` SFC `<template>` {t("and")} `<script>` {t("source adapter (")} `index.js`, `index.d.ts`) | 2 | 1.92 | 1.04 | **2.96 KB** |
+| `@i18n-works/astro` | {t("Optional")} | `.astro` {t("frontmatter and markup source adapter (")} `index.js`, `index.d.ts`) | 2 | 1.57 | 0.76 | **2.33 KB** |
+| `@i18n-works/svelte` | {t("Optional")} | `.svelte` {t("component source adapter (")} `index.js`, `index.d.ts`) | 2 | 0.77 | 0.42 | **1.19 KB** |
+| `@i18n-works/cms-wordpress` | CMS | {t("Standalone browser-safe (")} `es2022`) {t("WordPress REST API client (")} `index.js`, `index.d.ts`) | 2 | 2.17 | 2.11 | **4.29 KB** |
+
+## Transitive third-party node_modules footprint
+
+{t("While")} `@i18n-works/*` `dist/` {t("totals stay under 180 KB, install-time")} `node_modules` {t("size is dominated by third-party build-time dependencies:")}
+
+- **{t("Base")} `i18n-works` {t("(~6.2–6.7 MB on a single OS/architecture, 17 third-party packages):")}**
+  - `oxc-parser` {t("(~3.14 MB JS/WASM/types) + one platform native binding")} `@oxc-parser/binding-*` {t("(~1.8–2.3 MB) — roughly")} **80%** {t("of install size.")}
+  - {t("FormatJS ICU stack (")} `@formatjs/icu-messageformat-parser` ~255 KB, `intl-messageformat` ~115 KB, `@formatjs/icu-skeleton-parser` ~38 KB, `@formatjs/fast-memoize` ~12 KB) — **~420 KB**.
+  - {t("Source maps & unplugin (")} `magic-string` + `@jridgewell/*` ~540 KB; `unplugin` + `picomatch` + `webpack-virtual-modules` + `@rolldown/pluginutils` ~255 KB).
+- **`@i18n-works/parcel`:** {t("adds direct dependencies on")} `@parcel/plugin` {t("and")} `@parcel/source-map` {t("(~4.05 MB, plus")} `@parcel/rust-*` {t("~55.6 MB transitively if not already shared with the project's")} `parcel` {t("install).")}
+- **{t("Framework adapters (")} `svelte`, `vue`, `astro`, `analog`, `next`{t("):")}** {t("add")} **0** {t("new third-party dependencies — they declare only peer dependencies on compilers the project already installs.")}
+
+## See also
+
+- [{t("Packages")}](../packages/) — {t("Package roles, exports, and internal dependency graph")}
+- [{t("Bundler matrix")}](../bundler-matrix/) — {t("Supported versions, chunking, watch mode, and source maps per bundler")}
+- [{t("Framework support")}](../framework-support/) — {t("Tested frameworks and delivery modes")}
+- [{t("Delivery modes")}](../../guides/delivery-modes/) — {t("Choosing between")} `build` {t("and")} `runtime` {t("delivery")}

@@ -1,0 +1,61 @@
+---
+title: Bundler matrix
+description: What each of the eight bundler integrations supports, how each is tested, and the lowest and latest versions covered by CI.
+icon: list-format
+---
+
+import { t } from "virtual:i18n-works";
+
+{t("i18n-works supports eight bundler integrations. This page lists what each one supports, how each behaviour is checked, and which versions CI covers. For the frameworks that run on top of Vite, see")} [{t("Framework support")}](../framework-support/).
+
+## Setup and versions
+
+| {t("Bundler")} | {t("Plugin import / package")} | {t("Peer range")} | {t("Lowest tested (CI)")} | {t("Latest tested (CI)")} | {t("Config file loaded by")} |
+| --- | --- | --- | --- | --- | --- |
+| Vite | `i18n-works/vite` | `vite` `>=4.4.0` | `vite` 4.4.0 | `vite` `^8.4.0` | {t("Vite's own config loader")} |
+| esbuild | `i18n-works/esbuild` | `esbuild` `>=0.17.0` | `esbuild` 0.17.0 | `esbuild` `^0.28.0` | {t("esbuild, which bundles the file first")} |
+| Rollup | `i18n-works/rollup` | `rollup` `>=4.0.0` | `rollup` 4.0.0 | `rollup` `^4.71.0` | {t("Rollup, which bundles the file first")} |
+| rspack | `i18n-works/rspack` | `@rspack/core` `>=2.0.0` | `@rspack/core` 2.0.0 | `@rspack/core` `^2.3.0` | {t("Node's module loader, so plain ES module code only")} |
+| webpack | `i18n-works/webpack` | `webpack` `>=5.61.0` | `webpack` 5.61.0 | `webpack` `^5.113.0` | {t("Node's module loader, so plain ES module code only")} |
+| Bun | `i18n-works/bun` | `bun` `>=1.2.22` | {t("Not in CI yet")} | {t("Not in CI yet")} | {t("Bun's own loader, which runs TypeScript and ES modules natively")} |
+| Parcel 2 | `@i18n-works/parcel` | `@parcel/core` `>=2.9.0` | {t("Unit & example build")} | `parcel` 2.16.4 | {t("Node's module loader, so plain ES module code only")} |
+| Turbopack | `@i18n-works/next/turbopack` | `next` `>=15.3.0` | {t("Unit & example build")} | `next` 16.5.2 | {t("Node's module loader, so plain ES module code only")} |
+
+{t("All Node-based bundlers need Node.js 22.18 or later. Bun needs Bun 1.2.22 or later and runs without Node.js. The lowest row is a fresh install of the packed tarballs with the lowest peer versions, and the latest row uses the current release of each bundler.")}
+
+{t("webpack 5.61.0 is the lowest version that works on Node 17 and later. Earlier 5.x releases hash modules with MD4, which OpenSSL 3 rejects. Parcel 2.9.0 is the lowest version that allows relative plugin paths in")} `.parcelrc`{t(". Next.js 15.3.0 is the lowest release that exposes the top-level")} `turbopack` {t("config key. See")} [{t("Version notes")}](../version-notes/).
+
+## What each bundler supports
+
+{t("Each row shows what happens. The last column names how the behaviour is checked. 'Real watch run' means the behaviour was seen in a live watch session, and CI does not repeat it.")}
+
+| {t("Behaviour")} | Vite | esbuild | Rollup | rspack | webpack | Bun | Parcel 2 | Turbopack | {t("Checked by")} |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| {t("Production build includes translated text")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("CI tarball smoke (Node bundlers); unit tests & example builds (Bun, Parcel 2, Turbopack)")} |
+| {t("Runtime delivery (one catalogue per locale)")} | {t("Yes")} | {t("Yes (shared module)")} | {t("Yes (shared module)")} | {t("Yes (shared module)")} | {t("Yes (shared module)")} | {t("Yes (shared module)")} | {t("Yes (separate chunks)")} | {t("Yes (separate chunks)")} | {t("Shared runtime module tests; real Parcel 2 & Turbopack builds")} |
+| {t("Source change rebuilds in watch mode")} | {t("Yes, dev server")} | {t("Yes,")} `context.watch` | {t("Yes,")} `rollup --watch` | {t("Yes,")} `rspack --watch` | {t("Yes,")} `webpack --watch` | {t("Via")} `bun --watch` | {t("Yes,")} `parcel watch/serve` | {t("Yes,")} `next dev` | {t("Real watch runs plus watch-file and invalidation unit tests")} |
+| {t("Hand edit to")} `locales/<locale>.json` {t("rebuilds and is kept")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("On rebuild (")} `bun --watch`{t(")")} | {t("Yes")} | {t("Yes")} | {t("Real watch runs and")} `BundlerRunner` {t("catalogue fingerprint tests")} |
+| {t("Change to")} `i18n-works.config.js` {t("reloads options")} | {t("Yes, restarts the dev server")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("On restart (")} `bun --watch`{t(")")} | {t("Yes")} | {t("Yes")} | {t("Vite: restart in")} `dev-server.ts`{t(". Others: unit tests of config reload and watch registration")} |
+| {t("Hot module replacement (page updates without reload)")} | {t("Yes")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("No, reload the page")} | {t("Real Vite dev watch run; reload behaviour follows from the bundler design")} |
+| {t("Source maps are written when the bundler is set to write them")} | {t("Yes,")} `build.sourcemap` | {t("Yes,")} `sourcemap` | {t("Yes,")} `sourcemap` {t("on write")} | {t("Yes,")} `devtool` | {t("Yes,")} `devtool` | {t("Yes,")} `sourcemap` | {t("Yes,")} `sourceMaps` | {t("Yes, loader sourceMap")} | {t("CI tarball smoke; unit tests in")} `test/*-plugin.test.ts` |
+| {t("Production output has no dev-only listener (")} `import.meta.hot`{t(")")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Vite: build tests. Others: built output checked in smoke/unit tests")} |
+| {t("Installs from a published tarball, not the workspace")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Yes")} | {t("Not in CI yet")} | {t("Yes")} | {t("Not in CI yet")} | {t("CI tarball smoke, per row")} |
+
+## How the watch behaviour works
+
+- **Vite** {t("runs the plugin in the dev server. When a catalogue changes, the plugin sends an update to the page. Changes to the config file restart the dev server, because Vite loads the config only once.")}
+- **{t("esbuild, Rollup, rspack and webpack")}** {t("register the source files, the catalogues and")} `i18n-works.config.js` {t("as watch files. A change to any of them triggers a rebuild, and the next rebuild uses the new options. The page is not updated in place, so reload it after each rebuild.")}
+- **Parcel 2** {t("registers")} `.i18n-works/locales/*.json` {t("and")} `i18n-works.config.js` {t("via")} `invalidateOnFileChange` {t("and registers")} `I18N_WORKS_LOCALE` {t("via")} `invalidateOnEnvChange`{t(", so")} `parcel watch` {t("and")} `parcel serve` {t("rebuild on edits and locale switches automatically.")}
+- **Turbopack** {t("registers")} `.i18n-works/locales/*.json` {t("and")} `i18n-works.config.js` {t("through")} `this.addDependency()` {t("in its loaders, so")} `next dev` {t("reloads options and rebuilds whenever config or catalogue files change.")}
+- **Bun** {t("has no watch mode in")} `Bun.build`{t(". Run the build script with")} `bun --watch`{t(", which restarts the process on a change, so the options are read again. The Bun plugin is not in the CI consumer rows, so it is covered by the unit tests in")} `test/bun-plugin.test.ts` {t("and by the example build.")}
+- **{t("Hand edits.")}** {t("A hand edit to a catalogue is kept as that locale's translation on the next rebuild, as long as the source text does not change. See")} [{t("Known limitations")}](../known-limitations/).
+
+## Production builds
+
+{t("In a production build, the plugin does not emit the hot-update listener. This is checked for each bundler in the built output. Source maps are written when the bundler's own setting is on. For Astro pages that ship no JavaScript, no map is written, so the smoke check skips the map check for them. For approximate")} `dist/` {t("sizes and shipped runtime bundle costs per bundler and framework, see")} [{t("Dist & bundle footprint")}](../dist-footprint/).
+
+## Where the checks run
+
+- **{t("CI consumer rows")}** {t("install the packed tarballs into a clean project, build each bundler with its lowest peer versions and its latest versions, and check the German output and source maps. The rows are")} `bundlers-floor` {t("(Node 22.18) and")} `bundlers-current` {t("(Node 26) in")} [compatibility.yml](https://github.com/rand0mC0d3r/i18n-works/blob/main/.github/workflows/compatibility.yml).
+- **{t("Unit and integration tests")}** {t("run on Node 22.18, 24 and 26. They cover watch-file registration, the runtime module, and real Parcel 2, Rollup, webpack and rspack builds, plus Turbopack loader and config tests.")}
+- **{t("Manual checks")}** {t("cover the live watch sessions in the table above. Run them again when you change the watch code.")}
