@@ -34,7 +34,7 @@ const SLIDES: SlideItem[] = [
     tag: "Authoring",
     title: "Four focused string helpers",
     summary:
-      "Use t() for plain strings and placeholders, tt() for ICU plurals, tauto() for automatic context keys, and tpick() for selecting localized variants cleanly.",
+      "Use t() for plain strings and placeholders, tt() for ICU plurals, tauto() for context-aware messages, and tpick() for selecting localized variants cleanly.",
     href: "./how-it-works/writing-strings/",
     linkLabel: "Writing strings guide",
     image: writingStringsImg,
@@ -42,9 +42,9 @@ const SLIDES: SlideItem[] = [
   },
   {
     tag: "Delivery",
-    title: "Build-time zero overhead or runtime switching",
+    title: "Build-time inlining or runtime switching",
     summary:
-      "Choose build delivery to compile one static bundle per locale with zero runtime lookup, or runtime delivery to ship one bundle and load locale JSON catalogues on demand.",
+      "Choose build delivery to compile one static bundle per locale (plain strings inline with 0 B runtime; ICU formatting uses @i18n-works/runtime), or runtime delivery to ship one bundle and load locale JSON catalogues on demand.",
     href: "./guides/delivery-modes/",
     linkLabel: "Compare delivery modes",
     image: deliveryModesImg,
@@ -54,7 +54,7 @@ const SLIDES: SlideItem[] = [
     tag: "AI Providers",
     title: "Pluggable providers with automatic fallback",
     summary:
-      "Connect Anthropic, Gemini, OpenAI, Mistral, Ollama, or any custom provider. Configure fallback chains so a single outage never blocks your build.",
+      "Connect Anthropic, Gemini, OpenAI, Mistral, Ollama, or any custom provider. Configure fallback chains to hand failed batches to the next provider and reduce outage impact.",
     href: "./providers/multiple-providers/",
     linkLabel: "Explore provider chains",
     image: providerFallbackImg,
@@ -62,9 +62,9 @@ const SLIDES: SlideItem[] = [
   },
   {
     tag: "Developer Experience",
-    title: "Incremental HMR in development",
+    title: "Incremental dev updates & Vite HMR",
     summary:
-      "Edit a t() string or tweak a JSON catalogue by hand and watch the dev server update immediately while keeping existing translations intact.",
+      "Edit a t() string or tweak a JSON catalogue by hand while keeping existing translations intact. Vite pushes catalogue updates via HMR without a page reload; other bundlers rebuild on file changes.",
     href: "./how-it-works/dev-server/",
     linkLabel: "Dev server workflow",
     image: devServerImg,

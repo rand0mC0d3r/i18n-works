@@ -93,7 +93,7 @@ const INITIAL = previewData.locales.de;
       <div class="preview-meta">
         <span class="preview-label">Live rendered component</span>
         <span class="preview-pill" data-role="mode-summary">
-          Compiled for <code>de</code> · 0 B catalogue shipped
+          Compiled for <code>de</code> · 0 B catalogue shipped (formatting uses <code>@i18n-works/runtime</code>)
         </span>
       </div>
 
@@ -588,7 +588,7 @@ const INITIAL = previewData.locales.de;
     const pack = previewData.locales[locale];
     const summaryHtml =
       delivery === "build"
-        ? `Compiled for <code>${locale}</code> · 0 B catalogue shipped`
+        ? `Compiled for <code>${locale}</code> · 0 B catalogue shipped (formatting uses <code>@i18n-works/runtime</code>)`
         : `Single bundle · loads <code>${locale}.json</code> on demand`;
 
     if (stage === "catalog") {

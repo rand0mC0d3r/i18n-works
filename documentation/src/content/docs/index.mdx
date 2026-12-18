@@ -36,7 +36,7 @@ import StackCard from "../../components/StackCard.astro";
       <strong>8</strong> bundlers
     </li>
     <li>
-      <strong>13</strong> frameworks
+      <strong>13</strong> tested frameworks · <strong>5</strong> adapters
     </li>
     <li>
       <strong>Build</strong> &amp; <strong>runtime</strong> delivery
@@ -90,7 +90,7 @@ Each bundler has its own plugin, and all of them share the same engine and `i18n
 
 ## Frameworks
 
-Framework support is separate from bundler support. These frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Vue, Svelte, Astro, AnalogJS and Next.js have optional adapters.
+Framework support is separate from bundler support. These 13 frameworks were tested with the bundler builds listed in [framework support](./reference/framework-support/). Five have dedicated adapters (Vue, Svelte, Astro, AnalogJS, and Next.js); the remaining eight use standard JS/TS/JSX parsing with no framework-specific adapter.
 
 <div class="stack-grid stack-grid-frameworks not-content">
   <StackCard title="AnalogJS" icon="analog" badge="3.1.0" href="./getting-started/installation/analog/">
@@ -246,8 +246,8 @@ Every provider translates only new or changed strings in parallel batches with r
     not change IDs.
   </Card>
   <Card title="Translation" icon="rocket">
-    Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent. Source
-    English is always the fallback.
+    Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent.
+    Configured source text is always the fallback.
   </Card>
   <Card title="Delivery" icon="setting">
     `build` produces one compiled bundle per locale. `runtime` produces one bundle, with locales loaded on demand.
