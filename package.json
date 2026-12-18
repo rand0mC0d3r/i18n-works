@@ -19,6 +19,7 @@
     "check:docs": "bun run --cwd documentation build",
     "check:examples": "bun run build:examples && bun run typecheck:examples",
     "docs:browse-photos": "bun -e 'import { renderBrowsePhotos } from \"./packages/cli/scripts/render-browse-photos.ts\"; await renderBrowsePhotos()'",
+    "docs:perf": "node --input-type=module -e 'import { writePerformanceEvidenceData } from \"./scripts/previews/performance-evidence.ts\"; await writePerformanceEvidenceData();'",
     "docs:previews": "bun -e 'import { main } from \"./scripts/previews/build.ts\"; await main(process.argv.slice(1))' --",
     "fmt:check": "bun fmt --check",
     "install:all": "bun install && bun run install:examples",

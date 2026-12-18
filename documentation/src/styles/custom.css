@@ -61,7 +61,7 @@
   --sl-content-gap-y: 1.35rem;
 
   /* Wider content area and slightly sleeker sidebars */
-  --sl-sidebar-width: 17rem;
+  --sl-sidebar-width: 22rem;
   --sl-content-width: 60rem;
   --sl-content-pad-x: clamp(1.25rem, 2.5vw, 2.5rem);
   --sl-main-pad: 0 0 5vh 0;
@@ -265,13 +265,13 @@ nav.sidebar a {
   padding-inline: 1.25rem;
 }
 
-.sidebar-pane {
+/* .sidebar-pane {
   width: 350px;
-}
+} */
 
-.main-frame {
+/* .main-frame {
   padding-inline-start: 350px;
-}
+} */
 
 /* Full-width reading mode toggled from the header */
 :root[data-full-width="true"],

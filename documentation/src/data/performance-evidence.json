@@ -1,0 +1,68 @@
+{
+  "frameworkAdapters": {
+    "adapterPackages": [
+      "@i18n-works/analog",
+      "@i18n-works/astro",
+      "@i18n-works/next",
+      "@i18n-works/svelte",
+      "@i18n-works/vue"
+    ],
+    "clientGzipBytes": 0,
+    "clientMinifiedBytes": 0,
+    "note": "All 5 framework adapters run strictly at build time and emit 0 B of client adapter code.",
+    "zeroAdapterFrameworks": 8
+  },
+  "incrementalTranslation": {
+    "coldMessagesSent": 20,
+    "incrementalChangedMessages": 1,
+    "incrementalMessagesSent": 2,
+    "localesMeasured": 2,
+    "totalSourceMessages": 10,
+    "unchangedProviderCalls": 0
+  },
+  "measuredRelease": "1.5.0",
+  "methodology": {
+    "bundler": "esbuild",
+    "bundlerVersion": "0.28.2",
+    "compression": "gzip (zlib level 9)",
+    "excludes": "Per-locale JSON catalogue payloads",
+    "target": "es2022"
+  },
+  "metrics": [
+    {
+      "gzipBytes": 0,
+      "id": "plain-build",
+      "label": "Plain strings (build)",
+      "minifiedBytes": 0,
+      "note": "t(\"...\") compiles to string literals with zero runtime."
+    },
+    {
+      "gzipBytes": 256,
+      "id": "tpick-build",
+      "label": "tpick() (build)",
+      "minifiedBytes": 504,
+      "note": "Tree-shaken selector helper from @i18n-works/runtime."
+    },
+    {
+      "gzipBytes": 10567,
+      "id": "icu-build",
+      "label": "ICU interpolation (build)",
+      "minifiedBytes": 35259,
+      "note": "formatMessage + intl-messageformat + FormatJS ICU parser."
+    },
+    {
+      "gzipBytes": 11377,
+      "id": "auto-plural-build",
+      "label": "Auto-plurals tt() (build)",
+      "minifiedBytes": 37277,
+      "note": "ICU stack + formatAutoPluralMessage heuristic wrapper."
+    },
+    {
+      "gzipBytes": 12034,
+      "id": "runtime-delivery",
+      "label": "Runtime delivery (2 locales)",
+      "minifiedBytes": 38881,
+      "note": "virtual:i18n-works loader/subscriber glue + @i18n-works/runtime."
+    }
+  ]
+}

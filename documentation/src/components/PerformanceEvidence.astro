@@ -1,0 +1,351 @@
+---
+import perfData from "../data/performance-evidence.json";
+
+function formatSize(bytes: number): string {
+  if (bytes === 0) return "0 B";
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(2)} KB`;
+}
+
+const maxGzipBytes = Math.max(...perfData.metrics.map((metric) => metric.gzipBytes), 1);
+const plainMetric = perfData.metrics.find((metric) => metric.id === "plain-build");
+const icuMetric = perfData.metrics.find((metric) => metric.id === "icu-build");
+const runtimeMetric = perfData.metrics.find((metric) => metric.id === "runtime-delivery");
+const { frameworkAdapters, incrementalTranslation, methodology } = perfData;
+---
+
+<section class="perf-card not-content" aria-labelledby="perf-evidence-heading">
+  <div class="perf-header">
+    <div class="perf-heading-group">
+      <span class="perf-eyebrow">Measured performance · v{perfData.measuredRelease}</span>
+      <h2 id="perf-evidence-heading" class="perf-title">
+        Zero runtime for plain strings. Predictable overhead when you opt in.
+      </h2>
+    </div>
+    <div class="perf-links">
+      <a class="perf-link" href="./reference/dist-footprint/">Dist &amp; bundle footprint →</a>
+      <a class="perf-link" href="./reference/comparison/">Library comparison →</a>
+    </div>
+  </div>
+
+  <div class="perf-highlights">
+    {
+      plainMetric && (
+        <div class="perf-stat">
+          <span class="perf-stat-value">{formatSize(plainMetric.gzipBytes)}</span>
+          <span class="perf-stat-label">Plain string runtime</span>
+          <span class="perf-stat-sub">{formatSize(plainMetric.minifiedBytes)} min · build delivery</span>
+        </div>
+      )
+    }
+    {
+      icuMetric && (
+        <div class="perf-stat">
+          <span class="perf-stat-value">{formatSize(icuMetric.gzipBytes)}</span>
+          <span class="perf-stat-label">ICU formatting, gzip</span>
+          <span class="perf-stat-sub">{formatSize(icuMetric.minifiedBytes)} min · FormatJS stack</span>
+        </div>
+      )
+    }
+    {
+      runtimeMetric && (
+        <div class="perf-stat">
+          <span class="perf-stat-value">{formatSize(runtimeMetric.gzipBytes)}</span>
+          <span class="perf-stat-label">Runtime mode, gzip</span>
+          <span class="perf-stat-sub">{formatSize(runtimeMetric.minifiedBytes)} min · 2 locales</span>
+        </div>
+      )
+    }
+    <div class="perf-stat">
+      <span class="perf-stat-value">{formatSize(frameworkAdapters.clientGzipBytes)}</span>
+      <span class="perf-stat-label">Framework adapters</span>
+      <span class="perf-stat-sub">
+        {frameworkAdapters.adapterPackages.length} build-time adapters · 0 client bytes
+      </span>
+    </div>
+  </div>
+
+  <div class="perf-body">
+    <div class="perf-bars-panel">
+      <h3 class="perf-panel-title">Browser bundle overhead (minified &amp; gzip)</h3>
+      <ul class="perf-bars" aria-label="Browser bundle overhead by feature">
+        {
+          perfData.metrics.map((metric) => {
+            const widthPct = metric.gzipBytes === 0 ? 0 : Math.max(4, Math.round((metric.gzipBytes / maxGzipBytes) * 100));
+            return (
+              <li class="perf-bar-row" title={metric.note}>
+                <div class="perf-bar-meta">
+                  <span class="perf-bar-label">{metric.label}</span>
+                  <span class="perf-bar-values">
+                    <strong>{formatSize(metric.gzipBytes)}</strong> gzip
+                    <span class="perf-bar-min">({formatSize(metric.minifiedBytes)} min)</span>
+                  </span>
+                </div>
+                <div class="perf-bar-track" aria-hidden="true">
+                  <div class="perf-bar-fill" style={`width: ${widthPct}%`} />
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+
+    <div class="perf-side-panels">
+      <div class="perf-detail-box">
+        <h3 class="perf-panel-title">Incremental translation</h3>
+        <p class="perf-detail-copy">
+          On a {incrementalTranslation.totalSourceMessages}-string, {incrementalTranslation.localesMeasured}-locale
+          fixture, unchanged rebuilds make <strong>{incrementalTranslation.unchangedProviderCalls}</strong> provider
+          calls. Changing {incrementalTranslation.incrementalChangedMessages} string translates only{" "}
+          <strong>
+            {incrementalTranslation.incrementalMessagesSent} / {incrementalTranslation.coldMessagesSent}
+          </strong>{" "}
+          entries.
+        </p>
+      </div>
+
+      <div class="perf-detail-box">
+        <h3 class="perf-panel-title">Framework adapter overhead</h3>
+        <p class="perf-detail-copy">
+          {
+            frameworkAdapters.adapterPackages.map((pkg, index) => (
+              <>
+                <code>{pkg}</code>
+                {index < frameworkAdapters.adapterPackages.length - 1 ? ", " : " "}
+              </>
+            ))
+          }
+          run at build time and add{" "}
+          <strong>
+            {formatSize(frameworkAdapters.clientMinifiedBytes)} min / {formatSize(frameworkAdapters.clientGzipBytes)}{" "}
+            gzip
+          </strong>{" "}
+          to client bundles. {frameworkAdapters.zeroAdapterFrameworks} other tested frameworks need no adapter.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p class="perf-methodology">
+    Measured on <code>i18n-works</code> <code>v{perfData.measuredRelease}</code> using{" "}
+    <code>
+      {methodology.bundler} {methodology.bundlerVersion}
+    </code>{" "}
+    (<code>--bundle --minify --target={methodology.target}</code>) and <code>{methodology.compression}</code>.{" "}
+    {methodology.excludes} excluded.
+  </p>
+</section>
+
+<style>
+  .perf-card {
+    margin-block: 1.5rem 2rem;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    border-radius: 1rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg-sidebar);
+    box-shadow: var(--sl-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .perf-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .perf-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .perf-eyebrow {
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sl-color-accent-high);
+  }
+
+  .perf-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    line-height: 1.25;
+    color: var(--sl-color-white);
+  }
+
+  .perf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+
+  .perf-link {
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .perf-link:hover {
+    text-decoration: underline;
+  }
+
+  .perf-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: 0.7rem;
+  }
+
+  .perf-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg);
+  }
+
+  .perf-stat-value {
+    font-family: var(--sl-font-mono);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sl-color-white);
+  }
+
+  .perf-stat-label {
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-gray-1);
+  }
+
+  .perf-stat-sub {
+    font-size: 0.72rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .perf-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 56rem) {
+    .perf-body {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+  }
+
+  .perf-bars-panel,
+  .perf-detail-box {
+    padding: 0.85rem 1rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--sl-color-hairline);
+    background-color: var(--sl-color-bg);
+  }
+
+  .perf-panel-title {
+    margin: 0 0 0.65rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-2);
+  }
+
+  .perf-bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .perf-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .perf-bar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    font-size: var(--sl-text-xs);
+  }
+
+  .perf-bar-label {
+    color: var(--sl-color-gray-1);
+    font-weight: 500;
+  }
+
+  .perf-bar-values {
+    font-family: var(--sl-font-mono);
+    color: var(--sl-color-white);
+  }
+
+  .perf-bar-min {
+    color: var(--sl-color-gray-3);
+    font-weight: 400;
+  }
+
+  .perf-bar-track {
+    height: 0.35rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-gray-6);
+    overflow: hidden;
+  }
+
+  .perf-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--sl-color-accent);
+  }
+
+  .perf-side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .perf-detail-copy {
+    margin: 0;
+    font-size: var(--sl-text-xs);
+    line-height: 1.55;
+    color: var(--sl-color-gray-2);
+  }
+
+  .perf-detail-copy strong {
+    color: var(--sl-color-white);
+  }
+
+  .perf-detail-copy code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.92em;
+    color: var(--sl-color-accent-high);
+  }
+
+  .perf-methodology {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  .perf-methodology code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.92em;
+    color: var(--sl-color-gray-2);
+  }
+</style>
