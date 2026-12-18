@@ -98,18 +98,9 @@
           --red-high: light-dark(#752532, #f0bcc4);
           --red-soft: light-dark(#f7e4e7, #301c22);
 
-          --shadow-sm: light-dark(
-            0 1px 3px rgba(15, 23, 42, 0.06),
-            0 2px 6px rgba(4, 7, 12, 0.28)
-          );
-          --shadow-md: light-dark(
-            0 8px 20px rgba(15, 23, 42, 0.08),
-            0 10px 24px rgba(4, 7, 12, 0.34)
-          );
-          --shadow-lg: light-dark(
-            0 16px 36px rgba(15, 23, 42, 0.1),
-            0 18px 40px rgba(4, 7, 12, 0.42)
-          );
+          --shadow-sm: light-dark(0 1px 3px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(4, 7, 12, 0.28));
+          --shadow-md: light-dark(0 8px 20px rgba(15, 23, 42, 0.08), 0 10px 24px rgba(4, 7, 12, 0.34));
+          --shadow-lg: light-dark(0 16px 36px rgba(15, 23, 42, 0.1), 0 18px 40px rgba(4, 7, 12, 0.42));
 
           --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
           --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
@@ -129,7 +120,11 @@
           font-family: var(--font-sans);
           background-color: var(--bg);
           background-image:
-            radial-gradient(64rem 30rem at 18% -4%, color-mix(in oklab, var(--accent) 11%, transparent), transparent 70%),
+            radial-gradient(
+              64rem 30rem at 18% -4%,
+              color-mix(in oklab, var(--accent) 11%, transparent),
+              transparent 70%
+            ),
             radial-gradient(54rem 28rem at 85% 6%, color-mix(in oklab, var(--purple) 10%, transparent), transparent 70%);
           background-attachment: fixed;
           color: var(--text);
@@ -1161,14 +1156,35 @@
                 <stop offset="100%" stop-color="#a58fd8" stop-opacity="0" />
               </radialGradient>
             </defs>
-            <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#iw-bg)" stroke="url(#iw-rim)" stroke-width="2.6" />
+            <rect
+              x="6"
+              y="6"
+              width="84"
+              height="84"
+              rx="22"
+              fill="url(#iw-bg)"
+              stroke="url(#iw-rim)"
+              stroke-width="2.6"
+            />
             <circle cx="59.5" cy="48" r="22" fill="url(#iw-glow)" />
-            <path d="M24 29 V57.5 C24 63.2 27.3 66 32.5 66 H34.5" stroke="#eef3f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M24 29 V57.5 C24 63.2 27.3 66 32.5 66 H34.5"
+              stroke="#eef3f9"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
             <path d="M18 40 H32.5" stroke="#eef3f9" stroke-width="5.6" stroke-linecap="round" />
             <path d="M46 31.5 C40 40 40 56 46 64.5" stroke="url(#iw-paren)" stroke-width="5.2" stroke-linecap="round" />
             <path d="M73 31.5 C79 40 79 56 73 64.5" stroke="url(#iw-paren)" stroke-width="5.2" stroke-linecap="round" />
-            <path d="M59.5 36.5 Q61.4 46.1 71 48 Q61.4 49.9 59.5 59.5 Q57.6 49.9 48 48 Q57.6 46.1 59.5 36.5 Z" fill="url(#iw-star)" />
-            <path d="M67.5 32 Q68.2 34.8 71 35.5 Q68.2 36.2 67.5 39 Q66.8 36.2 64 35.5 Q66.8 34.8 67.5 32 Z" fill="#d3c6f2" />
+            <path
+              d="M59.5 36.5 Q61.4 46.1 71 48 Q61.4 49.9 59.5 59.5 Q57.6 49.9 48 48 Q57.6 46.1 59.5 36.5 Z"
+              fill="url(#iw-star)"
+            />
+            <path
+              d="M67.5 32 Q68.2 34.8 71 35.5 Q68.2 36.2 67.5 39 Q66.8 36.2 64 35.5 Q66.8 34.8 67.5 32 Z"
+              fill="#d3c6f2"
+            />
           </svg>
         </span>
         <span>i18n-works</span>
@@ -1182,7 +1198,15 @@
 
       <div class="header-actions">
         <button type="button" class="icon-btn" id="drawer-open" command="show-modal" commandfor="index-dialog">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
           <span>Index</span>
@@ -1192,7 +1216,9 @@
           <span class="theme-icon-light" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+              />
             </svg>
           </span>
           <span class="theme-icon-dark" aria-hidden="true">
@@ -1204,8 +1230,23 @@
           <span class="theme-icon-dark visually-hidden">Switch to dark theme</span>
         </button>
 
-        <button type="button" class="icon-btn" id="shortcuts-open" command="show-modal" commandfor="shortcuts-dialog" aria-label="Keyboard shortcuts">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button
+          type="button"
+          class="icon-btn"
+          id="shortcuts-open"
+          command="show-modal"
+          commandfor="shortcuts-dialog"
+          aria-label="Keyboard shortcuts"
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
             <circle cx="12" cy="12" r="10" />
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01" />
           </svg>
@@ -1223,14 +1264,45 @@
               <div class="hero-badge-row">
                 <div class="hero-logo-wrap" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
-                    <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#iw-bg)" stroke="url(#iw-rim)" stroke-width="2.6" />
+                    <rect
+                      x="6"
+                      y="6"
+                      width="84"
+                      height="84"
+                      rx="22"
+                      fill="url(#iw-bg)"
+                      stroke="url(#iw-rim)"
+                      stroke-width="2.6"
+                    />
                     <circle cx="59.5" cy="48" r="22" fill="url(#iw-glow)" />
-                    <path d="M24 29 V57.5 C24 63.2 27.3 66 32.5 66 H34.5" stroke="#eef3f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                      d="M24 29 V57.5 C24 63.2 27.3 66 32.5 66 H34.5"
+                      stroke="#eef3f9"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                     <path d="M18 40 H32.5" stroke="#eef3f9" stroke-width="5.6" stroke-linecap="round" />
-                    <path d="M46 31.5 C40 40 40 56 46 64.5" stroke="url(#iw-paren)" stroke-width="5.2" stroke-linecap="round" />
-                    <path d="M73 31.5 C79 40 79 56 73 64.5" stroke="url(#iw-paren)" stroke-width="5.2" stroke-linecap="round" />
-                    <path d="M59.5 36.5 Q61.4 46.1 71 48 Q61.4 49.9 59.5 59.5 Q57.6 49.9 48 48 Q57.6 46.1 59.5 36.5 Z" fill="url(#iw-star)" />
-                    <path d="M67.5 32 Q68.2 34.8 71 35.5 Q68.2 36.2 67.5 39 Q66.8 36.2 64 35.5 Q66.8 34.8 67.5 32 Z" fill="#d3c6f2" />
+                    <path
+                      d="M46 31.5 C40 40 40 56 46 64.5"
+                      stroke="url(#iw-paren)"
+                      stroke-width="5.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M73 31.5 C79 40 79 56 73 64.5"
+                      stroke="url(#iw-paren)"
+                      stroke-width="5.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M59.5 36.5 Q61.4 46.1 71 48 Q61.4 49.9 59.5 59.5 Q57.6 49.9 48 48 Q57.6 46.1 59.5 36.5 Z"
+                      fill="url(#iw-star)"
+                    />
+                    <path
+                      d="M67.5 32 Q68.2 34.8 71 35.5 Q68.2 36.2 67.5 39 Q66.8 36.2 64 35.5 Q66.8 34.8 67.5 32 Z"
+                      fill="#d3c6f2"
+                    />
                   </svg>
                 </div>
                 <div>
@@ -1281,7 +1353,9 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
             </div>
             <div class="kpi-card">
               <div class="kpi-value">11</div>
-              <div class="kpi-label">Subpath exports on <code>i18n-works</code> (6 bundlers + compiler, runtime, client, cli)</div>
+              <div class="kpi-label">
+                Subpath exports on <code>i18n-works</code> (6 bundlers + compiler, runtime, client, cli)
+              </div>
             </div>
             <div class="kpi-card">
               <div class="kpi-value">8</div>
@@ -1339,7 +1413,13 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
       </section>
 
       <!-- ==================== SLIDE 2: ARCHITECTURE GRAPH ==================== -->
-      <section class="slide" data-slide="2" data-section="Architecture" data-title="5-Tier Package Dependency Graph" hidden>
+      <section
+        class="slide"
+        data-slide="2"
+        data-section="Architecture"
+        data-title="5-Tier Package Dependency Graph"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1361,19 +1441,78 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
           </div>
 
           <div class="arch-frame">
-            <svg class="arch-svg" id="arch-svg" viewBox="0 0 1120 490" role="img" aria-label="15-package dependency graph">
+            <svg
+              class="arch-svg"
+              id="arch-svg"
+              viewBox="0 0 1120 490"
+              role="img"
+              aria-label="15-package dependency graph"
+            >
               <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <marker
+                  id="arrow"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
                 </marker>
               </defs>
 
               <!-- Tier lanes -->
-              <text x="14" y="42" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="var(--font-mono)">TIER 0 · UMBRELLA</text>
-              <text x="14" y="132" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="var(--font-mono)">TIER 1 · ADAPTERS &amp; CLI</text>
-              <text x="14" y="232" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="var(--font-mono)">TIER 2 · BUILD BRAIN</text>
-              <text x="14" y="332" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="var(--font-mono)">TIER 3 · SUBSYSTEMS &amp; SFC</text>
-              <text x="14" y="438" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="var(--font-mono)">TIER 4 · CORE &amp; STANDALONE</text>
+              <text
+                x="14"
+                y="42"
+                fill="var(--text-muted)"
+                font-size="11"
+                font-weight="700"
+                font-family="var(--font-mono)"
+              >
+                TIER 0 · UMBRELLA
+              </text>
+              <text
+                x="14"
+                y="132"
+                fill="var(--text-muted)"
+                font-size="11"
+                font-weight="700"
+                font-family="var(--font-mono)"
+              >
+                TIER 1 · ADAPTERS &amp; CLI
+              </text>
+              <text
+                x="14"
+                y="232"
+                fill="var(--text-muted)"
+                font-size="11"
+                font-weight="700"
+                font-family="var(--font-mono)"
+              >
+                TIER 2 · BUILD BRAIN
+              </text>
+              <text
+                x="14"
+                y="332"
+                fill="var(--text-muted)"
+                font-size="11"
+                font-weight="700"
+                font-family="var(--font-mono)"
+              >
+                TIER 3 · SUBSYSTEMS &amp; SFC
+              </text>
+              <text
+                x="14"
+                y="438"
+                fill="var(--text-muted)"
+                font-size="11"
+                font-weight="700"
+                font-family="var(--font-mono)"
+              >
+                TIER 4 · CORE &amp; STANDALONE
+              </text>
 
               <g id="arch-edges" stroke="var(--border-strong)" stroke-width="1.3" fill="none" opacity="0.65"></g>
               <g id="arch-nodes"></g>
@@ -1381,7 +1520,10 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
           </div>
 
           <div class="arch-detail-bar" id="arch-detail" aria-live="polite">
-            <span>Click any package node above to inspect its exact dependencies, dependents, and <code>dist/</code> footprint.</span>
+            <span
+              >Click any package node above to inspect its exact dependencies, dependents, and
+              <code>dist/</code> footprint.</span
+            >
             <span class="pill accent">8 base packages · 168.85 KB total dist/</span>
           </div>
         </div>
@@ -1395,7 +1537,8 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               <p class="eyebrow">Slide 03 · Package Inventory</p>
               <h2 class="slide-title" tabindex="-1">Complete 15-Package Inventory</h2>
               <p class="slide-subtitle">
-                Every workspace package built with <code>tsdown</code> (minified ESM + <code>.d.ts</code>). Press <kbd class="kbd">/</kbd> to search.
+                Every workspace package built with <code>tsdown</code> (minified ESM + <code>.d.ts</code>). Press
+                <kbd class="kbd">/</kbd> to search.
               </p>
             </div>
           </div>
@@ -1404,16 +1547,26 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
             <div class="filter-row" id="cat-filters">
               <button type="button" class="chip-btn" data-cat="all" aria-pressed="true">All (15)</button>
               <button type="button" class="chip-btn" data-cat="base" aria-pressed="false">Base 8-Pack (8)</button>
-              <button type="button" class="chip-btn" data-cat="bundler" aria-pressed="false">Bundler / Full-Stack (3)</button>
+              <button type="button" class="chip-btn" data-cat="bundler" aria-pressed="false">
+                Bundler / Full-Stack (3)
+              </button>
               <button type="button" class="chip-btn" data-cat="sfc" aria-pressed="false">SFC Adapters (3)</button>
               <button type="button" class="chip-btn" data-cat="cms" aria-pressed="false">CMS (1)</button>
             </div>
-            <input type="search" class="search-input" id="pkg-search" placeholder="Filter by package, export, or role..." aria-label="Filter packages" />
+            <input
+              type="search"
+              class="search-input"
+              id="pkg-search"
+              placeholder="Filter by package, export, or role..."
+              aria-label="Filter packages"
+            />
           </div>
 
           <div tabindex="0" role="region" aria-labelledby="pkg-table-cap" class="table-wrapper">
             <table class="data-table">
-              <caption id="pkg-table-cap">Complete 15-package inventory for i18n-works v1.4.1</caption>
+              <caption id="pkg-table-cap">
+                Complete 15-package inventory for i18n-works v1.4.1
+              </caption>
               <thead>
                 <tr>
                   <th>Package</th>
@@ -1432,14 +1585,23 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
       </section>
 
       <!-- ==================== SLIDE 4: UMBRELLA PACKAGE ==================== -->
-      <section class="slide" data-slide="4" data-section="Entrypoint" data-title="i18n-works Umbrella &amp; 11 Subpaths" hidden>
+      <section
+        class="slide"
+        data-slide="4"
+        data-section="Entrypoint"
+        data-title="i18n-works Umbrella &amp; 11 Subpaths"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 04 · Entrypoint</p>
-              <h2 class="slide-title" tabindex="-1"><code>i18n-works</code> — Bundler-Neutral Umbrella (11 Subpaths)</h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>i18n-works</code> — Bundler-Neutral Umbrella (11 Subpaths)
+              </h2>
               <p class="slide-subtitle">
-                Installs only the 8-package base (168.85 KB <code>dist/</code>). Never pulls Vite, webpack, Vue, Svelte, Astro, or Next.js unless you install them.
+                Installs only the 8-package base (168.85 KB <code>dist/</code>). Never pulls Vite, webpack, Vue, Svelte,
+                Astro, or Next.js unless you install them.
               </p>
             </div>
             <span class="pill accent">9.27 KB dist/ · 23 files</span>
@@ -1453,7 +1615,9 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
               </div>
               <div class="table-wrapper" style="max-block-size: 46vh">
                 <table class="data-table">
-                  <caption>Umbrella subpath exports</caption>
+                  <caption>
+                    Umbrella subpath exports
+                  </caption>
                   <thead>
                     <tr>
                       <th>Subpath</th>
@@ -1462,17 +1626,73 @@ tpick({ role }, { admin: t("Admin"), other: t("Member") });
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>i18n-works</code></td><td><code>i18n-works.config.js</code></td><td><code>defineConfig</code>, <code>hosted</code>, <code>local</code>, <code>locales</code>, providers, types</td></tr>
-                    <tr><td><code>i18n-works/compiler</code></td><td>Build scripts</td><td><code>extractMessages</code>, <code>parseSource</code>, <code>transformSource</code>, <code>findAdapter</code></td></tr>
-                    <tr><td><code>i18n-works/vite</code></td><td><code>vite.config.ts</code></td><td>Default Vite plugin (optional peer <code>vite &gt;=4.4</code>)</td></tr>
-                    <tr><td><code>i18n-works/esbuild</code></td><td>esbuild scripts</td><td>Default esbuild plugin (optional peer <code>esbuild &gt;=0.17</code>)</td></tr>
-                    <tr><td><code>i18n-works/rollup</code></td><td><code>rollup.config.mjs</code></td><td>Default Rollup plugin (optional peer <code>rollup &gt;=4.0</code>)</td></tr>
-                    <tr><td><code>i18n-works/webpack</code></td><td><code>webpack.config.mjs</code></td><td>Default webpack plugin (optional peer <code>webpack &gt;=5.61</code>)</td></tr>
-                    <tr><td><code>i18n-works/rspack</code></td><td><code>rspack.config.mjs</code></td><td>Default rspack plugin (optional peer <code>@rspack/core &gt;=2.0</code>)</td></tr>
-                    <tr><td><code>i18n-works/bun</code></td><td><code>Bun.build()</code></td><td>Native Bun plugin (<code>bun &gt;=1.2.22</code>)</td></tr>
-                    <tr><td><code>i18n-works/runtime</code></td><td>Browser &amp; SSR</td><td><code>tpick</code>, <code>formatMessage</code>, <code>createLocaleLoader</code>, <code>resolveLocale</code></td></tr>
-                    <tr><td><code>i18n-works/client</code></td><td><code>tsconfig.json</code> / <code>.d.ts</code></td><td>Ambient <code>declare module "virtual:i18n-works"</code> types</td></tr>
-                    <tr><td><code>i18n-works/cli</code></td><td>Node &amp; CI scripts</td><td><code>browse</code>, <code>listLanguages</code>, <code>prune</code>, <code>stats</code>, <code>translate</code></td></tr>
+                    <tr>
+                      <td><code>i18n-works</code></td>
+                      <td><code>i18n-works.config.js</code></td>
+                      <td>
+                        <code>defineConfig</code>, <code>hosted</code>, <code>local</code>, <code>locales</code>,
+                        providers, types
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/compiler</code></td>
+                      <td>Build scripts</td>
+                      <td>
+                        <code>extractMessages</code>, <code>parseSource</code>, <code>transformSource</code>,
+                        <code>findAdapter</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/vite</code></td>
+                      <td><code>vite.config.ts</code></td>
+                      <td>Default Vite plugin (optional peer <code>vite &gt;=4.4</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/esbuild</code></td>
+                      <td>esbuild scripts</td>
+                      <td>Default esbuild plugin (optional peer <code>esbuild &gt;=0.17</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/rollup</code></td>
+                      <td><code>rollup.config.mjs</code></td>
+                      <td>Default Rollup plugin (optional peer <code>rollup &gt;=4.0</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/webpack</code></td>
+                      <td><code>webpack.config.mjs</code></td>
+                      <td>Default webpack plugin (optional peer <code>webpack &gt;=5.61</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/rspack</code></td>
+                      <td><code>rspack.config.mjs</code></td>
+                      <td>Default rspack plugin (optional peer <code>@rspack/core &gt;=2.0</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/bun</code></td>
+                      <td><code>Bun.build()</code></td>
+                      <td>Native Bun plugin (<code>bun &gt;=1.2.22</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/runtime</code></td>
+                      <td>Browser &amp; SSR</td>
+                      <td>
+                        <code>tpick</code>, <code>formatMessage</code>, <code>createLocaleLoader</code>,
+                        <code>resolveLocale</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/client</code></td>
+                      <td><code>tsconfig.json</code> / <code>.d.ts</code></td>
+                      <td>Ambient <code>declare module "virtual:i18n-works"</code> types</td>
+                    </tr>
+                    <tr>
+                      <td><code>i18n-works/cli</code></td>
+                      <td>Node &amp; CI scripts</td>
+                      <td>
+                        <code>browse</code>, <code>listLanguages</code>, <code>prune</code>, <code>stats</code>,
+                        <code>translate</code>
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -1496,9 +1716,18 @@ export default defineConfig({
   ],
 });</code></pre>
               <ul class="feature-list">
-                <li><strong>Zero-arg plugins:</strong> <code>i18nWorks()</code> reads <code>i18n-works.config.js</code> automatically, or accepts inline overrides.</li>
-                <li><strong>Strict boundary:</strong> <code>i18n-works/runtime</code> re-exports only browser-safe helpers—no Node <code>fs</code> or <code>oxc-parser</code>.</li>
-                <li><strong>CLI binary:</strong> Ships <code>bin.i18n-works</code> delegating to <code>@i18n-works/cli/bin</code>.</li>
+                <li>
+                  <strong>Zero-arg plugins:</strong> <code>i18nWorks()</code> reads
+                  <code>i18n-works.config.js</code> automatically, or accepts inline overrides.
+                </li>
+                <li>
+                  <strong>Strict boundary:</strong> <code>i18n-works/runtime</code> re-exports only browser-safe
+                  helpers—no Node <code>fs</code> or <code>oxc-parser</code>.
+                </li>
+                <li>
+                  <strong>CLI binary:</strong> Ships <code>bin.i18n-works</code> delegating to
+                  <code>@i18n-works/cli/bin</code>.
+                </li>
               </ul>
             </div>
           </div>
@@ -1506,14 +1735,23 @@ export default defineConfig({
       </section>
 
       <!-- ==================== SLIDE 5: CORE ENGINE ==================== -->
-      <section class="slide" data-slide="5" data-section="Engine" data-title="@i18n-works/core — Framework-Neutral Engine" hidden>
+      <section
+        class="slide"
+        data-slide="5"
+        data-section="Engine"
+        data-title="@i18n-works/core — Framework-Neutral Engine"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 05 · Core Engine</p>
-              <h2 class="slide-title" tabindex="-1"><code>@i18n-works/core</code> — Catalogues, Fingerprints &amp; Options</h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>@i18n-works/core</code> — Catalogues, Fingerprints &amp; Options
+              </h2>
               <p class="slide-subtitle">
-                Zero internal <code>@i18n-works/*</code> dependencies. Only <code>@formatjs/icu-messageformat-parser</code> for compile-time ICU validation.
+                Zero internal <code>@i18n-works/*</code> dependencies. Only
+                <code>@formatjs/icu-messageformat-parser</code> for compile-time ICU validation.
               </p>
             </div>
             <span class="pill accent">45.69 KB dist/ · 19.63 KB JS</span>
@@ -1526,9 +1764,18 @@ export default defineConfig({
                 <span class="pill purple">msg_&lt;hex&gt;</span>
               </div>
               <ul class="feature-list">
-                <li><code>createFingerprint</code> &amp; <code>normalizeSource</code> generate deterministic, whitespace-normalized opaque message IDs.</li>
-                <li><code>IndexState</code> &amp; <code>sameCatalog</code> track extracted batches and avoid redundant re-writes.</li>
-                <li><code>pruneOrphans</code> respects <code>DEFAULT_ORPHAN_RETENTION_MINUTES</code> before dropping unused keys.</li>
+                <li>
+                  <code>createFingerprint</code> &amp; <code>normalizeSource</code> generate deterministic,
+                  whitespace-normalized opaque message IDs.
+                </li>
+                <li>
+                  <code>IndexState</code> &amp; <code>sameCatalog</code> track extracted batches and avoid redundant
+                  re-writes.
+                </li>
+                <li>
+                  <code>pruneOrphans</code> respects <code>DEFAULT_ORPHAN_RETENTION_MINUTES</code> before dropping
+                  unused keys.
+                </li>
               </ul>
             </div>
 
@@ -1539,8 +1786,15 @@ export default defineConfig({
               </div>
               <ul class="feature-list">
                 <li><code>buildCatalogs</code> orchestrates diffing, translation batches, and locale JSON emission.</li>
-                <li><code>readLocaleFile</code>, <code>writeLocaleFile</code>, <code>pruneLocaleFile</code>, and <code>loadRegistry</code> / <code>saveRegistry</code>.</li>
-                <li><code>locales</code> exports 26 BCP 47 groups: <code>EU</code>, <code>EUROPE</code>, <code>NORDIC</code>, <code>BALTIC</code>, <code>ASIA</code>, <code>AMERICAS</code>, <code>G7</code>, <code>WORLDWIDE_POPULAR</code>, etc.</li>
+                <li>
+                  <code>readLocaleFile</code>, <code>writeLocaleFile</code>, <code>pruneLocaleFile</code>, and
+                  <code>loadRegistry</code> / <code>saveRegistry</code>.
+                </li>
+                <li>
+                  <code>locales</code> exports 26 BCP 47 groups: <code>EU</code>, <code>EUROPE</code>,
+                  <code>NORDIC</code>, <code>BALTIC</code>, <code>ASIA</code>, <code>AMERICAS</code>, <code>G7</code>,
+                  <code>WORLDWIDE_POPULAR</code>, etc.
+                </li>
               </ul>
             </div>
 
@@ -1550,9 +1804,18 @@ export default defineConfig({
                 <span class="pill orange">ICU &amp; Concurrency</span>
               </div>
               <ul class="feature-list">
-                <li><code>defineConfig</code> &amp; <code>validateOptions</code> enforce schema via built-in typed validators (<code>safeParse</code>, <code>object</code>, <code>union</code>).</li>
-                <li><code>argumentNames</code> &amp; <code>ICU_PARSER_OPTIONS</code> verify placeholder parity across translations.</li>
-                <li><code>computeStats</code>, <code>mapWithConcurrency</code>, <code>Semaphore</code>, and <code>PartialTranslationError</code>.</li>
+                <li>
+                  <code>defineConfig</code> &amp; <code>validateOptions</code> enforce schema via built-in typed
+                  validators (<code>safeParse</code>, <code>object</code>, <code>union</code>).
+                </li>
+                <li>
+                  <code>argumentNames</code> &amp; <code>ICU_PARSER_OPTIONS</code> verify placeholder parity across
+                  translations.
+                </li>
+                <li>
+                  <code>computeStats</code>, <code>mapWithConcurrency</code>, <code>Semaphore</code>, and
+                  <code>PartialTranslationError</code>.
+                </li>
               </ul>
             </div>
           </div>
@@ -1560,7 +1823,9 @@ export default defineConfig({
           <div class="card">
             <div class="card-head">
               <h3>Registry &amp; Locale JSON Structure</h3>
-              <span class="small muted">Stored under <code>.i18n-works/</code> (configurable via <code>catalogDir</code>)</span>
+              <span class="small muted"
+                >Stored under <code>.i18n-works/</code> (configurable via <code>catalogDir</code>)</span
+              >
             </div>
             <pre><code>// .i18n-works/locales/de.json
 {
@@ -1575,14 +1840,23 @@ export default defineConfig({
       </section>
 
       <!-- ==================== SLIDE 6: COMPILER & RUNTIME ==================== -->
-      <section class="slide" data-slide="6" data-section="Compiler & Runtime" data-title="@i18n-works/compiler &amp; @i18n-works/runtime" hidden>
+      <section
+        class="slide"
+        data-slide="6"
+        data-section="Compiler & Runtime"
+        data-title="@i18n-works/compiler &amp; @i18n-works/runtime"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 06 · Parsing &amp; Execution</p>
-              <h2 class="slide-title" tabindex="-1"><code>@i18n-works/compiler</code> &amp; <code>@i18n-works/runtime</code></h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>@i18n-works/compiler</code> &amp; <code>@i18n-works/runtime</code>
+              </h2>
               <p class="slide-subtitle">
-                Fast Rust-backed AST parsing via <code>oxc-parser</code> + <code>MagicString</code> source maps at build time; lean <code>es2022</code> ICU formatting in the browser.
+                Fast Rust-backed AST parsing via <code>oxc-parser</code> + <code>MagicString</code> source maps at build
+                time; lean <code>es2022</code> ICU formatting in the browser.
               </p>
             </div>
             <div class="pill-row">
@@ -1598,9 +1872,19 @@ export default defineConfig({
                 <span class="pill purple">oxc-parser + MagicString</span>
               </div>
               <ul class="feature-list">
-                <li><code>extractMessages(source, id, opts, adapters)</code> walks AST calls for <code>t</code>, <code>tt</code>, <code>tauto</code> and records source locations.</li>
-                <li><code>transformSource</code> rewrites calls in-place with source maps: string literals in <code>build</code> mode, or <code>lookup()</code> / <code>lookupAutoPlural()</code> in <code>runtime</code> mode.</li>
-                <li><code>SourceAdapter</code> contract + <code>findAdapter</code> powers SFCs (<code>.svelte</code>, <code>.vue</code>, <code>.astro</code>) and Angular templates.</li>
+                <li>
+                  <code>extractMessages(source, id, opts, adapters)</code> walks AST calls for <code>t</code>,
+                  <code>tt</code>, <code>tauto</code> and records source locations.
+                </li>
+                <li>
+                  <code>transformSource</code> rewrites calls in-place with source maps: string literals in
+                  <code>build</code> mode, or <code>lookup()</code> / <code>lookupAutoPlural()</code> in
+                  <code>runtime</code> mode.
+                </li>
+                <li>
+                  <code>SourceAdapter</code> contract + <code>findAdapter</code> powers SFCs (<code>.svelte</code>,
+                  <code>.vue</code>, <code>.astro</code>) and Angular templates.
+                </li>
               </ul>
               <pre><code>// Build mode output (plain string):
 &lt;button&gt;{"Änderungen speichern"}&lt;/button&gt;
@@ -1616,10 +1900,22 @@ import { lookup } from "virtual:i18n-works";
                 <span class="pill green">es2022 · Browser-Safe</span>
               </div>
               <ul class="feature-list">
-                <li><strong>Zero internal deps:</strong> Only <code>intl-messageformat</code> for ICU plural/select/number/date formatting.</li>
-                <li><code>formatMessage</code> &amp; <code>formatAutoPluralMessage</code> handle parameterized and heuristic auto-plural strings.</li>
-                <li><code>createLocaleLoader</code>, <code>resolveLocale</code>, and <code>unwrapDefault</code> manage async locale chunk loading.</li>
-                <li><code>tpick(keyMap, branches)</code> adds just <strong>0.52 KB min (0.30 KB gzip)</strong> in build mode.</li>
+                <li>
+                  <strong>Zero internal deps:</strong> Only <code>intl-messageformat</code> for ICU
+                  plural/select/number/date formatting.
+                </li>
+                <li>
+                  <code>formatMessage</code> &amp; <code>formatAutoPluralMessage</code> handle parameterized and
+                  heuristic auto-plural strings.
+                </li>
+                <li>
+                  <code>createLocaleLoader</code>, <code>resolveLocale</code>, and <code>unwrapDefault</code> manage
+                  async locale chunk loading.
+                </li>
+                <li>
+                  <code>tpick(keyMap, branches)</code> adds just <strong>0.52 KB min (0.30 KB gzip)</strong> in build
+                  mode.
+                </li>
                 <li>Ships <code>./client</code> ambient types for <code>virtual:i18n-works</code>.</li>
               </ul>
               <pre><code>import { setLocale, subscribe, locale } from "virtual:i18n-works";
@@ -1632,14 +1928,23 @@ subscribe((next) =&gt; console.log("Active:", next));</code></pre>
       </section>
 
       <!-- ==================== SLIDE 7: PROVIDERS ==================== -->
-      <section class="slide" data-slide="7" data-section="AI Providers" data-title="@i18n-works/providers — 22 Presets &amp; Resilience" hidden>
+      <section
+        class="slide"
+        data-slide="7"
+        data-section="AI Providers"
+        data-title="@i18n-works/providers — 22 Presets &amp; Resilience"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 07 · AI Translation</p>
-              <h2 class="slide-title" tabindex="-1"><code>@i18n-works/providers</code> — 22 AI Presets &amp; Fallback Chains</h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>@i18n-works/providers</code> — 22 AI Presets &amp; Fallback Chains
+              </h2>
               <p class="slide-subtitle">
-                Native Anthropic &amp; Gemini clients plus 14 hosted and 6 local OpenAI-compatible presets, structured JSON schemas, and automatic env discovery.
+                Native Anthropic &amp; Gemini clients plus 14 hosted and 6 local OpenAI-compatible presets, structured
+                JSON schemas, and automatic env discovery.
               </p>
             </div>
             <span class="pill accent">21.81 KB dist/ · 12.09 KB JS</span>
@@ -1649,13 +1954,17 @@ subscribe((next) =&gt; console.log("Active:", next));</code></pre>
             <div class="tablist" role="tablist" aria-label="AI provider categories">
               <button type="button" role="tab" id="prov-tab-hosted" aria-selected="true">16 Hosted Services</button>
               <button type="button" role="tab" id="prov-tab-local" aria-selected="false">6 Local Runtimes</button>
-              <button type="button" role="tab" id="prov-tab-resilience" aria-selected="false">Fallback &amp; Env Discovery</button>
+              <button type="button" role="tab" id="prov-tab-resilience" aria-selected="false">
+                Fallback &amp; Env Discovery
+              </button>
             </div>
 
             <div class="tabpanel" id="prov-panel-hosted" role="tabpanel" aria-labelledby="prov-tab-hosted">
               <div class="table-wrapper" style="max-block-size: 46vh">
                 <table class="data-table">
-                  <caption>16 Hosted AI Service Presets</caption>
+                  <caption>
+                    16 Hosted AI Service Presets
+                  </caption>
                   <thead>
                     <tr>
                       <th>Enum (<code>HostedService</code>)</th>
@@ -1665,22 +1974,102 @@ subscribe((next) =&gt; console.log("Active:", next));</code></pre>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>Anthropic</code></td><td>Native Anthropic API</td><td><code>claude-haiku-5-5</code></td><td>Native SDK</td></tr>
-                    <tr><td><code>Gemini</code></td><td>Native Gemini API</td><td><code>gemini-3.5-flash-lite</code></td><td>Native SDK</td></tr>
-                    <tr><td><code>OpenAI</code></td><td>OpenAI Chat Completions</td><td><code>gpt-4.1-mini</code></td><td>api.openai.com</td></tr>
-                    <tr><td><code>Cerebras</code></td><td>OpenAI-compatible</td><td><code>llama-3.3-70b</code></td><td>api.cerebras.ai/v1</td></tr>
-                    <tr><td><code>DeepInfra</code></td><td>OpenAI-compatible</td><td><code>Meta-Llama-3.1-70B-Instruct</code></td><td>api.deepinfra.com/v1/openai</td></tr>
-                    <tr><td><code>DeepSeek</code></td><td>OpenAI-compatible</td><td><code>deepseek-chat</code></td><td>api.deepseek.com/v1</td></tr>
-                    <tr><td><code>Fireworks</code></td><td>OpenAI-compatible</td><td><code>llama-v3p3-70b-instruct</code></td><td>api.fireworks.ai/inference/v1</td></tr>
-                    <tr><td><code>Groq</code></td><td>OpenAI-compatible</td><td><code>llama-3.3-70b-versatile</code></td><td>api.groq.com/openai/v1</td></tr>
-                    <tr><td><code>HuggingFace</code></td><td>OpenAI-compatible</td><td><code>Llama-3.3-70B-Instruct</code></td><td>router.huggingface.co/v1</td></tr>
-                    <tr><td><code>Mistral</code></td><td>OpenAI-compatible</td><td><code>mistral-small-latest</code></td><td>api.mistral.ai/v1</td></tr>
-                    <tr><td><code>Moonshot</code></td><td>OpenAI-compatible</td><td><code>moonshot-v1-8k</code></td><td>api.moonshot.ai/v1</td></tr>
-                    <tr><td><code>OpenRouter</code></td><td>OpenAI-compatible</td><td><code>openai/gpt-4.1-mini</code></td><td>openrouter.ai/api/v1</td></tr>
-                    <tr><td><code>Perplexity</code></td><td>OpenAI-compatible</td><td><code>sonar</code></td><td>api.perplexity.ai</td></tr>
-                    <tr><td><code>SambaNova</code></td><td>OpenAI-compatible</td><td><code>Meta-Llama-3.3-70B-Instruct</code></td><td>api.sambanova.ai/v1</td></tr>
-                    <tr><td><code>Together</code></td><td>OpenAI-compatible</td><td><code>Llama-3.3-70B-Instruct-Turbo</code></td><td>api.together.xyz/v1</td></tr>
-                    <tr><td><code>XAI</code></td><td>OpenAI-compatible</td><td><code>grok-3-mini</code></td><td>api.x.ai/v1</td></tr>
+                    <tr>
+                      <td><code>Anthropic</code></td>
+                      <td>Native Anthropic API</td>
+                      <td><code>claude-haiku-5-5</code></td>
+                      <td>Native SDK</td>
+                    </tr>
+                    <tr>
+                      <td><code>Gemini</code></td>
+                      <td>Native Gemini API</td>
+                      <td><code>gemini-3.5-flash-lite</code></td>
+                      <td>Native SDK</td>
+                    </tr>
+                    <tr>
+                      <td><code>OpenAI</code></td>
+                      <td>OpenAI Chat Completions</td>
+                      <td><code>gpt-4.1-mini</code></td>
+                      <td>api.openai.com</td>
+                    </tr>
+                    <tr>
+                      <td><code>Cerebras</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>llama-3.3-70b</code></td>
+                      <td>api.cerebras.ai/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>DeepInfra</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>Meta-Llama-3.1-70B-Instruct</code></td>
+                      <td>api.deepinfra.com/v1/openai</td>
+                    </tr>
+                    <tr>
+                      <td><code>DeepSeek</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>deepseek-chat</code></td>
+                      <td>api.deepseek.com/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Fireworks</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>llama-v3p3-70b-instruct</code></td>
+                      <td>api.fireworks.ai/inference/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Groq</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>llama-3.3-70b-versatile</code></td>
+                      <td>api.groq.com/openai/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>HuggingFace</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>Llama-3.3-70B-Instruct</code></td>
+                      <td>router.huggingface.co/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Mistral</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>mistral-small-latest</code></td>
+                      <td>api.mistral.ai/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Moonshot</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>moonshot-v1-8k</code></td>
+                      <td>api.moonshot.ai/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>OpenRouter</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>openai/gpt-4.1-mini</code></td>
+                      <td>openrouter.ai/api/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Perplexity</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>sonar</code></td>
+                      <td>api.perplexity.ai</td>
+                    </tr>
+                    <tr>
+                      <td><code>SambaNova</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>Meta-Llama-3.3-70B-Instruct</code></td>
+                      <td>api.sambanova.ai/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>Together</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>Llama-3.3-70B-Instruct-Turbo</code></td>
+                      <td>api.together.xyz/v1</td>
+                    </tr>
+                    <tr>
+                      <td><code>XAI</code></td>
+                      <td>OpenAI-compatible</td>
+                      <td><code>grok-3-mini</code></td>
+                      <td>api.x.ai/v1</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -1688,23 +2077,62 @@ subscribe((next) =&gt; console.log("Active:", next));</code></pre>
 
             <div class="tabpanel" id="prov-panel-local" role="tabpanel" aria-labelledby="prov-tab-local" hidden>
               <div class="grid-3">
-                <div class="card"><h3><code>LocalService.Ollama</code></h3><code>http://localhost:11434/v1</code><p class="small muted">No API key required. Ideal for offline dev.</p></div>
-                <div class="card"><h3><code>LocalService.LMStudio</code></h3><code>http://localhost:1234/v1</code><p class="small muted">GUI local runner with OpenAI server.</p></div>
-                <div class="card"><h3><code>LocalService.DockerModelRunner</code></h3><code>http://localhost:12434/engines/v1</code><p class="small muted">Docker Desktop built-in model runner.</p></div>
-                <div class="card"><h3><code>LocalService.LlamaCpp</code></h3><code>http://localhost:8080/v1</code><p class="small muted">Lightweight C++ <code>llama-server</code>.</p></div>
-                <div class="card"><h3><code>LocalService.LocalAI</code></h3><code>http://localhost:8080/v1</code><p class="small muted">Self-hosted drop-in OpenAI API.</p></div>
-                <div class="card"><h3><code>LocalService.VLLM</code></h3><code>http://localhost:8000/v1</code><p class="small muted">High-throughput GPU inference server.</p></div>
+                <div class="card">
+                  <h3><code>LocalService.Ollama</code></h3>
+                  <code>http://localhost:11434/v1</code>
+                  <p class="small muted">No API key required. Ideal for offline dev.</p>
+                </div>
+                <div class="card">
+                  <h3><code>LocalService.LMStudio</code></h3>
+                  <code>http://localhost:1234/v1</code>
+                  <p class="small muted">GUI local runner with OpenAI server.</p>
+                </div>
+                <div class="card">
+                  <h3><code>LocalService.DockerModelRunner</code></h3>
+                  <code>http://localhost:12434/engines/v1</code>
+                  <p class="small muted">Docker Desktop built-in model runner.</p>
+                </div>
+                <div class="card">
+                  <h3><code>LocalService.LlamaCpp</code></h3>
+                  <code>http://localhost:8080/v1</code>
+                  <p class="small muted">Lightweight C++ <code>llama-server</code>.</p>
+                </div>
+                <div class="card">
+                  <h3><code>LocalService.LocalAI</code></h3>
+                  <code>http://localhost:8080/v1</code>
+                  <p class="small muted">Self-hosted drop-in OpenAI API.</p>
+                </div>
+                <div class="card">
+                  <h3><code>LocalService.VLLM</code></h3>
+                  <code>http://localhost:8000/v1</code>
+                  <p class="small muted">High-throughput GPU inference server.</p>
+                </div>
               </div>
             </div>
 
-            <div class="tabpanel" id="prov-panel-resilience" role="tabpanel" aria-labelledby="prov-tab-resilience" hidden>
+            <div
+              class="tabpanel"
+              id="prov-panel-resilience"
+              role="tabpanel"
+              aria-labelledby="prov-tab-resilience"
+              hidden
+            >
               <div class="grid-2">
                 <div class="card">
                   <h3><code>FallbackProvider</code> &amp; <code>resolveProvider</code></h3>
                   <ul class="feature-list">
-                    <li>Pass an array of providers to <code>provider: [...]</code>; <code>FallbackProvider</code> tries each in order on transient or quota errors.</li>
-                    <li><code>hosted(service, apiKey, model)</code> returns <code>undefined</code> if <code>apiKey</code> is unset—cleanly skipped in fallback arrays.</li>
-                    <li><code>hostedFromEnv()</code> &amp; <code>localFromEnv()</code> auto-wire providers from standard environment variables.</li>
+                    <li>
+                      Pass an array of providers to <code>provider: [...]</code>; <code>FallbackProvider</code> tries
+                      each in order on transient or quota errors.
+                    </li>
+                    <li>
+                      <code>hosted(service, apiKey, model)</code> returns <code>undefined</code> if
+                      <code>apiKey</code> is unset—cleanly skipped in fallback arrays.
+                    </li>
+                    <li>
+                      <code>hostedFromEnv()</code> &amp; <code>localFromEnv()</code> auto-wire providers from standard
+                      environment variables.
+                    </li>
                   </ul>
                 </div>
                 <div class="card">
@@ -1726,14 +2154,23 @@ export default {
       </section>
 
       <!-- ==================== SLIDE 8: BUILD BRAIN & UNPLUGIN ==================== -->
-      <section class="slide" data-slide="8" data-section="Build Engine" data-title="@i18n-works/build &amp; @i18n-works/unplugin" hidden>
+      <section
+        class="slide"
+        data-slide="8"
+        data-section="Build Engine"
+        data-title="@i18n-works/build &amp; @i18n-works/unplugin"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 08 · Shared Build Orchestration</p>
-              <h2 class="slide-title" tabindex="-1"><code>@i18n-works/build</code> &amp; <code>@i18n-works/unplugin</code></h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>@i18n-works/build</code> &amp; <code>@i18n-works/unplugin</code>
+              </h2>
               <p class="slide-subtitle">
-                <code>@i18n-works/build</code> is the bundler-agnostic build brain; <code>@i18n-works/unplugin</code> is a thin 3.89 KB hook adapter shared by 6 bundlers.
+                <code>@i18n-works/build</code> is the bundler-agnostic build brain; <code>@i18n-works/unplugin</code> is
+                a thin 3.89 KB hook adapter shared by 6 bundlers.
               </p>
             </div>
             <div class="pill-row">
@@ -1749,11 +2186,26 @@ export default {
                 <span class="pill accent">Session + Syncer</span>
               </div>
               <ul class="feature-list">
-                <li><strong><code>Syncer</code> &amp; <code>BundlerRunner</code>:</strong> Scans files, tracks catalogue fingerprints, batches translations, and caches results across rebuilds.</li>
-                <li><strong><code>createSession</code> &amp; <code>transformFile</code>:</strong> Shared single-file transform pipeline used by unplugin, Parcel 2, Next.js, and AnalogJS.</li>
-                <li><strong><code>configureDevServer</code> &amp; <code>hotUpdate</code>:</strong> Live Vite HMR updates on catalogue edits; full server restart on <code>i18n-works.config.js</code> changes.</li>
-                <li><strong><code>createRuntimeModule</code>:</strong> Generates <code>virtual:i18n-works</code> codegen with dynamic locale chunk loaders.</li>
-                <li><strong><code>loadOptionalAdapter</code>:</strong> Auto-discovers <code>@i18n-works/svelte</code>, <code>vue</code>, or <code>astro</code> when matching files are parsed.</li>
+                <li>
+                  <strong><code>Syncer</code> &amp; <code>BundlerRunner</code>:</strong> Scans files, tracks catalogue
+                  fingerprints, batches translations, and caches results across rebuilds.
+                </li>
+                <li>
+                  <strong><code>createSession</code> &amp; <code>transformFile</code>:</strong> Shared single-file
+                  transform pipeline used by unplugin, Parcel 2, Next.js, and AnalogJS.
+                </li>
+                <li>
+                  <strong><code>configureDevServer</code> &amp; <code>hotUpdate</code>:</strong> Live Vite HMR updates
+                  on catalogue edits; full server restart on <code>i18n-works.config.js</code> changes.
+                </li>
+                <li>
+                  <strong><code>createRuntimeModule</code>:</strong> Generates <code>virtual:i18n-works</code> codegen
+                  with dynamic locale chunk loaders.
+                </li>
+                <li>
+                  <strong><code>loadOptionalAdapter</code>:</strong> Auto-discovers <code>@i18n-works/svelte</code>,
+                  <code>vue</code>, or <code>astro</code> when matching files are parsed.
+                </li>
               </ul>
             </div>
 
@@ -1773,7 +2225,10 @@ export { createI18nWorksUnplugin } from "./plugin.js";
 // - i18n-works/rspack   (rspack 2.0 - 2.3)
 // - i18n-works/bun      (Bun.build 1.2.22+)</code></pre>
               <ul class="feature-list">
-                <li>Config loaders tailored per bundler: <code>loadViteConfig</code>, <code>loadEsbuildConfig</code>, <code>loadRollupConfig</code>, <code>loadProjectConfig</code>.</li>
+                <li>
+                  Config loaders tailored per bundler: <code>loadViteConfig</code>, <code>loadEsbuildConfig</code>,
+                  <code>loadRollupConfig</code>, <code>loadProjectConfig</code>.
+                </li>
                 <li>Production builds strip <code>import.meta.hot</code> listeners across all 8 bundlers.</li>
               </ul>
             </div>
@@ -1782,14 +2237,21 @@ export { createI18nWorksUnplugin } from "./plugin.js";
       </section>
 
       <!-- ==================== SLIDE 9: BUNDLERS & MATRIX ==================== -->
-      <section class="slide" data-slide="9" data-section="Bundlers" data-title="8 Bundler Integrations &amp; CI Matrix" hidden>
+      <section
+        class="slide"
+        data-slide="9"
+        data-section="Bundlers"
+        data-title="8 Bundler Integrations &amp; CI Matrix"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 09 · Bundlers</p>
               <h2 class="slide-title" tabindex="-1">8 Bundler Integrations &amp; CI Compatibility Matrix</h2>
               <p class="slide-subtitle">
-                Tested on Node 22.18, 24, and 26 in CI (<code>bundlers-floor</code> &amp; <code>bundlers-current</code>) plus Bun 1.2.22+.
+                Tested on Node 22.18, 24, and 26 in CI (<code>bundlers-floor</code> &amp; <code>bundlers-current</code>)
+                plus Bun 1.2.22+.
               </p>
             </div>
           </div>
@@ -1806,34 +2268,58 @@ export { createI18nWorksUnplugin } from "./plugin.js";
               <button type="button" role="tab" id="bun-tab-turbopack" aria-selected="false">Turbopack</button>
             </div>
 
-            <div class="tabpanel" id="bun-panel-vite" role="tabpanel"><pre><code>// vite.config.ts (vite &gt;=4.4.0, tested up to ^8.4.0)
+            <div class="tabpanel" id="bun-panel-vite" role="tabpanel">
+              <pre><code>// vite.config.ts (vite &gt;=4.4.0, tested up to ^8.4.0)
 import i18nWorks from "i18n-works/vite";
-export default { plugins: [i18nWorks()] }; // Full HMR + dev server restart on config edit</code></pre></div>
-            <div class="tabpanel" id="bun-panel-esbuild" role="tabpanel" hidden><pre><code>// build.mjs (esbuild &gt;=0.17.0, tested up to ^0.28.0)
+export default { plugins: [i18nWorks()] }; // Full HMR + dev server restart on config edit</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-esbuild" role="tabpanel" hidden>
+              <pre><code>// build.mjs (esbuild &gt;=0.17.0, tested up to ^0.28.0)
 import i18nWorks from "i18n-works/esbuild";
-await esbuild.build({ entryPoints: ["src/main.ts"], bundle: true, splitting: true, format: "esm", outdir: "dist", plugins: [i18nWorks()] });</code></pre></div>
-            <div class="tabpanel" id="bun-panel-rollup" role="tabpanel" hidden><pre><code>// rollup.config.mjs (rollup &gt;=4.0.0, tested up to ^4.71.0)
+await esbuild.build({ entryPoints: ["src/main.ts"], bundle: true, splitting: true, format: "esm", outdir: "dist", plugins: [i18nWorks()] });</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-rollup" role="tabpanel" hidden>
+              <pre><code>// rollup.config.mjs (rollup &gt;=4.0.0, tested up to ^4.71.0)
 import i18nWorks from "i18n-works/rollup";
-export default { input: "src/main.ts", output: { dir: "dist", format: "esm" }, plugins: [i18nWorks()] };</code></pre></div>
-            <div class="tabpanel" id="bun-panel-webpack" role="tabpanel" hidden><pre><code>// webpack.config.mjs (webpack &gt;=5.61.0, tested up to ^5.113.0)
+export default { input: "src/main.ts", output: { dir: "dist", format: "esm" }, plugins: [i18nWorks()] };</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-webpack" role="tabpanel" hidden>
+              <pre><code>// webpack.config.mjs (webpack &gt;=5.61.0, tested up to ^5.113.0)
 import i18nWorks from "i18n-works/webpack";
-export default { plugins: [i18nWorks()] }; // Plain ESM config loaded by Node</code></pre></div>
-            <div class="tabpanel" id="bun-panel-rspack" role="tabpanel" hidden><pre><code>// rspack.config.mjs (@rspack/core &gt;=2.0.0, tested up to ^2.3.0)
+export default { plugins: [i18nWorks()] }; // Plain ESM config loaded by Node</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-rspack" role="tabpanel" hidden>
+              <pre><code>// rspack.config.mjs (@rspack/core &gt;=2.0.0, tested up to ^2.3.0)
 import i18nWorks from "i18n-works/rspack";
-export default { plugins: [i18nWorks()] };</code></pre></div>
-            <div class="tabpanel" id="bun-panel-bun" role="tabpanel" hidden><pre><code>// build.ts (bun &gt;=1.2.22, runs natively without Node.js)
+export default { plugins: [i18nWorks()] };</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-bun" role="tabpanel" hidden>
+              <pre><code>// build.ts (bun &gt;=1.2.22, runs natively without Node.js)
 import i18nWorks from "i18n-works/bun";
-await Bun.build({ entrypoints: ["src/main.ts"], outdir: "dist", plugins: [i18nWorks()] });</code></pre></div>
-            <div class="tabpanel" id="bun-panel-parcel" role="tabpanel" hidden><pre><code>// .parcelrc (@parcel/core &gt;=2.9.0, tested 2.16.4) — uses @i18n-works/parcel (9.03 KB dist/)
-{ "extends": "@parcel/config-default", "resolvers": ["@i18n-works/parcel/resolver", "..."], "transformers": { "*.{ts,tsx,js,jsx}": ["@i18n-works/parcel/transformer", "..."] } }</code></pre></div>
-            <div class="tabpanel" id="bun-panel-turbopack" role="tabpanel" hidden><pre><code>// next.config.mjs (next &gt;=15.3.0, tested 16.5.2) — uses @i18n-works/next (13.67 KB dist/)
+await Bun.build({ entrypoints: ["src/main.ts"], outdir: "dist", plugins: [i18nWorks()] });</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-parcel" role="tabpanel" hidden>
+              <pre><code>// .parcelrc (@parcel/core &gt;=2.9.0, tested 2.16.4) — uses @i18n-works/parcel (9.03 KB dist/)
+{ "extends": "@parcel/config-default", "resolvers": ["@i18n-works/parcel/resolver", "..."], "transformers": { "*.{ts,tsx,js,jsx}": ["@i18n-works/parcel/transformer", "..."] } }</code></pre>
+            </div>
+            <div class="tabpanel" id="bun-panel-turbopack" role="tabpanel" hidden>
+              <pre><code>// next.config.mjs (next &gt;=15.3.0, tested 16.5.2) — uses @i18n-works/next (13.67 KB dist/)
 import { i18nWorks } from "@i18n-works/next/turbopack";
-export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale out of the box</code></pre></div>
+export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale out of the box</code></pre>
+            </div>
           </div>
 
-          <div tabindex="0" role="region" aria-labelledby="bundler-cap" class="table-wrapper" style="max-block-size: 40vh">
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="bundler-cap"
+            class="table-wrapper"
+            style="max-block-size: 40vh"
+          >
             <table class="data-table">
-              <caption id="bundler-cap">8-Bundler Version and Feature Matrix</caption>
+              <caption id="bundler-cap">
+                8-Bundler Version and Feature Matrix
+              </caption>
               <thead>
                 <tr>
                   <th>Bundler</th>
@@ -1846,14 +2332,78 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>Vite</strong></td><td><code>i18n-works/vite</code></td><td><code>4.4.0</code></td><td><code>^8.4.0</code></td><td>Separate chunks</td><td>Full HMR + restart</td><td><code>build.sourcemap</code></td></tr>
-                <tr><td><strong>esbuild</strong></td><td><code>i18n-works/esbuild</code></td><td><code>0.17.0</code></td><td><code>^0.28.0</code></td><td>Shared + splitting</td><td><code>context.watch</code></td><td><code>sourcemap</code></td></tr>
-                <tr><td><strong>Rollup</strong></td><td><code>i18n-works/rollup</code></td><td><code>4.0.0</code></td><td><code>^4.71.0</code></td><td>Shared + dir</td><td><code>rollup --watch</code></td><td><code>sourcemap</code></td></tr>
-                <tr><td><strong>rspack</strong></td><td><code>i18n-works/rspack</code></td><td><code>2.0.0</code></td><td><code>^2.3.0</code></td><td>Shared module</td><td><code>rspack --watch</code></td><td><code>devtool</code></td></tr>
-                <tr><td><strong>webpack</strong></td><td><code>i18n-works/webpack</code></td><td><code>5.61.0</code></td><td><code>^5.113.0</code></td><td>Shared module</td><td><code>webpack --watch</code></td><td><code>devtool</code></td></tr>
-                <tr><td><strong>Bun</strong></td><td><code>i18n-works/bun</code></td><td><code>1.2.22</code></td><td>Unit + example</td><td>Shared module</td><td><code>bun --watch</code></td><td><code>sourcemap</code></td></tr>
-                <tr><td><strong>Parcel 2</strong></td><td><code>@i18n-works/parcel</code></td><td><code>2.9.0</code></td><td><code>2.16.4</code></td><td>Separate chunks</td><td><code>invalidateOnFileChange</code></td><td><code>sourceMaps</code></td></tr>
-                <tr><td><strong>Turbopack</strong></td><td><code>@i18n-works/next/turbopack</code></td><td><code>15.3.0</code></td><td><code>16.5.2</code></td><td>Separate chunks</td><td><code>addDependency()</code></td><td>Loader map</td></tr>
+                <tr>
+                  <td><strong>Vite</strong></td>
+                  <td><code>i18n-works/vite</code></td>
+                  <td><code>4.4.0</code></td>
+                  <td><code>^8.4.0</code></td>
+                  <td>Separate chunks</td>
+                  <td>Full HMR + restart</td>
+                  <td><code>build.sourcemap</code></td>
+                </tr>
+                <tr>
+                  <td><strong>esbuild</strong></td>
+                  <td><code>i18n-works/esbuild</code></td>
+                  <td><code>0.17.0</code></td>
+                  <td><code>^0.28.0</code></td>
+                  <td>Shared + splitting</td>
+                  <td><code>context.watch</code></td>
+                  <td><code>sourcemap</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Rollup</strong></td>
+                  <td><code>i18n-works/rollup</code></td>
+                  <td><code>4.0.0</code></td>
+                  <td><code>^4.71.0</code></td>
+                  <td>Shared + dir</td>
+                  <td><code>rollup --watch</code></td>
+                  <td><code>sourcemap</code></td>
+                </tr>
+                <tr>
+                  <td><strong>rspack</strong></td>
+                  <td><code>i18n-works/rspack</code></td>
+                  <td><code>2.0.0</code></td>
+                  <td><code>^2.3.0</code></td>
+                  <td>Shared module</td>
+                  <td><code>rspack --watch</code></td>
+                  <td><code>devtool</code></td>
+                </tr>
+                <tr>
+                  <td><strong>webpack</strong></td>
+                  <td><code>i18n-works/webpack</code></td>
+                  <td><code>5.61.0</code></td>
+                  <td><code>^5.113.0</code></td>
+                  <td>Shared module</td>
+                  <td><code>webpack --watch</code></td>
+                  <td><code>devtool</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Bun</strong></td>
+                  <td><code>i18n-works/bun</code></td>
+                  <td><code>1.2.22</code></td>
+                  <td>Unit + example</td>
+                  <td>Shared module</td>
+                  <td><code>bun --watch</code></td>
+                  <td><code>sourcemap</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Parcel 2</strong></td>
+                  <td><code>@i18n-works/parcel</code></td>
+                  <td><code>2.9.0</code></td>
+                  <td><code>2.16.4</code></td>
+                  <td>Separate chunks</td>
+                  <td><code>invalidateOnFileChange</code></td>
+                  <td><code>sourceMaps</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Turbopack</strong></td>
+                  <td><code>@i18n-works/next/turbopack</code></td>
+                  <td><code>15.3.0</code></td>
+                  <td><code>16.5.2</code></td>
+                  <td>Separate chunks</td>
+                  <td><code>addDependency()</code></td>
+                  <td>Loader map</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1861,7 +2411,13 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
       </section>
 
       <!-- ==================== SLIDE 10: FRAMEWORKS ==================== -->
-      <section class="slide" data-slide="10" data-section="Frameworks" data-title="Framework Adapters &amp; 13-Platform Matrix" hidden>
+      <section
+        class="slide"
+        data-slide="10"
+        data-section="Frameworks"
+        data-title="Framework Adapters &amp; 13-Platform Matrix"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1875,7 +2431,10 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
 
           <div class="grid-3">
             <div class="card">
-              <div class="card-head"><h3>SFC Auto-Adapters</h3><span class="pill green">1.19 – 2.96 KB</span></div>
+              <div class="card-head">
+                <h3>SFC Auto-Adapters</h3>
+                <span class="pill green">1.19 – 2.96 KB</span>
+              </div>
               <ul class="feature-list">
                 <li><code>@i18n-works/svelte</code> (<code>svelte &gt;=5.0</code>)</li>
                 <li><code>@i18n-works/vue</code> (<code>vue &gt;=3.0</code>)</li>
@@ -1885,19 +2444,33 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
             </div>
 
             <div class="card">
-              <div class="card-head"><h3><code>@i18n-works/analog</code></h3><span class="pill purple">15.50 KB dist/</span></div>
+              <div class="card-head">
+                <h3><code>@i18n-works/analog</code></h3>
+                <span class="pill purple">15.50 KB dist/</span>
+              </div>
               <ul class="feature-list">
-                <li>Dedicated Vite plugin with <code>order: "post"</code> after <code>@analogjs/vite-plugin-angular</code>.</li>
+                <li>
+                  Dedicated Vite plugin with <code>order: "post"</code> after
+                  <code>@analogjs/vite-plugin-angular</code>.
+                </li>
                 <li>Extracts inline &amp; external Angular templates and remaps compiled JS.</li>
                 <li>Tested with AnalogJS 3.1.0 &amp; Angular 22.3.3.</li>
               </ul>
             </div>
 
             <div class="card">
-              <div class="card-head"><h3><code>@i18n-works/next</code></h3><span class="pill accent">13.67 KB dist/</span></div>
+              <div class="card-head">
+                <h3><code>@i18n-works/next</code></h3>
+                <span class="pill accent">13.67 KB dist/</span>
+              </div>
               <ul class="feature-list">
-                <li><code>withI18nWorks()</code> webpack wrapper and <code>i18nWorks()</code> Turbopack config helper.</li>
-                <li>Ships ESM + CJS loaders (<code>loader.cjs</code>, <code>runtime-loader.cjs</code>) and <code>./client</code> types.</li>
+                <li>
+                  <code>withI18nWorks()</code> webpack wrapper and <code>i18nWorks()</code> Turbopack config helper.
+                </li>
+                <li>
+                  Ships ESM + CJS loaders (<code>loader.cjs</code>, <code>runtime-loader.cjs</code>) and
+                  <code>./client</code> types.
+                </li>
                 <li>Tested on Next.js 16.5.2 (webpack &amp; Turbopack).</li>
               </ul>
             </div>
@@ -1905,7 +2478,9 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
 
           <div tabindex="0" role="region" aria-labelledby="fw-cap" class="table-wrapper" style="max-block-size: 38vh">
             <table class="data-table">
-              <caption id="fw-cap">13 Tested Frameworks and Platforms</caption>
+              <caption id="fw-cap">
+                13 Tested Frameworks and Platforms
+              </caption>
               <thead>
                 <tr>
                   <th>Framework</th>
@@ -1916,19 +2491,97 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>React</strong></td><td><code>react</code> 19.0.0, <code>vite</code> 8.0.0</td><td><code>react</code> 19.3.1, <code>vite</code> 8.4.1</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Next.js</strong></td><td>—</td><td><code>next</code> 16.5.2, <code>react</code> 19.3.1</td><td>Passes (WP &amp; Turbo)</td><td>Builds (Turbo)</td></tr>
-                <tr><td><strong>Svelte</strong></td><td><code>svelte</code> 5.46.4, <code>vite</code> 8.0.0</td><td><code>svelte</code> 5.61.0, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Vue</strong></td><td><code>vue</code> 3.5.47, <code>vite</code> 8.4.2</td><td><code>vue</code> 3.5.47, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Solid</strong></td><td><code>solid-js</code> 1.9.16, <code>vite</code> 8.0.0</td><td><code>solid-js</code> 1.9.20, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Preact</strong></td><td><code>preact</code> 10.5.2, <code>vite</code> 4.4.0</td><td><code>preact</code> 11.3.0, <code>vite</code> 8.4.3</td><td>Passes</td><td>Verified in browser</td></tr>
-                <tr><td><strong>TanStack Start</strong></td><td>—</td><td><code>react-start</code> 1.170.1, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>React Router 8</strong></td><td>—</td><td><code>react-router</code> 8.5.4, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Lit</strong></td><td>—</td><td><code>lit</code> 3.3.3, <code>vite</code> 8.4.3</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Web Components</strong></td><td>—</td><td><code>vite</code> 8.4.3, <code>typescript</code> 7.0.2</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Plain TypeScript</strong></td><td>—</td><td><code>vite</code> 8.4.3, <code>typescript</code> 7.0.2</td><td>Passes</td><td>Builds</td></tr>
-                <tr><td><strong>Astro</strong></td><td><code>astro</code> 7.0.0, <code>compiler</code> 4.0.0</td><td><code>astro</code> 7.5.1, <code>vite</code> 8.4.2</td><td>Passes</td><td>Server-rendered</td></tr>
-                <tr><td><strong>AnalogJS</strong></td><td>—</td><td><code>@analogjs/platform</code> 3.1.0, <code>angular</code> 22.3.3</td><td>Passes</td><td>Builds</td></tr>
+                <tr>
+                  <td><strong>React</strong></td>
+                  <td><code>react</code> 19.0.0, <code>vite</code> 8.0.0</td>
+                  <td><code>react</code> 19.3.1, <code>vite</code> 8.4.1</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Next.js</strong></td>
+                  <td>—</td>
+                  <td><code>next</code> 16.5.2, <code>react</code> 19.3.1</td>
+                  <td>Passes (WP &amp; Turbo)</td>
+                  <td>Builds (Turbo)</td>
+                </tr>
+                <tr>
+                  <td><strong>Svelte</strong></td>
+                  <td><code>svelte</code> 5.46.4, <code>vite</code> 8.0.0</td>
+                  <td><code>svelte</code> 5.61.0, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Vue</strong></td>
+                  <td><code>vue</code> 3.5.47, <code>vite</code> 8.4.2</td>
+                  <td><code>vue</code> 3.5.47, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Solid</strong></td>
+                  <td><code>solid-js</code> 1.9.16, <code>vite</code> 8.0.0</td>
+                  <td><code>solid-js</code> 1.9.20, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Preact</strong></td>
+                  <td><code>preact</code> 10.5.2, <code>vite</code> 4.4.0</td>
+                  <td><code>preact</code> 11.3.0, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Verified in browser</td>
+                </tr>
+                <tr>
+                  <td><strong>TanStack Start</strong></td>
+                  <td>—</td>
+                  <td><code>react-start</code> 1.170.1, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>React Router 8</strong></td>
+                  <td>—</td>
+                  <td><code>react-router</code> 8.5.4, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Lit</strong></td>
+                  <td>—</td>
+                  <td><code>lit</code> 3.3.3, <code>vite</code> 8.4.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Web Components</strong></td>
+                  <td>—</td>
+                  <td><code>vite</code> 8.4.3, <code>typescript</code> 7.0.2</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Plain TypeScript</strong></td>
+                  <td>—</td>
+                  <td><code>vite</code> 8.4.3, <code>typescript</code> 7.0.2</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
+                <tr>
+                  <td><strong>Astro</strong></td>
+                  <td><code>astro</code> 7.0.0, <code>compiler</code> 4.0.0</td>
+                  <td><code>astro</code> 7.5.1, <code>vite</code> 8.4.2</td>
+                  <td>Passes</td>
+                  <td>Server-rendered</td>
+                </tr>
+                <tr>
+                  <td><strong>AnalogJS</strong></td>
+                  <td>—</td>
+                  <td><code>@analogjs/platform</code> 3.1.0, <code>angular</code> 22.3.3</td>
+                  <td>Passes</td>
+                  <td>Builds</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -1936,14 +2589,23 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
       </section>
 
       <!-- ==================== SLIDE 11: DIST & BUNDLE FOOTPRINT ==================== -->
-      <section class="slide" data-slide="11" data-section="Footprint" data-title="Dist &amp; Browser Bundle Footprint" hidden>
+      <section
+        class="slide"
+        data-slide="11"
+        data-section="Footprint"
+        data-title="Dist &amp; Browser Bundle Footprint"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 11 · Size &amp; Performance</p>
-              <h2 class="slide-title" tabindex="-1">Shipped Browser Cost &amp; Installed <code>dist/</code> Footprint</h2>
+              <h2 class="slide-title" tabindex="-1">
+                Shipped Browser Cost &amp; Installed <code>dist/</code> Footprint
+              </h2>
               <p class="slide-subtitle">
-                Measured with <code>esbuild --bundle --minify --target=es2022</code>. All 48 bundler &times; framework permutations collapse into 13 package sets.
+                Measured with <code>esbuild --bundle --minify --target=es2022</code>. All 48 bundler &times; framework
+                permutations collapse into 13 package sets.
               </p>
             </div>
           </div>
@@ -1956,27 +2618,45 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
               </div>
               <div class="bar-list">
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>build</code> mode — plain <code>t("...")</code></span><strong class="mono">0 B (0 B gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>build</code> mode — plain <code>t("...")</code></span
+                    ><strong class="mono">0 B (0 B gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill green" style="inline-size: 1%"></div></div>
                 </div>
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>build</code> mode — <code>tpick()</code> only</span><strong class="mono">0.52 KB (0.30 KB gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>build</code> mode — <code>tpick()</code> only</span
+                    ><strong class="mono">0.52 KB (0.30 KB gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill green" style="inline-size: 4%"></div></div>
                 </div>
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>runtime</code> loader glue (without ICU)</span><strong class="mono">1.12 KB (0.53 KB gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>runtime</code> loader glue (without ICU)</span
+                    ><strong class="mono">1.12 KB (0.53 KB gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill" style="inline-size: 6%"></div></div>
                 </div>
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>build</code> mode — <code>t(..., values)</code> (ICU)</span><strong class="mono">34.46 KB (10.38 KB gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>build</code> mode — <code>t(..., values)</code> (ICU)</span
+                    ><strong class="mono">34.46 KB (10.38 KB gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill" style="inline-size: 89%"></div></div>
                 </div>
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>runtime</code> mode — standard (2 locales)</span><strong class="mono">38.21 KB (11.83 KB gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>runtime</code> mode — standard (2 locales)</span
+                    ><strong class="mono">38.21 KB (11.83 KB gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill orange" style="inline-size: 98%"></div></div>
                 </div>
                 <div class="bar-item">
-                  <div class="bar-label-row"><span><code>runtime</code> mode — 10 locales (+55 B/locale)</span><strong class="mono">38.67 KB (11.89 KB gzip)</strong></div>
+                  <div class="bar-label-row">
+                    <span><code>runtime</code> mode — 10 locales (+55 B/locale)</span
+                    ><strong class="mono">38.67 KB (11.89 KB gzip)</strong>
+                  </div>
                   <div class="bar-track"><div class="bar-fill orange" style="inline-size: 100%"></div></div>
                 </div>
               </div>
@@ -1988,10 +2668,22 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
                 <span class="pill accent">168.85 – 185.48 KB</span>
               </div>
               <ul class="feature-list">
-                <li><strong>8-package base</strong> (<code>i18n-works</code> + 7 core packages): <strong>168.85 KB</strong> across 41 files (92.48 KB JS + 76.36 KB <code>.d.ts</code>).</li>
-                <li><strong>SFC deltas:</strong> <code>+1.19 KB</code> Svelte, <code>+2.33 KB</code> Astro, <code>+2.96 KB</code> Vue.</li>
-                <li><strong>Full-stack deltas:</strong> <code>+9.03 KB</code> Parcel 2, <code>+13.67 KB</code> Next.js, <code>+15.50 KB</code> AnalogJS.</li>
-                <li><strong><code>node_modules</code> weight:</strong> ~6.2–6.7 MB base (<code>oxc-parser</code> + native binding is ~80%; FormatJS is ~420 KB).</li>
+                <li>
+                  <strong>8-package base</strong> (<code>i18n-works</code> + 7 core packages):
+                  <strong>168.85 KB</strong> across 41 files (92.48 KB JS + 76.36 KB <code>.d.ts</code>).
+                </li>
+                <li>
+                  <strong>SFC deltas:</strong> <code>+1.19 KB</code> Svelte, <code>+2.33 KB</code> Astro,
+                  <code>+2.96 KB</code> Vue.
+                </li>
+                <li>
+                  <strong>Full-stack deltas:</strong> <code>+9.03 KB</code> Parcel 2, <code>+13.67 KB</code> Next.js,
+                  <code>+15.50 KB</code> AnalogJS.
+                </li>
+                <li>
+                  <strong><code>node_modules</code> weight:</strong> ~6.2–6.7 MB base (<code>oxc-parser</code> + native
+                  binding is ~80%; FormatJS is ~420 KB).
+                </li>
               </ul>
             </div>
           </div>
@@ -1999,12 +2691,20 @@ export default { turbopack: i18nWorks() }; // Separate lazy chunks per locale ou
       </section>
 
       <!-- ==================== SLIDE 12: CLI & WORDPRESS ==================== -->
-      <section class="slide" data-slide="12" data-section="Tooling & CMS" data-title="@i18n-works/cli &amp; @i18n-works/cms-wordpress" hidden>
+      <section
+        class="slide"
+        data-slide="12"
+        data-section="Tooling & CMS"
+        data-title="@i18n-works/cli &amp; @i18n-works/cms-wordpress"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 12 · Tooling &amp; Content</p>
-              <h2 class="slide-title" tabindex="-1"><code>@i18n-works/cli</code> &amp; <code>@i18n-works/cms-wordpress</code></h2>
+              <h2 class="slide-title" tabindex="-1">
+                <code>@i18n-works/cli</code> &amp; <code>@i18n-works/cms-wordpress</code>
+              </h2>
               <p class="slide-subtitle">
                 Interactive terminal catalogue management and a zero-dependency WordPress REST API client.
               </p>
@@ -2027,7 +2727,10 @@ npx i18n-works prune       # Clean up expired orphan entries
 npx i18n-works stats       # Coverage &amp; untranslated counts per locale
 npx i18n-works languages   # List available BCP 47 locale codes</code></pre>
               <ul class="feature-list">
-                <li>Programmatic Node/CI exports: <code>browse</code>, <code>listLanguages</code>, <code>prune</code>, <code>stats</code>, <code>translate</code>, <code>runCli</code>.</li>
+                <li>
+                  Programmatic Node/CI exports: <code>browse</code>, <code>listLanguages</code>, <code>prune</code>,
+                  <code>stats</code>, <code>translate</code>, <code>runCli</code>.
+                </li>
                 <li>Supports <code>--list</code> and <code>--json</code> for automated pipelines.</li>
               </ul>
             </div>
@@ -2047,8 +2750,14 @@ const wp = createWordPressRestClient({
 const { items, totalPages } = await wp.getPosts({ per_page: 10 });
 const page = await wp.getPageBySlug("about");</code></pre>
               <ul class="feature-list">
-                <li>Browser-safe <code>es2022</code> client with custom <code>fetch</code>, <code>credentials</code>, and <code>normalizeWordPressBaseUrl</code>.</li>
-                <li>Typed <code>WordPressEntity</code>, <code>WordPressCollection&lt;T&gt;</code>, and <code>WordPressRestError</code>.</li>
+                <li>
+                  Browser-safe <code>es2022</code> client with custom <code>fetch</code>, <code>credentials</code>, and
+                  <code>normalizeWordPressBaseUrl</code>.
+                </li>
+                <li>
+                  Typed <code>WordPressEntity</code>, <code>WordPressCollection&lt;T&gt;</code>, and
+                  <code>WordPressRestError</code>.
+                </li>
               </ul>
             </div>
           </div>
@@ -2056,14 +2765,21 @@ const page = await wp.getPageBySlug("about");</code></pre>
       </section>
 
       <!-- ==================== SLIDE 13: SELECTOR & GUARANTEES ==================== -->
-      <section class="slide" data-slide="13" data-section="Selector" data-title="Interactive Package Selector &amp; Guarantees" hidden>
+      <section
+        class="slide"
+        data-slide="13"
+        data-section="Selector"
+        data-title="Interactive Package Selector &amp; Guarantees"
+        hidden
+      >
         <div class="slide-inner">
           <div class="slide-head">
             <div>
               <p class="eyebrow">Slide 13 · Stack Builder</p>
               <h2 class="slide-title" tabindex="-1">Interactive Package Selector &amp; Engineering Guarantees</h2>
               <p class="slide-subtitle">
-                Pick your bundler and framework to get the exact install command, package set, and <code>dist/</code> footprint.
+                Pick your bundler and framework to get the exact install command, package set, and
+                <code>dist/</code> footprint.
               </p>
             </div>
           </div>
@@ -2084,7 +2800,9 @@ const page = await wp.getPageBySlug("about");</code></pre>
 
               <h3>2. Choose Framework</h3>
               <div class="choice-row" id="rec-framework">
-                <label class="choice-pill"><input type="radio" name="rec-f" value="react" checked /> React / TS / Solid / Lit</label>
+                <label class="choice-pill"
+                  ><input type="radio" name="rec-f" value="react" checked /> React / TS / Solid / Lit</label
+                >
                 <label class="choice-pill"><input type="radio" name="rec-f" value="svelte" /> Svelte</label>
                 <label class="choice-pill"><input type="radio" name="rec-f" value="vue" /> Vue</label>
                 <label class="choice-pill"><input type="radio" name="rec-f" value="astro" /> Astro</label>
@@ -2110,10 +2828,28 @@ const page = await wp.getPageBySlug("about");</code></pre>
           </div>
 
           <div class="grid-4">
-            <div class="card"><h3>95%+ Coverage</h3><p class="small muted">Vitest + v8 gate on statements, branches, functions &amp; lines.</p></div>
-            <div class="card"><h3>Zero-Error Gate</h3><p class="small muted"><code>bun run check</code> runs typecheck, format, lint, <code>knip</code>, and tests.</p></div>
-            <div class="card"><h3>Publish Hygiene</h3><p class="small muted"><code>publint</code> verifies every tarball's exports &amp; <code>.d.ts</code> before release.</p></div>
-            <div class="card"><h3>Caret Versioning</h3><p class="small muted">All 15 packages ship together at <code>1.4.1</code> with compatible <code>^</code> ranges.</p></div>
+            <div class="card">
+              <h3>95%+ Coverage</h3>
+              <p class="small muted">Vitest + v8 gate on statements, branches, functions &amp; lines.</p>
+            </div>
+            <div class="card">
+              <h3>Zero-Error Gate</h3>
+              <p class="small muted">
+                <code>bun run check</code> runs typecheck, format, lint, <code>knip</code>, and tests.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Publish Hygiene</h3>
+              <p class="small muted">
+                <code>publint</code> verifies every tarball's exports &amp; <code>.d.ts</code> before release.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Caret Versioning</h3>
+              <p class="small muted">
+                All 15 packages ship together at <code>1.4.1</code> with compatible <code>^</code> ranges.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -2153,13 +2889,28 @@ const page = await wp.getPageBySlug("about");</code></pre>
         <form method="dialog"><button class="icon-btn" autofocus>Close</button></form>
       </div>
       <div class="shortcut-list">
-        <div class="shortcut-row"><span>Next slide</span><span><kbd class="kbd">&rarr;</kbd> / <kbd class="kbd">Space</kbd> / <kbd class="kbd">PageDown</kbd></span></div>
-        <div class="shortcut-row"><span>Previous slide</span><span><kbd class="kbd">&larr;</kbd> / <kbd class="kbd">PageUp</kbd></span></div>
-        <div class="shortcut-row"><span>First / Last slide</span><span><kbd class="kbd">Home</kbd> / <kbd class="kbd">End</kbd></span></div>
-        <div class="shortcut-row"><span>Open slide index</span><span><kbd class="kbd">M</kbd></span></div>
-        <div class="shortcut-row"><span>Focus package search (Slide 3)</span><span><kbd class="kbd">/</kbd></span></div>
-        <div class="shortcut-row"><span>Toggle light / dark theme</span><span><kbd class="kbd">T</kbd></span></div>
-        <div class="shortcut-row"><span>Keyboard shortcuts</span><span><kbd class="kbd">?</kbd></span></div>
+        <div class="shortcut-row">
+          <span>Next slide</span
+          ><span><kbd class="kbd">&rarr;</kbd> / <kbd class="kbd">Space</kbd> / <kbd class="kbd">PageDown</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Previous slide</span><span><kbd class="kbd">&larr;</kbd> / <kbd class="kbd">PageUp</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>First / Last slide</span><span><kbd class="kbd">Home</kbd> / <kbd class="kbd">End</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Open slide index</span><span><kbd class="kbd">M</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Focus package search (Slide 3)</span><span><kbd class="kbd">/</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Toggle light / dark theme</span><span><kbd class="kbd">T</kbd></span>
+        </div>
+        <div class="shortcut-row">
+          <span>Keyboard shortcuts</span><span><kbd class="kbd">?</kbd></span>
+        </div>
       </div>
     </dialog>
 
@@ -2203,8 +2954,12 @@ const page = await wp.getPageBySlug("about");</code></pre>
           };
           for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
             let pressedOutside = false;
-            dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
-            dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+            dialog.addEventListener("pointerdown", (e) => {
+              pressedOutside = outside(e, dialog);
+            });
+            dialog.addEventListener("pointerup", (e) => {
+              if (pressedOutside && outside(e, dialog)) dialog.close();
+            });
           }
         }
 
@@ -2378,21 +3133,201 @@ const page = await wp.getPageBySlug("about");</code></pre>
 
         /* ==================== PACKAGE DATA (15 PACKAGES) ==================== */
         const PACKAGES = [
-          { id: "umbrella", name: "i18n-works", tier: 0, cat: "base", dist: "9.27 KB", deps: ["unplugin", "build", "compiler", "core", "providers", "runtime", "cli"], peers: "vite, esbuild, rollup, webpack, @rspack/core, @types/bun", role: "Umbrella entrypoint with 11 subpath exports (., ./compiler, ./vite, ./esbuild, ./rollup, ./webpack, ./rspack, ./bun, ./runtime, ./client, ./cli).", x: 470, y: 18, w: 180 },
-          { id: "unplugin", name: "@i18n-works/unplugin", tier: 1, cat: "base", dist: "3.89 KB", deps: ["build", "compiler", "core"], peers: "—", role: "Thin unplugin hook adapter (createI18nWorksUnplugin) powering Vite, esbuild, Rollup, webpack, rspack, and Bun.", x: 180, y: 108, w: 175 },
-          { id: "next", name: "@i18n-works/next", tier: 1, cat: "bundler", dist: "13.67 KB", deps: ["build", "compiler", "core", "runtime", "unplugin"], peers: "next >=15.0.0", role: "Next.js withI18nWorks() webpack wrapper, turbopack loaders (./turbopack), and ./client types.", x: 375, y: 108, w: 165 },
-          { id: "parcel", name: "@i18n-works/parcel", tier: 1, cat: "bundler", dist: "9.03 KB", deps: ["build", "compiler", "core"], peers: "@parcel/core >=2.9.0", role: "Parcel 2 resolver, transformer, i18nWorks() helper, and ./client types.", x: 560, y: 108, w: 165 },
-          { id: "analog", name: "@i18n-works/analog", tier: 1, cat: "bundler", dist: "15.50 KB", deps: ["build", "compiler", "core"], peers: "vite, @analogjs/vite-plugin-angular, @angular/compiler", role: "AnalogJS Vite post-order plugin, Angular template extractor, and ./client types.", x: 745, y: 108, w: 170 },
-          { id: "cli", name: "@i18n-works/cli", tier: 1, cat: "base", dist: "30.55 KB", deps: ["build", "compiler", "core"], peers: "—", role: "Interactive browse TUI, translate, prune, stats, and languages commands + programmatic API.", x: 935, y: 108, w: 155 },
-          { id: "build", name: "@i18n-works/build", tier: 2, cat: "base", dist: "35.57 KB", deps: ["compiler", "core", "providers", "runtime"], peers: "@i18n-works/astro, svelte, vue (optional)", role: "Bundler-agnostic Syncer, BundlerRunner, config loaders, dev-server HMR, and virtual:i18n-works codegen.", x: 455, y: 208, w: 210 },
-          { id: "compiler", name: "@i18n-works/compiler", tier: 3, cat: "base", dist: "13.71 KB", deps: ["core"], peers: "—", role: "Source parsing via oxc-parser, AST extraction, MagicString transforms, and SourceAdapter contract.", x: 185, y: 308, w: 185 },
-          { id: "providers", name: "@i18n-works/providers", tier: 3, cat: "base", dist: "21.81 KB", deps: ["core"], peers: "—", role: "Anthropic, Gemini, OpenAI-compatible presets (16 hosted + 6 local), and FallbackProvider.", x: 390, y: 308, w: 185 },
-          { id: "svelte", name: "@i18n-works/svelte", tier: 3, cat: "sfc", dist: "1.19 KB", deps: ["compiler"], peers: "svelte >=5.0.0", role: "Auto-loaded .svelte component source adapter.", x: 595, y: 308, w: 155 },
-          { id: "vue", name: "@i18n-works/vue", tier: 3, cat: "sfc", dist: "2.96 KB", deps: ["compiler"], peers: "vue >=3.0.0", role: "Auto-loaded .vue SFC <template> and <script> source adapter.", x: 765, y: 308, w: 150 },
-          { id: "astro", name: "@i18n-works/astro", tier: 3, cat: "sfc", dist: "2.33 KB", deps: ["compiler"], peers: "@astrojs/compiler >=2.4.0", role: "Auto-loaded .astro frontmatter and markup source adapter.", x: 930, y: 308, w: 155 },
-          { id: "core", name: "@i18n-works/core", tier: 4, cat: "base", dist: "45.69 KB", deps: [], peers: "—", role: "Framework-neutral engine: catalogues, fingerprints, registries, 26 locale presets, and options validation.", x: 230, y: 414, w: 195 },
-          { id: "runtime", name: "@i18n-works/runtime", tier: 4, cat: "base", dist: "8.36 KB", deps: [], peers: "—", role: "Browser-safe es2022 runtime: formatMessage, formatAutoPluralMessage, createLocaleLoader, tpick, ./client.", x: 470, y: 414, w: 205 },
-          { id: "cms", name: "@i18n-works/cms-wordpress", tier: 4, cat: "cms", dist: "4.29 KB", deps: [], peers: "—", role: "Zero-dependency WordPress REST API client (no PHP runtime required).", x: 720, y: 414, w: 225 },
+          {
+            id: "umbrella",
+            name: "i18n-works",
+            tier: 0,
+            cat: "base",
+            dist: "9.27 KB",
+            deps: ["unplugin", "build", "compiler", "core", "providers", "runtime", "cli"],
+            peers: "vite, esbuild, rollup, webpack, @rspack/core, @types/bun",
+            role: "Umbrella entrypoint with 11 subpath exports (., ./compiler, ./vite, ./esbuild, ./rollup, ./webpack, ./rspack, ./bun, ./runtime, ./client, ./cli).",
+            x: 470,
+            y: 18,
+            w: 180,
+          },
+          {
+            id: "unplugin",
+            name: "@i18n-works/unplugin",
+            tier: 1,
+            cat: "base",
+            dist: "3.89 KB",
+            deps: ["build", "compiler", "core"],
+            peers: "—",
+            role: "Thin unplugin hook adapter (createI18nWorksUnplugin) powering Vite, esbuild, Rollup, webpack, rspack, and Bun.",
+            x: 180,
+            y: 108,
+            w: 175,
+          },
+          {
+            id: "next",
+            name: "@i18n-works/next",
+            tier: 1,
+            cat: "bundler",
+            dist: "13.67 KB",
+            deps: ["build", "compiler", "core", "runtime", "unplugin"],
+            peers: "next >=15.0.0",
+            role: "Next.js withI18nWorks() webpack wrapper, turbopack loaders (./turbopack), and ./client types.",
+            x: 375,
+            y: 108,
+            w: 165,
+          },
+          {
+            id: "parcel",
+            name: "@i18n-works/parcel",
+            tier: 1,
+            cat: "bundler",
+            dist: "9.03 KB",
+            deps: ["build", "compiler", "core"],
+            peers: "@parcel/core >=2.9.0",
+            role: "Parcel 2 resolver, transformer, i18nWorks() helper, and ./client types.",
+            x: 560,
+            y: 108,
+            w: 165,
+          },
+          {
+            id: "analog",
+            name: "@i18n-works/analog",
+            tier: 1,
+            cat: "bundler",
+            dist: "15.50 KB",
+            deps: ["build", "compiler", "core"],
+            peers: "vite, @analogjs/vite-plugin-angular, @angular/compiler",
+            role: "AnalogJS Vite post-order plugin, Angular template extractor, and ./client types.",
+            x: 745,
+            y: 108,
+            w: 170,
+          },
+          {
+            id: "cli",
+            name: "@i18n-works/cli",
+            tier: 1,
+            cat: "base",
+            dist: "30.55 KB",
+            deps: ["build", "compiler", "core"],
+            peers: "—",
+            role: "Interactive browse TUI, translate, prune, stats, and languages commands + programmatic API.",
+            x: 935,
+            y: 108,
+            w: 155,
+          },
+          {
+            id: "build",
+            name: "@i18n-works/build",
+            tier: 2,
+            cat: "base",
+            dist: "35.57 KB",
+            deps: ["compiler", "core", "providers", "runtime"],
+            peers: "@i18n-works/astro, svelte, vue (optional)",
+            role: "Bundler-agnostic Syncer, BundlerRunner, config loaders, dev-server HMR, and virtual:i18n-works codegen.",
+            x: 455,
+            y: 208,
+            w: 210,
+          },
+          {
+            id: "compiler",
+            name: "@i18n-works/compiler",
+            tier: 3,
+            cat: "base",
+            dist: "13.71 KB",
+            deps: ["core"],
+            peers: "—",
+            role: "Source parsing via oxc-parser, AST extraction, MagicString transforms, and SourceAdapter contract.",
+            x: 185,
+            y: 308,
+            w: 185,
+          },
+          {
+            id: "providers",
+            name: "@i18n-works/providers",
+            tier: 3,
+            cat: "base",
+            dist: "21.81 KB",
+            deps: ["core"],
+            peers: "—",
+            role: "Anthropic, Gemini, OpenAI-compatible presets (16 hosted + 6 local), and FallbackProvider.",
+            x: 390,
+            y: 308,
+            w: 185,
+          },
+          {
+            id: "svelte",
+            name: "@i18n-works/svelte",
+            tier: 3,
+            cat: "sfc",
+            dist: "1.19 KB",
+            deps: ["compiler"],
+            peers: "svelte >=5.0.0",
+            role: "Auto-loaded .svelte component source adapter.",
+            x: 595,
+            y: 308,
+            w: 155,
+          },
+          {
+            id: "vue",
+            name: "@i18n-works/vue",
+            tier: 3,
+            cat: "sfc",
+            dist: "2.96 KB",
+            deps: ["compiler"],
+            peers: "vue >=3.0.0",
+            role: "Auto-loaded .vue SFC <template> and <script> source adapter.",
+            x: 765,
+            y: 308,
+            w: 150,
+          },
+          {
+            id: "astro",
+            name: "@i18n-works/astro",
+            tier: 3,
+            cat: "sfc",
+            dist: "2.33 KB",
+            deps: ["compiler"],
+            peers: "@astrojs/compiler >=2.4.0",
+            role: "Auto-loaded .astro frontmatter and markup source adapter.",
+            x: 930,
+            y: 308,
+            w: 155,
+          },
+          {
+            id: "core",
+            name: "@i18n-works/core",
+            tier: 4,
+            cat: "base",
+            dist: "45.69 KB",
+            deps: [],
+            peers: "—",
+            role: "Framework-neutral engine: catalogues, fingerprints, registries, 26 locale presets, and options validation.",
+            x: 230,
+            y: 414,
+            w: 195,
+          },
+          {
+            id: "runtime",
+            name: "@i18n-works/runtime",
+            tier: 4,
+            cat: "base",
+            dist: "8.36 KB",
+            deps: [],
+            peers: "—",
+            role: "Browser-safe es2022 runtime: formatMessage, formatAutoPluralMessage, createLocaleLoader, tpick, ./client.",
+            x: 470,
+            y: 414,
+            w: 205,
+          },
+          {
+            id: "cms",
+            name: "@i18n-works/cms-wordpress",
+            tier: 4,
+            cat: "cms",
+            dist: "4.29 KB",
+            deps: [],
+            peers: "—",
+            role: "Zero-dependency WordPress REST API client (no PHP runtime required).",
+            x: 720,
+            y: 414,
+            w: 225,
+          },
         ];
 
         const PKG_BY_ID = Object.fromEntries(PACKAGES.map((p) => [p.id, p]));
@@ -2491,7 +3426,9 @@ const page = await wp.getPageBySlug("about");</code></pre>
             edge.classList.toggle("is-dimmed", !hit);
           });
 
-          const depNames = pkg.deps.length ? pkg.deps.map((d) => `<code>${PKG_BY_ID[d].name}</code>`).join(", ") : "None";
+          const depNames = pkg.deps.length
+            ? pkg.deps.map((d) => `<code>${PKG_BY_ID[d].name}</code>`).join(", ")
+            : "None";
           archDetail.innerHTML = `<div><strong><code>${pkg.name}</code></strong> — ${pkg.role} <span class="muted">Deps: ${depNames}</span></div><span class="pill accent">${pkg.dist} dist/</span>`;
         }
 
@@ -2530,7 +3467,9 @@ const page = await wp.getPageBySlug("about");</code></pre>
 
           pkgTbody.innerHTML = rows
             .map((p) => {
-              const deps = p.deps.length ? p.deps.map((d) => `<code>${PKG_BY_ID[d].name}</code>`).join(" ") : '<span class="muted">—</span>';
+              const deps = p.deps.length
+                ? p.deps.map((d) => `<code>${PKG_BY_ID[d].name}</code>`).join(" ")
+                : '<span class="muted">—</span>';
               return `<tr>
                 <td><code>${p.name}</code></td>
                 <td><span class="pill">${CAT_LABELS[p.cat]}</span></td>
@@ -2584,9 +3523,10 @@ const page = await wp.getPageBySlug("about");</code></pre>
             pkgs.push("@i18n-works/next", "i18n-works");
             distKb += 13.67;
             pkgCountNum += 1;
-            configSnippet = b === "turbopack"
-              ? 'import { i18nWorks } from "@i18n-works/next/turbopack";'
-              : 'import { withI18nWorks } from "@i18n-works/next";';
+            configSnippet =
+              b === "turbopack"
+                ? 'import { i18nWorks } from "@i18n-works/next/turbopack";'
+                : 'import { withI18nWorks } from "@i18n-works/next";';
           } else {
             pkgs.push("i18n-works");
             if (b !== "vite") pkgs.push(b === "rspack" ? "@rspack/core" : b);
@@ -2610,12 +3550,13 @@ const page = await wp.getPageBySlug("about");</code></pre>
             note = "Auto-loaded by @i18n-works/build when .astro files are parsed.";
           } else if (f === "analog") {
             pkgs.push("@i18n-works/analog");
-            distKb += 15.50;
+            distKb += 15.5;
             pkgCountNum += 1;
             configSnippet = 'import { i18nWorksAnalog } from "@i18n-works/analog";';
             note = "AnalogJS uses its dedicated Vite post-order plugin.";
           } else {
-            note = "All React, Preact, Solid, TanStack Start, React Router 8, Lit, Web Components & TS files work out of the box.";
+            note =
+              "All React, Preact, Solid, TanStack Start, React Router 8, Lit, Web Components & TS files work out of the box.";
           }
 
           if (wp) {
@@ -2635,14 +3576,16 @@ const page = await wp.getPageBySlug("about");</code></pre>
           `;
         }
 
-        document.querySelectorAll('#rec-bundler input, #rec-framework input, #rec-wp').forEach((el) => {
+        document.querySelectorAll("#rec-bundler input, #rec-framework input, #rec-wp").forEach((el) => {
           el.addEventListener("change", updateSelector);
         });
         copyBtn.addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(recInstall.textContent);
             copyBtn.textContent = "Copied!";
-            setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 1400);
           } catch {
             copyBtn.textContent = "Select & Copy";
           }

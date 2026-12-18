@@ -11,16 +11,18 @@
       "title": "1. Install",
       "subtitle": "Terminal",
       "blocks": [
-        { "type": "code", "highlight": false, "code": "npm i solid-js@^1.9.16\nnpm i -D i18n-works\n  vite-plugin-solid" }
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "npm i solid-js@^1.9.16\nnpm i -D i18n-works\n  vite-plugin-solid"
+        }
       ]
     },
     {
       "icon": "settings",
       "title": "2. Configure",
       "subtitle": "vite.config.ts",
-      "blocks": [
-        { "type": "code", "code": "plugins: [\n  i18nWorks(),\n  solid()\n]" }
-      ]
+      "blocks": [{ "type": "code", "code": "plugins: [\n  i18nWorks(),\n  solid()\n]" }]
     },
     {
       "icon": "code",

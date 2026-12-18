@@ -13,12 +13,7 @@
       "blocks": [
         {
           "type": "bullets",
-          "items": [
-            "New IDs → queued",
-            "Changed text → queued",
-            "Unchanged → skipped",
-            "Never overwrites silently"
-          ]
+          "items": ["New IDs → queued", "Changed text → queued", "Unchanged → skipped", "Never overwrites silently"]
         }
       ]
     },

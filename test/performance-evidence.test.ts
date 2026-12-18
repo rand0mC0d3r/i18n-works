@@ -2,6 +2,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
+import { stop } from "esbuild";
+
 import type { PerformanceEvidenceData } from "../scripts/previews/performance-evidence";
 import {
   formatBundleSize,
@@ -11,6 +13,10 @@ import {
 } from "../scripts/previews/performance-evidence";
 
 describe("homepage performance evidence snapshot", () => {
+  afterAll(async () => {
+    await stop();
+  });
+
   it("matches the committed documentation/src/data/performance-evidence.json snapshot", async () => {
     const generated = await generatePerformanceEvidenceData();
     const committed = JSON.parse(await readFile(performanceEvidenceJsonPath(), "utf8")) as PerformanceEvidenceData;

@@ -14,7 +14,18 @@
       "blocks": [
         {
           "type": "chips",
-          "items": ["i18n-works", "./vite", "./esbuild", "./rollup", "./webpack", "./rspack", "./bun", "./runtime", "./client", "./cli"]
+          "items": [
+            "i18n-works",
+            "./vite",
+            "./esbuild",
+            "./rollup",
+            "./webpack",
+            "./rspack",
+            "./bun",
+            "./runtime",
+            "./client",
+            "./cli"
+          ]
         }
       ]
     },

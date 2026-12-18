@@ -13,11 +13,7 @@
       "blocks": [
         {
           "type": "bullets",
-          "items": [
-            "Agent reads `llms.txt`",
-            "Checks Node 22.18+ & bundler",
-            "Installs `i18n-works`"
-          ]
+          "items": ["Agent reads `llms.txt`", "Checks Node 22.18+ & bundler", "Installs `i18n-works`"]
         }
       ]
     },
@@ -59,11 +55,7 @@
       "blocks": [
         {
           "type": "bullets",
-          "items": [
-            "1. Review config diff",
-            "2. Paste API key in `.env.local`",
-            "3. Build & commit `.i18n-works/`"
-          ]
+          "items": ["1. Review config diff", "2. Paste API key in `.env.local`", "3. Build & commit `.i18n-works/`"]
         },
         {
           "type": "note",

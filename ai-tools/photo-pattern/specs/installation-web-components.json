@@ -10,17 +10,13 @@
       "icon": "terminal",
       "title": "1. Install",
       "subtitle": "Terminal",
-      "blocks": [
-        { "type": "code", "highlight": false, "code": "npm i -D i18n-works vite" }
-      ]
+      "blocks": [{ "type": "code", "highlight": false, "code": "npm i -D i18n-works vite" }]
     },
     {
       "icon": "settings",
       "title": "2. Configure",
       "subtitle": "vite.config.ts",
-      "blocks": [
-        { "type": "code", "code": "plugins: [\n  i18nWorks()\n]" }
-      ]
+      "blocks": [{ "type": "code", "code": "plugins: [\n  i18nWorks()\n]" }]
     },
     {
       "icon": "code",

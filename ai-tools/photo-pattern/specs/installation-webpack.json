@@ -10,9 +10,7 @@
       "icon": "terminal",
       "title": "1. Install",
       "subtitle": "Terminal",
-      "blocks": [
-        { "type": "code", "highlight": false, "code": "npm i -D i18n-works\n  webpack webpack-cli" }
-      ]
+      "blocks": [{ "type": "code", "highlight": false, "code": "npm i -D i18n-works\n  webpack webpack-cli" }]
     },
     {
       "icon": "settings",

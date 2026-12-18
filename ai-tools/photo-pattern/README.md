@@ -47,9 +47,7 @@ If headless Chrome/Edge is not in a standard location, set `CHROME_BIN=/path/to/
       "icon": "terminal",
       "title": "1. Install",
       "subtitle": "Terminal",
-      "blocks": [
-        { "type": "code", "highlight": false, "code": "npm i -D i18n-works" }
-      ]
+      "blocks": [{ "type": "code", "highlight": false, "code": "npm i -D i18n-works" }]
     }
   ]
 }

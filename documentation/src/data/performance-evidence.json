@@ -20,7 +20,7 @@
     "totalSourceMessages": 10,
     "unchangedProviderCalls": 0
   },
-  "measuredRelease": "1.5.0",
+  "measuredRelease": "1.6.0",
   "methodology": {
     "bundler": "esbuild",
     "bundlerVersion": "0.28.2",
@@ -37,31 +37,31 @@
       "note": "t(\"...\") compiles to string literals with zero runtime."
     },
     {
-      "gzipBytes": 256,
+      "gzipBytes": 109,
       "id": "tpick-build",
       "label": "tpick() (build)",
-      "minifiedBytes": 504,
+      "minifiedBytes": 148,
       "note": "Tree-shaken selector helper from @i18n-works/runtime."
     },
     {
-      "gzipBytes": 10567,
+      "gzipBytes": 10564,
       "id": "icu-build",
       "label": "ICU interpolation (build)",
       "minifiedBytes": 35259,
       "note": "formatMessage + intl-messageformat + FormatJS ICU parser."
     },
     {
-      "gzipBytes": 11377,
+      "gzipBytes": 11383,
       "id": "auto-plural-build",
       "label": "Auto-plurals tt() (build)",
-      "minifiedBytes": 37277,
+      "minifiedBytes": 37295,
       "note": "ICU stack + formatAutoPluralMessage heuristic wrapper."
     },
     {
-      "gzipBytes": 12034,
+      "gzipBytes": 12038,
       "id": "runtime-delivery",
       "label": "Runtime delivery (2 locales)",
-      "minifiedBytes": 38881,
+      "minifiedBytes": 38899,
       "note": "virtual:i18n-works loader/subscriber glue + @i18n-works/runtime."
     }
   ]

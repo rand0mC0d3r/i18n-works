@@ -47,7 +47,17 @@
       "blocks": [
         {
           "type": "chips",
-          "items": ["WORLDWIDE_POPULAR", "MIDDLE_EAST", "AFRICA", "ASEAN", "MERCOSUR", "GCC", "CIS", "G7", "FRANCOPHONE"]
+          "items": [
+            "WORLDWIDE_POPULAR",
+            "MIDDLE_EAST",
+            "AFRICA",
+            "ASEAN",
+            "MERCOSUR",
+            "GCC",
+            "CIS",
+            "G7",
+            "FRANCOPHONE"
+          ]
         }
       ]
     }

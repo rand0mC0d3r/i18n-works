@@ -20,7 +20,7 @@ import { build, version as esbuildVersion } from "esbuild";
 
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const UMBRELLA_PACKAGE_PATH = path.join(REPO_ROOT, "packages/i18n-works/package.json");
-const RUNTIME_DIST_ENTRY = path.join(REPO_ROOT, "packages/runtime/dist/index.js");
+const RUNTIME_SRC_ENTRY = path.join(REPO_ROOT, "packages/runtime/src/index.ts");
 
 interface SizePair {
   gzipBytes: number;
@@ -75,7 +75,7 @@ function createVirtualPlugin(virtualModules: Record<string, string>): EsbuildPlu
         path: "virtual:i18n-works",
       }));
       pluginBuild.onResolve({ filter: /^\.\/locales\/.+\.json$/ }, (args) => ({ external: true, path: args.path }));
-      pluginBuild.onResolve({ filter: /^@i18n-works\/runtime$/ }, () => ({ path: RUNTIME_DIST_ENTRY }));
+      pluginBuild.onResolve({ filter: /^@i18n-works\/runtime$/ }, () => ({ path: RUNTIME_SRC_ENTRY }));
       pluginBuild.onLoad({ filter: /.*/, namespace: "perf-virtual" }, (args) => ({
         contents: virtualModules[args.path] ?? "",
         loader: "js",
@@ -123,15 +123,25 @@ function deltaMetric(id: string, label: string, note: string, measured: SizePair
   };
 }
 
-async function measureBundleMetrics(): Promise<BundleMetric[]> {
+const METRIC_META: [string, string, string][] = [
+  ["plain-build", "Plain strings (build)", 't("...") compiles to string literals with zero runtime.'],
+  ["tpick-build", "tpick() (build)", "Tree-shaken selector helper from @i18n-works/runtime."],
+  ["icu-build", "ICU interpolation (build)", "formatMessage + intl-messageformat + FormatJS ICU parser."],
+  ["auto-plural-build", "Auto-plurals tt() (build)", "ICU stack + formatAutoPluralMessage heuristic wrapper."],
+  [
+    "runtime-delivery",
+    "Runtime delivery (2 locales)",
+    "virtual:i18n-works loader/subscriber glue + @i18n-works/runtime.",
+  ],
+];
+
+async function measureSamplePairs(): Promise<[SizePair, SizePair][]> {
   const plainCode = transformBuildSample('import { t } from "virtual:i18n-works";\nexport const r = () => t("Save");', {
     Save: "Speichern",
   });
   const icuCode = transformBuildSample(
     'import { t } from "virtual:i18n-works";\nexport const r = (n) => t("Hi {n}", { n });',
-    {
-      "Hi {n}": "Hallo {n}",
-    },
+    { "Hi {n}": "Hallo {n}" },
   );
   const pluralCode = transformBuildSample(
     'import { tt } from "virtual:i18n-works";\nexport const r = (c) => tt("{c} files", { c });',
@@ -152,39 +162,18 @@ async function measureBundleMetrics(): Promise<BundleMetric[]> {
       { "virtual:i18n-works": runtimeMod },
     ),
   ]);
-  const zero: SizePair = { gzipBytes: 0, minifiedBytes: 0 };
-  const rows: [string, string, string, SizePair, SizePair][] = [
-    [
-      "plain-build",
-      "Plain strings (build)",
-      't("...") compiles to string literals with zero runtime.',
-      plain,
-      baseline,
-    ],
-    ["tpick-build", "tpick() (build)", "Tree-shaken selector helper from @i18n-works/runtime.", tpick, tpickBase],
-    [
-      "icu-build",
-      "ICU interpolation (build)",
-      "formatMessage + intl-messageformat + FormatJS ICU parser.",
-      icu,
-      baseline,
-    ],
-    [
-      "auto-plural-build",
-      "Auto-plurals tt() (build)",
-      "ICU stack + formatAutoPluralMessage heuristic wrapper.",
-      autoPlural,
-      baseline,
-    ],
-    [
-      "runtime-delivery",
-      "Runtime delivery (2 locales)",
-      "virtual:i18n-works loader/subscriber glue + @i18n-works/runtime.",
-      runtime,
-      zero,
-    ],
+  return [
+    [plain, baseline],
+    [tpick, tpickBase],
+    [icu, baseline],
+    [autoPlural, baseline],
+    [runtime, { gzipBytes: 0, minifiedBytes: 0 }],
   ];
-  return rows.map(([id, label, note, measured, base]) => deltaMetric(id, label, note, measured, base));
+}
+
+async function measureBundleMetrics(): Promise<BundleMetric[]> {
+  const pairs = await measureSamplePairs();
+  return METRIC_META.map(([id, label, note], index) => deltaMetric(id, label, note, pairs[index][0], pairs[index][1]));
 }
 
 function seedRegistry(extracted: ReturnType<typeof extractMessages>): Registry {

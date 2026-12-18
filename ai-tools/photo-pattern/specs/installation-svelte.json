@@ -11,7 +11,11 @@
       "title": "1. Install",
       "subtitle": "Terminal",
       "blocks": [
-        { "type": "code", "highlight": false, "code": "npm i -D i18n-works svelte\n  @i18n-works/svelte\n  @sveltejs/vite-plugin-svelte" }
+        {
+          "type": "code",
+          "highlight": false,
+          "code": "npm i -D i18n-works svelte\n  @i18n-works/svelte\n  @sveltejs/vite-plugin-svelte"
+        }
       ]
     },
     {

@@ -153,6 +153,7 @@ vite.config.ts.timestamp-*
 .i18n-works/*
 i18n-works.config.js
 !examples/*/i18n-works.config.js
+!documentation/i18n-works.config.js
 
 # Copied into the packages at build time from repository root
 packages/i18n-works/llms.txt

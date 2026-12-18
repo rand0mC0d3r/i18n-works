@@ -46,11 +46,7 @@
       "blocks": [
         {
           "type": "bullets",
-          "items": [
-            "Keep translated entries",
-            "Fallback to source text",
-            "Retry missing next build"
-          ]
+          "items": ["Keep translated entries", "Fallback to source text", "Retry missing next build"]
         }
       ]
     }

@@ -10,44 +10,32 @@
     {
       "icon": "layers",
       "title": "Batching & Retries",
-      "blocks": [
-        { "type": "note", "text": "`batchSize: 40` · `concurrency: 4` · exponential backoff" }
-      ]
+      "blocks": [{ "type": "note", "text": "`batchSize: 40` · `concurrency: 4` · exponential backoff" }]
     },
     {
       "icon": "shield",
       "title": "Placeholder Checks",
-      "blocks": [
-        { "type": "note", "text": "Rejects missing/extra `{vars}`, invalid ICU & empty output" }
-      ]
+      "blocks": [{ "type": "note", "text": "Rejects missing/extra `{vars}`, invalid ICU & empty output" }]
     },
     {
       "icon": "refresh",
       "title": "Partial Failures",
-      "blocks": [
-        { "type": "note", "text": "Keeps valid batches · Falls back to source text" }
-      ]
+      "blocks": [{ "type": "note", "text": "Keeps valid batches · Falls back to source text" }]
     },
     {
       "icon": "file",
       "title": "Atomic Writes",
-      "blocks": [
-        { "type": "note", "text": "No truncated JSON · Backs up corrupt files safely" }
-      ]
+      "blocks": [{ "type": "note", "text": "No truncated JSON · Backs up corrupt files safely" }]
     },
     {
       "icon": "key",
       "title": "Privacy in Logs",
-      "blocks": [
-        { "type": "note", "text": "Logs HTTP status only · Discards API response bodies" }
-      ]
+      "blocks": [{ "type": "note", "text": "Logs HTTP status only · Discards API response bodies" }]
     },
     {
       "icon": "cpu",
       "title": "Incremental Cache",
-      "blocks": [
-        { "type": "note", "text": "Re-reads changed files only · Writes only on diff" }
-      ]
+      "blocks": [{ "type": "note", "text": "Re-reads changed files only · Writes only on diff" }]
     }
   ]
 }

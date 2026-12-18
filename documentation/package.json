@@ -19,6 +19,11 @@
     "mermaid": "^12.4.1",
     "sharp": "^0.35.6"
   },
+  "devDependencies": {
+    "@astrojs/compiler": "^4.0.0",
+    "@i18n-works/astro": "^1.6.0",
+    "i18n-works": "^1.6.0"
+  },
   "overrides": {
     "css-what": "8.1.0"
   }

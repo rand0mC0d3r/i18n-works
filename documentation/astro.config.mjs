@@ -8,6 +8,7 @@ import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import mermaid from "astro-mermaid";
 import { defineConfig } from "astro/config";
+import i18nWorks from "i18n-works/vite";
 
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
@@ -317,4 +318,7 @@ export default defineConfig({
     servePreviewIndexInDev(),
     ...(isVercel ? [rewritePreviewBaseForRoot()] : []),
   ],
+  vite: {
+    plugins: [i18nWorks()],
+  },
 });

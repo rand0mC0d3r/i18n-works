@@ -52,14 +52,7 @@
       "blocks": [
         {
           "type": "bullets",
-          "items": [
-            "`Ollama`",
-            "`LM Studio`",
-            "`llama.cpp`",
-            "`vLLM`",
-            "`LocalAI`",
-            "`Docker Model Runner`"
-          ]
+          "items": ["`Ollama`", "`LM Studio`", "`llama.cpp`", "`vLLM`", "`LocalAI`", "`Docker Model Runner`"]
         }
       ]
     },
