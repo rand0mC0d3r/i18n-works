@@ -8,6 +8,7 @@
     "build:locales": "node scripts/build-locales.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
+    "sitemap": "node scripts/generate-sitemap.mjs",
     "start": "astro dev"
   },
   "dependencies": {

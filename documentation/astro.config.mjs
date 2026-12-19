@@ -4,18 +4,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { satteri } from "@astrojs/markdown-satteri";
-import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import mermaid from "astro-mermaid";
 import { defineConfig } from "astro/config";
 import i18nWorks from "i18n-works/vite";
 
+import { generateDocumentationSitemap, resolveSiteTarget } from "./scripts/generate-sitemap.mjs";
 import { LOCALES, SOURCE_LOCALE } from "./src/lib/i18n-locales.mjs";
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
-const isVercel = process.env.VERCEL === "1";
-const siteUrl = isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io";
-const rootBase = isVercel ? "" : "/i18n-works";
+const { siteUrl, rootBase } = resolveSiteTarget();
 const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
 if (!LOCALES.includes(activeLocale)) {
   throw new Error(`Unknown I18N_WORKS_LOCALE "${activeLocale}". Expected one of: ${LOCALES.join(", ")}`);
@@ -195,6 +193,38 @@ function rewritePreviewBase(targetBase) {
   };
 }
 
+/**
+ * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` for every configured locale in `dist/`.
+ * Runs on every build so the root sitemap always covers all locales with `hreflang` alternates.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function generateAllLocalesSitemap() {
+  const publicDir = fileURLToPath(new URL("./public", import.meta.url));
+  return {
+    name: "generate-all-locales-sitemap",
+    hooks: {
+      "astro:build:done": async ({ dir, pages, logger }) => {
+        const outPath = fileURLToPath(dir);
+        const distRoot = isSourceLocale ? outPath : path.resolve(outPath, "..");
+        const routes = pages.map((page) => page.pathname);
+        const result = await generateDocumentationSitemap({
+          outputDirs: [publicDir, distRoot],
+          distRoot,
+          siteUrl,
+          rootBase,
+          locales: LOCALES,
+          sourceLocale: SOURCE_LOCALE,
+          routes,
+        });
+        logger.info(
+          `Generated sitemap-index.xml and ${result.localeCount} locale sitemaps (${result.routeCount} routes, ${result.urlCount} URLs) in public/ and dist/.`,
+        );
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
@@ -206,7 +236,6 @@ export default defineConfig({
     }),
   },
   integrations: [
-    sitemap(),
     // Must come before starlight so Mermaid blocks are rendered.
     mermaid(),
     starlight({
@@ -417,6 +446,7 @@ export default defineConfig({
     serveBuiltLocalesInDev(),
     servePreviewIndexInDev(),
     ...(basePrefix !== "/i18n-works" ? [rewritePreviewBase(basePrefix)] : []),
+    generateAllLocalesSitemap(),
   ],
   vite: {
     plugins: [i18nWorks()],
