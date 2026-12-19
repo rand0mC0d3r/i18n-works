@@ -10,7 +10,7 @@ import { defineConfig } from "astro/config";
 import i18nWorks from "i18n-works/vite";
 
 import { generateDocumentationSitemap, resolveSiteTarget } from "./scripts/generate-sitemap.mjs";
-import { LOCALES, SOURCE_LOCALE } from "./src/lib/i18n-locales.mjs";
+import { LOCALES, SOURCE_LOCALE, toBcp47Locale } from "./src/lib/i18n-locales.mjs";
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
 const { siteUrl, rootBase } = resolveSiteTarget();
@@ -21,7 +21,7 @@ if (!LOCALES.includes(activeLocale)) {
 const isSourceLocale = activeLocale === SOURCE_LOCALE;
 const basePrefix = isSourceLocale ? rootBase : `${rootBase}/${activeLocale}`;
 const outDir = isSourceLocale ? "./dist" : `./dist/${activeLocale}`;
-const htmlLang = activeLocale === "cz" ? "cs" : activeLocale;
+const htmlLang = toBcp47Locale(activeLocale);
 const socialImageUrl = `${siteUrl}${rootBase}/social-card.svg`;
 
 const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"]);

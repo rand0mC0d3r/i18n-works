@@ -3,7 +3,7 @@ import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { LOCALES, SOURCE_LOCALE } from "../src/lib/i18n-locales.mjs";
+import { LOCALES, SOURCE_LOCALE, toBcp47Locale } from "../src/lib/i18n-locales.mjs";
 
 const EXCLUDED_DIRS = new Set(["_astro", "pagefind", "previews"]);
 const EXCLUDED_ROUTES = new Set(["/404/", "/404.html/"]);
@@ -30,7 +30,7 @@ function escapeXml(value) {
  * @returns {string}
  */
 export function toHreflang(locale) {
-  return locale === "cz" ? "cs" : locale;
+  return toBcp47Locale(locale);
 }
 
 /**

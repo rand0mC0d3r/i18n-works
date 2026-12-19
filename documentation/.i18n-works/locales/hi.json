@@ -4629,7 +4629,8 @@
     "msg_47ea3530032842ca": "एक स्लाइड चुनें",
     "msg_d0551e687afc462e": "स्लाइड पर जाएं",
     "msg_0029110dc4c84718": "नवीनतम संस्करण",
-    "msg_3c2c18727dfa409b": "नवीनतम संस्करण"
+    "msg_3c2c18727dfa409b": "नवीनतम संस्करण",
+    "msg_6fd7940df131417b": ", और इस पृष्ठ पर आपको केवल esbuild-विशिष्ट चरणों की आवश्यकता है।"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9261,6 +9262,7 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_6fd7940df131417b": ", and you only need the esbuild-specific steps on this page."
   }
 }
