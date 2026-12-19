@@ -5,6 +5,7 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
+    "build:locales": "node scripts/build-locales.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
     "start": "astro dev"

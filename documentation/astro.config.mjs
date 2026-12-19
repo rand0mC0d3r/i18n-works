@@ -1,5 +1,5 @@
 // @ts-check
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,13 +10,105 @@ import mermaid from "astro-mermaid";
 import { defineConfig } from "astro/config";
 import i18nWorks from "i18n-works/vite";
 
+import { LOCALES, SOURCE_LOCALE } from "./src/lib/i18n-locales.mjs";
 import { satteriLightboxImagesPlugin } from "./src/lib/satteri-lightbox-images.mjs";
 
 const isVercel = process.env.VERCEL === "1";
 const siteUrl = isVercel ? "https://www.i18n-works.com" : "https://rand0mc0d3r.github.io";
-const socialImageUrl = `${siteUrl}${isVercel ? "" : "/i18n-works"}/social-card.svg`;
+const rootBase = isVercel ? "" : "/i18n-works";
+const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
+if (!LOCALES.includes(activeLocale)) {
+  throw new Error(`Unknown I18N_WORKS_LOCALE "${activeLocale}". Expected one of: ${LOCALES.join(", ")}`);
+}
+const isSourceLocale = activeLocale === SOURCE_LOCALE;
+const basePrefix = isSourceLocale ? rootBase : `${rootBase}/${activeLocale}`;
+const outDir = isSourceLocale ? "./dist" : `./dist/${activeLocale}`;
+const htmlLang = activeLocale === "cz" ? "cs" : activeLocale;
+const socialImageUrl = `${siteUrl}${rootBase}/social-card.svg`;
 
 const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"]);
+
+const STATIC_MIME_TYPES = new Map([
+  [".css", "text/css; charset=utf-8"],
+  [".html", "text/html; charset=utf-8"],
+  [".ico", "image/x-icon"],
+  [".jpeg", "image/jpeg"],
+  [".jpg", "image/jpeg"],
+  [".js", "application/javascript; charset=utf-8"],
+  [".json", "application/json; charset=utf-8"],
+  [".mjs", "application/javascript; charset=utf-8"],
+  [".png", "image/png"],
+  [".svg", "image/svg+xml"],
+  [".txt", "text/plain; charset=utf-8"],
+  [".wasm", "application/wasm"],
+  [".webp", "image/webp"],
+  [".woff2", "font/woff2"],
+  [".xml", "application/xml; charset=utf-8"],
+]);
+
+/**
+ * Serves built non-source locale editions from `dist/<locale>/` during `astro dev` so the locale switcher works
+ * locally without returning 404.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function serveBuiltLocalesInDev() {
+  const nonSourceLocales = LOCALES.filter((locale) => locale !== SOURCE_LOCALE);
+  const distRoot = fileURLToPath(new URL("./dist", import.meta.url));
+  return {
+    name: "serve-built-locales-in-dev",
+    hooks: {
+      "astro:server:setup": ({ server }) => {
+        server.middlewares.use(async (req, res, next) => {
+          const url = req.url?.split("?")[0];
+          if (!url) {
+            next();
+            return;
+          }
+          for (const locale of nonSourceLocales) {
+            const prefix = `${rootBase}/${locale}`;
+            if (url === prefix) {
+              res.writeHead(302, { Location: `${prefix}/` });
+              res.end();
+              return;
+            }
+            if (!url.startsWith(`${prefix}/`)) {
+              continue;
+            }
+            let relPath;
+            try {
+              relPath = decodeURIComponent(url.slice(prefix.length + 1));
+            } catch {
+              next();
+              return;
+            }
+            const localeRoot = path.join(distRoot, locale);
+            let filePath = path.resolve(localeRoot, relPath);
+            if (filePath !== localeRoot && !filePath.startsWith(`${localeRoot}${path.sep}`)) {
+              next();
+              return;
+            }
+            try {
+              const info = await stat(filePath);
+              if (info.isDirectory()) {
+                filePath = path.join(filePath, "index.html");
+              }
+              const data = await readFile(filePath);
+              const ext = path.extname(filePath).toLowerCase();
+              res.setHeader("Content-Type", STATIC_MIME_TYPES.get(ext) ?? "application/octet-stream");
+              res.end(data);
+              return;
+            } catch {
+              next();
+              return;
+            }
+          }
+          next();
+        });
+      },
+    },
+  };
+}
 
 /**
  * Serves `public/previews/<key>/index.html` for `/previews/<key>/` requests in `astro dev` before Starlight's catch-all
@@ -25,7 +117,6 @@ const PREVIEW_TEXT_EXTENSIONS = new Set([".css", ".html", ".js", ".json", ".mjs"
  * @returns {import("astro").AstroIntegration}
  */
 function servePreviewIndexInDev() {
-  const basePrefix = isVercel ? "" : "/i18n-works";
   return {
     name: "serve-preview-index-in-dev",
     hooks: {
@@ -55,8 +146,8 @@ function servePreviewIndexInDev() {
           );
           try {
             let html = await readFile(indexPath, "utf8");
-            if (isVercel) {
-              html = html.replaceAll("/i18n-works/previews", "/previews");
+            if (basePrefix !== "/i18n-works") {
+              html = html.replaceAll("/i18n-works/previews", `${basePrefix}/previews`);
             }
             res.setHeader("Content-Type", "text/html; charset=utf-8");
             res.end(html);
@@ -70,14 +161,15 @@ function servePreviewIndexInDev() {
 }
 
 /**
- * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the docs site is deployed at root
- * (`/`) on Vercel.
+ * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the active build base differs
+ * from `/i18n-works` (on Vercel or for non-source locale builds).
  *
+ * @param {string} targetBase
  * @returns {import("astro").AstroIntegration}
  */
-function rewritePreviewBaseForRoot() {
+function rewritePreviewBase(targetBase) {
   return {
-    name: "rewrite-preview-base-for-root",
+    name: "rewrite-preview-base",
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const previewsDir = path.join(fileURLToPath(dir), "previews");
@@ -93,7 +185,7 @@ function rewritePreviewBaseForRoot() {
             } else if (PREVIEW_TEXT_EXTENSIONS.has(path.extname(entry.name))) {
               const content = await readFile(fullPath, "utf8");
               if (content.includes("/i18n-works/previews")) {
-                await writeFile(fullPath, content.replaceAll("/i18n-works/previews", "/previews"), "utf8");
+                await writeFile(fullPath, content.replaceAll("/i18n-works/previews", `${targetBase}/previews`), "utf8");
               }
             }
           }
@@ -106,7 +198,8 @@ function rewritePreviewBaseForRoot() {
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
-  base: isVercel ? "/" : "/i18n-works",
+  base: basePrefix || "/",
+  outDir,
   markdown: {
     processor: satteri({
       hastPlugins: [satteriLightboxImagesPlugin()],
@@ -119,6 +212,12 @@ export default defineConfig({
     starlight({
       title: "i18n-works",
       favicon: "/favicon.svg",
+      locales: {
+        root: {
+          label: htmlLang,
+          lang: htmlLang,
+        },
+      },
       logo: {
         src: "./src/assets/i18n-works/logo.svg",
         alt: "i18n-works",
@@ -142,7 +241,7 @@ export default defineConfig({
               {
                 "@type": "WebSite",
                 "@id": `${siteUrl}/#website`,
-                url: `${siteUrl}${isVercel ? "/" : "/i18n-works/"}`,
+                url: `${siteUrl}${basePrefix}/`,
                 name: "i18n-works",
                 description: "AI-powered build-time and runtime localization for JavaScript applications.",
               },
@@ -150,7 +249,7 @@ export default defineConfig({
                 "@type": "SoftwareSourceCode",
                 "@id": `${siteUrl}/#software`,
                 name: "i18n-works",
-                url: `${siteUrl}${isVercel ? "/" : "/i18n-works/"}`,
+                url: `${siteUrl}${basePrefix}/`,
                 codeRepository: "https://github.com/rand0mC0d3r/i18n-works",
                 programmingLanguage: ["JavaScript", "TypeScript"],
               },
@@ -315,8 +414,9 @@ export default defineConfig({
         },
       ],
     }),
+    serveBuiltLocalesInDev(),
     servePreviewIndexInDev(),
-    ...(isVercel ? [rewritePreviewBaseForRoot()] : []),
+    ...(basePrefix !== "/i18n-works" ? [rewritePreviewBase(basePrefix)] : []),
   ],
   vite: {
     plugins: [i18nWorks()],

@@ -1,12 +1,21 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
-import { getLocale, locales, t } from "virtual:i18n-works";
+import { t } from "virtual:i18n-works";
+import { LOCALES, SOURCE_LOCALE } from "../lib/i18n-locales.mjs";
 
-const currentLocale = getLocale();
+const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const rootBase =
+  activeLocale === SOURCE_LOCALE
+    ? baseUrl
+    : baseUrl.endsWith(`/${activeLocale}`)
+      ? baseUrl.slice(0, -(activeLocale.length + 1))
+      : baseUrl;
 
 function formatLocaleLabel(code: string): string {
+  const displayCode = code === "cz" ? "cs" : code;
   try {
-    const display = new Intl.DisplayNames([code], { type: "language" }).of(code);
+    const display = new Intl.DisplayNames([displayCode], { type: "language" }).of(displayCode);
     if (display) {
       return display.charAt(0).toUpperCase() + display.slice(1);
     }
@@ -18,16 +27,21 @@ function formatLocaleLabel(code: string): string {
 ---
 
 {
-  locales.length > 1 && (
-    <i18n-locale-select data-source-locale={currentLocale}>
+  LOCALES.length > 1 && (
+    <i18n-locale-select
+      data-active-locale={activeLocale}
+      data-source-locale={SOURCE_LOCALE}
+      data-base-url={baseUrl}
+      data-root-base={rootBase}
+    >
       <label style="--sl-select-width: 7em">
         <span class="sr-only">{t("Select language")}</span>
         <span class="icon label-icon">
           <Icon name="translate" />
         </span>
         <select autocomplete="off" aria-label={t("Select language")}>
-          {locales.map((code) => (
-            <option value={code} selected={code === currentLocale} translate="no">
+          {LOCALES.map((code) => (
+            <option value={code} selected={code === activeLocale} translate="no">
               {formatLocaleLabel(code)}
             </option>
           ))}
@@ -101,156 +115,35 @@ function formatLocaleLabel(code: string): string {
 </style>
 
 <script>
-  import { getLocale, setLocale, subscribe } from "virtual:i18n-works";
-
-  interface LocaleCatalog {
-    messages?: Record<string, string>;
-    sources?: Record<string, string>;
-  }
-
-  const STORAGE_KEY = "i18n-works:locale";
-  const TRANSLATABLE_ATTRS = ["aria-label", "placeholder", "title"] as const;
-  const SKIP_TAGS = new Set(["CODE", "PRE", "SCRIPT", "STYLE", "TEXTAREA"]);
-
-  const catalogLoaders = import.meta.glob<LocaleCatalog>("../../.i18n-works/locales/*.json", {
-    import: "default",
-  });
-
-  const textOrigins = new WeakMap<Text, string>();
-  const attrOrigins = new WeakMap<Element, Map<string, string>>();
-  const sourceMaps = new Map<string, Map<string, string>>();
-  const knownSources = new Set<string>();
-
-  async function loadSourceMap(locale: string): Promise<Map<string, string>> {
-    const cached = sourceMaps.get(locale);
-    if (cached) return cached;
-
-    const loader = catalogLoaders[`../../.i18n-works/locales/${locale}.json`];
-    const map = new Map<string, string>();
-    if (loader) {
-      const catalog = await loader();
-      const messages = catalog.messages ?? {};
-      const sources = catalog.sources ?? {};
-      for (const [id, source] of Object.entries(sources)) {
-        const translated = messages[id];
-        if (typeof source === "string" && typeof translated === "string") {
-          map.set(source, translated);
-          knownSources.add(source);
-        }
-      }
-    }
-    sourceMaps.set(locale, map);
-    return map;
-  }
-
-  function translateTextNode(node: Text, sourceLocale: string, locale: string, map: Map<string, string>): void {
-    const parent = node.parentElement;
-    if (!parent || SKIP_TAGS.has(parent.tagName)) return;
-
-    const raw = textOrigins.get(node) ?? node.nodeValue ?? "";
-    const trimmed = raw.trim();
-    if (!trimmed) return;
-
-    if (!textOrigins.has(node)) {
-      if (!knownSources.has(trimmed)) return;
-      textOrigins.set(node, raw);
-    }
-
-    const next = locale === sourceLocale ? trimmed : (map.get(trimmed) ?? trimmed);
-    const updated = raw.replace(trimmed, next);
-    if (node.nodeValue !== updated) {
-      node.nodeValue = updated;
-    }
-  }
-
-  function translateElementAttrs(el: Element, sourceLocale: string, locale: string, map: Map<string, string>): void {
-    if (SKIP_TAGS.has(el.tagName)) return;
-    let saved = attrOrigins.get(el);
-
-    for (const attr of TRANSLATABLE_ATTRS) {
-      const current = el.getAttribute(attr);
-      if (current === null) continue;
-      const original = saved?.get(attr) ?? current;
-      const trimmed = original.trim();
-      if (!trimmed) continue;
-
-      if (!saved?.has(attr)) {
-        if (!knownSources.has(trimmed)) continue;
-        if (!saved) {
-          saved = new Map<string, string>();
-          attrOrigins.set(el, saved);
-        }
-        saved.set(attr, original);
-      }
-
-      const next = locale === sourceLocale ? trimmed : (map.get(trimmed) ?? trimmed);
-      const updated = original.replace(trimmed, next);
-      if (current !== updated) {
-        el.setAttribute(attr, updated);
-      }
-    }
-  }
-
-  async function applyDomLocale(sourceLocale: string, locale: string): Promise<void> {
-    const map = locale === sourceLocale ? new Map<string, string>() : await loadSourceMap(locale);
-    if (knownSources.size === 0) return;
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
-    let node: Node | null = walker.currentNode;
-    while (node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        translateTextNode(node as Text, sourceLocale, locale, map);
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        translateElementAttrs(node as Element, sourceLocale, locale, map);
-      }
-      node = walker.nextNode();
-    }
-
-    document.documentElement.lang = locale;
-  }
-
   class I18nLocaleSelect extends HTMLElement {
     constructor() {
       super();
       const select = this.querySelector("select");
       if (!select) return;
 
+      const activeLocale = this.dataset.activeLocale || "en";
       const sourceLocale = this.dataset.sourceLocale || "en";
-      const supported = new Set(Array.from(select.options, (option) => option.value));
-
-      const applyLocale = async (locale: string, persist: boolean) => {
-        if (!supported.has(locale)) return;
-        if (persist) {
-          try {
-            localStorage.setItem(STORAGE_KEY, locale);
-          } catch {
-            // Ignore storage errors when site data is restricted.
-          }
-        }
-        select.value = locale;
-        await setLocale(locale);
-        await applyDomLocale(sourceLocale, locale);
-      };
-
-      subscribe(() => {
-        const active = getLocale();
-        select.value = active;
-        void applyDomLocale(sourceLocale, active);
-      });
+      const baseUrl = (this.dataset.baseUrl || "").replace(/\/+$/, "");
+      const rootBase = (this.dataset.rootBase || "").replace(/\/+$/, "");
 
       select.addEventListener("change", (event) => {
         if (!(event.currentTarget instanceof HTMLSelectElement)) return;
-        void applyLocale(event.currentTarget.value, true);
-      });
+        const nextLocale = event.currentTarget.value;
+        if (!nextLocale || nextLocale === activeLocale) return;
 
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved && saved !== sourceLocale && supported.has(saved)) {
-          void applyLocale(saved, false);
+        const { pathname, search, hash } = window.location;
+        let pagePath = pathname;
+        if (baseUrl && (pagePath === baseUrl || pagePath.startsWith(`${baseUrl}/`))) {
+          pagePath = pagePath.slice(baseUrl.length);
         }
-      } catch {
-        // Ignore storage errors when site data is restricted.
-      }
+        if (!pagePath.startsWith("/")) {
+          pagePath = `/${pagePath}`;
+        }
+
+        const targetBase = nextLocale === sourceLocale ? rootBase : `${rootBase}/${nextLocale}`;
+        const targetUrl = `${targetBase}${pagePath}${search}${hash}` || "/";
+        window.location.assign(targetUrl);
+      });
     }
   }
 
