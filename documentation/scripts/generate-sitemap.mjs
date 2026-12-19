@@ -165,7 +165,10 @@ function renderLocaleSitemap({ routes, locale, locales, sourceLocale, siteUrl, r
 function renderSitemapIndex({ locales, siteUrl, rootBase }) {
   const origin = siteUrl.replace(/\/+$/, "");
   const base = rootBase.replace(/\/+$/, "");
-  const lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ];
 
   for (const locale of locales) {
     const sitemapLoc = `${origin}${base}/sitemap-${locale}.xml`;
@@ -179,8 +182,8 @@ function renderSitemapIndex({ locales, siteUrl, rootBase }) {
 }
 
 /**
- * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` per configured locale in every target directory.
- * Every URL entry includes self-referencing and cross-locale `xhtml:link` alternate references plus `x-default`.
+ * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` per configured locale in every target directory. Every
+ * URL entry includes self-referencing and cross-locale `xhtml:link` alternate references plus `x-default`.
  *
  * @param {{
  *   outputDirs: readonly string[];

@@ -45,8 +45,8 @@ const STATIC_MIME_TYPES = new Map([
 ]);
 
 /**
- * Serves built non-source locale editions from `dist/<locale>/` during `astro dev` so the locale switcher works
- * locally without returning 404.
+ * Serves built non-source locale editions from `dist/<locale>/` during `astro dev` so the locale switcher works locally
+ * without returning 404.
  *
  * @returns {import("astro").AstroIntegration}
  */
@@ -159,8 +159,8 @@ function servePreviewIndexInDev() {
 }
 
 /**
- * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the active build base differs
- * from `/i18n-works` (on Vercel or for non-source locale builds).
+ * Rewrites hardcoded `/i18n-works/previews` base paths in built static previews when the active build base differs from
+ * `/i18n-works` (on Vercel or for non-source locale builds).
  *
  * @param {string} targetBase
  * @returns {import("astro").AstroIntegration}
@@ -194,8 +194,8 @@ function rewritePreviewBase(targetBase) {
 }
 
 /**
- * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` for every configured locale in `dist/`.
- * Runs on every build so the root sitemap always covers all locales with `hreflang` alternates.
+ * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` for every configured locale in `dist/`. Runs on every
+ * build so the root sitemap always covers all locales with `hreflang` alternates.
  *
  * @returns {import("astro").AstroIntegration}
  */
