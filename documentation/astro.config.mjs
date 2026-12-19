@@ -287,6 +287,7 @@ export default defineConfig({
         },
       ],
       customCss: ["./src/styles/custom.css"],
+      routeMiddleware: "./src/route-middleware.ts",
       components: {
         Header: "./src/components/Header.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",

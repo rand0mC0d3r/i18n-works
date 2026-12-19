@@ -74,9 +74,74 @@ export default defineConfig({
 });`;
 const AI_INSTALL_PROMPT =
   installWithAiDoc.match(/```text\r?\n([\s\S]*?)\r?\n```/)?.[1]?.trim() ?? "";
+
+const CLIENT_I18N = {
+  copied: t("Copied"),
+  copyFailed: t("Copy failed"),
+  notes: {
+    analog: t(
+      "Extracts TypeScript and Angular inline/external templates, and rewrites compiled output after <code>@analogjs/vite-plugin-angular</code>.",
+    ),
+    next: t(
+      "Uses Next.js 15+ with the webpack bundler (<code>next build --webpack</code>). Pick Turbopack above for Next.js Turbopack builds.",
+    ),
+    vite: t(
+      "Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.",
+    ),
+    esbuild: t(
+      "Requires esbuild 0.17+ and Node.js 22.18+. Imports directly from <code>i18n-works/esbuild</code> without pulling in Vite.",
+    ),
+    rollup: t(
+      "Requires Rollup 4.0+ and Node.js 22.18+. Includes <code>@rollup/plugin-node-resolve</code> to resolve the runtime dependencies.",
+    ),
+    webpack: t(
+      "Requires webpack 5.61+ and Node.js 22.18+. Reads options from plain ESM <code>i18n-works.config.js</code>.",
+    ),
+    rspack: t(
+      "Requires rspack 2.0+ and Node.js 22.18+. Uses the same <code>i18n-works.config.js</code> as every other bundler.",
+    ),
+    bun: t(
+      "Requires Bun 1.2.22+ with <code>Bun.build</code>. Bun reads <code>.env.local</code> and TypeScript config files natively.",
+    ),
+    parcel: t(
+      "Requires Parcel 2.9+ and Node.js 22.18+. Registers the resolver and transformer in <code>.parcelrc</code>.",
+    ),
+    turbopack: t(
+      "Requires Next.js 15.3+ (default in Next.js 16) and Node.js 22.18+. Wires Turbopack <code>rules</code> and <code>resolveAlias</code>.",
+    ),
+    svelteVite: t(
+      "Loads the Svelte 5 adapter automatically for <code>.svelte</code> files. Place <code>i18nWorks()</code> before <code>svelte()</code>.",
+    ),
+    svelteAddon: t("Adds the <code>.svelte</code> source adapter (requires Svelte 5.0+)."),
+    vueVite: t(
+      "Loads the Vue 3 adapter automatically for <code>.vue</code> templates and <code>&lt;script setup&gt;</code>. Place <code>i18nWorks()</code> before <code>vue()</code>.",
+    ),
+    vueAddon: t("Adds the <code>.vue</code> source adapter (requires Vue 3.0+)."),
+    astroVite: t(
+      "Astro 7 requires <code>@astrojs/compiler</code> alongside <code>@i18n-works/astro</code>. Build with <code>astro build</code>.",
+    ),
+    astroAddon: t("Adds the <code>.astro</code> adapter and <code>@astrojs/compiler</code>."),
+  },
+  guides: {
+    analog: t("Open AnalogJS install guide"),
+    next: t("Open Next.js install guide"),
+    vite: t("Open Vite install guide"),
+    esbuild: t("Open esbuild install guide"),
+    rollup: t("Open Rollup install guide"),
+    webpack: t("Open webpack install guide"),
+    rspack: t("Open rspack install guide"),
+    bun: t("Open Bun install guide"),
+    parcel: t("Open Parcel 2 install guide"),
+    turbopack: t("Open Turbopack install guide"),
+    svelte: t("Open Svelte install guide"),
+    vue: t("Open Vue install guide"),
+    astro: t("Open Astro install guide"),
+  },
+};
 ---
 
 <i18n-install-builder class="not-content">
+  <script type="application/json" data-role="i18n" set:html={JSON.stringify(CLIENT_I18N)} />
   <section class="builder-card" aria-labelledby="install-builder-heading">
     <div class="builder-header">
       <div class="builder-heading-group">
@@ -377,9 +442,7 @@ const AI_INSTALL_PROMPT =
     </div>
 
     <div class="builder-footer" data-operator-only="human">
-      <p class="builder-note" data-role="note">
-        Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.
-      </p>
+      <p class="builder-note" data-role="note" set:html={CLIENT_I18N.notes.vite} />
       <a class="builder-guide-link" data-role="guide-link" href="./getting-started/installation/vite/">
         <span data-role="guide-label">{t("Open Vite install guide")}</span>
         <span aria-hidden="true">→</span>
@@ -970,6 +1033,28 @@ export default {
     bun: { dev: "bun add -d", prod: "bun add" },
   };
 
+  interface InstallBuilderI18n {
+    copied: string;
+    copyFailed: string;
+    notes: Record<string, string>;
+    guides: Record<string, string>;
+  }
+
+  let builderI18n: InstallBuilderI18n = {
+    copied: "Copied",
+    copyFailed: "Copy failed",
+    notes: {},
+    guides: {},
+  };
+
+  function getNote(key: string, fallback: string): string {
+    return builderI18n.notes[key] ?? fallback;
+  }
+
+  function getGuide(key: string, fallback: string): string {
+    return builderI18n.guides[key] ?? fallback;
+  }
+
   function computeInstall(pm: PackageManager, bundler: Bundler, framework: Framework): BuildResult {
     const prefix = PM_PREFIX[pm];
 
@@ -986,10 +1071,12 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [analog(), angular(), i18nWorks()],
 });`,
-        noteHtml:
+        noteHtml: getNote(
+          "analog",
           "Extracts TypeScript and Angular inline/external templates, and rewrites compiled output after <code>@analogjs/vite-plugin-angular</code>.",
+        ),
         guideHref: "./getting-started/installation/analog/",
-        guideLabel: "Open AnalogJS install guide",
+        guideLabel: getGuide("analog", "Open AnalogJS install guide"),
       };
     }
 
@@ -1003,10 +1090,12 @@ export default defineConfig({
 export default withI18nWorks({
   reactStrictMode: true,
 });`,
-        noteHtml:
+        noteHtml: getNote(
+          "next",
           "Uses Next.js 15+ with the webpack bundler (<code>next build --webpack</code>). Pick Turbopack above for Next.js Turbopack builds.",
+        ),
         guideHref: "./getting-started/installation/next/",
-        guideLabel: "Open Next.js install guide",
+        guideLabel: getGuide("next", "Open Next.js install guide"),
       };
     }
 
@@ -1025,12 +1114,14 @@ export default withI18nWorks({
       parcel: "Parcel 2",
       turbopack: "Turbopack",
     };
-    let guideLabel = `Open ${bundlerNames[bundler]} install guide`;
+    let guideLabel = getGuide(bundler, `Open ${bundlerNames[bundler]} install guide`);
 
     if (bundler === "vite") {
       packages.push("i18n-works");
-      noteHtml =
-        "Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.";
+      noteHtml = getNote(
+        "vite",
+        "Installs the bundler-neutral <code>i18n-works</code> package (plugins, engine, runtime, client types, and CLI). Requires Vite 4.4+ and Node.js 22.18+.",
+      );
       configFile = "vite.config.ts";
       configCode = `import i18nWorks from "i18n-works/vite";
 import { defineConfig } from "vite";
@@ -1040,8 +1131,10 @@ export default defineConfig({
 });`;
     } else if (bundler === "esbuild") {
       packages.push("i18n-works", "esbuild");
-      noteHtml =
-        "Requires esbuild 0.17+ and Node.js 22.18+. Imports directly from <code>i18n-works/esbuild</code> without pulling in Vite.";
+      noteHtml = getNote(
+        "esbuild",
+        "Requires esbuild 0.17+ and Node.js 22.18+. Imports directly from <code>i18n-works/esbuild</code> without pulling in Vite.",
+      );
       configFile = "build.mjs";
       configCode = `import i18nWorks from "i18n-works/esbuild";
 import * as esbuild from "esbuild";
@@ -1054,8 +1147,10 @@ await esbuild.build({
 });`;
     } else if (bundler === "rollup") {
       packages.push("i18n-works", "rollup", "@rollup/plugin-node-resolve");
-      noteHtml =
-        "Requires Rollup 4.0+ and Node.js 22.18+. Includes <code>@rollup/plugin-node-resolve</code> to resolve the runtime dependencies.";
+      noteHtml = getNote(
+        "rollup",
+        "Requires Rollup 4.0+ and Node.js 22.18+. Includes <code>@rollup/plugin-node-resolve</code> to resolve the runtime dependencies.",
+      );
       configFile = "rollup.config.mjs";
       configCode = `import i18nWorks from "i18n-works/rollup";
 import resolve from "@rollup/plugin-node-resolve";
@@ -1067,8 +1162,10 @@ export default {
 };`;
     } else if (bundler === "webpack") {
       packages.push("i18n-works", "webpack", "webpack-cli");
-      noteHtml =
-        "Requires webpack 5.61+ and Node.js 22.18+. Reads options from plain ESM <code>i18n-works.config.js</code>.";
+      noteHtml = getNote(
+        "webpack",
+        "Requires webpack 5.61+ and Node.js 22.18+. Reads options from plain ESM <code>i18n-works.config.js</code>.",
+      );
       configFile = "webpack.config.mjs";
       configCode = `import i18nWorks from "i18n-works/webpack";
 
@@ -1079,8 +1176,10 @@ export default {
 };`;
     } else if (bundler === "rspack") {
       packages.push("i18n-works", "@rspack/core", "@rspack/cli");
-      noteHtml =
-        "Requires rspack 2.0+ and Node.js 22.18+. Uses the same <code>i18n-works.config.js</code> as every other bundler.";
+      noteHtml = getNote(
+        "rspack",
+        "Requires rspack 2.0+ and Node.js 22.18+. Uses the same <code>i18n-works.config.js</code> as every other bundler.",
+      );
       configFile = "rspack.config.mjs";
       configCode = `import i18nWorks from "i18n-works/rspack";
 
@@ -1091,8 +1190,10 @@ export default {
 };`;
     } else if (bundler === "bun") {
       packages.push("i18n-works");
-      noteHtml =
-        "Requires Bun 1.2.22+ with <code>Bun.build</code>. Bun reads <code>.env.local</code> and TypeScript config files natively.";
+      noteHtml = getNote(
+        "bun",
+        "Requires Bun 1.2.22+ with <code>Bun.build</code>. Bun reads <code>.env.local</code> and TypeScript config files natively.",
+      );
       configFile = "build.ts";
       configCode = `import i18nWorks from "i18n-works/bun";
 
@@ -1103,8 +1204,10 @@ await Bun.build({
 });`;
     } else if (bundler === "parcel") {
       packages.push("@i18n-works/parcel", "parcel", "i18n-works");
-      noteHtml =
-        "Requires Parcel 2.9+ and Node.js 22.18+. Registers the resolver and transformer in <code>.parcelrc</code>.";
+      noteHtml = getNote(
+        "parcel",
+        "Requires Parcel 2.9+ and Node.js 22.18+. Registers the resolver and transformer in <code>.parcelrc</code>.",
+      );
       configFile = ".parcelrc";
       configCode = `{
   "extends": "@parcel/config-default",
@@ -1118,8 +1221,10 @@ await Bun.build({
 }`;
     } else if (bundler === "turbopack") {
       packages.push("@i18n-works/next", "i18n-works");
-      noteHtml =
-        "Requires Next.js 15.3+ (default in Next.js 16) and Node.js 22.18+. Wires Turbopack <code>rules</code> and <code>resolveAlias</code>.";
+      noteHtml = getNote(
+        "turbopack",
+        "Requires Next.js 15.3+ (default in Next.js 16) and Node.js 22.18+. Wires Turbopack <code>rules</code> and <code>resolveAlias</code>.",
+      );
       configFile = "next.config.mjs";
       configCode = `import i18nWorks from "@i18n-works/next/turbopack";
 
@@ -1139,12 +1244,14 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [i18nWorks(), svelte()],
 });`;
-        noteHtml =
-          "Loads the Svelte 5 adapter automatically for <code>.svelte</code> files. Place <code>i18nWorks()</code> before <code>svelte()</code>.";
+        noteHtml = getNote(
+          "svelteVite",
+          "Loads the Svelte 5 adapter automatically for <code>.svelte</code> files. Place <code>i18nWorks()</code> before <code>svelte()</code>.",
+        );
         guideHref = "./getting-started/installation/svelte/";
-        guideLabel = "Open Svelte install guide";
+        guideLabel = getGuide("svelte", "Open Svelte install guide");
       } else {
-        noteHtml += " Adds the <code>.svelte</code> source adapter (requires Svelte 5.0+).";
+        noteHtml += ` ${getNote("svelteAddon", "Adds the <code>.svelte</code> source adapter (requires Svelte 5.0+).")}`;
       }
     } else if (framework === "vue") {
       packages.push("@i18n-works/vue");
@@ -1157,12 +1264,14 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [i18nWorks(), vue()],
 });`;
-        noteHtml =
-          "Loads the Vue 3 adapter automatically for <code>.vue</code> templates and <code>&lt;script setup&gt;</code>. Place <code>i18nWorks()</code> before <code>vue()</code>.";
+        noteHtml = getNote(
+          "vueVite",
+          "Loads the Vue 3 adapter automatically for <code>.vue</code> templates and <code>&lt;script setup&gt;</code>. Place <code>i18nWorks()</code> before <code>vue()</code>.",
+        );
         guideHref = "./getting-started/installation/vue/";
-        guideLabel = "Open Vue install guide";
+        guideLabel = getGuide("vue", "Open Vue install guide");
       } else {
-        noteHtml += " Adds the <code>.vue</code> source adapter (requires Vue 3.0+).";
+        noteHtml += ` ${getNote("vueAddon", "Adds the <code>.vue</code> source adapter (requires Vue 3.0+).")}`;
       }
     } else if (framework === "astro") {
       packages.push("@i18n-works/astro", "@astrojs/compiler");
@@ -1176,12 +1285,14 @@ export default defineConfig({
     plugins: [i18nWorks()],
   },
 });`;
-        noteHtml =
-          "Astro 7 requires <code>@astrojs/compiler</code> alongside <code>@i18n-works/astro</code>. Build with <code>astro build</code>.";
+        noteHtml = getNote(
+          "astroVite",
+          "Astro 7 requires <code>@astrojs/compiler</code> alongside <code>@i18n-works/astro</code>. Build with <code>astro build</code>.",
+        );
         guideHref = "./getting-started/installation/astro/";
-        guideLabel = "Open Astro install guide";
+        guideLabel = getGuide("astro", "Open Astro install guide");
       } else {
-        noteHtml += " Adds the <code>.astro</code> adapter and <code>@astrojs/compiler</code>.";
+        noteHtml += ` ${getNote("astroAddon", "Adds the <code>.astro</code> adapter and <code>@astrojs/compiler</code>.")}`;
       }
     }
 
@@ -1208,7 +1319,7 @@ export default defineConfig({
     button.removeAttribute("data-copied");
     button.removeAttribute("data-failed");
 
-    let message = ok ? "Copied" : "Copy failed";
+    let message = ok ? builderI18n.copied : builderI18n.copyFailed;
     if (message === lastAnnouncement) {
       message += "\u00A0";
     }
@@ -1286,6 +1397,15 @@ export default defineConfig({
     private framework: Framework = "standard";
 
     connectedCallback(): void {
+      const i18nEl = this.querySelector<HTMLScriptElement>('script[data-role="i18n"]');
+      if (i18nEl?.textContent) {
+        try {
+          builderI18n = { ...builderI18n, ...(JSON.parse(i18nEl.textContent) as Partial<InstallBuilderI18n>) };
+        } catch {
+          // Keep default English labels if JSON fails to parse.
+        }
+      }
+
       this.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
         const btn = event.target.closest<HTMLButtonElement>("button.pill-btn");

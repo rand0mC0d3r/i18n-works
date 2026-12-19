@@ -7,6 +7,7 @@ import { t } from "virtual:i18n-works";
   class="image-lightbox"
   closedby="any"
   aria-labelledby="i18n-lightbox-caption"
+  data-fallback-caption={t("Fullscreen image")}
 >
   <div class="lightbox-frame">
     <div class="lightbox-bar">
@@ -392,7 +393,7 @@ import { t } from "virtual:i18n-works";
     }
 
     if (caption) {
-      caption.textContent = alt || "Fullscreen image";
+      caption.textContent = alt || dialog.dataset.fallbackCaption || "Fullscreen image";
     }
 
     dialog.removeAttribute("data-closing");

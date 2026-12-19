@@ -51,7 +51,7 @@ const entry: PreviewEntry = table[example] ?? {
   i18nWorksVersion: "0.1.64",
   locales: ["en", "de", "fr", "es"],
   previewPath: `${baseUrl}/previews/${example}/`,
-  title: `i18n-works — ${example} live example`,
+  title: `${t("i18n-works —")} ${example} ${t("live example")}`,
 };
 const previewUrl = `${baseUrl}${entry.previewPath.replace(/^\/i18n-works(?=\/previews\/)/, "")}`;
 
@@ -62,7 +62,13 @@ const previewTabId = `ex-tab-preview-${example}`;
 const sourceTabId = `ex-tab-source-${example}`;
 ---
 
-<i18n-example-preview class="not-content" data-preview-url={previewUrl}>
+<i18n-example-preview
+  class="not-content"
+  data-preview-url={previewUrl}
+  data-label-copy={t("Copy")}
+  data-label-copied={t("Copied")}
+  data-label-copy-failed={t("Copy failed")}
+>
   <section class="ex-card" aria-labelledby={headingId}>
     <header class="ex-bar">
       <div class="ex-heading">
@@ -300,18 +306,22 @@ const sourceTabId = `ex-tab-source-${example}`;
         });
       });
 
+      const labelCopy = this.dataset.labelCopy || "Copy";
+      const labelCopied = this.dataset.labelCopied || "Copied";
+      const labelCopyFailed = this.dataset.labelCopyFailed || "Copy failed";
+
       copyButton?.addEventListener("click", async () => {
         const activePanel = filePanels.find((panel) => !panel.hasAttribute("hidden"));
         const code = activePanel?.querySelector("code")?.textContent ?? "";
         if (!code || !navigator.clipboard) return;
         try {
           await navigator.clipboard.writeText(code);
-          copyButton.textContent = "Copied";
+          copyButton.textContent = labelCopied;
           window.setTimeout(() => {
-            copyButton.textContent = "Copy";
+            copyButton.textContent = labelCopy;
           }, 1600);
         } catch {
-          copyButton.textContent = "Copy failed";
+          copyButton.textContent = labelCopyFailed;
         }
       });
     }

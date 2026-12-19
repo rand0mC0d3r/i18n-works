@@ -92,7 +92,11 @@ const SLIDES: SlideItem[] = [
 const total = SLIDES.length;
 ---
 
-<i18n-showcase-carousel class="not-content">
+<i18n-showcase-carousel
+  class="not-content"
+  data-slide-label={t("Slide")}
+  data-of-label={t("of")}
+>
   <section
     class="carousel"
     aria-roledescription="carousel"
@@ -161,10 +165,10 @@ const total = SLIDES.length;
             class="carousel-slide"
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${total}`}
+            aria-label={`${index + 1} ${t("of")} ${total}`}
             data-index={index}
             data-title={slide.title}
-            data-marker-name={`Go to slide ${index + 1}: ${slide.title}`}
+            data-marker-name={`${t("Go to slide")} ${index + 1}: ${slide.title}`}
           >
             <div class="slide-media">
               <LightboxImage
@@ -203,7 +207,7 @@ const total = SLIDES.length;
           type="button"
           class="carousel-marker"
           data-marker-index={index}
-          aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+          aria-label={`${t("Go to slide")} ${index + 1}: ${slide.title}`}
           aria-current={index === 0 ? "true" : undefined}
         >
           <span class="marker-dot" aria-hidden="true" />
@@ -821,7 +825,9 @@ const total = SLIDES.length;
       if (settledIndex !== this.lastSettledIndex) {
         this.lastSettledIndex = settledIndex;
         const title = this.slides[settledIndex]?.dataset.title ?? "";
-        this.statusEl.textContent = `Slide ${settledIndex + 1} of ${this.slides.length}${title ? `: ${title}` : ""}`;
+        const slideWord = this.dataset.slideLabel || "Slide";
+        const ofWord = this.dataset.ofLabel || "of";
+        this.statusEl.textContent = `${slideWord} ${settledIndex + 1} ${ofWord} ${this.slides.length}${title ? `: ${title}` : ""}`;
       }
 
       if (replay !== null) {

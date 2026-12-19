@@ -7,18 +7,33 @@ const LOCALES = [
   { code: "fr", label: "FR", name: "Français" },
   { code: "es", label: "ES", name: "Español" },
   { code: "ja", label: "JA", name: "日本語" },
-  { code: "en", label: "EN", name: "English (source)" },
+  { code: "en", label: "EN", name: t("English (source)") },
 ] as const;
+
+const CLIENT_I18N = {
+  compiledForPrefix: t("Compiled for"),
+  compiledForSuffix: t("· 0 B catalogue shipped (formatting uses"),
+  singleBundlePrefix: t("Single bundle · loads"),
+  singleBundleSuffix: t("on demand"),
+  badgeBuildCatalog: t("Build-time catalogue"),
+  badgeRuntimeCatalog: t("Runtime catalogue"),
+  badgeBuildTsx: t("Build · Intermediate TSX"),
+  badgeRuntimeTsx: t("Runtime · Intermediate TSX"),
+  badgeBuildJs: t("Build output · Final JS"),
+  badgeRuntimeJs: t("Runtime output · Final JS"),
+  fileAfterTransform: t("src/Toolbar.tsx (after transformSource)"),
+};
 
 const INITIAL = previewData.locales.de;
 ---
 
 <i18n-live-pipeline class="not-content">
+  <script type="application/json" data-role="i18n" set:html={JSON.stringify(CLIENT_I18N)} />
   <section class="pipeline-card" aria-labelledby="live-pipeline-heading">
     <div class="pipeline-top">
       <div class="pipeline-heading-group">
         <span class="pipeline-eyebrow">{t("Interactive preview")}</span>
-        <h2 id="live-pipeline-heading" class="pipeline-title">Write <code>t()</code> once. Ship compiled or runtime.</h2>
+        <h2 id="live-pipeline-heading" class="pipeline-title">{t("Write")} <code>t()</code> {t("once. Ship compiled or runtime.")}</h2>
       </div>
 
       <div class="pipeline-toolbar">
@@ -65,7 +80,7 @@ const INITIAL = previewData.locales.de;
       <div class="code-pane code-pane-output">
         <div class="pane-bar">
           <div class="pane-bar-meta">
-            <span class="pane-badge pane-badge-out" data-role="output-badge">Build output · Final JS</span>
+            <span class="pane-badge pane-badge-out" data-role="output-badge">{CLIENT_I18N.badgeBuildJs}</span>
             <span class="pane-file" data-role="output-file">dist/de/Toolbar.js</span>
           </div>
           <div class="toolbar-group pane-tabs" role="group" aria-label={t("Output stage")}>
@@ -94,7 +109,7 @@ const INITIAL = previewData.locales.de;
       <div class="preview-meta">
         <span class="preview-label">{t("Live rendered component")}</span>
         <span class="preview-pill" data-role="mode-summary">
-          Compiled for <code>de</code> · 0 B catalogue shipped (formatting uses <code>@i18n-works/runtime</code>)
+          {CLIENT_I18N.compiledForPrefix} <code>de</code> {CLIENT_I18N.compiledForSuffix} <code>@i18n-works/runtime</code>)
         </span>
       </div>
 
@@ -576,10 +591,39 @@ const INITIAL = previewData.locales.de;
     return pattern.replaceAll("#", key);
   }
 
+  interface PipelineI18n {
+    compiledForPrefix: string;
+    compiledForSuffix: string;
+    singleBundlePrefix: string;
+    singleBundleSuffix: string;
+    badgeBuildCatalog: string;
+    badgeRuntimeCatalog: string;
+    badgeBuildTsx: string;
+    badgeRuntimeTsx: string;
+    badgeBuildJs: string;
+    badgeRuntimeJs: string;
+    fileAfterTransform: string;
+  }
+
+  const DEFAULT_PIPELINE_I18N: PipelineI18n = {
+    compiledForPrefix: "Compiled for",
+    compiledForSuffix: "· 0 B catalogue shipped (formatting uses",
+    singleBundlePrefix: "Single bundle · loads",
+    singleBundleSuffix: "on demand",
+    badgeBuildCatalog: "Build-time catalogue",
+    badgeRuntimeCatalog: "Runtime catalogue",
+    badgeBuildTsx: "Build · Intermediate TSX",
+    badgeRuntimeTsx: "Runtime · Intermediate TSX",
+    badgeBuildJs: "Build output · Final JS",
+    badgeRuntimeJs: "Runtime output · Final JS",
+    fileAfterTransform: "src/Toolbar.tsx (after transformSource)",
+  };
+
   function renderOutput(
     locale: LocaleCode,
     delivery: DeliveryMode,
     stage: OutputStage,
+    i18n: PipelineI18n,
   ): {
     badge: string;
     file: string;
@@ -589,12 +633,12 @@ const INITIAL = previewData.locales.de;
     const pack = previewData.locales[locale];
     const summaryHtml =
       delivery === "build"
-        ? `Compiled for <code>${locale}</code> · 0 B catalogue shipped (formatting uses <code>@i18n-works/runtime</code>)`
-        : `Single bundle · loads <code>${locale}.json</code> on demand`;
+        ? `${i18n.compiledForPrefix} <code>${locale}</code> ${i18n.compiledForSuffix} <code>@i18n-works/runtime</code>)`
+        : `${i18n.singleBundlePrefix} <code>${locale}.json</code> ${i18n.singleBundleSuffix}`;
 
     if (stage === "catalog") {
       return {
-        badge: delivery === "build" ? "Build-time catalogue" : "Runtime catalogue",
+        badge: delivery === "build" ? i18n.badgeBuildCatalog : i18n.badgeRuntimeCatalog,
         file: pack.catalogPath,
         code: pack.catalogJson,
         summaryHtml,
@@ -603,8 +647,8 @@ const INITIAL = previewData.locales.de;
 
     if (stage === "tsx") {
       return {
-        badge: delivery === "build" ? "Build · Intermediate TSX" : "Runtime · Intermediate TSX",
-        file: "src/Toolbar.tsx (after transformSource)",
+        badge: delivery === "build" ? i18n.badgeBuildTsx : i18n.badgeRuntimeTsx,
+        file: i18n.fileAfterTransform,
         code: delivery === "build" ? pack.build.tsx : pack.runtime.tsx,
         summaryHtml,
       };
@@ -612,7 +656,7 @@ const INITIAL = previewData.locales.de;
 
     if (delivery === "build") {
       return {
-        badge: "Build output · Final JS",
+        badge: i18n.badgeBuildJs,
         file: `dist/${locale}/Toolbar.js`,
         code: pack.build.js,
         summaryHtml,
@@ -620,7 +664,7 @@ const INITIAL = previewData.locales.de;
     }
 
     return {
-      badge: "Runtime output · Final JS",
+      badge: i18n.badgeRuntimeJs,
       file: "dist/Toolbar.js",
       code: pack.runtime.js,
       summaryHtml,
@@ -632,8 +676,17 @@ const INITIAL = previewData.locales.de;
     private delivery: DeliveryMode = "build";
     private stage: OutputStage = "js";
     private count = 3;
+    private i18n: PipelineI18n = DEFAULT_PIPELINE_I18N;
 
     connectedCallback(): void {
+      const i18nEl = this.querySelector<HTMLScriptElement>('script[data-role="i18n"]');
+      if (i18nEl?.textContent) {
+        try {
+          this.i18n = { ...DEFAULT_PIPELINE_I18N, ...(JSON.parse(i18nEl.textContent) as Partial<PipelineI18n>) };
+        } catch {
+          // Keep default English labels if JSON fails to parse.
+        }
+      }
       this.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
         const button = event.target.closest<HTMLButtonElement>("button");
@@ -674,7 +727,7 @@ const INITIAL = previewData.locales.de;
         btn.setAttribute("aria-pressed", String(btn.dataset.value === this.stage));
       });
 
-      const out = renderOutput(this.locale, this.delivery, this.stage);
+      const out = renderOutput(this.locale, this.delivery, this.stage, this.i18n);
       const rendered = previewData.locales[this.locale].rendered;
 
       const badgeEl = this.querySelector<HTMLElement>('[data-role="output-badge"]');
