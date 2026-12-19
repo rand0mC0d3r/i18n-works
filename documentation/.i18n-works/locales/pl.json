@@ -4284,7 +4284,13 @@
     "msg_55fd40e439964a5a": "Slajdy",
     "msg_47ea3530032842ca": "Wybierz slajd",
     "msg_0029110dc4c84718": "Najnowsze wydanie",
-    "msg_3c2c18727dfa409b": "Najnowsze wydanie"
+    "msg_3c2c18727dfa409b": "Najnowsze wydanie",
+    "msg_cd94414dc7304818": "ma pełną konfigurację.",
+    "msg_e2808d2eec444ee9": "ma pełną konfigurację.",
+    "msg_7c28d90c56cc41c9": "ma pełną konfigurację.",
+    "msg_694fbd84b1574865": "klucz konfiguracji został wprowadzony; Turbopack jest domyślnym bundlerem w Next.js 16) oraz Node.js 22.18 lub nowszym.",
+    "msg_47be0732c503498a": "przewodnik po frameworku",
+    "msg_ed5ce3d20501421b": "już zwraca tę lokalizację podczas importu."
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -8571,6 +8577,12 @@
     "msg_55fd40e439964a5a": "Slides",
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_cd94414dc7304818": "has the full setup.",
+    "msg_e2808d2eec444ee9": "has the full setup.",
+    "msg_7c28d90c56cc41c9": "has the full setup.",
+    "msg_694fbd84b1574865": "config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.",
+    "msg_47be0732c503498a": "framework guide",
+    "msg_ed5ce3d20501421b": "already returns that locale at import time."
   }
 }

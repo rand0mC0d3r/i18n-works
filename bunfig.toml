@@ -15,7 +15,6 @@ trailingComma = "all"
 
 # Built-in enhancements
 sortImports = true
-sortPackageJson = { sortScripts = true }
 
 [fmt.jsdoc]
 capitalizeDescriptions = true

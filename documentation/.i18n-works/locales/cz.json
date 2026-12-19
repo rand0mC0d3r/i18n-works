@@ -4288,7 +4288,9 @@
     "msg_55fd40e439964a5a": "Snímky",
     "msg_47ea3530032842ca": "Vyberte snímek",
     "msg_0029110dc4c84718": "Nejnovější vydání",
-    "msg_3c2c18727dfa409b": "Nejnovější vydání"
+    "msg_3c2c18727dfa409b": "Nejnovější vydání",
+    "msg_694fbd84b1574865": "klíč konfigurace byl zaveden; Turbopack je výchozí bundler v Next.js 16) a Node.js 22.18 nebo novějším.",
+    "msg_ed5ce3d20501421b": "již vrací tuto lokalizaci při importu."
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -8579,6 +8581,8 @@
     "msg_55fd40e439964a5a": "Slides",
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_694fbd84b1574865": "config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.",
+    "msg_ed5ce3d20501421b": "already returns that locale at import time."
   }
 }

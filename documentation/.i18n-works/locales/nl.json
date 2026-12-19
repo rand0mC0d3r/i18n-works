@@ -4288,7 +4288,9 @@
     "msg_55fd40e439964a5a": "Dia's",
     "msg_47ea3530032842ca": "Kies een dia",
     "msg_0029110dc4c84718": "Laatste editie",
-    "msg_3c2c18727dfa409b": "Laatste editie"
+    "msg_3c2c18727dfa409b": "Laatste editie",
+    "msg_a5de86376529497b": ", elke taak bouwt één locale. Stel in",
+    "msg_2dbd4610a42d4b8c": "Gedrag en notities"
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -8579,6 +8581,8 @@
     "msg_55fd40e439964a5a": "Slides",
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_a5de86376529497b": ", each job builds one locale. Set",
+    "msg_2dbd4610a42d4b8c": "Behaviour and notes"
   }
 }
