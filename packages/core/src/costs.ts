@@ -30,23 +30,72 @@ export function estimateCost(report: UsageReport): number | undefined {
   return (report.inputTokens * price.input + report.outputTokens * price.output) / 1_000_000;
 }
 
-const costLog = (message: string): void =>
-  console.log(`[${PLUGIN_PREFIX} costs] ${new Date().toISOString()} ${message}`);
+type Style = "bold" | "cost" | "dim" | "model" | "prefix" | "warn";
+
+const SGR: Record<Style, readonly [on: string, off: string]> = {
+  bold: ["1", "22"],
+  cost: ["1;32", "22;39"],
+  dim: ["2", "22"],
+  model: ["35", "39"],
+  prefix: ["36", "39"],
+  warn: ["1;33", "22;39"],
+};
+
+function colorEnabled(): boolean {
+  const noColor = process.env["NO_COLOR"];
+  return process.stdout.isTTY && (noColor === undefined || noColor === "") && process.env["TERM"] !== "dumb";
+}
+
+function createPainter(): (style: Style, text: string) => string {
+  if (!colorEnabled()) return (_style, text) => text;
+  return (style, text) => {
+    const [on, off] = SGR[style];
+    return `\u001B[${on}m${text}\u001B[${off}m`;
+  };
+}
+
+const formatMessages = (count: number): string => `${count} ${count === 1 ? "message" : "messages"}`;
+
+const formatTokens = (count: number): string => count.toLocaleString("en-US");
+
+const costLog = (parts: readonly string[], details?: string): void => {
+  const paint = createPainter();
+  const sep = paint("dim", " | ");
+  const header = `${paint("prefix", `[${PLUGIN_PREFIX} costs]`)} ${paint("dim", new Date().toISOString())}`;
+  const line = `${header} ${parts.join(sep)}`;
+  console.log(details === undefined ? line : `${line}\n${paint("dim", `  ${details}`)}`);
+};
 
 /** Logs translations from a provider that did not report usage, so there is no cost to show. */
 export function logUnreportedUsage(sourceLocale: string, locale: string, count: number): void {
-  costLog(`${sourceLocale} -> ${locale} ${count} messages translated, provider reported no usage: cost unknown`);
+  const paint = createPainter();
+  costLog([
+    paint("bold", `${sourceLocale} -> ${locale}`),
+    `${formatMessages(count)} translated`,
+    paint("warn", "provider reported no usage"),
+    paint("warn", "cost unknown"),
+  ]);
 }
 
 /** Logs one AI request: the locale pair, the message IDs, the model, the token counts and the estimated cost. */
 export function logUsage(sourceLocale: string, locale: string, report: UsageReport): void {
+  const paint = createPainter();
   const tokens =
     report.inputTokens === undefined || report.outputTokens === undefined
-      ? "tokens not reported"
-      : `${report.inputTokens} input + ${report.outputTokens} output tokens`;
+      ? paint("warn", "tokens not reported")
+      : `${formatTokens(report.inputTokens)} in + ${formatTokens(report.outputTokens)} out tokens`;
   const cost = estimateCost(report);
-  const price = cost === undefined ? "cost unknown" : `cost $${cost.toFixed(6)}`;
+  const price = cost === undefined ? paint("warn", "cost unknown") : paint("cost", `cost $${cost.toFixed(6)}`);
+  const model = `${report.service ?? report.provider} ${report.model}`;
+  const details = report.ids.length === 0 ? undefined : `ids: ${report.ids.join(", ")}`;
   costLog(
-    `${sourceLocale} -> ${locale} ${report.ids.length} messages (${report.ids.join(", ")}) via ${report.service ?? report.provider} ${report.model}: ${tokens}, ${price}`,
+    [
+      paint("bold", `${sourceLocale} -> ${locale}`),
+      formatMessages(report.ids.length),
+      paint("model", model),
+      tokens,
+      price,
+    ],
+    details,
   );
 }

@@ -36,7 +36,10 @@ describe("translateLocale cost logging", () => {
     await translateLocale({ ...base, costs: true, previous: emptyLocaleFile(), provider: p, requests: [text("a")] });
 
     expect(log).toHaveBeenCalledTimes(1);
-    expect(String(log.mock.calls[0][0])).toContain("en -> de 1 messages (a) via openai gpt-4.1-mini");
+    expect(String(log.mock.calls[0][0])).toContain("en -> de");
+    expect(String(log.mock.calls[0][0])).toContain("1 message");
+    expect(String(log.mock.calls[0][0])).toContain("openai gpt-4.1-mini");
+    expect(String(log.mock.calls[0][0])).toContain("ids: a");
   });
 
   it("logs unknown cost when a provider that reports no usage translates messages, if costs is on", async () => {
@@ -52,7 +55,9 @@ describe("translateLocale cost logging", () => {
     });
 
     expect(log).toHaveBeenCalledTimes(1);
-    expect(String(log.mock.calls[0][0])).toContain("en -> de 2 messages translated, provider reported no usage");
+    expect(String(log.mock.calls[0][0])).toContain("en -> de");
+    expect(String(log.mock.calls[0][0])).toContain("2 messages translated");
+    expect(String(log.mock.calls[0][0])).toContain("provider reported no usage");
   });
 });
 
