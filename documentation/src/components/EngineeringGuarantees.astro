@@ -1,0 +1,261 @@
+---
+import { t } from "virtual:i18n-works";
+
+interface Guarantee {
+  code: string;
+  tag: string;
+  title: string;
+  body: string;
+  detail: string;
+}
+
+const GUARANTEES: Guarantee[] = [
+  {
+    code: "01",
+    tag: t("Immutability"),
+    title: t("AI never overwrites reviewed copy"),
+    body: t(
+      "Each translation is stored beside a hash of the source text that produced it. Existing entries are skipped on rebuild, so manual edits stay intact.",
+    ),
+    detail: ".i18n-works/locales/*.json",
+  },
+  {
+    code: "02",
+    tag: t("Isolation"),
+    title: t("Zero provider calls on the render path"),
+    body: t(
+      "Translation runs strictly inside the build or dev server. Production pages only read inlined literals or a local locale JSON file.",
+    ),
+    detail: "build · runtime",
+  },
+  {
+    code: "03",
+    tag: t("Validation"),
+    title: t("Broken messages are rejected before write"),
+    body: t(
+      "Empty output, invalid ICU syntax, or added and dropped placeholders are never written to disk. Rejected entries fall back to source text and retry next build.",
+    ),
+    detail: "validation: true",
+  },
+  {
+    code: "04",
+    tag: t("Durability"),
+    title: t("Atomic writes and corrupt-file quarantine"),
+    body: t(
+      "Registry and catalogue files are written atomically only when content changes. Corrupt JSON is renamed aside instead of silently truncated.",
+    ),
+    detail: "*.corrupt-<timestamp>",
+  },
+  {
+    code: "05",
+    tag: t("Determinism"),
+    title: t("Ambiguous matches are surfaced, not guessed"),
+    body: t(
+      "When duplicate strings change count, the plugin refuses to guess pairings. It logs a warning by default, or fails CI when configured.",
+    ),
+    detail: 'onAmbiguous: "error"',
+  },
+  {
+    code: "06",
+    tag: t("Governance"),
+    title: t("CI-strict builds and private error logs"),
+    body: t(
+      "Block missing translations in CI instead of shipping English silently. Provider response bodies are discarded on error—only the HTTP status is logged.",
+    ),
+    detail: "failOnMissingProvider: true",
+  },
+];
+---
+
+<section class="guarantees-section not-content" aria-labelledby="guarantees-heading">
+  <div class="guarantees-header">
+    <div class="guarantees-heading-group">
+      <span class="guarantees-eyebrow">{t("Engineering guarantees")}</span>
+      <h2 id="guarantees-heading" class="guarantees-title">
+        {t("AI in the build pipeline, without the flakiness.")}
+      </h2>
+      <p class="guarantees-subtitle">
+        {t("Non-negotiable contracts that keep builds deterministic, diffs reviewable, and production free of LLM dependencies.")}
+      </p>
+    </div>
+    <div class="guarantees-links">
+      <a class="guarantees-link" href="./reference/design-rules/">{t("Design rules →")}</a>
+      <a class="guarantees-link" href="./reliability/">{t("Reliability spec →")}</a>
+    </div>
+  </div>
+
+  <ol class="guarantees-grid">
+    {
+      GUARANTEES.map((item) => (
+        <li class="guarantee-card">
+          <div class="guarantee-top">
+            <span class="guarantee-code">{item.code}</span>
+            <span class="guarantee-tag">{item.tag}</span>
+          </div>
+          <h3 class="guarantee-title">{item.title}</h3>
+          <p class="guarantee-body">{item.body}</p>
+          <div class="guarantee-footer">
+            <code>{item.detail}</code>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  @layer starlight.components {
+    .guarantees-section {
+      margin-block: 2.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .guarantees-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .guarantees-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-width: 58ch;
+    }
+
+    .guarantees-eyebrow {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sl-color-green-high);
+    }
+
+    .guarantees-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.2;
+      color: var(--sl-color-white);
+      letter-spacing: -0.015em;
+    }
+
+    .guarantees-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: var(--sl-text-sm);
+      line-height: 1.55;
+      color: var(--sl-color-gray-3);
+    }
+
+    .guarantees-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      align-items: center;
+    }
+
+    .guarantees-link {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      color: var(--sl-color-accent-high);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .guarantees-link:hover {
+      text-decoration: underline;
+    }
+
+    .guarantees-link:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
+
+    .guarantees-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 0.85rem;
+    }
+
+    .guarantee-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.15rem 1.2rem;
+      border-radius: 0.875rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+      box-shadow: var(--sl-shadow-sm);
+      transition: border-color 140ms ease;
+    }
+
+    .guarantee-card:hover {
+      border-color: color-mix(in srgb, var(--sl-color-green) 50%, var(--sl-color-hairline-light));
+    }
+
+    .guarantee-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .guarantee-code {
+      font-family: var(--sl-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--sl-color-green-high);
+    }
+
+    .guarantee-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--sl-color-gray-3);
+    }
+
+    .guarantee-title {
+      margin: 0.1rem 0 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--sl-color-white);
+    }
+
+    .guarantee-body {
+      margin: 0;
+      font-size: var(--sl-text-xs);
+      line-height: 1.6;
+      color: var(--sl-color-gray-2);
+      flex: 1;
+    }
+
+    .guarantee-footer {
+      margin-block-start: 0.35rem;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px solid var(--sl-color-hairline);
+    }
+
+    .guarantee-footer code {
+      font-family: var(--sl-font-mono);
+      font-size: 0.74rem;
+      color: var(--sl-color-accent-high);
+    }
+
+    @media (forced-colors: active) {
+      .guarantee-card {
+        box-shadow: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+</style>

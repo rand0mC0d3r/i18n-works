@@ -1,0 +1,332 @@
+---
+import { t } from "virtual:i18n-works";
+---
+
+<i18n-pr-diff class="not-content">
+  <section class="diff-card" aria-labelledby="pr-diff-heading">
+    <div class="diff-header">
+      <div class="diff-heading-group">
+        <span class="diff-eyebrow">{t("Git-native workflow")}</span>
+        <h2 id="pr-diff-heading" class="diff-title">
+          {t("What a real pull request looks like")}
+        </h2>
+        <p class="diff-subtitle">
+          {t("Add one")} <code>t()</code> {t("call. Commit")} <code>.i18n-works/</code> {t("alongside your code. Reviewers inspect exact wording, IDs, and edits in the same diff—no external TMS required.")}
+        </p>
+      </div>
+
+      <div class="diff-toggle" role="group" aria-label={t("Diff view")}>
+        <button type="button" class="diff-tab" data-view="all" aria-pressed="true">
+          {t("Full PR diff")}
+        </button>
+        <button type="button" class="diff-tab" data-view="artifacts" aria-pressed="false">
+          {t("Artifacts only")}
+        </button>
+      </div>
+    </div>
+
+    <div class="diff-files">
+      <div class="diff-file" data-kind="source">
+        <div class="diff-file-bar">
+          <span class="diff-file-path">src/components/ReportActions.tsx</span>
+          <span class="diff-stat"><span class="stat-add">+1</span> <span class="stat-del">−1</span></span>
+        </div>
+        <pre class="diff-pre" tabindex="0"><code><span class="dl ctx">  export function ReportActions(&#123; onExport &#125;) &#123;</span><span class="dl del">-   return &lt;button onClick=&#123;onExport&#125;&gt;Export report&lt;/button&gt;;</span><span class="dl add">+   return &lt;button onClick=&#123;onExport&#125;&gt;&#123;t("Export report")&#125;&lt;/button&gt;;</span><span class="dl ctx">  &#125;</span></code></pre>
+      </div>
+
+      <div class="diff-file" data-kind="artifact">
+        <div class="diff-file-bar">
+          <span class="diff-file-path">.i18n-works/registry.json</span>
+          <span class="diff-stat"><span class="stat-add">+1</span></span>
+        </div>
+        <pre class="diff-pre" tabindex="0"><code><span class="dl ctx">  &#123; "messages": &#123;</span><span class="dl add">+   "m_7k2p9q": &#123; "source": "Export report", "hash": "9f1c4b2e" &#125;</span><span class="dl ctx">  &#125; &#125;</span></code></pre>
+      </div>
+
+      <div class="diff-file" data-kind="artifact">
+        <div class="diff-file-bar">
+          <span class="diff-file-path">.i18n-works/locales/de.json</span>
+          <span class="diff-stat"><span class="stat-add">+2</span></span>
+        </div>
+        <pre class="diff-pre" tabindex="0"><code><span class="dl ctx">  &#123;</span><span class="dl add">+   "translations": &#123; "m_7k2p9q": "Bericht exportieren" &#125;,</span><span class="dl add">+   "sources":      &#123; "m_7k2p9q": "Export report" &#125;</span><span class="dl ctx">  &#125;</span></code></pre>
+      </div>
+    </div>
+
+    <div class="diff-footer">
+      <p class="diff-note">
+        {t("Rename or move")} <code>ReportActions.tsx</code> {t("later?")} <code>m_7k2p9q</code> {t("stays the same and zero tokens are re-spent.")}
+      </p>
+      <a class="diff-link" href="./maintenance/browse-cli/">
+        {t("Review diffs with")} <code>i18n-works browse</code> →
+      </a>
+    </div>
+  </section>
+</i18n-pr-diff>
+
+<style>
+  @layer starlight.components {
+    i18n-pr-diff {
+      display: block;
+      margin-block: 1.75rem 2.25rem;
+    }
+
+    .diff-card {
+      border-radius: 1rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background:
+        radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--sl-color-blue) 8%, transparent), transparent 60%),
+        var(--sl-color-bg-sidebar);
+      padding: clamp(1rem, 2vw, 1.35rem);
+      box-shadow: var(--sl-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .diff-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.9rem 1.5rem;
+    }
+
+    .diff-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-width: 60ch;
+    }
+
+    .diff-eyebrow {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sl-color-accent-high);
+    }
+
+    .diff-title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.2;
+      color: var(--sl-color-white);
+      letter-spacing: -0.015em;
+    }
+
+    .diff-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: var(--sl-text-sm);
+      line-height: 1.55;
+      color: var(--sl-color-gray-3);
+    }
+
+    .diff-subtitle code,
+    .diff-note code,
+    .diff-link code {
+      font-family: var(--sl-font-mono);
+      font-size: 0.88em;
+      color: var(--sl-color-accent-high);
+    }
+
+    .diff-toggle {
+      display: inline-flex;
+      gap: 0.25rem;
+      padding: 0.22rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+    }
+
+    .diff-tab {
+      padding: 0.3rem 0.7rem;
+      border-radius: 0.42rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sl-color-gray-3);
+      font: inherit;
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease,
+        border-color 140ms ease;
+    }
+
+    .diff-tab:hover {
+      color: var(--sl-color-white);
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .diff-tab:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .diff-tab[aria-pressed="true"] {
+      background-color: var(--sl-color-accent-low);
+      border-color: var(--sl-color-accent);
+      color: var(--sl-color-accent-high);
+    }
+
+    .diff-files {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 58rem) {
+      .diff-files {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .diff-file[data-kind="source"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .diff-file[hidden] {
+      display: none;
+    }
+
+    .diff-file {
+      border-radius: 0.65rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      overflow: hidden;
+    }
+
+    .diff-file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-block-end: 1px solid var(--sl-color-hairline);
+      background-color: var(--sl-color-gray-6);
+      font-family: var(--sl-font-mono);
+      font-size: 0.72rem;
+    }
+
+    .diff-file-path {
+      color: var(--sl-color-gray-1);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .diff-stat {
+      display: inline-flex;
+      gap: 0.4rem;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .stat-add {
+      color: var(--sl-color-green-high);
+    }
+
+    .stat-del {
+      color: var(--sl-color-red-high);
+    }
+
+    .diff-pre {
+      margin: 0;
+      padding: 0.45rem 0;
+      overflow-x: auto;
+      background: transparent;
+      border: 0;
+      font-family: var(--sl-font-mono);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .diff-pre code {
+      display: block;
+    }
+
+    .dl {
+      display: block;
+      padding-inline: 0.8rem;
+      white-space: pre;
+    }
+
+    .dl.ctx {
+      color: var(--sl-color-gray-3);
+    }
+
+    .dl.add {
+      color: var(--sl-color-green-high);
+      background-color: color-mix(in srgb, var(--sl-color-green-low) 75%, transparent);
+    }
+
+    .dl.del {
+      color: var(--sl-color-red-high);
+      background-color: color-mix(in srgb, var(--sl-color-red-low) 75%, transparent);
+    }
+
+    .diff-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      padding-block-start: 0.25rem;
+    }
+
+    .diff-note {
+      margin: 0;
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-3);
+    }
+
+    .diff-link {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      color: var(--sl-color-accent-high);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .diff-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (forced-colors: active) {
+      .diff-card,
+      .diff-file,
+      .diff-toggle {
+        box-shadow: none;
+        border: 1px solid CanvasText;
+      }
+
+      .diff-tab[aria-pressed="true"] {
+        border: 2px solid Highlight;
+      }
+    }
+  }
+</style>
+
+<script>
+  class I18nPrDiff extends HTMLElement {
+    connectedCallback(): void {
+      const buttons = this.querySelectorAll<HTMLButtonElement>(".diff-tab");
+      const sourceFile = this.querySelector<HTMLElement>('.diff-file[data-kind="source"]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const view = btn.dataset.view;
+          buttons.forEach((other) => {
+            other.setAttribute("aria-pressed", String(other === btn));
+          });
+          if (sourceFile) {
+            sourceFile.hidden = view === "artifacts";
+          }
+        });
+      });
+    }
+  }
+
+  if (!customElements.get("i18n-pr-diff")) {
+    customElements.define("i18n-pr-diff", I18nPrDiff);
+  }
+</script>

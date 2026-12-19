@@ -1,0 +1,276 @@
+---
+import { t } from "virtual:i18n-works";
+
+const ROWS = [
+  {
+    name: "i18n-works",
+    highlight: true,
+    keys: t("Auto-assigned opaque IDs"),
+    translation: t("AI providers (incremental)"),
+    validation: t("Build-time ICU & placeholder"),
+    delivery: t("Build-time (0 B plain) or runtime"),
+  },
+  {
+    name: "i18next",
+    highlight: false,
+    keys: t("Manual keys & namespaces"),
+    translation: t("Written by you / TMS"),
+    validation: t("Runtime / external tools"),
+    delivery: t("Runtime"),
+  },
+  {
+    name: "react-intl",
+    highlight: false,
+    keys: t("Manual IDs or messages"),
+    translation: t("Written by you / TMS"),
+    validation: t("Runtime / CLI"),
+    delivery: t("Runtime / compiled AST"),
+  },
+  {
+    name: "Lingui",
+    highlight: false,
+    keys: t("Source text or manual IDs"),
+    translation: t("Translators (.po catalogs)"),
+    validation: t("CLI catalog checks"),
+    delivery: t("Compiled or runtime"),
+  },
+  {
+    name: "next-intl",
+    highlight: false,
+    keys: t("Manual JSON keys"),
+    translation: t("Written by you / TMS"),
+    validation: t("Runtime / tooling"),
+    delivery: t("Runtime (Next.js)"),
+  },
+  {
+    name: "Paraglide JS",
+    highlight: false,
+    keys: t("Manual JSON keys"),
+    translation: t("Written by you / inlang"),
+    validation: t("Tooling"),
+    delivery: t("Compiled functions"),
+  },
+];
+---
+
+<section class="compare-section not-content" aria-labelledby="compare-heading">
+  <div class="compare-header">
+    <div class="compare-heading-group">
+      <span class="compare-eyebrow">{t("Positioning & tradeoffs")}</span>
+      <h2 id="compare-heading" class="compare-title">
+        {t("Where i18n-works fits—and where it doesn't")}
+      </h2>
+      <p class="compare-subtitle">
+        {t("Most libraries handle lookup and formatting. i18n-works also handles extraction, persistent identity, and incremental translation generation.")}
+      </p>
+    </div>
+    <a class="compare-link" href="./reference/comparison/">{t("Full comparison →")}</a>
+  </div>
+
+  <div class="compare-table-wrap" tabindex="0" role="region" aria-label={t("Comparison with other i18n libraries")}>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th scope="col">{t("Library")}</th>
+          <th scope="col">{t("Key model")}</th>
+          <th scope="col">{t("Translation source")}</th>
+          <th scope="col">{t("Format checks")}</th>
+          <th scope="col">{t("Delivery")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ROWS.map((row) => (
+            <tr class={row.highlight ? "is-self" : undefined}>
+              <th scope="row">{row.name}</th>
+              <td>{row.keys}</td>
+              <td>{row.translation}</td>
+              <td>{row.validation}</td>
+              <td>{row.delivery}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="non-goals">
+    <span class="non-goals-label">{t("Not a fit if")}</span>
+    <ul class="non-goals-list">
+      <li>{t("Your localization team works exclusively in .po or XLIFF files.")}</li>
+      <li>{t("Most of your copy lives as raw JSX text rather than t() calls.")}</li>
+      <li>{t("You need a bundler outside Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2, or Turbopack.")}</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  @layer starlight.components {
+    .compare-section {
+      margin-block: 2.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .compare-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-width: 60ch;
+    }
+
+    .compare-eyebrow {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sl-color-accent-high);
+    }
+
+    .compare-title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.2;
+      color: var(--sl-color-white);
+      letter-spacing: -0.015em;
+    }
+
+    .compare-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: var(--sl-text-sm);
+      line-height: 1.55;
+      color: var(--sl-color-gray-3);
+    }
+
+    .compare-link {
+      font-size: var(--sl-text-xs);
+      font-weight: 600;
+      color: var(--sl-color-accent-high);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .compare-link:hover {
+      text-decoration: underline;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: 0.875rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+      box-shadow: var(--sl-shadow-sm);
+    }
+
+    .compare-table-wrap:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--sl-text-xs);
+      line-height: 1.5;
+      min-width: 44rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 0.7rem 1rem;
+      text-align: left;
+      border-block-end: 1px solid var(--sl-color-hairline);
+      vertical-align: top;
+    }
+
+    .compare-table thead th {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      color: var(--sl-color-gray-3);
+      background-color: var(--sl-color-gray-6);
+    }
+
+    .compare-table tbody th {
+      font-family: var(--sl-font-mono);
+      font-weight: 600;
+      color: var(--sl-color-white);
+      white-space: nowrap;
+    }
+
+    .compare-table tbody td {
+      color: var(--sl-color-gray-2);
+    }
+
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .compare-table tbody tr.is-self {
+      background-color: color-mix(in srgb, var(--sl-color-accent-low) 58%, transparent);
+    }
+
+    .compare-table tbody tr.is-self th {
+      color: var(--sl-color-accent-high);
+    }
+
+    .compare-table tbody tr.is-self td {
+      color: var(--sl-color-gray-1);
+      font-weight: 500;
+    }
+
+    .non-goals {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.25rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.75rem;
+      border: 1px dashed var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg);
+      font-size: var(--sl-text-xs);
+    }
+
+    .non-goals-label {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--sl-color-orange-high);
+      white-space: nowrap;
+    }
+
+    .non-goals-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      color: var(--sl-color-gray-3);
+    }
+
+    .non-goals-list li::before {
+      content: "— ";
+      color: var(--sl-color-gray-4);
+    }
+
+    @media (forced-colors: active) {
+      .compare-table-wrap,
+      .non-goals {
+        box-shadow: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+</style>

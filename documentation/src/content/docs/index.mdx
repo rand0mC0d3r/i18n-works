@@ -1,17 +1,17 @@
 ---
-title: i18n-works - Write Code. Ship in every language.
-description: AI-powered build-time and runtime localization for JavaScript applications. Extract t() strings, translate with AI providers and ship localized bundles or runtime catalogs.
+title: i18n-works — Localization as a build step.
+description: Compiler-first localization for JavaScript applications. Extract t() calls with persistent IDs, translate incrementally with AI outside the render path, and ship static bundles or on-demand catalogs.
 template: splash
 hero:
-  tagline: AI-powered translations with a build-time or runtime pipeline. No manual translation keys. Minimal runtime. Works with your stack.
+  tagline: Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.
   image:
     file: ../../assets/i18n-works/logo.svg
     alt: i18n-works AI localization logo
   actions:
-    - text: Get started in 2 min
+    - text: Install & configure
       link: "#install-builder-heading"
-      icon: rocket
-    - text: Read docs
+      icon: setting
+    - text: Read architecture
       link: ./getting-started/overview/
       icon: right-arrow
       variant: secondary
@@ -21,14 +21,17 @@ hero:
       variant: minimal
 ---
 
-import { Aside, Card, CardGrid } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 import { t } from "virtual:i18n-works";
 
+import ComparisonSnapshot from "../../components/ComparisonSnapshot.astro";
+import EngineeringGuarantees from "../../components/EngineeringGuarantees.astro";
 import InstallBuilder from "../../components/InstallBuilder.astro";
 import LandingCta from "../../components/LandingCta.astro";
 import LatestEdition from "../../components/LatestEdition.astro";
 import LivePipelinePreview from "../../components/LivePipelinePreview.astro";
 import PerformanceEvidence from "../../components/PerformanceEvidence.astro";
+import PrDiffPreview from "../../components/PrDiffPreview.astro";
 import ShowcaseCarousel from "../../components/ShowcaseCarousel.astro";
 import StackCard from "../../components/StackCard.astro";
 
@@ -42,7 +45,7 @@ import StackCard from "../../components/StackCard.astro";
       <strong>13</strong> {t("tested frameworks")} · <strong>5</strong> {t("adapters")}
     </li>
     <li>
-      <strong>{t("Build")}</strong> &amp; <strong>{t("runtime")}</strong> {t("delivery")}
+      <strong>0 B</strong> {t("plain-string runtime")}
     </li>
     <li>
       <strong>{t("Committed")}</strong> <code>.i18n-works/</code> {t("cache")}
@@ -54,17 +57,21 @@ import StackCard from "../../components/StackCard.astro";
 
 <PerformanceEvidence />
 
+<EngineeringGuarantees />
+
 <Aside type="caution" title={t("Beta")}>
   {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](./reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
 </Aside>
 
 <InstallBuilder />
 
+<PrDiffPreview />
+
 <ShowcaseCarousel />
 
 <h2 id="bundlers">{t("Bundlers")}</h2>
 
-{t("Each bundler has its own plugin, and all of them share the same engine and")} `i18n-works.config.js`. {t("Click any card to open its setup guide.")}
+{t("One engine and one")} `i18n-works.config.js` {t("across eight bundler plugins. Click any card for its setup guide.")}
 
 <div class="stack-grid not-content">
   <StackCard title="Vite" icon="vite" badge="4.4 – 8.4" href="./getting-started/installation/vite/">
@@ -95,7 +102,9 @@ import StackCard from "../../components/StackCard.astro";
 
 <h2 id="frameworks">{t("Frameworks")}</h2>
 
-{t("Framework support is separate from bundler support. These 13 frameworks were tested with the bundler builds listed in")} [{t("framework support")}](./reference/framework-support/). {t("Five have dedicated adapters (Vue, Svelte, Astro, AnalogJS, and Next.js); the remaining eight use standard JS/TS/JSX parsing with no framework-specific adapter.")}
+{t("Framework support is separate from bundler support. Every card below reflects a tested build listed in")} [{t("framework support")}](./reference/framework-support/).
+
+<p class="framework-group-label not-content">{t("Dedicated build-time adapters (5) · 0 client bytes")}</p>
 
 <div class="stack-grid stack-grid-frameworks not-content">
   <StackCard title="AnalogJS" icon="analog" badge="3.1.0" href="./getting-started/installation/analog/">
@@ -104,11 +113,22 @@ import StackCard from "../../components/StackCard.astro";
   <StackCard title="Astro" icon="astro" badge="7.0 – 7.5" href="./getting-started/installation/astro/">
     {t("Tested with Astro 7.0.0 to 7.5.1.")}
   </StackCard>
-  <StackCard title="Lit" icon="web-components" badge="3.3.3" href="./reference/framework-support/">
-    {t("Tested with Vite, no framework plugin needed.")}
-  </StackCard>
   <StackCard title="Next.js" icon="next" badge="15+" href="./getting-started/installation/next/">
     {t("Supported via")} <code>@i18n-works/next</code> {t("with webpack or Turbopack (")}<code>@i18n-works/next/turbopack</code>).
+  </StackCard>
+  <StackCard title="Svelte" icon="svelte" badge="5.0 – 5.61" href="./getting-started/installation/svelte/">
+    {t("Tested with Svelte 5.0.0 to 5.61.0.")}
+  </StackCard>
+  <StackCard title="Vue" icon="vue" badge="3.5.47" href="./getting-started/installation/vue/">
+    {t("Tested with Vue 3.5.47 and")} <code>@vitejs/plugin-vue</code> 6.1.1.
+  </StackCard>
+</div>
+
+<p class="framework-group-label not-content">{t("Standard JS / TS / JSX parsing (8) · No adapter needed")}</p>
+
+<div class="stack-grid stack-grid-frameworks not-content">
+  <StackCard title="Lit" icon="web-components" badge="3.3.3" href="./reference/framework-support/">
+    {t("Tested with Vite, no framework plugin needed.")}
   </StackCard>
   <StackCard
     title={t("Plain TypeScript")}
@@ -135,9 +155,6 @@ import StackCard from "../../components/StackCard.astro";
   <StackCard title="Solid" icon="solid" badge="1.9.16 – 1.9.20" href="./getting-started/installation/solid/">
     {t("Tested with solid-js 1.9.16 to 1.9.20. Solid 2.x is not tested.")}
   </StackCard>
-  <StackCard title="Svelte" icon="svelte" badge="5.0 – 5.61" href="./getting-started/installation/svelte/">
-    {t("Tested with Svelte 5.0.0 to 5.61.0.")}
-  </StackCard>
   <StackCard
     title="TanStack Start"
     icon="tanstack-start"
@@ -146,9 +163,6 @@ import StackCard from "../../components/StackCard.astro";
   >
     {t("Tested with TanStack Start 1.170.1.")}
   </StackCard>
-  <StackCard title="Vue" icon="vue" badge="3.5.47" href="./getting-started/installation/vue/">
-    {t("Tested with Vue 3.5.47 and")} <code>@vitejs/plugin-vue</code> 6.1.1.
-  </StackCard>
   <StackCard
     title="Web Components"
     icon="web-components"
@@ -156,21 +170,6 @@ import StackCard from "../../components/StackCard.astro";
     href="./getting-started/installation/web-components/"
   >
     {t("Tested with Vite, no framework plugin needed.")}
-  </StackCard>
-</div>
-
-<h2 id="cms-integrations">{t("CMS integrations")}</h2>
-
-{t("Fetch headless CMS content alongside i18n-works UI strings without tying your frontend to server-side CMS tooling.")}
-
-<div class="stack-grid not-content">
-  <StackCard
-    title="WordPress REST"
-    icon="wordpress"
-    badge={t("No PHP")}
-    href="./getting-started/installation/cms-wordpress/"
-  >
-    {t("Framework-neutral REST client (")}<code>@i18n-works/cms-wordpress</code>{t(") for posts, pages and custom endpoints without PHP tooling.")}
   </StackCard>
 </div>
 
@@ -236,21 +235,16 @@ import StackCard from "../../components/StackCard.astro";
   </StackCard>
 </div>
 
-<h2 id="features">{t("Features")}</h2>
+<div class="cms-inline-strip not-content" id="cms-integrations">
+  <span class="cms-inline-label">{t("Headless CMS")}</span>
+  <span class="cms-inline-text">
+    {t("Need external content alongside UI strings?")} <code>@i18n-works/cms-wordpress</code> {t("provides a framework-neutral WordPress REST client with no PHP tooling required.")}
+  </span>
+  <a class="cms-inline-link" href="./getting-started/installation/cms-wordpress/">
+    {t("WordPress REST guide →")}
+  </a>
+</div>
 
-<CardGrid>
-  <Card title={t("Extraction")} icon="pencil">
-    {t("String literals passed to")} `t("...")` {t("imported from")} `virtual:i18n-works` {t("are extracted. Nothing else is, so JSX text and attributes need")} `t()` {t("too.")}
-  </Card>
-  <Card title={t("Identity")} icon="approve-check">
-    {t("Opaque, persistent message IDs stored in")} `.i18n-works/registry.json`. {t("Moving or renaming files and components does not change IDs.")}
-  </Card>
-  <Card title={t("Translation")} icon="rocket">
-    {t("Pluggable providers: Anthropic, Gemini, and any OpenAI-compatible API. Only new or changed messages are sent. Configured source text is always the fallback.")}
-  </Card>
-  <Card title={t("Delivery")} icon="setting">
-    `build` {t("produces one compiled bundle per locale.")} `runtime` {t("produces one bundle, with locales loaded on demand.")}
-  </Card>
-</CardGrid>
+<ComparisonSnapshot />
 
 <LandingCta />
