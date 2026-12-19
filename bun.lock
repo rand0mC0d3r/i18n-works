@@ -5,16 +5,16 @@
     "": {
       "name": "i18n-works",
       "devDependencies": {
-        "@i18n-works/astro": "1.11.0",
-        "@i18n-works/build": "1.11.0",
-        "@i18n-works/compiler": "1.11.0",
-        "@i18n-works/core": "1.11.0",
-        "@i18n-works/next": "1.11.0",
-        "@i18n-works/parcel": "1.11.0",
-        "@i18n-works/runtime": "1.11.0",
-        "@i18n-works/svelte": "1.11.0",
-        "@i18n-works/unplugin": "1.11.0",
-        "@i18n-works/vue": "1.11.0",
+        "@i18n-works/astro": "1.12.0",
+        "@i18n-works/build": "1.12.0",
+        "@i18n-works/compiler": "1.12.0",
+        "@i18n-works/core": "1.12.0",
+        "@i18n-works/next": "1.12.0",
+        "@i18n-works/parcel": "1.12.0",
+        "@i18n-works/runtime": "1.12.0",
+        "@i18n-works/svelte": "1.12.0",
+        "@i18n-works/unplugin": "1.12.0",
+        "@i18n-works/vue": "1.12.0",
         "@parcel/config-default": "2.16.4",
         "@parcel/core": "2.16.4",
         "@parcel/source-map": "2.1.1",
@@ -26,7 +26,7 @@
         "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-perfectionist": "^5.14.0",
         "eslint-plugin-unused-imports": "^4.4.1",
-        "i18n-works": "1.11.0",
+        "i18n-works": "1.12.0",
         "knip": "^6.56.2",
         "publint": "0.3.25",
         "rollup": "4.71.1",
@@ -42,11 +42,11 @@
     },
     "packages/analog": {
       "name": "@i18n-works/analog",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
       },
       "devDependencies": {
         "vite": "8.4.4",
@@ -63,9 +63,9 @@
     },
     "packages/astro": {
       "name": "@i18n-works/astro",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/compiler": "^1.11.0",
+        "@i18n-works/compiler": "^1.12.0",
       },
       "devDependencies": {
         "@astrojs/compiler": "4.0.0",
@@ -79,17 +79,17 @@
     },
     "packages/build": {
       "name": "@i18n-works/build",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
-        "@i18n-works/providers": "^1.11.0",
-        "@i18n-works/runtime": "^1.11.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
+        "@i18n-works/providers": "^1.12.0",
+        "@i18n-works/runtime": "^1.12.0",
       },
       "peerDependencies": {
-        "@i18n-works/astro": "^1.11.0",
-        "@i18n-works/svelte": "^1.11.0",
-        "@i18n-works/vue": "^1.11.0",
+        "@i18n-works/astro": "^1.12.0",
+        "@i18n-works/svelte": "^1.12.0",
+        "@i18n-works/vue": "^1.12.0",
       },
       "optionalPeers": [
         "@i18n-works/astro",
@@ -99,47 +99,47 @@
     },
     "packages/cli": {
       "name": "@i18n-works/cli",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
       },
     },
     "packages/cms-wordpress": {
       "name": "@i18n-works/cms-wordpress",
-      "version": "1.11.0",
+      "version": "1.12.0",
     },
     "packages/compiler": {
       "name": "@i18n-works/compiler",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/core": "^1.12.0",
         "magic-string": "^1.4.5",
         "oxc-parser": "^0.163.0",
       },
     },
     "packages/core": {
       "name": "@i18n-works/core",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
         "@formatjs/icu-messageformat-parser": "^3.5.23",
       },
     },
     "packages/i18n-works": {
       "name": "i18n-works",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "bin": {
         "i18n-works": "./dist/cli/bin.js",
       },
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/cli": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
-        "@i18n-works/providers": "^1.11.0",
-        "@i18n-works/runtime": "^1.11.0",
-        "@i18n-works/unplugin": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/cli": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
+        "@i18n-works/providers": "^1.12.0",
+        "@i18n-works/runtime": "^1.12.0",
+        "@i18n-works/unplugin": "^1.12.0",
       },
       "devDependencies": {
         "@rspack/core": "2.3.7",
@@ -168,13 +168,13 @@
     },
     "packages/next": {
       "name": "@i18n-works/next",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
-        "@i18n-works/runtime": "^1.11.0",
-        "@i18n-works/unplugin": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
+        "@i18n-works/runtime": "^1.12.0",
+        "@i18n-works/unplugin": "^1.12.0",
       },
       "peerDependencies": {
         "next": ">=15.0.0",
@@ -185,11 +185,11 @@
     },
     "packages/parcel": {
       "name": "@i18n-works/parcel",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
         "@parcel/plugin": "2.16.4",
         "@parcel/source-map": "2.1.1",
       },
@@ -199,23 +199,23 @@
     },
     "packages/providers": {
       "name": "@i18n-works/providers",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/core": "^1.12.0",
       },
     },
     "packages/runtime": {
       "name": "@i18n-works/runtime",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
         "intl-messageformat": "12.2.1",
       },
     },
     "packages/svelte": {
       "name": "@i18n-works/svelte",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/compiler": "^1.11.0",
+        "@i18n-works/compiler": "^1.12.0",
       },
       "devDependencies": {
         "svelte": "5.61.1",
@@ -229,19 +229,19 @@
     },
     "packages/unplugin": {
       "name": "@i18n-works/unplugin",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/build": "^1.11.0",
-        "@i18n-works/compiler": "^1.11.0",
-        "@i18n-works/core": "^1.11.0",
+        "@i18n-works/build": "^1.12.0",
+        "@i18n-works/compiler": "^1.12.0",
+        "@i18n-works/core": "^1.12.0",
         "unplugin": "3.7.0",
       },
     },
     "packages/vue": {
       "name": "@i18n-works/vue",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "dependencies": {
-        "@i18n-works/compiler": "^1.11.0",
+        "@i18n-works/compiler": "^1.12.0",
       },
       "devDependencies": {
         "vue": "3.5.47",
