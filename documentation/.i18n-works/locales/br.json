@@ -4626,7 +4626,11 @@
     "msg_47ea3530032842ca": "Escolha um slide",
     "msg_d0551e687afc462e": "Ir para o slide",
     "msg_0029110dc4c84718": "Última edição",
-    "msg_3c2c18727dfa409b": "Última edição"
+    "msg_3c2c18727dfa409b": "Última edição",
+    "msg_cb9cf3f6e1b248e7": "ou",
+    "msg_acc7d4da82ce4db7": "é",
+    "msg_47be0732c503498a": "guia do framework",
+    "msg_1ece704dac7c43f7": "Mantendo"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9255,6 +9259,10 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_cb9cf3f6e1b248e7": "or",
+    "msg_acc7d4da82ce4db7": "is",
+    "msg_47be0732c503498a": "framework guide",
+    "msg_1ece704dac7c43f7": "Keeping"
   }
 }
