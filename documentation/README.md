@@ -36,7 +36,8 @@ Run these from this folder (`documentation`):
 | :------------------------------ | :--------------------------------------------------------- |
 | `bun install --frozen-lockfile` | Install the exact versions from `bun.lock`                 |
 | `bun run dev`                   | Start the dev server at `http://localhost:4321`            |
-| `bun run build`                 | Build the site into `dist/`                                |
+| `bun run build`                 | Build all locales into `dist/` (and `dist/<locale>/`)      |
+| `bun run build:single`          | Build only `I18N_WORKS_LOCALE` (default `en`)              |
 | `bun run preview`               | Serve the built `dist/` locally to check it before pushing |
 | `bun run astro -- --help`       | List the Astro CLI commands                                |
 

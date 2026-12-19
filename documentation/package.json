@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "astro": "astro",
-    "build": "astro build",
+    "build": "node scripts/build-locales.mjs",
     "build:locales": "node scripts/build-locales.mjs",
+    "build:single": "astro build",
     "dev": "astro dev",
     "preview": "astro preview",
     "sitemap": "node scripts/generate-sitemap.mjs",

@@ -17,7 +17,7 @@ for (const locale of targets) {
 
 for (const locale of targets) {
   console.log(`\n[docs] Building locale "${locale}"...`);
-  const result = spawnSync("bun", ["run", "build"], {
+  const result = spawnSync("bun", ["run", "astro", "build"], {
     stdio: "inherit",
     env: {
       ...process.env,
