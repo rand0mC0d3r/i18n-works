@@ -18,4 +18,13 @@
   <sitemap>
     <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-cz.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-cn.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-br.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-hi.xml</loc>
+  </sitemap>
 </sitemapindex>

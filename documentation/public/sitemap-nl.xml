@@ -8,6 +8,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/"/>
   </url>
   <url>
@@ -18,6 +21,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/create-locale-loader/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/create-locale-loader/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/create-locale-loader/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/create-locale-loader/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/create-locale-loader/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/create-locale-loader/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/create-locale-loader/"/>
   </url>
   <url>
@@ -28,6 +34,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/format-auto-plural-message/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/format-auto-plural-message/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/format-auto-plural-message/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/format-auto-plural-message/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/format-auto-plural-message/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/format-auto-plural-message/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/format-auto-plural-message/"/>
   </url>
   <url>
@@ -38,6 +47,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/format-message/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/format-message/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/format-message/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/format-message/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/format-message/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/format-message/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/format-message/"/>
   </url>
   <url>
@@ -48,6 +60,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/get-locale/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/get-locale/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/get-locale/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/get-locale/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/get-locale/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/get-locale/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/get-locale/"/>
   </url>
   <url>
@@ -58,6 +73,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/get-version/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/get-version/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/get-version/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/get-version/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/get-version/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/get-version/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/get-version/"/>
   </url>
   <url>
@@ -68,6 +86,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/locales/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/locales/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/locales/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/locales/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/locales/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/locales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/locales/"/>
   </url>
   <url>
@@ -78,6 +99,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/resolve-locale/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/resolve-locale/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/resolve-locale/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/resolve-locale/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/resolve-locale/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/resolve-locale/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/resolve-locale/"/>
   </url>
   <url>
@@ -88,6 +112,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/resolve-supported/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/resolve-supported/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/resolve-supported/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/resolve-supported/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/resolve-supported/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/resolve-supported/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/resolve-supported/"/>
   </url>
   <url>
@@ -98,6 +125,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/set-locale/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/set-locale/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/set-locale/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/set-locale/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/set-locale/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/set-locale/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/set-locale/"/>
   </url>
   <url>
@@ -108,6 +138,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/subscribe/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/subscribe/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/subscribe/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/subscribe/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/subscribe/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/subscribe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/subscribe/"/>
   </url>
   <url>
@@ -118,6 +151,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/t/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/t/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/t/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/t/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/t/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/t/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/t/"/>
   </url>
   <url>
@@ -128,6 +164,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/tauto/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/tauto/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/tauto/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/tauto/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/tauto/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/tauto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/tauto/"/>
   </url>
   <url>
@@ -138,6 +177,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/tpick/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/tpick/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/tpick/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/tpick/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/tpick/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/tpick/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/tpick/"/>
   </url>
   <url>
@@ -148,6 +190,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/tt/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/tt/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/tt/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/tt/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/tt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/tt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/tt/"/>
   </url>
   <url>
@@ -158,6 +203,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/api/unwrap-default/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/api/unwrap-default/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/api/unwrap-default/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/api/unwrap-default/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/api/unwrap-default/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/api/unwrap-default/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/api/unwrap-default/"/>
   </url>
   <url>
@@ -168,6 +216,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/configuration/examples/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/configuration/examples/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/configuration/examples/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/configuration/examples/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/configuration/examples/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/configuration/examples/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/configuration/examples/"/>
   </url>
   <url>
@@ -178,6 +229,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/configuration/plugin-options/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/configuration/plugin-options/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/configuration/plugin-options/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/configuration/plugin-options/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/configuration/plugin-options/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/configuration/plugin-options/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/configuration/plugin-options/"/>
   </url>
   <url>
@@ -188,6 +242,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/contributing/monorepo-architecture/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/contributing/monorepo-architecture/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/contributing/monorepo-architecture/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/contributing/monorepo-architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/contributing/monorepo-architecture/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/contributing/monorepo-architecture/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/contributing/monorepo-architecture/"/>
   </url>
   <url>
@@ -198,6 +255,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/contributing/test-coverage-and-release/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/contributing/test-coverage-and-release/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/contributing/test-coverage-and-release/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/contributing/test-coverage-and-release/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/contributing/test-coverage-and-release/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/contributing/test-coverage-and-release/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/contributing/test-coverage-and-release/"/>
   </url>
   <url>
@@ -208,6 +268,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/debugging/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/debugging/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/debugging/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/debugging/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/debugging/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/debugging/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/debugging/"/>
   </url>
   <url>
@@ -218,6 +281,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation-with-ai/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation-with-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation-with-ai/"/>
   </url>
   <url>
@@ -228,6 +294,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/"/>
   </url>
   <url>
@@ -238,6 +307,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/analog/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/analog/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/analog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/analog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/analog/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/analog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/analog/"/>
   </url>
   <url>
@@ -248,6 +320,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/astro/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/astro/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/astro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/astro/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/astro/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/astro/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/astro/"/>
   </url>
   <url>
@@ -258,6 +333,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/bun/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/bun/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/bun/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/bun/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/bun/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/bun/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/bun/"/>
   </url>
   <url>
@@ -268,6 +346,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/cms-wordpress/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/cms-wordpress/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/cms-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/cms-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/cms-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/cms-wordpress/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/cms-wordpress/"/>
   </url>
   <url>
@@ -278,6 +359,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/esbuild/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/esbuild/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/esbuild/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/esbuild/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/esbuild/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/esbuild/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/esbuild/"/>
   </url>
   <url>
@@ -288,6 +372,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/next/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/next/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/next/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/next/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/next/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/next/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/next/"/>
   </url>
   <url>
@@ -298,6 +385,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/parcel/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/parcel/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/parcel/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/parcel/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/parcel/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/parcel/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/parcel/"/>
   </url>
   <url>
@@ -308,6 +398,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/preact/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/preact/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/preact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/preact/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/preact/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/preact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/preact/"/>
   </url>
   <url>
@@ -318,6 +411,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/react-router/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/react-router/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/react-router/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/react-router/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/react-router/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/react-router/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/react-router/"/>
   </url>
   <url>
@@ -328,6 +424,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/react/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/react/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/react/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/react/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/react/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/react/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/react/"/>
   </url>
   <url>
@@ -338,6 +437,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/rollup/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/rollup/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/rollup/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/rollup/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/rollup/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/rollup/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/rollup/"/>
   </url>
   <url>
@@ -348,6 +450,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/rspack/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/rspack/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/rspack/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/rspack/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/rspack/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/rspack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/rspack/"/>
   </url>
   <url>
@@ -358,6 +463,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/solid/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/solid/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/solid/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/solid/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/solid/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/solid/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/solid/"/>
   </url>
   <url>
@@ -368,6 +476,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/svelte/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/svelte/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/svelte/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/svelte/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/svelte/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/svelte/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/svelte/"/>
   </url>
   <url>
@@ -378,6 +489,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/tanstack-start/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/tanstack-start/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/tanstack-start/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/tanstack-start/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/tanstack-start/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/tanstack-start/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/tanstack-start/"/>
   </url>
   <url>
@@ -388,6 +502,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/turbopack/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/turbopack/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/turbopack/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/turbopack/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/turbopack/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/turbopack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/turbopack/"/>
   </url>
   <url>
@@ -398,6 +515,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/typescript/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/typescript/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/typescript/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/typescript/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/typescript/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/typescript/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/typescript/"/>
   </url>
   <url>
@@ -408,6 +528,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/vite/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/vite/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/vite/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/vite/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/vite/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/vite/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/vite/"/>
   </url>
   <url>
@@ -418,6 +541,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/vue/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/vue/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/vue/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/vue/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/vue/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/vue/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/vue/"/>
   </url>
   <url>
@@ -428,6 +554,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/web-components/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/web-components/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/web-components/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/web-components/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/web-components/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/web-components/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/web-components/"/>
   </url>
   <url>
@@ -438,6 +567,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/installation/webpack/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/installation/webpack/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/installation/webpack/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/installation/webpack/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/installation/webpack/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/installation/webpack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/installation/webpack/"/>
   </url>
   <url>
@@ -448,6 +580,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/getting-started/overview/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/getting-started/overview/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/getting-started/overview/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/getting-started/overview/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/getting-started/overview/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/getting-started/overview/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/getting-started/overview/"/>
   </url>
   <url>
@@ -458,6 +593,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/guides/ci-builds/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/guides/ci-builds/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/guides/ci-builds/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/guides/ci-builds/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/guides/ci-builds/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/guides/ci-builds/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/guides/ci-builds/"/>
   </url>
   <url>
@@ -468,6 +606,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/guides/delivery-modes/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/guides/delivery-modes/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/guides/delivery-modes/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/guides/delivery-modes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/guides/delivery-modes/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/guides/delivery-modes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/guides/delivery-modes/"/>
   </url>
   <url>
@@ -478,6 +619,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/guides/locale-groups/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/guides/locale-groups/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/guides/locale-groups/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/guides/locale-groups/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/guides/locale-groups/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/guides/locale-groups/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/guides/locale-groups/"/>
   </url>
   <url>
@@ -488,6 +632,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/guides/runtime-locale-switcher/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/guides/runtime-locale-switcher/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/guides/runtime-locale-switcher/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/guides/runtime-locale-switcher/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/guides/runtime-locale-switcher/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/guides/runtime-locale-switcher/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/guides/runtime-locale-switcher/"/>
   </url>
   <url>
@@ -498,6 +645,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/guides/wordpress-rest/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/guides/wordpress-rest/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/guides/wordpress-rest/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/guides/wordpress-rest/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/guides/wordpress-rest/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/guides/wordpress-rest/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/guides/wordpress-rest/"/>
   </url>
   <url>
@@ -508,6 +658,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/dev-server/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/dev-server/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/dev-server/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/dev-server/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/dev-server/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/dev-server/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/dev-server/"/>
   </url>
   <url>
@@ -518,6 +671,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/extract-and-identify/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/extract-and-identify/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/extract-and-identify/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/extract-and-identify/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/extract-and-identify/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/extract-and-identify/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/extract-and-identify/"/>
   </url>
   <url>
@@ -528,6 +684,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/overview/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/overview/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/overview/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/overview/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/overview/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/overview/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/overview/"/>
   </url>
   <url>
@@ -538,6 +697,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/transform/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/transform/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/transform/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/transform/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/transform/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/transform/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/transform/"/>
   </url>
   <url>
@@ -548,6 +710,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/translate/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/translate/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/translate/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/translate/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/translate/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/translate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/translate/"/>
   </url>
   <url>
@@ -558,6 +723,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/how-it-works/writing-strings/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/how-it-works/writing-strings/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/how-it-works/writing-strings/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/how-it-works/writing-strings/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/how-it-works/writing-strings/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/how-it-works/writing-strings/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/how-it-works/writing-strings/"/>
   </url>
   <url>
@@ -568,6 +736,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/maintenance/browse-cli/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/maintenance/browse-cli/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/maintenance/browse-cli/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/maintenance/browse-cli/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/maintenance/browse-cli/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/maintenance/browse-cli/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/maintenance/browse-cli/"/>
   </url>
   <url>
@@ -578,6 +749,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/maintenance/cli/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/maintenance/cli/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/maintenance/cli/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/maintenance/cli/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/maintenance/cli/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/maintenance/cli/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/maintenance/cli/"/>
   </url>
   <url>
@@ -588,6 +762,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/maintenance/orphans-and-retention/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/maintenance/orphans-and-retention/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/maintenance/orphans-and-retention/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/maintenance/orphans-and-retention/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/maintenance/orphans-and-retention/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/maintenance/orphans-and-retention/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/maintenance/orphans-and-retention/"/>
   </url>
   <url>
@@ -598,6 +775,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/maintenance/prune-cli/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/maintenance/prune-cli/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/maintenance/prune-cli/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/maintenance/prune-cli/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/maintenance/prune-cli/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/maintenance/prune-cli/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/maintenance/prune-cli/"/>
   </url>
   <url>
@@ -608,6 +788,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/providers/choosing-a-provider/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/providers/choosing-a-provider/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/providers/choosing-a-provider/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/providers/choosing-a-provider/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/providers/choosing-a-provider/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/providers/choosing-a-provider/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/providers/choosing-a-provider/"/>
   </url>
   <url>
@@ -618,6 +801,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/providers/custom-providers/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/providers/custom-providers/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/providers/custom-providers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/providers/custom-providers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/providers/custom-providers/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/providers/custom-providers/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/providers/custom-providers/"/>
   </url>
   <url>
@@ -628,6 +814,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/providers/multiple-providers/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/providers/multiple-providers/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/providers/multiple-providers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/providers/multiple-providers/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/providers/multiple-providers/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/providers/multiple-providers/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/providers/multiple-providers/"/>
   </url>
   <url>
@@ -638,6 +827,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/providers/provider-options/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/providers/provider-options/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/providers/provider-options/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/providers/provider-options/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/providers/provider-options/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/providers/provider-options/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/providers/provider-options/"/>
   </url>
   <url>
@@ -648,6 +840,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/adapters/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/adapters/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/adapters/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/adapters/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/adapters/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/adapters/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/adapters/"/>
   </url>
   <url>
@@ -658,6 +853,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/bundler-matrix/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/bundler-matrix/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/bundler-matrix/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/bundler-matrix/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/bundler-matrix/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/bundler-matrix/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/bundler-matrix/"/>
   </url>
   <url>
@@ -668,6 +866,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/comparison/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/comparison/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/comparison/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/comparison/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/comparison/"/>
   </url>
   <url>
@@ -678,6 +879,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/design-rules/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/design-rules/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/design-rules/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/design-rules/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/design-rules/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/design-rules/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/design-rules/"/>
   </url>
   <url>
@@ -688,6 +892,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/dist-footprint/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/dist-footprint/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/dist-footprint/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/dist-footprint/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/dist-footprint/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/dist-footprint/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/dist-footprint/"/>
   </url>
   <url>
@@ -698,6 +905,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/framework-support/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/framework-support/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/framework-support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/framework-support/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/framework-support/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/framework-support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/framework-support/"/>
   </url>
   <url>
@@ -708,6 +918,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/known-limitations/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/known-limitations/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/known-limitations/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/known-limitations/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/known-limitations/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/known-limitations/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/known-limitations/"/>
   </url>
   <url>
@@ -718,6 +931,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/packages/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/packages/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/packages/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/packages/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/packages/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/packages/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/packages/"/>
   </url>
   <url>
@@ -728,6 +944,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/version-notes/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/version-notes/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/version-notes/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/version-notes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/version-notes/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/version-notes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/version-notes/"/>
   </url>
   <url>
@@ -738,6 +957,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reference/versioning/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reference/versioning/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reference/versioning/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reference/versioning/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reference/versioning/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reference/versioning/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reference/versioning/"/>
   </url>
   <url>
@@ -748,6 +970,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/reliability/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/reliability/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/reliability/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/reliability/"/>
   </url>
   <url>
@@ -758,6 +983,9 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://rand0mc0d3r.github.io/i18n-works/nl/upgrading/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://rand0mc0d3r.github.io/i18n-works/pl/upgrading/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://rand0mc0d3r.github.io/i18n-works/cz/upgrading/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rand0mc0d3r.github.io/i18n-works/cn/upgrading/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://rand0mc0d3r.github.io/i18n-works/br/upgrading/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://rand0mc0d3r.github.io/i18n-works/hi/upgrading/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rand0mc0d3r.github.io/i18n-works/upgrading/"/>
   </url>
 </urlset>
