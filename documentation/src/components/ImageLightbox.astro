@@ -409,6 +409,10 @@ import { t } from "virtual:i18n-works";
       const image = this.querySelector<HTMLImageElement>("img");
       if (!trigger || !image) return;
 
+      if (this.dataset.diagramSpec) {
+        void import("../lib/runtime-diagrams").then(({ renderLocalizedDiagram }) => renderLocalizedDiagram(this));
+      }
+
       trigger.addEventListener("click", () => {
         openImageInLightbox(image);
       });

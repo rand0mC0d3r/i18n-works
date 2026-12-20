@@ -4,13 +4,14 @@ description: Set up i18n-works in a project that builds with esbuild. Add the i1
 icon: esbuild
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import esbuildImg from "../../../../assets/i18n-works/installation/esbuild.svg";
 
 <LightboxImage
-  src={esbuildImg}
+  diagramId="installation/esbuild.svg"
+  
   alt={t("Four-step Hello World setup for esbuild with i18n-works")}
   loading="eager"
 />

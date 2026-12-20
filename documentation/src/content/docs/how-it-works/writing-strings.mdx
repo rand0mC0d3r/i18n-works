@@ -5,11 +5,12 @@ icon: pencil
 ---
 
 import { t } from "virtual:i18n-works";
-import writingStringsImg from "../../../assets/i18n-works/writing-strings.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={writingStringsImg}
+  diagramId="writing-strings.svg"
+  
   alt={t("Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()")}
   loading="eager"
 />
@@ -75,11 +76,11 @@ export function Doc({ count }: { count: number }) {
 
 {t("AI translations are checked for placeholders too. A translation that drops or adds a")} `{name}` {t("is rejected, and the message shows the source text until the next build gets a correct translation:")}
 
-| {t("Source")} | {t("AI translation (German)")} | {t("Result")} |
-| --- | --- | --- |
-| `Welcome back, {username}!` | `Willkommen zurück!` | {t("Rejected:")} `missing {username}` |
-| `Welcome back, {username}!` | `Willkommen zurück, {username}!` | {t("Accepted")} |
-| `Welcome back, {username}!` | `Willkommen zurück, {user}!` | {t("Rejected:")} `missing {username}`, `unexpected {user}` |
+| {t("Source")}               | {t("AI translation (German)")}   | {t("Result")}                                              |
+| --------------------------- | -------------------------------- | ---------------------------------------------------------- |
+| `Welcome back, {username}!` | `Willkommen zurück!`             | {t("Rejected:")} `missing {username}`                      |
+| `Welcome back, {username}!` | `Willkommen zurück, {username}!` | {t("Accepted")}                                            |
+| `Welcome back, {username}!` | `Willkommen zurück, {user}!`     | {t("Rejected:")} `missing {username}`, `unexpected {user}` |
 
 {t("See")} [{t("Translation checks")}](../../configuration/plugin-options/#translation-checks) {t("for the other checks.")}
 

@@ -5,11 +5,12 @@ icon: translate
 ---
 
 import { t } from "virtual:i18n-works";
-import runtimeLocaleSwitcherImg from "../../../assets/i18n-works/runtime-locale-switcher.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={runtimeLocaleSwitcherImg}
+  diagramId="runtime-locale-switcher.svg"
+  
   alt={t("Four-step in-browser runtime locale switching flow in i18n-works")}
   loading="eager"
 />

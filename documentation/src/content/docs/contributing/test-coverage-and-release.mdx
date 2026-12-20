@@ -5,12 +5,15 @@ icon: approve-check-circle
 ---
 
 import { t } from "virtual:i18n-works";
-import releasePipelineImg from "../../../assets/i18n-works/release-pipeline.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={releasePipelineImg}
-  alt={t("Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes")}
+  diagramId="release-pipeline.svg"
+  
+  alt={t(
+    "Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes",
+  )}
   loading="eager"
 />
 
@@ -32,15 +35,15 @@ bun run test:coverage
 - **`pack`:** {t("builds on Node 22.18, parses every emitted")} `.js` {t("file with")} `node --check`, {t("imports package entry points, and packs all fifteen publishable packages in topological order")} (`node .github/scripts/release.ts publish-order`). {t("The build target is")} `node22.18` ({t("and")} `es2022` {t("for browser-only packages) in")} [scripts/tsdown.config.ts](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/tsdown.config.ts), {t("so the emitted JavaScript must run on the lowest supported Node.")}
 - **`consumer`:** {t("installs the packed packages into a new app with each row below. The split packages are pinned to each other through npm")} `overrides`, {t("so the app resolves the packed copies rather than the registry. It builds the app with")} [scripts/compat-smoke.mjs](https://github.com/rand0mC0d3r/i18n-works/blob/main/scripts/compat-smoke.mjs), {t("then builds again with a seeded German catalogue and checks that the output contains the translated text.")}
 
-| {t("Row")} | Node | Vite | {t("Other bundlers")} | Svelte | Astro |
-| --- | --- | --- | --- | --- | --- |
-| {t("Vite 4.4 floor")} | 22.18 | 4.4.0 | — | — ({t("TypeScript only")}) | — |
-| {t("Bundlers floor")} | 22.18 | 4.4.0 | esbuild 0.17, Rollup 4, rspack 2, wp 5.61 | — | — |
-| {t("Bundlers current")} | 26 | ^8.4.0 | esbuild ^0.28, Rollup ^4.70, rspack ^2.3, wp ^5.113 | — | — |
-| {t("Vite 5, Svelte and Astro floors")} | 22.18 | ^5.4.0 | — | 5.0.0 ({t("plugin")} 4.0.0) | 4.0.0 ({t("compiler")} 2.4.0) |
-| Vite 6 | 24 | ^6.3.0 | — | ^5 ({t("plugin")} ^5) | ^5 ({t("compiler")} ^2) |
-| Vite 7 | 24 | ^7.0.0 | — | ^5 ({t("plugin")} ^6) | — |
-| {t("Vite 8, latest")} | 26 | ^8.4.0 | — | 5.60.2 ({t("plugin")} 7.3.3) | 7.4.14 ({t("compiler")} 4.0.0) |
+| {t("Row")}                             | Node  | Vite   | {t("Other bundlers")}                               | Svelte                       | Astro                          |
+| -------------------------------------- | ----- | ------ | --------------------------------------------------- | ---------------------------- | ------------------------------ |
+| {t("Vite 4.4 floor")}                  | 22.18 | 4.4.0  | —                                                   | — ({t("TypeScript only")})   | —                              |
+| {t("Bundlers floor")}                  | 22.18 | 4.4.0  | esbuild 0.17, Rollup 4, rspack 2, wp 5.61           | —                            | —                              |
+| {t("Bundlers current")}                | 26    | ^8.4.0 | esbuild ^0.28, Rollup ^4.70, rspack ^2.3, wp ^5.113 | —                            | —                              |
+| {t("Vite 5, Svelte and Astro floors")} | 22.18 | ^5.4.0 | —                                                   | 5.0.0 ({t("plugin")} 4.0.0)  | 4.0.0 ({t("compiler")} 2.4.0)  |
+| Vite 6                                 | 24    | ^6.3.0 | —                                                   | ^5 ({t("plugin")} ^5)        | ^5 ({t("compiler")} ^2)        |
+| Vite 7                                 | 24    | ^7.0.0 | —                                                   | ^5 ({t("plugin")} ^6)        | —                              |
+| {t("Vite 8, latest")}                  | 26    | ^8.4.0 | —                                                   | 5.60.2 ({t("plugin")} 7.3.3) | 7.4.14 ({t("compiler")} 4.0.0) |
 
 {t("The consumer rows build the app, so they do not check the Vite dev server. Vite 4.0 to 4.3 fail on the dev server, as")} [{t("Version notes")}](../../reference/version-notes/) {t("explains.")}
 

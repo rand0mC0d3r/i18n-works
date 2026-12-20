@@ -4,13 +4,14 @@ description: Set up i18n-works in an AnalogJS and Angular project with @i18n-wor
 icon: analog
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import analogImg from "../../../../assets/i18n-works/installation/analog.svg";
 
 <LightboxImage
-  src={analogImg}
+  diagramId="installation/analog.svg"
+  
   alt={t("Four-step Hello World setup for AnalogJS with i18n-works")}
   loading="eager"
 />

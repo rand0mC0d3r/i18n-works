@@ -4,13 +4,14 @@ description: Set up i18n-works in a project that builds with Parcel 2. Add the @
 icon: parcel
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import parcelImg from "../../../../assets/i18n-works/installation/parcel.svg";
 
 <LightboxImage
-  src={parcelImg}
+  diagramId="installation/parcel.svg"
+  
   alt={t("Four-step Hello World setup for Parcel 2 with i18n-works")}
   loading="eager"
 />
@@ -41,7 +42,9 @@ export default {
 };
 ```
 
-<h2 id="add-the-plugin-to-parcelrc">{t("Add the plugin to")} <code>.parcelrc</code></h2>
+<h2 id="add-the-plugin-to-parcelrc">
+  {t("Add the plugin to")} <code>.parcelrc</code>
+</h2>
 
 {t("Create")} `.parcelrc` {t("in the project root so Parcel resolves")} `virtual:i18n-works` {t("and runs the i18n-works transformer before its default JavaScript/TypeScript transformer:")}
 

@@ -5,12 +5,15 @@ icon: clock
 ---
 
 import { t } from "virtual:i18n-works";
-import orphansRetentionImg from "../../../assets/i18n-works/orphans-retention.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={orphansRetentionImg}
-  alt={t("Orphan and retention lifecycle showing active messages, orphaned retention window, ID reuse on return, and pruning")}
+  diagramId="orphans-retention.svg"
+  
+  alt={t(
+    "Orphan and retention lifecycle showing active messages, orphaned retention window, ID reuse on return, and pruning",
+  )}
   loading="eager"
 />
 

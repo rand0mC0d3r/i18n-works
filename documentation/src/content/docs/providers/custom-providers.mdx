@@ -5,12 +5,15 @@ icon: puzzle
 ---
 
 import { t } from "virtual:i18n-works";
-import customProvidersImg from "../../../assets/i18n-works/custom-providers.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={customProvidersImg}
-  alt={t("Three-step custom TranslationProvider flow from TranslationRequest input through translate() to a returned translation map or PartialTranslationError")}
+  diagramId="custom-providers.svg"
+  
+  alt={t(
+    "Three-step custom TranslationProvider flow from TranslationRequest input through translate() to a returned translation map or PartialTranslationError",
+  )}
   loading="eager"
 />
 

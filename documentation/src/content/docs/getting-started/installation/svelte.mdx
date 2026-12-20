@@ -4,20 +4,23 @@ description: Set up i18n-works in a Svelte project with Vite. Install the Svelte
 icon: svelte
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import svelteImg from "../../../../assets/i18n-works/installation/svelte.svg";
 
 <LightboxImage
-  src={svelteImg}
+  diagramId="installation/svelte.svg"
+  
   alt={t("Four-step Hello World setup for Svelte with i18n-works")}
   loading="eager"
 />
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first. This page covers the Svelte part of step 4.")}
 
-<h2 id="install-the-svelte-adapter-compiler-and-vite-plugin">{t("Install the Svelte adapter, compiler and Vite plugin")}</h2>
+<h2 id="install-the-svelte-adapter-compiler-and-vite-plugin">
+  {t("Install the Svelte adapter, compiler and Vite plugin")}
+</h2>
 
 {t("Svelte 5.46.4 with")} `@sveltejs/vite-plugin-svelte` {t("7.0.0 is the minimum tested combination. Install")} `@i18n-works/svelte` {t("alongside")} `svelte` {t("and")} `@sveltejs/vite-plugin-svelte`; {t("the plugin loads the Svelte adapter automatically when it parses a")} `.svelte` {t("file, and reports whichever package is missing.")}
 

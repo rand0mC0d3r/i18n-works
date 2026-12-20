@@ -4,13 +4,14 @@ description: Set up i18n-works in a Next.js project that builds with Turbopack. 
 icon: turbopack
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import turbopackImg from "../../../../assets/i18n-works/installation/turbopack.svg";
 
 <LightboxImage
-  src={turbopackImg}
+  diagramId="installation/turbopack.svg"
+  
   alt={t("Four-step Hello World setup for Turbopack with i18n-works")}
   loading="eager"
 />
@@ -42,7 +43,9 @@ export default {
 };
 ```
 
-<h2 id="add-the-plugin-to-nextconfigmjs">{t("Add the plugin to")} <code>next.config.mjs</code></h2>
+<h2 id="add-the-plugin-to-nextconfigmjs">
+  {t("Add the plugin to")} <code>next.config.mjs</code>
+</h2>
 
 {t("Pass")} `i18nWorks()` {t("to the top-level")} `turbopack` {t("option. It takes no arguments, and all options come from")} `i18n-works.config.js`:
 

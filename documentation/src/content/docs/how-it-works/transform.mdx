@@ -5,11 +5,12 @@ icon: pen
 ---
 
 import { t } from "virtual:i18n-works";
-import transformImg from "../../../assets/i18n-works/transform.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={transformImg}
+  diagramId="transform.svg"
+  
   alt={t("Before and after source transform for build and runtime delivery in i18n-works")}
   loading="eager"
 />

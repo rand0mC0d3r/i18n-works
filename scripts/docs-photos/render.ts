@@ -2,61 +2,14 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-import { collectTranslatableStrings, translateDiagramSpec } from "./i18n.js";
-import { INSTALL_BUNDLER_SPECS } from "./specs-install-bundlers.js";
-import { INSTALL_FRAMEWORK_SPECS } from "./specs-install-frameworks.js";
-import { ROOT_SPECS_A } from "./specs-root-a.js";
-import { ROOT_SPECS_B } from "./specs-root-b.js";
-import { ROOT_SPECS_C } from "./specs-root-c.js";
-import { ROOT_SPECS_D } from "./specs-root-d.js";
-import { ROOT_SPECS_E } from "./specs-root-e.js";
+import { collectTranslatableStrings } from "./i18n.js";
+import { ALL_DIAGRAM_SPECS } from "./specs.js";
 import { buildDiagramSvg } from "./template.js";
-import type { DiagramSpec } from "./template.js";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 const OUTPUT_DIR = path.join(REPO_ROOT, "documentation/src/assets/i18n-works");
-const LOCALIZED_OUTPUT_DIR = path.join(OUTPUT_DIR, "localized");
-const LOCALES_DIR = path.join(REPO_ROOT, "documentation/.i18n-works/locales");
 const LOGO_PATH = path.join(OUTPUT_DIR, "logo.svg");
 const STRINGS_FILE = path.join(REPO_ROOT, "documentation/src/lib/diagram-strings.ts");
-const SOURCE_LOCALE = "en";
-
-const ALL_DIAGRAM_SPECS: readonly DiagramSpec[] = [
-  ...ROOT_SPECS_A,
-  ...ROOT_SPECS_B,
-  ...ROOT_SPECS_C,
-  ...ROOT_SPECS_D,
-  ...ROOT_SPECS_E,
-  ...INSTALL_FRAMEWORK_SPECS,
-  ...INSTALL_BUNDLER_SPECS,
-];
-
-function loadLocaleMap(locale: string): Map<string, string> {
-  const filePath = path.join(LOCALES_DIR, `${locale}.json`);
-  const map = new Map<string, string>();
-  if (!fs.existsSync(filePath)) return map;
-  const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as {
-    messages?: Record<string, string>;
-    sources?: Record<string, string>;
-  };
-  for (const [id, source] of Object.entries(raw.sources ?? {})) {
-    const translated = raw.messages?.[id];
-    if (typeof translated === "string" && translated.length > 0) {
-      map.set(source, translated);
-    }
-  }
-  return map;
-}
-
-function listAvailableLocales(): string[] {
-  if (!fs.existsSync(LOCALES_DIR)) return [SOURCE_LOCALE];
-  const locales = fs
-    .readdirSync(LOCALES_DIR)
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => name.slice(0, -".json".length))
-    .toSorted();
-  return [SOURCE_LOCALE, ...locales.filter((locale) => locale !== SOURCE_LOCALE)];
-}
 
 /** Writes `documentation/src/lib/diagram-strings.ts` with `t()` calls for `i18n-works` extraction. */
 export function writeDiagramStringsFile(): string {
@@ -76,15 +29,13 @@ export function writeDiagramStringsFile(): string {
 }
 
 export interface RenderDocsPhotosOptions {
-  allLocales?: boolean;
   filters?: readonly string[];
   includeBrowse?: boolean;
   includeDiagrams?: boolean;
-  locales?: readonly string[];
 }
 
-/** Regenerates documentation diagram SVGs (and optionally localized variants & browse terminal SVGs). */
-export async function renderDocsPhotos(options: RenderDocsPhotosOptions = {}): Promise<string[]> {
+/** Regenerates source locale diagram SVGs (and optionally browse terminal SVGs). */
+export function renderDocsPhotos(options: RenderDocsPhotosOptions = {}): string[] {
   const includeDiagrams = options.includeDiagrams ?? true;
   const includeBrowse = options.includeBrowse ?? true;
   const filters = options.filters ?? [];
@@ -95,21 +46,11 @@ export async function renderDocsPhotos(options: RenderDocsPhotosOptions = {}): P
       filters.length === 0
         ? ALL_DIAGRAM_SPECS
         : ALL_DIAGRAM_SPECS.filter((spec) => filters.some((filter) => spec.filename.includes(filter)));
-    const targetLocales = options.allLocales === true ? listAvailableLocales() : (options.locales ?? [SOURCE_LOCALE]);
-
-    for (const locale of targetLocales) {
-      const isSource = locale === SOURCE_LOCALE;
-      const localeMap = isSource ? new Map<string, string>() : loadLocaleMap(locale);
-      const tr = (text: string): string => localeMap.get(text) ?? text;
-      const outBase = isSource ? OUTPUT_DIR : path.join(LOCALIZED_OUTPUT_DIR, locale);
-
-      for (const spec of specs) {
-        const localizedSpec = isSource ? spec : translateDiagramSpec(spec, tr);
-        const outPath = path.join(outBase, spec.filename.replace(/\.svg$/u, ".svg"));
-        fs.mkdirSync(path.dirname(outPath), { recursive: true });
-        fs.writeFileSync(outPath, buildDiagramSvg(localizedSpec, fs.readFileSync(LOGO_PATH, "utf8")), "utf8");
-        written.push(outPath);
-      }
+    for (const spec of specs) {
+      const outPath = path.join(OUTPUT_DIR, spec.filename.replace(/\.svg$/u, ".svg"));
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, buildDiagramSvg(spec, fs.readFileSync(LOGO_PATH, "utf8")), "utf8");
+      written.push(outPath);
     }
   }
 
@@ -119,4 +60,3 @@ export async function renderDocsPhotos(options: RenderDocsPhotosOptions = {}): P
 
   return written;
 }
-

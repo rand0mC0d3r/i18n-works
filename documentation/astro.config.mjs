@@ -1,6 +1,6 @@
 // @ts-check
-import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -170,6 +170,7 @@ function rewritePreviewBase(targetBase) {
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const previewsDir = path.join(fileURLToPath(dir), "previews");
+        if (!existsSync(previewsDir)) return;
         const stack = [previewsDir];
         while (stack.length > 0) {
           const current = stack.pop();
@@ -188,54 +189,6 @@ function rewritePreviewBase(targetBase) {
           }
         }
       },
-    },
-  };
-}
-
-const LOCALIZED_IMAGES_VIRTUAL_ID = "virtual:i18n-works-localized-images";
-const RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID = `\0${LOCALIZED_IMAGES_VIRTUAL_ID}`;
-
-async function collectSvgRelPaths(rootDir, prefix = "") {
-  if (!existsSync(rootDir)) return [];
-  const entries = await readdir(rootDir, { withFileTypes: true });
-  const results = [];
-  for (const entry of entries) {
-    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-    const full = path.join(rootDir, entry.name);
-    if (entry.isDirectory()) results.push(...(await collectSvgRelPaths(full, rel)));
-    else if (entry.name.toLowerCase().endsWith(".svg")) results.push(rel);
-  }
-  return results;
-}
-
-function localizedImagesPlugin() {
-  const assetsRoot = fileURLToPath(new URL("./src/assets/i18n-works", import.meta.url));
-  return {
-    name: "i18n-works-localized-images",
-    resolveId(id) {
-      if (id === LOCALIZED_IMAGES_VIRTUAL_ID) return RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID;
-      return undefined;
-    },
-    async load(id) {
-      if (id !== RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID) return undefined;
-      if (isSourceLocale) return "export const localizedByBaseSrc = new Map();\n";
-      const localeRoot = path.join(assetsRoot, "localized", activeLocale);
-      const relPaths = await collectSvgRelPaths(localeRoot);
-      const imports = [];
-      const entries = [];
-      let index = 0;
-      for (const relPath of relPaths) {
-        const basePath = path.join(assetsRoot, ...relPath.split("/"));
-        const localizedPath = path.join(localeRoot, ...relPath.split("/"));
-        if (!existsSync(basePath)) continue;
-        const baseId = `base${index}`;
-        const locId = `loc${index}`;
-        imports.push(`import ${baseId} from ${JSON.stringify(basePath.replaceAll("\\", "/"))};`);
-        imports.push(`import ${locId} from ${JSON.stringify(localizedPath.replaceAll("\\", "/"))};`);
-        entries.push(`  [${baseId}.src, ${locId}],`);
-        index += 1;
-      }
-      return `${imports.join("\n")}\nexport const localizedByBaseSrc = new Map([\n${entries.join("\n")}\n]);\n`;
     },
   };
 }
@@ -290,6 +243,7 @@ function generateAllLocalesSitemap() {
 
 // https://astro.build/config
 export default defineConfig({
+  cacheDir: path.join("./node_modules/.astro", activeLocale),
   site: siteUrl,
   base: basePrefix || "/",
   outDir,
@@ -515,6 +469,6 @@ export default defineConfig({
     generateAllLocalesSitemap(),
   ],
   vite: {
-    plugins: [i18nWorks(), localizedImagesPlugin()],
+    plugins: [i18nWorks()],
   },
 });

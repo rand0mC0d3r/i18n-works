@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,21 @@ import { generateDocumentationSitemap } from "./generate-sitemap.mjs";
 const docsRoot = fileURLToPath(new URL("..", import.meta.url));
 const distRoot = path.join(docsRoot, "dist");
 const astroBin = path.join(docsRoot, "node_modules", "astro", "bin", "astro.mjs");
+const sourceI18nDir = path.join(docsRoot, ".i18n-works");
+const localeBuildsDir = path.join(sourceI18nDir, "locale-builds");
+
+process.on("exit", () => {
+  rmSync(localeBuildsDir, { force: true, recursive: true });
+});
+
+function prepareLocaleI18nDirectory(locale) {
+  const targetDir = path.join(localeBuildsDir, locale);
+  rmSync(targetDir, { force: true, recursive: true });
+  mkdirSync(targetDir, { recursive: true });
+  cpSync(path.join(sourceI18nDir, "registry.json"), path.join(targetDir, "registry.json"));
+  cpSync(path.join(sourceI18nDir, "locales"), path.join(targetDir, "locales"), { recursive: true });
+  return path.relative(docsRoot, targetDir);
+}
 
 // Parse optional --concurrency=<n> flag and locale arguments.
 let concurrencyArg;
@@ -40,7 +55,8 @@ const envConcurrency = process.env.DOCS_BUILD_CONCURRENCY
   : undefined;
 const defaultConcurrency = Math.max(1, Math.min(4, os.availableParallelism() - 1));
 const parsedConcurrency = concurrencyArg ?? envConcurrency ?? defaultConcurrency;
-const concurrency = Number.isFinite(parsedConcurrency) && parsedConcurrency > 0 ? parsedConcurrency : defaultConcurrency;
+const concurrency =
+  Number.isFinite(parsedConcurrency) && parsedConcurrency > 0 ? parsedConcurrency : defaultConcurrency;
 
 /**
  * Runs `astro build` directly for a single locale without the `bun run` wrapper or `shell: true`.
@@ -50,6 +66,7 @@ const concurrency = Number.isFinite(parsedConcurrency) && parsedConcurrency > 0 
  * @returns {Promise<{ locale: string; durationMs: number; status: number }>}
  */
 function buildLocale(locale, { stream }) {
+  const i18nDirectory = prepareLocaleI18nDirectory(locale);
   const startedAt = performance.now();
   return new Promise((resolve) => {
     /** @type {string[]} */
@@ -60,6 +77,7 @@ function buildLocale(locale, { stream }) {
       env: {
         ...process.env,
         I18N_WORKS_LOCALE: locale,
+        I18N_WORKS_DIRECTORY: i18nDirectory,
         DOCS_SKIP_SITEMAP: "1",
         ASTRO_TELEMETRY_DISABLED: process.env.ASTRO_TELEMETRY_DISABLED ?? "1",
       },

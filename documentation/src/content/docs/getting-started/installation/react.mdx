@@ -4,13 +4,14 @@ description: Set up i18n-works in a React project with Vite. Add i18nWorks() bef
 icon: react
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import reactImg from "../../../../assets/i18n-works/installation/react.svg";
 
 <LightboxImage
-  src={reactImg}
+  diagramId="installation/react.svg"
+  
   alt={t("Four-step Hello World setup for React with i18n-works")}
   loading="eager"
 />

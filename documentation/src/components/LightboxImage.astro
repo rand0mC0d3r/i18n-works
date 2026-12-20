@@ -2,24 +2,27 @@
 import type { ImageMetadata } from "astro";
 import { t } from "virtual:i18n-works";
 
-import { resolveLocalizedImage } from "../lib/localized-image";
+import { getLocalizedDiagramSpec } from "../lib/localized-diagram-data";
 
 interface Props {
-  src: ImageMetadata;
+  diagramId?: string;
+  src?: ImageMetadata;
   alt: string;
   loading?: "eager" | "lazy";
   imageStyle?: string;
 }
 
-const { src, alt, loading = "lazy", imageStyle } = Astro.props;
-const resolvedSrc = await resolveLocalizedImage(src);
+const { diagramId, src, alt, loading = "lazy", imageStyle } = Astro.props;
+const localizedSpec = diagramId ? getLocalizedDiagramSpec(diagramId) : undefined;
+const diagramPlaceholder =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1344 756'%3E%3Crect width='1344' height='756' fill='%230b1017'/%3E%3C/svg%3E";
 const trimmedAlt = alt.trim();
 const label = trimmedAlt
   ? `${t("Open fullscreen image")}: ${trimmedAlt}`
   : t("Open fullscreen image");
 ---
 
-<i18n-lightbox-image>
+<i18n-lightbox-image data-diagram-spec={localizedSpec ? JSON.stringify(localizedSpec) : undefined}>
   <button
     type="button"
     class="lightbox-trigger"
@@ -27,7 +30,7 @@ const label = trimmedAlt
     aria-label={label}
   >
       <img
-      src={resolvedSrc.src}
+      src={localizedSpec ? diagramPlaceholder : src?.src}
       alt={alt}
       loading={loading}
       decoding="async"

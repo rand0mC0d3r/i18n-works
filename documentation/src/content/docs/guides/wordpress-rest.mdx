@@ -5,12 +5,15 @@ icon: server
 ---
 
 import { t } from "virtual:i18n-works";
-import wordpressRestImg from "../../../assets/i18n-works/wordpress-rest.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={wordpressRestImg}
-  alt={t("Three-stage WordPress REST integration: create REST client, query posts and pages, and localize app UI with i18n-works")}
+  diagramId="wordpress-rest.svg"
+  
+  alt={t(
+    "Three-stage WordPress REST integration: create REST client, query posts and pages, and localize app UI with i18n-works",
+  )}
   loading="eager"
 />
 

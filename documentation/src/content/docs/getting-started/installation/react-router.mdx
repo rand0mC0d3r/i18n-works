@@ -4,13 +4,14 @@ description: Set up i18n-works in a React Router 8 project. Add i18nWorks() befo
 icon: react-router
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import reactRouterImg from "../../../../assets/i18n-works/installation/react-router.svg";
 
 <LightboxImage
-  src={reactRouterImg}
+  diagramId="installation/react-router.svg"
+  
   alt={t("Four-step Hello World setup for React Router 8 with i18n-works")}
   loading="eager"
 />

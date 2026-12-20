@@ -4,13 +4,14 @@ description: Set up i18n-works in a Vue 3 project with Vite. Install the Vue Vit
 icon: vue
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import vueImg from "../../../../assets/i18n-works/installation/vue.svg";
 
 <LightboxImage
-  src={vueImg}
+  diagramId="installation/vue.svg"
+  
   alt={t("Four-step Hello World setup for Vue with i18n-works")}
   loading="eager"
 />

@@ -5,12 +5,15 @@ icon: star
 ---
 
 import { t } from "virtual:i18n-works";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
-import installationWithAiImg from "../../../assets/i18n-works/installation-with-ai.svg";
 
 <LightboxImage
-  src={installationWithAiImg}
-  alt={t("Four-step AI-assisted installation flow: paste prompt, pick locales, generate config and templates, then add your API key and build")}
+  diagramId="installation-with-ai.svg"
+  
+  alt={t(
+    "Four-step AI-assisted installation flow: paste prompt, pick locales, generate config and templates, then add your API key and build",
+  )}
   loading="eager"
 />
 

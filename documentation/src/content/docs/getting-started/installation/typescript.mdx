@@ -4,13 +4,14 @@ description: Set up i18n-works in a plain TypeScript project with Vite. No frame
 icon: typescript
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import typescriptImg from "../../../../assets/i18n-works/installation/typescript.svg";
 
 <LightboxImage
-  src={typescriptImg}
+  diagramId="installation/typescript.svg"
+  
   alt={t("Four-step Hello World setup for plain TypeScript with i18n-works")}
   loading="eager"
 />

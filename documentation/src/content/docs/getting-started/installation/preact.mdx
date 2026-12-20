@@ -4,13 +4,14 @@ description: Set up i18n-works in a Preact project with Vite. Use preact 10.5.2 
 icon: preact
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import preactImg from "../../../../assets/i18n-works/installation/preact.svg";
 
 <LightboxImage
-  src={preactImg}
+  diagramId="installation/preact.svg"
+  
   alt={t("Four-step Hello World setup for Preact with i18n-works")}
   loading="eager"
 />

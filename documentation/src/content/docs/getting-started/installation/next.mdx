@@ -6,13 +6,14 @@ icon: next
 
 import { TabItem, Tabs } from "@astrojs/starlight/components";
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import nextImg from "../../../../assets/i18n-works/installation/next.svg";
 
 <LightboxImage
-  src={nextImg}
+  diagramId="installation/next.svg"
+  
   alt={t("Four-step Hello World setup for Next.js with i18n-works")}
   loading="eager"
 />

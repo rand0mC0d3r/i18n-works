@@ -5,12 +5,15 @@ icon: translate
 ---
 
 import { t } from "virtual:i18n-works";
-import translateImg from "../../../assets/i18n-works/translate.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={translateImg}
-  alt={t("Four-step translation phase: diffing sources, batching to providers, validating placeholders and ICU syntax, and storing locale JSON catalogues")}
+  diagramId="translate.svg"
+  
+  alt={t(
+    "Four-step translation phase: diffing sources, batching to providers, validating placeholders and ICU syntax, and storing locale JSON catalogues",
+  )}
   loading="eager"
 />
 

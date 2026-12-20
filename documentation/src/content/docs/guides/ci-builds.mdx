@@ -5,11 +5,12 @@ icon: server
 ---
 
 import { t } from "virtual:i18n-works";
-import ciBuildsImg from "../../../assets/i18n-works/ci-builds.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={ciBuildsImg}
+  diagramId="ci-builds.svg"
+  
   alt={t("Parallel CI matrix building one localized bundle per locale with i18n-works")}
   loading="eager"
 />

@@ -4,15 +4,17 @@ description: What i18n-works does, the helpers it exposes, and how the four buil
 icon: information
 ---
 
-import { t } from "virtual:i18n-works";
 import { Aside } from "@astrojs/starlight/components";
+import { t } from "virtual:i18n-works";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
-import flowImg from "../../../assets/i18n-works/flow.svg";
 
 **{t("Build/Run-time localization for")} `t()` {t("strings.")}** {t("Wrap user-facing copy in")} `t("...")` {t("imported from")} `virtual:i18n-works`. {t("The compiler extracts each string, gives it a stable ID, and can translate it with an AI provider. Bonus:")} `tauto()` {t("and")} `tpick()` {t("helpers for context-aware and conditional translations.")}
 
 <Aside type="caution" title={t("Beta")}>
-{t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](../../reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
+  {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [
+  {t("known limitations")}](../../reference/known-limitations/){" "}
+  {t("before shipping to production. Pin the version while in beta.")}
 </Aside>
 
 <h2 id="tldr">{t("TL;DR")}</h2>
@@ -66,7 +68,8 @@ tpick(
 <h2 id="overview">{t("Overview")}</h2>
 
 <LightboxImage
-  src={flowImg}
+  diagramId="flow.svg"
+  
   alt={t("Flow from source strings through extract, identify, translate and transform to the delivery bundles")}
   loading="eager"
 />

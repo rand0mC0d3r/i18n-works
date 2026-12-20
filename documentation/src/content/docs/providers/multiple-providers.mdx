@@ -5,11 +5,12 @@ icon: random
 ---
 
 import { t } from "virtual:i18n-works";
-import providerFallbackImg from "../../../assets/i18n-works/provider-fallback.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={providerFallbackImg}
+  diagramId="provider-fallback.svg"
+  
   alt={t("Multi-provider per-batch failover flow in i18n-works")}
   loading="eager"
 />
@@ -18,12 +19,12 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 
 {t("Instead of writing")} `env.X ? new Provider(...) : undefined` {t("for each service, use the helpers exported from the package. Each returns")} `undefined` {t("when its credentials are missing, so the entry is skipped. They take values, not environment names, so the library still reads no environment variables and never receives the whole")} `env` {t("object: you pick the keys and pass only those values.")}
 
-| {t("Helper")} | {t("Enum")} | {t("Enabled by")} | {t("Returns")} |
-| --- | --- | --- | --- |
-| `hosted(HostedService.X, apiKey, model?)` | `HostedService` ({t("Anthropic and Gemini included")}) | `apiKey` | `AnthropicProvider`, `GeminiProvider`, {t("or")} `OpenAICompatibleProvider` |
-| `local(LocalService.X, model, baseURL?)` | `LocalService` | `model` ({t("you have loaded it")}) | `OpenAICompatibleProvider` |
-| `hostedFromEnv(HostedService.X, { apiKey, model })` | `HostedService` | `apiKey` | {t("Same as")} `hosted` |
-| `localFromEnv(LocalService.X, { model, baseURL })` | `LocalService` | `model` | {t("Same as")} `local` |
+| {t("Helper")}                                       | {t("Enum")}                                            | {t("Enabled by")}                   | {t("Returns")}                                                              |
+| --------------------------------------------------- | ------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------- |
+| `hosted(HostedService.X, apiKey, model?)`           | `HostedService` ({t("Anthropic and Gemini included")}) | `apiKey`                            | `AnthropicProvider`, `GeminiProvider`, {t("or")} `OpenAICompatibleProvider` |
+| `local(LocalService.X, model, baseURL?)`            | `LocalService`                                         | `model` ({t("you have loaded it")}) | `OpenAICompatibleProvider`                                                  |
+| `hostedFromEnv(HostedService.X, { apiKey, model })` | `HostedService`                                        | `apiKey`                            | {t("Same as")} `hosted`                                                     |
+| `localFromEnv(LocalService.X, { model, baseURL })`  | `LocalService`                                         | `model`                             | {t("Same as")} `local`                                                      |
 
 {t("The")} `*FromEnv` {t("helpers are")} `hosted` {t("and")} `local` {t("with the values passed as an object, so you can pass only the variables you read.")}
 

@@ -4,13 +4,14 @@ description: Set up i18n-works for native Web Components with Vite. No framework
 icon: web-components
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import webComponentsImg from "../../../../assets/i18n-works/installation/web-components.svg";
 
 <LightboxImage
-  src={webComponentsImg}
+  diagramId="installation/web-components.svg"
+  
   alt={t("Four-step Hello World setup for Web Components with i18n-works")}
   loading="eager"
 />

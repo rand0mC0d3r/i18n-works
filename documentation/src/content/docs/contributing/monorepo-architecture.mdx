@@ -5,12 +5,15 @@ icon: setting
 ---
 
 import { t } from "virtual:i18n-works";
-import packagesArchitectureImg from "../../../assets/i18n-works/packages-architecture.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={packagesArchitectureImg}
-  alt={t("Modular architecture of the 15 i18n-works npm packages across umbrella bundler subpaths, shared engine, framework integrations and CMS integrations")}
+  diagramId="packages-architecture.svg"
+  
+  alt={t(
+    "Modular architecture of the 15 i18n-works npm packages across umbrella bundler subpaths, shared engine, framework integrations and CMS integrations",
+  )}
   loading="eager"
 />
 
@@ -18,23 +21,23 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 
 <h2 id="workspace-layout">{t("Workspace layout")}</h2>
 
-| {t("Directory")} | {t("Role")} |
-| --- | --- |
-| `package.json` ({t("root")}) | {t("Private monorepo coordinator")} (`"private": true`, {t("no")} `"version"`). {t("Holds workspace scripts, hoisted build/lint/test tools and repo-wide dev dependencies.")} |
-| `packages/i18n-works/` | {t("The published")} `i18n-works` {t("umbrella package")} (`./compiler`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./client`, `./cli`). |
-| `packages/build/` | {t("Bundler-agnostic build orchestration")} (`Syncer`, `BundlerRunner`, {t("config loaders, optional adapter discovery, runtime resolution and")} `virtual:i18n-works` {t("codegen")}). |
-| `packages/core/` | {t("Zero-internal-dependency engine: registries, catalogues, options")} (`defineConfig`, `validateOptions`), {t("locales and shared types.")} |
-| `packages/runtime/` | {t("Zero-internal-dependency browser runtime")} (`es2022`, {t("browser-isolated TypeScript build")}) {t("and single-source")} `client.d.ts`. |
-| `packages/compiler/` | {t("Source parser")} (`oxc-parser`), {t("message extraction, source transforms and adapter contract.")} |
-| `packages/providers/` | {t("Hosted, local and fallback AI translation providers and response schemas.")} |
-| `packages/unplugin/` | {t("Thin")} `unplugin` {t("hook adapter delegating orchestration to")} `@i18n-works/build`. |
-| `packages/cli/` | {t("Interactive")} `browse`, `prune`, `stats` {t("and")} `translate` {t("CLI and programmatic API (depends on")} `@i18n-works/build`, {t("no")} `unplugin`). |
-| `packages/{svelte,vue,astro,analog}/` | {t("Optional framework source/template adapters")} (`@i18n-works/analog` {t("also exports")} `./client`). |
-| `packages/{next,parcel}/` | {t("Dedicated integrations for Next.js (Turbopack + webpack) and Parcel 2 (both export")} `./client`). |
-| `packages/cms-wordpress/` | {t("Standalone browser-safe WordPress REST client")} (`es2022`, {t("browser-isolated TypeScript build")}). |
-| `scripts/tsdown.config.ts` | {t("Single shared")} `tsdown` {t("build configuration used by all fifteen packages.")} |
-| `documentation/` | {t("Astro + Starlight documentation site (managed with Bun, excluded from root workspace builds).")} |
-| `examples/` | {t("Standalone framework and bundler example apps pointing at")} `file:../../packages/i18n-works`. |
+| {t("Directory")}                      | {t("Role")}                                                                                                                                                                             |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json` ({t("root")})          | {t("Private monorepo coordinator")} (`"private": true`, {t("no")} `"version"`). {t("Holds workspace scripts, hoisted build/lint/test tools and repo-wide dev dependencies.")}           |
+| `packages/i18n-works/`                | {t("The published")} `i18n-works` {t("umbrella package")} (`./compiler`, `./vite`, `./esbuild`, `./rollup`, `./webpack`, `./rspack`, `./bun`, `./runtime`, `./client`, `./cli`).        |
+| `packages/build/`                     | {t("Bundler-agnostic build orchestration")} (`Syncer`, `BundlerRunner`, {t("config loaders, optional adapter discovery, runtime resolution and")} `virtual:i18n-works` {t("codegen")}). |
+| `packages/core/`                      | {t("Zero-internal-dependency engine: registries, catalogues, options")} (`defineConfig`, `validateOptions`), {t("locales and shared types.")}                                           |
+| `packages/runtime/`                   | {t("Zero-internal-dependency browser runtime")} (`es2022`, {t("browser-isolated TypeScript build")}) {t("and single-source")} `client.d.ts`.                                            |
+| `packages/compiler/`                  | {t("Source parser")} (`oxc-parser`), {t("message extraction, source transforms and adapter contract.")}                                                                                 |
+| `packages/providers/`                 | {t("Hosted, local and fallback AI translation providers and response schemas.")}                                                                                                        |
+| `packages/unplugin/`                  | {t("Thin")} `unplugin` {t("hook adapter delegating orchestration to")} `@i18n-works/build`.                                                                                             |
+| `packages/cli/`                       | {t("Interactive")} `browse`, `prune`, `stats` {t("and")} `translate` {t("CLI and programmatic API (depends on")} `@i18n-works/build`, {t("no")} `unplugin`).                            |
+| `packages/{svelte,vue,astro,analog}/` | {t("Optional framework source/template adapters")} (`@i18n-works/analog` {t("also exports")} `./client`).                                                                               |
+| `packages/{next,parcel}/`             | {t("Dedicated integrations for Next.js (Turbopack + webpack) and Parcel 2 (both export")} `./client`).                                                                                  |
+| `packages/cms-wordpress/`             | {t("Standalone browser-safe WordPress REST client")} (`es2022`, {t("browser-isolated TypeScript build")}).                                                                              |
+| `scripts/tsdown.config.ts`            | {t("Single shared")} `tsdown` {t("build configuration used by all fifteen packages.")}                                                                                                  |
+| `documentation/`                      | {t("Astro + Starlight documentation site (managed with Bun, excluded from root workspace builds).")}                                                                                    |
+| `examples/`                           | {t("Standalone framework and bundler example apps pointing at")} `file:../../packages/i18n-works`.                                                                                      |
 
 <h2 id="dependency-rules">{t("Dependency rules")}</h2>
 

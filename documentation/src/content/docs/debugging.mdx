@@ -5,11 +5,12 @@ icon: magnifier
 ---
 
 import { t } from "virtual:i18n-works";
-import debuggingImg from "../../assets/i18n-works/debugging.svg";
+
 import LightboxImage from "../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={debuggingImg}
+  diagramId="debugging.svg"
+  
   alt={t("Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view")}
   loading="eager"
 />

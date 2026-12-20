@@ -50,4 +50,4 @@ After changing browse output, keybindings, colours, columns, or views, update fi
 
 ### Regenerating diagrams
 
-Update the matching spec under `../scripts/docs-photos/` when documented flows, providers, options, or framework setups change. Run `bun run docs:diagram-photos` for source locale diagrams and `bun run docs:diagram-photos:locales` for all localized variants. Run `bun run docs:photos` to regenerate diagrams and browse terminal SVGs together. Verify with `bun run build` in this folder.
+Update the matching spec under `../scripts/docs-photos/` when documented flows, providers, options, or framework setups change. Run `bun run docs:diagram-photos` for source locale diagrams. The browser renders translated diagrams from the shared specs and locale strings at runtime; no locale-specific SVG files are generated. Run `bun run docs:photos` to regenerate diagrams and browse terminal SVGs together. Verify with `bun run build` in this folder.

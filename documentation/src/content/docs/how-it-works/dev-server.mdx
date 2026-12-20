@@ -5,11 +5,12 @@ icon: laptop
 ---
 
 import { t } from "virtual:i18n-works";
-import devServerImg from "../../../assets/i18n-works/dev-server.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={devServerImg}
+  diagramId="dev-server.svg"
+  
   alt={t("Four-step incremental HMR update flow in the i18n-works dev server")}
   loading="eager"
 />

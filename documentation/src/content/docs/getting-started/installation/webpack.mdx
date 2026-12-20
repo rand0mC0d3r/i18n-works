@@ -4,13 +4,14 @@ description: Set up i18n-works in a project that builds with webpack. Add the i1
 icon: webpack
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import webpackImg from "../../../../assets/i18n-works/installation/webpack.svg";
 
 <LightboxImage
-  src={webpackImg}
+  diagramId="installation/webpack.svg"
+  
   alt={t("Four-step Hello World setup for webpack with i18n-works")}
   loading="eager"
 />

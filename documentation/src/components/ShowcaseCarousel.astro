@@ -1,13 +1,5 @@
 ---
-import type { ImageMetadata } from "astro";
 import { t } from "virtual:i18n-works";
-
-import browseCliImg from "../assets/i18n-works/browse-cli.svg";
-import deliveryModesImg from "../assets/i18n-works/delivery-modes.svg";
-import devServerImg from "../assets/i18n-works/dev-server.svg";
-import flowImg from "../assets/i18n-works/flow.svg";
-import providerFallbackImg from "../assets/i18n-works/provider-fallback.svg";
-import writingStringsImg from "../assets/i18n-works/writing-strings.svg";
 import LightboxImage from "./LightboxImage.astro";
 
 interface SlideItem {
@@ -16,7 +8,7 @@ interface SlideItem {
   summary: string;
   href: string;
   linkLabel: string;
-  image: ImageMetadata;
+  diagramId: string;
   alt: string;
 }
 
@@ -29,7 +21,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./how-it-works/overview/",
     linkLabel: t("How the pipeline works"),
-    image: flowImg,
+    diagramId: "flow.svg",
     alt: t("Four-phase i18n-works translation pipeline: Extract, Identify, Translate, and Transform"),
   },
   {
@@ -40,7 +32,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./how-it-works/writing-strings/",
     linkLabel: t("Writing strings guide"),
-    image: writingStringsImg,
+    diagramId: "writing-strings.svg",
     alt: t("Four string translation helpers in i18n-works: t(), tt(), tauto(), and tpick()"),
   },
   {
@@ -51,7 +43,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./guides/delivery-modes/",
     linkLabel: t("Compare delivery modes"),
-    image: deliveryModesImg,
+    diagramId: "delivery-modes.svg",
     alt: t("Comparison of build delivery and runtime delivery modes in i18n-works"),
   },
   {
@@ -62,7 +54,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./providers/multiple-providers/",
     linkLabel: t("Explore provider chains"),
-    image: providerFallbackImg,
+    diagramId: "provider-fallback.svg",
     alt: t("Multi-provider translation setup with primary provider and automatic fallback chain"),
   },
   {
@@ -73,7 +65,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./how-it-works/dev-server/",
     linkLabel: t("Dev server workflow"),
-    image: devServerImg,
+    diagramId: "dev-server.svg",
     alt: t("Four-step incremental HMR update flow in the i18n-works dev server"),
   },
   {
@@ -84,7 +76,7 @@ const SLIDES: SlideItem[] = [
     ),
     href: "./maintenance/browse-cli/",
     linkLabel: t("Explore the CLI"),
-    image: browseCliImg,
+    diagramId: "browse-cli.svg",
     alt: t("Interactive terminal view of npx i18n-works browse showing side-by-side translations and keybindings"),
   },
 ];
@@ -172,7 +164,7 @@ const total = SLIDES.length;
           >
             <div class="slide-media">
               <LightboxImage
-                src={slide.image}
+                diagramId={slide.diagramId}
                 alt={slide.alt}
                 loading={index === 0 ? "eager" : "lazy"}
                 imageStyle={"max-height: unset"}

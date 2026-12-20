@@ -5,12 +5,15 @@ icon: padlock
 ---
 
 import { t } from "virtual:i18n-works";
-import reliabilityImg from "../../assets/i18n-works/reliability.svg";
+
 import LightboxImage from "../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={reliabilityImg}
-  alt={t("Six reliability safeguards in i18n-works: batching and retries, placeholder checks, partial failure handling, atomic writes, log privacy, and incremental caching")}
+  diagramId="reliability.svg"
+  
+  alt={t(
+    "Six reliability safeguards in i18n-works: batching and retries, placeholder checks, partial failure handling, atomic writes, log privacy, and incremental caching",
+  )}
   loading="eager"
 />
 

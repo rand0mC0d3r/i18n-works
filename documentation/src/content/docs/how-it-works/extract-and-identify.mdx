@@ -5,11 +5,12 @@ icon: magnifier
 ---
 
 import { t } from "virtual:i18n-works";
-import extractAndIdentifyImg from "../../../assets/i18n-works/extract-and-identify.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={extractAndIdentifyImg}
+  diagramId="extract-and-identify.svg"
+  
   alt={t("Extract and persistent message identity lifecycle in i18n-works")}
   loading="eager"
 />

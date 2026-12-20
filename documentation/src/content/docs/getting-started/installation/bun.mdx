@@ -4,13 +4,14 @@ description: Set up i18n-works in a project that builds with Bun.build. Add the 
 icon: bun
 ---
 
-import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import { t } from "virtual:i18n-works";
+
+import ExamplePreview from "../../../../components/ExamplePreview.astro";
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import bunImg from "../../../../assets/i18n-works/installation/bun.svg";
 
 <LightboxImage
-  src={bunImg}
+  diagramId="installation/bun.svg"
+  
   alt={t("Four-step Hello World setup for Bun with i18n-works")}
   loading="eager"
 />

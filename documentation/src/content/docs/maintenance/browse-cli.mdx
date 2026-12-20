@@ -5,17 +5,20 @@ icon: window
 ---
 
 import { t } from "virtual:i18n-works";
-import browseCliImg from "../../../assets/i18n-works/browse-cli.svg";
-import browseLanguagesImg from "../../../assets/i18n-works/browse/languages.svg";
-import browseForceTranslateImg from "../../../assets/i18n-works/browse/force-translate.svg";
+
 import browseCompareImg from "../../../assets/i18n-works/browse/compare.svg";
 import browseCostsImg from "../../../assets/i18n-works/browse/costs.svg";
+import browseForceTranslateImg from "../../../assets/i18n-works/browse/force-translate.svg";
+import browseLanguagesImg from "../../../assets/i18n-works/browse/languages.svg";
 import browseListCiImg from "../../../assets/i18n-works/browse/list-ci.svg";
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={browseCliImg}
-  alt={t("Interactive terminal view of npx i18n-works browse showing side-by-side translations, message details, and keybindings")}
+  diagramId="browse-cli.svg"
+  
+  alt={t(
+    "Interactive terminal view of npx i18n-works browse showing side-by-side translations, message details, and keybindings",
+  )}
   loading="eager"
 />
 
@@ -31,18 +34,20 @@ bun run browse -- --directory .i18n-works --list   # print languages, no termina
 bun run browse -- --directory .i18n-works --list --json   # stats report for CI
 ```
 
-| {t("Option")} | {t("Default")} | {t("Description")} |
-| --- | --- | --- |
-| `--directory` | `.i18n-works` | {t("Folder to read.")} |
-| `--source-locale` | `en` | {t("Language shown on the right when a comparison opens, and marked source. Excluded from the stats.")} |
-| `--list` | {t("off")} | {t("Prints the registry totals, each language with its progress and coverage, and exits.")} |
-| `--json` | {t("off")} | {t("With")} `--list`, {t("prints the full stats report as JSON, including the missing, outdated and orphaned IDs per locale.")} |
+| {t("Option")}     | {t("Default")} | {t("Description")}                                                                                                              |
+| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--directory`     | `.i18n-works`  | {t("Folder to read.")}                                                                                                          |
+| `--source-locale` | `en`           | {t("Language shown on the right when a comparison opens, and marked source. Excluded from the stats.")}                         |
+| `--list`          | {t("off")}     | {t("Prints the registry totals, each language with its progress and coverage, and exits.")}                                     |
+| `--json`          | {t("off")}     | {t("With")} `--list`, {t("prints the full stats report as JSON, including the missing, outdated and orphaned IDs per locale.")} |
 
 <h2 id="language-list">{t("Language list")}</h2>
 
 <LightboxImage
   src={browseLanguagesImg}
-  alt={t("Terminal screenshot of npx i18n-works browse language list showing registry totals, component breakdown, start-up prune summary, and per-locale coverage")}
+  alt={t(
+    "Terminal screenshot of npx i18n-works browse language list showing registry totals, component breakdown, start-up prune summary, and per-locale coverage",
+  )}
 />
 
 {t("The language list shows, when a")} `registry.json` {t("exists, the registry totals (entries, active and orphaned, and average coverage across locales) and the active entries per component. Each translated language then shows its coverage of the active entries, with its missing, outdated and orphaned counts. Without a registry the list shows only the translated counts.")} `--json` {t("without")} `--list` {t("is ignored.")}
@@ -60,7 +65,9 @@ bun run browse -- --directory .i18n-works --list --json   # stats report for CI
 
 <LightboxImage
   src={browseCompareImg}
-  alt={t("Terminal screenshot of npx i18n-works browse side-by-side comparison showing two locales, missing translations, message registry details, and a numbered source code preview")}
+  alt={t(
+    "Terminal screenshot of npx i18n-works browse side-by-side comparison showing two locales, missing translations, message registry details, and a numbered source code preview",
+  )}
 />
 
 {t("Keys in the comparison: ←/→ change the left language, Tab and Shift+Tab change the right one, ↑/↓ move one message, PgUp/PgDn move ten, Home/End jump, Esc or Backspace return to the list,")} `p` {t("toggles the details pane,")} `q` {t("quits.")}
@@ -71,7 +78,9 @@ bun run browse -- --directory .i18n-works --list --json   # stats report for CI
 
 <LightboxImage
   src={browseCostsImg}
-  alt={t("Terminal screenshot of the npx i18n-works browse costs view showing total calls, token counts, estimated USD spend per model, and monthly UTC breakdown")}
+  alt={t(
+    "Terminal screenshot of the npx i18n-works browse costs view showing total calls, token counts, estimated USD spend per model, and monthly UTC breakdown",
+  )}
 />
 
 {t("The costs view")} (`c`) {t("summarises the calls recorded in the")} `costs` {t("object of")} `registry.json`, {t("which needs the")} `costs` {t("option to be enabled. It shows the totals (calls, input and output tokens, cost), a table per model with its calls, tokens and cost, and a table per month. Months are UTC, taken from the time of each call. A call without a known price still counts toward calls and tokens, and the cost shows as")} `+N unpriced`. {t("When every call is unpriced, the cost shows as")} `unknown`. {t("Use ↑/↓ and PgUp/PgDn to scroll, and Esc or Backspace to return to the list. The view is read-only. Without recorded calls it shows a hint to enable the")} `costs` {t("option.")}

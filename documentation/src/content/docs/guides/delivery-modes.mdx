@@ -5,11 +5,12 @@ icon: cloud-download
 ---
 
 import { t } from "virtual:i18n-works";
-import deliveryModesImg from "../../../assets/i18n-works/delivery-modes.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
-  src={deliveryModesImg}
+  diagramId="delivery-modes.svg"
+  
   alt={t("Comparison of build delivery and runtime delivery modes in i18n-works")}
   loading="eager"
 />
@@ -23,12 +24,12 @@ flowchart TD
     r --> rout["One bundle, switch with setLocale()"]
 ```
 
-| | `build` ({t("default")}) | `runtime` |
-| --- | --- | --- |
-| {t("Bundles")} | {t("One per locale")} | {t("One for all locales")} |
-| {t("Locale chosen")} | {t("At build time")} (`locale` {t("or")} `I18N_WORKS_LOCALE`) | {t("In the browser")} (`setLocale()`) |
-| {t("Only the chosen locale is translated")} | {t("Yes, when a locale is set explicitly")} | {t("No, all configured locales")} |
-| {t("Unknown locale")} | {t("Fails the build")} | — |
+|                                             | `build` ({t("default")})                                      | `runtime`                             |
+| ------------------------------------------- | ------------------------------------------------------------- | ------------------------------------- |
+| {t("Bundles")}                              | {t("One per locale")}                                         | {t("One for all locales")}            |
+| {t("Locale chosen")}                        | {t("At build time")} (`locale` {t("or")} `I18N_WORKS_LOCALE`) | {t("In the browser")} (`setLocale()`) |
+| {t("Only the chosen locale is translated")} | {t("Yes, when a locale is set explicitly")}                   | {t("No, all configured locales")}     |
+| {t("Unknown locale")}                       | {t("Fails the build")}                                        | —                                     |
 
 {t("For shipped browser bundle sizes and")} `dist/` {t("footprint across bundlers and frameworks, see")} [{t("Dist & bundle footprint")}](../../reference/dist-footprint/).
 

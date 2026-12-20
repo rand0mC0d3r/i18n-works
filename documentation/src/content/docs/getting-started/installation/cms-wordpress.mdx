@@ -5,11 +5,12 @@ icon: wordpress
 ---
 
 import { t } from "virtual:i18n-works";
+
 import LightboxImage from "../../../../components/LightboxImage.astro";
-import cmsWordpressImg from "../../../../assets/i18n-works/installation/cms-wordpress.svg";
 
 <LightboxImage
-  src={cmsWordpressImg}
+  diagramId="installation/cms-wordpress.svg"
+  
   alt={t("Four-step setup for reading WordPress REST content alongside i18n-works")}
   loading="eager"
 />

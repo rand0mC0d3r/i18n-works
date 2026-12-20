@@ -5,13 +5,14 @@ icon: list-format
 ---
 
 import { t } from "virtual:i18n-works";
-import localesImg from "../../../assets/i18n-works/locales.svg";
+
 import LightboxImage from "../../../components/LightboxImage.astro";
 
 {t("Groups from the")} `locales` {t("export replace long lists of codes. Spread them into")} `locales`, {t("and add any extra codes next to them:")}
 
 <LightboxImage
-  src={localesImg}
+  diagramId="locales.svg"
+  
   alt={t("26 ready-made locale groups in i18n-works")}
   loading="eager"
 />
@@ -46,31 +47,31 @@ export default {
 };
 ```
 
-| {t("Group")} | {t("Languages")} |
-| --- | --- |
-| `EU` | {t("23 official EU languages")} |
-| `EUROPE` | `EU` {t("plus Norwegian, Icelandic, Albanian, Bosnian, Macedonian, Serbian, Ukrainian, Russian, Belarusian, Catalan")} |
-| `NORDIC` | {t("Danish, Finnish, Icelandic, Norwegian, Swedish")} |
-| `BALTIC` | {t("Estonian, Latvian, Lithuanian")} |
-| `BALKANS` | {t("Albanian, Bosnian, Bulgarian, Croatian, Greek, Macedonian, Romanian, Serbian, Slovenian")} |
-| `BENELUX` | {t("Dutch, French, Luxembourgish")} |
-| `EAST_ASIA` | {t("Chinese, Japanese, Korean, Mongolian")} |
-| `SOUTH_ASIA` | {t("Hindi, Bengali, Urdu, Punjabi, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Nepali, Sinhala")} |
-| `SOUTHEAST_ASIA` | {t("Indonesian, Malay, Burmese, Khmer, Lao, Filipino, Thai, Vietnamese")} |
-| `CENTRAL_ASIA` | {t("Kazakh, Kyrgyz, Tajik, Turkmen, Uzbek")} |
-| `CAUCASUS` | {t("Armenian, Azerbaijani, Georgian")} |
-| `ASIA` | `EAST_ASIA`, `SOUTH_ASIA`, `SOUTHEAST_ASIA`, `CENTRAL_ASIA`, `CAUCASUS` |
-| `MIDDLE_EAST` | {t("Arabic, Persian, Hebrew, Turkish, Kurdish")} |
-| `AFRICA` | {t("Arabic, French, Portuguese, Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Xhosa, Afrikaans, Somali, Kinyarwanda, Wolof")} |
-| `NORTH_AMERICA` | {t("English, French, Spanish")} |
-| `CENTRAL_AMERICA_CARIBBEAN` | {t("Spanish, English, French, Haitian Creole, Dutch")} |
-| `SOUTH_AMERICA` | {t("Spanish, Portuguese, Quechua, Guarani, Aymara")} |
-| `AMERICAS` | `NORTH_AMERICA`, `CENTRAL_AMERICA_CARIBBEAN`, `SOUTH_AMERICA` |
-| `OCEANIA` | {t("English, Maori, Samoan, Tongan")} |
-| `ASEAN` | `SOUTHEAST_ASIA` {t("languages plus English (working language)")} |
-| `MERCOSUR` | {t("Spanish, Portuguese, Guarani")} |
-| `GCC` | {t("Arabic, English")} |
-| `CIS` | {t("Russian, Belarusian, Armenian, Azerbaijani, Kazakh, Kyrgyz, Tajik, Uzbek")} |
-| `G7` | {t("English, French, German, Italian, Japanese")} |
-| `FRANCOPHONE` | {t("French, Haitian Creole, Wolof, Lingala, Kinyarwanda")} |
-| `WORLDWIDE_POPULAR` | {t("The 17 languages with the most speakers worldwide, including English, Chinese, Hindi, Spanish, and Arabic")} |
+| {t("Group")}                | {t("Languages")}                                                                                                             |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `EU`                        | {t("23 official EU languages")}                                                                                              |
+| `EUROPE`                    | `EU` {t("plus Norwegian, Icelandic, Albanian, Bosnian, Macedonian, Serbian, Ukrainian, Russian, Belarusian, Catalan")}       |
+| `NORDIC`                    | {t("Danish, Finnish, Icelandic, Norwegian, Swedish")}                                                                        |
+| `BALTIC`                    | {t("Estonian, Latvian, Lithuanian")}                                                                                         |
+| `BALKANS`                   | {t("Albanian, Bosnian, Bulgarian, Croatian, Greek, Macedonian, Romanian, Serbian, Slovenian")}                               |
+| `BENELUX`                   | {t("Dutch, French, Luxembourgish")}                                                                                          |
+| `EAST_ASIA`                 | {t("Chinese, Japanese, Korean, Mongolian")}                                                                                  |
+| `SOUTH_ASIA`                | {t("Hindi, Bengali, Urdu, Punjabi, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Nepali, Sinhala")}                  |
+| `SOUTHEAST_ASIA`            | {t("Indonesian, Malay, Burmese, Khmer, Lao, Filipino, Thai, Vietnamese")}                                                    |
+| `CENTRAL_ASIA`              | {t("Kazakh, Kyrgyz, Tajik, Turkmen, Uzbek")}                                                                                 |
+| `CAUCASUS`                  | {t("Armenian, Azerbaijani, Georgian")}                                                                                       |
+| `ASIA`                      | `EAST_ASIA`, `SOUTH_ASIA`, `SOUTHEAST_ASIA`, `CENTRAL_ASIA`, `CAUCASUS`                                                      |
+| `MIDDLE_EAST`               | {t("Arabic, Persian, Hebrew, Turkish, Kurdish")}                                                                             |
+| `AFRICA`                    | {t("Arabic, French, Portuguese, Swahili, Amharic, Hausa, Yoruba, Igbo, Zulu, Xhosa, Afrikaans, Somali, Kinyarwanda, Wolof")} |
+| `NORTH_AMERICA`             | {t("English, French, Spanish")}                                                                                              |
+| `CENTRAL_AMERICA_CARIBBEAN` | {t("Spanish, English, French, Haitian Creole, Dutch")}                                                                       |
+| `SOUTH_AMERICA`             | {t("Spanish, Portuguese, Quechua, Guarani, Aymara")}                                                                         |
+| `AMERICAS`                  | `NORTH_AMERICA`, `CENTRAL_AMERICA_CARIBBEAN`, `SOUTH_AMERICA`                                                                |
+| `OCEANIA`                   | {t("English, Maori, Samoan, Tongan")}                                                                                        |
+| `ASEAN`                     | `SOUTHEAST_ASIA` {t("languages plus English (working language)")}                                                            |
+| `MERCOSUR`                  | {t("Spanish, Portuguese, Guarani")}                                                                                          |
+| `GCC`                       | {t("Arabic, English")}                                                                                                       |
+| `CIS`                       | {t("Russian, Belarusian, Armenian, Azerbaijani, Kazakh, Kyrgyz, Tajik, Uzbek")}                                              |
+| `G7`                        | {t("English, French, German, Italian, Japanese")}                                                                            |
+| `FRANCOPHONE`               | {t("French, Haitian Creole, Wolof, Lingala, Kinyarwanda")}                                                                   |
+| `WORLDWIDE_POPULAR`         | {t("The 17 languages with the most speakers worldwide, including English, Chinese, Hindi, Spanish, and Arabic")}             |
