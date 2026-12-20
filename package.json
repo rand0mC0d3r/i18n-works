@@ -20,6 +20,8 @@
     "check:examples": "bun run build:examples && bun run typecheck:examples",
     "docs:browse-photos": "bun -e 'import { renderBrowsePhotos } from \"./packages/cli/scripts/render-browse-photos.ts\"; await renderBrowsePhotos()'",
     "docs:diagram-photos": "bun -e 'import { renderDocsPhotos } from \"./scripts/docs-photos/render.ts\"; await renderDocsPhotos({ includeBrowse: false })'",
+    "docs:diagram-photos:locales": "bun -e 'import { renderDocsPhotos } from \"./scripts/docs-photos/render.ts\"; await renderDocsPhotos({ allLocales: true, includeBrowse: false })'",
+    "docs:diagram-strings": "bun -e 'import { writeDiagramStringsFile } from \"./scripts/docs-photos/render.ts\"; console.log(writeDiagramStringsFile())'",
     "docs:perf": "node --input-type=module -e 'import { writePerformanceEvidenceData } from \"./scripts/previews/performance-evidence.ts\"; await writePerformanceEvidenceData();'",
     "docs:photos": "bun -e 'import { renderDocsPhotos } from \"./scripts/docs-photos/render.ts\"; await renderDocsPhotos()'",
     "docs:previews": "bun -e 'import { main } from \"./scripts/previews/build.ts\"; await main(process.argv.slice(1))' --",

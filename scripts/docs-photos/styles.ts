@@ -9,7 +9,7 @@ export const DIAGRAM_CSS = `
       radial-gradient(680px 420px at 84% 86%, rgba(165, 143, 216, 0.14), transparent 68%),
       linear-gradient(160deg, #0b1017 0%, #0f151f 52%, #0c121b 100%);
     color: #eef3f9;
-    font-family: "Ubuntu Sans", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+    font-family: "Ubuntu Sans", "Segoe UI", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic", "Nirmala UI", "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   .canvas {
@@ -37,8 +37,8 @@ export const DIAGRAM_CSS = `
     white-space: nowrap;
   }
   .title-block { display: flex; flex-direction: column; gap: 8px; }
-  .title { font-size: 46px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; color: #f4f7fc; }
-  .subtitle { font-size: 21px; line-height: 1.35; color: #8ba0ba; }
+  .title { font-size: 42px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #f4f7fc; }
+  .subtitle { font-size: 20px; line-height: 1.35; color: #8ba0ba; }
   .cards-wrap { display: flex; align-items: center; margin: 22px 0 18px; flex: 1; }
   .cards-grid { display: grid; gap: 20px; width: 100%; align-items: stretch; }
   .cards-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -148,13 +148,15 @@ export const DIAGRAM_CSS = `
   .card-note { font-size: 13.5px; line-height: 1.38; color: #8ba0ba; }
   .footer-wrap { display: flex; justify-content: center; }
   .footer-pill {
-    font-size: 16px;
+    font-size: 15px;
     color: #b7c8dd;
     background: rgba(20, 29, 43, 0.88);
     border: 1px solid rgba(132, 165, 206, 0.26);
     border-radius: 999px;
-    padding: 10px 26px;
-    white-space: nowrap;
+    padding: 10px 24px;
+    text-align: center;
+    max-width: 100%;
+    line-height: 1.35;
   }
   .footer-pill code {
     font-family: "Ubuntu Sans Mono", "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
