@@ -19,6 +19,8 @@ const NATIVE_LABELS: Record<string, string> = {
   vi: "Tiếng Việt",
   tr: "Türkçe",
   it: "Italiano",
+  ar: "العربية",
+  uk: "Українська",
 };
 
 export const FLAG_SVG: Record<string, string> = {
@@ -40,6 +42,8 @@ export const FLAG_SVG: Record<string, string> = {
   vi: `<rect width="24" height="16" fill="#da251d"/><polygon points="12,3.4 13.2,7 17,7 13.9,9.2 15.1,12.8 12,10.6 8.9,12.8 10.1,9.2 7,7 10.8,7" fill="#ffff00"/>`,
   tr: `<rect width="24" height="16" fill="#e30a17"/><circle cx="9.6" cy="8" r="3.8" fill="#fff"/><circle cx="10.7" cy="8" r="3.05" fill="#e30a17"/><polygon points="15.2,6 15.7,7.5 17.3,7.5 16,8.4 16.5,9.9 15.2,9 13.9,9.9 14.4,8.4 13.1,7.5 14.7,7.5" fill="#fff"/>`,
   it: `<rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ce2b37"/>`,
+  ar: `<rect width="24" height="16" fill="#006c35"/><path d="M5 5h14v1.4H5zm0 2.8h14v1.4H5zm0 2.8h14v1.4H5z" fill="#fff"/><path d="M7 4v8.4" stroke="#d21034" stroke-width="1.5"/>`,
+  uk: `<rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/>`,
 };
 
 export function getLocaleLabel(code: string): string {

@@ -18,6 +18,8 @@ export const LOCALES = [
   "vi",
   "tr",
   "it",
+  "ar",
+  "uk",
 ];
 
 /** @type {Record<string, string>} */
