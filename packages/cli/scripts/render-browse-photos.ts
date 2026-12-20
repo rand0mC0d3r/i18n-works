@@ -6,7 +6,7 @@ import type { BrowseState, ScreenSize } from "../src/browse-model.js";
 import { createPaint } from "../src/browse-style.js";
 import { createBrowsePhotoFixture } from "./fixture.js";
 import type { BrowsePhotoFixture } from "./fixture.js";
-import { ansiToHtml, buildTerminalHtml, highlightJson } from "./template.js";
+import { ansiToHtml, highlightJson } from "./template.js";
 import type { ShotSpec } from "./template.js";
 
 interface TuiShotConfig {
