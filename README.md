@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/logo-wordmark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="images/logo-wordmark-light.svg" />
-    <img src="images/sss5.png" alt="i18n-works" width="420" />
+    <img src="images/logo-wordmark.svg" alt="i18n-works" width="420" />
   </picture>
 </p>
 
