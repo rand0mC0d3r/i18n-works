@@ -5005,7 +5005,14 @@
     "msg_7ebe0347ab094c70": "Nhà cung cấp",
     "msg_58d2f153d1eb44c1": "Bảo trì",
     "msg_713c061ed7b946a0": "Gỡ lỗi",
-    "msg_9cbc80736ba94a09": "Độ tin cậy"
+    "msg_9cbc80736ba94a09": "Độ tin cậy",
+    "msg_8b25e64c6091449a": "Trích xuất các lệnh gọi t() với ID cố định, tạo bản dịch thiếu bằng AI ngoài đường dẫn render, và phát hành các gói tĩnh hoặc danh mục theo yêu cầu.",
+    "msg_4ca714bd3eb7487d": "Logo đa ngôn ngữ AI của i18n-works",
+    "msg_46c1c84d020e4671": "Cài đặt & cấu hình",
+    "msg_d3ff9a9d310f4a8b": "Đọc kiến trúc",
+    "msg_f13f36d1e9d54469": "Xem trên GitHub",
+    "msg_bf3844f4e0394595": "Giao ngôn ngữ.",
+    "msg_182b3255eb57496e": "Không phải hành lý"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10013,6 +10020,13 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

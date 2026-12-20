@@ -5005,7 +5005,14 @@
     "msg_7ebe0347ab094c70": "Penyedia",
     "msg_58d2f153d1eb44c1": "Pemeliharaan",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Keandalan"
+    "msg_9cbc80736ba94a09": "Keandalan",
+    "msg_8b25e64c6091449a": "Ekstrak panggilan t() dengan ID persisten, hasilkan terjemahan yang hilang dengan AI di luar jalur render, dan kirim bundel statis atau katalog sesuai permintaan.",
+    "msg_4ca714bd3eb7487d": "Logo lokalisasi AI i18n-works",
+    "msg_46c1c84d020e4671": "Pasang & konfigurasi",
+    "msg_d3ff9a9d310f4a8b": "Baca arsitektur",
+    "msg_f13f36d1e9d54469": "Lihat di GitHub",
+    "msg_bf3844f4e0394595": "Kirim bahasanya.",
+    "msg_182b3255eb57496e": "Bukan barang bawaan"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10013,6 +10020,13 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

@@ -2,23 +2,7 @@
 title: i18n-works — Localization as a build step.
 description: Compiler-first localization for JavaScript applications. Extract t() calls with persistent IDs, translate incrementally with AI outside the render path, and ship static bundles or on-demand catalogs.
 template: splash
-hero:
-  tagline: Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.
-  image:
-    file: ../../assets/i18n-works/logo.svg
-    alt: i18n-works AI localization logo
-  actions:
-    - text: Install & configure
-      link: "#install-builder-heading"
-      icon: setting
-    - text: Read architecture
-      link: ./getting-started/overview/
-      icon: right-arrow
-      variant: secondary
-    - text: View on GitHub
-      link: https://github.com/rand0mC0d3r/i18n-works
-      icon: external
-      variant: minimal
+hero: {}
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -56,6 +40,8 @@ import StackCard from "../../components/StackCard.astro";
 
 <LanguageShowcase />
 
+<InstallBuilder />
+
 <LivePipelinePreview />
 
 <PerformanceEvidence />
@@ -66,7 +52,7 @@ import StackCard from "../../components/StackCard.astro";
   {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](./reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
 </Aside>
 
-<InstallBuilder />
+
 
 <PrDiffPreview />
 

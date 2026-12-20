@@ -5005,7 +5005,14 @@
     "msg_7ebe0347ab094c70": "提供者",
     "msg_58d2f153d1eb44c1": "维护",
     "msg_713c061ed7b946a0": "调试",
-    "msg_9cbc80736ba94a09": "可靠性"
+    "msg_9cbc80736ba94a09": "可靠性",
+    "msg_8b25e64c6091449a": "提取带有持久 ID 的 t() 调用，在渲染路径之外使用 AI 生成缺失的翻译，并发布静态包或按需目录。",
+    "msg_4ca714bd3eb7487d": "i18n-works AI 本地化标志",
+    "msg_46c1c84d020e4671": "安装与配置",
+    "msg_d3ff9a9d310f4a8b": "阅读架构",
+    "msg_f13f36d1e9d54469": "在 GitHub 上查看",
+    "msg_bf3844f4e0394595": "传递语言。",
+    "msg_182b3255eb57496e": "不是行李"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10013,6 +10020,13 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

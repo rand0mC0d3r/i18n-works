@@ -5005,7 +5005,14 @@
     "msg_7ebe0347ab094c70": "Anbieter",
     "msg_58d2f153d1eb44c1": "Wartung",
     "msg_713c061ed7b946a0": "Fehlerbehebung",
-    "msg_9cbc80736ba94a09": "Zuverlässigkeit"
+    "msg_9cbc80736ba94a09": "Zuverlässigkeit",
+    "msg_8b25e64c6091449a": "Extrahieren Sie t()-Aufrufe mit persistenten IDs, generieren Sie fehlende Übersetzungen mit KI außerhalb des Renderpfads und liefern Sie statische Bundles oder Kataloge auf Abruf aus.",
+    "msg_4ca714bd3eb7487d": "i18n-works KI-Lokalisierungslogo",
+    "msg_46c1c84d020e4671": "Installieren & konfigurieren",
+    "msg_d3ff9a9d310f4a8b": "Architektur lesen",
+    "msg_f13f36d1e9d54469": "Auf GitHub ansehen",
+    "msg_bf3844f4e0394595": "Versende die Sprache.",
+    "msg_182b3255eb57496e": "Nicht das Gepäck"
   },
   "sources": {
     "msg_d0e969be4a3e4b4d": "Open your AI coding agent in the root of your project (React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components or plain TypeScript), then paste the prompt below into its chat. The agent reads the package's agent reference, installs the right packages for your framework and bundler, asks which languages you want translated, and writes the configuration files. Answer its language question in the chat. It follows the same steps as",
@@ -10013,6 +10020,13 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

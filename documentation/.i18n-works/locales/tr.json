@@ -5005,7 +5005,14 @@
     "msg_58d2f153d1eb44c1": "Bakım",
     "msg_713c061ed7b946a0": "Hata Ayıklama",
     "msg_9cbc80736ba94a09": "Güvenilirlik",
-    "msg_0907569afab1436a": "+N fiyatlandırılmamış veya bilinmeyen gösterir"
+    "msg_0907569afab1436a": "+N fiyatlandırılmamış veya bilinmeyen gösterir",
+    "msg_8b25e64c6091449a": "Kalıcı kimliklerle t() çağrılarını çıkarın, eksik çevirileri render yolunun dışında AI ile oluşturun ve statik paketler veya isteğe bağlı kataloglar gönderin.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI yerelleştirme logosu",
+    "msg_46c1c84d020e4671": "Kur ve yapılandır",
+    "msg_d3ff9a9d310f4a8b": "Mimariyi oku",
+    "msg_f13f36d1e9d54469": "GitHub'da görüntüle",
+    "msg_bf3844f4e0394595": "Dili gönder.",
+    "msg_182b3255eb57496e": "Bagaj değil"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10013,6 +10020,13 @@
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
     "msg_9cbc80736ba94a09": "Reliability",
-    "msg_0907569afab1436a": "Shows +N unpriced or unknown"
+    "msg_0907569afab1436a": "Shows +N unpriced or unknown",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

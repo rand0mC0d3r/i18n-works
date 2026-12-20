@@ -5005,7 +5005,14 @@
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Débogage",
     "msg_9cbc80736ba94a09": "Fiabilité",
-    "msg_0907569afab1436a": "Affiche +N non tarifés ou inconnus"
+    "msg_0907569afab1436a": "Affiche +N non tarifés ou inconnus",
+    "msg_8b25e64c6091449a": "Extraire les appels t() avec des ID persistants, générer les traductions manquantes avec l'IA hors du chemin de rendu, et livrer des bundles statiques ou des catalogues à la demande.",
+    "msg_4ca714bd3eb7487d": "Logo de localisation IA i18n-works",
+    "msg_46c1c84d020e4671": "Installer et configurer",
+    "msg_d3ff9a9d310f4a8b": "Lire l'architecture",
+    "msg_f13f36d1e9d54469": "Voir sur GitHub",
+    "msg_bf3844f4e0394595": "Expédiez la langue.",
+    "msg_182b3255eb57496e": "Pas les bagages"
   },
   "sources": {
     "msg_44175b347f21462b": "Installation guide",
@@ -10013,6 +10020,13 @@
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
     "msg_9cbc80736ba94a09": "Reliability",
-    "msg_0907569afab1436a": "Shows +N unpriced or unknown"
+    "msg_0907569afab1436a": "Shows +N unpriced or unknown",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

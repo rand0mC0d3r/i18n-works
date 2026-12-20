@@ -5005,7 +5005,14 @@
     "msg_7ebe0347ab094c70": "Poskytovatelé",
     "msg_58d2f153d1eb44c1": "Údržba",
     "msg_713c061ed7b946a0": "Ladění",
-    "msg_9cbc80736ba94a09": "Spolehlivost"
+    "msg_9cbc80736ba94a09": "Spolehlivost",
+    "msg_8b25e64c6091449a": "Extrahujte volání t() s trvalými ID, generujte chybějící překlady pomocí AI mimo renderovací cestu a dodávejte statické balíčky nebo katalogy na vyžádání.",
+    "msg_4ca714bd3eb7487d": "Logo lokalizace i18n-works AI",
+    "msg_46c1c84d020e4671": "Nainstalovat a nakonfigurovat",
+    "msg_d3ff9a9d310f4a8b": "Přečíst architekturu",
+    "msg_f13f36d1e9d54469": "Zobrazit na GitHubu",
+    "msg_bf3844f4e0394595": "Odeslat jazyk.",
+    "msg_182b3255eb57496e": "Ne zavazadla"
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -10013,6 +10020,13 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }

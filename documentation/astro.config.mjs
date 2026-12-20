@@ -290,6 +290,7 @@ export default defineConfig({
       routeMiddleware: "./src/route-middleware.ts",
       components: {
         Header: "./src/components/Header.astro",
+        Hero: "./src/components/Hero.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
         PageTitle: "./src/components/PageTitle.astro",

@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "@astrojs/starlight/components";
+import { t } from "virtual:i18n-works";
+
+import logo from "../assets/i18n-works/logo.svg";
+
+const title = t("Ship the language.");
+const title2 = t("Not the baggage");
+const tagline = t(
+  "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+);
+const logoAlt = t("i18n-works AI localization logo");
+---
+
+<section class="hero" aria-labelledby="_top">
+  <Image
+    class="hero-logo"
+    src={logo}
+    alt={logoAlt}
+    width={400}
+    height={400}
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+  />
+  <div class="stack">
+    <div class="copy">
+      <h1 id="_top" data-page-title>{title} <br /> {title2}</h1>
+      <p class="tagline">{tagline}</p>
+    </div>
+    <div class="actions">
+      <a class="hero-action hero-action-primary" href="#install-builder-heading">
+        {t("Install & configure")}
+        <Icon name="setting" size="1.25rem" />
+      </a>
+      <a class="hero-action hero-action-secondary" href="./getting-started/overview/">
+        {t("Read architecture")}
+        <Icon name="right-arrow" size="1.25rem" />
+      </a>
+      <a
+        class="hero-action hero-action-minimal"
+        href="https://github.com/rand0mC0d3r/i18n-works"
+      >
+        {t("View on GitHub")}
+        <Icon name="external" size="1.25rem" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 100%;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    padding-block: clamp(2rem, 4vw, 3.75rem);
+  }
+
+  .hero-logo {
+    object-fit: contain;
+    width: min(70%, 20rem);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, calc(1.5rem + 1vw), 2rem);
+    text-align: center;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .copy > * {
+    max-width: 50ch;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 5vw), var(--sl-text-6xl));
+    line-height: var(--sl-line-height-headings);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: clamp(var(--sl-text-base), calc(0.0625rem + 2vw), var(--sl-text-xl));
+    color: var(--sl-color-gray-2);
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    border-radius: 999rem;
+    padding: 0.4375rem 1.125rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.1875;
+    text-decoration: none;
+    color: var(--sl-color-white);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .hero-action-primary {
+    background: var(--sl-color-text-accent);
+    border: 1px solid var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+  }
+
+  .hero-action-primary:hover {
+    background: color-mix(in srgb, var(--sl-color-text-accent) 88%, var(--sl-color-white));
+    border-color: color-mix(in srgb, var(--sl-color-text-accent) 88%, var(--sl-color-white));
+  }
+
+  .hero-action-secondary {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: var(--sl-color-text-accent);
+  }
+
+  .hero-action-secondary:hover {
+    background: color-mix(in srgb, var(--sl-color-text-accent) 12%, transparent);
+  }
+
+  .hero-action-minimal {
+    background: transparent;
+    border: 1px solid transparent;
+    padding-inline: 0.5rem;
+    color: var(--sl-color-white);
+  }
+
+  .hero-action-minimal:hover {
+    color: var(--sl-color-text-accent);
+  }
+
+  .hero-action :global(svg) {
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 50rem) {
+    .hero {
+      grid-template-columns: 7fr 4fr;
+      gap: 3%;
+    }
+
+    .hero-logo {
+      order: 2;
+      width: min(100%, 25rem);
+    }
+
+    .stack {
+      text-align: start;
+    }
+
+    .copy {
+      align-items: flex-start;
+    }
+
+    .actions {
+      justify-content: flex-start;
+    }
+
+    :global(:root[data-full-width="true"]) .copy > * {
+      max-width: 68ch;
+    }
+
+    :global(:root[data-hide-images="true"]) .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

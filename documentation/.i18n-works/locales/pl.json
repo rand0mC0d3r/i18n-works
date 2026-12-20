@@ -5004,7 +5004,15 @@
     "msg_7ebe0347ab094c70": "Dostawcy",
     "msg_58d2f153d1eb44c1": "Konserwacja",
     "msg_713c061ed7b946a0": "Debugowanie",
-    "msg_9cbc80736ba94a09": "Niezawodność"
+    "msg_9cbc80736ba94a09": "Niezawodność",
+    "msg_8b25e64c6091449a": "Wyodrębnij wywołania t() z trwałymi identyfikatorami, generuj brakujące tłumaczenia za pomocą AI poza ścieżką renderowania i dostarczaj statyczne pakiety lub katalogi na żądanie.",
+    "msg_4ca714bd3eb7487d": "Logo lokalizacji AI i18n-works",
+    "msg_46c1c84d020e4671": "Zainstaluj i skonfiguruj",
+    "msg_d3ff9a9d310f4a8b": "Przeczytaj architekturę",
+    "msg_f13f36d1e9d54469": "Zobacz na GitHub",
+    "msg_0907569afab1436a": "Pokazuje +N nieocenionych lub nieznanych",
+    "msg_bf3844f4e0394595": "Wysyłaj język.",
+    "msg_182b3255eb57496e": "Nie bagaż"
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -10011,6 +10019,14 @@
     "msg_7ebe0347ab094c70": "Providers",
     "msg_58d2f153d1eb44c1": "Maintenance",
     "msg_713c061ed7b946a0": "Debugging",
-    "msg_9cbc80736ba94a09": "Reliability"
+    "msg_9cbc80736ba94a09": "Reliability",
+    "msg_8b25e64c6091449a": "Extract t() calls with persistent IDs, generate missing translations with AI outside the render path, and ship static bundles or on-demand catalogs.",
+    "msg_4ca714bd3eb7487d": "i18n-works AI localization logo",
+    "msg_46c1c84d020e4671": "Install & configure",
+    "msg_d3ff9a9d310f4a8b": "Read architecture",
+    "msg_f13f36d1e9d54469": "View on GitHub",
+    "msg_0907569afab1436a": "Shows +N unpriced or unknown",
+    "msg_bf3844f4e0394595": "Ship the language.",
+    "msg_182b3255eb57496e": "Not the baggage"
   }
 }
