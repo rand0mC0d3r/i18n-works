@@ -1,5 +1,6 @@
 // @ts-check
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -193,23 +194,108 @@ function rewritePreviewBase(targetBase) {
   };
 }
 
+const LOCALIZED_IMAGES_VIRTUAL_ID = "virtual:i18n-works-localized-images";
+const RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID = `\0${LOCALIZED_IMAGES_VIRTUAL_ID}`;
+
 /**
- * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` for every configured locale in `dist/`. Runs on every
- * build so the root sitemap always covers all locales with `hreflang` alternates.
+ * Recursively collects `.jpg` files relative to `rootDir`, normalized to POSIX separators.
+ *
+ * @param {string} rootDir
+ * @param {string} [prefix]
+ * @returns {Promise<string[]>}
+ */
+async function collectJpgRelPaths(rootDir, prefix = "") {
+  if (!existsSync(rootDir)) return [];
+  const entries = await readdir(rootDir, { withFileTypes: true });
+  /** @type {string[]} */
+  const results = [];
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const full = path.join(rootDir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await collectJpgRelPaths(full, rel)));
+    } else if (entry.name.toLowerCase().endsWith(".jpg")) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
+
+/**
+ * Vite plugin exposing only the active locale's localized diagram images so Vite does not emit all 748 localized `.jpg`
+ * files (127+ MB) into every locale build.
+ *
+ * @returns {import("vite").Plugin}
+ */
+function localizedImagesPlugin() {
+  const assetsRoot = fileURLToPath(new URL("./src/assets/i18n-works", import.meta.url));
+  return {
+    name: "i18n-works-localized-images",
+    resolveId(id) {
+      if (id === LOCALIZED_IMAGES_VIRTUAL_ID) return RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID;
+      return undefined;
+    },
+    async load(id) {
+      if (id !== RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID) return undefined;
+      if (isSourceLocale) {
+        return "export const localizedByBaseSrc = new Map();\n";
+      }
+      const localeRoot = path.join(assetsRoot, "localized", activeLocale);
+      const relPaths = await collectJpgRelPaths(localeRoot);
+      /** @type {string[]} */
+      const imports = [];
+      /** @type {string[]} */
+      const entries = [];
+      let index = 0;
+      for (const relPath of relPaths) {
+        const basePath = path.join(assetsRoot, ...relPath.split("/"));
+        const localizedPath = path.join(localeRoot, ...relPath.split("/"));
+        if (!existsSync(basePath)) continue;
+        const baseId = `base${index}`;
+        const locId = `loc${index}`;
+        imports.push(`import ${baseId} from ${JSON.stringify(basePath.replaceAll("\\", "/"))};`);
+        imports.push(`import ${locId} from ${JSON.stringify(localizedPath.replaceAll("\\", "/"))};`);
+        entries.push(`  [${baseId}.src, ${locId}],`);
+        index += 1;
+      }
+      return `${imports.join("\n")}\nexport const localizedByBaseSrc = new Map([\n${entries.join("\n")}\n]);\n`;
+    },
+  };
+}
+
+/**
+ * Suppresses Starlight's automatic `@astrojs/sitemap` integration (which Starlight skips when an integration with that
+ * name is already registered) because this site generates custom multi-locale sitemaps.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function disableStarlightSitemap() {
+  return {
+    name: "@astrojs/sitemap",
+    hooks: {},
+  };
+}
+
+/**
+ * Generates `sitemap-index.xml` and one `sitemap-<locale>.xml` for every configured locale in `dist/`. Runs once on the
+ * source-locale build (unless skipped by `build-locales.mjs`, which runs it once after all locales finish) without
+ * mutating `public/`.
  *
  * @returns {import("astro").AstroIntegration}
  */
 function generateAllLocalesSitemap() {
-  const publicDir = fileURLToPath(new URL("./public", import.meta.url));
   return {
     name: "generate-all-locales-sitemap",
     hooks: {
       "astro:build:done": async ({ dir, pages, logger }) => {
+        if (!isSourceLocale || process.env.DOCS_SKIP_SITEMAP === "1") {
+          return;
+        }
         const outPath = fileURLToPath(dir);
         const distRoot = isSourceLocale ? outPath : path.resolve(outPath, "..");
         const routes = pages.map((page) => page.pathname);
         const result = await generateDocumentationSitemap({
-          outputDirs: [publicDir, distRoot],
+          outputDirs: [distRoot],
           distRoot,
           siteUrl,
           rootBase,
@@ -218,7 +304,7 @@ function generateAllLocalesSitemap() {
           routes,
         });
         logger.info(
-          `Generated sitemap-index.xml and ${result.localeCount} locale sitemaps (${result.routeCount} routes, ${result.urlCount} URLs) in public/ and dist/.`,
+          `Generated sitemap-index.xml and ${result.localeCount} locale sitemaps (${result.routeCount} routes, ${result.urlCount} URLs) in dist/.`,
         );
       },
     },
@@ -238,6 +324,7 @@ export default defineConfig({
   integrations: [
     // Must come before starlight so Mermaid blocks are rendered.
     mermaid(),
+    disableStarlightSitemap(),
     starlight({
       title: "i18n-works",
       favicon: "/favicon.svg",
@@ -451,6 +538,6 @@ export default defineConfig({
     generateAllLocalesSitemap(),
   ],
   vite: {
-    plugins: [i18nWorks()],
+    plugins: [i18nWorks(), localizedImagesPlugin()],
   },
 });

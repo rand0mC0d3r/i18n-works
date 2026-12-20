@@ -1,11 +1,31 @@
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { LOCALES, SOURCE_LOCALE } from "../src/lib/i18n-locales.mjs";
+import { generateDocumentationSitemap } from "./generate-sitemap.mjs";
+
+const docsRoot = fileURLToPath(new URL("..", import.meta.url));
+const distRoot = path.join(docsRoot, "dist");
+const astroBin = path.join(docsRoot, "node_modules", "astro", "bin", "astro.mjs");
+
+// Parse optional --concurrency=<n> flag and locale arguments.
+let concurrencyArg;
+/** @type {string[]} */
+const requested = [];
+for (const arg of process.argv.slice(2)) {
+  if (arg.startsWith("--concurrency=")) {
+    concurrencyArg = Number.parseInt(arg.slice("--concurrency=".length), 10);
+  } else {
+    requested.push(arg);
+  }
+}
 
 // Build the source locale first because Astro clears dist/ for its output directory,
-// then build each additional locale into its own dist/<locale>/ subdirectory.
+// then build each additional locale into its own dist/<locale>/ subdirectory in parallel.
 const orderedLocales = [SOURCE_LOCALE, ...LOCALES.filter((locale) => locale !== SOURCE_LOCALE)];
-const requested = process.argv.slice(2);
 const targets = requested.length > 0 ? requested : orderedLocales;
 
 for (const locale of targets) {
@@ -15,20 +35,103 @@ for (const locale of targets) {
   }
 }
 
-for (const locale of targets) {
-  console.log(`\n[docs] Building locale "${locale}"...`);
-  const result = spawnSync("bun", ["run", "astro", "build"], {
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      I18N_WORKS_LOCALE: locale,
-      ASTRO_TELEMETRY_DISABLED: process.env.ASTRO_TELEMETRY_DISABLED ?? "1",
-    },
-    shell: process.platform === "win32",
+const envConcurrency = process.env.DOCS_BUILD_CONCURRENCY
+  ? Number.parseInt(process.env.DOCS_BUILD_CONCURRENCY, 10)
+  : undefined;
+const defaultConcurrency = Math.max(1, Math.min(4, os.availableParallelism() - 1));
+const parsedConcurrency = concurrencyArg ?? envConcurrency ?? defaultConcurrency;
+const concurrency = Number.isFinite(parsedConcurrency) && parsedConcurrency > 0 ? parsedConcurrency : defaultConcurrency;
+
+/**
+ * Runs `astro build` directly for a single locale without the `bun run` wrapper or `shell: true`.
+ *
+ * @param {string} locale
+ * @param {{ stream: boolean }} options
+ * @returns {Promise<{ locale: string; durationMs: number; status: number }>}
+ */
+function buildLocale(locale, { stream }) {
+  const startedAt = performance.now();
+  return new Promise((resolve) => {
+    /** @type {string[]} */
+    const chunks = [];
+    const child = spawn(process.execPath, [astroBin, "build"], {
+      cwd: docsRoot,
+      stdio: stream ? "inherit" : ["ignore", "pipe", "pipe"],
+      env: {
+        ...process.env,
+        I18N_WORKS_LOCALE: locale,
+        DOCS_SKIP_SITEMAP: "1",
+        ASTRO_TELEMETRY_DISABLED: process.env.ASTRO_TELEMETRY_DISABLED ?? "1",
+      },
+    });
+    if (!stream) {
+      child.stdout?.on("data", (data) => chunks.push(data.toString()));
+      child.stderr?.on("data", (data) => chunks.push(data.toString()));
+    }
+    child.on("close", (code) => {
+      const status = code ?? 1;
+      const durationMs = Math.round(performance.now() - startedAt);
+      if (status !== 0 && !stream && chunks.length > 0) {
+        process.stderr.write(`\n[docs] Failed output for locale "${locale}":\n${chunks.join("")}\n`);
+      }
+      resolve({ locale, durationMs, status });
+    });
+    child.on("error", (err) => {
+      const durationMs = Math.round(performance.now() - startedAt);
+      process.stderr.write(`\n[docs] Failed to spawn build for locale "${locale}": ${err.message}\n`);
+      resolve({ locale, durationMs, status: 1 });
+    });
   });
+}
+
+const totalStartedAt = performance.now();
+const hasSourceLocale = targets.includes(SOURCE_LOCALE);
+const nonSourceTargets = targets.filter((locale) => locale !== SOURCE_LOCALE);
+
+if (hasSourceLocale) {
+  console.log(`\n[docs] Building source locale "${SOURCE_LOCALE}"...`);
+  const result = await buildLocale(SOURCE_LOCALE, { stream: true });
   if (result.status !== 0) {
-    process.exit(result.status ?? 1);
+    process.exit(result.status);
+  }
+  console.log(`[docs] Built "${SOURCE_LOCALE}" in ${(result.durationMs / 1000).toFixed(2)}s`);
+}
+
+if (nonSourceTargets.length > 0) {
+  const workers = Math.min(concurrency, nonSourceTargets.length);
+  console.log(
+    `\n[docs] Building ${nonSourceTargets.length} locale(s) with concurrency ${workers}: ${nonSourceTargets.join(", ")}`,
+  );
+  let nextIndex = 0;
+  let failedStatus = 0;
+  await Promise.all(
+    Array.from({ length: workers }, async () => {
+      while (nextIndex < nonSourceTargets.length && failedStatus === 0) {
+        const locale = nonSourceTargets[nextIndex];
+        nextIndex += 1;
+        const result = await buildLocale(locale, { stream: workers === 1 });
+        if (result.status !== 0) {
+          failedStatus = result.status;
+          return;
+        }
+        console.log(`[docs] Built "${result.locale}" in ${(result.durationMs / 1000).toFixed(2)}s`);
+      }
+    }),
+  );
+  if (failedStatus !== 0) {
+    process.exit(failedStatus);
   }
 }
 
-console.log(`\n[docs] Built ${targets.length} locale(s): ${targets.join(", ")}`);
+if (hasSourceLocale || existsSync(path.join(distRoot, "index.html"))) {
+  const sitemapResult = await generateDocumentationSitemap({
+    outputDirs: [distRoot],
+    distRoot,
+  });
+  console.log(
+    `[docs] Generated sitemap-index.xml and ${sitemapResult.localeCount} locale sitemaps (${sitemapResult.routeCount} routes, ${sitemapResult.urlCount} URLs) in dist/.`,
+  );
+}
+
+const totalSeconds = ((performance.now() - totalStartedAt) / 1000).toFixed(2);
+console.log(`\n[docs] Built ${targets.length} locale(s) in ${totalSeconds}s: ${targets.join(", ")}`);
