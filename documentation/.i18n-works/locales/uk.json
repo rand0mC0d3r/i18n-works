@@ -5007,7 +5007,11 @@
     "msg_47ea3530032842ca": "Виберіть слайд",
     "msg_d0551e687afc462e": "Перейти до слайду",
     "msg_0029110dc4c84718": "Останнє видання",
-    "msg_3c2c18727dfa409b": "Останнє видання"
+    "msg_3c2c18727dfa409b": "Останнє видання",
+    "msg_d085d43a9e524b44": "Спробуйте запущений приклад Solid + Vite",
+    "msg_694fbd84b1574865": "ключ конфігурації було введено; Turbopack є стандартним збирачем у Next.js 16) та Node.js 22.18 або новіших версіях.",
+    "msg_a9805cfe942b4289": "повертає монотонно зростаюче число, яке збільшується щоразу, коли активна локаль змінюється або Vite dev сервер надсилає оновлений каталог для активної локалі через HMR. Імпортуйте його з",
+    "msg_30e0a38f21954983": "Перемикач локалі під час виконання"
   },
   "sources": {
     "msg_459f01c09a544469": "Providers",
@@ -10017,6 +10021,10 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_d085d43a9e524b44": "Try the generated Solid + Vite example running",
+    "msg_694fbd84b1574865": "config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.",
+    "msg_a9805cfe942b4289": "returns a monotonically increasing number that increments every time the active locale changes or the Vite dev server pushes an updated catalogue for the active locale via HMR. Import it from",
+    "msg_30e0a38f21954983": "Runtime locale switcher"
   }
 }

@@ -5008,7 +5008,9 @@
     "msg_47ea3530032842ca": "اختر شريحة",
     "msg_d0551e687afc462e": "اذهب إلى الشريحة",
     "msg_0029110dc4c84718": "الإصدار الأخير",
-    "msg_3c2c18727dfa409b": "الإصدار الأخير"
+    "msg_3c2c18727dfa409b": "الإصدار الأخير",
+    "msg_694fbd84b1574865": "تم تقديم مفتاح التكوين؛ Turbopack هو المجمع الافتراضي في Next.js 16) و Node.js 22.18 أو أحدث.",
+    "msg_373251c84fb448cc": "مع عناصر نائبة أخرى"
   },
   "sources": {
     "msg_459f01c09a544469": "Providers",
@@ -10019,6 +10021,8 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_694fbd84b1574865": "config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.",
+    "msg_373251c84fb448cc": "with other placeholders"
   }
 }
