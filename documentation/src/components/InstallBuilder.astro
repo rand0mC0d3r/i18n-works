@@ -664,13 +664,35 @@ const CLIENT_I18N = {
       transition:
         background-color 140ms ease,
         border-color 140ms ease,
-        color 140ms ease;
+        color 140ms ease,
+        opacity 140ms ease;
+    }
+
+    .pill-btn[data-incompatible] {
+      border-style: dashed;
+      border-color: var(--sl-color-hairline);
+      background-color: transparent;
+      color: var(--sl-color-gray-4);
+      opacity: 0.6;
+    }
+
+    .pill-btn[data-incompatible] :global(.page-icon) {
+      filter: grayscale(1);
+      opacity: 0.65;
     }
 
     .pill-btn:hover {
       border-color: var(--sl-color-gray-4);
       color: var(--sl-color-white);
       background-color: var(--sl-color-gray-6);
+    }
+
+    .pill-btn[data-incompatible]:hover {
+      border-style: solid;
+      border-color: var(--sl-color-gray-4);
+      color: var(--sl-color-gray-2);
+      background-color: var(--sl-color-gray-6);
+      opacity: 0.9;
     }
 
     .pill-btn:focus-visible {
@@ -970,6 +992,12 @@ const CLIENT_I18N = {
       .pill-btn[aria-pressed="true"] {
         border: 2px solid Highlight;
       }
+
+      .pill-btn[data-incompatible] {
+        opacity: 1;
+        border-style: dashed;
+        color: GrayText;
+      }
     }
   }
 </style>
@@ -1053,6 +1081,26 @@ export default {
 
   function getGuide(key: string, fallback: string): string {
     return builderI18n.guides[key] ?? fallback;
+  }
+
+  function isFrameworkCompatible(bundler: Bundler, framework: Framework): boolean {
+    if (bundler === "turbopack") {
+      return framework === "next";
+    }
+    if (framework === "next") {
+      return bundler === "webpack";
+    }
+    if (framework === "astro" || framework === "analog") {
+      return bundler === "vite";
+    }
+    return true;
+  }
+
+  function isPmCompatible(bundler: Bundler, pm: PackageManager): boolean {
+    if (bundler === "bun") {
+      return pm === "bun";
+    }
+    return true;
   }
 
   function computeInstall(pm: PackageManager, bundler: Bundler, framework: Framework): BuildResult {
@@ -1461,13 +1509,19 @@ export default defineConfig({
       });
 
       this.querySelectorAll<HTMLButtonElement>('button.pill-btn[data-group="pm"]').forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.pm));
+        const pm = btn.dataset.value as PackageManager;
+        btn.setAttribute("aria-pressed", String(pm === this.pm));
+        btn.toggleAttribute("data-incompatible", !isPmCompatible(this.bundler, pm));
       });
       this.querySelectorAll<HTMLButtonElement>('button.pill-btn[data-group="bundler"]').forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.bundler));
+        const bundler = btn.dataset.value as Bundler;
+        btn.setAttribute("aria-pressed", String(bundler === this.bundler));
+        btn.toggleAttribute("data-incompatible", !isFrameworkCompatible(bundler, this.framework));
       });
       this.querySelectorAll<HTMLButtonElement>('button.pill-btn[data-group="framework"]').forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.value === this.framework));
+        const framework = btn.dataset.value as Framework;
+        btn.setAttribute("aria-pressed", String(framework === this.framework));
+        btn.toggleAttribute("data-incompatible", !isFrameworkCompatible(this.bundler, framework));
       });
 
       const result = computeInstall(this.pm, this.bundler, this.framework);
