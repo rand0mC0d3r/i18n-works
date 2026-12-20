@@ -1,7 +1,8 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 import { t } from "virtual:i18n-works";
-import { LOCALES, SOURCE_LOCALE, toBcp47Locale } from "../lib/i18n-locales.mjs";
+import { LOCALES, SOURCE_LOCALE } from "../lib/i18n-locales.mjs";
+import { FLAG_SVG, getLocaleLabel } from "../lib/locale-meta";
 
 const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
@@ -11,19 +12,6 @@ const rootBase =
     : baseUrl.endsWith(`/${activeLocale}`)
       ? baseUrl.slice(0, -(activeLocale.length + 1))
       : baseUrl;
-
-function formatLocaleLabel(code: string): string {
-  const displayCode = toBcp47Locale(code);
-  try {
-    const display = new Intl.DisplayNames([displayCode], { type: "language" }).of(displayCode);
-    if (display) {
-      return display.charAt(0).toUpperCase() + display.slice(1);
-    }
-  } catch {
-    // Fallback to uppercase code when Intl.DisplayNames rejects a subtag.
-  }
-  return code.toUpperCase();
-}
 ---
 
 {
@@ -39,12 +27,33 @@ function formatLocaleLabel(code: string): string {
         <span class="icon label-icon">
           <Icon name="translate" />
         </span>
-        <select autocomplete="off" aria-label={t("Select language")}>
-          {LOCALES.map((code) => (
-            <option value={code} selected={code === activeLocale} translate="no">
-              {formatLocaleLabel(code)}
-            </option>
-          ))}
+        <select name="locale" autocomplete="off" aria-label={t("Select language")}>
+          <button>
+            <selectedcontent></selectedcontent>
+          </button>
+          {LOCALES.map((code) => {
+            const flagMarkup = FLAG_SVG[code];
+            return (
+              <option value={code} selected={code === activeLocale} translate="no">
+                {flagMarkup ? (
+                  <svg
+                    class="locale-flag"
+                    viewBox="0 0 24 16"
+                    width="20"
+                    height="14"
+                    aria-hidden="true"
+                    focusable="false"
+                    set:html={flagMarkup}
+                  />
+                ) : (
+                  <span class="locale-flag-fallback" aria-hidden="true">
+                    {code.toUpperCase()}
+                  </span>
+                )}
+                <span class="locale-name">{getLocaleLabel(code)}</span>
+              </option>
+            );
+          })}
         </select>
         <Icon name="down-caret" class="icon caret" />
       </label>
@@ -110,6 +119,159 @@ function formatLocaleLabel(code: string): string {
     .caret {
       font-size: var(--sl-caret-size);
       inset-inline-end: 0;
+    }
+
+    .locale-flag {
+      flex-shrink: 0;
+      inline-size: 1.25rem;
+      block-size: 0.875rem;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgb(127 143 166 / 0.35);
+      display: block;
+    }
+
+    .locale-flag-fallback {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 1.25rem;
+      block-size: 0.875rem;
+      border-radius: 2px;
+      background-color: var(--sl-color-gray-5);
+      color: var(--sl-color-white);
+      font-family: var(--sl-font-mono);
+      font-size: 0.5625rem;
+      font-weight: 700;
+    }
+
+    .locale-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @supports (appearance: base-select) {
+      .label-icon,
+      .caret {
+        display: none;
+      }
+
+      select,
+      select::picker(select) {
+        appearance: base-select;
+      }
+
+      select {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        width: auto;
+        min-inline-size: 9.5rem;
+        max-inline-size: 13rem;
+        margin-inline: 0;
+        padding: 0.35rem 0.55rem;
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        background-color: transparent;
+        color: inherit;
+        transition:
+          background-color 140ms ease,
+          border-color 140ms ease,
+          color 140ms ease;
+      }
+
+      select:hover {
+        border-color: var(--sl-color-hairline-light);
+        background-color: var(--sl-color-gray-6);
+        color: var(--sl-color-white);
+      }
+
+      select:focus-visible {
+        outline: 2px solid var(--sl-color-accent);
+        outline-offset: 2px;
+      }
+
+      select::picker-icon {
+        color: currentColor;
+        font-size: 0.75rem;
+        margin-inline-start: auto;
+        transition: rotate 140ms ease;
+      }
+
+      select:open::picker-icon {
+        rotate: 180deg;
+      }
+
+      selectedcontent {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 0;
+      }
+
+      select::picker(select) {
+        min-inline-size: 12.5rem;
+        max-block-size: min(26rem, 70vh);
+        overflow-y: auto;
+        margin-block-start: 0.35rem;
+        padding: 0.35rem;
+        border: 1px solid var(--sl-color-hairline-light);
+        border-radius: 0.65rem;
+        background-color: var(--sl-color-bg-nav);
+        color: var(--sl-color-gray-1);
+        box-shadow: var(--sl-shadow-md);
+      }
+
+      select option {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.45rem 0.6rem;
+        border-radius: 0.45rem;
+        background-color: transparent;
+        color: var(--sl-color-gray-1);
+        font-size: var(--sl-text-sm);
+        cursor: pointer;
+      }
+
+      select option:hover {
+        background-color: var(--sl-color-gray-6);
+        color: var(--sl-color-white);
+      }
+
+      select option:checked {
+        background-color: var(--sl-color-accent-low);
+        color: var(--sl-color-white);
+        font-weight: 600;
+      }
+
+      select option::checkmark {
+        order: 2;
+        margin-inline-start: auto;
+        color: var(--sl-color-accent-high);
+      }
+
+      @media (forced-colors: active) {
+        select,
+        select::picker(select) {
+          border: 1px solid ButtonText;
+        }
+
+        select option:checked {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        select,
+        select::picker-icon {
+          transition: none;
+        }
+      }
     }
   }
 </style>
