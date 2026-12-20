@@ -39,7 +39,7 @@ describe("translateLocale cost logging", () => {
     expect(String(log.mock.calls[0][0])).toContain("en -> de");
     expect(String(log.mock.calls[0][0])).toContain("progress 1 out of 1");
     expect(String(log.mock.calls[0][0])).toContain("gpt-4.1-mini");
-    expect(String(log.mock.calls[0][0])).toContain("ids: a");
+    expect(String(log.mock.calls[0][0])).not.toContain("ids:");
   });
 
   it("logs unknown cost when a provider that reports no usage translates messages, if costs is on", async () => {
