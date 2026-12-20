@@ -62,17 +62,17 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "i18n-works": "1.18.0",
-    "knip": "^6.56.2",
+    "knip": "^6.57.0",
     "publint": "0.3.25",
     "rollup": "4.71.1",
     "rollup-plugin-visualizer": "7.3.0",
-    "svelte": "5.61.1",
-    "tsdown": "0.23.10",
-    "typescript": "7.1.1-rc",
+    "svelte": "5.62.0",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2",
-    "vue": "3.5.47",
-    "webpack": "5.113.0"
+    "vue": "3.5.48",
+    "webpack": "5.114.1"
   },
   "overrides": {
     "@lezer/lr": "1.4.13"
