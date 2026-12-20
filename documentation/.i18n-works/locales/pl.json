@@ -4631,7 +4631,12 @@
     "msg_44b6dfd0017d41d1": "Przewodnik WordPress REST →",
     "msg_32dad263585a4277": "Umieść lokalizację w swoim procesie budowania.",
     "msg_d35bbf8b8b954160": "Przejrzyj architekturę w czterech fazach, skonfiguruj wtyczkę bundlera lub przekaż monit konfiguracji swojemu agentowi kodującemu.",
-    "msg_a52e0f7c15c343af": "Przeczytaj o architekturze →"
+    "msg_a52e0f7c15c343af": "Przeczytaj o architekturze →",
+    "msg_b1ec83c15da74ad2": "Czytaj tę stronę w",
+    "msg_e86958334be64888": "językach",
+    "msg_e406a9da8a7a47f4": "Każda strona i komponent są tworzone i tłumaczone za pomocą i18n-works.",
+    "msg_019c1ead6ee643f9": "wydania na żywo",
+    "msg_6dd8cd42917f4a63": "Wybierz język strony internetowej"
   },
   "sources": {
     "msg_53eab8d15cbd4b51": "Debug console exchange logs, registry.json cost records, and the browse CLI costs summary view",
@@ -9265,6 +9270,11 @@
     "msg_44b6dfd0017d41d1": "WordPress REST guide →",
     "msg_32dad263585a4277": "Put localization inside your build.",
     "msg_d35bbf8b8b954160": "Review the four-phase architecture, configure a bundler plugin, or hand the setup prompt to your coding agent.",
-    "msg_a52e0f7c15c343af": "Read architecture →"
+    "msg_a52e0f7c15c343af": "Read architecture →",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

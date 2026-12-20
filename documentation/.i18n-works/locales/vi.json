@@ -4629,7 +4629,13 @@
     "msg_47ea3530032842ca": "Chọn một trang trình chiếu",
     "msg_d0551e687afc462e": "Đi đến trang trình chiếu",
     "msg_0029110dc4c84718": "Phiên bản mới nhất",
-    "msg_3c2c18727dfa409b": "Phiên bản mới nhất"
+    "msg_3c2c18727dfa409b": "Phiên bản mới nhất",
+    "msg_721e63883f24425e": "Thêm",
+    "msg_b1ec83c15da74ad2": "Đọc trang này bằng",
+    "msg_e86958334be64888": "ngôn ngữ",
+    "msg_e406a9da8a7a47f4": "Mỗi trang và thành phần được xây dựng và dịch với i18n-works.",
+    "msg_019c1ead6ee643f9": "phiên bản trực tiếp",
+    "msg_6dd8cd42917f4a63": "Chọn ngôn ngữ trang web"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9261,6 +9267,12 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_721e63883f24425e": "Add",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

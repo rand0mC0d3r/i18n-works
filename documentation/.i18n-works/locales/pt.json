@@ -4630,7 +4630,12 @@
     "msg_ffc82b533e5741d7": "Catálogo em tempo de build",
     "msg_ffc8b1df4c2543a2": "ou imprimir por conta própria:",
     "msg_ffdd4cc15b684f61": "é adequado para apps baseados em Vite que querem funções de mensagem tipadas e bundles pequenos a partir de um compilador.",
-    "msg_ffe970871c424b66": "Valores e plurais"
+    "msg_ffe970871c424b66": "Valores e plurais",
+    "msg_b1ec83c15da74ad2": "Leia este site em",
+    "msg_e86958334be64888": "idiomas",
+    "msg_e406a9da8a7a47f4": "Cada página e componente é construído e traduzido com i18n-works.",
+    "msg_019c1ead6ee643f9": "edições ao vivo",
+    "msg_6dd8cd42917f4a63": "Selecione o idioma do site"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_0029110dc4c84718": "Latest edition",
     "msg_3c2c18727dfa409b": "Latest edition",
     "msg_721e63883f24425e": "Add",
-    "msg_acc7d4da82ce4db7": "is"
+    "msg_acc7d4da82ce4db7": "is",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

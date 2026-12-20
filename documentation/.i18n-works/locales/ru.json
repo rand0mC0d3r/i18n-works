@@ -4630,7 +4630,12 @@
     "msg_ffc82b533e5741d7": "Каталог времени сборки",
     "msg_ffc8b1df4c2543a2": "или выводят что-либо самостоятельно:",
     "msg_ffdd4cc15b684f61": "подходит для приложений на базе Vite, которые хотят типизированные функции сообщений и маленькие сборки от компилятора.",
-    "msg_ffe970871c424b66": "Значения и множественные числа"
+    "msg_ffe970871c424b66": "Значения и множественные числа",
+    "msg_b1ec83c15da74ad2": "Читать этот сайт на",
+    "msg_e86958334be64888": "языках",
+    "msg_e406a9da8a7a47f4": "Каждая страница и компонент созданы и переведены с помощью i18n-works.",
+    "msg_019c1ead6ee643f9": "живые версии",
+    "msg_6dd8cd42917f4a63": "Выберите язык сайта"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_e100c3099dfa47c0": "weight, and browser bundle costs across bundler and framework permutations, see",
     "msg_015447d783b24d61": ". Keep that order.",
     "msg_47be0732c503498a": "framework guide",
-    "msg_1ece704dac7c43f7": "Keeping"
+    "msg_1ece704dac7c43f7": "Keeping",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

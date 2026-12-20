@@ -4631,7 +4631,12 @@
     "msg_44b6dfd0017d41d1": "WordPress REST-Anleitung →",
     "msg_32dad263585a4277": "Integrieren Sie Lokalisierung in Ihren Build.",
     "msg_d35bbf8b8b954160": "Überprüfen Sie die Architektur in vier Phasen, konfigurieren Sie ein Bundler-Plugin oder übergeben Sie die Einrichtung dem Coding-Agenten.",
-    "msg_a52e0f7c15c343af": "Architektur lesen →"
+    "msg_a52e0f7c15c343af": "Architektur lesen →",
+    "msg_b1ec83c15da74ad2": "Diese Seite lesen in",
+    "msg_e86958334be64888": "Sprachen",
+    "msg_e406a9da8a7a47f4": "Jede Seite und Komponente wird mit i18n-works erstellt und übersetzt.",
+    "msg_019c1ead6ee643f9": "Live-Ausgaben",
+    "msg_6dd8cd42917f4a63": "Webseitensprache auswählen"
   },
   "sources": {
     "msg_d0e969be4a3e4b4d": "Open your AI coding agent in the root of your project (React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components or plain TypeScript), then paste the prompt below into its chat. The agent reads the package's agent reference, installs the right packages for your framework and bundler, asks which languages you want translated, and writes the configuration files. Answer its language question in the chat. It follows the same steps as",
@@ -9265,6 +9270,11 @@
     "msg_44b6dfd0017d41d1": "WordPress REST guide →",
     "msg_32dad263585a4277": "Put localization inside your build.",
     "msg_d35bbf8b8b954160": "Review the four-phase architecture, configure a bundler plugin, or hand the setup prompt to your coding agent.",
-    "msg_a52e0f7c15c343af": "Read architecture →"
+    "msg_a52e0f7c15c343af": "Read architecture →",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

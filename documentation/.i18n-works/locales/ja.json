@@ -4630,7 +4630,12 @@
     "msg_ffc82b533e5741d7": "ビルド時カタログ",
     "msg_ffc8b1df4c2543a2": "または自動で出力しません：",
     "msg_ffdd4cc15b684f61": "型付きメッセージ関数とコンパイラによる小さなバンドルを求めるViteベースのアプリに適しています。",
-    "msg_ffe970871c424b66": "値と複数形"
+    "msg_ffe970871c424b66": "値と複数形",
+    "msg_b1ec83c15da74ad2": "このサイトを読む言語",
+    "msg_e86958334be64888": "言語",
+    "msg_e406a9da8a7a47f4": "すべてのページとコンポーネントは i18n-works で構築および翻訳されています。",
+    "msg_019c1ead6ee643f9": "ライブ版",
+    "msg_6dd8cd42917f4a63": "ウェブサイトの言語を選択"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_e4a2875570bc4b83": "and the compiled ICU formatter is cached by",
     "msg_fde90bb0723143e0": "matching against the build's",
     "msg_61f49254ee1d4ec9": "to avoid leaking listeners:",
-    "msg_1ece704dac7c43f7": "Keeping"
+    "msg_1ece704dac7c43f7": "Keeping",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

@@ -4630,7 +4630,12 @@
     "msg_ffc82b533e5741d7": "Katalog waktu build",
     "msg_ffc8b1df4c2543a2": "atau mencetak sendiri:",
     "msg_ffdd4cc15b684f61": "cocok untuk aplikasi berbasis Vite yang menginginkan fungsi pesan bertipe dan bundel kecil dari compiler.",
-    "msg_ffe970871c424b66": "Nilai dan jamak"
+    "msg_ffe970871c424b66": "Nilai dan jamak",
+    "msg_b1ec83c15da74ad2": "Baca situs ini dalam",
+    "msg_e86958334be64888": "bahasa",
+    "msg_e406a9da8a7a47f4": "Setiap halaman dan komponen dibuat dan diterjemahkan dengan i18n-works.",
+    "msg_019c1ead6ee643f9": "edisi langsung",
+    "msg_6dd8cd42917f4a63": "Pilih bahasa situs web"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
     "msg_3c2c18727dfa409b": "Latest edition",
-    "msg_cb9cf3f6e1b248e7": "or"
+    "msg_cb9cf3f6e1b248e7": "or",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

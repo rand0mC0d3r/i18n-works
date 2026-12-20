@@ -4629,7 +4629,13 @@
     "msg_47ea3530032842ca": "Elija una diapositiva",
     "msg_d0551e687afc462e": "Ir a la diapositiva",
     "msg_0029110dc4c84718": "Última edición",
-    "msg_3c2c18727dfa409b": "Última edición"
+    "msg_3c2c18727dfa409b": "Última edición",
+    "msg_721e63883f24425e": "Agregar",
+    "msg_b1ec83c15da74ad2": "Leer este sitio en",
+    "msg_e86958334be64888": "idiomas",
+    "msg_e406a9da8a7a47f4": "Cada página y componente está construido y traducido con i18n-works.",
+    "msg_019c1ead6ee643f9": "ediciones en vivo",
+    "msg_6dd8cd42917f4a63": "Seleccionar idioma del sitio web"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9261,6 +9267,12 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_721e63883f24425e": "Add",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

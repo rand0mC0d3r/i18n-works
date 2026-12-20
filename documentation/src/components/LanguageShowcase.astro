@@ -1,0 +1,350 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { t } from "virtual:i18n-works";
+import { LOCALES, SOURCE_LOCALE, toBcp47Locale } from "../lib/i18n-locales.mjs";
+
+const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const rootBase =
+  activeLocale === SOURCE_LOCALE
+    ? baseUrl
+    : baseUrl.endsWith(`/${activeLocale}`)
+      ? baseUrl.slice(0, -(activeLocale.length + 1))
+      : baseUrl;
+
+const NATIVE_LABELS: Record<string, string> = {
+  en: "English",
+  fr: "Français",
+  de: "Deutsch",
+  nl: "Nederlands",
+  pl: "Polski",
+  cz: "Čeština",
+  cn: "简体中文",
+  br: "Português (BR)",
+  hi: "हिन्दी",
+  pt: "Português",
+  id: "Bahasa Indonesia",
+  ja: "日本語",
+  ru: "Русский",
+  es: "Español",
+  ko: "한국어",
+  vi: "Tiếng Việt",
+  tr: "Türkçe",
+  it: "Italiano",
+};
+
+const FLAG_SVG: Record<string, string> = {
+  en: `<rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.4"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="2.6"/>`,
+  fr: `<rect width="8" height="16" fill="#002654"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ce1126"/>`,
+  de: `<rect width="24" height="5.34" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.34" fill="#ffce00"/>`,
+  nl: `<rect width="24" height="5.34" fill="#ae1c28"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.34" fill="#21468b"/>`,
+  pl: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/>`,
+  cz: `<rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#d7141a"/><path d="M0 0l12 8-12 8z" fill="#11457e"/>`,
+  cn: `<rect width="24" height="16" fill="#de2910"/><polygon points="5,2.2 5.7,4.3 7.9,4.3 6.1,5.6 6.8,7.7 5,6.4 3.2,7.7 3.9,5.6 2.1,4.3 4.3,4.3" fill="#ffde00"/><circle cx="9.8" cy="2.6" r="0.7" fill="#ffde00"/><circle cx="11.2" cy="4.4" r="0.7" fill="#ffde00"/><circle cx="11.2" cy="6.6" r="0.7" fill="#ffde00"/><circle cx="9.7" cy="8.2" r="0.7" fill="#ffde00"/>`,
+  br: `<rect width="24" height="16" fill="#009c3b"/><polygon points="12,1.8 21.2,8 12,14.2 2.8,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.6" fill="#002776"/><path d="M8.6 7.4a6.2 6.2 0 0 1 6.8 1.4" fill="none" stroke="#fff" stroke-width="0.8"/>`,
+  hi: `<rect width="24" height="5.34" fill="#ff9933"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.34" fill="#138808"/><circle cx="12" cy="8" r="1.8" fill="none" stroke="#000080" stroke-width="0.7"/><circle cx="12" cy="8" r="0.45" fill="#000080"/>`,
+  pt: `<rect width="9.6" height="16" fill="#006600"/><rect x="9.6" width="14.4" height="16" fill="#ff0000"/><circle cx="9.6" cy="8" r="2.8" fill="#ffcc00"/><circle cx="9.6" cy="8" r="1.6" fill="#fff" stroke="#d91023" stroke-width="0.6"/>`,
+  id: `<rect width="24" height="8" fill="#ce1126"/><rect y="8" width="24" height="8" fill="#fff"/>`,
+  ja: `<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.4" fill="#bc002d"/>`,
+  ru: `<rect width="24" height="5.34" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.34" fill="#d52b1e"/>`,
+  es: `<rect width="24" height="4" fill="#aa151b"/><rect y="4" width="24" height="8" fill="#f1bf00"/><rect y="12" width="24" height="4" fill="#aa151b"/><rect x="5.4" y="6.2" width="2.2" height="3.6" rx="0.8" fill="#aa151b" stroke="#8a5a00" stroke-width="0.4"/>`,
+  ko: `<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="3.6" fill="#cd2e3a"/><path d="M8.4 8a3.6 3.6 0 0 0 7.2 0 1.8 1.8 0 0 1-3.6 0 1.8 1.8 0 0 0-3.6 0z" fill="#0047a0"/><path d="M4.2 3.2l2.2 1.6M3.4 4.3l2.2 1.6M19.8 3.2l-2.2 1.6M20.6 4.3l-2.2 1.6M4.2 12.8l2.2-1.6M3.4 11.7l2.2-1.6M19.8 12.8l-2.2-1.6M20.6 11.7l-2.2-1.6" stroke="#111" stroke-width="0.8"/>`,
+  vi: `<rect width="24" height="16" fill="#da251d"/><polygon points="12,3.4 13.2,7 17,7 13.9,9.2 15.1,12.8 12,10.6 8.9,12.8 10.1,9.2 7,7 10.8,7" fill="#ffff00"/>`,
+  tr: `<rect width="24" height="16" fill="#e30a17"/><circle cx="9.6" cy="8" r="3.8" fill="#fff"/><circle cx="10.7" cy="8" r="3.05" fill="#e30a17"/><polygon points="15.2,6 15.7,7.5 17.3,7.5 16,8.4 16.5,9.9 15.2,9 13.9,9.9 14.4,8.4 13.1,7.5 14.7,7.5" fill="#fff"/>`,
+  it: `<rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ce2b37"/>`,
+};
+
+function getLocaleLabel(code: string): string {
+  if (NATIVE_LABELS[code]) return NATIVE_LABELS[code];
+  const displayCode = toBcp47Locale(code);
+  try {
+    const display = new Intl.DisplayNames([displayCode], { type: "language" }).of(displayCode);
+    if (display) return display.charAt(0).toUpperCase() + display.slice(1);
+  } catch {
+    // Fallback to uppercase code when Intl.DisplayNames rejects a subtag.
+  }
+  return code.toUpperCase();
+}
+
+function getLocaleHref(code: string): string {
+  const targetBase = code === SOURCE_LOCALE ? rootBase : `${rootBase}/${code}`;
+  return `${targetBase}/`;
+}
+---
+
+<section class="lang-showcase not-content" aria-labelledby="lang-showcase-heading">
+  <div class="lang-showcase-header">
+    <div class="lang-showcase-title-row">
+      <span class="lang-showcase-icon" aria-hidden="true">
+        <Icon name="translate" />
+      </span>
+      <div class="lang-showcase-copy">
+        <h2 id="lang-showcase-heading" class="lang-showcase-title">
+          {t("Read this site in")} <strong>{LOCALES.length}</strong> {t("languages")}
+        </h2>
+        <p class="lang-showcase-subtitle">
+          {t("Every page and component is built and translated with i18n-works.")}
+        </p>
+      </div>
+    </div>
+    <span class="lang-showcase-badge">
+      <span class="lang-showcase-badge-dot" aria-hidden="true"></span>
+      {LOCALES.length} {t("live editions")}
+    </span>
+  </div>
+
+  <ul class="lang-grid" role="list" aria-label={t("Select website language")}>
+    {
+      LOCALES.map((code) => {
+        const isActive = code === activeLocale;
+        const bcp47 = toBcp47Locale(code);
+        const label = getLocaleLabel(code);
+        const flagMarkup = FLAG_SVG[code];
+        return (
+          <li>
+            <a
+              href={getLocaleHref(code)}
+              hreflang={bcp47}
+              lang={bcp47}
+              translate="no"
+              class:list={["lang-pill", { "is-active": isActive }]}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {flagMarkup ? (
+                <svg
+                  class="lang-flag"
+                  viewBox="0 0 24 16"
+                  width="20"
+                  height="14"
+                  aria-hidden="true"
+                  focusable="false"
+                  set:html={flagMarkup}
+                />
+              ) : (
+                <span class="lang-flag-fallback" aria-hidden="true">
+                  {code.toUpperCase()}
+                </span>
+              )}
+              <span class="lang-name">{label}</span>
+              <span class="lang-code">{code.toUpperCase()}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .lang-showcase {
+    position: relative;
+    margin-block: 0 1.75rem;
+    padding: clamp(1rem, 2.2vw, 1.35rem);
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 32%, var(--sl-color-hairline-light));
+    background:
+      radial-gradient(
+        70% 110% at 0% 0%,
+        color-mix(in srgb, var(--sl-color-accent) 12%, transparent),
+        transparent 62%
+      ),
+      var(--sl-color-bg-sidebar);
+    box-shadow: var(--sl-shadow-sm);
+  }
+
+  .lang-showcase-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-block-end: 0.95rem;
+  }
+
+  .lang-showcase-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .lang-showcase-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 42%, transparent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    font-size: 1.15rem;
+  }
+
+  .lang-showcase-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .lang-showcase-title {
+    margin: 0;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .lang-showcase-title strong {
+    color: var(--sl-color-accent-high);
+    font-weight: 700;
+  }
+
+  .lang-showcase-subtitle {
+    margin: 0;
+    font-size: var(--sl-text-xs);
+    line-height: 1.4;
+    color: var(--sl-color-gray-3);
+  }
+
+  .lang-showcase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sl-color-green) 42%, transparent);
+    background-color: var(--sl-color-green-low);
+    color: var(--sl-color-green-high);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .lang-showcase-badge-dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--sl-color-green);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.75rem), 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.52rem 0.68rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+    color: var(--sl-color-gray-1);
+    text-decoration: none;
+    font-size: var(--sl-text-xs);
+    line-height: 1.2;
+    min-block-size: 2.35rem;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .lang-pill:hover {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+    transform: translateY(-1px);
+  }
+
+  .lang-pill:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .lang-pill.is-active {
+    border-color: var(--sl-color-accent);
+    background-color: color-mix(in srgb, var(--sl-color-accent) 18%, var(--sl-color-bg));
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .lang-flag {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 0.875rem;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(127 143 166 / 0.35);
+    display: block;
+  }
+
+  .lang-flag-fallback {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.25rem;
+    block-size: 0.875rem;
+    border-radius: 2px;
+    background-color: var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+  }
+
+  .lang-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lang-code {
+    flex-shrink: 0;
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--sl-color-gray-3);
+  }
+
+  .lang-pill.is-active .lang-code {
+    color: var(--sl-color-accent-high);
+  }
+
+  @media (forced-colors: active) {
+    .lang-showcase,
+    .lang-pill,
+    .lang-showcase-icon,
+    .lang-showcase-badge {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .lang-pill.is-active {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-pill {
+      transition: none;
+    }
+
+    .lang-pill:hover {
+      transform: none;
+    }
+  }
+</style>

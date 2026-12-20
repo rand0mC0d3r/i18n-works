@@ -4623,7 +4623,19 @@
     "msg_47ea3530032842ca": "슬라이드 선택",
     "msg_d0551e687afc462e": "슬라이드로 이동",
     "msg_0029110dc4c84718": "최신판",
-    "msg_3c2c18727dfa409b": "최신판"
+    "msg_3c2c18727dfa409b": "최신판",
+    "msg_721e63883f24425e": "추가",
+    "msg_ef71496793a5486e": "다음 정리 시에.",
+    "msg_0d1dbb75af6d4996": "그",
+    "msg_47be0732c503498a": "프레임워크 가이드",
+    "msg_be0ec22f84c44059": "모든 번들러에 적용되므로 옵션 파일이 동일합니다",
+    "msg_fde90bb0723143e0": "빌드의 ~와 일치",
+    "msg_1d6e2ad1dfca4345": "요청한 로케일 카탈로그를 비동기적으로 로드하고, 활성화하며, 런타임 버전을 증가시키고, 모든 대상에 알립니다",
+    "msg_b1ec83c15da74ad2": "이 사이트를 다음 언어로 읽기",
+    "msg_e86958334be64888": "언어",
+    "msg_e406a9da8a7a47f4": "모든 페이지와 구성 요소는 i18n-works로 제작되고 번역되었습니다.",
+    "msg_019c1ead6ee643f9": "실시간 버전",
+    "msg_6dd8cd42917f4a63": "웹사이트 언어 선택"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9249,6 +9261,18 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_721e63883f24425e": "Add",
+    "msg_ef71496793a5486e": "on the next prune.",
+    "msg_0d1dbb75af6d4996": "The",
+    "msg_47be0732c503498a": "framework guide",
+    "msg_be0ec22f84c44059": "apply to every bundler, so the options file is the same",
+    "msg_fde90bb0723143e0": "matching against the build's",
+    "msg_1d6e2ad1dfca4345": "asynchronously loads the requested locale's catalogue, activates it, increments the runtime version, and notifies every",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

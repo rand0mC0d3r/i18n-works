@@ -4630,7 +4630,12 @@
     "msg_3c2c18727dfa409b": "最新版本",
     "msg_6fd7940df131417b": "，您只需本页上的 esbuild 特定步骤。",
     "msg_28133bff6a5d4a8d": "安装",
-    "msg_8b855b14c94e47b0": "当有值时"
+    "msg_8b855b14c94e47b0": "当有值时",
+    "msg_b1ec83c15da74ad2": "用以下语言阅读本网站",
+    "msg_e86958334be64888": "语言",
+    "msg_e406a9da8a7a47f4": "每个页面和组件均由 i18n-works 构建和翻译。",
+    "msg_019c1ead6ee643f9": "实时版本",
+    "msg_6dd8cd42917f4a63": "选择网站语言"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_3c2c18727dfa409b": "Latest edition",
     "msg_6fd7940df131417b": ", and you only need the esbuild-specific steps on this page.",
     "msg_28133bff6a5d4a8d": "Install",
-    "msg_8b855b14c94e47b0": "when values are present"
+    "msg_8b855b14c94e47b0": "when values are present",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

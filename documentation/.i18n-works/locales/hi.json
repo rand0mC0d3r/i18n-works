@@ -4630,7 +4630,12 @@
     "msg_d0551e687afc462e": "स्लाइड पर जाएं",
     "msg_0029110dc4c84718": "नवीनतम संस्करण",
     "msg_3c2c18727dfa409b": "नवीनतम संस्करण",
-    "msg_6fd7940df131417b": ", और इस पृष्ठ पर आपको केवल esbuild-विशिष्ट चरणों की आवश्यकता है।"
+    "msg_6fd7940df131417b": ", और इस पृष्ठ पर आपको केवल esbuild-विशिष्ट चरणों की आवश्यकता है।",
+    "msg_b1ec83c15da74ad2": "इस साइट को पढ़ें",
+    "msg_e86958334be64888": "भाषाएँ",
+    "msg_e406a9da8a7a47f4": "हर पृष्ठ और घटक i18n-works के साथ बनाया और अनुवादित है।",
+    "msg_019c1ead6ee643f9": "लाइव संस्करण",
+    "msg_6dd8cd42917f4a63": "वेबसाइट भाषा चुनें"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
     "msg_3c2c18727dfa409b": "Latest edition",
-    "msg_6fd7940df131417b": ", and you only need the esbuild-specific steps on this page."
+    "msg_6fd7940df131417b": ", and you only need the esbuild-specific steps on this page.",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

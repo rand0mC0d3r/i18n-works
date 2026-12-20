@@ -4630,7 +4630,12 @@
     "msg_cb9cf3f6e1b248e7": "ou",
     "msg_acc7d4da82ce4db7": "é",
     "msg_47be0732c503498a": "guia do framework",
-    "msg_1ece704dac7c43f7": "Mantendo"
+    "msg_1ece704dac7c43f7": "Mantendo",
+    "msg_b1ec83c15da74ad2": "Leia este site em",
+    "msg_e86958334be64888": "línguas",
+    "msg_e406a9da8a7a47f4": "Cada página e componente é construído e traduzido com i18n-works.",
+    "msg_019c1ead6ee643f9": "edições ao vivo",
+    "msg_6dd8cd42917f4a63": "Selecione o idioma do site"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9263,6 +9268,11 @@
     "msg_cb9cf3f6e1b248e7": "or",
     "msg_acc7d4da82ce4db7": "is",
     "msg_47be0732c503498a": "framework guide",
-    "msg_1ece704dac7c43f7": "Keeping"
+    "msg_1ece704dac7c43f7": "Keeping",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

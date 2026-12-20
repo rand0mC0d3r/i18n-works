@@ -4625,7 +4625,17 @@
     "msg_47ea3530032842ca": "Bir slayt seçin",
     "msg_d0551e687afc462e": "Slayta git",
     "msg_0029110dc4c84718": "Son baskı",
-    "msg_3c2c18727dfa409b": "Son baskı"
+    "msg_3c2c18727dfa409b": "Son baskı",
+    "msg_721e63883f24425e": "Ekle",
+    "msg_ffc8b1df4c2543a2": "veya kendi başlarına yazdırın:",
+    "msg_324e89d20e9f458c": "The",
+    "msg_47be0732c503498a": "framework rehberi",
+    "msg_1ece704dac7c43f7": "Sürdürme",
+    "msg_b1ec83c15da74ad2": "Bu siteyi şu dillerde okuyun",
+    "msg_e86958334be64888": "diller",
+    "msg_e406a9da8a7a47f4": "Her sayfa ve bileşen i18n-works ile oluşturulur ve çevrilir.",
+    "msg_019c1ead6ee643f9": "canlı sürümler",
+    "msg_6dd8cd42917f4a63": "Web sitesi dilini seçin"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9253,6 +9263,16 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_721e63883f24425e": "Add",
+    "msg_ffc8b1df4c2543a2": "or print on their own:",
+    "msg_324e89d20e9f458c": "The",
+    "msg_47be0732c503498a": "framework guide",
+    "msg_1ece704dac7c43f7": "Keeping",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }

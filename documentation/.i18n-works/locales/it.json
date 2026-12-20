@@ -4627,7 +4627,15 @@
     "msg_47ea3530032842ca": "Scegli una slide",
     "msg_d0551e687afc462e": "Vai alla slide",
     "msg_0029110dc4c84718": "Ultima edizione",
-    "msg_3c2c18727dfa409b": "Ultima edizione"
+    "msg_3c2c18727dfa409b": "Ultima edizione",
+    "msg_748e0072fb3448e1": "Aggiungi gli script build e dev a",
+    "msg_694fbd84b1574865": "la chiave di configurazione è stata introdotta; Turbopack è il bundler predefinito in Next.js 16) e Node.js 22.18 o versioni successive.",
+    "msg_1ece704dac7c43f7": "Mantenendo",
+    "msg_b1ec83c15da74ad2": "Leggi questo sito in",
+    "msg_e86958334be64888": "lingue",
+    "msg_e406a9da8a7a47f4": "Ogni pagina e componente è costruito e tradotto con i18n-works.",
+    "msg_019c1ead6ee643f9": "edizioni live",
+    "msg_6dd8cd42917f4a63": "Seleziona la lingua del sito web"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -9257,6 +9265,14 @@
     "msg_47ea3530032842ca": "Choose a slide",
     "msg_d0551e687afc462e": "Go to slide",
     "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition"
+    "msg_3c2c18727dfa409b": "Latest edition",
+    "msg_748e0072fb3448e1": "Add the build and dev scripts to",
+    "msg_694fbd84b1574865": "config key was introduced; Turbopack is the default bundler in Next.js 16) and Node.js 22.18 or later.",
+    "msg_1ece704dac7c43f7": "Keeping",
+    "msg_b1ec83c15da74ad2": "Read this site in",
+    "msg_e86958334be64888": "languages",
+    "msg_e406a9da8a7a47f4": "Every page and component is built and translated with i18n-works.",
+    "msg_019c1ead6ee643f9": "live editions",
+    "msg_6dd8cd42917f4a63": "Select website language"
   }
 }
