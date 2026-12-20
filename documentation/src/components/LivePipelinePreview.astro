@@ -142,7 +142,7 @@ const INITIAL = previewData.locales.de;
   @layer starlight.components {
     i18n-live-pipeline {
       display: block;
-      margin-block: 2.25rem 2.75rem;
+      margin-block: var(--i18n-section-gap);
     }
 
     .pipeline-card {
@@ -152,7 +152,7 @@ const INITIAL = previewData.locales.de;
         radial-gradient(100% 90% at 0% 0%, color-mix(in srgb, var(--sl-color-purple) 10%, transparent), transparent 55%),
         radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--sl-color-green) 9%, transparent), transparent 55%),
         var(--sl-color-bg-sidebar);
-      padding: clamp(1.25rem, 2.6vw, 2rem);
+      padding: var(--i18n-panel-pad);
       box-shadow: var(--sl-shadow-md);
     }
 

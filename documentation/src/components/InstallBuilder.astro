@@ -511,7 +511,7 @@ const CLIENT_I18N = {
   @layer starlight.components {
     i18n-install-builder {
       display: block;
-      margin-block: 1.75rem 2.5rem;
+      margin-block: var(--i18n-section-gap);
     }
 
     .builder-card {
@@ -521,7 +521,7 @@ const CLIENT_I18N = {
       background:
         radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--sl-color-accent) 11%, transparent), transparent 60%),
         var(--sl-color-bg-sidebar);
-      padding: clamp(1.25rem, 2.6vw, 2rem);
+      padding: var(--i18n-panel-pad);
       box-shadow: var(--sl-shadow-md);
     }
 

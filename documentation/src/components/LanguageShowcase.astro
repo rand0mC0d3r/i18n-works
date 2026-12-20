@@ -85,10 +85,10 @@ function getLocaleHref(code: string): string {
 <style>
   .lang-showcase {
     position: relative;
-    margin-block: 0 1.75rem;
-    padding: clamp(1rem, 2.2vw, 1.35rem);
+    margin-block: 0 var(--i18n-section-gap);
+    padding: var(--i18n-panel-pad);
     border-radius: 1rem;
-    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 32%, var(--sl-color-hairline-light));
+    border: 1px solid var(--sl-color-hairline-light);
     background:
       radial-gradient(
         70% 110% at 0% 0%,

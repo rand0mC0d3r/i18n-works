@@ -54,9 +54,9 @@ const logoAlt = t("i18n-works AI localization logo");
     display: grid;
     grid-template-columns: 100%;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
     position: relative;
-    padding-block: clamp(2rem, 4vw, 3.75rem);
+    padding-block: clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .hero-logo {
@@ -100,7 +100,7 @@ const logoAlt = t("i18n-works AI localization logo");
 
   .actions {
     display: flex;
-    gap: 1rem 2rem;
+    gap: 0.75rem;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
@@ -109,49 +109,57 @@ const logoAlt = t("i18n-works AI localization logo");
   .hero-action {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    border-radius: 999rem;
-    padding: 0.4375rem 1.125rem;
+    gap: 0.45rem;
+    border-radius: 0.6rem;
+    padding: 0.6rem 1.05rem;
     font-size: var(--sl-text-sm);
-    line-height: 1.1875;
+    font-weight: 600;
+    line-height: 1.25;
     text-decoration: none;
-    color: var(--sl-color-white);
+    white-space: nowrap;
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease;
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
   }
 
   .hero-action-primary {
-    background: var(--sl-color-text-accent);
-    border: 1px solid var(--sl-color-text-accent);
+    border: 1px solid var(--sl-color-accent);
+    background-color: var(--sl-color-accent);
     color: var(--sl-color-black);
   }
 
   .hero-action-primary:hover {
-    background: color-mix(in srgb, var(--sl-color-text-accent) 88%, var(--sl-color-white));
-    border-color: color-mix(in srgb, var(--sl-color-text-accent) 88%, var(--sl-color-white));
+    background-color: var(--sl-color-accent-high);
+    border-color: var(--sl-color-accent-high);
   }
 
   .hero-action-secondary {
-    background: transparent;
-    border: 1px solid currentColor;
-    color: var(--sl-color-text-accent);
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+    color: var(--sl-color-gray-1);
   }
 
   .hero-action-secondary:hover {
-    background: color-mix(in srgb, var(--sl-color-text-accent) 12%, transparent);
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
   }
 
   .hero-action-minimal {
-    background: transparent;
     border: 1px solid transparent;
-    padding-inline: 0.5rem;
-    color: var(--sl-color-white);
+    background-color: transparent;
+    padding-inline: 0.75rem;
+    color: var(--sl-color-gray-2);
   }
 
   .hero-action-minimal:hover {
-    color: var(--sl-color-text-accent);
+    color: var(--sl-color-accent-high);
+  }
+
+  .hero-action:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
   }
 
   .hero-action :global(svg) {

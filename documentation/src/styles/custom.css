@@ -65,6 +65,10 @@
   --sl-content-width: 60rem;
   --sl-content-pad-x: clamp(1.25rem, 2.5vw, 2.5rem);
   --sl-main-pad: 0 0 5vh 0;
+
+  /* Shared landing page rhythm and panel padding */
+  --i18n-section-gap: clamp(2rem, 3.5vw, 2.75rem);
+  --i18n-panel-pad: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 :root[data-theme="light"],
@@ -336,23 +340,7 @@ html[lang][data-theme][data-full-width="true"]:not([data-has-sidebar]) {
   }
 }
 
-/* Landing page hero atmosphere and custom sections */
-html[lang][data-theme]:not([data-has-sidebar]) .hero {
-  position: relative;
-  padding-block: clamp(2rem, 4vw, 3.75rem);
-}
-
-html[lang][data-theme]:not([data-has-sidebar]) .hero::before {
-  content: "";
-  position: absolute;
-  inset: -2rem -1rem auto;
-  height: 22rem;
-  /* background:
-    radial-gradient(50% 60% at 78% 35%, color-mix(in srgb, var(--sl-color-accent) 16%, transparent), transparent 72%),
-    radial-gradient(45% 55% at 18% 25%, color-mix(in srgb, var(--sl-color-purple) 11%, transparent), transparent 70%); */
-  pointer-events: none;
-  z-index: -1;
-}
+/* Landing page custom sections */
 
 .landing-top-row {
   display: flex;
@@ -360,7 +348,7 @@ html[lang][data-theme]:not([data-has-sidebar]) .hero::before {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
-  margin-block: 0 1.25rem;
+  margin-block: 0 1.5rem;
 }
 
 .landing-top-row .latest-edition-note {
@@ -404,7 +392,7 @@ html[lang][data-theme]:not([data-has-sidebar]) .hero::before {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
   gap: 0.85rem;
-  margin-block: 1rem 2rem;
+  margin-block: 1rem var(--i18n-section-gap);
 }
 
 .framework-group-label {
@@ -421,9 +409,9 @@ html[lang][data-theme]:not([data-has-sidebar]) .hero::before {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-block: 0.5rem 2rem;
-  padding: 0.85rem 1.15rem;
-  border-radius: 0.75rem;
+  margin-block: 0 var(--i18n-section-gap);
+  padding: 0.95rem var(--i18n-panel-pad);
+  border-radius: 0.875rem;
   border: 1px solid var(--sl-color-hairline-light);
   background-color: var(--sl-color-bg-sidebar);
   font-size: var(--sl-text-xs);
@@ -469,8 +457,8 @@ html[lang][data-theme]:not([data-has-sidebar]) .hero::before {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem 1.75rem;
-  margin-block: 2.5rem 0.5rem;
-  padding: clamp(1.35rem, 2.8vw, 2rem);
+  margin-block: var(--i18n-section-gap) 0.5rem;
+  padding: var(--i18n-panel-pad);
   border-radius: 1rem;
   border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, var(--sl-color-hairline-light));
   background:
