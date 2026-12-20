@@ -24,6 +24,7 @@ function getVersion(): number;
 
 ```tsx title="src/useI18n.ts"
 import { useSyncExternalStore } from "react";
+
 import { getLocale, getVersion, subscribe } from "virtual:i18n-works";
 
 export function useI18n(): { locale: string; version: number } {

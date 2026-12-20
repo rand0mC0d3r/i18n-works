@@ -1,9 +1,5 @@
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { createRequire } from "node:module";
-import os from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 
 import { formatLanguageList, renderScreen } from "../src/browse-model.js";
 import type { BrowseState, ScreenSize } from "../src/browse-model.js";
@@ -12,13 +8,6 @@ import { createBrowsePhotoFixture } from "./fixture.js";
 import type { BrowsePhotoFixture } from "./fixture.js";
 import { ansiToHtml, buildTerminalHtml, highlightJson } from "./template.js";
 import type { ShotSpec } from "./template.js";
-
-interface SharpInstance {
-  jpeg(options: { chromaSubsampling: string; progressive: boolean; quality: number }): SharpInstance;
-  toFile(filePath: string): Promise<unknown>;
-}
-
-type SharpFactory = (input: string) => SharpInstance;
 
 interface TuiShotConfig {
   badge: string;
@@ -36,7 +25,7 @@ const OUTPUT_DIR = path.join(REPO_ROOT, "documentation/src/assets/i18n-works/bro
 const TUI_SHOTS: readonly TuiShotConfig[] = [
   {
     badge: "Language List",
-    filename: "languages.jpg",
+    filename: "languages.svg",
     fontSizePx: 19.5,
     lineHeight: 1.62,
     size: { height: 22, width: 108 },
@@ -45,7 +34,7 @@ const TUI_SHOTS: readonly TuiShotConfig[] = [
   },
   {
     badge: "Compare · Details",
-    filename: "compare.jpg",
+    filename: "compare.svg",
     fontSizePx: 17.5,
     lineHeight: 1.46,
     size: { height: 23, width: 122 },
@@ -54,7 +43,7 @@ const TUI_SHOTS: readonly TuiShotConfig[] = [
   },
   {
     badge: "Costs Report",
-    filename: "costs.jpg",
+    filename: "costs.svg",
     fontSizePx: 18.5,
     lineHeight: 1.44,
     size: { height: 21, width: 112 },
@@ -63,7 +52,7 @@ const TUI_SHOTS: readonly TuiShotConfig[] = [
   },
   {
     badge: "Confirm Action",
-    filename: "force-translate.jpg",
+    filename: "force-translate.svg",
     fontSizePx: 19.5,
     lineHeight: 1.62,
     size: { height: 22, width: 108 },
@@ -71,119 +60,6 @@ const TUI_SHOTS: readonly TuiShotConfig[] = [
     windowHeightPx: 590,
   },
 ];
-
-const PLAYWRIGHT_HEADLESS_CANDIDATES: readonly [sub: string, bin: string][] = [
-  ["chrome-headless-shell-win64", "chrome-headless-shell.exe"],
-  ["chrome-headless-shell-win32", "chrome-headless-shell.exe"],
-  ["chrome-win", "headless_shell.exe"],
-  ["chrome-headless-shell-mac-arm64", "chrome-headless-shell"],
-  ["chrome-headless-shell-mac-x64", "chrome-headless-shell"],
-  ["chrome-headless-shell-linux-arm64", "chrome-headless-shell"],
-  ["chrome-headless-shell-linux64", "chrome-headless-shell"],
-];
-
-const PLAYWRIGHT_CHROMIUM_CANDIDATES: readonly [sub: string, bin: string][] = [
-  ["chrome-win64", "chrome.exe"],
-  ["chrome-win", "chrome.exe"],
-  ["chrome-mac-arm64", "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"],
-  ["chrome-mac-x64", "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"],
-  ["chrome-mac", "Chromium.app/Contents/MacOS/Chromium"],
-  ["chrome-linux64", "chrome"],
-  ["chrome-linux", "chrome"],
-];
-
-function playwrightCacheDirs(): string[] {
-  const dirs: string[] = [];
-  const custom = process.env["PLAYWRIGHT_BROWSERS_PATH"];
-  if (custom !== undefined && custom.length > 0 && custom !== "0") dirs.push(custom);
-  if (process.platform === "win32") {
-    const localAppData = process.env["LOCALAPPDATA"] ?? path.join(os.homedir(), "AppData/Local");
-    dirs.push(path.join(localAppData, "ms-playwright"));
-  } else if (process.platform === "darwin") {
-    dirs.push(path.join(os.homedir(), "Library/Caches/ms-playwright"));
-  }
-  dirs.push(path.join(os.homedir(), ".cache/ms-playwright"));
-  return dirs;
-}
-
-function findPlaywrightBinary(
-  cacheDir: string,
-  prefix: string,
-  candidates: readonly [sub: string, bin: string][],
-): string | undefined {
-  if (!fs.existsSync(cacheDir)) return undefined;
-  const dirs = fs
-    .readdirSync(cacheDir)
-    .filter((name) => name.startsWith(prefix))
-    .toSorted()
-    .toReversed();
-  for (const dir of dirs) {
-    for (const [sub, bin] of candidates) {
-      const candidate = path.join(cacheDir, dir, sub, bin);
-      if (fs.existsSync(candidate)) return candidate;
-    }
-  }
-  return undefined;
-}
-
-function systemChromeCandidates(): string[] {
-  if (process.platform === "win32") {
-    const roots = [process.env["ProgramFiles"], process.env["ProgramFiles(x86)"], process.env["LOCALAPPDATA"]].filter(
-      (dir): dir is string => dir !== undefined && dir.length > 0,
-    );
-    return roots.flatMap((root) => [
-      path.join(root, "Google/Chrome/Application/chrome.exe"),
-      path.join(root, "Chromium/Application/chrome.exe"),
-      path.join(root, "Microsoft/Edge/Application/msedge.exe"),
-    ]);
-  }
-  if (process.platform === "darwin") {
-    return [
-      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-      "/Applications/Chromium.app/Contents/MacOS/Chromium",
-      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-    ];
-  }
-  return [
-    "/usr/bin/google-chrome",
-    "/usr/bin/google-chrome-stable",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-    "/usr/bin/microsoft-edge",
-  ];
-}
-
-function findHeadlessChrome(): string {
-  const override = process.env["CHROME_BIN"];
-  if (override !== undefined && override.length > 0) return override;
-  for (const cacheDir of playwrightCacheDirs()) {
-    const shell = findPlaywrightBinary(cacheDir, "chromium_headless_shell-", PLAYWRIGHT_HEADLESS_CANDIDATES);
-    if (shell !== undefined) return shell;
-    const chromium = findPlaywrightBinary(cacheDir, "chromium-", PLAYWRIGHT_CHROMIUM_CANDIDATES);
-    if (chromium !== undefined) return chromium;
-  }
-  for (const candidate of systemChromeCandidates()) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  throw new Error(
-    "Could not find a headless Chromium binary (Playwright cache or system Chrome/Chromium/Edge). Set CHROME_BIN to a Chromium binary.",
-  );
-}
-
-function chromeArgs(chromeBin: string, profileDir: string, pngPath: string, htmlPath: string): string[] {
-  const isHeadlessShell = /headless[_-]shell/i.test(path.basename(chromeBin));
-  return [
-    ...(isHeadlessShell ? [] : ["--headless=new"]),
-    "--no-sandbox",
-    "--disable-gpu",
-    "--force-device-scale-factor=1",
-    `--user-data-dir=${profileDir}`,
-    "--hide-scrollbars",
-    "--window-size=1344,756",
-    `--screenshot=${pngPath}`,
-    pathToFileURL(htmlPath).href,
-  ];
-}
 
 function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
   const paint = createPaint(true);
@@ -217,7 +93,7 @@ function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
     {
       badge: "CI · --list",
       contentHtml: listHtml,
-      filename: "list-ci.jpg",
+      filename: "list-ci.svg",
       fontSizePx: 18,
       lineHeight: 1.48,
       windowHeightPx: 676,
@@ -226,50 +102,65 @@ function buildShots(fixture: BrowsePhotoFixture): ShotSpec[] {
   ];
 }
 
-type ConvertToJpeg = (pngPath: string, outPath: string) => Promise<void>;
-
-function createJpegConverter(): ConvertToJpeg {
-  const docsPackage = path.join(REPO_ROOT, "documentation/package.json");
-  try {
-    const docsRequire = createRequire(docsPackage);
-    const sharp = docsRequire("sharp") as SharpFactory;
-    return async (pngPath: string, outPath: string): Promise<void> => {
-      await sharp(pngPath).jpeg({ chromaSubsampling: "4:4:4", progressive: true, quality: 94 }).toFile(outPath);
-    };
-  } catch {
-    // When Bun and Node run different CPU architectures (for example arm64 Bun with x64 sharp), delegate to Node.
-    const sharpEntry = createRequire(docsPackage).resolve("sharp");
-    const script =
-      "const sharp = require(process.argv[1]); sharp(process.argv[2]).jpeg({ chromaSubsampling: '4:4:4', progressive: true, quality: 94 }).toFile(process.argv[3]).catch((e) => { console.error(e); process.exit(1); });";
-    return (pngPath: string, outPath: string): Promise<void> => {
-      execFileSync("node", ["-e", script, sharpEntry, pngPath, outPath], { stdio: "inherit" });
-      return Promise.resolve();
-    };
-  }
-}
-
 /** Regenerates the `browse` CLI terminal screenshots under `documentation/src/assets/i18n-works/browse/`. */
 export async function renderBrowsePhotos(): Promise<string[]> {
-  const chromeBin = findHeadlessChrome();
-  const toJpeg = createJpegConverter();
   const shots = buildShots(createBrowsePhotoFixture(process.cwd()));
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "i18n-works-browse-photos-"));
-  const profileDir = path.join(tempDir, "chrome-profile");
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   const written: string[] = [];
-  try {
-    for (const shot of shots) {
-      const htmlPath = path.join(tempDir, `${shot.filename}.html`);
-      const pngPath = path.join(tempDir, `${shot.filename}.png`);
-      const outPath = path.join(OUTPUT_DIR, shot.filename);
-      fs.writeFileSync(htmlPath, buildTerminalHtml(shot), "utf8");
-      execFileSync(chromeBin, chromeArgs(chromeBin, profileDir, pngPath, htmlPath), { stdio: "pipe" });
-      await toJpeg(pngPath, outPath);
-      written.push(outPath);
-    }
-  } finally {
-    fs.rmSync(tempDir, { force: true, recursive: true });
+  for (const shot of shots) {
+    const outPath = path.join(OUTPUT_DIR, shot.filename);
+    fs.writeFileSync(outPath, buildTerminalSvg(shot), "utf8");
+    written.push(outPath);
   }
   return written;
+}
+
+function xmlText(value: string): string {
+  return value.replaceAll(/[&<>"']/gu, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char] ?? char);
+}
+
+function htmlEntities(value: string): string {
+  return value.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+}
+
+function contentLines(html: string): string[][] {
+  const lines: string[][] = [[]];
+  const re = /<span([^>]*)>|<\/span>|<[^>]*>|([^<]+)/gu;
+  let color = "#dce7f5";
+  for (const match of html.matchAll(re)) {
+    if (match[1] !== undefined) {
+      const style = match[1];
+      color = style.match(/color:([^;"]+)/u)?.[1] ?? (style.includes("prompt-user") ? "#6ee7a8" : color);
+    } else if (match[2] !== undefined) {
+      const chunks = htmlEntities(match[2]).split("\n");
+      chunks.forEach((chunk, index) => {
+        if (chunk) lines.at(-1)?.push(`<tspan fill="${color}">${xmlText(chunk)}</tspan>`);
+        if (index < chunks.length - 1) lines.push([]);
+      });
+    } else if (match[0] === "</span>") color = "#dce7f5";
+  }
+  return lines;
+}
+
+function buildTerminalSvg(spec: ShotSpec): string {
+  const top = Math.round((756 - spec.windowHeightPx) / 2);
+  const lineHeight = spec.fontSizePx * spec.lineHeight;
+  const out = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756">',
+    '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1017"/><stop offset=".55" stop-color="#111a27"/><stop offset="1" stop-color="#0c121b"/></linearGradient></defs>',
+    '<rect width="1344" height="756" fill="url(#bg)"/>',
+    `<rect x="44" y="${top}" width="1256" height="${spec.windowHeightPx}" rx="16" fill="#0e141d" stroke="#43566f"/>`,
+    `<rect x="44" y="${top}" width="1256" height="44" rx="16" fill="#141c28"/><rect x="44" y="${top + 28}" width="1256" height="16" fill="#141c28"/>`,
+    `<circle cx="70" cy="${top + 22}" r="6" fill="#e5645c"/><circle cx="90" cy="${top + 22}" r="6" fill="#e8b546"/><circle cx="110" cy="${top + 22}" r="6" fill="#52c065"/>`,
+    `<text x="672" y="${top + 27}" text-anchor="middle" fill="#9bb0ca" font-family="Consolas,monospace" font-size="13">${xmlText(spec.windowTitle)}</text>`,
+    `<rect x="1110" y="${top + 10}" width="160" height="24" rx="12" fill="#24354b" stroke="#405c7e"/><text x="1122" y="${top + 27}" fill="#a4c4e8" font-family="Consolas,monospace" font-size="11">${xmlText(spec.badge)}</text>`,
+  ];
+  const lines = contentLines(spec.contentHtml);
+  lines.forEach((chunks, index) => {
+    const y = top + 44 + 24 + index * lineHeight;
+    if (y < top + spec.windowHeightPx - 12) out.push(`<text x="72" y="${y}" xml:space="preserve" font-family="Consolas,monospace" font-size="${spec.fontSizePx}">${chunks.join("")}</text>`);
+  });
+  out.push("</svg>");
+  return out.join("");
 }

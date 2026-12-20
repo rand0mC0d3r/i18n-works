@@ -24,15 +24,15 @@ Always run `bun run check` before finishing any change, and keep it at 0 errors 
 
 ## Documentation
 
-Always keep the documentation up to date with every change, including its photos and diagrams, without waiting to be asked.
+Always keep the documentation up to date with every change, including its SVG diagrams and terminal views, without waiting to be asked.
 
 - Update the affected pages in [documentation/src/content/docs](../documentation/src/content/docs) when behaviour, options, commands, packages, install steps or requirements change. Also update [llms.txt](../llms.txt) and the package READMEs under `packages/` when they are affected.
-- Keep documentation photos and diagrams in [documentation/src/assets/i18n-works](../documentation/src/assets/i18n-works) in sync with code changes:
-  - Whenever `browse` CLI screens, layout, wording, keybindings, colours, or `--list` / `--json` output change (or a new `browse` view is added), update [packages/cli/scripts/render-browse-photos.ts](../packages/cli/scripts/render-browse-photos.ts) / [packages/cli/scripts/fixture.ts](../packages/cli/scripts/fixture.ts) as needed and regenerate the terminal screenshots with `bun run docs:browse-photos`. Visually inspect every updated JPEG before rebuilding the docs.
-  - Whenever other documented flows, options, providers, or framework setups change, update the matching spec under [scripts/docs-photos/](../scripts/docs-photos) and regenerate the `1344×756` diagrams in `documentation/src/assets/i18n-works/` with `bun run docs:diagram-photos` (or regenerate all 49 photos including `browse` screenshots with `bun run docs:photos`).
+- Keep generated, code-defined SVG diagrams and terminal views in [documentation/src/assets/i18n-works](../documentation/src/assets/i18n-works) in sync with code changes:
+  - Whenever `browse` CLI screens, layout, wording, keybindings, colours, or `--list` / `--json` output change (or a new `browse` view is added), update [packages/cli/scripts/render-browse-photos.ts](../packages/cli/scripts/render-browse-photos.ts) / [packages/cli/scripts/fixture.ts](../packages/cli/scripts/fixture.ts) as needed and regenerate the terminal SVGs with `bun run docs:browse-photos`. Visually inspect every updated SVG before rebuilding the docs.
+  - Whenever other documented flows, options, providers, or framework setups change, update the matching spec under [scripts/docs-photos/](../scripts/docs-photos) and regenerate the `1344×756` diagrams in `documentation/src/assets/i18n-works/` with `bun run docs:diagram-photos` (or regenerate all 49 SVG assets including `browse` screenshots with `bun run docs:photos`).
 - When a framework is added, removed, or its tested versions change, also update the "Frameworks" cards in [documentation/src/content/docs/index.mdx](../documentation/src/content/docs/index.mdx) so they match the tested versions in `reference/framework-support.md`.
 - Follow [documentation/AGENTS.md](../documentation/AGENTS.md) for the site: use bun there, run `bun run build`, and check internal links in the built `dist/`.
-- Report which documentation pages and photos you changed in your summary to the user.
+- Report which documentation pages and generated SVG assets you changed in your summary to the user.
 
 ## Performance work
 

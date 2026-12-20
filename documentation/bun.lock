@@ -12,7 +12,6 @@
         "astro": "^7.5.2",
         "astro-mermaid": "^2.2.2",
         "mermaid": "^13.0.0",
-        "sharp": "^0.35.6",
       },
       "devDependencies": {
         "@astrojs/compiler": "^4.0.0",

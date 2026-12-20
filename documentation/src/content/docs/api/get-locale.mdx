@@ -22,6 +22,7 @@ function getLocale(): string;
 
 ```tsx title="src/InvoiceDate.tsx"
 import { useSyncExternalStore } from "react";
+
 import { getLocale, getVersion, subscribe, t } from "virtual:i18n-works";
 
 export function InvoiceDate({ issuedAt, amount }: { issuedAt: Date; amount: number }) {

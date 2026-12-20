@@ -31,8 +31,6 @@ const STATIC_MIME_TYPES = new Map([
   [".css", "text/css; charset=utf-8"],
   [".html", "text/html; charset=utf-8"],
   [".ico", "image/x-icon"],
-  [".jpeg", "image/jpeg"],
-  [".jpg", "image/jpeg"],
   [".js", "application/javascript; charset=utf-8"],
   [".json", "application/json; charset=utf-8"],
   [".mjs", "application/javascript; charset=utf-8"],
@@ -197,36 +195,19 @@ function rewritePreviewBase(targetBase) {
 const LOCALIZED_IMAGES_VIRTUAL_ID = "virtual:i18n-works-localized-images";
 const RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID = `\0${LOCALIZED_IMAGES_VIRTUAL_ID}`;
 
-/**
- * Recursively collects `.jpg` files relative to `rootDir`, normalized to POSIX separators.
- *
- * @param {string} rootDir
- * @param {string} [prefix]
- * @returns {Promise<string[]>}
- */
-async function collectJpgRelPaths(rootDir, prefix = "") {
+async function collectSvgRelPaths(rootDir, prefix = "") {
   if (!existsSync(rootDir)) return [];
   const entries = await readdir(rootDir, { withFileTypes: true });
-  /** @type {string[]} */
   const results = [];
   for (const entry of entries) {
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
     const full = path.join(rootDir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...(await collectJpgRelPaths(full, rel)));
-    } else if (entry.name.toLowerCase().endsWith(".jpg")) {
-      results.push(rel);
-    }
+    if (entry.isDirectory()) results.push(...(await collectSvgRelPaths(full, rel)));
+    else if (entry.name.toLowerCase().endsWith(".svg")) results.push(rel);
   }
   return results;
 }
 
-/**
- * Vite plugin exposing only the active locale's localized diagram images so Vite does not emit all 748 localized `.jpg`
- * files (127+ MB) into every locale build.
- *
- * @returns {import("vite").Plugin}
- */
 function localizedImagesPlugin() {
   const assetsRoot = fileURLToPath(new URL("./src/assets/i18n-works", import.meta.url));
   return {
@@ -237,14 +218,10 @@ function localizedImagesPlugin() {
     },
     async load(id) {
       if (id !== RESOLVED_LOCALIZED_IMAGES_VIRTUAL_ID) return undefined;
-      if (isSourceLocale) {
-        return "export const localizedByBaseSrc = new Map();\n";
-      }
+      if (isSourceLocale) return "export const localizedByBaseSrc = new Map();\n";
       const localeRoot = path.join(assetsRoot, "localized", activeLocale);
-      const relPaths = await collectJpgRelPaths(localeRoot);
-      /** @type {string[]} */
+      const relPaths = await collectSvgRelPaths(localeRoot);
       const imports = [];
-      /** @type {string[]} */
       const entries = [];
       let index = 0;
       for (const relPath of relPaths) {

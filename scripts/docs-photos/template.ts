@@ -179,3 +179,109 @@ export function buildDiagramHtml(spec: DiagramSpec, logoSvg: string): string {
 </body>
 </html>`;
 }
+
+const XML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+const xml = (value: string): string => value.replaceAll(/[&<>"']/gu, (char) => XML_ESCAPE[char] ?? char);
+
+function svgText(text: string, x: number, y: number, size: number, color: string, weight = 400, mono = false): string {
+  return `<text x="${x}" y="${y}" fill="${color}" font-family="${mono ? "Consolas,monospace" : "Segoe UI,Arial,sans-serif"}" font-size="${size}" font-weight="${weight}">${xml(text)}</text>`;
+}
+
+function wrapText(text: string, maxChars: number): string[] {
+  const words = text.split(/\s+/u);
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    if (line && line.length + word.length + 1 > maxChars) {
+      lines.push(line);
+      line = word;
+    } else line = line ? `${line} ${word}` : word;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** Builds a portable SVG using native vector text and shapes only. */
+export function buildDiagramSvg(spec: DiagramSpec, logoSvg: string): string {
+  const out = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756">',
+    '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1017"/><stop offset=".55" stop-color="#111a27"/><stop offset="1" stop-color="#0c121b"/></linearGradient><linearGradient id="card" x2="0" y2="1"><stop stop-color="#182231"/><stop offset="1" stop-color="#111925"/></linearGradient></defs>',
+    '<rect width="1344" height="756" fill="url(#bg)"/>',
+    '<circle cx="180" cy="80" r="250" fill="#5e8fc4" opacity=".08"/><circle cx="1160" cy="690" r="260" fill="#a58fd8" opacity=".07"/>',
+    svgText("✦  i18n-works", 56, 88, 30, "#f3f7fc", 700),
+    `<rect x="1080" y="58" width="208" height="34" rx="17" fill="#283b55" stroke="#54749c"/>`,
+    svgText(spec.badge, 1096, 81, 15, "#a9c7ea", 600),
+    svgText(spec.title, 56, 154, 38, "#f4f7fc", 700),
+    svgText(spec.subtitle, 56, 190, 18, "#9aaec6"),
+  ];
+  const n = spec.cards.length;
+  const cols = spec.arrows === true ? n : spec.columns;
+  const gap = spec.arrows === true ? 14 : 18;
+  const cardW = (1232 - gap * (cols - 1)) / cols;
+  const rows = spec.arrows === true ? 1 : Math.ceil(n / cols);
+  const cardGapY = 14;
+  const cardY = 226;
+  const cardH = rows > 1 ? Math.min(190, (640 - cardY - cardGapY * (rows - 1)) / rows) : Math.min(spec.cardMinHeightPx ?? 300, 410);
+  spec.cards.forEach((card, index) => {
+    const column = index % cols;
+    const row = Math.floor(index / cols);
+    const x = 56 + column * (cardW + gap);
+    const yCard = cardY + row * (cardH + cardGapY);
+    out.push(`<rect x="${x}" y="${yCard}" width="${cardW}" height="${cardH}" rx="16" fill="url(#card)" stroke="#3a506b" stroke-opacity=".7"/>`);
+    const titleLines = wrapText(card.title, Math.max(12, Math.floor((cardW - 40) / 10)));
+    titleLines.slice(0, 2).forEach((line, lineIndex) => out.push(svgText(line, x + 18, yCard + 34 + lineIndex * 25, 19, "#f0f5fb", 700)));
+    let y = yCard + 50 + Math.min(titleLines.length - 1, 1) * 23;
+    if (card.subtitle) {
+      for (const line of wrapText(card.subtitle, Math.floor((cardW - 36) / 8)).slice(0, 2)) {
+        out.push(svgText(line, x + 18, y, 13, "#879bb5"));
+        y += 18;
+      }
+      y += 8;
+    }
+    for (const block of card.blocks) {
+      if (block.kind === "code") {
+        out.push(`<rect x="${x + 12}" y="${y - 16}" width="${cardW - 24}" height="${Math.min(190, block.code.split("\n").length * 19 + 24)}" rx="8" fill="#0b1019" stroke="#29394d"/>`);
+        for (const line of block.code.split("\n").slice(0, 9)) {
+          out.push(svgText(line.slice(0, Math.floor((cardW - 48) / 7.5)), x + 24, y, 12, line.trimStart().startsWith("//") ? "#7185a0" : "#dce7f5", 400, true));
+          y += 19;
+        }
+        y += 16;
+      } else if (block.kind === "lines") {
+        for (const item of block.items.slice(0, 7)) {
+          for (const line of wrapText(item, Math.floor((cardW - 48) / 7.2)).slice(0, 2)) {
+            out.push(svgText(line, x + 20, y, 13, "#cfdbe9", 400, block.mono === true)); y += 19;
+          }
+        }
+        y += 7;
+      } else if (block.kind === "pills") {
+        let px = x + 18;
+        let py = y - 16;
+        for (const item of block.items) {
+          const w = Math.min(cardW - 36, Math.max(54, item.length * 7.1 + 20));
+          if (px + w > x + cardW - 12) { px = x + 18; py += 34; }
+          out.push(`<rect x="${px}" y="${py}" width="${w}" height="26" rx="13" fill="#29384e" stroke="#526a89"/>`);
+          out.push(svgText(item, px + 10, py + 18, 12, "#dce7f5", 600, block.mono === true));
+          px += w + 7;
+        }
+        y = py + 43;
+      } else if (block.kind === "rows") {
+        for (const row of block.rows.slice(0, 6)) {
+          out.push(`<rect x="${x + 12}" y="${y - 17}" width="${cardW - 24}" height="31" rx="7" fill="#0b1019" stroke="#29394d"/>`);
+          out.push(svgText(row.label, x + 22, y + 3, 12, "#edf3fa", 600, row.labelMono === true));
+          if (row.right) out.push(svgText(row.right, x + cardW - 22 - row.right.length * 6.4, y + 3, 11, row.rightDim ? "#8397b0" : "#b7c8dd", 400, row.rightMono === true));
+          y += 39;
+        }
+      } else {
+        for (const line of wrapText(block.text, Math.floor((cardW - 36) / 7)).slice(0, 4)) {
+          out.push(svgText(line, x + 18, y, 12, "#8ba0ba")); y += 17;
+        }
+      }
+    }
+    if (spec.arrows === true && index < n - 1) out.push(svgText("›", x + cardW + 1, yCard + cardH / 2, 27, "#7eaee0", 700));
+  });
+  out.push(`<rect x="270" y="686" width="804" height="40" rx="20" fill="#141d2b" stroke="#3a506b"/>`);
+  out.push(svgText(spec.footer.replace(/<[^>]*>/gu, ""), 300, 711, 14, "#b7c8dd"));
+  out.push("</svg>");
+  void logoSvg;
+  return out.join("");
+}

@@ -7,7 +7,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `import i18nWorks\n  from "@i18n-works/analog"\nplugins: [\n  analog(), angular(),\n  i18nWorks()\n]`,
     configureFile: "vite.config.ts",
-    filename: "analog.jpg",
+    filename: "analog.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> after <code>angular()</code>",
     installCmd: "npm i -D i18n-works\n  @i18n-works/analog",
@@ -21,7 +21,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx astro build",
     configureCode: `import i18nWorks\n  from "i18n-works/vite"\nvite: {\n  plugins: [i18nWorks()]\n}`,
     configureFile: "astro.config.mjs",
-    filename: "astro.jpg",
+    filename: "astro.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Build with <code>astro build</code> (not <code>vite build</code>)",
     installCmd: "npm i -D i18n-works\n  @i18n-works/astro\n  @astrojs/compiler",
@@ -34,7 +34,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "Localized UI + CMS data",
     configureCode: `createWordPressRestClient({\n  baseUrl:\n    "https://example.com",\n})`,
     configureFile: "wordpress.ts",
-    filename: "cms-wordpress.jpg",
+    filename: "cms-wordpress.svg",
     footer: "Framework-neutral REST client · No PHP runtime or server filesystem access required",
     installCmd: "npm i i18n-works\n  @i18n-works/cms-wordpress",
     installFontSizePx: 11.5,
@@ -54,7 +54,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "next build (or --webpack)",
     configureCode: `// Turbopack (default)\nturbopack: i18nWorks()\n// or webpack (--webpack)\nwithI18nWorks({ ... })`,
     configureFile: "next.config.mjs",
-    filename: "next.jpg",
+    filename: "next.svg",
     footer: "Include <code>app/**</code> in <code>i18n-works.config.js</code> · Supports Turbopack (default) & webpack",
     installCmd: "npm i -D @i18n-works/next\n  i18n-works",
     title: "Next.js · Hello World Setup",
@@ -66,7 +66,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `plugins: [\n  i18nWorks(),\n  preact()\n]`,
     configureFile: "vite.config.ts",
-    filename: "preact.jpg",
+    filename: "preact.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>preact()</code>",
     installCmd: "npm i preact\nnpm i -D i18n-works\n  @preact/preset-vite",
@@ -79,7 +79,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx react-router build",
     configureCode: `plugins: [\n  i18nWorks(),\n  reactRouter()\n]`,
     configureFile: "vite.config.ts",
-    filename: "react-router.jpg",
+    filename: "react-router.svg",
     footer:
       'Set <code>include: ["app/**"]</code> in <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>reactRouter()</code>',
     installCmd: "npm i react-router\nnpm i -D i18n-works\n  @react-router/dev",
@@ -92,7 +92,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `plugins: [\n  i18nWorks(),\n  react()\n]`,
     configureFile: "vite.config.ts",
-    filename: "react.jpg",
+    filename: "react.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>react()</code>",
     installCmd: "npm i -D i18n-works\n  @vitejs/plugin-react",
@@ -105,7 +105,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `plugins: [\n  i18nWorks(),\n  solid()\n]`,
     configureFile: "vite.config.ts",
-    filename: "solid.jpg",
+    filename: "solid.svg",
     footer: "Keep <code>solid-js</code> on 1.x · Place <code>i18nWorks()</code> before <code>solid()</code>",
     installCmd: "npm i solid-js@^1.9.16\nnpm i -D i18n-works\n  vite-plugin-solid",
     title: "Solid · Hello World Setup",
@@ -117,7 +117,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `import i18nWorks\n  from "i18n-works/vite"\nplugins: [\n  i18nWorks(),\n  svelte()\n]`,
     configureFile: "vite.config.ts",
-    filename: "svelte.jpg",
+    filename: "svelte.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>svelte()</code>",
     installCmd: "npm i -D i18n-works svelte\n  @i18n-works/svelte\n  @sveltejs/vite-plugin-svelte",
@@ -131,7 +131,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `plugins: [\n  i18nWorks(), nitro(),\n  tanstackStart(),\n  viteReact()\n]`,
     configureFile: "vite.config.ts",
-    filename: "tanstack-start.jpg",
+    filename: "tanstack-start.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Keep <code>i18nWorks()</code> first in <code>plugins</code>",
     installCmd: "npm i @tanstack/react-start\n  nitro\nnpm i -D i18n-works\n  @vitejs/plugin-react",
@@ -145,7 +145,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     buildCmd: "npx vite build",
     configureCode: `import i18nWorks\n  from "i18n-works/vite"\nplugins: [\n  i18nWorks(),\n  vue()\n]`,
     configureFile: "vite.config.ts",
-    filename: "vue.jpg",
+    filename: "vue.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>vue()</code>",
     installCmd: "npm i -D i18n-works vue\n  @i18n-works/vue\n  @vitejs/plugin-vue",

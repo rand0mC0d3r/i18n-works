@@ -63,7 +63,7 @@ export const ROOT_SPECS_E: readonly DiagramSpec[] = [
       },
     ],
     columns: 4,
-    filename: "release-pipeline.jpg",
+    filename: "release-pipeline.svg",
     footer:
       "Run <code>bun run check:all</code> locally · <code>docs</code>, <code>chore</code>, and <code>test</code> commits never trigger a release",
     subtitle: "Every push to main verifies coverage, computes versions, and publishes all 14 packages.",
