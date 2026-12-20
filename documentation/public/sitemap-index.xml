@@ -54,4 +54,10 @@
   <sitemap>
     <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-it.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-ar.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-uk.xml</loc>
+  </sitemap>
 </sitemapindex>
