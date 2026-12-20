@@ -39,4 +39,19 @@
   <sitemap>
     <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-ru.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-es.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-ko.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-vi.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-tr.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://rand0mc0d3r.github.io/i18n-works/sitemap-it.xml</loc>
+  </sitemap>
 </sitemapindex>

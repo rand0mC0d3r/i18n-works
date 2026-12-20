@@ -1,5 +1,24 @@
 export const SOURCE_LOCALE = "en";
-export const LOCALES = ["en", "fr", "de", "nl", "pl", "cz", "cn", "br", "hi", "pt", "id", "ja", "ru"];
+export const LOCALES = [
+  "en",
+  "fr",
+  "de",
+  "nl",
+  "pl",
+  "cz",
+  "cn",
+  "br",
+  "hi",
+  "pt",
+  "id",
+  "ja",
+  "ru",
+  "es",
+  "ko",
+  "vi",
+  "tr",
+  "it",
+];
 
 /** @type {Record<string, string>} */
 const BCP47_LOCALE_MAP = {
