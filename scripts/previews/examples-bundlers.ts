@@ -253,7 +253,7 @@ if (!result.success) {
 `,
     },
     description: "Generated Bun.build example running i18n-works with live runtime locale switching.",
-    devDependencies: { "@types/bun": "^1.4.5" },
+    devDependencies: { "@types/bun": "^1.5.0" },
     entryFile: "build.ts",
     exampleDir: "bundler-bun",
     eyebrow: "Bun.build live example",

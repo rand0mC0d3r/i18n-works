@@ -36,7 +36,7 @@
     "lint:publish": "node --input-type=module -e 'import { lintPublishedPackages } from \"./scripts/publint.ts\"; process.exitCode = await lintPublishedPackages();'",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
-    "typecheck": "tsc --noEmit && tsc -p packages/runtime/tsconfig.build.json --noEmit && tsc -p packages/cms-wordpress/tsconfig.build.json --noEmit",
+    "typecheck": "bun check --no-script && bun check --no-script -p packages/runtime/tsconfig.build.json && bun check --no-script -p packages/cms-wordpress/tsconfig.build.json",
     "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
   },
   "devDependencies": {
@@ -54,7 +54,7 @@
     "@parcel/core": "2.16.4",
     "@parcel/source-map": "2.1.1",
     "@rspack/core": "2.3.7",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "esbuild": "0.28.2",
@@ -80,5 +80,5 @@
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "bun@1.4.5-canary.20261214.1"
+  "packageManager": "bun@1.5.0"
 }
