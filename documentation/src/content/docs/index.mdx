@@ -14,11 +14,14 @@ import InstallBuilder from "../../components/InstallBuilder.astro";
 import LandingCta from "../../components/LandingCta.astro";
 import LanguageShowcase from "../../components/LanguageShowcase.astro";
 import LatestEdition from "../../components/LatestEdition.astro";
+import LandingFoldField from "../../components/LandingFoldField.astro";
 import LivePipelinePreview from "../../components/LivePipelinePreview.astro";
 import PerformanceEvidence from "../../components/PerformanceEvidence.astro";
 import PrDiffPreview from "../../components/PrDiffPreview.astro";
 import ShowcaseCarousel from "../../components/ShowcaseCarousel.astro";
 import StackCard from "../../components/StackCard.astro";
+
+<LandingFoldField />
 
 <div class="landing-top-row not-content">
   <LatestEdition />
@@ -42,15 +45,17 @@ import StackCard from "../../components/StackCard.astro";
 
 <InstallBuilder />
 
+<Aside type="caution" title={t("Beta")}>
+  {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](./reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
+</Aside>
+
+
 <LivePipelinePreview />
 
 <PerformanceEvidence />
 
 <EngineeringGuarantees />
 
-<Aside type="caution" title={t("Beta")}>
-  {t("Configuration options and")} `.i18n-works/` {t("file formats are meant to stay stable, but review the")} [{t("known limitations")}](./reference/known-limitations/) {t("before shipping to production. Pin the version while in beta.")}
-</Aside>
 
 
 

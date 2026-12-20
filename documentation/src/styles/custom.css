@@ -175,6 +175,56 @@ html[lang][data-theme]:not([data-has-sidebar]) {
   --sl-content-width: 78rem;
 }
 
+/* A quiet, pointer-reactive liquid fold behind the landing page. */
+body:has(.landing-fold-field) {
+  position: relative;
+  isolation: isolate;
+  background: #0b111b;
+}
+
+body:has(.landing-fold-field)::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--sl-color-accent) 15%, transparent), transparent 58%),
+    linear-gradient(155deg, #0b111b, #101b2a 52%, #0b111b);
+}
+
+.landing-fold-field {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  opacity: 0.4;
+  height: 100%;
+  pointer-events: none;
+  /* opacity: 1; */
+}
+
+body:has(.landing-fold-field) > *:not(.landing-fold-field) {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="light"] body:has(.landing-fold-field) {
+  background: #edf3fa;
+}
+
+:root[data-theme="light"] body:has(.landing-fold-field)::before {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--sl-color-accent) 14%, transparent), transparent 58%),
+    linear-gradient(155deg, #f5f8fc, #e8f0f8 52%, #f5f8fc);
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .landing-fold-field {
+    display: none;
+  }
+}
+
 @media (min-width: 50rem) {
   :root {
     --sl-nav-height: 4.25rem;
