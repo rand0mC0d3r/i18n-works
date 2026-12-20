@@ -49,40 +49,40 @@ describe("logUsage", () => {
 
   it("logs the locale pair, the message IDs, the provider, the model, the tokens and the cost", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
-    withTty(false, () => logUsage("en", "de", report()));
+    withTty(false, () => logUsage("en", "de", report(), 2, 10));
 
     expect(log).toHaveBeenCalledTimes(1);
     const line = String(log.mock.calls[0][0]);
     expect(line).toContain("costs]");
     expect(line).toContain(
-      "en -> de | 2 messages | openai gpt-4.1-mini | 1,000,000 in + 500,000 out tokens | cost $1.200000",
+      "en -> de | gpt-4.1-mini | progress 2 out of 10 | $1.200000",
     );
-    expect(line).toContain("\n  ids: a, b");
+    expect(line).not.toContain("ids:");
     expect(line).not.toContain("\u001B[");
   });
 
   it("uses singular 'message' for one item and omits the ids line when empty", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
     withTty(false, () => {
-      logUsage("en", "de", report({ ids: ["only"] }));
-      logUsage("en", "de", report({ ids: [] }));
+      logUsage("en", "de", report({ ids: ["only"] }), 1, 1);
+      logUsage("en", "de", report({ ids: [] }), 0, 0);
     });
 
     const single = String(log.mock.calls[0][0]);
-    expect(single).toContain("en -> de | 1 message | openai gpt-4.1-mini");
-    expect(single).toContain("\n  ids: only");
+    expect(single).toContain("en -> de | gpt-4.1-mini | progress 1 out of 1");
+    expect(single).not.toContain("ids:");
 
     const empty = String(log.mock.calls[1][0]);
-    expect(empty).toContain("en -> de | 0 messages | openai gpt-4.1-mini");
+    expect(empty).toContain("en -> de | gpt-4.1-mini | progress 0 out of 0");
     expect(empty).not.toContain("ids:");
   });
 
   it("says the cost is unknown for a model without a price", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
-    withTty(false, () => logUsage("en", "de", report({ model: "unknown-model" })));
+    withTty(false, () => logUsage("en", "de", report({ model: "unknown-model" }), 2, 10));
 
     const line = String(log.mock.calls[0][0]);
-    expect(line).toContain("openai unknown-model");
+    expect(line).toContain("unknown-model");
     expect(line).toContain("cost unknown");
   });
 });
@@ -92,19 +92,19 @@ describe("logUsage fallbacks", () => {
 
   it("names the service in place of the price family when one is given", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
-    withTty(false, () => logUsage("en", "de", report({ service: "mistral" })));
+    withTty(false, () => logUsage("en", "de", report({ service: "mistral" }), 2, 10));
 
     const line = String(log.mock.calls[0][0]);
-    expect(line).toContain("mistral gpt-4.1-mini");
-    expect(line).toContain("cost $1.200000");
+    expect(line).toContain("gpt-4.1-mini");
+    expect(line).toContain("$1.200000");
   });
 
   it("says the tokens were not reported when the provider sent no counts", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
-    withTty(false, () => logUsage("en", "de", report({ outputTokens: undefined })));
+    withTty(false, () => logUsage("en", "de", report({ outputTokens: undefined }), 2, 10));
 
     const line = String(log.mock.calls[0][0]);
-    expect(line).toContain("tokens not reported");
+    expect(line).toContain("progress 2 out of 10");
     expect(line).toContain("cost unknown");
   });
 });
@@ -121,26 +121,26 @@ describe("logUsage colors", () => {
     vi.stubEnv("TERM", "xterm-256color");
 
     withTty(true, () => {
-      logUsage("en", "de", report());
-      logUsage("en", "de", report({ model: "unknown-model" }));
+      logUsage("en", "de", report(), 2, 10);
+      logUsage("en", "de", report({ model: "unknown-model" }), 2, 10);
     });
 
     const known = String(log.mock.calls[0][0]);
-    expect(known).toContain("\u001B[36m[i18n-works costs]\u001B[39m");
+    expect(known).toContain("\u001B[36m[i18n-works][costs]\u001B[39m");
     expect(known).toContain("\u001B[1men -> de\u001B[22m");
-    expect(known).toContain("\u001B[35mopenai gpt-4.1-mini\u001B[39m");
-    expect(known).toContain("\u001B[1;32mcost $1.200000\u001B[22;39m");
+    expect(known).toContain("\u001B[35mgpt-4.1-mini\u001B[39m");
+    expect(known).toContain("\u001B[1;32m$1.200000\u001B[22;39m");
 
     const unknown = String(log.mock.calls[1][0]);
     expect(unknown).toContain("\u001B[1;33mcost unknown\u001B[22;39m");
 
     vi.stubEnv("NO_COLOR", "1");
-    withTty(true, () => logUsage("en", "de", report()));
+    withTty(true, () => logUsage("en", "de", report(), 2, 10));
     expect(String(log.mock.calls[2][0])).not.toContain("\u001B[");
 
     vi.stubEnv("NO_COLOR", "");
     vi.stubEnv("TERM", "dumb");
-    withTty(true, () => logUsage("en", "de", report()));
+    withTty(true, () => logUsage("en", "de", report(), 2, 10));
     expect(String(log.mock.calls[3][0])).not.toContain("\u001B[");
   });
 });
@@ -151,9 +151,9 @@ describe("logUnreportedUsage", () => {
   it("logs the message count and says the cost is unknown", () => {
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
-    withTty(false, () => logUnreportedUsage("en", "fr", 3));
+    withTty(false, () => logUnreportedUsage("en", "fr", 3, 10));
 
     const line = String(log.mock.calls[0][0]);
-    expect(line).toContain("en -> fr | 3 messages translated | provider reported no usage | cost unknown");
+    expect(line).toContain("en -> fr | progress 3 out of 10 | provider reported no usage | cost unknown");
   });
 });

@@ -54,48 +54,37 @@ function createPainter(): (style: Style, text: string) => string {
   };
 }
 
-const formatMessages = (count: number): string => `${count} ${count === 1 ? "message" : "messages"}`;
-
 const formatTokens = (count: number): string => count.toLocaleString("en-US");
 
-const costLog = (parts: readonly string[], details?: string): void => {
+const costLog = (parts: readonly string[]): void => {
   const paint = createPainter();
   const sep = paint("dim", " | ");
-  const header = `${paint("prefix", `[${PLUGIN_PREFIX} costs]`)} ${paint("dim", new Date().toISOString())}`;
-  const line = `${header} ${parts.join(sep)}`;
-  console.log(details === undefined ? line : `${line}\n${paint("dim", `  ${details}`)}`);
+  const header = `${paint("dim", new Date().toISOString())} ${paint("prefix", `[${PLUGIN_PREFIX}][costs]`)}`;
+  console.log(`${header} ${parts.join(sep)}`);
 };
 
 /** Logs translations from a provider that did not report usage, so there is no cost to show. */
-export function logUnreportedUsage(sourceLocale: string, locale: string, count: number): void {
+export function logUnreportedUsage(sourceLocale: string, locale: string, count: number, total: number): void {
   const paint = createPainter();
   costLog([
     paint("bold", `${sourceLocale} -> ${locale}`),
-    `${formatMessages(count)} translated`,
+    `progress ${formatTokens(count)} out of ${formatTokens(total)}`,
     paint("warn", "provider reported no usage"),
     paint("warn", "cost unknown"),
   ]);
 }
 
-/** Logs one AI request: the locale pair, the message IDs, the model, the token counts and the estimated cost. */
-export function logUsage(sourceLocale: string, locale: string, report: UsageReport): void {
+/** Logs one AI request: the locale pair, model, run progress and estimated cost. */
+export function logUsage(sourceLocale: string, locale: string, report: UsageReport, completed: number, total: number): void {
   const paint = createPainter();
-  const tokens =
-    report.inputTokens === undefined || report.outputTokens === undefined
-      ? paint("warn", "tokens not reported")
-      : `${formatTokens(report.inputTokens)} in + ${formatTokens(report.outputTokens)} out tokens`;
   const cost = estimateCost(report);
-  const price = cost === undefined ? paint("warn", "cost unknown") : paint("cost", `cost $${cost.toFixed(6)}`);
-  const model = `${report.service ?? report.provider} ${report.model}`;
-  const details = report.ids.length === 0 ? undefined : `ids: ${report.ids.join(", ")}`;
+  const price = cost === undefined ? paint("warn", "cost unknown") : paint("cost", `$${cost.toFixed(6)}`);
   costLog(
     [
       paint("bold", `${sourceLocale} -> ${locale}`),
-      formatMessages(report.ids.length),
-      paint("model", model),
-      tokens,
+      paint("model", report.model),
+      `progress ${formatTokens(completed)} out of ${formatTokens(total)}`,
       price,
     ],
-    details,
   );
 }

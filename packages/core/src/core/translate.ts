@@ -116,11 +116,13 @@ async function requestTranslations(
       debugLog(`sent ${sourceLocale} -> ${locale} ${m.id}: ${JSON.stringify(m.source)} (context: ${m.context})`);
   }
   const calls: UsageReport[] = [];
+  let completed = 0;
   const onUsage =
     costs === true
       ? (report: UsageReport): void => {
           calls.push(report);
-          logUsage(sourceLocale, locale, report);
+          completed += report.ids.length;
+          logUsage(sourceLocale, locale, report, completed, missing.length);
         }
       : undefined;
   let translated: Catalog;
@@ -139,7 +141,8 @@ async function requestTranslations(
     if (!isPartialTranslationError(error)) throw error;
     ({ failed, message: failure, partial: translated } = error);
   }
-  if (costs === true && calls.length === 0) logUnreportedUsage(sourceLocale, locale, Object.keys(translated).length);
+  if (costs === true && calls.length === 0)
+    logUnreportedUsage(sourceLocale, locale, Object.keys(translated).length, missing.length);
   if (debug === true) {
     for (const m of missing) {
       const text = translated[m.id];

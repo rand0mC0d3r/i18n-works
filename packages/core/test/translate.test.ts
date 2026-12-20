@@ -37,8 +37,8 @@ describe("translateLocale cost logging", () => {
 
     expect(log).toHaveBeenCalledTimes(1);
     expect(String(log.mock.calls[0][0])).toContain("en -> de");
-    expect(String(log.mock.calls[0][0])).toContain("1 message");
-    expect(String(log.mock.calls[0][0])).toContain("openai gpt-4.1-mini");
+    expect(String(log.mock.calls[0][0])).toContain("progress 1 out of 1");
+    expect(String(log.mock.calls[0][0])).toContain("gpt-4.1-mini");
     expect(String(log.mock.calls[0][0])).toContain("ids: a");
   });
 
@@ -56,7 +56,7 @@ describe("translateLocale cost logging", () => {
 
     expect(log).toHaveBeenCalledTimes(1);
     expect(String(log.mock.calls[0][0])).toContain("en -> de");
-    expect(String(log.mock.calls[0][0])).toContain("2 messages translated");
+    expect(String(log.mock.calls[0][0])).toContain("progress 2 out of 2");
     expect(String(log.mock.calls[0][0])).toContain("provider reported no usage");
   });
 });
