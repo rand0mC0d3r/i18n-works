@@ -187,6 +187,28 @@ function svgText(text: string, x: number, y: number, size: number, color: string
   return `<text x="${x}" y="${y}" fill="${color}" font-family="${mono ? "Consolas,monospace" : "Segoe UI,Arial,sans-serif"}" font-size="${size}" font-weight="${weight}">${xml(text)}</text>`;
 }
 
+function svgCodeLine(text: string, x: number, y: number, size: number): string {
+  const tokenPattern = /(\/\/.*$|"[^"]*"|'[^']*'|`[^`]*`|\b(?:import|from|export|default|const|let|var|return|true|false|null|undefined|async|await)\b|\b(?:t|tt|tauto|tpick|i18nWorks|useSyncExternalStore|createWordPressRestClient)\b|\b[A-Za-z_$][\w$]*(?=\s*:))/g;
+  let cursor = 0;
+  let offset = 0;
+  const spans: string[] = [];
+  for (const match of text.matchAll(tokenPattern)) {
+    const token = match[0];
+    const index = match.index ?? 0;
+    if (index > cursor) {
+      const plain = text.slice(cursor, index);
+      spans.push(`<tspan fill="#dce7f5">${xml(plain)}</tspan>`);
+      offset += plain.length;
+    }
+    const color = token.startsWith("//") ? "#7185a0" : token.startsWith('"') || token.startsWith("'") || token.startsWith("`") ? "#a5e3b2" : /^(?:import|from|export|default|const|let|var|return|true|false|null|undefined|async|await)$/u.test(token) ? "#84b9ff" : /^(?:t|tt|tauto|tpick|i18nWorks|useSyncExternalStore|createWordPressRestClient)$/u.test(token) ? "#d2a8ff" : "#f2c879";
+    spans.push(`<tspan x="${x + offset * size * 0.602}" fill="${color}"${token.startsWith("//") ? "" : " font-weight=\"600\""}>${xml(token)}</tspan>`);
+    offset += token.length;
+    cursor = index + token.length;
+  }
+  if (cursor < text.length) spans.push(`<tspan x="${x + offset * size * 0.602}" fill="#dce7f5">${xml(text.slice(cursor))}</tspan>`);
+  return `<text x="${x}" y="${y}" font-family="Consolas,monospace" font-size="${size}">${spans.join("")}</text>`;
+}
+
 function wrapText(text: string, maxChars: number): string[] {
   const words = text.split(/\s+/u);
   const lines: string[] = [];
@@ -242,7 +264,7 @@ export function buildDiagramSvg(spec: DiagramSpec, logoSvg: string): string {
       if (block.kind === "code") {
         out.push(`<rect x="${x + 12}" y="${y - 16}" width="${cardW - 24}" height="${Math.min(190, block.code.split("\n").length * 19 + 24)}" rx="8" fill="#0b1019" stroke="#29394d"/>`);
         for (const line of block.code.split("\n").slice(0, 9)) {
-          out.push(svgText(line.slice(0, Math.floor((cardW - 48) / 7.5)), x + 24, y, 12, line.trimStart().startsWith("//") ? "#7185a0" : "#dce7f5", 400, true));
+          out.push(svgCodeLine(line.slice(0, Math.floor((cardW - 48) / 7.5)), x + 24, y, 12));
           y += 19;
         }
         y += 16;
