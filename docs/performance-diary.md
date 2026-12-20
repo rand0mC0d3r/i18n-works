@@ -111,3 +111,18 @@ Replaced the `arktype` runtime dependency with [validator.ts](../packages/core/s
 - `pairEntries` in [registry.ts](../packages/core/src/identity/registry.ts) used `Array.shift()` on each component queue, which is O(n) per call. It now walks each queue with an index cursor. The output order is unchanged.
 - The Svelte double parse, which is the 2026-12-05 entry above, was measured on an 8 KB component with 40 markup blocks. `parseSvelteRoot` took about 1.5 to 1.7 ms, and `transformSource` with an import took about 1.2 to 1.7 ms, with run-to-run noise of about 0.5 ms. The second parse is real but small, about 1 ms per Svelte file that gets an import. Removing it means passing the parsed root through `transformSource`, which changes its signature. Not done.
 - The `engine.test.ts` "returns ambiguous sources and pruned orphans" test was run 25 times in a row and passed every time. Its flake was not reproduced.
+
+## 2026-12-20: Compiled `.astro` / `.mdx` modules triggered full `runSync` in `transformFile`
+
+During `astro build` in `documentation/`, `i18n-works: indexed 5013 messages across 113 files.` ran ~33 times (22 in the SSR build, 8 in the client build, plus startup/`buildStart`), adding ~10 s to a 29 s build.
+
+**Cause**
+
+- Astro compiles `.astro` and `.mdx` files to JS in its `load()` hook before Vite calls `transform()`.
+- `transformFile` ([transform.ts](../packages/build/src/transform.ts)) compared the hash of the compiled JS against `syncer.state.hashOf(file)` (the raw source hash on disk), so they never matched. It called `syncer.runSync(session.report, file)` on every `.astro` and `.mdx` file—running `buildCatalogs` and rewriting `registry.json` and locale files—before falling through to `remapCompiledAstroMessages`.
+
+**Fix**
+
+- For `.astro` and `.mdx` files, `transformFile` now tries `remapCompiledAstroMessages` first and only calls `syncer.runSync` when remapping returns `undefined` (i.e. a compiled `t()` call is missing from the index).
+- `remapCompiledAstroMessages` returns `[]` early when the compiled code does not contain `RUNTIME_MODULE`, avoiding AST extraction on static markup files.
+- Note: `documentation/package.json` depends on published `i18n-works@^1.9.0`, so `documentation/` picks up this fix after the next release (or when linked locally).

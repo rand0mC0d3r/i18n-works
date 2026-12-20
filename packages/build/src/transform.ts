@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { extractMessages, transformSource } from "@i18n-works/compiler";
+import { extractMessages, RUNTIME_MODULE, transformSource } from "@i18n-works/compiler";
 import { hashContent, pluginMessage } from "@i18n-works/core";
 import type { ResolvedMessage } from "@i18n-works/core";
 
@@ -9,15 +9,16 @@ import type { PluginSession } from "./session.js";
 export type TransformOutput = ReturnType<typeof transformSource>;
 
 /**
- * Astro compiles `.astro` files into JavaScript in its `load()` hook before Vite runs `transform()`, so `code` does not
- * match the raw `.astro` source hash on disk. Re-extract `t()` calls from the compiled JS and pair them by fingerprint
- * with the already-resolved messages for `file`.
+ * Astro compiles `.astro` and `.mdx` files into JavaScript in its `load()` hook before Vite runs `transform()`, so
+ * `code` does not match the raw source hash on disk. Re-extract `t()` calls from the compiled JS and pair them by
+ * fingerprint with the already-resolved messages for `file`.
  */
 function remapCompiledAstroMessages(
   code: string,
   file: string,
   resolved: ResolvedMessage[],
 ): ResolvedMessage[] | undefined {
+  if (!code.includes(RUNTIME_MODULE)) return [];
   const byFingerprint = new Map<string, ResolvedMessage[]>();
   for (const message of resolved) {
     const queue = byFingerprint.get(message.fingerprint);
@@ -33,6 +34,35 @@ function remapCompiledAstroMessages(
   return remapped;
 }
 
+async function resolveTransformMessages(
+  session: PluginSession,
+  code: string,
+  file: string,
+  codeHash: string,
+): Promise<{ activeMessages: ResolvedMessage[] | undefined; compiledAstro: boolean }> {
+  const { syncer } = session;
+  const isCompiledMarkup = file.endsWith(".astro") || file.endsWith(".mdx");
+  const select = (): { activeMessages: ResolvedMessage[] | undefined; compiledAstro: boolean } => {
+    const messages = syncer.state.fileMessages.get(file);
+    const compiledAstro = isCompiledMarkup && messages !== undefined && codeHash !== syncer.state.hashOf(file);
+    const activeMessages = compiledAstro ? remapCompiledAstroMessages(code, file, messages) : messages;
+    return { activeMessages, compiledAstro };
+  };
+
+  const initial = select();
+  if (isCompiledMarkup && initial.compiledAstro && initial.activeMessages === undefined) {
+    // Compiled markup did not match the indexed messages (e.g. edited before the watcher fired); re-index once.
+    await syncer.runSync(session.report, file);
+    return select();
+  }
+  if (!isCompiledMarkup && codeHash !== syncer.state.hashOf(file)) {
+    // The file changed after it was indexed, e.g. the watcher has not fired yet; re-index once.
+    await syncer.runSync(session.report, file);
+    return select();
+  }
+  return initial;
+}
+
 export async function transformFile(
   session: PluginSession,
   code: string,
@@ -45,16 +75,7 @@ export async function transformFile(
   if (!syncer.state.fileMessages.has(file)) return null;
   // Hashed once: the same hash decides whether the index is stale and whether the messages still fit this code.
   const codeHash = hashContent(code);
-  if (codeHash !== syncer.state.hashOf(file)) {
-    // The file changed after it was indexed, e.g. the watcher has not fired yet; re-index once.
-    await syncer.runSync(session.report, file);
-  }
-  const messages = syncer.state.fileMessages.get(file);
-  const compiledAstro =
-    (file.endsWith(".astro") || file.endsWith(".mdx")) &&
-    messages !== undefined &&
-    codeHash !== syncer.state.hashOf(file);
-  const activeMessages = compiledAstro ? remapCompiledAstroMessages(code, file, messages) : messages;
+  const { activeMessages, compiledAstro } = await resolveTransformMessages(session, code, file, codeHash);
   if (!activeMessages || (!compiledAstro && codeHash !== syncer.state.hashOf(file))) {
     if (!syncer.state.warnedFiles.has(file)) {
       syncer.state.warnedFiles.add(file);
