@@ -6,99 +6,105 @@
   </picture>
 </p>
 
-<div align="center">
-  <img src="https://img.shields.io/npm/v/i18n-works.svg" alt="npm version">
-  <img src="https://img.shields.io/node/v/i18n-works.svg" alt="Node.js version">
-  <img src="https://img.shields.io/github/v/release/rand0mC0d3r/i18n-works.svg" alt="GitHub release">
-  <img src="https://img.shields.io/github/last-commit/rand0mC0d3r/i18n-works/main.svg" alt="Last commit">
-  <img src="https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg" alt="License">
-  <img src="https://github.com/rand0mC0d3r/i18n-works/actions/workflows/release.yml/badge.svg?branch=main" alt="Release">
-  <img src="https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg" alt="semantic-release">
-</div>
+<p align="center">
+  <a href="https://www.i18n-works.com/">Documentation</a> ·
+  <a href="https://www.npmjs.com/package/i18n-works">npm</a> ·
+  <a href="https://github.com/rand0mC0d3r/i18n-works/releases">Releases</a>
+</p>
 
-# i18n-works: engine & CLI tools & 🤖
+<p align="center">
+  <img src="https://img.shields.io/npm/v/i18n-works.svg" alt="npm version" />
+  <img src="https://img.shields.io/node/v/i18n-works.svg" alt="Node.js version" />
+  <img src="https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg" alt="MIT license" />
+</p>
 
-![i18n-works](images/presentation/hero-showcase.jpg)
+# Localize at build time. Keep your app code readable.
 
-A bundler-independent i18n engine and CLI tools for AI-powered internationalization (i18n) and localization. It extracts user-facing strings from your code, assigns stable IDs, and translates them using an AI provider. The engine supports both build-time and run-time localization. Plugins for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack connect it to your build, and framework adapters handle framework-specific source files.
+i18n-works finds the user-facing strings you mark in JavaScript and TypeScript, gives them stable IDs, and translates new or changed messages with an AI provider. Deliver the result as static localized bundles or load catalogs at runtime.
 
-- Bundler-independent: one engine, with plugins for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack.
-- Framework-neutral WordPress REST integration: `@i18n-works/cms-wordpress` can read posts, pages and custom REST endpoints without PHP tooling.
-- Works with React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components and plain TypeScript.
-- Supports multiple AI providers for translation, including OpenAI and others.
-- Provides a simple API for developers to mark strings for translation and handle pluralization, context, and conditional translations.
-- Offers a CLI tool for managing translations, generating translation files, and integrating with your build process.
+![i18n-works localization workflow](documentation/src/assets/i18n-works/flow.svg)
 
-[**Read the docs >>**](https://www.i18n-works.com/)
+The same engine works across **Vite, Bun, esbuild, Parcel, Rollup, Rspack, Turbopack, and webpack**. Optional adapters add source-file support for frameworks such as Svelte, Vue, Astro, Angular, and Next.js.
 
-## Compatibility
+> **Beta:** Configuration and generated file formats may change. Review the [known limitations](https://www.i18n-works.com/reference/known-limitations/) and pin your version while the project is in beta.
 
-Bundler support and framework support are separate. Pick the plugin for your build tool, and check the framework list separately. The [framework support](https://www.i18n-works.com/reference/framework-support/) page lists the tested combinations, and the framework rows were built with `vite build` or `astro build`.
+## Quick start
 
-### Bundlers
+Install the umbrella package and the plugin for your bundler. This example uses Vite:
 
-The shared engine lives in `@i18n-works/core`; source compilation, AI providers, browser runtime, shared build orchestration and CLI code live in `@i18n-works/compiler`, `@i18n-works/providers`, `@i18n-works/runtime`, `@i18n-works/build` and `@i18n-works/cli`. The bundler-neutral `i18n-works` umbrella package exports Vite, esbuild, Rollup, webpack, rspack and Bun plugins as subpaths (all bundler peers are optional); all of them share `@i18n-works/unplugin` and `@i18n-works/build`. Use `defineConfig` from `i18n-works` in `i18n-works.config.js` for typed configuration.
-
-| Bundler   | Plugin import / package      |
-| --------- | ---------------------------- |
-| Vite      | `i18n-works/vite`            |
-| esbuild   | `i18n-works/esbuild`         |
-| Rollup    | `i18n-works/rollup`          |
-| webpack   | `i18n-works/webpack`         |
-| rspack    | `i18n-works/rspack`          |
-| Bun       | `i18n-works/bun`             |
-| Parcel 2  | `@i18n-works/parcel`         |
-| Turbopack | `@i18n-works/next/turbopack` |
-
-Next.js is supported through `@i18n-works/next` — using `@i18n-works/next/turbopack` for Turbopack, or `withI18nWorks()` from `@i18n-works/next` for webpack.
-
-### Frameworks
-
-![i18n-works](images/presentation/frameworks.png)
-
-The engine reads `.tsx`, `.jsx`, `.ts` and `.js` files for every framework. The framework adapters are separate optional packages: `@i18n-works/svelte` reads `.svelte` files, `@i18n-works/vue` reads `.vue` files, `@i18n-works/astro` reads `.astro` files, `@i18n-works/analog` integrates AnalogJS / Angular with Vite (including inline and external templates), and `@i18n-works/next` integrates Next.js (Turbopack and webpack). Install only the adapter your project uses, so React and plain Vite projects do not pull in Vue, Svelte, Astro, AnalogJS or Next.js packages.
-
----
-
-## TL;DR / Crash Course for impatient developers
-
-The plugin extracts the strings passed to the exposed functions (like `t()`, `tt()`, `tauto()`, and `tpick()`), assigns stable IDs, and translates them with your chosen AI provider. Use the build or runtime delivery mode to get localized bundles.
-
-**Remember**:
-
-- Life is short, write anywhere, from root context to nested components.
-- Add the plugin for your bundler (Vite shown in `vite.config.ts`), put the options in `i18n-works.config.js`, add an AI key, configure the target languages and let it happen.
-- Wrap your user-facing strings simply with `t()` and don't worry about the rest.
-
-**Imports** - _Use as needed_:
-
-```ts
-import { tpick } from "i18n-works/runtime";
-import { t, tauto, tt } from "virtual:i18n-works";
+```sh
+npm install i18n-works
 ```
 
-**t()** - _Write anything user-facing that needs to be localized_:
+Create `i18n-works.config.js` in your project root:
 
-```ts
-t("Hello, world!");
+```js
+import { defineConfig } from "i18n-works";
+
+export default defineConfig({
+  sourceLocale: "en",
+  locales: ["de", "fr"],
+});
 ```
 
-**tt()** - _Translate strings with pluralization support. Provide template and count, and optionally a context for the translation_:
+Add the plugin to `vite.config.ts`:
 
 ```ts
-tt("{count} hours", { count: 5 }, "Use 'Many many hours' when count >= 6");
+import i18nWorks from "i18n-works/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [i18nWorks()],
+});
 ```
 
-**tauto()** - _Translate templates with context-aware instructions_:
+Mark the strings that should be translated:
 
-```ts
-tauto("Hello, {name}!", { name: "cat" }, "Act silly");
-tauto("Hello  user!", "Greet a child");
+```tsx
+import { t } from "virtual:i18n-works";
+
+export function Greeting() {
+  return <h1>{t("Hello, world!")}</h1>;
+}
 ```
 
-**tpick()** - _Like select as devex-sugar, concise conditional translation selection_:
+Configure an AI provider and API key, then run your normal development or build command. The plugin extracts marked strings and the CLI manages translation catalogs. See the [Vite installation guide](https://www.i18n-works.com/getting-started/installation/vite/) for provider setup, delivery modes, and the complete configuration.
+
+## How it fits together
+
+1. **Mark copy** with `t()` and related helpers where user-facing text appears.
+2. **Build or run the dev server.** A bundler plugin extracts strings and assigns stable IDs.
+3. **Translate incrementally.** The configured provider handles new or changed messages outside the render path.
+4. **Ship localized output.** Choose static bundles at build time or runtime catalog loading.
+
+![Static and runtime localization delivery modes](documentation/src/assets/i18n-works/delivery-modes.svg)
+
+## Supported tools
+
+Bundler plugins and framework adapters are independent. Choose the plugin for your build tool, then add an adapter only when your framework uses a source format that needs one. Check the [tested framework combinations](https://www.i18n-works.com/reference/framework-support/) before choosing versions.
+
+| Build tool | Plugin import                |
+| ---------- | ---------------------------- |
+| Vite       | `i18n-works/vite`            |
+| Bun        | `i18n-works/bun`             |
+| esbuild    | `i18n-works/esbuild`         |
+| Parcel 2   | `@i18n-works/parcel`         |
+| Rollup     | `i18n-works/rollup`          |
+| Rspack     | `i18n-works/rspack`          |
+| Turbopack  | `@i18n-works/next/turbopack` |
+| webpack    | `i18n-works/webpack`         |
+
+React, Preact, Solid, Lit, Web Components, and plain JavaScript or TypeScript use the shared engine. Optional adapters support Svelte (`.svelte`), Vue (`.vue`), Astro (`.astro`), AnalogJS/Angular templates, and Next.js integrations.
+
+## Translation helpers
 
 ```ts
+t("Save changes");
+
+tt("{count} files", { count });
+
+tauto("Welcome, {name}!", { name }, "Keep the tone warm and concise");
+
 tpick(
   { role },
   {
@@ -108,13 +114,18 @@ tpick(
 );
 ```
 
----
+`t()` marks a message, `tt()` handles pluralized templates, `tauto()` adds translation guidance, and `tpick()` selects a translated message from a value. Browse the [API guides](https://www.i18n-works.com/api/) for details.
 
-## Known Limitations
+## Packages and examples
 
-- The project is currently in beta, so some configuration options and file formats may change.
-- Bundlers: Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2 and Turbopack are supported. Next.js uses `@i18n-works/next` (`@i18n-works/next/turbopack` for Turbopack or `withI18nWorks()` for webpack).
-- Frameworks: Vue support is tested with `vue` 3.5.47 only. See [framework support](https://www.i18n-works.com/reference/framework-support/) for the frameworks that were tested.
-- Most of your copy should not live in JSX, as only string literals passed to `t()` are extracted.
-- AI-generated translations are only for new or changed messages; existing translations are never overwritten silently.
-- Review the [documentation](https://www.i18n-works.com/) for the latest updates and limitations.
+This repository is a Bun workspace containing the engine, compiler, providers, runtime, CLI, bundler plugins, and framework adapters. Runnable projects for supported build tools and frameworks live in [`examples/`](examples/).
+
+- [Documentation](https://www.i18n-works.com/)
+- [Framework support matrix](https://www.i18n-works.com/reference/framework-support/)
+- [Providers](https://www.i18n-works.com/providers/)
+- [CLI reference](https://www.i18n-works.com/api/cli/)
+- [Contributing guide](https://github.com/rand0mC0d3r/i18n-works/blob/main/documentation/src/content/docs/contributing/index.md)
+
+## License
+
+[MIT](LICENSE)

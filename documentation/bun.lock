@@ -15,8 +15,8 @@
       },
       "devDependencies": {
         "@astrojs/compiler": "^4.0.0",
-        "@i18n-works/astro": "1.18.0",
-        "i18n-works": "1.18.0",
+        "@i18n-works/astro": "^1.20.0",
+        "i18n-works": "^1.20.0",
       },
     },
   },
@@ -126,21 +126,21 @@
 
     "@formatjs/icu-skeleton-parser": ["@formatjs/icu-skeleton-parser@2.1.13", "", {}, "sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ=="],
 
-    "@i18n-works/astro": ["@i18n-works/astro@1.18.0", "", { "dependencies": { "@i18n-works/compiler": "^1.18.0" }, "peerDependencies": { "@astrojs/compiler": ">=2.4.0" }, "optionalPeers": ["@astrojs/compiler"] }, "sha512-Dh/YwVMfg45AY22gTklSTP6f3Q0qLhZmhnj7PPhDeBHzDqFeXgxR0jaXOivAZaIo/NDp2Y4WpkRDA4bFTeTAqg=="],
+    "@i18n-works/astro": ["@i18n-works/astro@1.20.0", "", { "dependencies": { "@i18n-works/compiler": "^1.20.0" }, "peerDependencies": { "@astrojs/compiler": ">=2.4.0" }, "optionalPeers": ["@astrojs/compiler"] }, "sha512-qRb+Gwl7kAe7zohThd+UnZu3nTumxSqolVOEScnHC44jiUTW7SU109LWzu0Yg/CebY4Qbz42vHRdn18/MTRRGQ=="],
 
-    "@i18n-works/build": ["@i18n-works/build@1.19.0", "", { "dependencies": { "@i18n-works/compiler": "^1.19.0", "@i18n-works/core": "^1.19.0", "@i18n-works/providers": "^1.19.0", "@i18n-works/runtime": "^1.19.0" }, "peerDependencies": { "@i18n-works/astro": "^1.19.0", "@i18n-works/svelte": "^1.19.0", "@i18n-works/vue": "^1.19.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }, "sha512-Ewfqb7rck7nS8w9HkujzYm4JmVEbeIXaGxYHSE5ZzxUNw5N0knFmVYEnHWs0qZYWZwBbc6Vq4Y79+XZHs023gw=="],
+    "@i18n-works/build": ["@i18n-works/build@1.20.0", "", { "dependencies": { "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0" }, "peerDependencies": { "@i18n-works/astro": "^1.20.0", "@i18n-works/svelte": "^1.20.0", "@i18n-works/vue": "^1.20.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }, "sha512-UZj2vadbn9quOzDbrNwbI78ubtN5eMyr5TLhBH1BCIcHRpYB80A5B3BJ6KH3Ow9M2GDOMwgwaTLKNRE7Dn9SRw=="],
 
-    "@i18n-works/cli": ["@i18n-works/cli@1.19.0", "", { "dependencies": { "@i18n-works/build": "^1.19.0", "@i18n-works/compiler": "^1.19.0", "@i18n-works/core": "^1.19.0" } }, "sha512-+oHOBsbiMSTsjaaJrGGlJm0nxbf2aJZ4P0YKhOETodZL8bSp33X/pqB74B8ccVY85EPwDABNm3Z1pWOfuf693w=="],
+    "@i18n-works/cli": ["@i18n-works/cli@1.20.0", "", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0" } }, "sha512-1wiK33CmJPQDXrtUfAMyK8TzSvk9v5kmeIYcreX+9L5bR+bm4ZMBfaTovTg7Q7h8E1XWWWg3iassFQ7JOeaj2A=="],
 
-    "@i18n-works/compiler": ["@i18n-works/compiler@1.19.0", "", { "dependencies": { "@i18n-works/core": "^1.19.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }, "sha512-OloJ9nM7822E5HpEgDeganU06a4N9eRjyych+F82b2+LrbEXuEkphkPuXf3tzGced0tlF/2lzQv9ucJp62rjGg=="],
+    "@i18n-works/compiler": ["@i18n-works/compiler@1.20.0", "", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }, "sha512-3Wu8MaK82pRAARtgbiKsQKgUKNFyNLGRm5tgiF0W+/sWtmOhqt2qRuCCEysZz/MpMhr6yTRRYgN82VHJ9Va8uw=="],
 
-    "@i18n-works/core": ["@i18n-works/core@1.19.0", "", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }, "sha512-5AJd2XSRBy0zBhqZ9fZ7l2QH1EMwGALt8UT+x2Ejz17DXqqXGaP/Fkr6+NTiz4GEjaurMBg/G8Vu8aTYgqKwcQ=="],
+    "@i18n-works/core": ["@i18n-works/core@1.20.0", "", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }, "sha512-Cst/Va7aIO39N62fain5KibPER4GHgvv1oHtx3+hCAu/Gm3q0/jh4J6DHfKLgW5P3jgnnGax984ld84/bx8zFQ=="],
 
-    "@i18n-works/providers": ["@i18n-works/providers@1.19.0", "", { "dependencies": { "@i18n-works/core": "^1.19.0" } }, "sha512-hzZOcVWmIws7K/SA9NGKLpIkz/rVj49Vm2UWUODExHiY12TDZwgg9Di9ioEKjZpMpcrr/FoPy/w2oI4PjZvhCA=="],
+    "@i18n-works/providers": ["@i18n-works/providers@1.20.0", "", { "dependencies": { "@i18n-works/core": "^1.20.0" } }, "sha512-UChytlDhA8xK4mBe0lpSNqlLMVRaHOw2WPCXLZ/ARLdkG1/vkMwvI9gYJ36botTeFWNKrqC98So01kXels3NbQ=="],
 
-    "@i18n-works/runtime": ["@i18n-works/runtime@1.19.0", "", { "dependencies": { "intl-messageformat": "12.2.1" } }, "sha512-v+N07zYWU2ox2lQobPPZdk9lCCDcx+HZ+5kk96su5UcXAVtT6GZLu8VI45AP85Uj82obtN/5LV5E2btfXMK8nQ=="],
+    "@i18n-works/runtime": ["@i18n-works/runtime@1.20.0", "", { "dependencies": { "intl-messageformat": "12.2.1" } }, "sha512-c6E0SlUojqWiP3M6ZBX4tA675JaQ8Muv/qUPnTy/S4i7YzNiOJa7uZwEWd43yIUpXNNs3lfAXg/vm5mNVV3kiA=="],
 
-    "@i18n-works/unplugin": ["@i18n-works/unplugin@1.19.0", "", { "dependencies": { "@i18n-works/build": "^1.19.0", "@i18n-works/compiler": "^1.19.0", "@i18n-works/core": "^1.19.0", "unplugin": "3.7.0" } }, "sha512-2HFfg9oT/IR42ST+iDX9QN9Hz8kCB6yS8bGUIvlcKM8YyPntaq/r/GLOsm98FMRyThOZX38gXR0XoDD5P0Vc7A=="],
+    "@i18n-works/unplugin": ["@i18n-works/unplugin@1.20.0", "", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "unplugin": "3.7.0" } }, "sha512-LciZDk61PmgJkY/OA9krnoJDYqg7IqM/CkDBJt3SObxYJdRaIxTfQG2JdoIyqnQFEJpqT0Qvwg6f8fLz+FawIA=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
@@ -578,7 +578,7 @@
 
     "http-cache-semantics": ["http-cache-semantics@4.3.0", "", {}, "sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA=="],
 
-    "i18n-works": ["i18n-works@1.18.0", "", { "dependencies": { "@i18n-works/build": "^1.18.0", "@i18n-works/cli": "^1.18.0", "@i18n-works/compiler": "^1.18.0", "@i18n-works/core": "^1.18.0", "@i18n-works/providers": "^1.18.0", "@i18n-works/runtime": "^1.18.0", "@i18n-works/unplugin": "^1.18.0" }, "peerDependencies": { "@rspack/core": ">=2.0.0", "@types/bun": ">=1.0.0", "esbuild": ">=0.17.0", "rollup": ">=4.0.0", "vite": ">=4.4.0", "webpack": ">=5.61.0" }, "optionalPeers": ["@rspack/core", "@types/bun", "esbuild", "rollup", "vite", "webpack"], "bin": { "i18n-works": "dist/cli/bin.js" } }, "sha512-oQ9K7nMuw0qC5/vHiTesBwxxC0SExyMRjWPTzEI/dfMQ7ghbVG6MBX/Sg6I3GhScbXvYvI+20lNnLzMq69FvUg=="],
+    "i18n-works": ["i18n-works@1.20.0", "", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/cli": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0", "@i18n-works/unplugin": "^1.20.0" }, "peerDependencies": { "@rspack/core": ">=2.0.0", "@types/bun": ">=1.0.0", "esbuild": ">=0.17.0", "rollup": ">=4.0.0", "vite": ">=4.4.0", "webpack": ">=5.61.0" }, "optionalPeers": ["@rspack/core", "@types/bun", "esbuild", "rollup", "vite", "webpack"], "bin": { "i18n-works": "dist/cli/bin.js" } }, "sha512-gfzlslMj1a7yqHtbeWPC9VczpnuT54GmxOo6ttEqksoNLl6pNmG7rt6CZyK2lgOalwQNnDr93sjnD2AA9Shzog=="],
 
     "i18next": ["i18next@27.2.16", "", { "peerDependencies": { "typescript": "^5 || ^6 || ^7" }, "optionalPeers": ["typescript"] }, "sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw=="],
 
