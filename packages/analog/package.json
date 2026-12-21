@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/analog",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "description": "AnalogJS Vite plugin and Angular template adapter for i18n-works",
   "keywords": [
     "analog",
@@ -48,9 +48,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/build": "^1.21.0",
-    "@i18n-works/compiler": "^1.21.0",
-    "@i18n-works/core": "^1.21.0"
+    "@i18n-works/build": "^1.22.0",
+    "@i18n-works/compiler": "^1.22.0",
+    "@i18n-works/core": "^1.22.0"
   },
   "devDependencies": {
     "vite": "8.4.4"
