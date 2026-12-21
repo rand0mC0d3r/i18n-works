@@ -11,7 +11,7 @@
       },
       "devDependencies": {
         "@vitejs/plugin-vue": "^6.1.2",
-        "vite": "^8.4.4",
+        "vite": "^8.4.5",
       },
     },
   },
@@ -97,7 +97,7 @@
 
     "@formatjs/icu-skeleton-parser": ["@formatjs/icu-skeleton-parser@2.1.13", "", {}, "sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ=="],
 
-    "@i18n-works/vue": ["@i18n-works/vue@file:../../packages/vue", { "dependencies": { "@i18n-works/compiler": "^1.20.0" }, "devDependencies": { "vue": "3.5.47" }, "peerDependencies": { "vue": ">=3.0.0" }, "optionalPeers": ["vue"] }],
+    "@i18n-works/vue": ["@i18n-works/vue@file:../../packages/vue", { "dependencies": { "@i18n-works/compiler": "^1.21.0" }, "devDependencies": { "vue": "3.5.47" }, "peerDependencies": { "vue": ">=3.0.0" }, "optionalPeers": ["vue"] }],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -387,7 +387,7 @@
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 
-    "i18n-works": ["i18n-works@file:../../packages/i18n-works", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/cli": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0", "@i18n-works/unplugin": "^1.20.0" }, "devDependencies": { "@rspack/core": "2.3.7", "@types/bun": "1.5.0", "esbuild": "0.28.2", "rollup": "4.71.1", "vite": "8.4.4", "webpack": "5.114.1" }, "peerDependencies": { "@rspack/core": ">=2.0.0", "@types/bun": ">=1.0.0", "esbuild": ">=0.17.0", "rollup": ">=4.0.0", "vite": ">=4.4.0", "webpack": ">=5.61.0" }, "optionalPeers": ["@rspack/core", "@types/bun", "esbuild", "rollup", "vite", "webpack"], "bin": { "i18n-works": "./dist/cli/bin.js" } }],
+    "i18n-works": ["i18n-works@file:../../packages/i18n-works", { "dependencies": { "@i18n-works/build": "^1.21.0", "@i18n-works/cli": "^1.21.0", "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0", "@i18n-works/providers": "^1.21.0", "@i18n-works/runtime": "^1.21.0", "@i18n-works/unplugin": "^1.21.0" }, "devDependencies": { "@rspack/core": "2.3.7", "@types/bun": "1.5.0", "esbuild": "0.28.2", "rollup": "4.71.1", "vite": "8.4.4", "webpack": "5.114.1" }, "peerDependencies": { "@rspack/core": ">=2.0.0", "@types/bun": ">=1.0.0", "esbuild": ">=0.17.0", "rollup": ">=4.0.0", "vite": ">=4.4.0", "webpack": ">=5.61.0" }, "optionalPeers": ["@rspack/core", "@types/bun", "esbuild", "rollup", "vite", "webpack"], "bin": { "i18n-works": "./dist/cli/bin.js" } }],
 
     "intl-messageformat": ["intl-messageformat@12.2.1", "", { "dependencies": { "@formatjs/fast-memoize": "3.1.8", "@formatjs/icu-messageformat-parser": "3.5.23" } }, "sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA=="],
 
@@ -471,7 +471,7 @@
 
     "update-browserslist-db": ["update-browserslist-db@1.4.0", "", { "dependencies": { "escalade": "^3.2.0", "picocolors": "^1.1.1" }, "peerDependencies": { "browserslist": ">= 4.21.0" }, "bin": { "update-browserslist-db": "cli.js" } }, "sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w=="],
 
-    "vite": ["vite@8.4.4", "", { "dependencies": { "lightningcss": "^1.33.0", "picomatch": "^4.0.7", "postcss": "^8.5.35", "rolldown": "~1.5.0", "tinyglobby": "^0.2.17" }, "optionalDependencies": { "fsevents": "~2.3.3", "napi-windows-process-start-time": "^0.1.0" }, "peerDependencies": { "@types/node": "^20.19.0 || >=22.12.0", "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0", "esbuild": "^0.27.0 || ^0.28.0", "jiti": ">=1.21.0", "less": "^4.0.0", "sass": "^1.70.0", "sass-embedded": "^1.70.0", "stylus": ">=0.54.8", "sugarss": "^5.0.0", "terser": "^5.16.0", "tsx": "^4.8.1", "yaml": "^2.4.2" }, "optionalPeers": ["@types/node", "@vitejs/devtools", "esbuild", "jiti", "less", "sass", "sass-embedded", "stylus", "sugarss", "terser", "tsx", "yaml"], "bin": "bin/vite.js" }, "sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ=="],
+    "vite": ["vite@8.4.5", "", { "dependencies": { "lightningcss": "^1.33.0", "picomatch": "^4.0.7", "postcss": "^8.5.35", "rolldown": "~1.5.1", "tinyglobby": "^0.2.17" }, "optionalDependencies": { "fsevents": "~2.3.3", "napi-windows-process-start-time": "^0.1.0" }, "peerDependencies": { "@types/node": "^20.19.0 || >=22.12.0", "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0", "esbuild": "^0.27.0 || ^0.28.0", "jiti": ">=1.21.0", "less": "^4.0.0", "sass": "^1.70.0", "sass-embedded": "^1.70.0", "stylus": ">=0.54.8", "sugarss": "^5.0.0", "terser": "^5.16.0", "tsx": "^4.8.1", "yaml": "^2.4.2" }, "optionalPeers": ["@types/node", "@vitejs/devtools", "esbuild", "jiti", "less", "sass", "sass-embedded", "stylus", "sugarss", "terser", "tsx", "yaml"], "bin": { "vite": "bin/vite.js" } }, "sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA=="],
 
     "vue": ["vue@3.5.48", "", { "dependencies": { "@vue/compiler-dom": "3.5.48", "@vue/compiler-sfc": "3.5.48", "@vue/runtime-dom": "3.5.48", "@vue/server-renderer": "3.5.48", "@vue/shared": "3.5.48" }, "peerDependencies": { "typescript": "*" }, "optionalPeers": ["typescript"] }, "sha512-gKZNTRN5XnjUZsCxzP8FmJPh2CjeyQhigwnmCFugna0DrXhPFm6MQJvq2VBaE5sFcargITTOkpExdhUXzn6SOQ=="],
 
@@ -483,37 +483,51 @@
 
     "webpack-virtual-modules": ["webpack-virtual-modules@0.6.2", "", {}, "sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ=="],
 
-    "@i18n-works/vue/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "@i18n-works/vue/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+
+    "@i18n-works/vue/vue": ["vue@3.5.47", "", { "dependencies": { "@vue/compiler-dom": "3.5.47", "@vue/compiler-sfc": "3.5.47", "@vue/runtime-dom": "3.5.47", "@vue/server-renderer": "3.5.47", "@vue/shared": "3.5.47" }, "peerDependencies": { "typescript": "*" }, "optionalPeers": ["typescript"] }, "sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w=="],
 
     "@vue/compiler-sfc/magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
 
-    "i18n-works/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0" }, "peerDependencies": { "@i18n-works/astro": "^1.20.0", "@i18n-works/svelte": "^1.20.0", "@i18n-works/vue": "^1.20.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
+    "i18n-works/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0", "@i18n-works/providers": "^1.21.0", "@i18n-works/runtime": "^1.21.0" }, "peerDependencies": { "@i18n-works/astro": "^1.21.0", "@i18n-works/svelte": "^1.21.0", "@i18n-works/vue": "^1.21.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
 
-    "i18n-works/@i18n-works/cli": ["@i18n-works/cli@file:../../packages/cli", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0" } }],
+    "i18n-works/@i18n-works/cli": ["@i18n-works/cli@file:../../packages/cli", { "dependencies": { "@i18n-works/build": "^1.21.0", "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0" } }],
 
-    "i18n-works/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "i18n-works/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.20.0" } }],
+    "i18n-works/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.21.0" } }],
 
     "i18n-works/@i18n-works/runtime": ["@i18n-works/runtime@file:../../packages/runtime", { "dependencies": { "intl-messageformat": "12.2.1" } }],
 
-    "i18n-works/@i18n-works/unplugin": ["@i18n-works/unplugin@file:../../packages/unplugin", { "dependencies": { "@i18n-works/build": "^1.20.0", "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "unplugin": "3.7.0" } }],
+    "i18n-works/@i18n-works/unplugin": ["@i18n-works/unplugin@file:../../packages/unplugin", { "dependencies": { "@i18n-works/build": "^1.21.0", "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0", "unplugin": "3.7.0" } }],
+
+    "i18n-works/vite": ["vite@8.4.4", "", { "dependencies": { "lightningcss": "^1.33.0", "picomatch": "^4.0.7", "postcss": "^8.5.35", "rolldown": "~1.5.0", "tinyglobby": "^0.2.17" }, "optionalDependencies": { "fsevents": "~2.3.3", "napi-windows-process-start-time": "^0.1.0" }, "peerDependencies": { "@types/node": "^20.19.0 || >=22.12.0", "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0", "esbuild": "^0.27.0 || ^0.28.0", "jiti": ">=1.21.0", "less": "^4.0.0", "sass": "^1.70.0", "sass-embedded": "^1.70.0", "stylus": ">=0.54.8", "sugarss": "^5.0.0", "terser": "^5.16.0", "tsx": "^4.8.1", "yaml": "^2.4.2" }, "optionalPeers": ["@types/node", "@vitejs/devtools", "esbuild", "jiti", "less", "sass", "sass-embedded", "stylus", "sugarss", "terser", "tsx", "yaml"], "bin": "bin/vite.js" }, "sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ=="],
 
     "@i18n-works/vue/@i18n-works/compiler/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "@i18n-works/vue/vue/@vue/compiler-dom": ["@vue/compiler-dom@3.5.47", "", { "dependencies": { "@vue/compiler-core": "3.5.47", "@vue/shared": "3.5.47" } }, "sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA=="],
+
+    "@i18n-works/vue/vue/@vue/compiler-sfc": ["@vue/compiler-sfc@3.5.47", "", { "dependencies": { "@babel/parser": "^7.29.12", "@vue/compiler-core": "3.5.47", "@vue/compiler-dom": "3.5.47", "@vue/compiler-ssr": "3.5.47", "@vue/shared": "3.5.47", "estree-walker": "^2.0.2", "magic-string": "^0.30.21", "postcss": "^8.5.32", "source-map-js": "^1.3.0" } }, "sha512-T2DRi7JtfgcHcrs8Anx3nR04DXmNvyQ63H6zAWCgKSybqZJFlH+U1A6tMwapFrxJLZC7fklLDP8C9BxIuLnHLQ=="],
+
+    "@i18n-works/vue/vue/@vue/runtime-dom": ["@vue/runtime-dom@3.5.47", "", { "dependencies": { "@vue/reactivity": "3.5.47", "@vue/runtime-core": "3.5.47", "@vue/shared": "3.5.47", "csstype": "^3.2.4" } }, "sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw=="],
+
+    "@i18n-works/vue/vue/@vue/server-renderer": ["@vue/server-renderer@3.5.47", "", { "dependencies": { "@vue/compiler-ssr": "3.5.47", "@vue/runtime-dom": "3.5.47", "@vue/shared": "3.5.47" } }, "sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA=="],
+
+    "@i18n-works/vue/vue/@vue/shared": ["@vue/shared@3.5.47", "", {}, "sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q=="],
+
+    "i18n-works/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/build/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.20.0" } }],
+    "i18n-works/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.21.0" } }],
 
     "i18n-works/@i18n-works/build/@i18n-works/runtime": ["@i18n-works/runtime@file:../../packages/runtime", { "dependencies": { "intl-messageformat": "12.2.1" } }],
 
-    "i18n-works/@i18n-works/cli/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0" }, "peerDependencies": { "@i18n-works/astro": "^1.20.0", "@i18n-works/svelte": "^1.20.0", "@i18n-works/vue": "^1.20.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
+    "i18n-works/@i18n-works/cli/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0", "@i18n-works/providers": "^1.21.0", "@i18n-works/runtime": "^1.21.0" }, "peerDependencies": { "@i18n-works/astro": "^1.21.0", "@i18n-works/svelte": "^1.21.0", "@i18n-works/vue": "^1.21.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
 
-    "i18n-works/@i18n-works/cli/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "i18n-works/@i18n-works/cli/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/cli/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
@@ -521,31 +535,45 @@
 
     "i18n-works/@i18n-works/providers/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/unplugin/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.20.0", "@i18n-works/core": "^1.20.0", "@i18n-works/providers": "^1.20.0", "@i18n-works/runtime": "^1.20.0" }, "peerDependencies": { "@i18n-works/astro": "^1.20.0", "@i18n-works/svelte": "^1.20.0", "@i18n-works/vue": "^1.20.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
+    "i18n-works/@i18n-works/unplugin/@i18n-works/build": ["@i18n-works/build@file:../../packages/build", { "dependencies": { "@i18n-works/compiler": "^1.21.0", "@i18n-works/core": "^1.21.0", "@i18n-works/providers": "^1.21.0", "@i18n-works/runtime": "^1.21.0" }, "peerDependencies": { "@i18n-works/astro": "^1.21.0", "@i18n-works/svelte": "^1.21.0", "@i18n-works/vue": "^1.21.0" }, "optionalPeers": ["@i18n-works/astro", "@i18n-works/svelte", "@i18n-works/vue"] }],
 
-    "i18n-works/@i18n-works/unplugin/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "i18n-works/@i18n-works/unplugin/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/unplugin/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
+
+    "@i18n-works/vue/vue/@vue/compiler-dom/@vue/compiler-core": ["@vue/compiler-core@3.5.47", "", { "dependencies": { "@babel/parser": "^7.29.12", "@vue/shared": "3.5.47", "entities": "^7.0.1", "estree-walker": "^2.0.2", "source-map-js": "^1.3.0" } }, "sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA=="],
+
+    "@i18n-works/vue/vue/@vue/compiler-sfc/@vue/compiler-core": ["@vue/compiler-core@3.5.47", "", { "dependencies": { "@babel/parser": "^7.29.12", "@vue/shared": "3.5.47", "entities": "^7.0.1", "estree-walker": "^2.0.2", "source-map-js": "^1.3.0" } }, "sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA=="],
+
+    "@i18n-works/vue/vue/@vue/compiler-sfc/@vue/compiler-ssr": ["@vue/compiler-ssr@3.5.47", "", { "dependencies": { "@vue/compiler-dom": "3.5.47", "@vue/shared": "3.5.47" } }, "sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w=="],
+
+    "@i18n-works/vue/vue/@vue/compiler-sfc/magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
+
+    "@i18n-works/vue/vue/@vue/runtime-dom/@vue/reactivity": ["@vue/reactivity@3.5.47", "", { "dependencies": { "@vue/shared": "3.5.47" } }, "sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA=="],
+
+    "@i18n-works/vue/vue/@vue/runtime-dom/@vue/runtime-core": ["@vue/runtime-core@3.5.47", "", { "dependencies": { "@vue/reactivity": "3.5.47", "@vue/shared": "3.5.47" } }, "sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw=="],
+
+    "@i18n-works/vue/vue/@vue/server-renderer/@vue/compiler-ssr": ["@vue/compiler-ssr@3.5.47", "", { "dependencies": { "@vue/compiler-dom": "3.5.47", "@vue/shared": "3.5.47" } }, "sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w=="],
 
     "i18n-works/@i18n-works/build/@i18n-works/compiler/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
     "i18n-works/@i18n-works/build/@i18n-works/providers/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.20.0" } }],
+    "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.21.0" } }],
 
     "i18n-works/@i18n-works/cli/@i18n-works/build/@i18n-works/runtime": ["@i18n-works/runtime@file:../../packages/runtime", { "dependencies": { "intl-messageformat": "12.2.1" } }],
 
     "i18n-works/@i18n-works/cli/@i18n-works/compiler/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.20.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
+    "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/compiler": ["@i18n-works/compiler@file:../../packages/compiler", { "dependencies": { "@i18n-works/core": "^1.21.0", "magic-string": "^1.4.5", "oxc-parser": "^0.163.0" } }],
 
     "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/core": ["@i18n-works/core@file:../../packages/core", { "dependencies": { "@formatjs/icu-messageformat-parser": "^3.5.23" } }],
 
-    "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.20.0" } }],
+    "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/providers": ["@i18n-works/providers@file:../../packages/providers", { "dependencies": { "@i18n-works/core": "^1.21.0" } }],
 
     "i18n-works/@i18n-works/unplugin/@i18n-works/build/@i18n-works/runtime": ["@i18n-works/runtime@file:../../packages/runtime", { "dependencies": { "intl-messageformat": "12.2.1" } }],
 

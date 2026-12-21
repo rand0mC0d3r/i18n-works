@@ -1,0 +1,191 @@
+---
+import { t } from "virtual:i18n-works";
+import { Image } from "astro:assets";
+import logo from "../assets/i18n-works/logo.svg";
+---
+
+<footer class="landing-footer not-content">
+  <div class="footer-accent" aria-hidden="true"></div>
+  <div class="footer-content">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <Image
+          class="hero-logo"
+          src={logo}
+          alt={''}
+          width={80}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <a class="footer-brand" href="./">i18n-works</a>
+        <p>{t("Localization at build time. Extract, translate, and ship with your app.")}</p>
+        <a class="footer-github" href="https://github.com/rand0mC0d3r/i18n-works" aria-label="GitHub">GH</a>
+      </div>
+
+      <nav class="footer-column" aria-label={t("Product")}>
+        <h2>{t("Product")}</h2>
+        <a href="./getting-started/overview/">{t("Overview")}</a>
+        <a href="./getting-started/installation/">{t("Installation")}</a>
+        <a href="./guides/">{t("Guides")}</a>
+        <a href="./api/">{t("API reference")}</a>
+      </nav>
+
+      <nav class="footer-column" aria-label={t("Ecosystem")}>
+        <h2>{t("Ecosystem")}</h2>
+        <a href="./reference/bundler-matrix/">{t("Bundlers")}</a>
+        <a href="./reference/framework-support/">{t("Frameworks")}</a>
+        <a href="./providers/choosing-a-provider/">{t("AI providers")}</a>
+        <a href="./reference/packages/">{t("Packages")}</a>
+      </nav>
+
+      <nav class="footer-column" aria-label={t("Community")}>
+        <h2>{t("Community")}</h2>
+        <a href="https://github.com/rand0mC0d3r/i18n-works">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/rand0mC0d3r/i18n-works/issues">{t("Issues")}</a>
+        <a href="https://github.com/rand0mC0d3r/i18n-works/blob/main/LICENSE">{t("MIT license")}</a>
+      </nav>
+    </div>
+
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} i18n-works · {t("Open source under the MIT license")}</span>
+      <span class="footer-version">{t("Built for the build step")}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .landing-footer {
+    margin-top: 4rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-gray-3);
+  }
+
+  .footer-accent {
+    height: 0.45rem;
+    background: var(--sl-color-accent);
+  }
+
+  .footer-content {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 3rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.5fr) repeat(3, minmax(8rem, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-brand-block {
+    max-width: 17rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    color: var(--sl-color-white);
+    font-size: 1.2rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+    gap: 0.65rem;
+  }
+
+  .footer-brand img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  .footer-brand-block p {
+    margin: 1rem 0 1.1rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .footer-github {
+    display: inline-grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    place-items: center;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 50%;
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-github:hover,
+  .footer-github:focus-visible {
+    color: var(--sl-color-accent-high);
+    border-color: var(--sl-color-accent);
+  }
+
+  .footer-column {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-column h2 {
+    margin: 0 0 0.3rem;
+    color: var(--sl-color-accent-high);
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .footer-column a {
+    color: var(--sl-color-gray-2);
+    font-size: 0.83rem;
+    text-decoration: none;
+  }
+
+  .footer-column a:hover,
+  .footer-column a:focus-visible {
+    color: var(--sl-color-accent-high);
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 1rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 600px) {
+    .footer-content {
+      padding-top: 2rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1.25rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-brand-block {
+      grid-column: 1 / -1;
+      max-width: 22rem;
+    }
+
+    .footer-meta {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

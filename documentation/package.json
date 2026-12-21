@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/starlight": "^0.43.4",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "astro-mermaid": "^2.2.2",
     "mermaid": "^13.0.0"
   },
