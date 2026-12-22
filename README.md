@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg" alt="MIT license" />
 </p>
 
-# Localize at build time. Keep your app code readable.
+# Ship the language. Not the baggage
 
 i18n-works finds the user-facing strings you mark in JavaScript and TypeScript, gives them stable IDs, and translates new or changed messages with an AI provider. Deliver the result as static localized bundles or load catalogs at runtime.
 
