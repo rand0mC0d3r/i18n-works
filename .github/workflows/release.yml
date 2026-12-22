@@ -145,10 +145,10 @@ jobs:
       - uses: ./.github/actions/setup-pnpm-deps
         with:
           registry-url: https://registry.npmjs.org
+          install-dependencies: "false"
 
-      - uses: ./.github/actions/setup-bun-deps
-
-      # Dependents come after their dependencies, so each package resolves the version it pins.
+      # Each layer contains packages whose internal runtime dependencies are in earlier layers.
+      # Publishing within a layer concurrently is safe; later layers wait for all dependencies.
       # npm is used here because `bun publish` does not support --provenance.
       # Packages already on the registry at this version are skipped, so a re-run after a partial failure is safe.
       - name: Publish packages in dependency order
@@ -156,13 +156,33 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          for dir in $(node .github/scripts/release.ts publish-order); do
+          publish_package() {
+            local dir="$1"
+            local name
             name=$(node -p "require('./$dir/package.json').name")
             if npm view "$name@$VERSION" version >/dev/null 2>&1; then
               echo "$name@$VERSION is already published, skipping"
-              continue
+              return 0
             fi
             (cd "$dir" && npm publish --provenance --access public)
+          }
+
+          layers_output=$(node .github/scripts/publish-layers.ts)
+          mapfile -t layers <<< "$layers_output"
+          for layer in "${layers[@]}"; do
+            pids=()
+            for dir in $layer; do
+              publish_package "$dir" &
+              pids+=("$!")
+            done
+            failed=0
+            for pid in "${pids[@]}"; do
+              if ! wait "$pid"; then failed=1; fi
+            done
+            if (( failed )); then
+              echo "One or more package publishes failed in this dependency layer." >&2
+              exit 1
+            fi
           done
 
   notes:
