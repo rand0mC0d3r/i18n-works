@@ -4,8 +4,6 @@ description: Set up i18n-works in Next.js with Turbopack (default in Next.js 16)
 icon: next
 ---
 
-import { TabItem, Tabs } from "@astrojs/starlight/components";
-
 import { t } from "virtual:i18n-works";
 
 import ExamplePreview from "../../../../components/ExamplePreview.astro";
@@ -13,9 +11,9 @@ import LightboxImage from "../../../../components/LightboxImage.astro";
 
 <LightboxImage
   diagramId="installation/next.svg"
-  
-  alt={t("Four-step Hello World setup for Next.js with i18n-works")}
-  loading="eager"
+
+alt={t("Four-step Hello World setup for Next.js with i18n-works")}
+loading="eager"
 />
 
 {t("Complete")} [{t("steps 1 to 3")}](../) {t("first.")} `@i18n-works/next` {t("supports both")} **Turbopack** {t("(default in Next.js 16, available from Next.js 15.3+) and")} **webpack** (`next build --webpack`).
@@ -34,8 +32,7 @@ pnpm add -D @i18n-works/next i18n-works
 
 {t("Choose the bundler your Next.js project uses:")}
 
-<Tabs>
-  <TabItem label={t("Turbopack (default in Next.js 16)")}>
+<h3>{t("Turbopack (default in Next.js 16)")}</h3>
 
 {t("Pass")} `i18nWorks()` {t("from")} `@i18n-works/next/turbopack` {t("to the top-level")} `turbopack` {t("option in")} `next.config.mjs`:
 
@@ -60,8 +57,7 @@ export default {
 }
 ```
 
-  </TabItem>
-  <TabItem label={t("webpack (next --webpack)")}>
+<h3>{t("webpack (next --webpack)")}</h3>
 
 {t("Wrap your existing Next.js config with")} `withI18nWorks()` {t("from")} `@i18n-works/next`:
 
@@ -84,9 +80,6 @@ export default withI18nWorks({
   }
 }
 ```
-
-  </TabItem>
-</Tabs>
 
 <h2 id="create-the-options-file">{t("Create the options file")}</h2>
 

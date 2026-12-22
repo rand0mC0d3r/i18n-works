@@ -4,7 +4,6 @@ description: Install i18n-works with your package manager, add your API key, cre
 icon: download
 ---
 
-import { TabItem, Tabs } from "@astrojs/starlight/components";
 import { t } from "virtual:i18n-works";
 
 import LightboxImage from "../../../components/LightboxImage.astro";
@@ -12,8 +11,8 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 <LightboxImage
   diagramId="installation-overview.svg"
 
-  alt={t("Five-step installation flow for i18n-works across frameworks and bundlers")}
-  loading="eager"
+alt={t("Five-step installation flow for i18n-works across frameworks and bundlers")}
+loading="eager"
 />
 
 {t("Steps 1, 2, 3 and 5 apply to every project. Step 4 is where you choose a path: a framework guide, a bundler guide, or a CMS integration. Most framework guides run on Vite (Next.js uses")} `@i18n-works/next`{t(", and AnalogJS uses")} `@i18n-works/analog`{t("), while a bundler guide adds the plugin for that bundler directly.")}
@@ -22,23 +21,17 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 
 {t("In your project, run the command for your package manager:")}
 
-<Tabs>
-  <TabItem label="pnpm">
+**pnpm**
 
 ```sh
 pnpm add -D i18n-works
 ```
 
-  </TabItem>
-  <TabItem label="yarn">
+**yarn**
 
 ```sh
 yarn add -D i18n-works
 ```
-
-  </TabItem>
-
-</Tabs>
 
 `i18n-works` {t("is a bundler-neutral umbrella package: it includes bundler plugins (")} `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), {t("the engine, browser runtime helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI. Optional framework adapters (")} `@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, `@i18n-works/analog`, `@i18n-works/next`) {t("and Parcel 2 (")} `@i18n-works/parcel`) {t("are installed only if you add them in step 4. See")} [{t("Packages")}](../../reference/packages/) {t("for what each package holds.")}
 
