@@ -94,7 +94,7 @@ describe("package manifest dependencies and cycles", () => {
     expect(Object.keys(unplugin.peerDependencies)).toStrictEqual([]);
   });
 
-  it("shares one version, pins internal dependencies with caret ranges, and has zero workspace dependency cycles", async () => {
+  it("shares one version, pins package dependencies, links the private root workspace, and has zero cycles", async () => {
     const dirs = await listWorkspacePackageDirs();
     const manifests = await Promise.all(dirs.map((dir) => readManifest(`packages/${dir}/package.json`)));
     const root = await readManifest("package.json");
@@ -103,7 +103,7 @@ describe("package manifest dependencies and cycles", () => {
     const graph = new Map<string, string[]>();
 
     for (const [, version] of internalEntries(root.devDependencies)) {
-      expect(version).toBe(expectedVersion);
+      expect(version).toBe("workspace:*");
     }
     for (const manifest of manifests) {
       expect(manifest.version).toBe(expectedVersion);
