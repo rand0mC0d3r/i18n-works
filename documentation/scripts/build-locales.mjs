@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -141,15 +141,14 @@ if (nonSourceTargets.length > 0) {
   }
 }
 
-if (hasSourceLocale || existsSync(path.join(distRoot, "index.html"))) {
-  const sitemapResult = await generateDocumentationSitemap({
-    outputDirs: [distRoot],
-    distRoot,
-  });
-  console.log(
-    `[docs] Generated sitemap-index.xml and ${sitemapResult.localeCount} locale sitemaps (${sitemapResult.routeCount} routes, ${sitemapResult.urlCount} URLs) in dist/.`,
-  );
-}
+const sitemapSourceDir = hasSourceLocale ? distRoot : path.join(distRoot, targets[0]);
+const sitemapResult = await generateDocumentationSitemap({
+  outputDirs: [distRoot],
+  distRoot: sitemapSourceDir,
+});
+console.log(
+  `[docs] Generated sitemap-index.xml and ${sitemapResult.localeCount} locale sitemaps (${sitemapResult.routeCount} routes, ${sitemapResult.urlCount} URLs) in dist/.`,
+);
 
 const totalSeconds = ((performance.now() - totalStartedAt) / 1000).toFixed(2);
 console.log(`\n[docs] Built ${targets.length} locale(s) in ${totalSeconds}s: ${targets.join(", ")}`);

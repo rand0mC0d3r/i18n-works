@@ -159,3 +159,4 @@ i18n-works.config.js
 packages/i18n-works/llms.txt
 packages/i18n-works/README.md
 packages/*/LICENSE
+documentation/.i18n-works/locale-builds/*

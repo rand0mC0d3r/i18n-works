@@ -259,12 +259,11 @@ const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(path.re
 
 if (isDirectRun) {
   const distRoot = fileURLToPath(new URL("../dist", import.meta.url));
-  const publicDir = fileURLToPath(new URL("../public", import.meta.url));
   const result = await generateDocumentationSitemap({
-    outputDirs: [publicDir, distRoot],
+    outputDirs: [distRoot],
     distRoot,
   });
   console.log(
-    `[sitemap] Generated ${result.localeCount} locale sitemaps (${result.routeCount} routes, ${result.urlCount} URLs) in ${publicDir} and ${distRoot}`,
+    `[sitemap] Generated ${result.localeCount} locale sitemaps (${result.routeCount} routes, ${result.urlCount} URLs) in ${distRoot}`,
   );
 }

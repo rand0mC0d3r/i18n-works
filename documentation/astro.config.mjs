@@ -272,6 +272,7 @@ export default defineConfig({
       description:
         "AI-powered build-time and runtime localization for JavaScript applications, with stable message IDs and support for Vite, esbuild, Rollup, webpack, rspack, Bun, Parcel 2, Turbopack and major frameworks.",
       head: [
+        { tag: "link", attrs: { rel: "sitemap", href: `${rootBase || ""}/sitemap-index.xml` } },
         { tag: "meta", attrs: { name: "robots", content: "index, follow" } },
         { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
         { tag: "meta", attrs: { name: "twitter:image", content: socialImageUrl } },

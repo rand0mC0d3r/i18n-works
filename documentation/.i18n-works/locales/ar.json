@@ -5030,7 +5030,8 @@
     "msg_785fbea2388849ac": "رخصة MIT",
     "msg_cf9d286649fb4040": "مفتوح المصدر تحت رخصة MIT",
     "msg_6ab9c187d24644c1": "مصمم لخطوة البناء",
-    "msg_0907569afab1436a": "يعرض +N غير مسعّر أو غير معروف"
+    "msg_0907569afab1436a": "يعرض +N غير مسعّر أو غير معروف",
+    "msg_4ba0381e13204a4a": "الجمع التلقائي"
   },
   "sources": {
     "msg_459f01c09a544469": "Providers",
@@ -10063,6 +10064,7 @@
     "msg_785fbea2388849ac": "MIT license",
     "msg_cf9d286649fb4040": "Open source under the MIT license",
     "msg_6ab9c187d24644c1": "Built for the build step",
-    "msg_0907569afab1436a": "Shows +N unpriced or unknown"
+    "msg_0907569afab1436a": "Shows +N unpriced or unknown",
+    "msg_4ba0381e13204a4a": "auto-plural"
   }
 }

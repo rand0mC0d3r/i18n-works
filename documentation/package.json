@@ -6,7 +6,7 @@
     "astro": "astro",
     "build": "node scripts/build-locales.mjs",
     "build:locales": "node scripts/build-locales.mjs",
-    "build:single": "astro build",
+    "build:single": "node scripts/build-locales.mjs en",
     "dev": "astro dev",
     "preview": "astro preview",
     "sitemap": "node scripts/generate-sitemap.mjs",
