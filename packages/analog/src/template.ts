@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -40,26 +41,24 @@ interface AngularCallNode {
   span: AngularSpan;
 }
 
-let cachedParser: AngularTemplateParser | undefined;
-
 function loadAngularTemplateParser(filename: string): AngularTemplateParser {
-  if (cachedParser !== undefined) return cachedParser;
-  if (path.isAbsolute(filename)) {
+  if (path.isAbsolute(filename) || path.posix.isAbsolute(filename)) {
+    if (!existsSync(filename)) {
+      throw new Error('AnalogJS files need the "@angular/compiler" package. Install it with your package manager.');
+    }
     try {
       const fromFile = createRequire(filename)("@angular/compiler") as { parseTemplate?: AngularTemplateParser };
       if (typeof fromFile.parseTemplate === "function") {
-        cachedParser = fromFile.parseTemplate;
-        return cachedParser;
+        return fromFile.parseTemplate;
       }
     } catch {
-      // Fall back to resolving relative to the adapter package, which produces the standard install hint when missing.
+      throw new Error('AnalogJS files need the "@angular/compiler" package. Install it with your package manager.');
     }
   }
   const mod = loadPeer("@angular/compiler", "@angular/compiler", "AnalogJS", requireFrom) as {
     parseTemplate: AngularTemplateParser;
   };
-  cachedParser = mod.parseTemplate;
-  return cachedParser;
+  return mod.parseTemplate;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

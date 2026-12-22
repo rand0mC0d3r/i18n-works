@@ -212,7 +212,7 @@ describe("parseAnalog errors", () => {
     expect(() => parseAnalog(code, "broken.ts", parseWithStringError)).toThrow("broken.ts: Template syntax error");
   });
 
-  it("throws a clear install hint when @angular/compiler is missing", () => {
+  it("throws a clear install hint when @angular/compiler is missing", async () => {
     const code = `
       import { Component } from "@angular/core";
       import { t } from "virtual:i18n-works";
@@ -222,8 +222,13 @@ describe("parseAnalog errors", () => {
       }
     `;
 
-    expect(() => parseAnalog(code, "/tmp/nonexistent-analog/app.ts")).toThrow(
-      'AnalogJS files need the "@angular/compiler" package.',
-    );
+    const dir = await mkdtemp(path.join(os.tmpdir(), "i18n-works-analog-missing-compiler-"));
+    try {
+      expect(() => parseAnalog(code, path.join(dir, "app.ts"))).toThrow(
+        'AnalogJS files need the "@angular/compiler" package.',
+      );
+    } finally {
+      await rm(dir, { force: true, recursive: true });
+    }
   });
 });
