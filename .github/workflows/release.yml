@@ -147,6 +147,8 @@ jobs:
           registry-url: https://registry.npmjs.org
           install-dependencies: "false"
 
+      - uses: ./.github/actions/setup-bun-deps
+
       # Each layer contains packages whose internal runtime dependencies are in earlier layers.
       # Publishing within a layer concurrently is safe; later layers wait for all dependencies.
       # npm is used here because `bun publish` does not support --provenance.
