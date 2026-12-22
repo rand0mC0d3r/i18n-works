@@ -1497,7 +1497,6 @@
     "msg_1d3dc6a4909e4fae": "대신",
     "msg_82a959d3acc94976": "를 사용하며, 이는 Preact 10.11 이상이 필요합니다.",
     "msg_785ace4d44894110": "2.5.0은 Vite 4를 포함하는 피어 범위를 가진 가장 낮은 프리셋입니다. npm은",
-    "msg_ff837a9c2c134125": "를 피어 종속성으로 설치합니다. Preact 11.3.0과",
     "msg_27a9c771f84b4274": "2.10.6, Vite 8.4.3이 최신 테스트 버전입니다.",
     "msg_d8e3469e2ff44868": "최신 행만 테스트되었습니다. 예제는",
     "msg_7ba894bfa49e4f88": "를",
@@ -5031,7 +5030,8 @@
     "msg_dedd210151cf4364": "이슈",
     "msg_785fbea2388849ac": "MIT 라이선스",
     "msg_cf9d286649fb4040": "MIT 라이선스 하에 오픈 소스",
-    "msg_6ab9c187d24644c1": "빌드 단계용으로 제작됨"
+    "msg_6ab9c187d24644c1": "빌드 단계용으로 제작됨",
+    "msg_23b1fae0a3834b5d": "2.5.0은 Vite 4를 포함하는 피어 범위를 가진 가장 낮은 프리셋입니다. pnpm이 추가합니다"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -6531,7 +6531,6 @@
     "msg_1d3dc6a4909e4fae": "and",
     "msg_82a959d3acc94976": "instead of",
     "msg_785ace4d44894110": ", which needs Preact 10.11 or later.",
-    "msg_ff837a9c2c134125": "2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs",
     "msg_27a9c771f84b4274": "as its peer dependency. Preact 11.3.0 with",
     "msg_d8e3469e2ff44868": "2.10.6 and Vite 8.4.3 is the latest tested.",
     "msg_7ba894bfa49e4f88": "only the latest row was tested. The example lists",
@@ -10065,6 +10064,7 @@
     "msg_dedd210151cf4364": "Issues",
     "msg_785fbea2388849ac": "MIT license",
     "msg_cf9d286649fb4040": "Open source under the MIT license",
-    "msg_6ab9c187d24644c1": "Built for the build step"
+    "msg_6ab9c187d24644c1": "Built for the build step",
+    "msg_23b1fae0a3834b5d": "2.5.0 is the lowest preset whose peer range includes Vite 4. pnpm adds"
   }
 }

@@ -1872,7 +1872,7 @@
     "msg_1d3dc6a4909e4fae": "and",
     "msg_82a959d3acc94976": "instead of",
     "msg_785ace4d44894110": ", which needs Preact 10.11 or later.",
-    "msg_ff837a9c2c134125": "2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs",
+    "msg_23b1fae0a3834b5d": "2.5.0 is the lowest preset whose peer range includes Vite 4. pnpm adds",
     "msg_27a9c771f84b4274": "as its peer dependency. Preact 11.3.0 with",
     "msg_d8e3469e2ff44868": "2.10.6 and Vite 8.4.3 is the latest tested.",
     "msg_7ba894bfa49e4f88": "only the latest row was tested. The example lists",

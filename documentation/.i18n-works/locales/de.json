@@ -1288,7 +1288,6 @@
     "msg_1d3dc6a4909e4fae": "und",
     "msg_82a959d3acc94976": "anstatt",
     "msg_785ace4d44894110": ", was Preact 10.11 oder höher benötigt.",
-    "msg_ff837a9c2c134125": "2.5.0 ist das niedrigste Preset, dessen Peer-Range Vite 4 einschließt. npm installiert",
     "msg_27a9c771f84b4274": "als Peer-Abhängigkeit. Preact 11.3.0 mit",
     "msg_d8e3469e2ff44868": "2.10.6 und Vite 8.4.3 ist die zuletzt getestete Version.",
     "msg_7ba894bfa49e4f88": "Es wurde nur die neueste Zeile getestet. Das Beispiel listet",
@@ -5031,7 +5030,8 @@
     "msg_dedd210151cf4364": "Probleme",
     "msg_785fbea2388849ac": "MIT-Lizenz",
     "msg_cf9d286649fb4040": "Open Source unter der MIT-Lizenz",
-    "msg_6ab9c187d24644c1": "Für den Build-Schritt entwickelt"
+    "msg_6ab9c187d24644c1": "Für den Build-Schritt entwickelt",
+    "msg_23b1fae0a3834b5d": "2.5.0 ist die niedrigste Voreinstellung, deren Peer-Bereich Vite 4 einschließt. pnpm fügt hinzu"
   },
   "sources": {
     "msg_d0e969be4a3e4b4d": "Open your AI coding agent in the root of your project (React, Next.js, Preact, Solid, Svelte, Vue, Astro, AnalogJS, TanStack Start, React Router 8, Lit, Web Components or plain TypeScript), then paste the prompt below into its chat. The agent reads the package's agent reference, installs the right packages for your framework and bundler, asks which languages you want translated, and writes the configuration files. Answer its language question in the chat. It follows the same steps as",
@@ -6322,7 +6322,6 @@
     "msg_1d3dc6a4909e4fae": "and",
     "msg_82a959d3acc94976": "instead of",
     "msg_785ace4d44894110": ", which needs Preact 10.11 or later.",
-    "msg_ff837a9c2c134125": "2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs",
     "msg_27a9c771f84b4274": "as its peer dependency. Preact 11.3.0 with",
     "msg_d8e3469e2ff44868": "2.10.6 and Vite 8.4.3 is the latest tested.",
     "msg_7ba894bfa49e4f88": "only the latest row was tested. The example lists",
@@ -10065,6 +10064,7 @@
     "msg_dedd210151cf4364": "Issues",
     "msg_785fbea2388849ac": "MIT license",
     "msg_cf9d286649fb4040": "Open source under the MIT license",
-    "msg_6ab9c187d24644c1": "Built for the build step"
+    "msg_6ab9c187d24644c1": "Built for the build step",
+    "msg_23b1fae0a3834b5d": "2.5.0 is the lowest preset whose peer range includes Vite 4. pnpm adds"
   }
 }

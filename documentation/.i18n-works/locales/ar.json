@@ -1870,7 +1870,6 @@
     "msg_1d3dc6a4909e4fae": "بدلاً من",
     "msg_82a959d3acc94976": "، الذي يحتاج إلى Preact 10.11 أو أحدث.",
     "msg_785ace4d44894110": "2.5.0 هو أدنى إعداد مسبق يشمل نطاق النظراء الخاص به Vite 4. يقوم npm بتثبيت",
-    "msg_ff837a9c2c134125": "كاعتماده النظير. Preact 11.3.0 مع",
     "msg_27a9c771f84b4274": "2.10.6 وVite 8.4.3 هو أحدث ما تم اختباره.",
     "msg_d8e3469e2ff44868": "تم اختبار الصف الأخير فقط. يسرد المثال",
     "msg_7ba894bfa49e4f88": "أولاً في",
@@ -5031,7 +5030,8 @@
     "msg_cf9d286649fb4040": "مفتوح المصدر تحت رخصة MIT",
     "msg_6ab9c187d24644c1": "مصمم لخطوة البناء",
     "msg_0907569afab1436a": "يعرض +N غير مسعّر أو غير معروف",
-    "msg_4ba0381e13204a4a": "الجمع التلقائي"
+    "msg_4ba0381e13204a4a": "الجمع التلقائي",
+    "msg_23b1fae0a3834b5d": "2.5.0 هو أقل إعداد مسبق يتضمن نطاق النظراء الخاص به Vite 4. يضيف pnpm"
   },
   "sources": {
     "msg_459f01c09a544469": "Providers",
@@ -6904,7 +6904,6 @@
     "msg_1d3dc6a4909e4fae": "and",
     "msg_82a959d3acc94976": "instead of",
     "msg_785ace4d44894110": ", which needs Preact 10.11 or later.",
-    "msg_ff837a9c2c134125": "2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs",
     "msg_27a9c771f84b4274": "as its peer dependency. Preact 11.3.0 with",
     "msg_d8e3469e2ff44868": "2.10.6 and Vite 8.4.3 is the latest tested.",
     "msg_7ba894bfa49e4f88": "only the latest row was tested. The example lists",
@@ -10065,6 +10064,7 @@
     "msg_cf9d286649fb4040": "Open source under the MIT license",
     "msg_6ab9c187d24644c1": "Built for the build step",
     "msg_0907569afab1436a": "Shows +N unpriced or unknown",
-    "msg_4ba0381e13204a4a": "auto-plural"
+    "msg_4ba0381e13204a4a": "auto-plural",
+    "msg_23b1fae0a3834b5d": "2.5.0 is the lowest preset whose peer range includes Vite 4. pnpm adds"
   }
 }

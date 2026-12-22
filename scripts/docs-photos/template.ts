@@ -225,12 +225,16 @@ function wrapText(text: string, maxChars: number): string[] {
 
 /** Builds a portable SVG using native vector text and shapes only. */
 export function buildDiagramSvg(spec: DiagramSpec, logoSvg: string): string {
+  const logoContent = logoSvg
+    .replace(/^<\?xml[^>]*>\s*/u, "")
+    .replace(/<svg\b[^>]*>/u, "")
+    .replace(/<\/svg>\s*$/u, "");
   const out = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756">',
     '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1017"/><stop offset=".55" stop-color="#111a27"/><stop offset="1" stop-color="#0c121b"/></linearGradient><linearGradient id="card" x2="0" y2="1"><stop stop-color="#182231"/><stop offset="1" stop-color="#111925"/></linearGradient></defs>',
     '<rect width="1344" height="756" fill="url(#bg)"/>',
     '<circle cx="180" cy="80" r="250" fill="#5e8fc4" opacity=".08"/><circle cx="1160" cy="690" r="260" fill="#a58fd8" opacity=".07"/>',
-    svgText("✦  i18n-works", 56, 88, 30, "#f3f7fc", 700),
+    `<svg x="56" y="46" width="124" height="68" viewBox="147 363 965 523" role="img" aria-label="i18n-works">${logoContent}</svg>`,
     `<rect x="1080" y="58" width="208" height="34" rx="17" fill="#283b55" stroke="#54749c"/>`,
     svgText(spec.badge, 1096, 81, 15, "#a9c7ea", 600),
     svgText(spec.title, 56, 154, 38, "#f4f7fc", 700),
@@ -304,6 +308,5 @@ export function buildDiagramSvg(spec: DiagramSpec, logoSvg: string): string {
   out.push(`<rect x="270" y="686" width="804" height="40" rx="20" fill="#141d2b" stroke="#3a506b"/>`);
   out.push(svgText(spec.footer.replace(/<[^>]*>/gu, ""), 300, 711, 14, "#b7c8dd"));
   out.push("</svg>");
-  void logoSvg;
   return out.join("");
 }

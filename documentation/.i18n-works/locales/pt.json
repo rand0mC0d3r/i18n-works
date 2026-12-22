@@ -4541,7 +4541,6 @@
     "msg_ff352f52f0bd417f": "pré-construídos",
     "msg_ff537f0f47f34aeb": "já tem as chaves:",
     "msg_ff75cb244a004869": "Apenas TypeScript",
-    "msg_ff837a9c2c134125": "2.5.0 é o preset mais antigo cujo intervalo peer inclui Vite 4. npm instala",
     "msg_ff8c33674e0b4f53": "e catálogos:",
     "msg_ff8e616b799c492e": "retorna",
     "msg_ff914217321e49cf": "(Node 26) em",
@@ -5031,7 +5030,8 @@
     "msg_dedd210151cf4364": "Problemas",
     "msg_785fbea2388849ac": "Licença MIT",
     "msg_cf9d286649fb4040": "Código aberto sob a licença MIT",
-    "msg_6ab9c187d24644c1": "Construído para a etapa de compilação"
+    "msg_6ab9c187d24644c1": "Construído para a etapa de compilação",
+    "msg_23b1fae0a3834b5d": "2.5.0 é o preset mais baixo cujo intervalo peer inclui o Vite 4. pnpm adiciona"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -6531,7 +6531,6 @@
     "msg_1d3dc6a4909e4fae": "and",
     "msg_82a959d3acc94976": "instead of",
     "msg_785ace4d44894110": ", which needs Preact 10.11 or later.",
-    "msg_ff837a9c2c134125": "2.5.0 is the lowest preset whose peer range includes Vite 4. npm installs",
     "msg_27a9c771f84b4274": "as its peer dependency. Preact 11.3.0 with",
     "msg_d8e3469e2ff44868": "2.10.6 and Vite 8.4.3 is the latest tested.",
     "msg_7ba894bfa49e4f88": "only the latest row was tested. The example lists",
@@ -10065,6 +10064,7 @@
     "msg_dedd210151cf4364": "Issues",
     "msg_785fbea2388849ac": "MIT license",
     "msg_cf9d286649fb4040": "Open source under the MIT license",
-    "msg_6ab9c187d24644c1": "Built for the build step"
+    "msg_6ab9c187d24644c1": "Built for the build step",
+    "msg_23b1fae0a3834b5d": "2.5.0 is the lowest preset whose peer range includes Vite 4. pnpm adds"
   }
 }
