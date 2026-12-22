@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/next",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "description": "Next.js integration for i18n-works: Turbopack loaders and webpack configuration adapter",
   "keywords": [
     "i18n",
@@ -78,11 +78,11 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/build": "^1.27.0",
-    "@i18n-works/compiler": "^1.27.0",
-    "@i18n-works/core": "^1.27.0",
-    "@i18n-works/runtime": "^1.27.0",
-    "@i18n-works/unplugin": "^1.27.0"
+    "@i18n-works/build": "^1.28.0",
+    "@i18n-works/compiler": "^1.28.0",
+    "@i18n-works/core": "^1.28.0",
+    "@i18n-works/runtime": "^1.28.0",
+    "@i18n-works/unplugin": "^1.28.0"
   },
   "peerDependencies": {
     "next": ">=15.0.0"
