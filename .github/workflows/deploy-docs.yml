@@ -7,6 +7,7 @@ on:
       - documentation/**
       - .github/workflows/deploy-docs.yml
       - .github/actions/setup-pnpm-deps/**
+      - .github/actions/setup-bun-deps/**
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,9 @@ jobs:
       - uses: ./.github/actions/setup-pnpm-deps
         with:
           install-dependencies: "false"
+
+      - name: Set up Bun
+        run: npm install --global bun@1.5.0
 
       - name: Restore documentation node_modules
         id: docs-node-modules
