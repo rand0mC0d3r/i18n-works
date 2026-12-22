@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/vue",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "description": "Vue 3 source adapter for i18n-works: extracts t() calls from .vue single-file components",
   "keywords": [
     "i18n",
@@ -41,7 +41,7 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/compiler": "^1.24.0"
+    "@i18n-works/compiler": "^1.25.0"
   },
   "devDependencies": {
     "vue": "3.5.47"
