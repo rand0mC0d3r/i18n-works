@@ -1,4 +1,4 @@
-# i18n-works documentation
+# i18n-works documentation (multi-lingual)
 
 The public documentation site for [i18n-works](https://github.com/rand0mC0d3r/i18n-works), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The canonical website is `https://www.i18n-works.com/`; GitHub Pages is retained as a build fallback.
 
