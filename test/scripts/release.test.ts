@@ -99,7 +99,7 @@ afterEach(async () => {
 });
 
 describe("release set-version", () => {
-  it("updates every publishable package and pins internal devDependencies on the private root", async () => {
+  it("updates every publishable package and keeps private root dependencies on workspace links", async () => {
     await writePackageFixture(dir);
 
     const result = runRelease(dir, ["set-version", "0.2.0"]);
@@ -110,8 +110,8 @@ describe("release set-version", () => {
     const umbrella = await readManifest(path.join(dir, "packages/i18n-works/package.json"));
     expect(root.version).toBeUndefined();
     expect(root.devDependencies).toStrictEqual({
-      "@i18n-works/next": "0.2.0",
-      "i18n-works": "0.2.0",
+      "@i18n-works/next": "workspace:*",
+      "i18n-works": "workspace:*",
     });
     expect(nextPkg.version).toBe("0.2.0");
     expect(nextPkg.dependencies).toStrictEqual({ "@i18n-works/core": "^0.2.0" });

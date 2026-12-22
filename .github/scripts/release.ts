@@ -199,7 +199,7 @@ function readPublishablePackages(): WorkspacePackage[] {
   return packages;
 }
 
-function pinInternalDependencies(manifest: PackageJson, version: string): void {
+function pinInternalDependencies(manifest: PackageJson, version: string, workspaceRoot = false): void {
   for (const dependencies of [manifest.dependencies ?? {}, manifest.peerDependencies ?? {}]) {
     for (const name of Object.keys(dependencies)) {
       if (isInternal(name)) dependencies[name] = `^${version}`;
@@ -208,7 +208,7 @@ function pinInternalDependencies(manifest: PackageJson, version: string): void {
   const devDeps = manifest.devDependencies;
   if (devDeps === undefined) return;
   for (const name of Object.keys(devDeps)) {
-    if (isInternal(name)) devDeps[name] = version;
+    if (isInternal(name)) devDeps[name] = workspaceRoot ? "workspace:*" : version;
   }
 }
 
@@ -217,7 +217,7 @@ function setVersionCommand(version: string): void {
   const rootFile = join(REPOSITORY_ROOT, "package.json");
   const rootManifest = JSON.parse(readFileSync(rootFile, "utf8")) as PackageJson;
   if (rootManifest.private !== true) rootManifest.version = version;
-  pinInternalDependencies(rootManifest, version);
+  pinInternalDependencies(rootManifest, version, true);
   writeFileSync(rootFile, `${JSON.stringify(rootManifest, null, 2)}\n`);
 
   for (const pkg of readPublishablePackages()) {

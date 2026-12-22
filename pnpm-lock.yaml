@@ -13,35 +13,35 @@ importers:
   .:
     devDependencies:
       '@i18n-works/astro':
-        specifier: 1.22.0
-        version: 1.22.0(@astrojs/compiler@4.0.0)
+        specifier: workspace:*
+        version: link:packages/astro
       '@i18n-works/build':
-        specifier: 1.22.0
-        version: 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))
+        specifier: workspace:*
+        version: link:packages/build
       '@i18n-works/compiler':
-        specifier: 1.22.0
-        version: 1.22.0
+        specifier: workspace:*
+        version: link:packages/compiler
       '@i18n-works/core':
-        specifier: 1.22.0
-        version: 1.22.0
+        specifier: workspace:*
+        version: link:packages/core
       '@i18n-works/next':
-        specifier: 1.22.0
-        version: 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(next@16.5.2(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))
+        specifier: workspace:*
+        version: link:packages/next
       '@i18n-works/parcel':
-        specifier: 1.22.0
-        version: 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@parcel/core@2.16.4(@swc/helpers@0.5.24))
+        specifier: workspace:*
+        version: link:packages/parcel
       '@i18n-works/runtime':
-        specifier: 1.22.0
-        version: 1.22.0
+        specifier: workspace:*
+        version: link:packages/runtime
       '@i18n-works/svelte':
-        specifier: 1.22.0
-        version: 1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
+        specifier: workspace:*
+        version: link:packages/svelte
       '@i18n-works/unplugin':
-        specifier: 1.22.0
-        version: 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))
+        specifier: workspace:*
+        version: link:packages/unplugin
       '@i18n-works/vue':
-        specifier: 1.22.0
-        version: 1.22.0(vue@3.5.48(typescript@7.1.2))
+        specifier: workspace:*
+        version: link:packages/vue
       '@parcel/config-default':
         specifier: 2.16.4
         version: 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)
@@ -76,8 +76,8 @@ importers:
         specifier: ^4.4.1
         version: 4.4.1(eslint@9.39.5(jiti@2.7.0))
       i18n-works:
-        specifier: 1.22.0
-        version: 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/bun@1.5.0)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))
+        specifier: workspace:*
+        version: link:packages/i18n-works
       knip:
         specifier: ^6.57.0
         version: 6.57.0(@clack/prompts@1.9.0)
@@ -1132,21 +1132,6 @@ packages:
   '@i18n-works/core@1.22.0':
     resolution: {integrity: sha512-Nb+6UEBGMqJ1H0GxhMREimNe68vIAlFcJy88Nc+QWbc2hNjSlwX59vHDnP8GSBRd/OawwboWgTjgenUfe9EQXg==}
     engines: {node: '>=22.18.0'}
-
-  '@i18n-works/next@1.22.0':
-    resolution: {integrity: sha512-mT48DoAd4SWDJ/o6BZ/+TYpGoRdOZCkatYOcb7THnTpKBTF4ckxL80XmA/y+lqPBdqyyWjE2R3QdBKUoRT9tMg==}
-    engines: {node: '>=22.18.0'}
-    peerDependencies:
-      next: '>=15.0.0'
-    peerDependenciesMeta:
-      next:
-        optional: true
-
-  '@i18n-works/parcel@1.22.0':
-    resolution: {integrity: sha512-LlLOvTeLiSXN/mHVIKCFGZHH0aWO51vA6ZgKJku0K8yeCHnpIYGKQNSsdwY6U5ZqeYmY5qupE9h2O+dVvfv9zw==}
-    engines: {node: '>=22.18.0', parcel: '>=2.9.0'}
-    peerDependencies:
-      '@parcel/core': '>=2.9.0'
 
   '@i18n-works/providers@1.22.0':
     resolution: {integrity: sha512-WqFfdKOVr/sc+CxP9a0w0GwufpdG5O/wv1TLn0o4KHgg1FTc3H2m75j7FIusxlUO1g7YoQMyb5uNt0+YIWp+Kg==}
@@ -7617,44 +7602,6 @@ snapshots:
     dependencies:
       '@formatjs/icu-messageformat-parser': 3.5.23
 
-  '@i18n-works/next@1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(next@16.5.2(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))':
-    dependencies:
-      '@i18n-works/build': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))
-      '@i18n-works/compiler': 1.22.0
-      '@i18n-works/core': 1.22.0
-      '@i18n-works/runtime': 1.22.0
-      '@i18n-works/unplugin': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))
-    optionalDependencies:
-      next: 16.5.2(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
-    transitivePeerDependencies:
-      - '@farmfe/core'
-      - '@i18n-works/astro'
-      - '@i18n-works/svelte'
-      - '@i18n-works/vue'
-      - '@rsbuild/core'
-      - '@rspack/core'
-      - bun-types-no-globals
-      - esbuild
-      - rolldown
-      - rollup
-      - unloader
-      - vite
-      - webpack
-
-  '@i18n-works/parcel@1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@parcel/core@2.16.4(@swc/helpers@0.5.24))':
-    dependencies:
-      '@i18n-works/build': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))
-      '@i18n-works/compiler': 1.22.0
-      '@i18n-works/core': 1.22.0
-      '@parcel/core': 2.16.4(@swc/helpers@0.5.24)
-      '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))
-      '@parcel/source-map': 2.1.1
-    transitivePeerDependencies:
-      - '@i18n-works/astro'
-      - '@i18n-works/svelte'
-      - '@i18n-works/vue'
-      - napi-wasm
-
   '@i18n-works/providers@1.22.0':
     dependencies:
       '@i18n-works/core': 1.22.0
@@ -11294,32 +11241,6 @@ snapshots:
       rollup: 4.71.1
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
       webpack: 5.114.1(esbuild@0.28.2)(postcss@8.5.35)
-    transitivePeerDependencies:
-      - '@farmfe/core'
-      - '@i18n-works/astro'
-      - '@i18n-works/svelte'
-      - '@i18n-works/vue'
-      - '@rsbuild/core'
-      - bun-types-no-globals
-      - rolldown
-      - unloader
-
-  i18n-works@1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/bun@1.5.0)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2)):
-    dependencies:
-      '@i18n-works/build': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))
-      '@i18n-works/cli': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))
-      '@i18n-works/compiler': 1.22.0
-      '@i18n-works/core': 1.22.0
-      '@i18n-works/providers': 1.22.0
-      '@i18n-works/runtime': 1.22.0
-      '@i18n-works/unplugin': 1.22.0(@i18n-works/astro@1.22.0(@astrojs/compiler@4.0.0))(@i18n-works/svelte@1.22.0(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(@i18n-works/vue@1.22.0(vue@3.5.48(typescript@7.1.2)))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))(webpack@5.114.1(esbuild@0.28.2))
-    optionalDependencies:
-      '@rspack/core': 2.3.7(@swc/helpers@0.5.24)
-      '@types/bun': 1.5.0
-      esbuild: 0.28.2
-      rollup: 4.71.1
-      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
-      webpack: 5.114.1(esbuild@0.28.2)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@i18n-works/astro'
