@@ -25,8 +25,7 @@
     "docs:photos": "bun -e 'import { renderDocsPhotos } from \"./scripts/docs-photos/render.ts\"; await renderDocsPhotos()'",
     "docs:previews": "bun -e 'import { main } from \"./scripts/previews/build.ts\"; await main(process.argv.slice(1))' --",
     "fmt:check": "bun fmt --check",
-    "install:all": "pnpm install --frozen-lockfile && pnpm run install:examples",
-    "install:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ]; then (cd \"$dir\" && pnpm install --ignore-workspace) || exit 1; fi; done",
+    "install:all": "node scripts/workspace-dependencies.mjs install",
     "knip": "knip",
     "lint:check": "bun lint && bun run lint:package-json",
     "lint:fix": "bun lint --fix && bun run lint:package-json:fix",
@@ -36,7 +35,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
     "typecheck": "bun check --no-script && bun check --no-script -p packages/runtime/tsconfig.build.json && bun check --no-script -p packages/cms-wordpress/tsconfig.build.json",
-    "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && pnpm run typecheck) || exit 1; fi; done"
+    "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && pnpm run typecheck) || exit 1; fi; done",
+    "clean:node_modules": "node scripts/workspace-dependencies.mjs clean"
   },
   "devDependencies": {
     "@i18n-works/astro": "1.22.0",
