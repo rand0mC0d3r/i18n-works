@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,20 +9,29 @@ import { generateDocumentationSitemap } from "./generate-sitemap.mjs";
 
 const docsRoot = fileURLToPath(new URL("..", import.meta.url));
 const distRoot = path.join(docsRoot, "dist");
+const sourceStagingDir = path.join(docsRoot, ".dist-en");
 const astroBin = path.join(docsRoot, "node_modules", "astro", "bin", "astro.mjs");
 const sourceI18nDir = path.join(docsRoot, ".i18n-works");
 const localeBuildsDir = path.join(sourceI18nDir, "locale-builds");
 
 process.on("exit", () => {
   rmSync(localeBuildsDir, { force: true, recursive: true });
+  rmSync(sourceStagingDir, { force: true, recursive: true });
 });
 
 function prepareLocaleI18nDirectory(locale) {
   const targetDir = path.join(localeBuildsDir, locale);
+  const targetLocalesDir = path.join(targetDir, "locales");
   rmSync(targetDir, { force: true, recursive: true });
-  mkdirSync(targetDir, { recursive: true });
+  mkdirSync(targetLocalesDir, { recursive: true });
   cpSync(path.join(sourceI18nDir, "registry.json"), path.join(targetDir, "registry.json"));
-  cpSync(path.join(sourceI18nDir, "locales"), path.join(targetDir, "locales"), { recursive: true });
+  const neededLocales = locale === SOURCE_LOCALE ? [SOURCE_LOCALE] : [SOURCE_LOCALE, locale];
+  for (const code of neededLocales) {
+    const file = path.join(sourceI18nDir, "locales", `${code}.json`);
+    if (existsSync(file)) {
+      cpSync(file, path.join(targetLocalesDir, `${code}.json`));
+    }
+  }
   return path.relative(docsRoot, targetDir);
 }
 
@@ -62,10 +71,10 @@ const concurrency =
  * Runs `astro build` directly for a single locale without the `bun run` wrapper or `shell: true`.
  *
  * @param {string} locale
- * @param {{ stream: boolean }} options
+ * @param {{ stream: boolean; outDir?: string }} options
  * @returns {Promise<{ locale: string; durationMs: number; status: number }>}
  */
-function buildLocale(locale, { stream }) {
+function buildLocale(locale, { stream, outDir }) {
   const i18nDirectory = prepareLocaleI18nDirectory(locale);
   const startedAt = performance.now();
   return new Promise((resolve) => {
@@ -78,6 +87,7 @@ function buildLocale(locale, { stream }) {
         ...process.env,
         I18N_WORKS_LOCALE: locale,
         I18N_WORKS_DIRECTORY: i18nDirectory,
+        ...(outDir ? { DOCS_OUT_DIR: outDir } : {}),
         DOCS_SKIP_SITEMAP: "1",
         ASTRO_TELEMETRY_DISABLED: process.env.ASTRO_TELEMETRY_DISABLED ?? "1",
       },
@@ -102,32 +112,49 @@ function buildLocale(locale, { stream }) {
   });
 }
 
+function mergeSourceStagingIntoDist() {
+  mkdirSync(distRoot, { recursive: true });
+  for (const entry of readdirSync(sourceStagingDir)) {
+    const src = path.join(sourceStagingDir, entry);
+    const dest = path.join(distRoot, entry);
+    rmSync(dest, { force: true, recursive: true });
+    renameSync(src, dest);
+  }
+  rmSync(sourceStagingDir, { force: true, recursive: true });
+}
+
 const totalStartedAt = performance.now();
 const hasSourceLocale = targets.includes(SOURCE_LOCALE);
-const nonSourceTargets = targets.filter((locale) => locale !== SOURCE_LOCALE);
+const stageSourceLocale = hasSourceLocale && targets.length > 1;
 
-if (hasSourceLocale) {
-  console.log(`\n[docs] Building source locale "${SOURCE_LOCALE}"...`);
-  const result = await buildLocale(SOURCE_LOCALE, { stream: true });
+if (stageSourceLocale) {
+  rmSync(distRoot, { force: true, recursive: true });
+  mkdirSync(distRoot, { recursive: true });
+  rmSync(sourceStagingDir, { force: true, recursive: true });
+}
+
+if (targets.length === 1) {
+  const onlyLocale = targets[0];
+  console.log(`\n[docs] Building locale "${onlyLocale}"...`);
+  const result = await buildLocale(onlyLocale, { stream: true });
   if (result.status !== 0) {
     process.exit(result.status);
   }
-  console.log(`[docs] Built "${SOURCE_LOCALE}" in ${(result.durationMs / 1000).toFixed(2)}s`);
-}
-
-if (nonSourceTargets.length > 0) {
-  const workers = Math.min(concurrency, nonSourceTargets.length);
-  console.log(
-    `\n[docs] Building ${nonSourceTargets.length} locale(s) with concurrency ${workers}: ${nonSourceTargets.join(", ")}`,
-  );
+  console.log(`[docs] Built "${onlyLocale}" in ${(result.durationMs / 1000).toFixed(2)}s`);
+} else {
+  const workers = Math.min(concurrency, targets.length);
+  console.log(`\n[docs] Building ${targets.length} locale(s) with concurrency ${workers}: ${targets.join(", ")}`);
   let nextIndex = 0;
   let failedStatus = 0;
   await Promise.all(
     Array.from({ length: workers }, async () => {
-      while (nextIndex < nonSourceTargets.length && failedStatus === 0) {
-        const locale = nonSourceTargets[nextIndex];
+      while (nextIndex < targets.length && failedStatus === 0) {
+        const locale = targets[nextIndex];
         nextIndex += 1;
-        const result = await buildLocale(locale, { stream: workers === 1 });
+        const result = await buildLocale(locale, {
+          stream: workers === 1,
+          outDir: stageSourceLocale && locale === SOURCE_LOCALE ? path.relative(docsRoot, sourceStagingDir) : undefined,
+        });
         if (result.status !== 0) {
           failedStatus = result.status;
           return;
@@ -138,6 +165,9 @@ if (nonSourceTargets.length > 0) {
   );
   if (failedStatus !== 0) {
     process.exit(failedStatus);
+  }
+  if (stageSourceLocale) {
+    mergeSourceStagingIntoDist();
   }
 }
 

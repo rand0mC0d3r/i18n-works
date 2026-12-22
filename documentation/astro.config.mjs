@@ -1,6 +1,6 @@
 // @ts-check
 import { existsSync } from "node:fs";
-import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,7 +21,7 @@ if (!LOCALES.includes(activeLocale)) {
 }
 const isSourceLocale = activeLocale === SOURCE_LOCALE;
 const basePrefix = isSourceLocale ? rootBase : `${rootBase}/${activeLocale}`;
-const outDir = isSourceLocale ? "./dist" : `./dist/${activeLocale}`;
+const outDir = process.env.DOCS_OUT_DIR || (isSourceLocale ? "./dist" : `./dist/${activeLocale}`);
 const htmlLang = toBcp47Locale(activeLocale);
 const socialImageUrl = `${siteUrl}${rootBase}/social-card.svg`;
 
@@ -194,6 +194,72 @@ function rewritePreviewBase(targetBase) {
 }
 
 /**
+ * During `astro build`, Astro starts a preliminary Vite `serve` instance for content sync, then runs an SSR build and
+ * a client build sharing the same plugin instance. Wrapping `i18nWorks()` runs `buildStart()` once (during the first
+ * `command: "build"` pass) instead of three times per locale, while keeping `session.syncer.state` warm for transforms.
+ *
+ * @returns {import("vite").Plugin}
+ */
+function buildOnceI18nWorks() {
+  const plugin = i18nWorks();
+  const isAstroBuild = process.argv.includes("build");
+  if (!isAstroBuild) {
+    return plugin;
+  }
+
+  let command = "serve";
+  let syncedForBuild = false;
+  const originalConfigResolved = plugin.configResolved;
+  const originalBuildStart = plugin.buildStart;
+
+  return {
+    ...plugin,
+    configResolved(resolved) {
+      command = resolved.command;
+      if (typeof originalConfigResolved === "function") {
+        return originalConfigResolved.call(this, resolved);
+      }
+      if (originalConfigResolved && typeof originalConfigResolved.handler === "function") {
+        return originalConfigResolved.handler.call(this, resolved);
+      }
+    },
+    async buildStart(options) {
+      if (command !== "build" || syncedForBuild) {
+        return;
+      }
+      syncedForBuild = true;
+      if (typeof originalBuildStart === "function") {
+        return originalBuildStart.call(this, options);
+      }
+      if (originalBuildStart && typeof originalBuildStart.handler === "function") {
+        return originalBuildStart.handler.call(this, options);
+      }
+    },
+  };
+}
+
+/**
+ * Removes duplicated `previews/` from non-source locale builds before Starlight runs Pagefind, since all locales share
+ * the canonical `/previews/` directory emitted by the source-locale build.
+ *
+ * @returns {import("astro").AstroIntegration}
+ */
+function pruneNonSourcePreviews() {
+  return {
+    name: "prune-non-source-previews",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        if (isSourceLocale) return;
+        const previewsDir = path.join(fileURLToPath(dir), "previews");
+        if (existsSync(previewsDir)) {
+          await rm(previewsDir, { recursive: true, force: true });
+        }
+      },
+    },
+  };
+}
+
+/**
  * Suppresses Starlight's automatic `@astrojs/sitemap` integration (which Starlight skips when an integration with that
  * name is already registered) because this site generates custom multi-locale sitemaps.
  *
@@ -253,8 +319,9 @@ export default defineConfig({
     }),
   },
   integrations: [
-    // Must come before starlight so Mermaid blocks are rendered.
+    // Must come before starlight so Mermaid blocks are rendered and duplicate previews are pruned before Pagefind runs.
     mermaid(),
+    pruneNonSourcePreviews(),
     disableStarlightSitemap(),
     starlight({
       title: "i18n-works",
@@ -466,10 +533,10 @@ export default defineConfig({
     }),
     serveBuiltLocalesInDev(),
     servePreviewIndexInDev(),
-    ...(basePrefix !== "/i18n-works" ? [rewritePreviewBase(basePrefix)] : []),
+    ...(isSourceLocale && rootBase !== "/i18n-works" ? [rewritePreviewBase(rootBase)] : []),
     generateAllLocalesSitemap(),
   ],
   vite: {
-    plugins: [i18nWorks()],
+    plugins: [buildOnceI18nWorks()],
   },
 });

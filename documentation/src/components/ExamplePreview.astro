@@ -1,6 +1,7 @@
 ---
 import { t } from "virtual:i18n-works";
 import previews from "../data/previews.json";
+import { LOCALES, SOURCE_LOCALE } from "../lib/i18n-locales.mjs";
 
 interface PreviewEntry {
   description: string;
@@ -41,6 +42,8 @@ interface Props {
 }
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nonSourceLocalePattern = new RegExp(`/(?:${LOCALES.filter((l) => l !== SOURCE_LOCALE).join("|")})$`);
+const rootBaseUrl = baseUrl.replace(nonSourceLocalePattern, "");
 const { example, height = 480 } = Astro.props;
 const table = previews as Partial<Record<ExampleKey, PreviewEntry>>;
 const entry: PreviewEntry = table[example] ?? {
@@ -50,10 +53,10 @@ const entry: PreviewEntry = table[example] ?? {
   generatedAt: "",
   i18nWorksVersion: "0.1.64",
   locales: ["en", "de", "fr", "es"],
-  previewPath: `${baseUrl}/previews/${example}/`,
+  previewPath: `${rootBaseUrl}/previews/${example}/`,
   title: `${t("i18n-works —")} ${example} ${t("live example")}`,
 };
-const previewUrl = `${baseUrl}${entry.previewPath.replace(/^\/i18n-works(?=\/previews\/)/, "")}`;
+const previewUrl = `${rootBaseUrl}${entry.previewPath.replace(/^\/i18n-works(?=\/previews\/)/, "")}`;
 
 const fileEntries = Object.entries(entry.files);
 const hasFiles = fileEntries.length > 0;
