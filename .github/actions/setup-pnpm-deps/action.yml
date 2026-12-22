@@ -27,7 +27,7 @@ runs:
         node-version: ${{ inputs.node-version }}
         registry-url: ${{ inputs.registry-url }}
 
-    - uses: pnpm/action-setup@d9e3e3a9d2a6d8d1c8b61765c77f7e14a9bf88e5 # v4.1.0
+    - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
       with:
         version: ${{ inputs.pnpm-version }}
         run_install: false
