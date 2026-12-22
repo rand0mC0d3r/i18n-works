@@ -148,6 +148,10 @@ importers:
       i18n-works:
         specifier: ^1.21.0
         version: link:../packages/i18n-works
+    optionalDependencies:
+      '@bruits/satteri-linux-x64-gnu':
+        specifier: 0.11.7
+        version: 0.11.7
 
   packages/analog:
     dependencies:
