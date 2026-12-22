@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/core",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "Framework- and bundler-agnostic engine behind i18n-works: catalogues, registries, locale files, options and shared types",
   "keywords": [
     "ai",
