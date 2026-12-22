@@ -122,7 +122,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node .github/scripts/release.ts set-version "$VERSION"
           bun fmt package.json packages/*/package.json
-          pnpm install --lockfile-only
+          pnpm install --lockfile-only --config.link-workspace-packages=true
           git add package.json packages/*/package.json pnpm-lock.yaml
           git commit -m "chore(release): $TAG [skip ci]"
           git tag "$TAG"
