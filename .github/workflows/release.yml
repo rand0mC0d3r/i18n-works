@@ -145,7 +145,6 @@ jobs:
       - uses: ./.github/actions/setup-pnpm-deps
         with:
           registry-url: https://registry.npmjs.org
-          install-dependencies: "false"
 
       - uses: ./.github/actions/setup-bun-deps
 
