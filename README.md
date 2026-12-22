@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg" alt="MIT license" />
 </p>
 
-# Ship the language. Not the baggage
+# Ship the language. Not the baggage.
 
 i18n-works finds the user-facing strings you mark in JavaScript and TypeScript, gives them stable IDs, and translates new or changed messages with an AI provider. Deliver the result as static localized bundles or load catalogs at runtime.
 
@@ -26,7 +26,7 @@ i18n-works finds the user-facing strings you mark in JavaScript and TypeScript, 
 
 The same engine works across **Vite, Bun, esbuild, Parcel, Rollup, Rspack, Turbopack, and webpack**. Optional adapters add source-file support for frameworks such as Svelte, Vue, Astro, Angular, and Next.js.
 
-> **Beta:** Configuration and generated file formats may change. Review the [known limitations](https://www.i18n-works.com/reference/known-limitations/) and pin your version while the project is in beta.
+> **Beta (Exiting March 2027):** Configuration and generated file formats may change. Review the [known limitations](https://www.i18n-works.com/reference/known-limitations/) and pin your version while the project is in beta.
 
 ## Quick start
 
