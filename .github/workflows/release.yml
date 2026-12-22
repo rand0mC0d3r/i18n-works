@@ -146,6 +146,8 @@ jobs:
         with:
           registry-url: https://registry.npmjs.org
 
+      - uses: ./.github/actions/setup-bun-deps
+
       # Dependents come after their dependencies, so each package resolves the version it pins.
       # npm is used here because `bun publish` does not support --provenance.
       # Packages already on the registry at this version are skipped, so a re-run after a partial failure is safe.
