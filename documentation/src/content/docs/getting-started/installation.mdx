@@ -11,7 +11,7 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
   diagramId="installation-overview.svg"
-  
+
   alt={t("Five-step installation flow for i18n-works across frameworks and bundlers")}
   loading="eager"
 />
@@ -23,13 +23,6 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 {t("In your project, run the command for your package manager:")}
 
 <Tabs>
-  <TabItem label="npm">
-
-```sh
-npm install -D i18n-works
-```
-
-  </TabItem>
   <TabItem label="pnpm">
 
 ```sh
@@ -44,13 +37,7 @@ yarn add -D i18n-works
 ```
 
   </TabItem>
-  <TabItem label="bun">
 
-```sh
-bun add -D i18n-works
-```
-
-  </TabItem>
 </Tabs>
 
 `i18n-works` {t("is a bundler-neutral umbrella package: it includes bundler plugins (")} `i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`), {t("the engine, browser runtime helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI. Optional framework adapters (")} `@i18n-works/svelte`, `@i18n-works/vue`, `@i18n-works/astro`, `@i18n-works/analog`, `@i18n-works/next`) {t("and Parcel 2 (")} `@i18n-works/parcel`) {t("are installed only if you add them in step 4. See")} [{t("Packages")}](../../reference/packages/) {t("for what each package holds.")}
@@ -172,7 +159,7 @@ import { t } from "virtual:i18n-works";
 ```sh
 bun run build                 # in the repository root
 cd examples/framework-react
-bun install
+pnpm install
 bun run dev      # dev server
 bun run build    # production build into examples/framework-react/dist
 ```

@@ -3,7 +3,7 @@
 The Next.js integration for [i18n-works](https://github.com/rand0mC0d3r/i18n-works). It supports both **Turbopack** (default in Next.js 16, available from Next.js 15.3+) and **webpack** (`next build --webpack` / `next dev --webpack`).
 
 ```sh
-npm install -D @i18n-works/next i18n-works
+pnpm add -D @i18n-works/next i18n-works
 ```
 
 ## Turbopack (Next.js 15.3+ / 16)

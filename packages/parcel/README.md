@@ -5,7 +5,7 @@ The Parcel 2 plugin for [i18n-works](https://github.com/rand0mC0d3r/i18n-works).
 Use this package when your project builds with Parcel 2 instead of Vite. It reads the same `i18n-works.config.js` as the Vite plugin, so the options do not change.
 
 ```sh
-npm install -D @i18n-works/parcel parcel i18n-works
+pnpm add -D @i18n-works/parcel parcel i18n-works
 ```
 
 Add `i18n-works` for provider helpers and the `i18n-works` CLI (or reference `@i18n-works/parcel/client` directly for `virtual:i18n-works` types; the resolver locates `@i18n-works/runtime` automatically).

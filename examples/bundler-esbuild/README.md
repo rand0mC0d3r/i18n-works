@@ -5,8 +5,8 @@ Bundles `src/main.js` with [esbuild](https://esbuild.github.io/) and `i18n-works
 ## Run it
 
 ```bash
-npm install
-npm run build
+pnpm install
+pnpm run build
 python3 -m http.server 8080
 ```
 
@@ -17,7 +17,7 @@ Open http://localhost:8080/. The text follows the browser's preferred language, 
 By default the example keeps the source text, since no provider is configured. To translate with a local Ollama server, set the model and, if needed, the base URL:
 
 ```bash
-OLLAMA_MODEL=llama3.2 OLLAMA_BASE_URL=http://127.0.0.1:11434/v1 npm run build
+OLLAMA_MODEL=llama3.2 OLLAMA_BASE_URL=http://127.0.0.1:11434/v1 pnpm run build
 ```
 
 `i18n-works.config.js` uses `delivery: "runtime"`. Each locale's catalogue is loaded at run time, so one build serves every locale. With the default `delivery: "build"`, each bundle would contain only one locale.

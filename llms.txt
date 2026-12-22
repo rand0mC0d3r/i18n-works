@@ -11,7 +11,7 @@ Installer: `node install-i18n-works.mjs --cms wordpress` installs `i18n-works` a
 When asked to add translations to a project that uses this plugin, follow these steps in order.
 
 1. Install the dev dependency with the project's package manager:
-   - `npm install -D i18n-works`, `pnpm add -D ...`, `yarn add -D ...`, or `bun add -D ...`.
+   - `pnpm add -D i18n-works`, `pnpm add -D ...`, `yarn add -D ...`, or `bun add -D ...`.
    - Or run `node install-i18n-works.mjs` (copy `scripts/install-i18n-works.mjs` into the project root first). It installs, git-ignores `.env.local`, and creates a template `.env.local`.
 2. Keep API keys out of git. Put them in `.env.local` and make sure `.gitignore` lists it (the install script adds it). Never write a key into `i18n-works.config.js`, `vite.config.ts`, or any tracked file. Read keys from the environment with `loadEnv`.
 3. Create `i18n-works.config.js` in the project root with the plugin options as its default export (see Minimal configuration). Import `i18nWorks` from `i18n-works/vite` (or `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, `i18n-works/bun`) and add `i18nWorks()` with no arguments to your bundler plugins. Do not pass options to `i18nWorks()`: it throws if it receives any.

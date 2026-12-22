@@ -5,7 +5,7 @@ The Vue 3 source adapter for [i18n-works](https://github.com/rand0mC0d3r/i18n-wo
 Install this package alongside `i18n-works` (or a bundler plugin) in Vue projects. The plugin loads it automatically when it sees a `.vue` file that imports `virtual:i18n-works`. You can also pass `vueAdapter` directly to `extractMessages` from `@i18n-works/compiler`. It needs `vue` 3 or later as a peer dependency. The adapter was tested with `vue` 3.5.47.
 
 ```sh
-npm install -D @i18n-works/vue vue
+pnpm add -D @i18n-works/vue vue
 ```
 
 ```js

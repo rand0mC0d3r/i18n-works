@@ -10,7 +10,7 @@ import LightboxImage from "../../../components/LightboxImage.astro";
 
 <LightboxImage
   diagramId="release-pipeline.svg"
-  
+
   alt={t(
     "Four-stage automated release pipeline covering gate checks, conventional commit version bumps, ordered npm publishing, and GitHub Release notes",
   )}
@@ -65,7 +65,7 @@ node --input-type=module -e "import { main } from './scripts/compat-smoke.mjs'; 
 
 1. **{t("Checks.")}** `typecheck`, `test` ({t("with coverage")}) {t("and")} `build` {t("run in parallel with the version calculation. The release continues only when all three pass.")}
 2. **{t("Version bump.")}** {t("Computed from")} [{t("conventional commits")}](https://www.conventionalcommits.org/) {t("since the last")} `v*` {t("tag.")} `fix` {t("and")} `perf` {t("bump the patch version,")} `feat` {t("bumps the minor version, and a")} `!` {t("after the type or a")} `BREAKING CHANGE:` {t("footer bumps the major version. Other types, such as")} `docs`, `chore` {t("and")} `test`, {t("do not release. See")} [{t("Versioning and releases")}](../../reference/versioning/) {t("for what this means for users.")}
-3. **{t("Set the version and tag.")}** `set-version` {t("writes the new version to all fifteen publishable")} `packages/*/package.json` {t("manifests (updating internal")} `dependencies` {t("and")} `peerDependencies` {t("to")} `^X.Y.Z` {t("and pinning internal")} `devDependencies` {t("in the private root")} `package.json`), `bun install --lockfile-only` {t("refreshes")} `bun.lock`, {t("and the commit")} `chore(release): vX.Y.Z [skip ci]` {t("is tagged and pushed to")} `main`.
+3. **{t("Set the version and tag.")}** `set-version` {t("writes the new version to all fifteen publishable")} `packages/*/package.json` {t("manifests (updating internal")} `dependencies` {t("and")} `peerDependencies` {t("to")} `^X.Y.Z` {t("and pinning internal")} `devDependencies` {t("in the private root")} `package.json`), `pnpm install --lockfile-only` {t("refreshes")} `pnpm-lock.yaml`, {t("and the commit")} `chore(release): vX.Y.Z [skip ci]` {t("is tagged and pushed to")} `main`.
 4. **{t("Publish")}** {t("all fifteen packages to npm in topological dependency order computed by")} `node .github/scripts/release.ts publish-order` ({t("dependencies before dependents, ending with")} `packages/i18n-works`). {t("A package already on npm at that version is skipped, so a re-run after a partial failure is safe. Each package is published with provenance.")}
 5. **{t("Create a GitHub Release")}** {t("whose notes list the changes since the previous tag, followed by the coverage and package sections.")}
 

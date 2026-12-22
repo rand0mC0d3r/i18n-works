@@ -3,8 +3,8 @@
 A minimal TanStack Start app with one route and plain CSS.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Edit `src/routes/index.tsx` to get started. Add route files under
@@ -13,7 +13,7 @@ Edit `src/routes/index.tsx` to get started. Add route files under
 Build the production app with:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 ## Deploy with Nitro
@@ -21,7 +21,7 @@ npm run build
 This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
 
 ```bash
-npm run build
+pnpm run build
 node .output/server/index.mjs
 ```
 

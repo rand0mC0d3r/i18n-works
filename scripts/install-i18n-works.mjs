@@ -28,19 +28,8 @@ GEMINI_API_KEY=
 `;
 // Patterns that already keep .env.local out of git.
 const ENV_IGNORE_PATTERNS = [".env.local", ".env*", ".env.*"];
-const INSTALL_COMMANDS = {
-  bun: ["bun", ["add", "-D", PACKAGE_NAME]],
-  pnpm: ["pnpm", ["add", "-D", PACKAGE_NAME]],
-  yarn: ["yarn", ["add", "-D", PACKAGE_NAME]],
-  npm: ["npm", ["install", "-D", PACKAGE_NAME]],
-};
-const LOCKFILES = [
-  ["bun.lock", "bun"],
-  ["bun.lockb", "bun"],
-  ["pnpm-lock.yaml", "pnpm"],
-  ["yarn.lock", "yarn"],
-  ["package-lock.json", "npm"],
-];
+const INSTALL_COMMANDS = { pnpm: ["pnpm", ["add", "-D", PACKAGE_NAME]] };
+const LOCKFILES = [["pnpm-lock.yaml", "pnpm"]];
 // Checked in order so meta-frameworks win over plain React/Vite. `plugins` are Vite plugins placed after i18nWorks().
 const FRAMEWORKS = [
   { dependency: "astro", name: "Astro", note: "Install @i18n-works/astro and @astrojs/compiler for .astro files." },
@@ -184,12 +173,12 @@ export function detectFramework(pkg) {
   return FRAMEWORKS.find(({ dependency }) => hasDependency(pkg, dependency));
 }
 
-/** Returns the package manager named by the packageManager field, else the one whose lockfile exists, else npm. */
+/** Returns the package manager named by the packageManager field, else the one whose lockfile exists, else pnpm. */
 export function detectPackageManager(pkg, fileNames) {
   const declared = typeof pkg.packageManager === "string" ? pkg.packageManager.split("@")[0] : undefined;
   if (declared !== undefined && Object.hasOwn(INSTALL_COMMANDS, declared)) return declared;
   const lockfile = LOCKFILES.find(([file]) => fileNames.includes(file));
-  return lockfile ? lockfile[1] : "npm";
+  return lockfile ? lockfile[1] : "pnpm";
 }
 
 /** True when the plugin or Vite is listed in dependencies or devDependencies. */
@@ -199,12 +188,7 @@ function hasDependency(pkg, name) {
 
 /** Returns the package-install command for a package manager and package name. */
 function packageInstallCommand(packageManager, packageName) {
-  const commands = {
-    bun: ["bun", ["add", "-D", packageName]],
-    pnpm: ["pnpm", ["add", "-D", packageName]],
-    yarn: ["yarn", ["add", "-D", packageName]],
-    npm: ["npm", ["install", "-D", packageName]],
-  };
+  const commands = { pnpm: ["pnpm", ["add", "-D", packageName]] };
   return commands[packageManager];
 }
 

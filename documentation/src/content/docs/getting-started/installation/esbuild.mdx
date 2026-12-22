@@ -23,7 +23,7 @@ import LightboxImage from "../../../../components/LightboxImage.astro";
 {t("Install")} `i18n-works` {t("alongside")} `esbuild` {t("and import the plugin from")} `i18n-works/esbuild`:
 
 ```sh
-npm install -D i18n-works esbuild
+pnpm add -D i18n-works esbuild
 ```
 
 <h2 id="create-the-options-file">{t("Create the options file")}</h2>
@@ -84,7 +84,7 @@ document.body.textContent = `${t("Save")}: ${t("Hello {name}", { name })}. ${tt(
 }
 ```
 
-{t("Then run")} `npm run build`. {t("The output is in")} `dist/`.
+{t("Then run")} `pnpm run build`. {t("The output is in")} `dist/`.
 
 <h2 id="runtime-delivery">{t("Runtime delivery")}</h2>
 

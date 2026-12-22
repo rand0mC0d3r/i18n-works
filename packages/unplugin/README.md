@@ -5,7 +5,7 @@ The [unplugin](https://github.com/unjs/unplugin) hook adapter behind [i18n-works
 Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`), or install [`@i18n-works/parcel`](https://www.npmjs.com/package/@i18n-works/parcel) for Parcel 2 or [`@i18n-works/next`](https://www.npmjs.com/package/@i18n-works/next) for Next.js (Turbopack and webpack). Install `@i18n-works/unplugin` directly only to build an integration for another `unplugin` target.
 
 ```sh
-npm install @i18n-works/unplugin
+pnpm add @i18n-works/unplugin
 ```
 
 Keep the version aligned with the other `@i18n-works/*` packages in the same project.

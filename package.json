@@ -13,7 +13,7 @@
   "scripts": {
     "analyze": "ANALYZE=1 bun run build",
     "build": "bun --filter './packages/*' build",
-    "build:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"build\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run build) || exit 1; fi; done",
+    "build:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"build\"' \"$dir/package.json\"; then (cd \"$dir\" && pnpm run build) || exit 1; fi; done",
     "check": "bun -e \"import { runChecks } from './scripts/check.ts'; process.exitCode = runChecks();\"",
     "check:all": "bun run check && bun run check:docs && bun run check:examples",
     "check:docs": "bun run --cwd documentation build",
@@ -25,8 +25,8 @@
     "docs:photos": "bun -e 'import { renderDocsPhotos } from \"./scripts/docs-photos/render.ts\"; await renderDocsPhotos()'",
     "docs:previews": "bun -e 'import { main } from \"./scripts/previews/build.ts\"; await main(process.argv.slice(1))' --",
     "fmt:check": "bun fmt --check",
-    "install:all": "bun install && bun run install:examples",
-    "install:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"install\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run install) || exit 1; fi; done",
+    "install:all": "pnpm install --frozen-lockfile && pnpm run install:examples",
+    "install:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ]; then (cd \"$dir\" && pnpm install --ignore-workspace) || exit 1; fi; done",
     "knip": "knip",
     "lint:check": "bun lint && bun run lint:package-json",
     "lint:fix": "bun lint --fix && bun run lint:package-json:fix",
@@ -36,7 +36,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --coverage.include='packages/*/src/**' --coverage.reporter=text --coverage.reporter=json-summary",
     "typecheck": "bun check --no-script && bun check --no-script -p packages/runtime/tsconfig.build.json && bun check --no-script -p packages/cms-wordpress/tsconfig.build.json",
-    "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && npm run typecheck) || exit 1; fi; done"
+    "typecheck:examples": "for dir in examples/*; do if [ -f \"$dir/package.json\" ] && grep -q '\"typecheck\"' \"$dir/package.json\"; then (cd \"$dir\" && pnpm run typecheck) || exit 1; fi; done"
   },
   "devDependencies": {
     "@i18n-works/astro": "1.22.0",
@@ -73,11 +73,18 @@
     "vue": "3.5.48",
     "webpack": "5.114.1"
   },
-  "overrides": {
-    "@lezer/lr": "1.4.13"
-  },
   "engines": {
     "node": ">=22.18.0"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "pnpm@10.12.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ],
+    "overrides": {
+      "@lezer/lr": "1.4.13",
+      "vite": "8.4.4"
+    }
+  }
 }

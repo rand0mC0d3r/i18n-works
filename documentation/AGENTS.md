@@ -1,6 +1,6 @@
 # Agent guide: i18n-works documentation
 
-This folder is the documentation site for i18n-works. It is an Astro 7 project with Starlight 0.43 and `astro-mermaid`. Use bun here, not npm, because the folder has a `bun.lock`.
+This folder is the documentation site for i18n-works. It is an Astro 7 project with Starlight 0.43 and `astro-mermaid`. Use pnpm for dependency installation; Bun remains the script runtime.
 
 ## Development
 

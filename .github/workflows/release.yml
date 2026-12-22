@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ./.github/actions/setup-bun-deps
+      - uses: ./.github/actions/setup-pnpm-deps
 
       - run: bun run typecheck
 
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ./.github/actions/setup-bun-deps
+      - uses: ./.github/actions/setup-pnpm-deps
 
       - run: bun run test:coverage
 
@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ./.github/actions/setup-bun-deps
+      - uses: ./.github/actions/setup-pnpm-deps
 
       - run: bun run build
 
@@ -98,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ./.github/actions/setup-bun-deps
+      - uses: ./.github/actions/setup-pnpm-deps
         with:
           install-dependencies: "false"
 
@@ -112,8 +112,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node .github/scripts/release.ts set-version "$VERSION"
           bun fmt package.json packages/*/package.json
-          bun install --lockfile-only
-          git add package.json packages/*/package.json bun.lock
+          pnpm install --lockfile-only
+          git add package.json packages/*/package.json pnpm-lock.yaml
           git commit -m "chore(release): $TAG [skip ci]"
           git tag "$TAG"
           git push --atomic origin "HEAD:refs/heads/main" "refs/tags/$TAG"
@@ -132,7 +132,7 @@ jobs:
         with:
           ref: ${{ needs.prepare.outputs.sha }}
 
-      - uses: ./.github/actions/setup-bun-deps
+      - uses: ./.github/actions/setup-pnpm-deps
         with:
           registry-url: https://registry.npmjs.org
 

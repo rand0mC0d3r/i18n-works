@@ -5,7 +5,7 @@ Source parsing, `t()` message extraction, source adapters and source transforms 
 Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) (or the plugin for your bundler) instead.
 
 ```sh
-npm install @i18n-works/compiler
+pnpm add @i18n-works/compiler
 ```
 
 Uses `oxc-parser` directly for parsing JavaScript and TypeScript (no `rolldown` peer dependency required).

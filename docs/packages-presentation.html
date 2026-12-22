@@ -13,11 +13,7 @@
       }
     </script>
     <title>i18n-works v1.4.1 · Package Architecture Presentation</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="../images/logo.svg"
-    />
+    <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
     <style>
       @layer reset, base, theme, components, utilities;
 
@@ -2727,7 +2723,7 @@ const page = await wp.getPageBySlug("about");</code></pre>
                 <h3>Generated Install &amp; Config</h3>
                 <button type="button" class="icon-btn" id="copy-install-btn">Copy</button>
               </div>
-              <pre><code id="rec-install-cmd">npm install -D i18n-works</code></pre>
+              <pre><code id="rec-install-cmd">pnpm add -D i18n-works</code></pre>
               <pre><code id="rec-config-cmd">import i18nWorks from "i18n-works/vite";</code></pre>
               <p class="small" id="rec-notes"></p>
               <div class="pill-row" id="rec-badges"></div>
@@ -3472,7 +3468,7 @@ const page = await wp.getPageBySlug("about");</code></pre>
             pkgCountNum += 1;
           }
 
-          const cmd = b === "bun" ? `bun add -d ${pkgs.join(" ")}` : `npm install -D ${pkgs.join(" ")}`;
+          const cmd = b === "bun" ? `bun add -d ${pkgs.join(" ")}` : `pnpm add -D ${pkgs.join(" ")}`;
           recInstall.textContent = cmd;
           recConfig.textContent = configSnippet;
           recNotes.textContent = note;

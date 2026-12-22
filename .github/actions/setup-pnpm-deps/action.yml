@@ -1,0 +1,38 @@
+name: Set up Node, pnpm and dependencies
+description: Sets up Node and pnpm, then restores or installs dependencies from pnpm-lock.yaml.
+
+inputs:
+  node-version:
+    description: Node.js version to install.
+    required: false
+    default: "26"
+  pnpm-version:
+    description: Exact pnpm version to install.
+    required: false
+    default: 10.12.1
+  install-dependencies:
+    description: Whether to restore or install node_modules.
+    required: false
+    default: "true"
+  registry-url:
+    description: npm registry URL for setup-node. Required for npm publish.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        registry-url: ${{ inputs.registry-url }}
+
+    - uses: pnpm/action-setup@d9e3e3a9d2a6d8d1c8b61765c77f7e14a9bf88e5 # v4.1.0
+      with:
+        version: ${{ inputs.pnpm-version }}
+        run_install: false
+
+    - name: Install dependencies
+      if: inputs.install-dependencies == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile

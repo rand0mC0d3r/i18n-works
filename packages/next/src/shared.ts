@@ -9,7 +9,7 @@ import type { SourceAdapter } from "@i18n-works/compiler";
 export const TURBOPACK_SOURCE_GLOB = "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}";
 /** Glob matching the sentinel file aliased from `virtual:i18n-works`. */
 export const TURBOPACK_RUNTIME_GLOB = "**/virtual-runtime.js";
-/** Package subpath that re-exports `@i18n-works/runtime` from this plugin's own dependencies for strict pnpm installs. */
+/** Package subpath that re-exports `@i18n-works/runtime` from this plugin's own dependencies for strict pnpm adds. */
 const TURBOPACK_RUNTIME_SPECIFIER = "@i18n-works/next/runtime";
 
 function rewriteRuntimeSpecifier(code: string): string {

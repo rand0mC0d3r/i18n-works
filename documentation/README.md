@@ -2,7 +2,7 @@
 
 The public documentation site for [i18n-works](https://github.com/rand0mC0d3r/i18n-works), built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The canonical website is `https://www.i18n-works.com/`; GitHub Pages is retained as a build fallback.
 
-Requirements: Node.js 22.18 or later, and Bun (this folder has a `bun.lock`).
+Requirements: Node.js 22.18 or later, and pnpm.
 
 ## Project structure
 
@@ -32,14 +32,14 @@ The sidebar is written by hand in `astro.config.mjs`, not generated from the fol
 
 Run these from this folder (`documentation`):
 
-| Command                         | Action                                                     |
-| :------------------------------ | :--------------------------------------------------------- |
-| `bun install --frozen-lockfile` | Install the exact versions from `bun.lock`                 |
-| `bun run dev`                   | Start the dev server at `http://localhost:4321`            |
-| `bun run build`                 | Build all locales into `dist/` (and `dist/<locale>/`)      |
-| `bun run build:single`          | Build only `I18N_WORKS_LOCALE` (default `en`)              |
-| `bun run preview`               | Serve the built `dist/` locally to check it before pushing |
-| `bun run astro -- --help`       | List the Astro CLI commands                                |
+| Command                          | Action                                                     |
+| :------------------------------- | :--------------------------------------------------------- |
+| `pnpm install --frozen-lockfile` | Install the exact versions from `pnpm-lock.yaml`           |
+| `bun run dev`                    | Start the dev server at `http://localhost:4321`            |
+| `bun run build`                  | Build all locales into `dist/` (and `dist/<locale>/`)      |
+| `bun run build:single`           | Build only `I18N_WORKS_LOCALE` (default `en`)              |
+| `bun run preview`                | Serve the built `dist/` locally to check it before pushing |
+| `bun run astro -- --help`        | List the Astro CLI commands                                |
 
 ## Adding a page
 
@@ -52,6 +52,6 @@ When a page moves or is renamed, update its sidebar entry and every link to it. 
 
 ## Building and deploying
 
-`dist/` is gitignored and built by GitHub Actions. The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml) runs on pushes to `main` that touch `documentation/` (or the workflow itself), installs dependencies with Bun (`bun install --frozen-lockfile`), runs `bun run build`, and publishes `documentation/dist` to GitHub Pages.
+`dist/` is gitignored and built by GitHub Actions. The Deploy docs workflow in [.github/workflows/deploy-docs.yml](../.github/workflows/deploy-docs.yml) runs on pushes to `main` that touch `documentation/` (or the workflow itself), installs dependencies with pnpm (`pnpm install --frozen-lockfile`), runs `bun run build`, and publishes `documentation/dist` to GitHub Pages.
 
 Run `bun run build` and `bun run preview` locally whenever you want to check the build output before pushing, and do not commit `dist/`.

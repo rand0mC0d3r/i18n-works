@@ -28,5 +28,6 @@
   },
   "overrides": {
     "css-what": "8.1.0"
-  }
+  },
+  "packageManager": "pnpm@10.12.1"
 }

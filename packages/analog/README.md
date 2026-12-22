@@ -7,7 +7,7 @@ AnalogJS compiles Angular components from disk through `@analogjs/vite-plugin-an
 ## Install
 
 ```sh
-npm install -D i18n-works @i18n-works/analog
+pnpm add -D i18n-works @i18n-works/analog
 ```
 
 ## Setup

@@ -33,7 +33,7 @@ The same engine works across **Vite, Bun, esbuild, Parcel, Rollup, Rspack, Turbo
 Install the umbrella package and the plugin for your bundler. This example uses Vite:
 
 ```sh
-npm install i18n-works
+pnpm add i18n-works
 ```
 
 Create `i18n-works.config.js` in your project root:

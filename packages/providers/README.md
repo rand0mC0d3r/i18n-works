@@ -5,7 +5,7 @@ Anthropic, Gemini, OpenAI-compatible and fallback AI translation providers for [
 Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works), which re-exports the provider classes and preset helpers.
 
 ```sh
-npm install @i18n-works/providers
+pnpm add @i18n-works/providers
 ```
 
 ## Exports

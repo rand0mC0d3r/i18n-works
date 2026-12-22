@@ -161,18 +161,18 @@ describe("install-i18n-works Vue, AnalogJS, and Next.js", () => {
 
 describe("install-i18n-works CMS packages", () => {
   it("installs the WordPress CMS package when requested", async () => {
-    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "npm@11.0.0" }));
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@10.12.1" }));
 
     const { output, status } = runInstaller(dir, "--cms", "wordpress", "--dry-run");
 
     expect(status).toBe(0);
-    expect(output).toContain("Running: npm install -D i18n-works");
-    expect(output).toContain("Running: npm install -D @i18n-works/cms-wordpress");
+    expect(output).toContain("Running: pnpm add -D i18n-works");
+    expect(output).toContain("Running: pnpm add -D @i18n-works/cms-wordpress");
     expect(output).toContain("@i18n-works/cms-wordpress");
   });
 
   it("rejects unsupported CMS values", async () => {
-    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "npm@11.0.0" }));
+    await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@10.12.1" }));
 
     const { output, status } = runInstaller(dir, "--cms", "drupal");
 
@@ -184,7 +184,7 @@ describe("install-i18n-works CMS packages", () => {
 describe("install-i18n-works package manager and guards", () => {
   it("uses the packageManager field over the lockfile, and reports the install command", async () => {
     await writeFile(path.join(dir, "package.json"), JSON.stringify({ packageManager: "pnpm@9.0.0" }));
-    await writeFile(path.join(dir, "bun.lock"), "");
+    await writeFile(path.join(dir, "pnpm-lock.yaml"), "");
 
     const { output, status } = runInstaller(dir, "--dry-run");
 

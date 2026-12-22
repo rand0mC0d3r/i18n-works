@@ -5,7 +5,7 @@ The framework-neutral catalogue and engine package behind [i18n-works](https://g
 Most projects do not need this package. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) instead.
 
 ```sh
-npm install @i18n-works/core
+pnpm add @i18n-works/core
 ```
 
 Keep versions compatible across `@i18n-works/*` in the same project.

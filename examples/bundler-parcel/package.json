@@ -23,5 +23,6 @@
     "@i18n-works/runtime": "file:../../packages/runtime",
     "@i18n-works/unplugin": "file:../../packages/unplugin",
     "@lezer/lr": "1.4.13"
-  }
+  },
+  "packageManager": "pnpm@10.12.1"
 }

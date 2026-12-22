@@ -5,7 +5,7 @@ The `i18n-works` command-line tools (`browse`, `prune`, `stats` and `translate`)
 Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works), which includes the `i18n-works` binary and the `i18n-works/cli` subpath export.
 
 ```sh
-npm install @i18n-works/cli
+pnpm add @i18n-works/cli
 ```
 
 ## Programmatic API

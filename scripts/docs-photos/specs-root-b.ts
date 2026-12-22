@@ -165,7 +165,7 @@ export const ROOT_SPECS_B: readonly DiagramSpec[] = [
     badge: "Installation",
     cards: [
       {
-        blocks: [{ code: "npm i -D i18n-works", fontSizePx: 13, kind: "code" }],
+        blocks: [{ code: "pnpm add -D i18n-works", fontSizePx: 13, kind: "code" }],
         icon: "terminal",
         subtitle: "Package manager",
         title: "1. Install",

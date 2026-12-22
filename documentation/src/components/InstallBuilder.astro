@@ -21,12 +21,7 @@ const OPERATORS = [
   { id: "ai", label: t("AI") },
 ] as const;
 
-const PACKAGE_MANAGERS = [
-  { id: "npm", label: "npm" },
-  { id: "pnpm", label: "pnpm" },
-  { id: "yarn", label: "yarn" },
-  { id: "bun", label: "bun" },
-] as const;
+const PACKAGE_MANAGERS = [{ id: "pnpm", label: "pnpm" }] as const;
 
 const BUNDLERS: BundlerOption[] = [
   { id: "vite", label: "Vite", icon: "vite" },
@@ -48,7 +43,7 @@ const FRAMEWORKS: FrameworkOption[] = [
   { id: "next", label: "Next.js", icon: "next" },
 ];
 
-const INITIAL_CMD = "npm install -D i18n-works";
+const INITIAL_CMD = "pnpm add -D i18n-works";
 const ENV_LOCAL_FILE = ".env.local";
 const ENV_LOCAL_SAMPLE = `# Keep .env.local out of git
 OPENAI_API_KEY=sk-...`;
@@ -1004,7 +999,7 @@ const CLIENT_I18N = {
 
 <script>
   type Operator = "human" | "ai";
-  type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
+  type PackageManager = "pnpm";
   type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun" | "parcel" | "turbopack";
   type Framework = "standard" | "svelte" | "vue" | "astro" | "analog" | "next";
 
@@ -1055,10 +1050,7 @@ export default {
   }
 
   const PM_PREFIX: Record<PackageManager, { dev: string; prod: string }> = {
-    npm: { dev: "npm install -D", prod: "npm install" },
     pnpm: { dev: "pnpm add -D", prod: "pnpm add" },
-    yarn: { dev: "yarn add -D", prod: "yarn add" },
-    bun: { dev: "bun add -d", prod: "bun add" },
   };
 
   interface InstallBuilderI18n {
@@ -1440,7 +1432,7 @@ export default defineConfig({
 
   class I18nInstallBuilder extends HTMLElement {
     private operator: Operator = "human";
-    private pm: PackageManager = "npm";
+    private pm: PackageManager = "pnpm";
     private bundler: Bundler = "vite";
     private framework: Framework = "standard";
 

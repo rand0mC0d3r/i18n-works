@@ -4,12 +4,12 @@ AnalogJS 3 + Angular 22 app wired with `@i18n-works/analog`. Uses an offline det
 
 ## Run
 
-Build the workspace packages at the repository root first (`bun run build`), then:
+Build the workspace packages at the repository root first (`pnpm run build`), then:
 
 ```sh
-npm install
-npm run build         # English build
-npm run build:de      # German build
-npm run build:runtime # Runtime locale switching build
-npm run typecheck
+pnpm install
+pnpm run build         # English build
+pnpm run build:de      # German build
+pnpm run build:runtime # Runtime locale switching build
+pnpm run typecheck
 ```

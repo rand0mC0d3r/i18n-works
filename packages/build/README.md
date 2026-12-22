@@ -5,7 +5,7 @@ The bundler-agnostic build orchestration layer behind [i18n-works](https://githu
 Most projects do not need to install this package directly. Install [`i18n-works`](https://www.npmjs.com/package/i18n-works) and import your bundler subpath (`i18n-works/vite`, `i18n-works/esbuild`, `i18n-works/rollup`, `i18n-works/webpack`, `i18n-works/rspack`, or `i18n-works/bun`). Install `@i18n-works/build` directly only when building a custom bundler or CLI integration.
 
 ```sh
-npm install @i18n-works/build
+pnpm add @i18n-works/build
 ```
 
 Keep the version aligned with the other `@i18n-works/*` packages in the same project.

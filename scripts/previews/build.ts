@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { copyFile, cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,10 +57,10 @@ async function prepareNodeModules(
   const localModules = path.join(REPO_ROOT, "examples", exampleDir, "node_modules");
   const targetModules = path.join(workDir, "node_modules");
   if (existsSync(localModules)) {
-    await symlink(localModules, targetModules, "dir");
+    await cp(localModules, targetModules, { recursive: true });
     return;
   }
-  runner("npm install --no-audit --no-fund", workDir);
+  runner("pnpm install --no-frozen-lockfile", workDir);
 }
 
 function collectSourceSnapshot(example: GeneratedExample, workDir: string): Promise<Record<string, string>> {

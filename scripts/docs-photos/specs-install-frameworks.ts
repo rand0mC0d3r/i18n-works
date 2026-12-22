@@ -10,7 +10,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "analog.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> after <code>angular()</code>",
-    installCmd: "npm i -D i18n-works\n  @i18n-works/analog",
+    installCmd: "pnpm add -D i18n-works\n  @i18n-works/analog",
     title: "AnalogJS · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{{ t("Hello World") }}</h1>`,
     writeFile: "index.page.ts",
@@ -24,7 +24,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "astro.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Build with <code>astro build</code> (not <code>vite build</code>)",
-    installCmd: "npm i -D i18n-works\n  @i18n-works/astro\n  @astrojs/compiler",
+    installCmd: "pnpm add -D i18n-works\n  @i18n-works/astro\n  @astrojs/compiler",
     title: "Astro · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
     writeFile: "src/pages/index.astro",
@@ -36,7 +36,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     configureFile: "wordpress.ts",
     filename: "cms-wordpress.svg",
     footer: "Framework-neutral REST client · No PHP runtime or server filesystem access required",
-    installCmd: "npm i i18n-works\n  @i18n-works/cms-wordpress",
+    installCmd: "pnpm add i18n-works\n  @i18n-works/cms-wordpress",
     installFontSizePx: 11.5,
     outputRows: [
       ["EN", "Latest posts"],
@@ -56,7 +56,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     configureFile: "next.config.mjs",
     filename: "next.svg",
     footer: "Include <code>app/**</code> in <code>i18n-works.config.js</code> · Supports Turbopack (default) & webpack",
-    installCmd: "npm i -D @i18n-works/next\n  i18n-works",
+    installCmd: "pnpm add -D @i18n-works/next\n  i18n-works",
     title: "Next.js · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\nexport default () => (\n  <h1>{t("Hello World")}</h1>\n)`,
     writeFile: "app/page.tsx",
@@ -69,7 +69,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "preact.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>preact()</code>",
-    installCmd: "npm i preact\nnpm i -D i18n-works\n  @preact/preset-vite",
+    installCmd: "pnpm add preact\npnpm add -D i18n-works\n  @preact/preset-vite",
     title: "Preact · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
     writeFile: "src/main.tsx",
@@ -82,7 +82,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "react-router.svg",
     footer:
       'Set <code>include: ["app/**"]</code> in <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>reactRouter()</code>',
-    installCmd: "npm i react-router\nnpm i -D i18n-works\n  @react-router/dev",
+    installCmd: "pnpm add react-router\npnpm add -D i18n-works\n  @react-router/dev",
     title: "React Router 8 · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
     writeFile: "app/components/Hello.tsx",
@@ -95,7 +95,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "react.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>react()</code>",
-    installCmd: "npm i -D i18n-works\n  @vitejs/plugin-react",
+    installCmd: "pnpm add -D i18n-works\n  @vitejs/plugin-react",
     title: "React · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
     writeFile: "src/main.tsx",
@@ -107,7 +107,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     configureFile: "vite.config.ts",
     filename: "solid.svg",
     footer: "Keep <code>solid-js</code> on 1.x · Place <code>i18nWorks()</code> before <code>solid()</code>",
-    installCmd: "npm i solid-js@^1.9.16\nnpm i -D i18n-works\n  vite-plugin-solid",
+    installCmd: "pnpm add solid-js@^1.9.16\npnpm add -D i18n-works\n  vite-plugin-solid",
     title: "Solid · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
     writeFile: "src/main.tsx",
@@ -120,7 +120,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "svelte.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>svelte()</code>",
-    installCmd: "npm i -D i18n-works svelte\n  @i18n-works/svelte\n  @sveltejs/vite-plugin-svelte",
+    installCmd: "pnpm add -D i18n-works svelte\n  @i18n-works/svelte\n  @sveltejs/vite-plugin-svelte",
     installFontSizePx: 11.2,
     title: "Svelte · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
@@ -134,7 +134,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "tanstack-start.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Keep <code>i18nWorks()</code> first in <code>plugins</code>",
-    installCmd: "npm i @tanstack/react-start\n  nitro\nnpm i -D i18n-works\n  @vitejs/plugin-react",
+    installCmd: "pnpm add @tanstack/react-start\n  nitro\npnpm add -D i18n-works\n  @vitejs/plugin-react",
     installFontSizePx: 11.2,
     title: "TanStack Start · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{t("Hello World")}</h1>`,
@@ -148,7 +148,7 @@ export const INSTALL_FRAMEWORK_SPECS: readonly DiagramSpec[] = [
     filename: "vue.svg",
     footer:
       "Requires <code>.env.local</code> + <code>i18n-works.config.js</code> · Place <code>i18nWorks()</code> before <code>vue()</code>",
-    installCmd: "npm i -D i18n-works vue\n  @i18n-works/vue\n  @vitejs/plugin-vue",
+    installCmd: "pnpm add -D i18n-works vue\n  @i18n-works/vue\n  @vitejs/plugin-vue",
     title: "Vue · Hello World Setup",
     writeCode: `import { t }\n  from "virtual:i18n-works"\n\n<h1>{{ t("Hello World") }}</h1>`,
     writeFile: "src/App.vue",

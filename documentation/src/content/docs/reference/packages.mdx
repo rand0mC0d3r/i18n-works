@@ -115,7 +115,7 @@ Optional integrations (install only when needed):
 {t("Install")} `i18n-works`, {t("import the plugin from")} `i18n-works/vite`, {t("and follow the")} [{t("installation guide")}](../../getting-started/installation/) {t("for your framework:")}
 
 ```sh
-npm install -D i18n-works
+pnpm add -D i18n-works
 ```
 
 {t("If the project has")} `.svelte`, `.vue` {t("or")} `.astro` {t("files that import")} `t()`, {t("install the matching framework adapter and compiler covered in the framework guide:")} [Svelte](../../getting-started/installation/svelte/), [Vue](../../getting-started/installation/vue/) {t("or")} [Astro](../../getting-started/installation/astro/).
@@ -125,7 +125,7 @@ npm install -D i18n-works
 {t("Install")} `i18n-works` {t("alongside")} `esbuild` {t("and import from")} `i18n-works/esbuild`:
 
 ```sh
-npm install -D i18n-works esbuild
+pnpm add -D i18n-works esbuild
 ```
 
 {t("Add the plugin to your esbuild build. The")} [{t("esbuild guide")}](../../getting-started/installation/esbuild/) {t("has the full setup.")}
@@ -135,7 +135,7 @@ npm install -D i18n-works esbuild
 {t("Install")} `i18n-works`, `rollup`, {t("and")} `@rollup/plugin-node-resolve` {t("and import from")} `i18n-works/rollup`:
 
 ```sh
-npm install -D i18n-works rollup @rollup/plugin-node-resolve
+pnpm add -D i18n-works rollup @rollup/plugin-node-resolve
 ```
 
 {t("Add the plugin to your Rollup build. The")} [{t("Rollup guide")}](../../getting-started/installation/rollup/) {t("has the full setup.")}
@@ -145,7 +145,7 @@ npm install -D i18n-works rollup @rollup/plugin-node-resolve
 {t("Install")} `i18n-works` {t("alongside")} `webpack` {t("and import from")} `i18n-works/webpack`:
 
 ```sh
-npm install -D i18n-works webpack
+pnpm add -D i18n-works webpack
 ```
 
 {t("Add the plugin to your webpack config. The")} [{t("webpack guide")}](../../getting-started/installation/webpack/) {t("has the full setup.")}
@@ -155,7 +155,7 @@ npm install -D i18n-works webpack
 {t("Install")} `i18n-works` {t("alongside")} `@rspack/core` {t("and import from")} `i18n-works/rspack`:
 
 ```sh
-npm install -D i18n-works @rspack/core
+pnpm add -D i18n-works @rspack/core
 ```
 
 {t("Add the plugin to your rspack config. The")} [{t("rspack guide")}](../../getting-started/installation/rspack/) {t("has the full setup.")}
@@ -175,7 +175,7 @@ bun add -d i18n-works
 {t("Install")} `@i18n-works/parcel` {t("and")} `parcel` {t("(add")} `i18n-works` {t("too if you want provider helpers and the")} `i18n-works` {t("CLI):")}
 
 ```sh
-npm install -D @i18n-works/parcel parcel i18n-works
+pnpm add -D @i18n-works/parcel parcel i18n-works
 ```
 
 {t("Register the resolver and transformer in")} `.parcelrc`. {t("The")} [{t("Parcel 2 guide")}](../../getting-started/installation/parcel/) {t("has the full setup.")}
@@ -185,7 +185,7 @@ npm install -D @i18n-works/parcel parcel i18n-works
 {t("Install")} `@i18n-works/next` {t("(add")} `i18n-works` {t("too for provider helpers,")} `i18n-works/client` {t("types, and the")} `i18n-works` {t("CLI) in your Next.js 15+ or 16 project:")}
 
 ```sh
-npm install -D @i18n-works/next i18n-works
+pnpm add -D @i18n-works/next i18n-works
 ```
 
 {t("Pass")} `i18nWorks()` {t("from")} `@i18n-works/next/turbopack` {t("to")} `turbopack` {t("in")} `next.config.mjs` {t("(see the")} [{t("Turbopack guide")}](../../getting-started/installation/turbopack/) {t("), or wrap your config with")} `withI18nWorks()` {t("from")} `@i18n-works/next` {t("for webpack (see the")} [{t("Next.js guide")}](../../getting-started/installation/next/)).
@@ -195,7 +195,7 @@ npm install -D @i18n-works/next i18n-works
 {t("Install the framework-neutral CMS package alongside the frontend framework and bundler:")}
 
 ```sh
-npm install @i18n-works/cms-wordpress i18n-works
+pnpm add @i18n-works/cms-wordpress i18n-works
 ```
 
 {t("Or use the repository installer:")}
@@ -211,13 +211,13 @@ node install-i18n-works.mjs --cms wordpress
 {t("Install")} `@i18n-works/core` {t("for catalogues and shared types. Add")} `@i18n-works/compiler` {t("for source extraction:")}
 
 ```sh
-npm install @i18n-works/core @i18n-works/compiler
+pnpm add @i18n-works/core @i18n-works/compiler
 ```
 
 {t("The shared core exports catalogue building and registry functions such as")} `buildCatalogs`; `@i18n-works/compiler` {t("exports")} `extractMessages` {t("and")} `transformSource`. {t("To extract from")} `.svelte` {t("files, add the adapter and pass it to")} `extractMessages` {t("as the fourth argument:")}
 
 ```sh
-npm install @i18n-works/svelte svelte
+pnpm add @i18n-works/svelte svelte
 ```
 
 ```js

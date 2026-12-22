@@ -5,7 +5,7 @@ Bundles `src/main.js` with `Bun.build` and `i18n-works/bun`. The page shows two 
 ## Run it
 
 ```bash
-bun install
+pnpm install
 bun run build
 python3 -m http.server 8080
 ```
