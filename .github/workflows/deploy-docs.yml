@@ -51,7 +51,7 @@ jobs:
             pnpm-install-docs-${{ runner.os }}-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --force
 
       - name: Build workspace packages
         run: cd .. && bun run build
