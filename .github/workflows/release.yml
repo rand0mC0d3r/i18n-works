@@ -21,6 +21,8 @@ jobs:
 
       - uses: ./.github/actions/setup-pnpm-deps
 
+      - uses: ./.github/actions/setup-bun-deps
+
       - run: bun run typecheck
 
   test:
@@ -30,6 +32,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-pnpm-deps
+
+      - uses: ./.github/actions/setup-bun-deps
 
       - run: bun run test:coverage
 
@@ -46,6 +50,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-pnpm-deps
+
+      - uses: ./.github/actions/setup-bun-deps
 
       - run: bun run build
 
