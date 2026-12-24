@@ -1,21 +1,48 @@
 ---
 import Default from "@astrojs/starlight/components/SiteTitle.astro";
-import { t } from "virtual:i18n-works";
-import { LATEST_EDITION } from "../lib/edition";
 ---
 
 <div class="site-brand sl-flex">
   <Default {...Astro.props} />
-  <a
-    href={LATEST_EDITION.releaseUrl}
-    class="edition-badge"
-    aria-label={`${t("Latest edition")} ${LATEST_EDITION.tag}`}
-    title={`${t("Latest edition")} ${LATEST_EDITION.tag}`}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    {LATEST_EDITION.tag}
-  </a>
+
+  <div class="header-badges">
+    <a
+      href="https://www.npmjs.com/package/i18n-works"
+      class="header-badge-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src="https://img.shields.io/npm/v/i18n-works.svg"
+        alt="npm version"
+        height="20"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+    <img
+      class="header-badge-img"
+      src="https://img.shields.io/node/v/i18n-works.svg"
+      alt="Node.js version"
+      height="20"
+      loading="eager"
+      decoding="async"
+    />
+    <a
+      href="https://github.com/rand0mC0d3r/i18n-works/blob/main/LICENSE"
+      class="header-badge-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src="https://img.shields.io/github/license/rand0mC0d3r/i18n-works.svg"
+        alt="MIT license"
+        height="20"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+  </div>
 </div>
 
 <style>
@@ -55,6 +82,38 @@ import { LATEST_EDITION } from "../lib/edition";
     .edition-badge:focus-visible {
       outline: 2px solid var(--sl-color-accent);
       outline-offset: 2px;
+    }
+
+    .header-badges {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .header-badge-link {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      border-radius: 0.25rem;
+    }
+
+    .header-badge-link:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+    }
+
+    .header-badge-link img,
+    .header-badge-img {
+      display: block;
+      height: 1.25rem;
+      width: auto;
+    }
+
+    @media (min-width: 82rem) {
+      .header-badges {
+        display: inline-flex;
+      }
     }
 
     @media (forced-colors: active) {

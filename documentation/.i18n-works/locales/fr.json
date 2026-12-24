@@ -2,7 +2,6 @@
   "messages": {
     "msg_44175b347f21462b": "Guide d'installation",
     "msg_efc0817a21e04195": "Installer avec l'IA",
-    "msg_6d179cb5991d4507": "Dernière édition",
     "msg_f5127c4c971b44e3": "Versions et releases",
     "msg_a42debe72d874641": "Aperçu interactif",
     "msg_872f838f47aa4ee8": "Langue cible",
@@ -19,8 +18,6 @@
     "msg_ba5e30ddab604c96": "Fermer",
     "msg_4061092680fd483b": "Ouvrir l’image en plein écran",
     "msg_e4542de829f14128": "Ouvrir l’image en plein écran",
-    "msg_0029110dc4c84718": "Dernière édition",
-    "msg_3c2c18727dfa409b": "Dernière édition",
     "msg_2d9f99d62da641e2": "Étape de sortie",
     "msg_0226d0316e664fd3": "JS final",
     "msg_6090ddc86aa648d0": "TSX transformé",
@@ -5036,7 +5033,6 @@
   "sources": {
     "msg_44175b347f21462b": "Installation guide",
     "msg_efc0817a21e04195": "Install with AI",
-    "msg_6d179cb5991d4507": "Latest edition",
     "msg_f5127c4c971b44e3": "Versioning & releases",
     "msg_a42debe72d874641": "Interactive preview",
     "msg_872f838f47aa4ee8": "Target locale",
@@ -5053,8 +5049,6 @@
     "msg_ba5e30ddab604c96": "Close",
     "msg_4061092680fd483b": "Open fullscreen image",
     "msg_e4542de829f14128": "Open fullscreen image",
-    "msg_0029110dc4c84718": "Latest edition",
-    "msg_3c2c18727dfa409b": "Latest edition",
     "msg_2d9f99d62da641e2": "Output stage",
     "msg_0226d0316e664fd3": "Final JS",
     "msg_6090ddc86aa648d0": "Transformed TSX",
