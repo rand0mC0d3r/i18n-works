@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/cms-wordpress",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "description": "Framework-neutral WordPress REST API client for i18n-works integrations",
   "keywords": [
     "cms",

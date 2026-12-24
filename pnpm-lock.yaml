@@ -162,13 +162,13 @@ importers:
         specifier: '>=19.0.0'
         version: 22.3.4
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
     devDependencies:
       vite:
@@ -178,7 +178,7 @@ importers:
   packages/astro:
     dependencies:
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
     devDependencies:
       '@astrojs/compiler':
@@ -188,37 +188,37 @@ importers:
   packages/build:
     dependencies:
       '@i18n-works/astro':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../astro
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       '@i18n-works/providers':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../providers
       '@i18n-works/runtime':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../runtime
       '@i18n-works/svelte':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../svelte
       '@i18n-works/vue':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../vue
 
   packages/cli:
     dependencies:
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
 
   packages/cms-wordpress: {}
@@ -226,7 +226,7 @@ importers:
   packages/compiler:
     dependencies:
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       magic-string:
         specifier: ^1.4.5
@@ -244,25 +244,25 @@ importers:
   packages/i18n-works:
     dependencies:
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/cli':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../cli
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       '@i18n-works/providers':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../providers
       '@i18n-works/runtime':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../runtime
       '@i18n-works/unplugin':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../unplugin
     devDependencies:
       '@rspack/core':
@@ -287,19 +287,19 @@ importers:
   packages/next:
     dependencies:
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       '@i18n-works/runtime':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../runtime
       '@i18n-works/unplugin':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../unplugin
       next:
         specifier: '>=15.0.0'
@@ -308,13 +308,13 @@ importers:
   packages/parcel:
     dependencies:
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       '@parcel/core':
         specifier: '>=2.9.0'
@@ -329,7 +329,7 @@ importers:
   packages/providers:
     dependencies:
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
 
   packages/runtime:
@@ -341,7 +341,7 @@ importers:
   packages/svelte:
     dependencies:
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
     devDependencies:
       svelte:
@@ -351,13 +351,13 @@ importers:
   packages/unplugin:
     dependencies:
       '@i18n-works/build':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../build
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
       '@i18n-works/core':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../core
       unplugin:
         specifier: 3.7.0
@@ -366,7 +366,7 @@ importers:
   packages/vue:
     dependencies:
       '@i18n-works/compiler':
-        specifier: ^1.29.0
+        specifier: ^1.30.0
         version: link:../compiler
     devDependencies:
       vue:
