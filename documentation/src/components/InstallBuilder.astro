@@ -21,7 +21,12 @@ const OPERATORS = [
   { id: "ai", label: t("AI") },
 ] as const;
 
-const PACKAGE_MANAGERS = [{ id: "pnpm", label: "pnpm" }] as const;
+const PACKAGE_MANAGERS = [
+  { id: "npm", label: "npm" },
+  { id: "pnpm", label: "pnpm" },
+  { id: "yarn", label: "Yarn" },
+  { id: "bun", label: "Bun" },
+] as const;
 
 const BUNDLERS: BundlerOption[] = [
   { id: "vite", label: "Vite", icon: "vite" },
@@ -999,7 +1004,7 @@ const CLIENT_I18N = {
 
 <script>
   type Operator = "human" | "ai";
-  type PackageManager = "pnpm";
+  type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
   type Bundler = "vite" | "esbuild" | "rollup" | "webpack" | "rspack" | "bun" | "parcel" | "turbopack";
   type Framework = "standard" | "svelte" | "vue" | "astro" | "analog" | "next";
 
@@ -1050,7 +1055,10 @@ export default {
   }
 
   const PM_PREFIX: Record<PackageManager, { dev: string; prod: string }> = {
+    npm: { dev: "npm install --save-dev", prod: "npm install" },
     pnpm: { dev: "pnpm add -D", prod: "pnpm add" },
+    yarn: { dev: "yarn add -D", prod: "yarn add" },
+    bun: { dev: "bun add -d", prod: "bun add" },
   };
 
   interface InstallBuilderI18n {
