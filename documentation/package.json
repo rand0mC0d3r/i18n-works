@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "i18n-works-docs",
   "version": "0.0.1",
   "type": "module",
@@ -24,8 +24,8 @@
   },
   "devDependencies": {
     "@astrojs/compiler": "^4.0.0",
-    "@i18n-works/astro": "^1.21.0",
-    "i18n-works": "^1.21.0"
+    "@i18n-works/astro": "workspace:*",
+    "i18n-works": "workspace:*"
   },
   "overrides": {
     "css-what": "8.1.0"
