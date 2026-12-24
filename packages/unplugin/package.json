@@ -1,6 +1,6 @@
 {
   "name": "@i18n-works/unplugin",
-  "version": "1.30.0",
+  "version": "1.31.0",
   "description": "Unplugin adapter for i18n-works, shared by the Vite, Bun, esbuild, Rollup, rspack and webpack plugins",
   "keywords": [
     "bundler",
@@ -47,9 +47,9 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@i18n-works/build": "^1.30.0",
-    "@i18n-works/compiler": "^1.30.0",
-    "@i18n-works/core": "^1.30.0",
+    "@i18n-works/build": "^1.31.0",
+    "@i18n-works/compiler": "^1.31.0",
+    "@i18n-works/core": "^1.31.0",
     "unplugin": "3.7.0"
   },
   "engines": {
