@@ -1,0 +1,1213 @@
+---
+import { t } from "virtual:i18n-works";
+import worldMap from "../data/world-map-paths.json";
+import { LOCALES } from "../lib/i18n-locales.mjs";
+import {
+  COUNTRY_CAPABILITIES,
+  COVERAGE_THRESHOLDS,
+  DEFAULT_THRESHOLD,
+  getCoverageStats,
+} from "../lib/language-coverage";
+import { FLAG_SVG, getLocaleLabel } from "../lib/locale-meta";
+
+const countryIds = worldMap.countries.map((c) => c.id);
+const totalCountries = countryIds.length;
+const initialStats = getCoverageStats("all", DEFAULT_THRESHOLD, countryIds);
+const initialPct = Math.round((initialStats.coveredCountries / totalCountries) * 100);
+const initialUncovered = totalCountries - initialStats.coveredCountries;
+
+function formatPeople(millions: number): string {
+  if (millions >= 1000) return `~${(millions / 1000).toFixed(1)}B`;
+  if (millions >= 1) return `~${Math.round(millions)}M`;
+  return "<1M";
+}
+
+const localeMetaList = LOCALES.map((code) => ({
+  code,
+  label: getLocaleLabel(code),
+  flag: FLAG_SVG[code] ?? "",
+  initialCount: getCoverageStats(code, DEFAULT_THRESHOLD, countryIds).coveredCountries,
+}));
+
+const serializedData = JSON.stringify({
+  thresholds: COVERAGE_THRESHOLDS,
+  defaultThreshold: DEFAULT_THRESHOLD,
+  totalCountries,
+  locales: localeMetaList.map(({ code, label, flag }) => ({ code, label, flag })),
+  countries: Object.fromEntries(
+    worldMap.countries.map((c) => [
+      c.id,
+      {
+        name: c.name,
+        popM: COUNTRY_CAPABILITIES[c.id]?.popM ?? 0,
+        langs: COUNTRY_CAPABILITIES[c.id]?.langs ?? {},
+      },
+    ]),
+  ),
+});
+
+function getTier(share: number, threshold: number): number {
+  if (share < threshold) return 0;
+  if (share < 50) return 1;
+  if (share < 75) return 2;
+  if (share < 90) return 3;
+  return 4;
+}
+
+function getCountryMaxShare(id: string): number {
+  const langs = COUNTRY_CAPABILITIES[id]?.langs;
+  if (!langs) return 0;
+  let max = 0;
+  for (const val of Object.values(langs)) {
+    if (typeof val === "number" && val > max) max = val;
+  }
+  return max;
+}
+---
+
+<div
+  class="cov-map-section"
+  data-coverage-map
+  data-default-threshold={DEFAULT_THRESHOLD}
+  aria-labelledby="cov-map-heading"
+>
+  <div class="cov-map-divider" aria-hidden="true"></div>
+
+  <div class="cov-map-top">
+    <div class="cov-map-heading-group">
+      <h3 id="cov-map-heading" class="cov-map-title">
+        {t("Global reach by resident capability")}
+      </h3>
+      <p class="cov-map-subtitle">
+        {t("Countries where residents can read at least one available language (native + L2 proficiency, not just official status).")}
+      </p>
+    </div>
+
+    <div class="cov-threshold-group" role="group" aria-label={t("Minimum share of residents")}>
+      <span class="cov-threshold-label">{t("Min. share:")}</span>
+      {
+        COVERAGE_THRESHOLDS.map((th) => (
+          <button
+            type="button"
+            class:list={["cov-threshold-btn", { "is-active": th === DEFAULT_THRESHOLD }]}
+            data-threshold-btn={th}
+            aria-pressed={th === DEFAULT_THRESHOLD ? "true" : "false"}
+          >
+            &ge;{th}%
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="cov-kpi-grid" aria-live="polite" aria-atomic="true">
+    <div class="cov-kpi-card is-primary">
+      <div class="cov-kpi-label">{t("Countries covered")}</div>
+      <div class="cov-kpi-value-row">
+        <span class="cov-kpi-value" data-kpi-covered>{initialStats.coveredCountries}</span>
+        <span class="cov-kpi-denom">/ {totalCountries}</span>
+        <span class="cov-kpi-pct" data-kpi-pct>{initialPct}%</span>
+      </div>
+      <div class="cov-kpi-bar" aria-hidden="true">
+        <span class="cov-kpi-bar-fill" data-kpi-bar style={`width: ${initialPct}%`}></span>
+      </div>
+    </div>
+
+    <div class="cov-kpi-card">
+      <div class="cov-kpi-label" data-kpi-people-label>{t("Conservative reach")}</div>
+      <div class="cov-kpi-value-row">
+        <span class="cov-kpi-value" data-kpi-people>{formatPeople(initialStats.estimatedPeopleM)}</span>
+        <span class="cov-kpi-denom">{t("residents")}</span>
+      </div>
+      <p class="cov-kpi-note" data-kpi-note>
+        {t("Peak single-language share per country")}
+      </p>
+    </div>
+
+    <div class="cov-kpi-card">
+      <div class="cov-kpi-label">{t("Below threshold")}</div>
+      <div class="cov-kpi-value-row">
+        <span class="cov-kpi-value is-muted" data-kpi-uncovered>{initialUncovered}</span>
+        <span class="cov-kpi-denom" data-kpi-threshold-label>
+          &lt;{DEFAULT_THRESHOLD}%
+        </span>
+      </div>
+      <p class="cov-kpi-note">
+        {t("Countries & territories not yet meeting target")}
+      </p>
+    </div>
+  </div>
+
+  <div class="cov-locale-strip" role="group" aria-label={t("Filter map by language")}>
+    <button
+      type="button"
+      class="cov-locale-chip is-active"
+      data-locale-btn="all"
+      aria-pressed="true"
+    >
+      <span class="cov-chip-all-dot" aria-hidden="true"></span>
+      <span class="cov-chip-name">{t("All")} {LOCALES.length}</span>
+      <span class="cov-chip-count" data-locale-count="all">{initialStats.coveredCountries}</span>
+    </button>
+    {
+      localeMetaList.map((loc) => (
+        <button
+          type="button"
+          class="cov-locale-chip"
+          data-locale-btn={loc.code}
+          aria-pressed="false"
+          title={`${loc.label} (${loc.code.toUpperCase()})`}
+        >
+          {loc.flag ? (
+            <svg
+              class="cov-chip-flag"
+              viewBox="0 0 24 16"
+              width="14"
+              height="10"
+              aria-hidden="true"
+              focusable="false"
+              set:html={loc.flag}
+            />
+          ) : null}
+          <span class="cov-chip-code">{loc.code.toUpperCase()}</span>
+          <span class="cov-chip-count" data-locale-count={loc.code}>{loc.initialCount}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="cov-map-stage" data-map-stage>
+    <svg
+      class="cov-map-svg"
+      viewBox={`0 0 ${worldMap.width} ${worldMap.height}`}
+      role="img"
+      aria-label={t("World map showing country coverage based on residents' language capabilities")}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <defs>
+        <radialGradient id="cov-ocean-glow" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stop-color="var(--cov-ocean-highlight)" />
+          <stop offset="100%" stop-color="var(--cov-ocean)" />
+        </radialGradient>
+      </defs>
+      <rect
+        x="0"
+        y="0"
+        width={worldMap.width}
+        height={worldMap.height}
+        rx="12"
+        fill="url(#cov-ocean-glow)"
+      />
+      <g class="cov-countries-layer">
+        {
+          worldMap.countries.map((country) => {
+            const maxShare = getCountryMaxShare(country.id);
+            const tier = getTier(maxShare, DEFAULT_THRESHOLD);
+            return (
+              <path
+                class="cov-country"
+                data-country-id={country.id}
+                data-tier={tier}
+                d={country.d}
+                tabindex="0"
+                role="button"
+                aria-label={`${country.name}: ${maxShare}% peak capability`}
+              />
+            );
+          })
+        }
+      </g>
+    </svg>
+
+    <div
+      class="cov-tooltip"
+      data-cov-tooltip
+      role="dialog"
+      aria-modal="false"
+      aria-label={t("Country language capability details")}
+      hidden
+    >
+      <div class="cov-tooltip-head">
+        <div>
+          <div class="cov-tooltip-name" data-tt-name></div>
+          <div class="cov-tooltip-meta" data-tt-meta></div>
+        </div>
+        <button
+          type="button"
+          class="cov-tooltip-close"
+          data-tt-close
+          aria-label={t("Close details")}
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+      <div class="cov-tooltip-badge" data-tt-badge></div>
+      <ul class="cov-tooltip-langs" data-tt-langs></ul>
+    </div>
+  </div>
+
+  <div class="cov-footer-row">
+    <div class="cov-legend" aria-label={t("Coverage percentage legend")}>
+      <span class="cov-legend-item">
+        <span class="cov-swatch" data-tier="0"></span>
+        <span data-legend-t0>&lt;{DEFAULT_THRESHOLD}%</span>
+      </span>
+      <span class="cov-legend-item">
+        <span class="cov-swatch" data-tier="1"></span>
+        <span data-legend-t1>{DEFAULT_THRESHOLD}–49%</span>
+      </span>
+      <span class="cov-legend-item">
+        <span class="cov-swatch" data-tier="2"></span>
+        <span>50–74%</span>
+      </span>
+      <span class="cov-legend-item">
+        <span class="cov-swatch" data-tier="3"></span>
+        <span>75–89%</span>
+      </span>
+      <span class="cov-legend-item">
+        <span class="cov-swatch" data-tier="4"></span>
+        <span>90%+</span>
+      </span>
+    </div>
+
+    <details class="cov-methodology">
+      <summary>{t("Methodology & caveats")}</summary>
+      <p>
+        {t("Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.")}
+      </p>
+    </details>
+  </div>
+
+  <script type="application/json" data-coverage-payload set:html={serializedData} />
+</div>
+
+<script>
+  interface LocaleMeta {
+    code: string;
+    label: string;
+    flag: string;
+  }
+
+  interface CountryEntry {
+    name: string;
+    popM: number;
+    langs: Record<string, number>;
+  }
+
+  interface CoveragePayload {
+    thresholds: number[];
+    defaultThreshold: number;
+    totalCountries: number;
+    locales: LocaleMeta[];
+    countries: Record<string, CountryEntry>;
+  }
+
+  function formatPeople(millions: number): string {
+    if (millions >= 1000) return `~${(millions / 1000).toFixed(1)}B`;
+    if (millions >= 1) return `~${Math.round(millions)}M`;
+    return "<1M";
+  }
+
+  function getTier(share: number, threshold: number): number {
+    if (share < threshold) return 0;
+    if (share < 50) return 1;
+    if (share < 75) return 2;
+    if (share < 90) return 3;
+    return 4;
+  }
+
+  function initCoverageMap(root: HTMLElement) {
+    if (root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const payloadEl = root.querySelector<HTMLScriptElement>("script[data-coverage-payload]");
+    if (!payloadEl?.textContent) return;
+
+    const data: CoveragePayload = JSON.parse(payloadEl.textContent);
+    const localeByCode = new Map(data.locales.map((l) => [l.code, l]));
+    const countryIds = Object.keys(data.countries);
+
+    let activeThreshold = data.defaultThreshold;
+    let activeLocale = "all";
+    let pinnedId: string | null = null;
+
+    const kpiCovered = root.querySelector<HTMLElement>("[data-kpi-covered]");
+    const kpiPct = root.querySelector<HTMLElement>("[data-kpi-pct]");
+    const kpiBar = root.querySelector<HTMLElement>("[data-kpi-bar]");
+    const kpiPeople = root.querySelector<HTMLElement>("[data-kpi-people]");
+    const kpiPeopleLabel = root.querySelector<HTMLElement>("[data-kpi-people-label]");
+    const kpiNote = root.querySelector<HTMLElement>("[data-kpi-note]");
+    const kpiUncovered = root.querySelector<HTMLElement>("[data-kpi-uncovered]");
+    const kpiThresholdLabel = root.querySelector<HTMLElement>("[data-kpi-threshold-label]");
+    const legendT0 = root.querySelector<HTMLElement>("[data-legend-t0]");
+    const legendT1 = root.querySelector<HTMLElement>("[data-legend-t1]");
+
+    const stage = root.querySelector<HTMLElement>("[data-map-stage]");
+    const tooltip = root.querySelector<HTMLElement>("[data-cov-tooltip]");
+    const ttName = root.querySelector<HTMLElement>("[data-tt-name]");
+    const ttMeta = root.querySelector<HTMLElement>("[data-tt-meta]");
+    const ttBadge = root.querySelector<HTMLElement>("[data-tt-badge]");
+    const ttLangs = root.querySelector<HTMLElement>("[data-tt-langs]");
+    const ttClose = root.querySelector<HTMLButtonElement>("[data-tt-close]");
+
+    const countryPaths = Array.from(root.querySelectorAll<SVGPathElement>(".cov-country"));
+    const thresholdBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-threshold-btn]"));
+    const localeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-locale-btn]"));
+
+    function computeStats(locale: string, threshold: number) {
+      let covered = 0;
+      let peopleM = 0;
+      for (const id of countryIds) {
+        const entry = data.countries[id];
+        if (!entry) continue;
+        if (locale === "all") {
+          let maxShare = 0;
+          for (const val of Object.values(entry.langs)) {
+            if (val > maxShare) maxShare = val;
+          }
+          if (maxShare >= threshold) covered += 1;
+          peopleM += (entry.popM * maxShare) / 100;
+        } else {
+          const share = entry.langs[locale] ?? 0;
+          if (share >= threshold) covered += 1;
+          peopleM += (entry.popM * share) / 100;
+        }
+      }
+      return { covered, peopleM };
+    }
+
+    function getCountryShare(id: string, locale: string): number {
+      const entry = data.countries[id];
+      if (!entry) return 0;
+      if (locale === "all") {
+        let max = 0;
+        for (const val of Object.values(entry.langs)) {
+          if (val > max) max = val;
+        }
+        return max;
+      }
+      return entry.langs[locale] ?? 0;
+    }
+
+    function render() {
+      const { covered, peopleM } = computeStats(activeLocale, activeThreshold);
+      const pct = Math.round((covered / data.totalCountries) * 100);
+      const uncovered = data.totalCountries - covered;
+
+      if (kpiCovered) kpiCovered.textContent = String(covered);
+      if (kpiPct) kpiPct.textContent = `${pct}%`;
+      if (kpiBar) kpiBar.style.width = `${pct}%`;
+      if (kpiPeople) kpiPeople.textContent = formatPeople(peopleM);
+      if (kpiUncovered) kpiUncovered.textContent = String(uncovered);
+      if (kpiThresholdLabel) kpiThresholdLabel.textContent = `<${activeThreshold}%`;
+
+      if (activeLocale === "all") {
+        if (kpiPeopleLabel) kpiPeopleLabel.textContent = "Conservative reach";
+        if (kpiNote) kpiNote.textContent = "Peak single-language share per country";
+      } else {
+        const meta = localeByCode.get(activeLocale);
+        if (kpiPeopleLabel) kpiPeopleLabel.textContent = `${meta?.label ?? activeLocale.toUpperCase()} speakers`;
+        if (kpiNote) kpiNote.textContent = "Estimated L1 + L2 resident speakers";
+      }
+
+      if (legendT0) legendT0.textContent = `<${activeThreshold}%`;
+      if (legendT1) legendT1.textContent = `${activeThreshold}–49%`;
+
+      // Update threshold buttons
+      for (const btn of thresholdBtns) {
+        const val = Number(btn.dataset.thresholdBtn);
+        const active = val === activeThreshold;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      }
+
+      // Update locale buttons and live counts
+      for (const btn of localeBtns) {
+        const code = btn.dataset.localeBtn ?? "all";
+        const active = code === activeLocale;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+        const countEl = btn.querySelector<HTMLElement>("[data-locale-count]");
+        if (countEl) {
+          countEl.textContent = String(computeStats(code, activeThreshold).covered);
+        }
+      }
+
+      // Update country paths
+      for (const pathEl of countryPaths) {
+        const id = pathEl.dataset.countryId ?? "";
+        const entry = data.countries[id];
+        const share = getCountryShare(id, activeLocale);
+        const tier = getTier(share, activeThreshold);
+        pathEl.dataset.tier = String(tier);
+        if (entry) {
+          const suffix =
+            activeLocale === "all"
+              ? `${share}% peak capability`
+              : `${share}% ${localeByCode.get(activeLocale)?.label ?? activeLocale.toUpperCase()}`;
+          pathEl.setAttribute("aria-label", `${entry.name}: ${suffix}`);
+        }
+      }
+
+      if (pinnedId) {
+        const pinnedPath = countryPaths.find((p) => p.dataset.countryId === pinnedId);
+        if (pinnedPath) showTooltipForCountry(pinnedId, pinnedPath, true);
+      }
+    }
+
+    function positionTooltip(targetEl: SVGPathElement) {
+      if (!stage || !tooltip) return;
+      const stageRect = stage.getBoundingClientRect();
+      const targetRect = targetEl.getBoundingClientRect();
+      tooltip.hidden = false;
+      const tipRect = tooltip.getBoundingClientRect();
+
+      let left = targetRect.left - stageRect.left + targetRect.width / 2 - tipRect.width / 2;
+      let top = targetRect.top - stageRect.top - tipRect.height - 10;
+
+      // Keep inside stage horizontally
+      const margin = 8;
+      if (left < margin) left = margin;
+      if (left + tipRect.width > stageRect.width - margin) {
+        left = Math.max(margin, stageRect.width - tipRect.width - margin);
+      }
+
+      // Flip below if not enough space above
+      if (top < margin) {
+        top = targetRect.bottom - stageRect.top + 10;
+      }
+      if (top + tipRect.height > stageRect.height - margin) {
+        top = Math.max(margin, stageRect.height - tipRect.height - margin);
+      }
+
+      tooltip.style.left = `${Math.round(left)}px`;
+      tooltip.style.top = `${Math.round(top)}px`;
+    }
+
+    function showTooltipForCountry(id: string, targetEl: SVGPathElement, isPinned: boolean) {
+      const entry = data.countries[id];
+      if (!entry || !tooltip || !ttName || !ttMeta || !ttBadge || !ttLangs || !ttClose) return;
+
+      for (const p of countryPaths) {
+        p.classList.toggle("is-selected", p.dataset.countryId === id);
+      }
+
+      ttName.textContent = entry.name;
+      ttMeta.textContent = `Pop. ${formatPeople(entry.popM).replace("~", "")}`;
+      ttClose.hidden = !isPinned;
+
+      const sorted = Object.entries(entry.langs)
+        .filter(([, share]) => typeof share === "number" && share > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      const qualifyingCount = sorted.filter(([, share]) => share >= activeThreshold).length;
+      const activeShare = getCountryShare(id, activeLocale);
+
+      if (activeLocale === "all") {
+        ttBadge.textContent =
+          qualifyingCount > 0
+            ? `${qualifyingCount} ${qualifyingCount === 1 ? "language" : "languages"} ≥ ${activeThreshold}%`
+            : `No language ≥ ${activeThreshold}%`;
+        ttBadge.classList.toggle("is-covered", qualifyingCount > 0);
+      } else {
+        const label = localeByCode.get(activeLocale)?.label ?? activeLocale.toUpperCase();
+        ttBadge.textContent = `${label}: ${activeShare}%`;
+        ttBadge.classList.toggle("is-covered", activeShare >= activeThreshold);
+      }
+
+      // Render top 6 languages safely with DOM nodes
+      ttLangs.textContent = "";
+      const items = sorted.slice(0, 6);
+      if (items.length === 0) {
+        const li = document.createElement("li");
+        li.className = "cov-tt-empty";
+        li.textContent = "No significant share in these 20 languages.";
+        ttLangs.appendChild(li);
+      } else {
+        for (const [code, share] of items) {
+          const meta = localeByCode.get(code);
+          const li = document.createElement("li");
+          li.className = "cov-tt-row";
+          if (share >= activeThreshold) li.classList.add("is-qualifying");
+          if (code === activeLocale) li.classList.add("is-focused");
+
+          const labelWrap = document.createElement("span");
+          labelWrap.className = "cov-tt-lang-name";
+          labelWrap.textContent = `${meta?.label ?? code.toUpperCase()}`;
+
+          const barWrap = document.createElement("span");
+          barWrap.className = "cov-tt-bar";
+          const barFill = document.createElement("span");
+          barFill.className = "cov-tt-bar-fill";
+          barFill.style.width = `${Math.min(100, share)}%`;
+          barWrap.appendChild(barFill);
+
+          const pctEl = document.createElement("span");
+          pctEl.className = "cov-tt-pct";
+          pctEl.textContent = `${share}%`;
+
+          li.append(labelWrap, barWrap, pctEl);
+          ttLangs.appendChild(li);
+        }
+      }
+
+      positionTooltip(targetEl);
+    }
+
+    function hideTooltip() {
+      if (!tooltip) return;
+      tooltip.hidden = true;
+      for (const p of countryPaths) {
+        p.classList.remove("is-selected");
+      }
+    }
+
+    // Event wiring
+    for (const btn of thresholdBtns) {
+      btn.addEventListener("click", () => {
+        activeThreshold = Number(btn.dataset.thresholdBtn);
+        render();
+      });
+    }
+
+    for (const btn of localeBtns) {
+      btn.addEventListener("click", () => {
+        activeLocale = btn.dataset.localeBtn ?? "all";
+        render();
+      });
+    }
+
+    for (const pathEl of countryPaths) {
+      const id = pathEl.dataset.countryId ?? "";
+      pathEl.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch" || pinnedId) return;
+        showTooltipForCountry(id, pathEl, false);
+      });
+      pathEl.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch" || pinnedId) return;
+        hideTooltip();
+      });
+      pathEl.addEventListener("focus", () => {
+        if (pinnedId && pinnedId !== id) return;
+        showTooltipForCountry(id, pathEl, pinnedId === id);
+      });
+      pathEl.addEventListener("blur", () => {
+        if (!pinnedId) hideTooltip();
+      });
+      pathEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pinnedId === id) {
+          pinnedId = null;
+          hideTooltip();
+        } else {
+          pinnedId = id;
+          showTooltipForCountry(id, pathEl, true);
+        }
+      });
+      pathEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (pinnedId === id) {
+            pinnedId = null;
+            hideTooltip();
+          } else {
+            pinnedId = id;
+            showTooltipForCountry(id, pathEl, true);
+          }
+        } else if (e.key === "Escape") {
+          pinnedId = null;
+          hideTooltip();
+        }
+      });
+    }
+
+    ttClose?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pinnedId = null;
+      hideTooltip();
+    });
+
+    stage?.addEventListener("click", () => {
+      if (pinnedId) {
+        pinnedId = null;
+        hideTooltip();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && pinnedId) {
+        pinnedId = null;
+        hideTooltip();
+      }
+    });
+
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-coverage-map]").forEach(initCoverageMap);
+</script>
+
+<style>
+  .cov-map-section {
+    --cov-ocean: color-mix(in srgb, var(--sl-color-bg) 82%, var(--sl-color-black));
+    --cov-ocean-highlight: color-mix(in srgb, var(--sl-color-accent) 9%, var(--sl-color-bg));
+    --cov-stroke: color-mix(in srgb, var(--sl-color-bg) 88%, #000);
+    --cov-none: color-mix(in srgb, var(--sl-color-gray-5) 88%, var(--sl-color-bg));
+    --cov-1: #3b6ea5;
+    --cov-2: #4b8ec2;
+    --cov-3: #4ea593;
+    --cov-4: #69b88c;
+
+    margin-block-start: 1.15rem;
+  }
+
+  :global(:root[data-theme="light"]) .cov-map-section {
+    --cov-ocean: #eef3f8;
+    --cov-ocean-highlight: #e3edf7;
+    --cov-stroke: #f8fafc;
+    --cov-none: #d9e1eb;
+    --cov-1: #8bb4dc;
+    --cov-2: #5b92c6;
+    --cov-3: #459882;
+    --cov-4: #2f855a;
+  }
+
+  .cov-map-divider {
+    block-size: 1px;
+    background: var(--sl-color-hairline-light);
+    margin-block-end: 1.1rem;
+  }
+
+  .cov-map-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .cov-map-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .cov-map-title {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--sl-color-white);
+  }
+
+  .cov-map-subtitle {
+    margin: 0;
+    font-size: var(--sl-text-xs);
+    line-height: 1.45;
+    color: var(--sl-color-gray-3);
+  }
+
+  .cov-threshold-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+  }
+
+  .cov-threshold-label {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3);
+    padding-inline: 0.45rem 0.2rem;
+    white-space: nowrap;
+  }
+
+  .cov-threshold-btn {
+    border: 1px solid transparent;
+    border-radius: 0.42rem;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.36rem 0.52rem;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .cov-threshold-btn:hover {
+    color: var(--sl-color-white);
+    background-color: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+  }
+
+  .cov-threshold-btn.is-active {
+    background-color: var(--sl-color-accent-low);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
+    color: var(--sl-color-accent-high);
+  }
+
+  .cov-threshold-btn:focus-visible,
+  .cov-locale-chip:focus-visible,
+  .cov-country:focus-visible,
+  .cov-tooltip-close:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  /* KPI cards */
+  .cov-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 0.65rem;
+    margin-block-end: 0.85rem;
+  }
+
+  .cov-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.72rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+  }
+
+  .cov-kpi-card.is-primary {
+    border-color: color-mix(in srgb, var(--sl-color-green) 38%, var(--sl-color-hairline-light));
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--sl-color-green) 10%, transparent),
+        transparent 65%
+      ),
+      var(--sl-color-bg);
+  }
+
+  .cov-kpi-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+    line-height: 1.25;
+  }
+
+  .cov-kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .cov-kpi-value {
+    font-family: var(--sl-font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sl-color-white);
+  }
+
+  .cov-kpi-value.is-muted {
+    color: var(--sl-color-gray-2);
+  }
+
+  .cov-kpi-denom {
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .cov-kpi-pct {
+    margin-inline-start: auto;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-green-low);
+    color: var(--sl-color-green-high);
+    font-family: var(--sl-font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .cov-kpi-bar {
+    block-size: 0.32rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-gray-5);
+    overflow: hidden;
+    margin-block-start: 0.25rem;
+  }
+
+  .cov-kpi-bar-fill {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cov-2), var(--cov-4));
+    transition: width 260ms ease;
+  }
+
+  .cov-kpi-note {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.35;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* Filter strip */
+  .cov-locale-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .cov-locale-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.26rem 0.48rem;
+    border-radius: 0.48rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    font-size: 0.68rem;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .cov-locale-chip:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .cov-locale-chip.is-active {
+    border-color: var(--sl-color-accent);
+    background-color: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .cov-chip-all-dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cov-2), var(--cov-4));
+  }
+
+  .cov-chip-flag {
+    inline-size: 0.9rem;
+    block-size: 0.625rem;
+    border-radius: 1.5px;
+    box-shadow: 0 0 0 1px rgb(127 143 166 / 0.3);
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .cov-chip-code {
+    font-family: var(--sl-font-mono);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .cov-chip-name {
+    font-weight: 600;
+  }
+
+  .cov-chip-count {
+    font-family: var(--sl-font-mono);
+    font-size: 0.64rem;
+    color: var(--sl-color-gray-3);
+    padding-inline-start: 0.12rem;
+  }
+
+  .cov-locale-chip.is-active .cov-chip-count {
+    color: var(--sl-color-accent-high);
+  }
+
+  /* Map stage */
+  .cov-map-stage {
+    position: relative;
+    border-radius: 0.85rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    background-color: var(--cov-ocean);
+    overflow: hidden;
+  }
+
+  .cov-map-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .cov-country {
+    fill: var(--cov-none);
+    stroke: var(--cov-stroke);
+    stroke-width: 0.55;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition:
+      fill 200ms ease,
+      stroke 120ms ease,
+      opacity 120ms ease;
+  }
+
+  .cov-country[data-tier="1"] {
+    fill: var(--cov-1);
+  }
+  .cov-country[data-tier="2"] {
+    fill: var(--cov-2);
+  }
+  .cov-country[data-tier="3"] {
+    fill: var(--cov-3);
+  }
+  .cov-country[data-tier="4"] {
+    fill: var(--cov-4);
+  }
+
+  .cov-country:hover,
+  .cov-country.is-selected {
+    stroke: var(--sl-color-white);
+    stroke-width: 1.25;
+    filter: brightness(1.12);
+  }
+
+  /* Tooltip popover card */
+  .cov-tooltip {
+    position: absolute;
+    z-index: 10;
+    inline-size: min(16.5rem, calc(100% - 1rem));
+    padding: 0.72rem 0.82rem;
+    border-radius: 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 42%, var(--sl-color-hairline-light));
+    background-color: color-mix(in srgb, var(--sl-color-bg-sidebar) 94%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--sl-shadow-lg);
+    color: var(--sl-color-gray-1);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .cov-tooltip-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-end: 0.4rem;
+  }
+
+  .cov-tooltip-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+    line-height: 1.2;
+  }
+
+  .cov-tooltip-meta {
+    font-size: 0.68rem;
+    color: var(--sl-color-gray-3);
+    font-family: var(--sl-font-mono);
+  }
+
+  .cov-tooltip-close {
+    border: none;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.1rem 0.25rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+  }
+
+  .cov-tooltip-close:hover {
+    color: var(--sl-color-white);
+    background-color: var(--sl-color-gray-5);
+  }
+
+  .cov-tooltip-badge {
+    display: inline-block;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    background-color: var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    margin-block-end: 0.5rem;
+  }
+
+  .cov-tooltip-badge.is-covered {
+    background-color: var(--sl-color-green-low);
+    color: var(--sl-color-green-high);
+  }
+
+  .cov-tooltip-langs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  :global(.cov-tt-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.6rem 2.2rem;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.68rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  :global(.cov-tt-row.is-qualifying) {
+    color: var(--sl-color-gray-1);
+  }
+
+  :global(.cov-tt-row.is-focused) {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  :global(.cov-tt-lang-name) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.cov-tt-bar) {
+    block-size: 0.28rem;
+    border-radius: 999px;
+    background-color: var(--sl-color-gray-5);
+    overflow: hidden;
+  }
+
+  :global(.cov-tt-bar-fill) {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background-color: var(--sl-color-accent);
+  }
+
+  :global(.cov-tt-row.is-qualifying .cov-tt-bar-fill) {
+    background-color: var(--cov-4);
+  }
+
+  :global(.cov-tt-pct) {
+    text-align: end;
+    font-family: var(--sl-font-mono);
+    font-size: 0.66rem;
+  }
+
+  :global(.cov-tt-empty) {
+    font-size: 0.68rem;
+    color: var(--sl-color-gray-3);
+    font-style: italic;
+  }
+
+  /* Legend & methodology */
+  .cov-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-block-start: 0.7rem;
+  }
+
+  .cov-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.85rem;
+    font-size: 0.68rem;
+    font-family: var(--sl-font-mono);
+    color: var(--sl-color-gray-3);
+  }
+
+  .cov-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+  }
+
+  .cov-swatch {
+    display: inline-block;
+    inline-size: 0.78rem;
+    block-size: 0.56rem;
+    border-radius: 2px;
+    border: 1px solid rgb(127 143 166 / 0.25);
+    background-color: var(--cov-none);
+  }
+
+  .cov-swatch[data-tier="1"] {
+    background-color: var(--cov-1);
+  }
+  .cov-swatch[data-tier="2"] {
+    background-color: var(--cov-2);
+  }
+  .cov-swatch[data-tier="3"] {
+    background-color: var(--cov-3);
+  }
+  .cov-swatch[data-tier="4"] {
+    background-color: var(--cov-4);
+  }
+
+  .cov-methodology {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3);
+    max-inline-size: 100%;
+  }
+
+  .cov-methodology summary {
+    cursor: pointer;
+    color: var(--sl-color-gray-2);
+    font-weight: 500;
+    user-select: none;
+  }
+
+  .cov-methodology summary:hover {
+    color: var(--sl-color-white);
+  }
+
+  .cov-methodology p {
+    margin: 0.45rem 0 0;
+    line-height: 1.5;
+    max-inline-size: 68ch;
+    color: var(--sl-color-gray-3);
+  }
+
+  @media (forced-colors: active) {
+    .cov-kpi-card,
+    .cov-threshold-group,
+    .cov-locale-chip,
+    .cov-map-stage,
+    .cov-tooltip {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .cov-threshold-btn.is-active,
+    .cov-locale-chip.is-active {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cov-threshold-btn,
+    .cov-locale-chip,
+    .cov-country,
+    .cov-kpi-bar-fill {
+      transition: none;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import { Icon } from "@astrojs/starlight/components";
 import { t } from "virtual:i18n-works";
 import { LOCALES, SOURCE_LOCALE, toBcp47Locale } from "../lib/i18n-locales.mjs";
 import { FLAG_SVG, getLocaleLabel } from "../lib/locale-meta";
+import LanguageCoverageMap from "./LanguageCoverageMap.astro";
 
 const activeLocale = process.env.I18N_WORKS_LOCALE || SOURCE_LOCALE;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, "");
@@ -80,6 +81,8 @@ function getLocaleHref(code: string): string {
       })
     }
   </ul>
+
+  <LanguageCoverageMap />
 </section>
 
 <style>
