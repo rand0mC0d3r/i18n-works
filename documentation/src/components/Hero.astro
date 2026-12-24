@@ -166,6 +166,10 @@ const logoAlt = t("i18n-works AI localization logo");
     flex-shrink: 0;
   }
 
+  :global([dir="rtl"]) .hero-action-secondary :global(svg) {
+    transform: scaleX(-1);
+  }
+
   @media (min-width: 50rem) {
     .hero {
       grid-template-columns: 7fr 4fr;
