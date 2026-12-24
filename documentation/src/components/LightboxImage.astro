@@ -32,6 +32,8 @@ const label = trimmedAlt
       <img
       src={localizedSpec ? diagramPlaceholder : src?.src}
       alt={alt}
+      width={src?.width ?? 1344}
+      height={src?.height ?? 756}
       loading={loading}
       decoding="async"
       style={imageStyle}
