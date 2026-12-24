@@ -5046,7 +5046,8 @@
     "msg_e2f412ceddea4ef2": "Tutup detail",
     "msg_190f3d5dfdb24375": "Legenda persentase cakupan",
     "msg_b976bb663abb40b2": "Metodologi & catatan",
-    "msg_84eb6ed41f844902": "Perkiraan menggabungkan bagian penutur L1 (bahasa asli) dan L2 (kemahiran kerja atau percakapan) di 175 negara dan wilayah (proyeksi Equal Earth; Natural Earth 110m; wilayah tak berpenghuni dikecualikan). Angka adalah indikator perkiraan yang disusun dari Eurobarometer, sensus nasional, Ethnologue, dan perkiraan demografi PBB. Jangkauan gabungan menjumlahkan bagian bahasa tunggal terkuat di setiap negara sebagai batas bawah konservatif untuk menghindari penghitungan ganda penduduk multibahasa. Portugis Brasil (BR) dan Portugis Eropa (PT) dilacak secara terpisah di wilayah utama mereka; pasangan yang sangat dapat dimengerti seperti Hindi/Urdu dan Melayu/Indonesia tercermin dalam perkiraan kemampuan penduduk."
+    "msg_84eb6ed41f844902": "Perkiraan menggabungkan bagian penutur L1 (bahasa asli) dan L2 (kemahiran kerja atau percakapan) di 175 negara dan wilayah (proyeksi Equal Earth; Natural Earth 110m; wilayah tak berpenghuni dikecualikan). Angka adalah indikator perkiraan yang disusun dari Eurobarometer, sensus nasional, Ethnologue, dan perkiraan demografi PBB. Jangkauan gabungan menjumlahkan bagian bahasa tunggal terkuat di setiap negara sebagai batas bawah konservatif untuk menghindari penghitungan ganda penduduk multibahasa. Portugis Brasil (BR) dan Portugis Eropa (PT) dilacak secara terpisah di wilayah utama mereka; pasangan yang sangat dapat dimengerti seperti Hindi/Urdu dan Melayu/Indonesia tercermin dalam perkiraan kemampuan penduduk.",
+    "msg_5a9ba6cd5ab94ea3": "negara"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10095,6 +10096,7 @@
     "msg_e2f412ceddea4ef2": "Close details",
     "msg_190f3d5dfdb24375": "Coverage percentage legend",
     "msg_b976bb663abb40b2": "Methodology & caveats",
-    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates."
+    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.",
+    "msg_5a9ba6cd5ab94ea3": "countries"
   }
 }

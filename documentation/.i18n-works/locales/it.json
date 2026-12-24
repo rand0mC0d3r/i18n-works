@@ -5046,7 +5046,8 @@
     "msg_e2f412ceddea4ef2": "Chiudi dettagli",
     "msg_190f3d5dfdb24375": "Legenda percentuale di copertura",
     "msg_b976bb663abb40b2": "Metodologia e avvertenze",
-    "msg_84eb6ed41f844902": "Le stime combinano le quote di parlanti L1 (madrelingua) e L2 (competenza lavorativa o conversazionale) in 175 paesi e territori (proiezione Equal Earth; Natural Earth 110m; regioni disabitate escluse). I dati sono indicatori approssimativi raccolti da Eurobarometro, censimenti nazionali, Ethnologue e stime demografiche ONU. La copertura combinata somma la quota della singola lingua più forte disponibile in ogni paese come limite inferiore conservativo per evitare il doppio conteggio dei residenti multilingue. Il portoghese brasiliano (BR) e il portoghese europeo (PT) sono monitorati separatamente nelle rispettive regioni principali; coppie strettamente intelligibili come Hindi/Urdu e Malese/Indonesiano sono riflesse nelle stime delle capacità dei residenti."
+    "msg_84eb6ed41f844902": "Le stime combinano le quote di parlanti L1 (madrelingua) e L2 (competenza lavorativa o conversazionale) in 175 paesi e territori (proiezione Equal Earth; Natural Earth 110m; regioni disabitate escluse). I dati sono indicatori approssimativi raccolti da Eurobarometro, censimenti nazionali, Ethnologue e stime demografiche ONU. La copertura combinata somma la quota della singola lingua più forte disponibile in ogni paese come limite inferiore conservativo per evitare il doppio conteggio dei residenti multilingue. Il portoghese brasiliano (BR) e il portoghese europeo (PT) sono monitorati separatamente nelle rispettive regioni principali; coppie strettamente intelligibili come Hindi/Urdu e Malese/Indonesiano sono riflesse nelle stime delle capacità dei residenti.",
+    "msg_5a9ba6cd5ab94ea3": "paesi"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10095,6 +10096,7 @@
     "msg_e2f412ceddea4ef2": "Close details",
     "msg_190f3d5dfdb24375": "Coverage percentage legend",
     "msg_b976bb663abb40b2": "Methodology & caveats",
-    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates."
+    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.",
+    "msg_5a9ba6cd5ab94ea3": "countries"
   }
 }

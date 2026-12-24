@@ -5046,7 +5046,8 @@
     "msg_e2f412ceddea4ef2": "詳細を閉じる",
     "msg_190f3d5dfdb24375": "カバレッジ割合の凡例",
     "msg_b976bb663abb40b2": "方法論と注意事項",
-    "msg_84eb6ed41f844902": "推定値は175の国と地域における第一言語（母語）と第二言語（実務または会話レベルの習熟度）話者の割合を組み合わせています（Equal Earth投影法；Natural Earth 110m；無人地域は除外）。数値はEurobarometer、国勢調査、Ethnologue、国連の人口推計からまとめた概算指標です。複数言語話者の二重計上を避けるため、各国の最も強い単一言語の割合を合計した保守的な下限値として合計到達範囲を算出しています。ブラジルポルトガル語（BR）とヨーロッパポルトガル語（PT）は主要地域ごとに別々に追跡されており、ヒンディー語／ウルドゥー語やマレー語／インドネシア語のような密接に理解可能な言語ペアは居住者の能力推定に反映されています。"
+    "msg_84eb6ed41f844902": "推定値は175の国と地域における第一言語（母語）と第二言語（実務または会話レベルの習熟度）話者の割合を組み合わせています（Equal Earth投影法；Natural Earth 110m；無人地域は除外）。数値はEurobarometer、国勢調査、Ethnologue、国連の人口推計からまとめた概算指標です。複数言語話者の二重計上を避けるため、各国の最も強い単一言語の割合を合計した保守的な下限値として合計到達範囲を算出しています。ブラジルポルトガル語（BR）とヨーロッパポルトガル語（PT）は主要地域ごとに別々に追跡されており、ヒンディー語／ウルドゥー語やマレー語／インドネシア語のような密接に理解可能な言語ペアは居住者の能力推定に反映されています。",
+    "msg_5a9ba6cd5ab94ea3": "国"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10095,6 +10096,7 @@
     "msg_e2f412ceddea4ef2": "Close details",
     "msg_190f3d5dfdb24375": "Coverage percentage legend",
     "msg_b976bb663abb40b2": "Methodology & caveats",
-    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates."
+    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.",
+    "msg_5a9ba6cd5ab94ea3": "countries"
   }
 }

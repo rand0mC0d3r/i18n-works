@@ -5046,7 +5046,8 @@
     "msg_e2f412ceddea4ef2": "关闭详情",
     "msg_190f3d5dfdb24375": "覆盖率百分比图例",
     "msg_b976bb663abb40b2": "方法论与注意事项",
-    "msg_84eb6ed41f844902": "估算结合了175个国家和地区的母语（L1）和第二语言（L2，工作或会话能力）使用者比例（Equal Earth投影；Natural Earth 110m；不包括无人区）。数据为近似指标，汇编自欧洲晴雨表、国家人口普查、Ethnologue和联合国人口估计。综合覆盖率为各国单一最强可用语言比例之和，作为避免重复计算多语居民的保守下限。巴西葡萄牙语（BR）和欧洲葡萄牙语（PT）分别按主要区域跟踪；印地语/乌尔都语和马来语/印度尼西亚语等高度互通语言对在居民能力估计中有所体现。"
+    "msg_84eb6ed41f844902": "估算结合了175个国家和地区的母语（L1）和第二语言（L2，工作或会话能力）使用者比例（Equal Earth投影；Natural Earth 110m；不包括无人区）。数据为近似指标，汇编自欧洲晴雨表、国家人口普查、Ethnologue和联合国人口估计。综合覆盖率为各国单一最强可用语言比例之和，作为避免重复计算多语居民的保守下限。巴西葡萄牙语（BR）和欧洲葡萄牙语（PT）分别按主要区域跟踪；印地语/乌尔都语和马来语/印度尼西亚语等高度互通语言对在居民能力估计中有所体现。",
+    "msg_5a9ba6cd5ab94ea3": "国家"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10095,6 +10096,7 @@
     "msg_e2f412ceddea4ef2": "Close details",
     "msg_190f3d5dfdb24375": "Coverage percentage legend",
     "msg_b976bb663abb40b2": "Methodology & caveats",
-    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates."
+    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.",
+    "msg_5a9ba6cd5ab94ea3": "countries"
   }
 }

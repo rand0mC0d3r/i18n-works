@@ -5046,7 +5046,8 @@
     "msg_e2f412ceddea4ef2": "세부 정보 닫기",
     "msg_190f3d5dfdb24375": "범위 백분율 범례",
     "msg_b976bb663abb40b2": "방법론 및 주의사항",
-    "msg_84eb6ed41f844902": "추정치는 175개 국가 및 영토에서 L1(모국어) 및 L2(업무 또는 회화 능력) 화자 비율을 결합한 것입니다(Equal Earth 투영; Natural Earth 110m; 무인 지역 제외). 수치는 Eurobarometer, 국가 인구 조사, Ethnologue 및 UN 인구 추정치를 기반으로 한 대략적인 지표입니다. 결합된 도달 범위는 다중 언어 거주자의 중복 계산을 피하기 위해 각 국가에서 가장 강력한 단일 사용 가능 언어 점유율을 보수적인 하한으로 합산합니다. 브라질 포르투갈어(BR)와 유럽 포르투갈어(PT)는 주요 지역별로 별도로 추적되며, 힌디어/우르두어 및 말레이어/인도네시아어와 같이 상호 이해 가능한 쌍은 거주자 능력 추정치에 반영됩니다."
+    "msg_84eb6ed41f844902": "추정치는 175개 국가 및 영토에서 L1(모국어) 및 L2(업무 또는 회화 능력) 화자 비율을 결합한 것입니다(Equal Earth 투영; Natural Earth 110m; 무인 지역 제외). 수치는 Eurobarometer, 국가 인구 조사, Ethnologue 및 UN 인구 추정치를 기반으로 한 대략적인 지표입니다. 결합된 도달 범위는 다중 언어 거주자의 중복 계산을 피하기 위해 각 국가에서 가장 강력한 단일 사용 가능 언어 점유율을 보수적인 하한으로 합산합니다. 브라질 포르투갈어(BR)와 유럽 포르투갈어(PT)는 주요 지역별로 별도로 추적되며, 힌디어/우르두어 및 말레이어/인도네시아어와 같이 상호 이해 가능한 쌍은 거주자 능력 추정치에 반영됩니다.",
+    "msg_5a9ba6cd5ab94ea3": "국가"
   },
   "sources": {
     "msg_79b42ce170d44520": "Adapters",
@@ -10095,6 +10096,7 @@
     "msg_e2f412ceddea4ef2": "Close details",
     "msg_190f3d5dfdb24375": "Coverage percentage legend",
     "msg_b976bb663abb40b2": "Methodology & caveats",
-    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates."
+    "msg_84eb6ed41f844902": "Estimates combine L1 (native) and L2 (working or conversational proficiency) speaker shares across 175 countries and territories (Equal Earth projection; Natural Earth 110m; uninhabited regions excluded). Figures are approximate indicators compiled from Eurobarometer, national censuses, Ethnologue, and UN demographic estimates. Combined reach sums each country's single strongest available language share as a conservative lower bound to avoid double-counting multilingual residents. Brazilian Portuguese (BR) and European Portuguese (PT) are tracked separately under their primary regions; closely intelligible pairs such as Hindi/Urdu and Malay/Indonesian are reflected in resident capability estimates.",
+    "msg_5a9ba6cd5ab94ea3": "countries"
   }
 }
