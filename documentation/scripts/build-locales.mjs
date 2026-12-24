@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -8,11 +8,50 @@ import { LOCALES, SOURCE_LOCALE } from "../src/lib/i18n-locales.mjs";
 import { generateDocumentationSitemap } from "./generate-sitemap.mjs";
 
 const docsRoot = fileURLToPath(new URL("..", import.meta.url));
+const repoRoot = path.resolve(docsRoot, "..");
 const distRoot = path.join(docsRoot, "dist");
 const sourceStagingDir = path.join(docsRoot, ".dist-en");
 const astroBin = path.join(docsRoot, "node_modules", "astro", "bin", "astro.mjs");
 const sourceI18nDir = path.join(docsRoot, ".i18n-works");
 const localeBuildsDir = path.join(sourceI18nDir, "locale-builds");
+
+const REQUIRED_WORKSPACE_ARTIFACTS = [
+  "packages/i18n-works/dist/vite.js",
+  "packages/astro/dist/index.js",
+  "packages/build/dist/index.js",
+  "packages/cli/dist/index.js",
+  "packages/compiler/dist/index.js",
+  "packages/core/dist/index.js",
+  "packages/providers/dist/index.js",
+  "packages/runtime/dist/index.js",
+  "packages/unplugin/dist/index.js",
+];
+
+function ensureWorkspacePackagesBuilt() {
+  const missing = REQUIRED_WORKSPACE_ARTIFACTS.filter((relPath) => !existsSync(path.join(repoRoot, relPath)));
+  if (missing.length === 0) {
+    return;
+  }
+  console.log(`[docs] Missing workspace build artifacts (${missing[0]}). Building workspace packages...`);
+  const result =
+    process.platform === "win32"
+      ? spawnSync('pnpm --filter "./packages/*" build', {
+          cwd: repoRoot,
+          stdio: "inherit",
+          shell: true,
+        })
+      : spawnSync("pnpm", ["--filter", "./packages/*", "build"], {
+          cwd: repoRoot,
+          stdio: "inherit",
+        });
+  if (result.error) {
+    console.error(`[docs] Failed to run pnpm to build workspace packages: ${result.error.message}`);
+    process.exit(1);
+  }
+  if (result.status !== 0) {
+    process.exit(result.status ?? 1);
+  }
+}
 
 process.on("exit", () => {
   rmSync(localeBuildsDir, { force: true, recursive: true });
@@ -126,6 +165,8 @@ function mergeSourceStagingIntoDist() {
 const totalStartedAt = performance.now();
 const hasSourceLocale = targets.includes(SOURCE_LOCALE);
 const stageSourceLocale = hasSourceLocale && targets.length > 1;
+
+ensureWorkspacePackagesBuilt();
 
 if (stageSourceLocale) {
   rmSync(distRoot, { force: true, recursive: true });
